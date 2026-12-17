@@ -89,6 +89,9 @@ class Settings:
         default_factory=lambda: Path(os.environ.get("ACCESSPATH_DATA_DIR", ROOT_DIR / "data"))
     )
     headless: bool = field(default_factory=lambda: _env_bool("ACCESSPATH_HEADLESS", True))
+    # A site that refuses the scan's browser may be handed to a person in a visible window (local only). Off: the
+    # scan stays headless and the site is reported as refusing.
+    handoff: bool = field(default_factory=lambda: _env_bool("ACCESSPATH_HANDOFF", True))
     # Extra origins (scheme://host:port) that the operator explicitly authorises for testing.
     authorized_origins: list[str] = field(default_factory=lambda: _env_list("ACCESSPATH_AUTHORIZED_ORIGINS"))
     # Live-site mode (real websites the operator does not run): the page may load its third-party resources, but no

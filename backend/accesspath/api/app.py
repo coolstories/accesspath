@@ -406,7 +406,7 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
                 return await run_handoff(eid, url, reason, emit)
 
             pipeline._emit_fn = emit
-            if not settings.cloud:  # the hand-off needs a browser window on this machine
+            if not settings.cloud and settings.handoff:  # the hand-off needs a browser window on this machine
                 pipeline.on_blocked = on_blocked
             client.on_call = pipeline.on_llm_call
             async with explore_sem:
