@@ -231,7 +231,8 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
 
             if cloud_guard.route_denied(request.method, path):
                 return JSONResponse({"detail": "not available on this server"}, status_code=404)
-            if path not in {"/login", "/auth/login", "/api/health", "/favicon.ico"} and not _session_ok(request):
+            if path not in {"/login", "/auth/login", "/api/health", "/favicon.ico", "/favicon.svg",
+                            "/apple-touch-icon.png"} and not _session_ok(request):
                 if path.startswith("/api/"):
                     return JSONResponse({"detail": "sign in with your invite code"}, status_code=401)
                 return RedirectResponse("/login", status_code=303)

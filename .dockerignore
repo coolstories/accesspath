@@ -9,6 +9,7 @@
 !web/tsconfig.json
 !web/vite.config.ts
 !web/src/**
+!web/public/**
 **/__pycache__
 **/.env
 **/*.pyc
