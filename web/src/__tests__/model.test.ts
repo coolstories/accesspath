@@ -3,7 +3,7 @@ import type { AuditRecord, RawEvent } from '../lib/api';
 import { applyEvent, applyRecord, emptyModel, findingStatus, reachability, restoredBy, stateReach, unreachablePages } from '../lib/audit';
 import { parseUnifiedDiff, snippetDiff } from '../lib/diff';
 import { buildGraph, defaultExpanded, routeTo } from '../lib/graph';
-import { consequence, fixKind, repairItems, reproSteps, similarKey } from '../lib/report';
+import { consequence, fixKind, repairItems, reproSteps, similarKey, revealedBy, ownLabel } from '../lib/report';
 
 // A small synthetic audit: S0 (home) → S1 (about) by keyboard; S0 → S2 (spa) by mouse only (confirmed);
 // S2 → S3 (gallery); S0 → V1 (a menu view) with a time slot row that fails by keyboard.
@@ -284,5 +284,25 @@ describe('diff', () => {
   it('diffs snippets with removals before additions', () => {
     const lines = snippetDiff('<div>\nx\n</div>', '<button>\nx\n</button>');
     expect(lines.map((l) => l.kind)).toEqual(['del', 'add', 'ctx', 'del', 'add']);
+  });
+});
+
+describe('a mouse-only control: what it reveals, by name', () => {
+  const f = (id: string, name: string, status: string) => ({ id, name, status, edgeId: id === 'kfg-E5' ? 'E5' : undefined }) as any;
+  const m = { findings: [
+    f('kfg-E5', "Show what 'Pin Set as Current Location Plan a Trip' reveals", 'confirmed'),
+    f('kfg-E5d1', "Use 'Pin Set as Current Location Plan a Trip' in what 'Pin Set as Current Location Plan a Trip' opens", 'dependent'),
+    f('kfg-E5d2', "Use 'Close Popup' in what 'Pin Set as Current Location Plan a Trip' opens", 'dependent'),
+    f('kfg-E5d3', "Use 'Set as Current Location' in what 'Pin Set as Current Location Plan a Trip' opens", 'dependent'),
+    f('kfg-E5d4', "Use 'Set Current Location Icon' in what 'Pin Set as Current Location Plan a Trip' opens", 'dependent'),
+    f('kfg-E5d5', "Use 'Plan a Trip' in what 'Pin Set as Current Location Plan a Trip' opens", 'dependent'),
+    f('kfg-E5d6', "Use 'img' in what 'Pin Set as Current Location Plan a Trip' opens", 'dependent'),
+    f('kfg-E50d1', "Use 'Other' in what 'X' opens", 'dependent'),
+  ] } as any;
+  it('names the revealed controls and the control by its own words', () => {
+    const shows = revealedBy(m, m.findings[0]);
+    expect(shows).toEqual(['Set as Current Location', 'Plan a Trip']);
+    expect(ownLabel('Pin Set as Current Location Plan a Trip', shows)).toBe('Pin');
+    expect(ownLabel('Plan a Trip', ['Plan a Trip'])).toBe('Plan a Trip');
   });
 });

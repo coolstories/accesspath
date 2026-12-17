@@ -111,6 +111,31 @@ export function controlName(name: string): string {
 }
 
 /** Steps a person can follow to reproduce the finding: the route from the start page, then the action. */
+/** The controls a mouse-only control reveals, by name, from the follow-up checks that were left untested behind it
+ * ("Use 'Plan a Trip' in what 'X' opens"): what a keyboard user never gets to. Generic parts (icons, close buttons,
+ * images) are left out. */
+export function revealedBy(m: AuditModel, f: FindingRec): string[] {
+  if (!f.edgeId) return [];
+  const out: string[] = [];
+  for (const x of m.findings) {
+    if (x.id === f.id || !x.id.startsWith(`${f.id}d`) || x.status !== 'dependent') continue;
+    const n = /^Use '(.+?)' in what '/.exec(x.name)?.[1]?.trim();
+    if (n && !/^(img|image|svg)$|icon|^close\b/i.test(n) && n !== controlName(f.name) && !out.includes(n)) out.push(n);
+  }
+  return out;
+}
+
+/** The control's own words: its label without the text of what it reveals (a container's text includes its popup). */
+export function ownLabel(label: string, revealed: string[]): string {
+  let t = label;
+  for (const r of revealed) t = t.split(r).join(' ');
+  t = t.replace(/\s+/g, ' ').trim();
+  return t.length >= 2 ? t : label;
+}
+
+const quoteList = (xs: string[]) => xs.map((x) => `“${short(x, 50)}”`).join(xs.length === 2 ? ' and ' : ', ');
+export { quoteList };
+
 export function reproSteps(m: AuditModel, f: FindingRec): string[] {
   const steps: string[] = [];
   const start = m.pages[0];
@@ -122,8 +147,9 @@ export function reproSteps(m: AuditModel, f: FindingRec): string[] {
     steps.push('Repeat the same steps using only Tab, Shift+Tab, Enter, Space, the arrow keys and Escape');
   } else {
     const e = m.edges.find((x) => x.id === f.edgeId);
-    const ctl = e?.label || controlName(f.name);
-    steps.push(`With the mouse, ${f.how === 'hover' ? 'hover over' : 'click'} “${short(ctl, 60)}”: ${e?.kind === 'navigate' ? 'a new page opens' : e?.kind === 'reveal' ? 'new content appears' : 'the page changes'}`);
+    const shows = revealedBy(m, f);
+    const ctl = ownLabel(e?.label || controlName(f.name), shows);
+    steps.push(`With the mouse, ${f.how === 'hover' ? 'hover over' : 'click'} “${short(ctl, 60)}”: ${e?.kind === 'navigate' ? 'a new page opens' : shows.length ? `${quoteList(shows)} appear` : e?.kind === 'reveal' ? 'new content appears' : 'the page changes'}`);
     steps.push(`Reload, then use only the keyboard: Tab to “${short(ctl, 60)}” and press Enter or Space`);
     steps.push(`Observed: ${e?.note || f.reason || 'the same result does not happen'}`);
   }

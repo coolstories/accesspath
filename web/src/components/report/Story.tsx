@@ -8,7 +8,7 @@ import { type ReactNode, useState } from 'react';
 import { frameUrl, shotUrl } from '../../lib/api';
 import { type AuditModel, type FindingRec, type FrameRec, type RunRec, auditCounts, isRunning, keysForStep, parseFocusLabel } from '../../lib/audit';
 import { host, short } from '../../lib/format';
-import { consequence, repairItems, reproSteps } from '../../lib/report';
+import { consequence, ownLabel, quoteList, repairItems, reproSteps, revealedBy } from '../../lib/report';
 import { Kbd } from '../ui';
 
 /** An agent's step as a person would say it ("activate 'Search'" → Choose “Search”). Unknown forms are kept. */
@@ -125,9 +125,15 @@ function BarrierStory({ m, f, i }: { m: AuditModel; f: FindingRec; i: number }) 
   const fixRun = (afterId && m.runs.find((r) => r.runId === afterId)) || runs.find((r) => r.attempt === 'repair' && r.verdict === 'no_barrier');
   const edge = f.edgeId ? m.edges.find((e) => e.id === f.edgeId) : undefined;
   const effects = consequence(m, f);
+  // A control-level barrier: name the control by its own words and say what the keyboard user misses.
+  const shows = edge ? revealedBy(m, f) : [];
+  const ctl = edge ? ownLabel(edge.label, shows) : '';
+  const heading = edge && shows.length && edge.kind === 'reveal'
+    ? `A mouse click shows ${quoteList(shows)}. The keyboard cannot open ${shows.length === 1 ? 'it' : 'them'}.`
+    : f.name;
   return (
     <article className="story-barrier" aria-labelledby={`sb-${i}`}>
-      <h3 id={`sb-${i}`}><XCircle size={17} aria-hidden />{f.name}</h3>
+      <h3 id={`sb-${i}`}><XCircle size={17} aria-hidden />{heading}</h3>
       {f.goal && <p><strong>What a visitor wants to do:</strong> {f.goal}</p>}
       {page && <p><strong>Where:</strong> <a href={page.url} target="_blank" rel="noreferrer noopener">{page.label || page.title}</a></p>}
 
@@ -143,7 +149,7 @@ function BarrierStory({ m, f, i }: { m: AuditModel; f: FindingRec; i: number }) 
       ) : edge ? (
         <>
           {page?.shot && <img className="story-page" src={shotUrl(m.id, page.shot)} alt={`The page where the control is: ${page.label}`} loading="lazy" />}
-          <p><MousePointer2 size={14} aria-hidden /> With a mouse, {edge.how === 'hover' ? 'hovering over' : 'clicking'} “{short(edge.label, 80)}” {edge.kind === 'navigate' ? 'opened another page' : edge.kind === 'reveal' ? 'showed new content' : 'changed the page'}.</p>
+          <p><MousePointer2 size={14} aria-hidden /> With a mouse, {edge.how === 'hover' ? 'hovering over' : 'clicking'} “{short(ctl, 80)}” {edge.kind === 'navigate' ? 'opened another page' : edge.kind === 'reveal' ? (shows.length ? `showed ${quoteList(shows)}` : 'showed new content') : 'changed the page'}.</p>
           <p><Keyboard size={14} aria-hidden /> With only the keyboard: {edge.keyboardReachable === false ? 'Tab never reached it.' : edge.note || 'the same thing did not happen.'}</p>
         </>
       ) : <p className="muted">{f.reason}</p>}
