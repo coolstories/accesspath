@@ -1,0 +1,252 @@
+site: irs-gov
+audited_at: "2026-12-12T13:20:55Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 (Playwright, Python) from backend/.venv, viewport 1280x860,
+  start https://www.irs.gov/, scope = host www.irs.gov, any path. Every mouse and every keyboard
+  attempt ran in a fresh browser context that loaded the home page again. Safety routing
+  (scripts/irs-gov/safety.py) aborted and logged every non-GET request, any WebSocket, and any
+  top-level navigation leaving www.irs.gov. Final run aborted: 89 + 89 Google Analytics collect
+  POSTs, 25 Medallia and 25 Qualtrics POSTs, and 62 POSTs to a same-host Akamai sensor endpoint
+  (/3gnI3D-o-aEPbvnzDw/...). There were no WebSockets and no out-of-scope navigations. Page loads
+  to www.irs.gov were spaced at least 2.5 s apart. No HTTP 429 was seen. Bot refusal: the
+  site-search results page /site-index-search?search=1040 answered HTTP 403 "Access Denied"
+  (Akamai edge, reference #18.ecf12417...) to the automated browser, and also to a plain curl GET.
+  I did not try to get around this. Every other page loaded with status 200. No sign-in, account,
+  payment or tax tool was opened, and the sign-in menu links (sa.www4.irs.gov) were never followed.
+  Files read: the served and rendered home-page HTML and the three same-site Drupal JS aggregates
+  (source/js_*.js): the quick-search omnibar behaviour, the info-menu/sign-in tweaks, the
+  megamenu, the language switcher and Bootstrap 5 dropdown/tab. Scripts: scripts/irs-gov/audit.py
+  (final run in audit_output.txt). The exploration probes explore.py and probe*.py only inventoried
+  controls and the tab order; no verdict rests on them alone. Keyboard attempts used only
+  page.keyboard (Tab, Shift+Tab, Enter, Space, arrows, Escape, typing). Focus and state were only
+  read with page.evaluate.
+tasks:
+  - id: site-search
+    task: Search the site for "1040" from the header search box and reach the full search results page.
+    page: /
+    controls: >
+      input#omni[type=search][role=combobox][aria-controls=listbox][aria-autocomplete=list] in
+      #omni-root (data-omnibar-search-url=/site-index-search). There is no submit button (#goBtn
+      is absent). Typing opens a suggestion listbox whose last option is
+      a#quick-search-see-all.quick-search-see-all[role=option][tabindex=-1][href=/site-index-search?search=1040].
+      JS: a keydown Enter on the input calls window.location.href = /site-index-search?search=<q>
+      (or follows the active option). A click handler on #listbox calls e.preventDefault() for
+      .quick-search-see-all at viewport width >= 767.
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    keyboard_route: "same control: Tab x4 to input#omni, type 1040, Enter (or ArrowDown x6 to 'See all results' + Enter)"
+    evidence: >
+      MOUSE: clicked #omni, typed "1040", and the suggestions appeared with "See all results"
+      visible. A real click on "See all results" did nothing: no navigation request was made in
+      8 s and the URL stayed https://www.irs.gov/. The site JS calls preventDefault on that link at
+      desktop width, and there is no search button to click. KEYBOARD: Tab x4 put focus on
+      input#omni. Typing "1040" set aria-expanded=true. Enter navigated to
+      https://www.irs.gov/site-index-search?search=1040. On a second fresh page, ArrowDown x6 set
+      aria-activedescendant=quick-search-see-all and Enter navigated to the same URL. Both times
+      the server answered HTTP 403 with the title "Access Denied".
+    judgement: >
+      The results page refuses automated clients (403 to this browser and to plain curl), so the
+      outcome of the task (a results listing) could not be observed. As the brief requires, the
+      keyboard verdict is could_not_determine. However, the keyboard did send exactly the GET that
+      the "See all results" link targets (/site-index-search?search=1040), so nothing
+      keyboard-specific stopped it. Mouse is "failed" because the only clickable submit affordance
+      ("See all results") is cancelled by script. A mouse user can only finish by pressing Enter.
+    notes: >
+      This mouse-only defect is the reverse of a keyboard barrier. The search page itself could not
+      be audited.
+  - id: search-suggestion
+    task: Type "1040" in the header search and open the first suggestion (About Form 1040).
+    page: /
+    controls: >
+      input#omni[role=combobox] with suggestions a.quick-search-result[role=option][tabindex=-1]
+      inside div#listbox[role=listbox]. ArrowDown/ArrowUp on the input set aria-activedescendant
+      and aria-selected, and Enter clicks the active option.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x4 to input#omni, type 1040, ArrowDown, Enter"
+    evidence: >
+      MOUSE: clicked #omni, typed "1040", then clicked the first suggestion
+      (href=/forms-pubs/about-form-1040). The page loaded with status 200 and the h1 "About Form
+      1040, U.S. Individual Income Tax Return". KEYBOARD: Tab x4 put focus on input#omni. Typing
+      "1040" opened the listbox. ArrowDown set aria-activedescendant=quick-search-option-21181
+      (aria-selected on /forms-pubs/about-form-1040) while focus stayed on the input. Enter
+      navigated to https://www.irs.gov/forms-pubs/about-form-1040 with the same h1.
+    judgement: ""
+    notes: >
+      Suggestion options have tabindex=-1, so Tab does not reach them. Arrow keys are the intended
+      combobox route, and they work.
+  - id: main-nav-megamenu
+    task: Open the "File" mega-menu in the main navigation and follow its "How to file" link.
+    page: /
+    controls: >
+      a#accessible-megamenu-nav-item-0[href=/filing][role=application][aria-controls=accessible-megamenu-file-submenu][aria-expanded]
+      with aria-label "File menu has additional options. Use the spacebar to open the File sub
+      menu or enter to navigate to the File page."; ul#accessible-megamenu-file-submenu[role=region].
+      Mouseenter/mouseleave on li.dropdown opens and closes it. Target link:
+      a#accessible-megamenu-file-submenu-10[href=/filing/individuals/how-to-file].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x6 to File, Space opens, Tab x8 to 'How to file', Enter"
+    evidence: >
+      MOUSE: hovering "File" set aria-expanded=true and made the submenu visible. Clicking "How to
+      file" loaded /filing/individuals/how-to-file (200, title "File your tax return"). Moving the
+      pointer away closed the menu. KEYBOARD: Tab x6 put focus on "File" (submenu still closed).
+      Space set aria-expanded=true, showed the submenu and kept the URL at /. Tab x8 reached "How to
+      file" while the submenu stayed visible, and Enter loaded /filing/individuals/how-to-file
+      (200). On a separate fresh page: Space opened the menu, Tab moved into it ("Individuals"), and
+      Escape closed it (aria-expanded=false) and returned focus to "File".
+    judgement: ""
+    notes: >
+      The other top-level menus (Pay, Refunds, Credits & Deductions, Forms, Report Fraud) use the
+      same accessible-megamenu component and were not tested separately.
+  - id: sign-in-menu
+    task: Open the "Sign in" dropdown in the header to reveal the sign-in options (Individual, Business, Tax Pro, Create account).
+    page: /
+    controls: >
+      span.dropdown-toggle.nav-link[role=button][data-bs-toggle=dropdown][data-bs-auto-close=outside]
+      in #block-pup-irs-barrio-informationmenu-2. tabindex=0 is added by site JS, which adds no
+      Enter/Space handler on desktop. ul.dropdown-menu holds links to sa.www4.irs.gov/ola, /bola,
+      /taxpro (out of scope) and /your-account. Bootstrap 5 Dropdown provides ArrowUp/ArrowDown to
+      open and Escape to close.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x5 to 'Sign in', ArrowDown (Enter and Space do not open it)"
+    evidence: >
+      MOUSE: clicking "Sign in" added .show to the menu (visible, aria-expanded=true) with 4 links.
+      Clicking outside closed it. KEYBOARD: Tab x5 put focus on span "Sign in". Enter did nothing
+      (menu not shown). ArrowDown opened the menu (menu_show=true, visible, aria-expanded=true).
+      Tab x4 then moved through Individual, Business, Tax Pro and Create account, and Escape closed
+      the menu with focus back on "Sign in". ArrowUp also opens it. On a separate fresh page, Space
+      on the span did not open the menu: it scrolled the page (scrollY 0 -> 820), and focus fell to
+      BODY because the sticky header re-renders.
+    judgement: >
+      Counted as passable because the arrow keys (the standard menu-button keys, and the Bootstrap
+      behaviour) open it on the same control. A keyboard user who tries only Enter/Space on this
+      span[role=button] gets no response, and Space even loses focus. This is a real usability
+      defect, but not a hard block. The menu links themselves lead out of scope and were not
+      followed.
+    notes: >
+      The element is a span with role=button, not a button, so it has no native Enter/Space
+      activation.
+  - id: language-switcher
+    task: Open the language switcher ("English") and switch the site to Español.
+    page: /
+    controls: >
+      button#languageSwitcher.dropdown-toggle[aria-expanded] (Bootstrap dropdown, data-bs-toggle
+      set by JS) followed by ul.dropdown-menu with a.language-link[hreflang=es][href=/es] and the
+      other languages.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x15 to 'English', Enter, Tab x1 to 'Español', Enter"
+    evidence: >
+      MOUSE: clicking "English" opened the menu (aria-expanded=true, visible). Clicking "Español"
+      loaded https://www.irs.gov/es (200, html lang=es). KEYBOARD: Tab x15 put focus on
+      button#languageSwitcher. Enter opened the menu (aria-expanded=true). Tab x1 reached
+      a.language-link "Español", and Enter loaded /es (lang=es).
+    judgement: ""
+    notes: ""
+  - id: gov-banner-toggle
+    task: Expand and collapse the "Here's how you know" official-website banner.
+    page: /
+    controls: >
+      button.usa-banner__button[aria-expanded][aria-controls=gov-info] toggling div#gov-info.hidden
+      (jQuery click handler).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x2, Enter to expand, Space to collapse"
+    evidence: >
+      MOUSE: the first click set aria-expanded=true and showed #gov-info. The second click set it
+      to false and hid #gov-info. KEYBOARD: Tab x2 put focus on the button. Enter expanded it
+      (#gov-info visible) and Space collapsed it, with focus staying on the button.
+    judgement: ""
+    notes: ""
+  - id: dismiss-promo-banner
+    task: Dismiss the "Trump Accounts" promotional banner below the navigation.
+    page: /
+    controls: >
+      button.trump-accounts-close (accessible name "Dismiss banner") inside the promo strip that
+      links to trumpaccounts.gov (out of scope, not followed).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x17 to 'Dismiss banner', Enter"
+    evidence: >
+      MOUSE: clicking "Dismiss banner" hid the promo (its trumpaccounts.gov link was no longer
+      visible). KEYBOARD: Tab x17 put focus on button "Dismiss banner", and Enter hid the promo in
+      the same way.
+    judgement: ""
+    notes: >
+      After keyboard dismissal, focus fell to BODY (the focused button was removed or hidden). The
+      next Tab went on to "Create account", so the user is not stranded, but the focus position is
+      lost.
+  - id: audience-tabs
+    task: Switch the "help by audience" tab set from Individuals to Businesses.
+    page: /
+    controls: >
+      button[role=tab]#individuals-tab, #businesses-tab, #tax-professionals-tab,
+      #tax-exempt-organizations-tab, #government-entities-tab (aria-controls=*-pane, aria-selected)
+      controlling div[role=tabpanel] panes. All tabs are in the Tab order. The arrow keys move
+      focus without activating (manual activation).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x27 to Individuals, ArrowRight (focus to Businesses), Enter"
+    evidence: >
+      MOUSE: clicking "Businesses" set businesses-tab aria-selected=true, showed businesses-pane and
+      hid individuals-pane. KEYBOARD: Tab x27 put focus on "Individuals". ArrowRight moved focus to
+      "Businesses" without selecting it, and Enter selected it (businesses-pane visible, the others
+      hidden). On a separate fresh page, Tab x29 reached "Tax professionals" and Space selected it
+      (tax-professionals-pane visible).
+    judgement: ""
+    notes: >
+      This is manual-activation tabs: arrow keys move focus only, and Enter/Space activate. The
+      inactive tabs are also reachable with Tab.
+  - id: accordion-expand-collapse
+    task: Expand and then collapse the "Amended return" accordion item in the Individuals panel.
+    page: /
+    controls: >
+      h3.accordion-heading[aria-controls=panel_*] > button.accordion-trigger[aria-expanded]
+      ("Amended return"); its next sibling div.accordion-panel starts with hidden="until-found" and
+      .visually-hidden.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x34 to 'Amended return', Enter / Space toggle"
+    evidence: >
+      MOUSE: the first click set aria-expanded=true, removed hidden from the panel (height 75,
+      showing "File an amended return ..."). The second click set aria-expanded=false and
+      hidden=until-found (height 1). KEYBOARD: Tab x34 put focus on the "Amended return" button.
+      Enter expanded it (height 75), Space collapsed it, and Space again expanded it. The next Tab
+      reached the link "File an amended return" inside the open panel.
+    judgement: ""
+    notes: >
+      The panel ids (panel_520baa3fe3 and others) are duplicated across the five tab panes. This
+      matters for ARIA references but not for operation.
+  - id: news-carousel
+    task: Move the homepage news carousel forward and back, and jump to slide 3 with its dot.
+    page: /
+    controls: >
+      div#pup-homepage-news.slick-slider[role=region] with button.slick-prev "Previous",
+      button.slick-next "Next" and .slick-dots li > button ("Go to slide N : ..."). Off-screen
+      slides have tabindex=-1.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x46 to Next (Enter/Space), Shift+Tab x5 to Previous (Enter), Tab x8 to 'Go to slide 3' (Enter)"
+    evidence: >
+      MOUSE: Next moved slick-current from 0 to 1 (dot 2), Previous moved it from 1 to 0, and dot 3
+      moved it to 2. KEYBOARD: Tab x46 put focus on Next. Enter moved current from 0 to 1 and Space
+      from 1 to 2. Shift+Tab x5 reached Previous, and Enter moved current from 2 to 1. Tab x8
+      reached "Go to slide 3 : Volunteers needed", and Enter moved current to 2 (dot 3). Focus
+      stayed on each control.
+    judgement: ""
+    notes: >
+      The carousel does not auto-advance in the observed runs. Only the visible slides are in the
+      Tab order.

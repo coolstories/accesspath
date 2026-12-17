@@ -1,0 +1,29 @@
+{
+ "title": "Bad Audio/Video Example with autoplay and loop",
+ "url": "https://pauljadam.com/demos/badav.html",
+ "scripts": [],
+ "elements": [
+  {
+   "tag": "VIDEO",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Good Audio/Video Example without autoplay or loop",
+   "onclick": null,
+   "visible": true
+  }
+ ],
+ "aborted": [],
+ "navs": []
+}

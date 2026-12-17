@@ -1,0 +1,1389 @@
+{
+ "id": "20261205-204200-abc123",
+ "start_url": "http://127.0.0.1:8786/sites/portal-library/home",
+ "status": "finished",
+ "phase": "done",
+ "error": null,
+ "created_at": 1796532100,
+ "finished_at": 1796532142,
+ "options": {},
+ "result": {
+  "id": "20261205-204154-091b47",
+  "start_url": "http://127.0.0.1:8786/sites/portal-library/home",
+  "phase": "done",
+  "options": {
+   "max_states": 18,
+   "max_depth": 3,
+   "max_actions_per_state": 10,
+   "max_workflows": 8,
+   "investigate": true,
+   "repeat_confirm": true,
+   "alternatives": true,
+   "repair": true,
+   "screenshots": "failures",
+   "crawl_time_budget_s": 180.0
+  },
+  "timings": {
+   "crawl": 1796532114.920649,
+   "discover": 1796532129.7497,
+   "test": 1796532131.49507,
+   "alternatives": 1796532141.557767,
+   "impact": 1796532145.395833,
+   "repair": 1796532145.3959522,
+   "done": 1796532157.0036302
+  },
+  "graph": {
+   "start_url": "http://127.0.0.1:8811/sites/portal-library/home",
+   "states": [
+    {
+     "id": "S0",
+     "url": "http://127.0.0.1:8811/sites/portal-library/home",
+     "path": "/sites/portal-library/home",
+     "title": "Library services (synthetic test site)",
+     "depth": 0,
+     "parent": null,
+     "reveal_fp": null,
+     "reveal_label": null,
+     "observation": "STATE S0: \"Library services (synthetic test site)\" /sites/portal-library/home\nHEADINGS: h1 Library services | h2 Study rooms | h2 Staff-assisted room requests | h2 Library cards\nFORMS: 0\nCONTROLS:\n[1] link \"Home\" -> /sites/portal-library/home\n[2] link \"Hours\" -> /sites/portal-library/hours\n[3] link \"Reserve a study room\" -> /sites/ctrl-span-checkbox-library/broken\n[4] link \"Request a room from staff\" -> /sites/portal-library/room-request\n[5] link \"Renew your library card\" -> /sites/modal-cookie-banner-div-accept/broken\nTEXT: Cedar Public Library HomeHours Library services Reserve rooms and ren",
+     "controls": [
+      {
+       "fp": "body > header > nav > a:nth-of-type(1)",
+       "role": "link",
+       "label": "Home",
+       "href": "http://127.0.0.1:8811/sites/portal-library/home",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(2)",
+       "role": "link",
+       "label": "Hours",
+       "href": "http://127.0.0.1:8811/sites/portal-library/hours",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > main > section:nth-of-type(1) > p:nth-of-type(2) > a",
+       "role": "link",
+       "label": "Reserve a study room",
+       "href": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > main > section:nth-of-type(2) > p:nth-of-type(2) > a",
+       "role": "link",
+       "label": "Request a room from staff",
+       "href": "http://127.0.0.1:8811/sites/portal-library/room-request",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > main > section:nth-of-type(3) > p:nth-of-type(2) > a",
+       "role": "link",
+       "label": "Renew your library card",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken",
+       "keyboard_reachable": true
+      }
+     ],
+     "headings": [
+      "h1 Library services",
+      "h2 Study rooms",
+      "h2 Staff-assisted room requests",
+      "h2 Library cards"
+     ],
+     "forms": 0,
+     "dialogs": 0,
+     "tab_stops": 5,
+     "tab_outcome": "cycle",
+     "keyboard_reached": true,
+     "pointer_reached": true
+    },
+    {
+     "id": "S1",
+     "url": "http://127.0.0.1:8811/sites/portal-library/hours",
+     "path": "/sites/portal-library/hours",
+     "title": "Opening hours (synthetic test site)",
+     "depth": 1,
+     "parent": "S0",
+     "reveal_fp": null,
+     "reveal_label": null,
+     "observation": "STATE S1: \"Opening hours (synthetic test site)\" /sites/portal-library/hours\nHEADINGS: h1 Opening hours\nFORMS: 0\nCONTROLS:\n[1] link \"Home\" -> /sites/portal-library/home\n[2] link \"Hours\" -> /sites/portal-library/hours\nTEXT: Cedar Public Library HomeHours Opening hours Monday to Saturday, 9 AM to 8 PM. This is a fictional library. This is a synthetic test site for accessibility research. No real services are offered.",
+     "controls": [
+      {
+       "fp": "body > header > nav > a:nth-of-type(1)",
+       "role": "link",
+       "label": "Home",
+       "href": "http://127.0.0.1:8811/sites/portal-library/home",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(2)",
+       "role": "link",
+       "label": "Hours",
+       "href": "http://127.0.0.1:8811/sites/portal-library/hours",
+       "keyboard_reachable": true
+      }
+     ],
+     "headings": [
+      "h1 Opening hours"
+     ],
+     "forms": 0,
+     "dialogs": 0,
+     "tab_stops": 2,
+     "tab_outcome": "cycle",
+     "keyboard_reached": true,
+     "pointer_reached": true
+    },
+    {
+     "id": "S2",
+     "url": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken",
+     "path": "/sites/ctrl-span-checkbox-library/broken",
+     "title": "Study room reservation (synthetic test site)",
+     "depth": 1,
+     "parent": "S0",
+     "reveal_fp": null,
+     "reveal_label": null,
+     "observation": "STATE S2: \"Study room reservation (synthetic test site)\" /sites/ctrl-span-checkbox-library/broken\nHEADINGS: h1 Reserve a study room\nFORMS: 1\nCONTROLS:\n[1] link \"Catalog\" -> /sites/ctrl-span-checkbox-library/broken\n[2] link \"Events\" -> /sites/ctrl-span-checkbox-library/broken\n[3] link \"My account\" -> /sites/ctrl-span-checkbox-library/broken\n[4] link \"Locations\" -> /sites/ctrl-span-checkbox-library/broken\n[5] label \"Name on reservation\"\n[6] textbox \"Name on reservation\"\n[7] label \"Room\"\n[8] combobox \"Room\" options=Select a room/Room A (4 people)/Room B (8 people)/Quiet pod\n[9] checkbox \"\u2610 I agre",
+     "controls": [
+      {
+       "fp": "body > header > nav > a:nth-of-type(1)",
+       "role": "link",
+       "label": "Catalog",
+       "href": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken#catalog",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(2)",
+       "role": "link",
+       "label": "Events",
+       "href": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken#events",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(3)",
+       "role": "link",
+       "label": "My account",
+       "href": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken#my-account",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(4)",
+       "role": "link",
+       "label": "Locations",
+       "href": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken#locations",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "#room > div:nth-of-type(1) > label",
+       "role": "label",
+       "label": "Name on reservation",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#rname",
+       "role": "textbox",
+       "label": "Name on reservation",
+       "href": null,
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "#room > div:nth-of-type(2) > label",
+       "role": "label",
+       "label": "Room",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#roomsel",
+       "role": "combobox",
+       "label": "Room",
+       "href": null,
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "#agree",
+       "role": "checkbox",
+       "label": "\u2610 I agree to the room use rules",
+       "href": null,
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "#room > button",
+       "role": "button",
+       "label": "Reserve room",
+       "href": null,
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > footer > a:nth-of-type(1)",
+       "role": "link",
+       "label": "Privacy",
+       "href": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken#privacy",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > footer > a:nth-of-type(2)",
+       "role": "link",
+       "label": "Accessibility statement",
+       "href": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken#accessibility",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > footer > a:nth-of-type(3)",
+       "role": "link",
+       "label": "Help",
+       "href": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken#help",
+       "keyboard_reachable": true
+      }
+     ],
+     "headings": [
+      "h1 Reserve a study room"
+     ],
+     "forms": 1,
+     "dialogs": 0,
+     "tab_stops": 11,
+     "tab_outcome": "cycle",
+     "keyboard_reached": true,
+     "pointer_reached": true
+    },
+    {
+     "id": "S3",
+     "url": "http://127.0.0.1:8811/sites/portal-library/room-request",
+     "path": "/sites/portal-library/room-request",
+     "title": "Staff-assisted room request (synthetic test site)",
+     "depth": 1,
+     "parent": "S0",
+     "reveal_fp": null,
+     "reveal_label": null,
+     "observation": "STATE S3: \"Staff-assisted room request (synthetic test site)\" /sites/portal-library/room-request\nHEADINGS: h1 Request a room from staff\nFORMS: 1\nCONTROLS:\n[1] link \"Home\" -> /sites/portal-library/home\n[2] link \"Hours\" -> /sites/portal-library/hours\n[3] label \"Name on reservation\"\n[4] textbox \"Name on reservation\"\n[5] label \"Room\"\n[6] combobox \"Room\" options=Choose\u2026/Room A (4 people) - $2.00 fee\n[7] checkbox \"I agree to the room use rules\" type=checkbox checked=false\n[8] label \"I agree to the room use rules\"\n[9] button \"Send room request\" submits-form\nTEXT: Cedar Public Library HomeHours Reques",
+     "controls": [
+      {
+       "fp": "body > header > nav > a:nth-of-type(1)",
+       "role": "link",
+       "label": "Home",
+       "href": "http://127.0.0.1:8811/sites/portal-library/home",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(2)",
+       "role": "link",
+       "label": "Hours",
+       "href": "http://127.0.0.1:8811/sites/portal-library/hours",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "#rr > div:nth-of-type(1) > label",
+       "role": "label",
+       "label": "Name on reservation",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#rname",
+       "role": "textbox",
+       "label": "Name on reservation",
+       "href": null,
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "#rr > div:nth-of-type(2) > label",
+       "role": "label",
+       "label": "Room",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#rroom",
+       "role": "combobox",
+       "label": "Room",
+       "href": null,
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "#ragree",
+       "role": "checkbox",
+       "label": "I agree to the room use rules",
+       "href": null,
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "#rr > div:nth-of-type(3) > label",
+       "role": "label",
+       "label": "I agree to the room use rules",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#rr > button",
+       "role": "button",
+       "label": "Send room request",
+       "href": null,
+       "keyboard_reachable": true
+      }
+     ],
+     "headings": [
+      "h1 Request a room from staff"
+     ],
+     "forms": 1,
+     "dialogs": 0,
+     "tab_stops": 6,
+     "tab_outcome": "cycle",
+     "keyboard_reached": true,
+     "pointer_reached": true
+    },
+    {
+     "id": "S4",
+     "url": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken",
+     "path": "/sites/modal-cookie-banner-div-accept/broken",
+     "title": "Library card renewal (synthetic test site)",
+     "depth": 1,
+     "parent": "S0",
+     "reveal_fp": null,
+     "reveal_label": null,
+     "observation": "STATE S4: \"Library card renewal (synthetic test site)\" /sites/modal-cookie-banner-div-accept/broken\nHEADINGS: h1 Renew your library card | h2 We use cookies\nOPEN DIALOG \"We use cookies\" controls: Learn more about cookies, Accept all\nOPEN DIALOG \"We use cookies This library site uses cookies to remember yo\" controls: Learn more about cookies, Accept all\nFORMS: 1\nCONTROLS:\n[1] link \"Catalog\" -> /sites/modal-cookie-banner-div-accept/broken\n[2] link \"Events\" -> /sites/modal-cookie-banner-div-accept/broken\n[3] link \"My account\" -> /sites/modal-cookie-banner-div-accept/broken\n[4] link \"Locations\" ->",
+     "controls": [
+      {
+       "fp": "body > header > nav > a:nth-of-type(1)",
+       "role": "link",
+       "label": "Catalog",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#catalog",
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(2)",
+       "role": "link",
+       "label": "Events",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#events",
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(3)",
+       "role": "link",
+       "label": "My account",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#my-account",
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(4)",
+       "role": "link",
+       "label": "Locations",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#locations",
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#renew > div:nth-of-type(1) > label",
+       "role": "label",
+       "label": "Library card number",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#card",
+       "role": "textbox",
+       "label": "Library card number",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#renew > div:nth-of-type(2) > label",
+       "role": "label",
+       "label": "Last name",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#lname",
+       "role": "textbox",
+       "label": "Last name",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#renew > button",
+       "role": "button",
+       "label": "Renew card",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#learn",
+       "role": "link",
+       "label": "Learn more about cookies",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#cookie-policy",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "#accept",
+       "role": "div",
+       "label": "Accept all",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "body > footer > a:nth-of-type(1)",
+       "role": "link",
+       "label": "Privacy",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#privacy",
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "body > footer > a:nth-of-type(2)",
+       "role": "link",
+       "label": "Accessibility statement",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#accessibility",
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "body > footer > a:nth-of-type(3)",
+       "role": "link",
+       "label": "Help",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#help",
+       "keyboard_reachable": false
+      }
+     ],
+     "headings": [
+      "h1 Renew your library card",
+      "h2 We use cookies"
+     ],
+     "forms": 1,
+     "dialogs": 2,
+     "tab_stops": 1,
+     "tab_outcome": "cycle",
+     "keyboard_reached": true,
+     "pointer_reached": true
+    },
+    {
+     "id": "S5",
+     "url": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken",
+     "path": "/sites/modal-cookie-banner-div-accept/broken",
+     "title": "Library card renewal (synthetic test site)",
+     "depth": 1,
+     "parent": "S4",
+     "reveal_fp": "#accept",
+     "reveal_label": "Accept all",
+     "observation": "STATE S5: \"Library card renewal (synthetic test site)\" /sites/modal-cookie-banner-div-accept/broken\nHEADINGS: h1 Renew your library card\nFORMS: 1\nCONTROLS:\n[1] link \"Catalog\" -> /sites/modal-cookie-banner-div-accept/broken\n[2] link \"Events\" -> /sites/modal-cookie-banner-div-accept/broken\n[3] link \"My account\" -> /sites/modal-cookie-banner-div-accept/broken\n[4] link \"Locations\" -> /sites/modal-cookie-banner-div-accept/broken\n[5] label \"Library card number\"\n[6] textbox \"Library card number\"\n[7] label \"Last name\"\n[8] textbox \"Last name\"\n[9] button \"Renew card\" submits-form\n[10] link \"Privacy\" -> ",
+     "controls": [
+      {
+       "fp": "body > header > nav > a:nth-of-type(1)",
+       "role": "link",
+       "label": "Catalog",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#catalog",
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(2)",
+       "role": "link",
+       "label": "Events",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#events",
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(3)",
+       "role": "link",
+       "label": "My account",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#my-account",
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "body > header > nav > a:nth-of-type(4)",
+       "role": "link",
+       "label": "Locations",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#locations",
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#renew > div:nth-of-type(1) > label",
+       "role": "label",
+       "label": "Library card number",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#card",
+       "role": "textbox",
+       "label": "Library card number",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#renew > div:nth-of-type(2) > label",
+       "role": "label",
+       "label": "Last name",
+       "href": null,
+       "keyboard_reachable": false
+      },
+      {
+       "fp": "#lname",
+       "role": "textbox",
+       "label": "Last name",
+       "href": null,
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "#renew > button",
+       "role": "button",
+       "label": "Renew card",
+       "href": null,
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > footer > a:nth-of-type(1)",
+       "role": "link",
+       "label": "Privacy",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#privacy",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > footer > a:nth-of-type(2)",
+       "role": "link",
+       "label": "Accessibility statement",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#accessibility",
+       "keyboard_reachable": true
+      },
+      {
+       "fp": "body > footer > a:nth-of-type(3)",
+       "role": "link",
+       "label": "Help",
+       "href": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken#help",
+       "keyboard_reachable": true
+      }
+     ],
+     "headings": [
+      "h1 Renew your library card"
+     ],
+     "forms": 1,
+     "dialogs": 0,
+     "tab_stops": 5,
+     "tab_outcome": "cycle",
+     "keyboard_reached": false,
+     "pointer_reached": true
+    }
+   ],
+   "edges": [
+    {
+     "id": "E3",
+     "source": "S0",
+     "target": "S1",
+     "target_url": "http://127.0.0.1:8811/sites/portal-library/hours",
+     "kind": "navigate",
+     "control_fp": "body > header > nav > a:nth-of-type(2)",
+     "label": "Hours",
+     "role": "link",
+     "pointer_ok": true,
+     "keyboard_reachable": true,
+     "keyboard_ok": true,
+     "note": "reached with 2 Tab press(es)"
+    },
+    {
+     "id": "E2",
+     "source": "S0",
+     "target": "S2",
+     "target_url": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken",
+     "kind": "navigate",
+     "control_fp": "body > main > section:nth-of-type(1) > p:nth-of-type(2) > a",
+     "label": "Reserve a study room",
+     "role": "link",
+     "pointer_ok": true,
+     "keyboard_reachable": true,
+     "keyboard_ok": true,
+     "note": "reached with 3 Tab press(es)"
+    },
+    {
+     "id": "E4",
+     "source": "S0",
+     "target": "S3",
+     "target_url": "http://127.0.0.1:8811/sites/portal-library/room-request",
+     "kind": "navigate",
+     "control_fp": "body > main > section:nth-of-type(2) > p:nth-of-type(2) > a",
+     "label": "Request a room from staff",
+     "role": "link",
+     "pointer_ok": true,
+     "keyboard_reachable": true,
+     "keyboard_ok": true,
+     "note": "reached with 4 Tab press(es)"
+    },
+    {
+     "id": "E1",
+     "source": "S0",
+     "target": "S4",
+     "target_url": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken",
+     "kind": "navigate",
+     "control_fp": "body > main > section:nth-of-type(3) > p:nth-of-type(2) > a",
+     "label": "Renew your library card",
+     "role": "link",
+     "pointer_ok": true,
+     "keyboard_reachable": true,
+     "keyboard_ok": true,
+     "note": "reached with 5 Tab press(es)"
+    },
+    {
+     "id": "E5",
+     "source": "S1",
+     "target": "S0",
+     "target_url": "http://127.0.0.1:8811/sites/portal-library/home",
+     "kind": "navigate",
+     "control_fp": "body > header > nav > a:nth-of-type(1)",
+     "label": "Home",
+     "role": "link",
+     "pointer_ok": true,
+     "keyboard_reachable": true,
+     "keyboard_ok": true,
+     "note": "reached with 1 Tab press(es)"
+    },
+    {
+     "id": "E7",
+     "source": "S3",
+     "target": "S0",
+     "target_url": "http://127.0.0.1:8811/sites/portal-library/home",
+     "kind": "navigate",
+     "control_fp": "body > header > nav > a:nth-of-type(1)",
+     "label": "Home",
+     "role": "link",
+     "pointer_ok": true,
+     "keyboard_reachable": true,
+     "keyboard_ok": true,
+     "note": "reached with 1 Tab press(es)"
+    },
+    {
+     "id": "E6",
+     "source": "S3",
+     "target": "S1",
+     "target_url": "http://127.0.0.1:8811/sites/portal-library/hours",
+     "kind": "navigate",
+     "control_fp": "body > header > nav > a:nth-of-type(2)",
+     "label": "Hours",
+     "role": "link",
+     "pointer_ok": true,
+     "keyboard_reachable": true,
+     "keyboard_ok": true,
+     "note": "reached with 2 Tab press(es)"
+    },
+    {
+     "id": "E8",
+     "source": "S4",
+     "target": "S5",
+     "target_url": null,
+     "kind": "reveal",
+     "control_fp": "#accept",
+     "label": "Accept all",
+     "role": "div",
+     "pointer_ok": true,
+     "keyboard_reachable": false,
+     "keyboard_ok": false,
+     "note": "control never received focus with Tab"
+    }
+   ],
+   "workflows": [
+    {
+     "id": "4154091b47-w1-reserve-a-study-room",
+     "name": "Reserve a study room",
+     "state": "S2",
+     "verdict": "barrier_confirmed",
+     "run_id": "20261205-204211-a7a948"
+    },
+    {
+     "id": "4154091b47-w2-staff-assisted-room-request",
+     "name": "Staff-assisted room request",
+     "state": "S3",
+     "verdict": "no_barrier",
+     "run_id": "20261205-204215-f42c2a"
+    },
+    {
+     "id": "4154091b47-w3-renew-library-card",
+     "name": "Renew library card",
+     "state": "S4",
+     "verdict": "barrier_confirmed",
+     "run_id": "20261205-204217-c3ef18"
+    }
+   ],
+   "limits": {
+    "max_states": 18,
+    "max_depth": 3,
+    "max_actions_per_state": 10,
+    "concurrency": 4,
+    "time_budget_s": 180.0,
+    "tab_limit": 60
+   },
+   "truncated": false,
+   "stats": {
+    "states": 6,
+    "pages": 5,
+    "edges": 8,
+    "pointer_reachable_states": 6,
+    "keyboard_reachable_states": 5,
+    "keyboard_unreachable_states": [
+     "S5"
+    ],
+    "edges_keyboard_ok": 7,
+    "edges_keyboard_failed": 1,
+    "tab_stops_total": 30,
+    "crawl_s": 14.83
+   }
+  },
+  "rejected_proposals": [],
+  "workflows_discovered": [
+   {
+    "id": "4154091b47-w1-reserve-a-study-room",
+    "name": "Reserve a study room",
+    "goal": "Book a study room by entering a name, choosing a room, and agreeing to the rules",
+    "state": "S2",
+    "start_url": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken",
+    "steps": [
+     {
+      "action": "fill",
+      "target": "Name on reservation",
+      "value": "Jordan Ellery",
+      "milestone": null
+     },
+     {
+      "action": "select",
+      "target": "Room",
+      "value": "Room A (4 people)",
+      "milestone": null
+     },
+     {
+      "action": "check",
+      "target": "\u2610 I agree to the room use rules",
+      "value": null,
+      "milestone": null
+     },
+     {
+      "action": "activate",
+      "target": "Reserve room",
+      "value": null,
+      "milestone": null
+     }
+    ],
+    "notes": []
+   },
+   {
+    "id": "4154091b47-w2-staff-assisted-room-request",
+    "name": "Staff-assisted room request",
+    "goal": "Submit a request to book Room A with the required name and agreement",
+    "state": "S3",
+    "start_url": "http://127.0.0.1:8811/sites/portal-library/room-request",
+    "steps": [
+     {
+      "action": "fill",
+      "target": "Name on reservation",
+      "value": "Jordan Ellery",
+      "milestone": null
+     },
+     {
+      "action": "select",
+      "target": "Room",
+      "value": "Room A (4 people) - $2.00 fee",
+      "milestone": null
+     },
+     {
+      "action": "check",
+      "target": "I agree to the room use rules",
+      "value": null,
+      "milestone": null
+     },
+     {
+      "action": "activate",
+      "target": "Send room request",
+      "value": null,
+      "milestone": null
+     }
+    ],
+    "notes": []
+   },
+   {
+    "id": "4154091b47-w3-renew-library-card",
+    "name": "Renew library card",
+    "goal": "Renew a library card by submitting card number and last name",
+    "state": "S4",
+    "start_url": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken",
+    "steps": [
+     {
+      "action": "activate",
+      "target": "Accept all",
+      "value": null,
+      "milestone": null
+     },
+     {
+      "action": "fill",
+      "target": "Library card number",
+      "value": "12345678901234",
+      "milestone": null
+     },
+     {
+      "action": "fill",
+      "target": "Last name",
+      "value": "Testerson",
+      "milestone": null
+     },
+     {
+      "action": "activate",
+      "target": "Renew card",
+      "value": null,
+      "milestone": null
+     }
+    ],
+    "notes": []
+   }
+  ],
+  "impact": {
+   "workflows_discovered": 3,
+   "workflows_completed_standard": 3,
+   "workflows_completed_keyboard": 1,
+   "barriers_confirmed": 2,
+   "lost_workflows": [
+    {
+     "workflow": "Renew library card",
+     "workflow_id": "4154091b47-w3-renew-library-card"
+    }
+   ],
+   "degraded_workflows": [],
+   "available_via_alternative": [
+    {
+     "workflow": "Reserve a study room",
+     "workflow_id": "4154091b47-w1-reserve-a-study-room",
+     "alternative": "Staff-assisted room request",
+     "extra_cost_usd": 2.0,
+     "effort_ratio": 2.0
+    }
+   ],
+   "unavailable_choices": [],
+   "unavailable_choice_count": 0,
+   "additional_cost_usd": 2.0,
+   "keyboard_unreachable_states": [
+    {
+     "id": "S5",
+     "title": "Library card renewal (synthetic test site)",
+     "path": "/sites/modal-cookie-banner-div-accept/broken"
+    }
+   ],
+   "mean_keyboard_effort_ratio": 1.38,
+   "cost_note": "additional cost is a heuristic: dollar amounts stated only on the alternative route"
+  },
+  "workflows": [
+   {
+    "workflow": {
+     "id": "4154091b47-w1-reserve-a-study-room",
+     "name": "Reserve a study room",
+     "goal": "Book a study room by entering a name, choosing a room, and agreeing to the rules",
+     "state": "S2",
+     "start_url": "http://127.0.0.1:8811/sites/ctrl-span-checkbox-library/broken",
+     "steps": [
+      {
+       "action": "fill",
+       "target": "Name on reservation",
+       "value": "Jordan Ellery",
+       "milestone": null
+      },
+      {
+       "action": "select",
+       "target": "Room",
+       "value": "Room A (4 people)",
+       "milestone": null
+      },
+      {
+       "action": "check",
+       "target": "\u2610 I agree to the room use rules",
+       "value": null,
+       "milestone": null
+      },
+      {
+       "action": "activate",
+       "target": "Reserve room",
+       "value": null,
+       "milestone": null
+      }
+     ],
+     "notes": []
+    },
+    "original_workflow": null,
+    "run_id": "20261205-204211-a7a948",
+    "attempts": [
+     {
+      "run_id": "20261205-204211-a7a948",
+      "kind": "initial",
+      "verdict": "barrier_confirmed",
+      "reason": "Control does not respond to keyboard activation at milestone 'check '\u2610 I agree to the room use rules'' \u2014 keys had no effect; evaluator: element has pointer listeners only (click)"
+     },
+     {
+      "run_id": "20261205-204213-80704c",
+      "kind": "repeat",
+      "verdict": "barrier_confirmed",
+      "reason": "Control does not respond to keyboard activation at milestone 'check '\u2610 I agree to the room use rules'' \u2014 keys had no effect; evaluator: element has pointer listeners only (click)"
+     }
+    ],
+    "verdict": "barrier_confirmed",
+    "verdict_reason": "Control does not respond to keyboard activation at milestone 'check '\u2610 I agree to the room use rules'' \u2014 keys had no effect; evaluator: element has pointer listeners only (click)",
+    "confirmed": true,
+    "investigation": null,
+    "standard_completed": true,
+    "keyboard_completed": false,
+    "failed_step": 2,
+    "findings": [
+     {
+      "id": "F-3-no_effect",
+      "kind": "no_effect",
+      "title": "Control does not respond to keyboard activation",
+      "blocking": true,
+      "severity": "critical",
+      "element": "#agree",
+      "wcag": [
+       "2.1.1"
+      ]
+     }
+    ],
+    "metrics": {
+     "standard_actions": 8,
+     "keyboard_actions": 15,
+     "keyboard_key_presses": 13,
+     "effort_ratio": null
+    },
+    "alternative_search": {
+     "candidates": [
+      "4154091b47-w2-staff-assisted-room-request"
+     ],
+     "rationale": "Both workflows aim to book a study room by providing a name and agreeing to the rules, with the second offering an alternative staff-assisted path to the same goal.",
+     "match": "4154091b47-w2-staff-assisted-room-request"
+    },
+    "alternative": {
+     "run_id": "20261205-204222-f7b2e9",
+     "keyboard_completed": true,
+     "route": [
+      {
+       "edge": "E4",
+       "label": "Request a room from staff",
+       "from": "S0",
+       "to": "S3",
+       "key_presses": 5
+      }
+     ],
+     "outcome": {
+      "preserved": [
+       "Jordan Ellery",
+       "Room A (4 people)"
+      ],
+      "lost": [],
+      "added": [],
+      "outcome_preserved": true,
+      "original_fields": {
+       "name": "Jordan Ellery",
+       "room": "Room A (4 people)",
+       "agreed": "true"
+      },
+      "alternative_fields": {
+       "name": "Jordan Ellery",
+       "room": "Room A (4 people) - $2.00 fee",
+       "agreed": "true"
+      }
+     },
+     "extra_cost_usd": 2.0,
+     "cost_evidence": [
+      "$2.00"
+     ],
+     "keyboard_actions": 16,
+     "route_key_presses": 5,
+     "standard_actions_on_blocked": 8,
+     "effort_ratio": 2.0,
+     "workflow_id": "4154091b47-w2-staff-assisted-room-request",
+     "workflow_name": "Staff-assisted room request",
+     "start_url": "http://127.0.0.1:8811/sites/portal-library/room-request"
+    },
+    "repair": {
+     "attempts": [
+      {
+       "attempt": 1,
+       "rationale": "The custom checkbox span only responds to mouse clicks, so giving it checkbox semantics with Space/Enter toggling makes it keyboard operable.",
+       "source_patch": "Add keydown handling to the #agree span so Space/Enter toggles aria-checked and updates the \u2610/\u2611 glyph, or replace it with a native <input type=checkbox> plus a label.",
+       "spec": {
+        "transform": "make_checkbox",
+        "selector": "#agree",
+        "params": {
+         "label": "I agree to the room use rules"
+        }
+       },
+       "specs": [
+        {
+         "transform": "make_checkbox",
+         "selector": "#agree",
+         "params": {
+          "label": "I agree to the room use rules"
+         }
+        }
+       ],
+       "selector_check": {
+        "count": 1,
+        "anchors": 1,
+        "related": true
+       },
+       "run_id": "20261205-204226-b30e4c",
+       "verdict": "inconclusive",
+       "verdict_reason": "The standard agent did not complete the task (blocked: step 3: Click did not set checkbox 'I agree to the room use rules' to True); a keyboard result cannot be attributed to accessibility",
+       "comparison": {
+        "barrier_resolved": false,
+        "regressions": [
+         {
+          "mode": "standard",
+          "milestone": "check '\u2610 I agree to the room use rules'",
+          "before": "ok",
+          "after": "no_effect",
+          "message": "Click did not set checkbox 'I agree to the room use rules' to True"
+         },
+         {
+          "mode": "standard",
+          "milestone": "activate 'Reserve room'",
+          "before": "ok",
+          "after": "skipped",
+          "message": ""
+         },
+         {
+          "mode": "standard",
+          "milestone": "task completion",
+          "before": "completed",
+          "after": "blocked",
+          "message": "step 3: Click did not set checkbox 'I agree to the room use rules' to True"
+         }
+        ],
+        "new_barriers": [],
+        "verified_fix": false,
+        "barrier_reproduced": true
+       },
+       "regression_sweep": [],
+       "verified": false
+      },
+      {
+       "attempt": 2,
+       "rationale": "The custom checkbox span only has a click listener and no keyboard handling, so make_checkbox adds Space/Enter toggling and keeps aria-checked in sync.",
+       "source_patch": "Replace the span-based checkbox with a native <input type=\"checkbox\" id=\"agree\"> plus a <label for=\"agree\">I agree to the room use rules</label>, or add keydown handling for Space/Enter that toggles aria-checked and the \u2610/\u2611 glyph and fires the same handler as click.",
+       "spec": {
+        "transform": "make_checkbox",
+        "selector": "#agree",
+        "params": {
+         "label": "I agree to the room use rules"
+        }
+       },
+       "specs": [
+        {
+         "transform": "make_checkbox",
+         "selector": "#agree",
+         "params": {
+          "label": "I agree to the room use rules"
+         }
+        }
+       ],
+       "error": "identical to an attempt that already failed; not re-run"
+      },
+      {
+       "attempt": 3,
+       "rationale": "The custom checkbox span only has a click listener and no key handling, so adding role=checkbox with Space/Enter toggling its click handler makes it keyboard-operable.",
+       "source_patch": "Replace the span#agree with a native <input type=\"checkbox\" id=\"agree\"> plus a <label for=\"agree\">, or add keydown handling for Space/Enter that toggles aria-checked and the \u2610/\u2611 glyph and fires the existing click handler.",
+       "spec": {
+        "transform": "make_checkbox",
+        "selector": "#agree",
+        "params": {
+         "label": "I agree to the room use rules"
+        }
+       },
+       "specs": [
+        {
+         "transform": "make_checkbox",
+         "selector": "#agree",
+         "params": {
+          "label": "I agree to the room use rules"
+         }
+        }
+       ],
+       "error": "identical to an attempt that already failed; not re-run"
+      }
+     ],
+     "verified": false,
+     "before_run_id": "20261205-204211-a7a948",
+     "method": "runtime overlay in an isolated sandbox context (site not modified)",
+     "after_run_id": "20261205-204226-b30e4c"
+    },
+    "regression_test": {
+     "filename": "test_keyboard_reserve_a_study_room_no_effect.py",
+     "kind": "no_effect",
+     "selector": "#agree",
+     "code": "\"\"\"Keyboard regression test generated by AccessPath from a confirmed barrier.\n\nBarrier:   Control does not respond to keyboard activation (no_effect)\nWorkflow:  Reserve a study room\nMilestone: check '\u2610 I agree to the room use rules'\nWCAG:      2.1.1\nEvidence:  AccessPath run 20261205-204211-a7a948\n\nUses only Tab, Shift+Tab, Enter, Space and Escape. It FAILS while the barrier exists and PASSES once"
+    }
+   },
+   {
+    "workflow": {
+     "id": "4154091b47-w2-staff-assisted-room-request",
+     "name": "Staff-assisted room request",
+     "goal": "Submit a request to book Room A with the required name and agreement",
+     "state": "S3",
+     "start_url": "http://127.0.0.1:8811/sites/portal-library/room-request",
+     "steps": [
+      {
+       "action": "fill",
+       "target": "Name on reservation",
+       "value": "Jordan Ellery",
+       "milestone": null
+      },
+      {
+       "action": "select",
+       "target": "Room",
+       "value": "Room A (4 people) - $2.00 fee",
+       "milestone": null
+      },
+      {
+       "action": "check",
+       "target": "I agree to the room use rules",
+       "value": null,
+       "milestone": null
+      },
+      {
+       "action": "activate",
+       "target": "Send room request",
+       "value": null,
+       "milestone": null
+      }
+     ],
+     "notes": []
+    },
+    "original_workflow": null,
+    "run_id": "20261205-204215-f42c2a",
+    "attempts": [
+     {
+      "run_id": "20261205-204215-f42c2a",
+      "kind": "initial",
+      "verdict": "no_barrier",
+      "reason": "Both agents completed the task and the outcome was independently verified"
+     }
+    ],
+    "verdict": "no_barrier",
+    "verdict_reason": "Both agents completed the task and the outcome was independently verified",
+    "confirmed": false,
+    "investigation": null,
+    "standard_completed": true,
+    "keyboard_completed": true,
+    "failed_step": null,
+    "findings": [],
+    "metrics": {
+     "standard_actions": 8,
+     "keyboard_actions": 11,
+     "keyboard_key_presses": 9,
+     "effort_ratio": 1.38
+    }
+   },
+   {
+    "workflow": {
+     "id": "4154091b47-w3-renew-library-card",
+     "name": "Renew library card",
+     "goal": "Renew a library card by submitting card number and last name",
+     "state": "S4",
+     "start_url": "http://127.0.0.1:8811/sites/modal-cookie-banner-div-accept/broken",
+     "steps": [
+      {
+       "action": "activate",
+       "target": "Accept all",
+       "value": null,
+       "milestone": null
+      },
+      {
+       "action": "fill",
+       "target": "Library card number",
+       "value": "12345678901234",
+       "milestone": null
+      },
+      {
+       "action": "fill",
+       "target": "Last name",
+       "value": "Testerson",
+       "milestone": null
+      },
+      {
+       "action": "activate",
+       "target": "Renew card",
+       "value": null,
+       "milestone": null
+      }
+     ],
+     "notes": []
+    },
+    "original_workflow": null,
+    "run_id": "20261205-204217-c3ef18",
+    "attempts": [
+     {
+      "run_id": "20261205-204217-c3ef18",
+      "kind": "initial",
+      "verdict": "barrier_confirmed",
+      "reason": "Keyboard trap at milestone 'activate 'Accept all'' \u2014 focus confined to an open modal dialog that offers no keyboard exit; 10 tabbable elements outside"
+     },
+     {
+      "run_id": "20261205-204219-ba7544",
+      "kind": "repeat",
+      "verdict": "barrier_confirmed",
+      "reason": "Keyboard trap at milestone 'activate 'Accept all'' \u2014 focus confined to an open modal dialog that offers no keyboard exit; 10 tabbable elements outside"
+     }
+    ],
+    "verdict": "barrier_confirmed",
+    "verdict_reason": "Keyboard trap at milestone 'activate 'Accept all'' \u2014 focus confined to an open modal dialog that offers no keyboard exit; 10 tabbable elements outside",
+    "confirmed": true,
+    "investigation": null,
+    "standard_completed": true,
+    "keyboard_completed": false,
+    "failed_step": 0,
+    "findings": [
+     {
+      "id": "F-1-trap",
+      "kind": "trap",
+      "title": "Keyboard trap",
+      "blocking": true,
+      "severity": "critical",
+      "element": "#accept",
+      "wcag": [
+       "2.1.2"
+      ]
+     }
+    ],
+    "metrics": {
+     "standard_actions": 8,
+     "keyboard_actions": 19,
+     "keyboard_key_presses": 19,
+     "effort_ratio": null
+    },
+    "alternative_search": {
+     "candidates": [
+      "4154091b47-w2-staff-assisted-room-request"
+     ],
+     "rationale": "The other workflow is for booking a room, a different purpose from renewing a library card.",
+     "match": null
+    },
+    "repair": {
+     "attempts": [
+      {
+       "attempt": 1,
+       "rationale": "The #learn component cancels Tab/Shift+Tab, trapping focus so the 'Accept all' button is never reachable; releasing the trap and making the div a real keyboard button fixes both the trap and the unreachable control.",
+       "source_patch": "Remove the keydown handler on #learn that calls preventDefault for Tab/Shift+Tab so focus can leave the region, and change <div class=\"btn\" id=\"accept\"> to a <button type=\"button\" id=\"accept\">Accept all</button> (or add role=\"button\" tabindex=\"0\" and Enter/Space activation).",
+       "spec": {
+        "transform": "release_focus_trap",
+        "selector": "#learn",
+        "params": {}
+       },
+       "specs": [
+        {
+         "transform": "release_focus_trap",
+         "selector": "#learn",
+         "params": {}
+        },
+        {
+         "transform": "make_button",
+         "selector": "#accept",
+         "params": {
+          "label": "Accept all"
+         }
+        }
+       ],
+       "selector_check": {
+        "count": 1,
+        "anchors": 2,
+        "related": true
+       },
+       "run_id": "20261205-204233-328aae",
+       "verdict": "no_barrier",
+       "verdict_reason": "Both agents completed the task and the outcome was independently verified",
+       "comparison": {
+        "barrier_resolved": true,
+        "regressions": [],
+        "new_barriers": [],
+        "verified_fix": true,
+        "barrier_reproduced": true
+       },
+       "regression_sweep": [
+        {
+         "workflow": "Staff-assisted room request",
+         "run_id": "20261205-204234-f7249e",
+         "verdict": "no_barrier",
+         "regressed": false
+        }
+       ],
+       "verified": true
+      }
+     ],
+     "verified": true,
+     "before_run_id": "20261205-204217-c3ef18",
+     "method": "runtime overlay in an isolated sandbox context (site not modified)",
+     "after_run_id": "20261205-204233-328aae",
+     "spec": {
+      "transform": "release_focus_trap",
+      "selector": "#learn",
+      "params": {}
+     },
+     "specs": [
+      {
+       "transform": "release_focus_trap",
+       "selector": "#learn",
+       "params": {}
+      },
+      {
+       "transform": "make_button",
+       "selector": "#accept",
+       "params": {
+        "label": "Accept all"
+       }
+      }
+     ],
+     "transform_description": "A component intercepts Tab and keeps focus inside: stop page handlers from cancelling Tab/Shift+Tab inside it so focus can leave. selector = the trapping component. + Element acts as a button for the mouse only: give it role=button, tabindex=0 and Enter/Space activation (calls its click handler).",
+     "source_patch": "Remove the keydown handler on #learn that calls preventDefault for Tab/Shift+Tab so focus can leave the region, and change <div class=\"btn\" id=\"accept\"> to a <button type=\"button\" id=\"accept\">Accept all</button> (or add role=\"button\" tabindex=\"0\" and Enter/Space activation).",
+     "overlay_js_bytes": 5737
+    },
+    "regression_test": {
+     "filename": "test_keyboard_renew_library_card_trap.py",
+     "kind": "trap",
+     "selector": "#accept",
+     "code": "\"\"\"Keyboard regression test generated by AccessPath from a confirmed barrier.\n\nBarrier:   Keyboard trap (trap)\nWorkflow:  Renew library card\nMilestone: activate 'Accept all'\nWCAG:      2.1.2\nEvidence:  AccessPath run 20261205-204217-c3ef18\n\nUses only Tab, Shift+Tab, Enter, Space and Escape. It FAILS while the barrier exists and PASSES once\nit is fixed. Run with:  pip install pytest playwright && p"
+    }
+   }
+  ],
+  "cost": {
+   "calls": 9,
+   "cached_calls": 0,
+   "failed_calls": 0,
+   "input_tokens": 6942,
+   "output_tokens": 1038,
+   "cost_usd": 0.00122283,
+   "models": [
+    "deepseek/deepseek-v4.1-flash-1017"
+   ],
+   "by_purpose": {
+    "discover": {
+     "calls": 3,
+     "cached": 0,
+     "input_tokens": 2284,
+     "output_tokens": 358,
+     "cost_usd": 0.00062754,
+     "failed": 0
+    },
+    "route": {
+     "calls": 2,
+     "cached": 0,
+     "input_tokens": 397,
+     "output_tokens": 88,
+     "cost_usd": 7.128e-05,
+     "failed": 0
+    },
+    "repair": {
+     "calls": 4,
+     "cached": 0,
+     "input_tokens": 4261,
+     "output_tokens": 592,
+     "cost_usd": 0.00052401,
+     "failed": 0
+    }
+   },
+   "max_usd": null
+  },
+  "duration_s": 42.08,
+  "summary": {
+   "states": 6,
+   "edges": 8,
+   "workflows": 3,
+   "barriers_confirmed": 2,
+   "repairs_verified": 1,
+   "cost_usd": 0.00122283,
+   "llm_calls": 9,
+   "duration_s": 42.08,
+   "cancelled": false
+  }
+ },
+ "runs": []
+}

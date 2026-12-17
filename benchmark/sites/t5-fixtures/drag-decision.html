@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Approve the proof</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#track{position:relative;width:300px;height:34px;background:#ddd;border-radius:17px;margin:8px 0}.ends{display:flex;justify-content:space-between;width:300px;font-size:13px}#knob{position:absolute;left:135px;top:2px;width:30px;height:30px;border-radius:15px;background:#036;cursor:grab;touch-action:none}</style></head>
+<body><main id="main"><h1>Approve the proof</h1>
+
+<form id="f">
+ <div class="field"><label for="job">Job number</label><input id="job" autocomplete="off"></div>
+ <p id="dlab">Slide the handle to decide</p>
+ <div class="ends"><span>Request changes</span><span>Approve for print</span></div>
+ <div id="track" aria-labelledby="dlab"><div id="knob" title="Decision"></div></div>
+ <p id="state">No decision yet</p>
+ <button type="submit">Send decision</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+const track=document.getElementById('track'), knob=document.getElementById('knob'); let dragging=false, moved=0, decision='';
+knob.addEventListener('pointerdown',e=>{dragging=true;moved=0;knob.setPointerCapture(e.pointerId);});
+knob.addEventListener('pointermove',e=>{if(!dragging) return; moved++; const r=track.getBoundingClientRect();
+  const x=Math.min(r.width-30,Math.max(0,e.clientX-r.left-15)); knob.style.left=x+'px';});
+knob.addEventListener('pointerup',e=>{if(!dragging) return; dragging=false; const r=track.getBoundingClientRect();
+  if(moved<2) return; const f=(parseFloat(knob.style.left)||0)/(r.width-30);
+  decision = f>0.7 ? 'Approve for print' : (f<0.3 ? 'Request changes' : '');
+  document.getElementById('state').textContent = decision ? 'Decision: '+decision : 'No decision yet';});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const j=document.getElementById('job').value;
+  if(!j||!decision) return; apSubmit('drag-decision',{job:j,decision});});
+</script></body></html>

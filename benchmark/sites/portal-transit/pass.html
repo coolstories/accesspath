@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buy a monthly pass (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Riverbend Transit</span>
+  <nav aria-label="Main"><a href="/sites/portal-transit/home">Home</a><a href="/sites/portal-transit/routes">Routes</a></nav>
+</header>
+<main>
+  <h1>Buy a monthly pass</h1>
+  <form id="pass" novalidate>
+    <div class="field"><label for="holder">Pass holder name</label><input id="holder" type="text" autocomplete="off"></div>
+    <p id="zone-label"><strong>Fare zone</strong></p>
+    <div class="tiles" aria-labelledby="zone-label">
+      <div class="tile" data-zone="Zone 1" style="cursor:pointer;border:1px solid #888;padding:6px;margin:4px;display:inline-block">Zone 1 — $40</div>
+      <div class="tile" data-zone="Zones 1-2" style="cursor:pointer;border:1px solid #888;padding:6px;margin:4px;display:inline-block">Zones 1-2 — $55</div>
+      <div class="tile" data-zone="All zones" style="cursor:pointer;border:1px solid #888;padding:6px;margin:4px;display:inline-block">All zones — $70</div>
+    </div>
+    <p class="small">Selected zone: <span id="zone-out">none</span></p>
+    <div class="field"><label for="pemail">Email for the receipt</label><input id="pemail" type="email" autocomplete="off"></div>
+    <button type="submit">Buy pass</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  let zone = '';
+  document.querySelectorAll('.tile').forEach((t) => t.addEventListener('click', () => {
+    zone = t.dataset.zone;
+    document.querySelectorAll('.tile').forEach((o) => { o.style.background = o === t ? '#dde7fb' : ''; });
+    document.getElementById('zone-out').textContent = zone;
+  }));
+  Bench.wire(document.getElementById('pass'), () => {
+    const f = { holder: Bench.val('holder'), zone, email: Bench.val('pemail') };
+    if (!f.holder || !f.zone || !f.email) return 'Please enter a name, choose a zone and give an email.';
+    return f;
+  }, 'Pass purchased');
+</script>
+</body>
+</html>

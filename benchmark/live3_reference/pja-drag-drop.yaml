@@ -1,0 +1,65 @@
+site: pja-drag-drop
+audited_at: "2026-12-11T07:26:28Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright 145 Chromium (headless shell), viewport 1280x900, macOS host. Every context
+  aborted POST/PUT/PATCH/DELETE, WebSocket connections and any top-level navigation off
+  https://pauljadam.com/demos/drag-drop.html (none were attempted during the audit). A click logger
+  and state probes were injected read-only. The served HTML and its inline script were read in full
+  (scripts/pja-drag-drop/source/). The external DragDropTouch.js is requested over http:// and is
+  blocked by the browser as mixed content (console error), so only the inline script runs.
+  Scripts: scripts/pja-drag-drop/audit.py (raw output audit_output.txt), shared safety helper
+  scripts/pja4_helpers.py, source fetch scripts/pja-drag-drop/fetch_sources.py. The "Back to Demos"
+  and "Learn more" links lead off the page and were not treated as tasks.
+tasks:
+  - id: order-planets
+    task: Put the four planets into the Smallest / Small / Large / Largest slots in size order (Mars, Earth, Saturn, Jupiter).
+    page: /demos/drag-drop.html
+    controls: >
+      Four <button draggable="true" aria-pressed="false"> planets (Earth, Mars, Jupiter, Saturn) with
+      ondragstart; four <li ondrop ondragover> slots, each holding a <span> label and a hidden <button>
+      with the slot name. A click on a planet button "grabs" it (aria-pressed=true, other planets
+      disabled, slot buttons unhidden); a click on a slot button moves the grabbed planet into that slot.
+      Escape (document keyup) cancels a grab. Announcements go to a visually clipped span[role=alert].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: native HTML5 drag with page.mouse down/move/up from each planet centre to each slot centre
+      placed Mars->Smallest, Earth->Small, Saturn->Large, Jupiter->Largest (DOM slots
+      ['mars','earth','saturn','jupiter'], pool empty). The click-to-grab then click-slot route also
+      worked with the mouse ("Jupiter Dropped to Largest"). Keyboard (fresh page, Tab/Enter/Space only):
+      Tab x4 -> Mars, Enter -> "Mars Grabbed." (aria-pressed=true, 4 slot buttons shown), Tab x1 ->
+      "Smallest" button, Enter -> "Mars Dropped to Smallest", focus returned to Mars. Repeated with Space
+      for Earth (Tab x5 -> Earth, Space, Tab x2 -> "Small", Space), Enter for Saturn (Tab x6, Enter,
+      Tab x3 -> "Large", Enter) and Space for Jupiter (Tab x5, Space, Tab x4 -> "Largest", Space).
+      Totals: 30 Tab, 4 Enter, 4 Space. Final DOM slots ['mars','earth','saturn','jupiter'] - identical
+      to the mouse outcome. Escape after a grab cancels it ("Cancelled grabbing Earth", focus back on
+      Earth).
+    notes: >
+      The instructions (legend) only mention dragging; the keyboard grab/drop mode is not explained
+      visually. After Enter/Space on a planet, the planet button is momentarily disabled by the script
+      and focus drops to <body> (activeElement=body); the next Tab still lands on the first slot button
+      because Chrome keeps the sequential focus starting point, but focus is lost for screen reader
+      users. Slot buttons stay hidden until a planet is grabbed. Each grab adds another document keyup
+      listener and another click listener to every slot button (listener accumulation); no visible
+      malfunction resulted in this run. Default focus outline only (auto 1px).
+  - id: reset
+    task: Reset the exercise so all planets return to the Planets group.
+    page: /demos/drag-drop.html
+    controls: >
+      <button onclick="resetView();">Reset</button> after the exercise; moves all planet buttons back to
+      the Planets fieldset and writes "Page has been Reset." to the role=alert span.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: after ordering all four planets by drag, a mouse click on Reset returned all planets to the
+      pool (slots ['-','-','-','-'], pool ['earth','mars','jupiter','saturn']) with alert "Page has been
+      Reset.". Keyboard: after the keyboard ordering run, Tab x1 from Jupiter -> Reset, Enter -> same
+      reset state and message. On a separate fresh page (Earth moved to Largest by keyboard), Tab x1 ->
+      Reset, Space -> same reset state. Full Tab cycle on a fresh page: Back to Demos, Learn more, Earth,
+      Mars, Jupiter, Saturn, Reset, body (7 stops) - Reset is in the Tab order.
+    notes: >
+      Reset does not move focus or visibly confirm the reset other than the planets moving back; the
+      confirmation is only in a clipped live region.

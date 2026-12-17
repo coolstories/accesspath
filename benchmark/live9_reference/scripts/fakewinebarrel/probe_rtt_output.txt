@@ -1,0 +1,6 @@
+load {"scrollY": 0, "docScroll": 0, "bodyScroll": 0, "cls": "", "vis": "hidden", "op": "0", "disp": "block", "bodyOverflow": "visible", "htmlOverflow": "visible", "mainOverflow": "visible", "mainScroll": 0, "jq": "function"}
+after wheel +300 {"scrollY": 575, "docScroll": 575, "bodyScroll": 0, "cls": "", "vis": "hidden", "op": "0", "disp": "block", "bodyOverflow": "visible", "htmlOverflow": "visible", "mainOverflow": "visible", "mainScroll": 0, "jq": "function"}
+after wheel +1000 {"scrollY": 575, "docScroll": 575, "bodyScroll": 0, "cls": "", "vis": "hidden", "op": "0", "disp": "block", "bodyOverflow": "visible", "htmlOverflow": "visible", "mainOverflow": "visible", "mainScroll": 0, "jq": "function"}
+after wheel +2500 {"scrollY": 575, "docScroll": 575, "bodyScroll": 0, "cls": "", "vis": "hidden", "op": "0", "disp": "block", "bodyOverflow": "visible", "htmlOverflow": "visible", "mainOverflow": "visible", "mainScroll": 0, "jq": "function"}
+after End {"scrollY": 575, "docScroll": 575, "bodyScroll": 0, "cls": "", "vis": "hidden", "op": "0", "disp": "block", "bodyOverflow": "visible", "htmlOverflow": "visible", "mainOverflow": "visible", "mainScroll": 0, "jq": "function"}
+SAFETY 1 entries (analytics POSTs)

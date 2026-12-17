@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Trip planner (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><nav><a href="/sites/t7-live/no-such-page">Add a trip</a> <a href="#help">Help</a></nav>
+<main><h1>Trip planner</h1>
+<p>Test fixture: a header link with a similar name leads to a missing page; the form's own "Add another trip" control
+(mouse only) adds a leg.</p>
+<div id="legs"><p>Leg: <label>From <input></label> <label>To <input></label> Departs: <input type="date"></p></div>
+<a class="add-leg" style="cursor:pointer;color:#06c;text-decoration:underline">Add Another Trip</a>
+</main>
+<script>
+document.querySelector('.add-leg').addEventListener('click', () => {
+  const p = document.createElement('p');
+  p.innerHTML = 'Leg: <label>From <input></label> <label>To <input></label> Departs: <input type="date">';
+  document.getElementById('legs').appendChild(p); });
+</script></body></html>

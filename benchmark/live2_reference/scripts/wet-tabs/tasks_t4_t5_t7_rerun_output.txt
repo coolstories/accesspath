@@ -1,0 +1,83 @@
+--- t4 MOUSE
+  mouse click tab 'Example 3' -> {'selected': ['Example 3'], 'visible_panels': ['details-panel30:The story of the Norsemen runs thus. Tow']}
+  mouse click 'Test 1' -> ['Test 1:open=true:shown=true', 'Test 2:open=false:shown=false']
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- t4 KEYBOARD
+  Tab -> A# name=None type=None role=None text='Skip to main content' href=#wb-cont
+  Tab -> A# name=None type=None role=None text='Skip to "About this site"' href=#wb-info
+  Tab -> A# name=None type=None role=None text='Switch to basic HTML version' href=?wbdisable=true
+  Tab -> A# name=None type=None role=None text='Français' href=tabs-fr.html
+  Tab -> A# name=None type=None role=None text='Web Experience Toolkit\n,\nCollaborative open source project l' href=../../index-en.html
+  Tab -> INPUT#wb-srch-q name=q type=search role=None text='' href=None
+  Tab -> BUTTON#wb-srch-sub name=None type=submit role=None text='Search' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='WET project' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Implement WET' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Contribute to WET' href=None
+  Tab -> A# name=None type=None role=None text='Home' href=../../index-en.html
+  Tab -> A# name=None type=None role=None text='Working examples' href=../../demos/index-en.html
+  Tab -> A# name=None type=None role=None text='Documentation' href=../../docs/ref/tabs/tabs-en.html
+  Tab -> A# name=None type=None role=None text='Questions or comments?' href=https://github.com/wet-boew/wet-boew/issues/new?title=Tabbed%20Interface:%20
+  Tab -> A#details-panel2-lnk name=None type=None role=tab text='Example 2' href=#details-panel2
+  Tab -> A# name=None type=None role=None text='Show the third panel' href=#details-panel3
+  Tab -> SUMMARY# name=None type=None role=None text='View code' href=None
+  Tab -> A#details-panel10-lnk name=None type=None role=tab text='Example 1' href=#details-panel10
+  Tabs to selected tab of Example 2 widget: 18
+  ArrowRight -> A#details-panel20-lnk name=None type=None role=tab text='Example 2' href=#details-panel20
+  ArrowRight -> A#details-panel30-lnk name=None type=None role=tab text='Example 3' href=#details-panel30
+     state {'selected': ['Example 3'], 'visible_panels': ['details-panel30:The story of the Norsemen runs thus. Tow']}
+  Tab -> SUMMARY# name=None type=None role=None text='Test 1' href=None
+  Tabs from tab to 'Test 1' summary: 1
+  Enter -> SUMMARY# name=None type=None role=None text='Test 1' href=None
+     after Enter ['Test 1:open=true:shown=true', 'Test 2:open=false:shown=false']
+  Space -> SUMMARY# name=None type=None role=None text='Test 1' href=None
+     after Space ['Test 1:open=false:shown=false', 'Test 2:open=false:shown=false']
+  Space -> SUMMARY# name=None type=None role=None text='Test 1' href=None
+     after Space ['Test 1:open=true:shown=true', 'Test 2:open=false:shown=false']
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- t5 MOUSE
+  initial ['WET project:open=false:firstLinkVisible=false', 'Implement WET:open=false:firstLinkVisible=false', 'Contribute to WET:open=false:firstLinkVisible=false']
+  mouse click 'WET project' -> ['WET project:open=true:firstLinkVisible=true', 'Implement WET:open=false:firstLinkVisible=false', 'Contribute to WET:open=false:firstLinkVisible=false']
+  mouse click 'Version history' -> url=chrome-error://chromewebdata/
+{
+ "aborted_requests": [],
+ "aborted_navigations": [
+  "https://wet-boew.github.io/wet-boew/docs/versions/index-en.html"
+ ],
+ "ws_blocked": []
+}
+Traceback (most recent call last):
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/benchmark/live2_reference/scripts/wet-tabs/tasks.py", line 274, in <module>
+    globals()[t](p)
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/benchmark/live2_reference/scripts/wet-tabs/tasks.py", line 215, in t5
+    press(page, "Enter", log); page.wait_for_timeout(600)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/benchmark/live2_reference/scripts/wet-tabs/harness.py", line 65, in press
+    a = active(page)
+        ^^^^^^^^^^^^
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/benchmark/live2_reference/scripts/wet-tabs/harness.py", line 53, in active
+    return page.evaluate(ACTIVE_JS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/sync_api/_generated.py", line 8566, in evaluate
+    self._sync(
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/_impl/_page.py", line 464, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/_impl/_frame.py", line 320, in evaluate
+    await self._channel.send(
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation

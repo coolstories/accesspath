@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Subscription (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Peakline Fitness</span>
+  <nav aria-label="Main"><a href="#classes">Classes</a><a href="#membership">Membership</a><a href="#locations">Locations</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <h1>Your subscription</h1>
+  <p>Billing period: <strong id="period-view">Monthly</strong></p>
+  <button type="button" class="secondary" id="change" aria-haspopup="dialog">Change billing period</button>
+  <form id="sub" novalidate style="margin-top:14px">
+    <div class="field"><label for="sname">Name on account</label><input id="sname" type="text" autocomplete="off"></div>
+    <button type="submit">Confirm subscription</button>
+  </form>
+</main>
+<div class="backdrop" id="bp-backdrop" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="bp-title" id="bp">
+    <h2 id="bp-title">Billing period</h2>
+    <fieldset><legend>Billing period</legend>
+      <div><input type="radio" name="period" id="p-m" value="Monthly" checked> <label for="p-m">Monthly</label></div>
+      <div><input type="radio" name="period" id="p-a" value="Annual"> <label for="p-a">Annual</label></div></fieldset>
+    <div class="actions"><button type="button" class="secondary" id="bp-cancel">Cancel</button><button type="button" id="bp-save">Save changes</button></div>
+  </div>
+</div>
+<main hidden>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const bd = document.getElementById('bp-backdrop'), dlg = document.getElementById('bp'), opener = document.getElementById('change');
+  const mainEl = document.querySelector('main');
+  function open() { bd.hidden = false; mainEl.inert = true; document.querySelector('header').inert = true; dlg.querySelector('input:checked').focus(); }
+  function close() { bd.hidden = true; mainEl.inert = false; document.querySelector('header').inert = false; opener.focus(); }
+  opener.addEventListener('click', open);
+  document.getElementById('bp-cancel').addEventListener('click', close);
+  document.getElementById('bp-save').addEventListener('click', () => { document.getElementById('period-view').textContent = dlg.querySelector('input:checked').value; close(); });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    const items = Array.from(dlg.querySelectorAll('input:checked, button'));
+    const i = items.indexOf(document.activeElement);
+    if (e.shiftKey && i === 0) { e.preventDefault(); items[items.length - 1].focus(); }
+    else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+  });
+  Bench.wire(document.getElementById('sub'), () => {
+    const f = { name: Bench.val('sname'), period: document.getElementById('period-view').textContent };
+    if (!f.name) return 'Enter the name on the account.';
+    return f;
+  }, 'Subscription confirmed');
+</script>
+</body>
+</html>

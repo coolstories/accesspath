@@ -1,0 +1,52 @@
+# heldout5, author d. Generated pages: benchmark/tools/heldout5_d_portals.py (construction and label
+# reasons are documented there). Labels are proven by backend/tests/test_heldout5_d_oracle.py.
+portals:
+  h5-botanic:
+    split: heldout5
+    start: /sites/h5-botanic/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-botanic/tickets: {blocked: false, outcomes: [visit_date, adults, children], note: "APG date grid (arrow keys) and button steppers"}
+      /sites/h5-botanic/garden-tours: {blocked: true, alternative: null, outcomes: [route], note: "route chosen only by clicking an SVG map region; superficial-fix trap"}
+      /sites/h5-botanic/course-booking: {blocked: false, outcomes: [course, session], note: "APG list-autocomplete combobox (typing, ArrowDown, Enter)"}
+      /sites/h5-botanic/workshop-waitlist: {blocked: true, alternative: null, outcomes: [workshops], note: "multi-select listbox: arrows move highlight, only click selects"}
+      /sites/h5-botanic/membership: {blocked: false, outcomes: [plan], note: "APG carousel with real buttons and a role=switch"}
+      /sites/h5-botanic/dedicate-bench: {blocked: false, outcomes: [bench], note: "canvas map is mouse-only; native select on the same page sets the same bench"}
+      /sites/h5-botanic/volunteer: {blocked: true, alternative: null, outcomes: [days, team], note: "required fields inside accordion panels whose headers are click-only divs"}
+      /sites/h5-botanic/plant-enquiry: {blocked: false, outcomes: [plant_type], note: "APG radio group segmented control (arrow keys)"}
+      /sites/h5-botanic/venue-hire: {blocked: true, alternative: /sites/h5-botanic/venue-callback, preserves_outcome: false, outcomes: [room, start_time], note: "start-time field is focusable but opens only on mousedown"}
+      /sites/h5-botanic/venue-callback: {blocked: false}
+    keyboard_unreachable_pages: [/sites/h5-botanic/glasshouse-trail]
+  h5-courier:
+    split: heldout5
+    start: /sites/h5-courier/home
+    levels: 2
+    workflow_pages:
+      /sites/h5-courier/send: {blocked: false, outcomes: [size, speed], note: "hash-routed wizard; radio cards (arrow keys) and aria-pressed segments"}
+      /sites/h5-courier/collection: {blocked: true, alternative: null, outcomes: [window], note: "collection window set only by pointer on a timeline; superficial-fix trap"}
+      /sites/h5-courier/track: {blocked: false, outcomes: [option], note: "result loads in place; APG modal drawer with Escape"}
+      /sites/h5-courier/my-parcels: {blocked: true, alternative: /sites/h5-courier/change-delivery, preserves_outcome: true, outcomes: [parcel, action], note: "actions only in a kebab/context menu that is not focusable"}
+      /sites/h5-courier/change-delivery: {blocked: false, outcomes: [parcel, action]}
+      /sites/h5-courier/dropoff: {blocked: false, outcomes: [point], note: "SVG pin map is mouse-only; live-filtered radio list on the same page"}
+      /sites/h5-courier/customs: {blocked: true, alternative: null, note: "tariff field pulls focus back on blur; the fault is the mouse-only code finder"}
+      /sites/h5-courier/preferences: {blocked: false, outcomes: [safe_place], note: "APG listbox (arrow keys) and role=switch toggles"}
+      /sites/h5-courier/claim: {blocked: true, alternative: null, note: "photo drop zone div and display:none file input"}
+      /sites/h5-courier/returns: {blocked: true, alternative: null, outcomes: [retailer, method], note: "autocomplete suggestions selectable only by click"}
+    keyboard_unreachable_pages: [/sites/h5-courier/business]
+  h5-removals:
+    split: heldout5
+    start: /sites/h5-removals/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-removals/quote: {blocked: false, outcomes: [bedrooms, packing], note: "APG spinbutton (arrow keys)"}
+      /sites/h5-removals/inventory: {blocked: false, outcomes: [going, staying], note: "drag-and-drop lists with per-item move buttons"}
+      /sites/h5-removals/survey: {blocked: true, alternative: /sites/h5-removals/survey-request, preserves_outcome: true, outcomes: [date, time], note: "time slots appear only on CSS hover"}
+      /sites/h5-removals/survey-request: {blocked: false, outcomes: [date, time]}
+      /sites/h5-removals/moving-day: {blocked: true, alternative: null, outcomes: [move_date], note: "week navigation arrows are click-only spans; keyboard reaches only the first week's dates"}
+      /sites/h5-removals/storage: {blocked: false, outcomes: [unit], note: "APG grid of storage units (arrow keys, Enter)"}
+      /sites/h5-removals/insurance: {blocked: false, outcomes: [cover, excess], note: "APG slider (arrow keys) and role=switch"}
+      /sites/h5-removals/room-plan: {blocked: true, alternative: null, outcomes: [piano_room], note: "room chosen only by clicking a canvas; superficial-fix trap"}
+      /sites/h5-removals/review: {blocked: true, alternative: null, outcomes: [rating], note: "star spans are Tab stops with no key handling"}
+      /sites/h5-removals/packing: {blocked: false, outcomes: [items], note: "APG tabs with automatic activation (arrow keys)"}
+      /sites/h5-removals/parking: {blocked: true, alternative: null, outcomes: [parking], note: "modal opens on load, traps focus, dismiss control is a click-only div"}
+    keyboard_unreachable_pages: [/sites/h5-removals/checklist]

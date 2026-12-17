@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Return an order</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#wrap{height:200px;overflow-y:auto;border:1px solid #889}table{width:100%;border-collapse:collapse}td{height:32px;padding:0 6px;border-bottom:1px solid #eee}tbody tr{cursor:pointer}tbody tr.sel{background:#dde}</style></head>
+<body><main id="main"><h1>Return an order (synthetic)</h1>
+<!-- A TRUE BARRIER, structured differently: a table whose body is rebuilt from scratch (innerHTML) with padding rows
+     whenever the wrapper scrolls; the order rows are click-only <tr> elements. -->
+<form id="f">
+<div id="wrap"><table aria-label="Your orders"><thead><tr><th>Order</th><th>Item</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p id="out">No order selected.</p>
+<p><label for="reason">Reason for return</label> <input id="reason"></p>
+<button type="submit">Start return</button></form></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+</script>
+<script>
+const H=33,N=250; const wrap=document.getElementById('wrap'), tb=document.getElementById('tb');
+let pick=null; const oid=i=>'OR-'+(7000+i);
+const items=['Desk lamp','Kettle','Rug','Mirror','Stool'];
+function draw(){ const a=Math.max(0,Math.floor(wrap.scrollTop/H)-1), b=Math.min(N-1,a+Math.ceil(200/H)+2);
+  let h='<tr style="height:'+(a*H)+'px" aria-hidden="true"><td colspan="2"></td></tr>';
+  for(let i=a;i<=b;i++) h+='<tr data-o="'+oid(i)+'"'+(pick===oid(i)?' class="sel"':'')+'><td>'+oid(i)+'</td><td>'+items[i%5]+'</td></tr>';
+  h+='<tr style="height:'+((N-1-b)*H)+'px" aria-hidden="true"><td colspan="2"></td></tr>'; tb.innerHTML=h; }
+wrap.addEventListener('scroll',draw);
+tb.addEventListener('click',e=>{ const r=e.target.closest('tr[data-o]'); if(!r) return; pick=r.dataset.o; draw(); document.getElementById('out').textContent='Selected '+pick+'.'; });
+draw();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!pick) return; apSubmit('order-table',{order:pick, reason:document.getElementById('reason').value});});
+</script></body></html>

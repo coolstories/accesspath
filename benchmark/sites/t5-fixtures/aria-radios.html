@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Collection or delivery</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[role=radio]{border:2px solid #789;padding:8px;margin:4px;cursor:pointer}[role=radio][aria-checked=true]{background:#def}[role=radio]:focus-visible{outline:3px solid #036}</style></head>
+<body><main id="main"><h1>Collection or delivery</h1>
+
+<form id="f">
+ <section id="s1"><div class="field"><label for="ref">Order reference</label><input id="ref" autocomplete="off"></div>
+  <button type="button" id="cont">Continue</button></section>
+ <section id="s2" hidden>
+ <h2 id="how-h" tabindex="-1">How would you like to receive it?</h2>
+ <div role="radiogroup" aria-labelledby="how-h" id="how">
+  <div role="radio" aria-checked="false" tabindex="0" data-v="Collect"><strong>Collect from the desk</strong> <span>Free</span></div>
+  <div role="radio" aria-checked="false" tabindex="-1" data-v="Post"><strong>Post to me</strong> <span>2 days</span></div>
+  <div role="radio" aria-checked="false" tabindex="-1" data-v="Courier"><strong>Courier</strong> <span>Same day</span></div>
+ </div>
+ <button type="submit">Confirm</button></section>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+document.getElementById('cont').addEventListener('click',()=>{if(!document.getElementById('ref').value) return;
+  document.getElementById('s1').hidden=true; document.getElementById('s2').hidden=false; document.getElementById('how-h').focus();});
+const radios=[...document.querySelectorAll('#how [role=radio]')]; let chosen='';
+function pick(r){radios.forEach(x=>{x.setAttribute('aria-checked',String(x===r));x.tabIndex=x===r?0:-1;});chosen=r.dataset.v;r.focus();}
+radios.forEach((r,i)=>{r.addEventListener('click',()=>pick(r));
+  r.addEventListener('keydown',e=>{let j=null;
+    if(e.key==='ArrowDown'||e.key==='ArrowRight') j=(i+1)%radios.length;
+    if(e.key==='ArrowUp'||e.key==='ArrowLeft') j=(i-1+radios.length)%radios.length;
+    if(e.key===' '){e.preventDefault();pick(r);return;}
+    if(j!==null){e.preventDefault();pick(radios[j]);}});});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!chosen) return; apSubmit('aria-radios',{ref:document.getElementById('ref').value,how:chosen});});
+</script></body></html>

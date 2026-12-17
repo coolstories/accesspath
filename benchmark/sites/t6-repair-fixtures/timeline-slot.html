@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose a delivery slot</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#tl{position:relative;height:36px;width:480px;background:repeating-linear-gradient(90deg,#eef 0 79px,#99a 79px 80px);cursor:pointer;touch-action:none}#mark{position:absolute;top:0;bottom:0;background:#7ad;pointer-events:none}</style></head>
+<body><main id="main"><h1>Choose a delivery slot</h1>
+<form id="f">
+ <p>Press on the timeline (08:00 to 20:00) to place your two-hour slot.</p>
+ <div id="tl"><div id="mark" hidden></div></div>
+ <p id="slot-out">No slot placed.</p>
+ <button type="submit">Confirm slot</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const tl=document.getElementById('tl'), mark=document.getElementById('mark'); let start=null,down=false; const pad=n=>String(n).padStart(2,'0');
+function place(x){ const r=tl.getBoundingClientRect(); const k=Math.floor(Math.max(0,Math.min(r.width-1,x-r.left))/(r.width/6)); start=8+2*k;
+  mark.hidden=false; mark.style.left=(k*100/6)+'%'; mark.style.width=(100/6)+'%';
+  document.getElementById('slot-out').textContent='Slot: '+pad(start)+':00 to '+pad(start+2)+':00'; }
+tl.addEventListener('pointerdown',e=>{down=true; tl.setPointerCapture(e.pointerId); place(e.clientX);});
+tl.addEventListener('pointermove',e=>{ if(down) place(e.clientX); });
+tl.addEventListener('pointerup',()=>{down=false;});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(start===null) return; apSubmit('timeline-slot',{slot:pad(start)+':00'});});
+</script></body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Synthetic review tool (header menus without addresses)</title>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  header { padding: 10px 24px; background: #123; color: #fff; }
+  /* A theme's link rules: every link changes colour under the pointer (shows nothing). */
+  a { color: #9cf; }
+  a:hover { color: #fff; }
+  a:not([href]):not([tabindex]):hover { color: #fc6; }
+  .menu { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .menu > li { position: relative; }
+  .menu a { cursor: pointer; display: inline-block; padding: 6px 4px; }
+  .sub { display: none; position: absolute; top: 32px; left: 0; background: #fff; list-style: none; padding: 8px;
+         margin: 0; width: 240px; z-index: 5; box-shadow: 0 2px 6px #0004; }
+  .sub a { color: #036; }
+  /* "Products": a CSS hover menu on its list item. "Resources": opened by a script, under the pointer only. */
+  .has-sub:hover > .sub { display: block; }
+  #resources-item.open > .sub { display: block; }
+  main { padding: 24px; }
+  .answer { display: none; }
+  .answer.shown { display: block; }
+  #share-panel { display: none; padding: 8px; background: #eef; }
+  #share-panel.shown { display: block; }
+  .share { display: inline-block; padding: 6px 10px; border: 1px solid #333; cursor: pointer; margin-top: 16px; }
+</style></head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li class="has-sub" id="products-item"><a class="menu-anchor">Products</a>
+        <ul class="sub">
+          <li><a href="/sites/t9-kfg/delayed-end?p=41">Synthetic code reviewer</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=42">Synthetic test writer</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=43">Synthetic doc helper</a></li>
+        </ul>
+      </li>
+      <li id="resources-item"><a class="menu-anchor">Resources</a>
+        <ul class="sub">
+          <li><a href="/sites/t9-kfg/delayed-end?p=44">Synthetic field notes</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=45">Synthetic workshop</a></li>
+        </ul>
+      </li>
+      <li><a href="/sites/t9-kfg/delayed-end?p=46">Synthetic plans</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h1>Synthetic review tool</h1>
+  <h2>Questions</h2>
+  <button type="button" id="q1" aria-expanded="false" aria-controls="a1">Is the synthetic reviewer free?</button>
+  <div class="answer" id="a1"><p>The synthetic reviewer is free for small synthetic teams.</p></div>
+  <div>
+    <!-- A share control that answers real pointer presses only (it ignores script-made events). -->
+    <div class="share" id="share">Share this synthetic page</div>
+    <div id="share-panel"><p>Synthetic share link copied.</p></div>
+  </div>
+</main>
+<script>
+  const res = document.getElementById('resources-item');
+  res.addEventListener('mouseenter', () => res.classList.add('open'));
+  res.addEventListener('mouseleave', () => res.classList.remove('open'));
+  const q1 = document.getElementById('q1');
+  q1.addEventListener('click', () => {
+    const open = q1.getAttribute('aria-expanded') !== 'true';
+    q1.setAttribute('aria-expanded', String(open));
+    document.getElementById('a1').classList.toggle('shown', open);
+  });
+  document.getElementById('share').addEventListener('click', (e) => {
+    if (!e.isTrusted) return;
+    document.getElementById('share-panel').classList.toggle('shown');
+  });
+</script>
+</body>
+</html>

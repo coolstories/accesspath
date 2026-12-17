@@ -1,0 +1,118 @@
+audit start 2026-12-13T16:19:43+00:00
+chromium 145.0.7632.6, viewport {'width': 1280, 'height': 720}
+
+=== full Tab order (keyboard sweep) ===
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+     1 {"tag": "INPUT", "id": "", "cls": "", "text": "", "href": null, "type": "search", "outline": "auto 1px", "top": 12}
+     2 {"tag": "INPUT", "id": "", "cls": "", "text": "go", "href": null, "type": "submit", "outline": "auto 1px", "top": 12}
+     3 {"tag": "A", "id": "", "cls": "more", "text": "More", "href": "/cats", "type": null, "outline": "auto 1px", "top": 352}
+     4 {"tag": "A", "id": "", "cls": "more", "text": "More", "href": "/dogs", "type": null, "outline": "auto 1px", "top": 596}
+     5 {"tag": "A", "id": "", "cls": "more", "text": "More", "href": "/sheep", "type": null, "outline": "auto 1px", "top": 918}
+     6 {"tag": "A", "id": "", "cls": "more", "text": "More", "href": "/horses", "type": null, "outline": "auto 1px", "top": 1241}
+     7 {"tag": "A", "id": "", "cls": "more", "text": "More", "href": "/alpacas", "type": null, "outline": "auto 1px", "top": 1540}
+     8 {"tag": "A", "id": "", "cls": "", "text": "Cats", "href": "#cats", "type": null, "outline": "none 0px", "top": 106}
+     9 {"tag": "A", "id": "", "cls": "", "text": "Dogs", "href": "#dogs", "type": null, "outline": "none 0px", "top": 140}
+    10 {"tag": "A", "id": "", "cls": "", "text": "Sheep", "href": "#sheep", "type": null, "outline": "none 0px", "top": 173}
+    11 {"tag": "A", "id": "", "cls": "", "text": "Horses", "href": "#horses", "type": null, "outline": "none 0px", "top": 207}
+    12 {"tag": "A", "id": "", "cls": "", "text": "Alpacas", "href": "#alpacas", "type": null, "outline": "none 0px", "top": 239}
+    13 {"tag": "INPUT", "id": "freedonation", "cls": "smallinput", "text": "", "href": null, "type": null, "outline": "auto 1px", "top": 369}
+    14 {"tag": "A", "id": "", "cls": "", "text": "Home", "href": "/", "type": null, "outline": "auto 1px", "top": 45}
+    15 {"tag": "A", "id": "", "cls": "", "text": "Adopt a Pet", "href": "/", "type": null, "outline": "auto 1px", "top": 45}
+    16 {"tag": "A", "id": "", "cls": "", "text": "Donate", "href": "/", "type": null, "outline": "auto 1px", "top": 45}
+    17 {"tag": "A", "id": "", "cls": "", "text": "Jobs", "href": "/", "type": null, "outline": "auto 1px", "top": 45}
+    18 {"tag": "A", "id": "", "cls": "", "text": "About Us", "href": "/", "type": null, "outline": "auto 1px", "top": 45}
+    19 {"tag": "BODY"}
+    donation divs: ['<div class="donationbutton">50</div> tabIndex=-1', '<div class="donationbutton">100</div> tabIndex=-1', '<div class="donationbutton">200</div> tabIndex=-1', '<div class="submitbutton">Donate</div> tabIndex=-1']
+
+=== search-submit ===
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  MOUSE:
+    after click 'go': {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html?', 'scrollY': 0, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '', 'search_value': ''}
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  KEYBOARD (Enter in field):
+    reached after 1 x Tab: {"tag": "INPUT", "id": "", "cls": "", "text": "", "href": null, "type": "search", "outline": "auto 1px", "top": 12}
+    after Enter: {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html?', 'scrollY': 0, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '', 'search_value': ''}
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  KEYBOARD (Tab to 'go', Space):
+    reached after 1 x Tab: {"tag": "INPUT", "id": "", "cls": "", "text": "", "href": null, "type": "search", "outline": "auto 1px", "top": 12}
+    Tab -> {"tag": "INPUT", "id": "", "cls": "", "text": "go", "href": null, "type": "submit", "outline": "auto 1px", "top": 12}
+    after Space on 'go': {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html?', 'scrollY': 0, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '', 'search_value': ''}
+
+=== sidebar-jump-to-section ===
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  MOUSE: before {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 0, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '', 'search_value': ''} #horses top 1033
+    click 'Horses': {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html#horses', 'scrollY': 953, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '', 'search_value': ''} #horses top 80
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  KEYBOARD:
+    reached after 11 x Tab: {"tag": "A", "id": "", "cls": "", "text": "Horses", "href": "#horses", "type": null, "outline": "none 0px", "top": 207}
+    Enter: {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html#horses', 'scrollY': 953, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '', 'search_value': ''} #horses top 80; active {"tag": "BODY"}
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+    reached after 8 x Tab: {"tag": "A", "id": "", "cls": "", "text": "Cats", "href": "#cats", "type": null, "outline": "none 0px", "top": 106}
+    Enter on #cats: url https://codepo8.github.io/a11y-demos/page-with-errors.html#cats section top 80
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+    reached after 9 x Tab: {"tag": "A", "id": "", "cls": "", "text": "Dogs", "href": "#dogs", "type": null, "outline": "none 0px", "top": 140}
+    Enter on #dogs: url https://codepo8.github.io/a11y-demos/page-with-errors.html#dogs section top 80
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+    reached after 10 x Tab: {"tag": "A", "id": "", "cls": "", "text": "Sheep", "href": "#sheep", "type": null, "outline": "none 0px", "top": 173}
+    Enter on #sheep: url https://codepo8.github.io/a11y-demos/page-with-errors.html#sheep section top 80
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+    reached after 12 x Tab: {"tag": "A", "id": "", "cls": "", "text": "Alpacas", "href": "#alpacas", "type": null, "outline": "none 0px", "top": 240}
+    Enter on #alpacas: url https://codepo8.github.io/a11y-demos/page-with-errors.html#alpacas section top 272
+
+=== sitenav-select-item ===
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  MOUSE: before {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 0, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '', 'search_value': ''}
+    click 'Adopt a Pet': {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 0, 'nav_current': ['Adopt a Pet'], 'donation_current': [], 'other_value': '', 'search_value': ''}
+    click 'Jobs': {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 0, 'nav_current': ['Jobs'], 'donation_current': [], 'other_value': '', 'search_value': ''}
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  KEYBOARD:
+    reached after 15 x Tab: {"tag": "A", "id": "", "cls": "", "text": "Adopt a Pet", "href": "/", "type": null, "outline": "auto 1px", "top": 45}
+    Enter: {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 1060, 'nav_current': ['Adopt a Pet'], 'donation_current': [], 'other_value': '', 'search_value': ''}
+    Tab x2 -> {"tag": "A", "id": "", "cls": "", "text": "Jobs", "href": "/", "type": null, "outline": "auto 1px", "top": 45}
+    Enter: {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 1061, 'nav_current': ['Jobs'], 'donation_current': [], 'other_value': '', 'search_value': ''}
+
+=== donation-preset-select ===
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  MOUSE: before {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 0, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '', 'search_value': ''}
+    click '100': {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 0, 'nav_current': ['Home'], 'donation_current': ['100'], 'other_value': '', 'search_value': ''}
+    click '200': {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 0, 'nav_current': ['Home'], 'donation_current': ['200'], 'other_value': '', 'search_value': ''}
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  KEYBOARD:
+    NOT reached after 30 x Tab
+    stops visited: [('INPUT', None), ('INPUT', 'go'), ('A', 'More'), ('A', 'More'), ('A', 'More'), ('A', 'More'), ('A', 'More'), ('A', 'Cats'), ('A', 'Dogs'), ('A', 'Sheep'), ('A', 'Horses'), ('A', 'Alpacas'), ('INPUT', 'freedonation'), ('A', 'Home'), ('A', 'Adopt a Pet'), ('A', 'Donate'), ('A', 'Jobs'), ('A', 'About Us'), ('BODY', None), ('INPUT', None), ('INPUT', 'go'), ('A', 'More'), ('A', 'More'), ('A', 'More'), ('A', 'More'), ('A', 'More'), ('A', 'Cats'), ('A', 'Dogs'), ('A', 'Sheep'), ('A', 'Horses')]
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  KEYBOARD (keys around the preset row: Tab to 'Alpacas' link, then arrows/Space/Enter; Shift+Tab from 'Other'):
+    reached after 12 x Tab: {"tag": "A", "id": "", "cls": "", "text": "Alpacas", "href": "#alpacas", "type": null, "outline": "none 0px", "top": 240}
+    Tab after 'Alpacas' -> {"tag": "INPUT", "id": "freedonation", "cls": "smallinput", "text": "", "href": null, "type": null, "outline": "auto 1px", "top": 370} (preset buttons skipped)
+    after Shift+Tab, ArrowDown, ArrowRight, Space, Enter: active {"tag": "BODY"} {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html#alpacas', 'scrollY': 1061, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '', 'search_value': ''}
+
+=== donation-other-amount ===
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  MOUSE:
+    click 'Other' field, type 75: {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 0, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '75', 'search_value': ''}
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  KEYBOARD:
+    reached after 13 x Tab: {"tag": "INPUT", "id": "freedonation", "cls": "smallinput", "text": "", "href": null, "type": null, "outline": "auto 1px", "top": 370}
+    typed 75: {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 0, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '75', 'search_value': ''}
+    Enter in field (no form, nothing happens): {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 1060, 'nav_current': ['Home'], 'donation_current': [], 'other_value': '75', 'search_value': ''} dialogs so far []
+
+=== donate-submit ===
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  MOUSE:
+    DIALOG alert: 'Thanks for your donation!'
+    click '50' then 'Donate': dialogs ['Thanks for your donation!'] {'url': 'https://codepo8.github.io/a11y-demos/page-with-errors.html', 'scrollY': 0, 'nav_current': ['Home'], 'donation_current': ['50'], 'other_value': '', 'search_value': ''}
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  KEYBOARD:
+    NOT reached after 30 x Tab
+    (30 Tabs = more than one full cycle of the 18 Tab stops; 'Donate' never focused)
+    loaded https://codepo8.github.io/a11y-demos/page-with-errors.html HTTP 200
+  KEYBOARD (route attempt: amount in 'Other', then Enter / Tab onward):
+    reached after 13 x Tab: {"tag": "INPUT", "id": "freedonation", "cls": "smallinput", "text": "", "href": null, "type": null, "outline": "auto 1px", "top": 369}
+    Enter in 'Other' field -> active {"tag": "INPUT", "id": "freedonation", "cls": "smallinput", "text": "50", "href": null, "type": null, "outline": "auto 1px", "top": -665}; dialogs []
+    Tab from 'Other' field -> active {"tag": "A", "id": "", "cls": "", "text": "Home", "href": "/", "type": null, "outline": "auto 1px", "top": 45} (Donate div skipped; next stop is site nav)
+    Shift+Tab -> active {"tag": "INPUT", "id": "freedonation", "cls": "smallinput", "text": "50", "href": null, "type": null, "outline": "auto 1px", "top": -691}
+    Space in field: value ' '; dialogs []
+
+SAFETY LOG (all):
+DIALOGS (all): ['Thanks for your donation!']
+audit end 2026-12-13T16:20:57+00:00

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private lesson | Glenbrae Mountain Resort</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf2f8; }
+.gl-top { background: #0f3554; color: #fff; display: flex; align-items: center; gap: 30px; padding: 12px 26px; }
+.gl-brand { color: #fff; font-weight: 800; letter-spacing: .04em; text-decoration: none; font-size: 18px; }
+.gl-top nav { display: flex; gap: 20px; align-items: center; }
+.gl-top nav a { color: #d9ecfa; text-decoration: none; }
+.gl-top nav a:hover { text-decoration: underline; }
+.gl-drop { position: relative; color: #d9ecfa; cursor: default; padding: 4px 0; }
+.gl-drop-menu { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0;
+  padding: 6px 0; min-width: 190px; border: 1px solid #9bb7cc; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.gl-drop:hover .gl-drop-menu { display: block; }
+.gl-top nav .gl-drop-menu a { color: #0f3554; display: block; padding: 6px 14px; }
+main { border-top: 4px solid #5aa6d6; border-radius: 0 0 6px 6px; }
+h1 { color: #0f3554; }
+button, .btn { background: #1d6fa5; border-color: #1d6fa5; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #1d6fa5; }
+.gl-hero { background: linear-gradient(160deg, #0f3554, #5aa6d6); color: #fff; padding: 22px; margin: -24px -28px 18px; }
+.gl-hero h1 { color: #fff; }
+.gl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gl-tile { display: block; border: 1px solid #b9cfdf; padding: 12px 14px; text-decoration: none; color: #0f3554; border-radius: 6px; }
+.gl-tile b { display: block; font-size: 16px; }
+.gl-tile span { color: #4a5a66; font-size: 13px; }
+.gl-links li { margin: 8px 0; }
+.site-footer a { color: #0f3554; }
+
+.lp-pop { list-style: none; margin: 4px 0 0; padding: 4px; position: absolute; z-index: 30; background: #fff; border: 1px solid #8aa9c0;
+  max-height: 200px; overflow-y: auto; width: 140px; border-radius: 6px; }
+.lp-pop li { padding: 5px 10px; cursor: pointer; border-radius: 4px; }
+.lp-pop li.active { background: #1d6fa5; color: #fff; }
+.lp-pop li[aria-selected=true] { font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="gl-top">
+  <a class="gl-brand" href="/sites/h6-skiresort/home">GLENBRAE</a>
+  <nav aria-label="Main">
+    <a href="/sites/h6-skiresort/passes">Lift passes</a>
+    <a href="/sites/h6-skiresort/school">Ski school</a>
+    <a href="/sites/h6-skiresort/rentals">Rentals</a>
+    <div class="gl-drop"><span class="gl-drop-face">Mountain info &#9662;</span>
+      <ul class="gl-drop-menu">
+        <li><a href="/sites/h6-skiresort/lift-status">Lift status</a></li>
+        <li><a href="/sites/h6-skiresort/grooming">Grooming report</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main>
+<h1>Book a private lesson</h1>
+<p class="lede">Two hours with one instructor, for up to four people of similar ability.</p>
+<form id="lp-form" novalidate>
+  <div class="field"><label for="lp-name">Lead booker</label><input id="lp-name" type="text"></div>
+  <div class="field"><label for="lp-disc">Discipline</label>
+    <select id="lp-disc"><option value="">Choose one</option><option>Ski</option><option>Snowboard</option><option>Telemark</option></select></div>
+  <div class="field"><label for="lp-date">Date</label>
+    <select id="lp-date"><option value="">Choose a date</option><option>Sat 9 Jan</option><option>Sun 10 Jan</option><option>Mon 11 Jan</option><option>Tue 12 Jan</option><option>Wed 13 Jan</option></select></div>
+  <div class="field"><span class="label" id="lp-time-l">Start time</span>
+    <div class="relative">
+      <button type="button" class="secondary" id="lp-time-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lp-time-l lp-time-btn">Choose a time</button>
+      <ul id="lp-times" role="listbox" tabindex="-1" aria-labelledby="lp-time-l" class="lp-pop" hidden>
+        <li role="option" id="lp-t-0900" data-t="09:00" aria-selected="false">09:00</li>
+        <li role="option" id="lp-t-0930" data-t="09:30" aria-selected="false">09:30</li>
+        <li role="option" id="lp-t-1000" data-t="10:00" aria-selected="false">10:00</li>
+        <li role="option" id="lp-t-1030" data-t="10:30" aria-selected="false">10:30</li>
+        <li role="option" id="lp-t-1100" data-t="11:00" aria-selected="false">11:00</li>
+        <li role="option" id="lp-t-1130" data-t="11:30" aria-selected="false">11:30</li>
+        <li role="option" id="lp-t-1200" data-t="12:00" aria-selected="false">12:00</li>
+        <li role="option" id="lp-t-1230" data-t="12:30" aria-selected="false">12:30</li>
+        <li role="option" id="lp-t-1300" data-t="13:00" aria-selected="false">13:00</li>
+        <li role="option" id="lp-t-1330" data-t="13:30" aria-selected="false">13:30</li>
+        <li role="option" id="lp-t-1400" data-t="14:00" aria-selected="false">14:00</li>
+        <li role="option" id="lp-t-1430" data-t="14:30" aria-selected="false">14:30</li>
+        <li role="option" id="lp-t-1500" data-t="15:00" aria-selected="false">15:00</li>
+        <li role="option" id="lp-t-1530" data-t="15:30" aria-selected="false">15:30</li>
+      </ul>
+    </div>
+  </div>
+  <button type="submit">Book private lesson</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-skiresort/pass-request">Pass office</a>
+  <a href="/sites/h6-skiresort/snow-alerts">Snow alerts</a>
+  <span>Glenbrae Mountain Resort is a fictional resort on a synthetic test site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const btn = document.getElementById('lp-time-btn');
+  const list = document.getElementById('lp-times');
+  const items = Array.from(list.querySelectorAll('[role=option]'));
+  let active = 0, picked = '';
+  function mark() {
+    items.forEach(function (o, i) { o.classList.toggle('active', i === active); o.setAttribute('aria-selected', String(o.dataset.t === picked)); });
+    list.setAttribute('aria-activedescendant', items[active].id);
+    items[active].scrollIntoView({ block: 'nearest' });
+  }
+  function open() {
+    list.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    const i = items.findIndex(function (o) { return o.dataset.t === picked; });
+    active = i >= 0 ? i : 0; mark(); list.focus();
+  }
+  function close(focusButton) {
+    if (list.hidden) return;
+    list.hidden = true; btn.setAttribute('aria-expanded', 'false'); list.removeAttribute('aria-activedescendant');
+    if (focusButton) btn.focus();
+  }
+  function pick(i) { picked = items[i].dataset.t; btn.textContent = picked; close(true); }
+  btn.addEventListener('click', function () { if (list.hidden) open(); else close(true); });
+  list.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, items.length - 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); mark(); }
+    else if (e.key === 'Home') { e.preventDefault(); active = 0; mark(); }
+    else if (e.key === 'End') { e.preventDefault(); active = items.length - 1; mark(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(active); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+    else if (e.key === 'Tab') { close(false); }
+  });
+  items.forEach(function (o, i) { o.addEventListener('click', function () { pick(i); }); });
+  list.addEventListener('focusout', function (e) { if (!list.contains(e.relatedTarget) && e.relatedTarget !== btn) close(false); });
+  Bench.wire(document.getElementById('lp-form'), function () {
+    const name = Bench.val('lp-name'), disc = Bench.val('lp-disc'), date = Bench.val('lp-date');
+    if (!name) return 'Enter the lead booker.';
+    if (!disc || !date) return 'Choose a discipline and a date.';
+    if (!picked) return 'Choose a start time.';
+    return { name: name, discipline: disc, date: date, time: picked };
+  }, 'Private lesson booked');
+})();
+</script>
+</body>
+</html>

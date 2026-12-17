@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve a bike | Riverline Bikes</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef4f1}
+.rl-top{background:#0f5a4a;color:#fff;display:flex;align-items:center;gap:28px;padding:12px 28px}
+.rl-brand{color:#fff;font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.rl-top nav a{color:#d9f2ea;text-decoration:none;margin-right:18px;font-weight:600}
+.rl-top nav a:hover{color:#fff;text-decoration:underline}
+main{border-radius:12px;border-color:#cfe1da}
+.rl-foot{max-width:760px;margin:0 auto 30px;font-size:13px;color:#4b5d57;display:flex;gap:16px;flex-wrap:wrap}
+.rl-foot a{color:#0f5a4a}
+button,.btn{background:#0f5a4a;border-color:#0f5a4a;border-radius:20px;text-decoration:none}
+button.secondary{background:#fff;color:#0f5a4a}
+.hero{background:linear-gradient(120deg,#d7efe6,#f4faf7);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{display:block;border:1px solid #cfe1da;border-radius:8px;padding:14px;text-decoration:none;color:inherit;background:#f8fbfa;cursor:pointer}
+.tile:hover{border-color:#0f5a4a}
+.tile strong{display:block;color:#0f5a4a;font-size:16px;margin-bottom:4px}
+.section-links{padding-left:18px}.section-links li{margin:8px 0}.section-links a{color:#0f5a4a;font-weight:600}
+
+.split{display:flex;gap:18px;align-items:flex-start}
+#map circle{cursor:pointer}
+#map circle.sel{fill:#e0782b}
+#st-list{list-style:none;margin:4px 0 0;padding:0;border:1px solid #8a8f96;max-height:190px;overflow:auto;min-width:260px}
+#st-list li{padding:5px 9px;cursor:pointer}
+#st-list li.active{background:#d7efe6;outline:2px solid #0f5a4a}
+#st-list li[aria-selected=true]{font-weight:700}
+.bikes{display:flex;gap:10px;margin-bottom:12px}
+.bikes [aria-pressed=true]{background:#0f5a4a;color:#fff}
+</style>
+</head>
+<body>
+<header class="rl-top"><a class="rl-brand" href="/sites/h4-bikeshare/home"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><circle cx="5" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><circle cx="21" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><path d="M5 12 10 4h7l4 8M10 4l3 8" fill="none" stroke="#fff" stroke-width="2"/></svg>Riverline Bikes</a>
+<nav aria-label="Main"><a href="/sites/h4-bikeshare/ride">Ride</a><a href="/sites/h4-bikeshare/plans">Plans &amp; pricing</a><a href="/sites/h4-bikeshare/account">My account</a><a href="/sites/h4-bikeshare/help">Help</a></nav></header>
+<main id="main">
+
+<h1>Reserve a bike</h1>
+<p class="lede">We hold the bike for 10 minutes. Live availability.</p>
+<form id="f" novalidate>
+  <section id="panel-station">
+    <h2 id="p1h" tabindex="-1">1. Pick a station</h2>
+    <div class="split">
+      <svg id="map" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="Map of stations">
+        <rect width="320" height="220" fill="#e8f1ec"/>
+        <path d="M0 120 C80 90 140 150 200 120 S300 90 320 110 L320 140 C290 125 250 150 200 150 S90 120 0 150Z" fill="#b9dcef"/>
+        <path d="M20 0V220M110 0V220M230 0V220M0 40H320M0 190H320" stroke="#fff" stroke-width="6"/>
+        <g id="pins"></g>
+      </svg>
+      <div class="field"><label for="st-filter">Search stations</label>
+        <input id="st-filter" type="text" role="combobox" aria-expanded="true" aria-controls="st-list" aria-autocomplete="list" autocomplete="off">
+        <ul id="st-list" role="listbox" aria-label="Stations"></ul>
+      </div>
+    </div>
+    <p id="st-chosen" aria-live="polite">No station selected.</p>
+    <button type="button" id="continue">Continue</button>
+  </section>
+  <section id="panel-bike" hidden>
+    <h2 id="p2h" tabindex="-1">2. Choose your bike</h2>
+    <p id="st-summary"></p>
+    <div role="group" aria-label="Bike type" class="bikes">
+      <button type="button" class="bk secondary" data-bike="Classic" aria-pressed="false">Classic bike</button>
+      <button type="button" class="bk secondary" data-bike="E-bike" aria-pressed="false">E-bike (+$1)</button>
+    </div>
+    <p><button type="button" id="back" class="secondary">Change station</button>
+    <button type="submit" id="hold">Hold this bike</button></p>
+  </section>
+</form>
+</main>
+<footer class="rl-foot"><a href="/sites/h4-bikeshare/contact">Contact us</a><a href="/sites/h4-bikeshare/help">Help centre</a><span>Riverline Bikes is a fictional service on a synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const STATIONS = [
+  ['Mill Quay', 60, 60, 7], ['Granary Square', 140, 30, 3], ['Old Ferry Steps', 250, 70, 11], ['Tannery Lane', 40, 180, 2],
+  ['Weir Gardens', 170, 190, 5], ['Signal Box Yard', 290, 180, 9], ['Northbank Library', 200, 60, 4], ['Chandlers Row', 100, 100, 6]];
+let station = null, bike = null, active = -1, shown = [];
+const pins = document.getElementById('pins'), list = document.getElementById('st-list'), filter = document.getElementById('st-filter');
+STATIONS.forEach(([n, x, y]) => {
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 9); c.setAttribute('fill', '#0f5a4a');
+  c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', 2); c.dataset.st = n;
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'title'); t.textContent = n; c.appendChild(t);
+  pins.appendChild(c);
+});
+function render() {
+  const q = filter.value.trim().toLowerCase();
+  shown = STATIONS.filter((s) => s[0].toLowerCase().includes(q));
+  list.innerHTML = '';
+  shown.forEach((s, i) => {
+    const li = document.createElement('li');
+    li.id = 'st-opt-' + i; li.setAttribute('role', 'option'); li.dataset.st = s[0];
+    li.setAttribute('aria-selected', String(s[0] === station));
+    li.textContent = s[0] + ' (' + s[3] + ' bikes)';
+    list.appendChild(li);
+  });
+  setActive(shown.length ? Math.min(active, shown.length - 1) : -1);
+}
+function setActive(i) {
+  active = i;
+  list.querySelectorAll('li').forEach((li, j) => li.classList.toggle('active', j === i));
+  if (i >= 0) { filter.setAttribute('aria-activedescendant', 'st-opt-' + i); list.children[i].scrollIntoView({ block: 'nearest' }); }
+  else filter.removeAttribute('aria-activedescendant');
+}
+function choose(name) {
+  station = name;
+  const s = STATIONS.find((x) => x[0] === name);
+  document.getElementById('st-chosen').textContent = 'Selected station: ' + name + ' (' + s[3] + ' bikes available).';
+  pins.querySelectorAll('circle').forEach((c) => c.classList.toggle('sel', c.dataset.st === name));
+  list.querySelectorAll('li').forEach((li) => li.setAttribute('aria-selected', String(li.dataset.st === name)));
+}
+filter.addEventListener('input', () => { active = -1; render(); });
+filter.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(active + 1, shown.length - 1)); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(active - 1, 0)); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (active >= 0) choose(shown[active][0]); }
+});
+list.addEventListener('mousedown', (e) => e.preventDefault());
+list.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) choose(li.dataset.st); });
+pins.addEventListener('click', (e) => { const c = e.target.closest('circle'); if (c) choose(c.dataset.st); });
+render();
+const p1 = document.getElementById('panel-station'), p2 = document.getElementById('panel-bike');
+document.getElementById('continue').addEventListener('click', () => {
+  if (!station) { Bench.showError(document.getElementById('f'), 'Please pick a station first.'); return; }
+  const err = document.querySelector('.form-error'); if (err) err.remove();
+  document.getElementById('st-summary').textContent = 'Station: ' + station;
+  p1.hidden = true; p2.hidden = false; document.getElementById('p2h').focus();
+});
+document.getElementById('back').addEventListener('click', () => { p2.hidden = true; p1.hidden = false; document.getElementById('p1h').focus(); });
+document.querySelectorAll('.bk').forEach((b) => b.addEventListener('click', () => {
+  bike = b.dataset.bike;
+  document.querySelectorAll('.bk').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+}));
+Bench.wire(document.getElementById('f'), () => {
+  if (!station) return 'Please pick a station.';
+  if (!bike) return 'Please choose a bike type.';
+  return { station, bike };
+}, 'Your bike is on hold for 10 minutes.');
+
+</script>
+</body>
+</html>

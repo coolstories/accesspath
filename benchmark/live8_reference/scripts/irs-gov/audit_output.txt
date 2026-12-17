@@ -1,0 +1,621 @@
+[05:13:42] chromium 145.0.7632.6
+[05:13:43] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081222691&gcd=13l3l3l3l1l1&n
+[05:13:43] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081222691&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:13:43] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081222691&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:13:43] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081222691&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:13:44] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:13:44] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:13:44] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:13:45] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:13:45] loaded https://www.irs.gov/ status=200
+[05:13:48] site-search [mouse] typed 1040; 'See all results' visible=True
+[05:13:48] site-search [mouse] 'See all results' href=/site-index-search?search=1040
+[05:13:48] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081222691&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:13:48] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081222691&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:13:53] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081222691&gcd=13l3l3l3l1l1&n
+[05:13:53] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081222691&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:13:55] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:13:56] site-search [mouse] clicked 'See all results' -> url https://www.irs.gov/ navigated=False title='Internal Revenue Service | An official website of the United States government'
+[05:13:56] site-search [mouse] no search/submit button exists in the header omnibar (#goBtn absent): True
+[05:13:56] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1
+[05:13:56] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1&npa=0&dma
+[05:13:56] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:13:56] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:13:57] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:13:57] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:13:57] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:13:58] loaded https://www.irs.gov/ status=200
+[05:13:58] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:13:58] site-search [keyboard] Tab x4 -> focus input#omni ""
+[05:14:00] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:01] site-search [keyboard] typed 1040; omni aria-expanded=true
+[05:14:01]   main-frame navigation response 403 https://www.irs.gov/site-index-search?search=1040
+[05:14:01] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436za20gzb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1&npa=0&dma
+[05:14:01] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:01] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:01] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:01] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:01] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:01] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:01] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436za20gzb76811980zd76811980xf1&_p=1797081236571&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dM
+[05:14:01] site-search [keyboard] press Enter -> focus BODY url https://www.irs.gov/site-index-search?search=1040
+[05:14:01] site-search [keyboard] after Enter url https://www.irs.gov/site-index-search?search=1040 navigated=True title='Access Denied' h1='Access Denied'
+[05:14:02] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&n
+[05:14:02] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:03] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:03] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:03] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:03] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:04] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:04] loaded https://www.irs.gov/ status=200
+[05:14:04] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:05] site-search [keyboard-seeall] Tab x4 -> focus input#omni ""
+[05:14:06] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:07] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&n
+[05:14:07] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:08] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:08] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:08] site-search [keyboard-seeall] ArrowDown x6: aria-activedescendant=quick-search-see-all
+[05:14:08]   main-frame navigation response 403 https://www.irs.gov/site-index-search?search=1040
+[05:14:08] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436za20gzb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:08] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:08] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:08] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:08] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:08] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436za20gzb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDh
+[05:14:08] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:08] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081242316&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:09] site-search [keyboard-seeall] press Enter -> focus BODY url https://www.irs.gov/site-index-search?search=1040
+[05:14:09] site-search [keyboard-seeall] after Enter url https://www.irs.gov/site-index-search?search=1040 navigated=True title='Access Denied'
+[05:14:09] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&n
+[05:14:09] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:09] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:09] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:10] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:10] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:10] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:11] loaded https://www.irs.gov/ status=200
+[05:14:11] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:13] search-suggestion [mouse] first suggestion 'General Information' href=/forms-pubs/about-form-1040
+[05:14:13]   main-frame navigation response 200 https://www.irs.gov/forms-pubs/about-form-1040
+[05:14:13] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&n
+[05:14:13] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:13] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:13] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:13] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:13] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:13] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:13] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081249314&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:14] search-suggestion [mouse] clicked suggestion -> url https://www.irs.gov/forms-pubs/about-form-1040 ok=True h1='About Form 1040, U.S. Individual Income Tax Return'
+[05:14:14] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6ca0h2v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1
+[05:14:14] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6ca0h2v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dma
+[05:14:14] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za208zb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:14] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za208zb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:15] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:15] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:15] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:16] loaded https://www.irs.gov/ status=200
+[05:14:16] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:16] search-suggestion [keyboard] Tab x4 -> focus input#omni ""
+[05:14:18] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:19] search-suggestion [keyboard] press ArrowDown -> focus input#omni "1040" url https://www.irs.gov/
+[05:14:19] search-suggestion [keyboard] after ArrowDown: aria-activedescendant=quick-search-option-21181 selected=['/forms-pubs/about-form-1040']
+[05:14:19] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:19] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:19]   main-frame navigation response 200 https://www.irs.gov/forms-pubs/about-form-1040
+[05:14:19] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6ca0h2v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1
+[05:14:19] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:19] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:19] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:19] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:19] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:19] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:19] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6ca0h2v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081254335&gcd=13l3l3l3l1l1&npa=0&dma
+[05:14:20] search-suggestion [keyboard] press Enter -> focus BODY url https://www.irs.gov/forms-pubs/about-form-1040
+[05:14:20] search-suggestion [keyboard] after Enter url https://www.irs.gov/forms-pubs/about-form-1040 ok=True h1='About Form 1040, U.S. Individual Income Tax Return'
+[05:14:21] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&n
+[05:14:21] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:22] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:22] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:22] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:22] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:22] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:23] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:23] loaded https://www.irs.gov/ status=200
+[05:14:24] main-nav-megamenu [mouse] hover File -> aria-expanded=true submenu visible=True
+[05:14:24]   main-frame navigation response 200 https://www.irs.gov/filing/individuals/how-to-file
+[05:14:24] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&n
+[05:14:24] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:24] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:24] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:24] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:24] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:24] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:24] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081261022&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:24] main-nav-megamenu [mouse] clicked 'How to file' -> url https://www.irs.gov/filing/individuals/how-to-file ok=True h1=''
+[05:14:25] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1
+[05:14:25] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1&npa=0&dma
+[05:14:25] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:25] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:25] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:25] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:25] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:27] loaded https://www.irs.gov/ status=200
+[05:14:27] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:27] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:27] main-nav-megamenu [keyboard] Tab x6 -> focus a#accessible-megamenu-nav-item-0 "File"
+[05:14:27] main-nav-megamenu [keyboard] on focus: aria-expanded=false submenu visible=False
+[05:14:28] main-nav-megamenu [keyboard] press   -> focus a#accessible-megamenu-nav-item-0 "File" url https://www.irs.gov/
+[05:14:28] main-nav-megamenu [keyboard] after Space: url https://www.irs.gov/ aria-expanded=true submenu visible=True
+[05:14:29] main-nav-megamenu [keyboard] Tab x8 -> focus a#accessible-megamenu-file-submenu-10 "How to file"
+[05:14:29] main-nav-megamenu [keyboard] submenu still visible=True
+[05:14:29]   main-frame navigation response 200 https://www.irs.gov/filing/individuals/how-to-file
+[05:14:29] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1
+[05:14:29] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:29] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:29] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:29] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:29] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1&npa=0&dma
+[05:14:29] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:29] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zb76811980zd76811980xf1&_p=1797081265165&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:29] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:29] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:29] main-nav-megamenu [keyboard] press Enter -> focus BODY url https://www.irs.gov/filing/individuals/how-to-file
+[05:14:29] main-nav-megamenu [keyboard] after Enter url https://www.irs.gov/filing/individuals/how-to-file ok=True h1=''
+[05:14:30] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6ca0h2v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081269798&gcd=13l3l3l3l1l1
+[05:14:30] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6ca0h2v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081269798&gcd=13l3l3l3l1l1&npa=0&dma
+[05:14:30] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081269798&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:30] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081269798&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:30] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:30] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:30] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:31] loaded https://www.irs.gov/ status=200
+[05:14:31] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:32] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:32] main-nav-megamenu [keyboard-escape] Tab x6 -> focus a#accessible-megamenu-nav-item-0 "File"
+[05:14:32] main-nav-megamenu [keyboard-escape] press   -> focus a#accessible-megamenu-nav-item-0 "File" url https://www.irs.gov/
+[05:14:33] main-nav-megamenu [keyboard-escape] press Tab -> focus a#accessible-megamenu-file-submenu-2 "Individuals" url https://www.irs.gov/
+[05:14:33] main-nav-megamenu [keyboard-escape] press Escape -> focus a#accessible-megamenu-nav-item-0 "File" url https://www.irs.gov/
+[05:14:33] main-nav-megamenu [keyboard-escape] after Escape submenu visible=False expanded=false
+[05:14:35] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081274439&gcd=13l3l3l3l1l1
+[05:14:35] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081274439&gcd=13l3l3l3l1l1&npa=0&dma
+[05:14:35] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081274439&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:35] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081274439&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:35] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:35] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:36] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:36] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:36] loaded https://www.irs.gov/ status=200
+[05:14:36] sign-in-menu [mouse] initial {'menu_show': False, 'menu_visible': False, 'toggle_expanded': None, 'links': ['Individual->https://sa.www4.irs.gov/ola', 'Business->https://sa.www4.irs.gov/bola', 'Tax Pro->https://sa.www4.irs.gov/taxpro', 'Create account->/your-account']}
+[05:14:37] sign-in-menu [mouse] after click {'menu_show': True, 'menu_visible': True, 'toggle_expanded': 'true', 'links': ['Individual->https://sa.www4.irs.gov/ola', 'Business->https://sa.www4.irs.gov/bola', 'Tax Pro->https://sa.www4.irs.gov/taxpro', 'Create account->/your-account']}
+[05:14:38] sign-in-menu [mouse] after click outside menu_show=False
+[05:14:39] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081279065&gcd=13l3l3l3l1l1&n
+[05:14:39] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081279065&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:39] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081279065&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:39] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081279065&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:39] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:39] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:39] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:41] loaded https://www.irs.gov/ status=200
+[05:14:41] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:41] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:41] sign-in-menu [keyboard] Tab x5 -> focus span.dropdown-toggle.nav-link "Sign in"
+[05:14:42] sign-in-menu [keyboard] press Enter -> focus span.dropdown-toggle.nav-link "Sign in" url https://www.irs.gov/
+[05:14:42] sign-in-menu [keyboard] after Enter: menu_show=False visible=False
+[05:14:42] sign-in-menu [keyboard] press ArrowDown -> focus span.dropdown-toggle.nav-link "Sign in" url https://www.irs.gov/
+[05:14:42] sign-in-menu [keyboard] after ArrowDown: menu_show=True visible=True expanded=true
+[05:14:43] sign-in-menu [keyboard] press Tab -> focus a.btn.btn-primary "Individual" url https://www.irs.gov/
+[05:14:43] sign-in-menu [keyboard] press Tab -> focus a.btn.btn-primary "Business" url https://www.irs.gov/
+[05:14:43] sign-in-menu [keyboard] press Tab -> focus a.btn.btn-primary "Tax Pro" url https://www.irs.gov/
+[05:14:43] sign-in-menu [keyboard] press Tab -> focus a.btn.nav-link "Create account" url https://www.irs.gov/
+[05:14:44] sign-in-menu [keyboard] press Escape -> focus span.dropdown-toggle.nav-link "Sign in" url https://www.irs.gov/
+[05:14:44] sign-in-menu [keyboard] after Escape menu_show=False
+[05:14:44] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081284308&gcd=13l3l3l3l1l1&n
+[05:14:44] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081284308&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:44] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081284308&gcd=13l3l3l3l1l1&npa=0&dm
+[05:14:44] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081284308&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:14:44] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:45] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:45] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:46] loaded https://www.irs.gov/ status=200
+[05:14:46] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:46] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:46] sign-in-menu [keyboard-space] Tab x5 -> focus span.dropdown-toggle.nav-link "Sign in"
+[05:14:47] sign-in-menu [keyboard-space] press   -> focus BODY url https://www.irs.gov/
+[05:14:47] sign-in-menu [keyboard-space] after Space: menu_show=False visible=False scrollY=820
+[05:14:47] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&n
+[05:14:47] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:47] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:47] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:48] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:48] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:48] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:49] loaded https://www.irs.gov/ status=200
+[05:14:49] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:50] language-switcher [mouse] after click {'expanded': 'true', 'show': True, 'visible': True}
+[05:14:50]   main-frame navigation response 200 https://www.irs.gov/es
+[05:14:50] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&n
+[05:14:50] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:50] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:50] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:50] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:50] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:50] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:50] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081287505&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:50] language-switcher [mouse] clicked Español -> url https://www.irs.gov/es ok=True lang=es
+[05:14:51] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&n
+[05:14:51] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:51] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:51] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:51] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:52] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:52] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:53] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:53] loaded https://www.irs.gov/ status=200
+[05:14:53] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:54] language-switcher [keyboard] Tab x15 -> focus button#languageSwitcher.btn.btn-default "English"
+[05:14:55] language-switcher [keyboard] press Enter -> focus button#languageSwitcher.btn.btn-default "English" url https://www.irs.gov/
+[05:14:55] language-switcher [keyboard] after Enter {'expanded': 'true', 'show': True, 'visible': True}
+[05:14:55] language-switcher [keyboard] Tab x1 -> focus a.language-link "Español"
+[05:14:55]   main-frame navigation response 200 https://www.irs.gov/es
+[05:14:55] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&n
+[05:14:55] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:55] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:55] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:55] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:55] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:55] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:55] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081290891&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:55] language-switcher [keyboard] press Enter -> focus BODY url https://www.irs.gov/es
+[05:14:55] language-switcher [keyboard] after Enter url https://www.irs.gov/es ok=True lang=es
+[05:14:57] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081296579&gcd=13l3l3l3l1l1&n
+[05:14:57] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081296579&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:14:57] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081296579&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:14:57] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081296579&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:14:57] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:14:57] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:14:57] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:58] loaded https://www.irs.gov/ status=200
+[05:14:58] gov-banner-toggle [mouse] initial {'expanded': 'false', 'content_hidden': True, 'content_visible': False}
+[05:14:59] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:14:59] gov-banner-toggle [mouse] after click {'expanded': 'true', 'content_hidden': False, 'content_visible': True}
+[05:15:00] gov-banner-toggle [mouse] after 2nd click {'expanded': 'false', 'content_hidden': True, 'content_visible': False}
+[05:15:00] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081300478&gcd=13l3l3l3l1l1&n
+[05:15:00] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081300478&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:15:00] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081300478&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:15:00] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081300478&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:15:01] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:01] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:15:01] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:15:02] loaded https://www.irs.gov/ status=200
+[05:15:02] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:02] gov-banner-toggle [keyboard] Tab x2 -> focus button.usa-banner__button "Here's how you know"
+[05:15:03] gov-banner-toggle [keyboard] press Enter -> focus button.usa-banner__button "Here's how you know" url https://www.irs.gov/
+[05:15:03] gov-banner-toggle [keyboard] after Enter {'expanded': 'true', 'content_hidden': False, 'content_visible': True}
+[05:15:03] gov-banner-toggle [keyboard] press   -> focus button.usa-banner__button "Here's how you know" url https://www.irs.gov/
+[05:15:03] gov-banner-toggle [keyboard] after Space {'expanded': 'false', 'content_hidden': True, 'content_visible': False}
+[05:15:04] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081304077&gcd=13l3l3l3l1l1
+[05:15:04] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91h1v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081304077&gcd=13l3l3l3l1l1&npa=0&dma
+[05:15:04] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081304077&gcd=13l3l3l3l1l1&npa=0&dm
+[05:15:04] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081304077&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:15:04] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:15:04] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:04] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:15:06] loaded https://www.irs.gov/ status=200
+[05:15:06] dismiss-promo-banner [mouse] initial {'close_present': True, 'link_visible': True}
+[05:15:06] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:06] dismiss-promo-banner [mouse] after click {'close_present': True, 'link_visible': False}
+[05:15:07] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081307153&gcd=13l3l3l3l1l1&n
+[05:15:07] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081307153&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:15:07] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081307153&gcd=13l3l3l3l1l1&npa=0&dm
+[05:15:07] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb76811980zd76811980xf1&_p=1797081307153&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:15:07] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:15:07] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:07] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:15:09] loaded https://www.irs.gov/ status=200
+[05:15:09] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:09] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:10] dismiss-promo-banner [keyboard] Tab x17 -> focus button.trump-accounts-close "Dismiss banner"
+[05:15:11] dismiss-promo-banner [keyboard] press Enter -> focus BODY url https://www.irs.gov/
+[05:15:11] dismiss-promo-banner [keyboard] after Enter {'close_present': True, 'link_visible': False}
+[05:15:11] dismiss-promo-banner [keyboard] press Tab -> focus a.btn.btn-primary "Create account" url https://www.irs.gov/
+[05:15:13] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081312226&gcd=13l3l3l3l1l1&n
+[05:15:13] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081312226&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:15:13] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081312226&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:15:13] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081312226&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:15:13] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/GyUpcDJ/waDN6AQ
+[05:15:14] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:15:14] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:15:14] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/GyUpcDJ/waDN6AQ
+[05:15:15] loaded https://www.irs.gov/ status=200
+[05:15:15] audience-tabs [mouse] initial individuals-tab:sel=true,paneVisible=true | businesses-tab:sel=false,paneVisible=false | tax-professionals-tab:sel=false,paneVisible=false | tax-exempt-organizations-tab:sel=false,paneVisible=false | government-entities-tab:sel=false,paneVisible=false
+[05:15:15] audience-tabs [mouse] after click Businesses individuals-tab:sel=false,paneVisible=false | businesses-tab:sel=true,paneVisible=true | tax-professionals-tab:sel=false,paneVisible=false | tax-exempt-organizations-tab:sel=false,paneVisible=false | government-entities-tab:sel=false,paneVisible=false
+[05:15:16] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081316110&gcd=13l3l3l3l1l1&n
+[05:15:16] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081316110&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:15:16] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081316110&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:15:16] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081316110&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:15:16] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:15:16] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:16] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:15:18] loaded https://www.irs.gov/ status=200
+[05:15:18] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:18] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:20] audience-tabs [keyboard] Tab x27 -> focus button#individuals-tab.nav-link.active "Individuals"
+[05:15:21] audience-tabs [keyboard] press ArrowRight -> focus button#businesses-tab.nav-link "Businesses" url https://www.irs.gov/
+[05:15:21] audience-tabs [keyboard] after ArrowRight individuals-tab:sel=true,paneVisible=true | businesses-tab:sel=false,paneVisible=false | tax-professionals-tab:sel=false,paneVisible=false | tax-exempt-organizations-tab:sel=false,paneVisible=false | government-entities-tab:sel=false,paneVisible=false
+[05:15:21] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081316110&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:15:21] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081316110&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:15:21] audience-tabs [keyboard] press Enter -> focus button#businesses-tab.nav-link.active "Businesses" url https://www.irs.gov/
+[05:15:21] audience-tabs [keyboard] after Enter on focused tab individuals-tab:sel=false,paneVisible=false | businesses-tab:sel=true,paneVisible=true | tax-professionals-tab:sel=false,paneVisible=false | tax-exempt-organizations-tab:sel=false,paneVisible=false | government-entities-tab:sel=false,paneVisible=false
+[05:15:21] audience-tabs [keyboard] press Tab -> focus button#tax-professionals-tab.nav-link "Tax professionals" url https://www.irs.gov/
+[05:15:22] audience-tabs [keyboard] press Tab -> focus button#tax-exempt-organizations-tab.nav-link "Tax-exempt organizations" url https://www.irs.gov/
+[05:15:22] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081322400&gcd=13l3l3l3l1l1&n
+[05:15:22] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081322400&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:15:22] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081322400&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:15:22] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081322400&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:15:23] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:23] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:15:23] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:15:24] loaded https://www.irs.gov/ status=200
+[05:15:24] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:24] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:26] audience-tabs [keyboard-tab-space] Tab x29 -> focus button#tax-professionals-tab.nav-link "Tax professionals"
+[05:15:27] audience-tabs [keyboard-tab-space] press   -> focus button#tax-professionals-tab.nav-link.active "Tax professionals" url https://www.irs.gov/
+[05:15:27] audience-tabs [keyboard-tab-space] after Space on Tax professionals individuals-tab:sel=false,paneVisible=false | businesses-tab:sel=false,paneVisible=false | tax-professionals-tab:sel=true,paneVisible=true | tax-exempt-organizations-tab:sel=false,paneVisible=false | government-entities-tab:sel=false,paneVisible=false
+[05:15:29] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081328229&gcd=13l3l3l3l1l1&n
+[05:15:29] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081328229&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:15:29] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081328229&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:15:29] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081328229&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:15:29] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:29] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:15:30] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:15:30] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:30] loaded https://www.irs.gov/ status=200
+[05:15:30] accordion-expand-collapse [mouse] initial {'label': 'Amended return', 'expanded': 'false', 'panel_hidden_attr': 'until-found', 'panel_height': 1, 'panel_text': ''}
+[05:15:31] accordion-expand-collapse [mouse] after click {'label': 'Amended return', 'expanded': 'true', 'panel_hidden_attr': None, 'panel_height': 75, 'panel_text': 'File an amended return to fix a mistake '}
+[05:15:32] accordion-expand-collapse [mouse] after 2nd click {'label': 'Amended return', 'expanded': 'false', 'panel_hidden_attr': 'until-found', 'panel_height': 1, 'panel_text': ''}
+[05:15:33] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081332847&gcd=13l3l3l3l1l1&n
+[05:15:33] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081332847&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:15:33] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081332847&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:15:33] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081332847&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:15:33] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:15:33] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:33] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:15:34] loaded https://www.irs.gov/ status=200
+[05:15:34] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:35] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:37] accordion-expand-collapse [keyboard] Tab x34 -> focus button.accordion-trigger "Amended return"
+[05:15:38] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081332847&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:15:38] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb76811980zd76811980xf1&_p=1797081332847&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:15:38] accordion-expand-collapse [keyboard] press Enter -> focus button.accordion-trigger "Amended return" url https://www.irs.gov/
+[05:15:38] accordion-expand-collapse [keyboard] after Enter {'label': 'Amended return', 'expanded': 'true', 'panel_hidden_attr': None, 'panel_height': 75, 'panel_text': 'File an amended return to fix a mistake '}
+[05:15:39] accordion-expand-collapse [keyboard] press   -> focus button.accordion-trigger "Amended return" url https://www.irs.gov/
+[05:15:39] accordion-expand-collapse [keyboard] after Space {'label': 'Amended return', 'expanded': 'false', 'panel_hidden_attr': 'until-found', 'panel_height': 1, 'panel_text': ''}
+[05:15:40] accordion-expand-collapse [keyboard] press   -> focus button.accordion-trigger "Amended return" url https://www.irs.gov/
+[05:15:40] accordion-expand-collapse [keyboard] after Space again {'label': 'Amended return', 'expanded': 'true', 'panel_hidden_attr': None, 'panel_height': 75, 'panel_text': 'File an amended return to fix a mistake '}
+[05:15:40] accordion-expand-collapse [keyboard] Tab x1 -> focus a "File an amended return"
+[05:15:40] accordion-expand-collapse [keyboard] link inside expanded panel reachable by Tab: True
+[05:15:40] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081340489&gcd=13l3l3l3l1l1&n
+[05:15:40] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6c91v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081340489&gcd=13l3l3l3l1l1&npa=0&dma=0
+[05:15:40] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081340489&gcd=13l3l3l3l1l1&npa=0&dma=
+[05:15:40] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb76811980zd76811980xf1&_p=1797081340489&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMD
+[05:15:41] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:41] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:15:41] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:15:42] loaded https://www.irs.gov/ status=200
+[05:15:42] news-carousel [mouse] initial {'current': '0', 'active': '0,1,2,3', 'dot': 1}
+[05:15:42] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:43] news-carousel [mouse] after Next {'current': '1', 'active': '1,2,3,4', 'dot': 2}
+[05:15:44] news-carousel [mouse] after Previous {'current': '0', 'active': '0,1,2,3', 'dot': 1}
+[05:15:45] news-carousel [mouse] after dot 3 {'current': '2', 'active': '2,3,4', 'dot': 3}
+[05:15:46] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6ca0h2v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081346202&gcd=13l3l3l3l1l1
+[05:15:46] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6ca0h2v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081346202&gcd=13l3l3l3l1l1&npa=0&dma
+[05:15:47] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za208zb76811980zd76811980xf1&_p=1797081346202&gcd=13l3l3l3l1l1&npa=0&dm
+[05:15:47] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za208zb76811980zd76811980xf1&_p=1797081346202&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:15:47] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:48] ABORTED POST https://analytics-fe.digital-cloud-gov.medallia.com/api/web/events
+[05:15:48] ABORTED POST https://gov1.siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php?Q_ZoneID=ZN_Z446M0pT6cT85k5&Q_CLIENTVERSION=2.63.0&Q_CLIENTTYPE=web
+[05:15:48] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:49] loaded https://www.irs.gov/ status=200
+[05:15:49] news-carousel [keyboard] initial {'current': '0', 'active': '0,1,2,3', 'dot': 1}
+[05:15:49] ABORTED POST https://www.irs.gov/3gnI3D-o-aEPbvnzDw/0z9kQpJ1OiVY/BQFIOFZ1QQM/WRpJOz1/QHjJ6AQ
+[05:15:52] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb76811980zd76811980xf1&_p=1797081346202&gcd=13l3l3l3l1l1&npa=0&dm
+[05:15:52] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb76811980zd76811980xf1&_p=1797081346202&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=d
+[05:15:53] news-carousel [keyboard] Tab x46 -> focus button.slick-next.slick-arrow "Next"
+[05:15:54] news-carousel [keyboard] press Enter -> focus button.slick-next.slick-arrow "Next" url https://www.irs.gov/
+[05:15:54] news-carousel [keyboard] after Enter on Next {'current': '1', 'active': '1,2,3,4', 'dot': 2}
+[05:15:55] news-carousel [keyboard] press   -> focus button.slick-next.slick-arrow "Next" url https://www.irs.gov/
+[05:15:55] news-carousel [keyboard] after Space on Next {'current': '2', 'active': '2,3,4', 'dot': 3}
+[05:15:55] news-carousel [keyboard] Shift+Tab x5 -> focus button.slick-prev.slick-arrow "Previous"
+[05:15:55] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6ca0h2v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081346202&gcd=13l3l3l3l1l1
+[05:15:55] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-ZY6FM95CS5&gtm=45je6ca0h2v879551436z876811980za20gzb76811980zd76811980xf1&_p=1797081346202&gcd=13l3l3l3l1l1&npa=0&dma
+[05:15:56] news-carousel [keyboard] press Enter -> focus button.slick-prev.slick-arrow "Previous" url https://www.irs.gov/
+[05:15:56] news-carousel [keyboard] after Enter on Previous {'current': '1', 'active': '1,2,3,4', 'dot': 2}
+[05:15:57] news-carousel [keyboard] Tab x8 -> focus button "Go to slide 3 : Volunteers needed"
+[05:15:58] news-carousel [keyboard] press Enter -> focus button "Go to slide 3 : Volunteers needed" url https://www.irs.gov/
+[05:15:58] news-carousel [keyboard] after Enter on dot 3 {'current': '2', 'active': '2,3,4', 'dot': 3}
+
+===== RESULTS JSON =====
+{
+ "site-search": {
+  "mouse": [
+   "typed 1040; 'See all results' visible=True",
+   "'See all results' href=/site-index-search?search=1040",
+   "clicked 'See all results' -> url https://www.irs.gov/ navigated=False title='Internal Revenue Service | An official website of the United States government'",
+   "no search/submit button exists in the header omnibar (#goBtn absent): True"
+  ],
+  "keyboard": [
+   "Tab x4 -> focus input#omni \"\"",
+   "typed 1040; omni aria-expanded=true",
+   "press Enter -> focus BODY url https://www.irs.gov/site-index-search?search=1040",
+   "after Enter url https://www.irs.gov/site-index-search?search=1040 navigated=True title='Access Denied' h1='Access Denied'"
+  ],
+  "keyboard-seeall": [
+   "Tab x4 -> focus input#omni \"\"",
+   "ArrowDown x6: aria-activedescendant=quick-search-see-all",
+   "press Enter -> focus BODY url https://www.irs.gov/site-index-search?search=1040",
+   "after Enter url https://www.irs.gov/site-index-search?search=1040 navigated=True title='Access Denied'"
+  ]
+ },
+ "search-suggestion": {
+  "mouse": [
+   "first suggestion 'General Information' href=/forms-pubs/about-form-1040",
+   "clicked suggestion -> url https://www.irs.gov/forms-pubs/about-form-1040 ok=True h1='About Form 1040, U.S. Individual Income Tax Return'"
+  ],
+  "keyboard": [
+   "Tab x4 -> focus input#omni \"\"",
+   "press ArrowDown -> focus input#omni \"1040\" url https://www.irs.gov/",
+   "after ArrowDown: aria-activedescendant=quick-search-option-21181 selected=['/forms-pubs/about-form-1040']",
+   "press Enter -> focus BODY url https://www.irs.gov/forms-pubs/about-form-1040",
+   "after Enter url https://www.irs.gov/forms-pubs/about-form-1040 ok=True h1='About Form 1040, U.S. Individual Income Tax Return'"
+  ]
+ },
+ "main-nav-megamenu": {
+  "mouse": [
+   "hover File -> aria-expanded=true submenu visible=True",
+   "clicked 'How to file' -> url https://www.irs.gov/filing/individuals/how-to-file ok=True h1=''"
+  ],
+  "keyboard": [
+   "Tab x6 -> focus a#accessible-megamenu-nav-item-0 \"File\"",
+   "on focus: aria-expanded=false submenu visible=False",
+   "press   -> focus a#accessible-megamenu-nav-item-0 \"File\" url https://www.irs.gov/",
+   "after Space: url https://www.irs.gov/ aria-expanded=true submenu visible=True",
+   "Tab x8 -> focus a#accessible-megamenu-file-submenu-10 \"How to file\"",
+   "submenu still visible=True",
+   "press Enter -> focus BODY url https://www.irs.gov/filing/individuals/how-to-file",
+   "after Enter url https://www.irs.gov/filing/individuals/how-to-file ok=True h1=''"
+  ],
+  "keyboard-escape": [
+   "Tab x6 -> focus a#accessible-megamenu-nav-item-0 \"File\"",
+   "press   -> focus a#accessible-megamenu-nav-item-0 \"File\" url https://www.irs.gov/",
+   "press Tab -> focus a#accessible-megamenu-file-submenu-2 \"Individuals\" url https://www.irs.gov/",
+   "press Escape -> focus a#accessible-megamenu-nav-item-0 \"File\" url https://www.irs.gov/",
+   "after Escape submenu visible=False expanded=false"
+  ]
+ },
+ "sign-in-menu": {
+  "mouse": [
+   "initial {'menu_show': False, 'menu_visible': False, 'toggle_expanded': None, 'links': ['Individual->https://sa.www4.irs.gov/ola', 'Business->https://sa.www4.irs.gov/bola', 'Tax Pro->https://sa.www4.irs.gov/taxpro', 'Create account->/your-account']}",
+   "after click {'menu_show': True, 'menu_visible': True, 'toggle_expanded': 'true', 'links': ['Individual->https://sa.www4.irs.gov/ola', 'Business->https://sa.www4.irs.gov/bola', 'Tax Pro->https://sa.www4.irs.gov/taxpro', 'Create account->/your-account']}",
+   "after click outside menu_show=False"
+  ],
+  "keyboard": [
+   "Tab x5 -> focus span.dropdown-toggle.nav-link \"Sign in\"",
+   "press Enter -> focus span.dropdown-toggle.nav-link \"Sign in\" url https://www.irs.gov/",
+   "after Enter: menu_show=False visible=False",
+   "press ArrowDown -> focus span.dropdown-toggle.nav-link \"Sign in\" url https://www.irs.gov/",
+   "after ArrowDown: menu_show=True visible=True expanded=true",
+   "press Tab -> focus a.btn.btn-primary \"Individual\" url https://www.irs.gov/",
+   "press Tab -> focus a.btn.btn-primary \"Business\" url https://www.irs.gov/",
+   "press Tab -> focus a.btn.btn-primary \"Tax Pro\" url https://www.irs.gov/",
+   "press Tab -> focus a.btn.nav-link \"Create account\" url https://www.irs.gov/",
+   "press Escape -> focus span.dropdown-toggle.nav-link \"Sign in\" url https://www.irs.gov/",
+   "after Escape menu_show=False"
+  ],
+  "keyboard-space": [
+   "Tab x5 -> focus span.dropdown-toggle.nav-link \"Sign in\"",
+   "press   -> focus BODY url https://www.irs.gov/",
+   "after Space: menu_show=False visible=False scrollY=820"
+  ]
+ },
+ "language-switcher": {
+  "mouse": [
+   "after click {'expanded': 'true', 'show': True, 'visible': True}",
+   "clicked Español -> url https://www.irs.gov/es ok=True lang=es"
+  ],
+  "keyboard": [
+   "Tab x15 -> focus button#languageSwitcher.btn.btn-default \"English\"",
+   "press Enter -> focus button#languageSwitcher.btn.btn-default \"English\" url https://www.irs.gov/",
+   "after Enter {'expanded': 'true', 'show': True, 'visible': True}",
+   "Tab x1 -> focus a.language-link \"Español\"",
+   "press Enter -> focus BODY url https://www.irs.gov/es",
+   "after Enter url https://www.irs.gov/es ok=True lang=es"
+  ]
+ },
+ "gov-banner-toggle": {
+  "mouse": [
+   "initial {'expanded': 'false', 'content_hidden': True, 'content_visible': False}",
+   "after click {'expanded': 'true', 'content_hidden': False, 'content_visible': True}",
+   "after 2nd click {'expanded': 'false', 'content_hidden': True, 'content_visible': False}"
+  ],
+  "keyboard": [
+   "Tab x2 -> focus button.usa-banner__button \"Here's how you know\"",
+   "press Enter -> focus button.usa-banner__button \"Here's how you know\" url https://www.irs.gov/",
+   "after Enter {'expanded': 'true', 'content_hidden': False, 'content_visible': True}",
+   "press   -> focus button.usa-banner__button \"Here's how you know\" url https://www.irs.gov/",
+   "after Space {'expanded': 'false', 'content_hidden': True, 'content_visible': False}"
+  ]
+ },
+ "dismiss-promo-banner": {
+  "mouse": [
+   "initial {'close_present': True, 'link_visible': True}",
+   "after click {'close_present': True, 'link_visible': False}"
+  ],
+  "keyboard": [
+   "Tab x17 -> focus button.trump-accounts-close \"Dismiss banner\"",
+   "press Enter -> focus BODY url https://www.irs.gov/",
+   "after Enter {'close_present': True, 'link_visible': False}",
+   "press Tab -> focus a.btn.btn-primary \"Create account\" url https://www.irs.gov/"
+  ]
+ },
+ "audience-tabs": {
+  "mouse": [
+   "initial individuals-tab:sel=true,paneVisible=true | businesses-tab:sel=false,paneVisible=false | tax-professionals-tab:sel=false,paneVisible=false | tax-exempt-organizations-tab:sel=false,paneVisible=false | government-entities-tab:sel=false,paneVisible=false",
+   "after click Businesses individuals-tab:sel=false,paneVisible=false | businesses-tab:sel=true,paneVisible=true | tax-professionals-tab:sel=false,paneVisible=false | tax-exempt-organizations-tab:sel=false,paneVisible=false | government-entities-tab:sel=false,paneVisible=false"
+  ],
+  "keyboard": [
+   "Tab x27 -> focus button#individuals-tab.nav-link.active \"Individuals\"",
+   "press ArrowRight -> focus button#businesses-tab.nav-link \"Businesses\" url https://www.irs.gov/",
+   "after ArrowRight individuals-tab:sel=true,paneVisible=true | businesses-tab:sel=false,paneVisible=false | tax-professionals-tab:sel=false,paneVisible=false | tax-exempt-organizations-tab:sel=false,paneVisible=false | government-entities-tab:sel=false,paneVisible=false",
+   "press Enter -> focus button#businesses-tab.nav-link.active \"Businesses\" url https://www.irs.gov/",
+   "after Enter on focused tab individuals-tab:sel=false,paneVisible=false | businesses-tab:sel=true,paneVisible=true | tax-professionals-tab:sel=false,paneVisible=false | tax-exempt-organizations-tab:sel=false,paneVisible=false | government-entities-tab:sel=false,paneVisible=false",
+   "press Tab -> focus button#tax-professionals-tab.nav-link \"Tax professionals\" url https://www.irs.gov/",
+   "press Tab -> focus button#tax-exempt-organizations-tab.nav-link \"Tax-exempt organizations\" url https://www.irs.gov/"
+  ],
+  "keyboard-tab-space": [
+   "Tab x29 -> focus button#tax-professionals-tab.nav-link \"Tax professionals\"",
+   "press   -> focus button#tax-professionals-tab.nav-link.active \"Tax professionals\" url https://www.irs.gov/",
+   "after Space on Tax professionals individuals-tab:sel=false,paneVisible=false | businesses-tab:sel=false,paneVisible=false | tax-professionals-tab:sel=true,paneVisible=true | tax-exempt-organizations-tab:sel=false,paneVisible=false | government-entities-tab:sel=false,paneVisible=false"
+  ]
+ },
+ "accordion-expand-collapse": {
+  "mouse": [
+   "initial {'label': 'Amended return', 'expanded': 'false', 'panel_hidden_attr': 'until-found', 'panel_height': 1, 'panel_text': ''}",
+   "after click {'label': 'Amended return', 'expanded': 'true', 'panel_hidden_attr': None, 'panel_height': 75, 'panel_text': 'File an amended return to fix a mistake '}",
+   "after 2nd click {'label': 'Amended return', 'expanded': 'false', 'panel_hidden_attr': 'until-found', 'panel_height': 1, 'panel_text': ''}"
+  ],
+  "keyboard": [
+   "Tab x34 -> focus button.accordion-trigger \"Amended return\"",
+   "press Enter -> focus button.accordion-trigger \"Amended return\" url https://www.irs.gov/",
+   "after Enter {'label': 'Amended return', 'expanded': 'true', 'panel_hidden_attr': None, 'panel_height': 75, 'panel_text': 'File an amended return to fix a mistake '}",
+   "press   -> focus button.accordion-trigger \"Amended return\" url https://www.irs.gov/",
+   "after Space {'label': 'Amended return', 'expanded': 'false', 'panel_hidden_attr': 'until-found', 'panel_height': 1, 'panel_text': ''}",
+   "press   -> focus button.accordion-trigger \"Amended return\" url https://www.irs.gov/",
+   "after Space again {'label': 'Amended return', 'expanded': 'true', 'panel_hidden_attr': None, 'panel_height': 75, 'panel_text': 'File an amended return to fix a mistake '}",
+   "Tab x1 -> focus a \"File an amended return\"",
+   "link inside expanded panel reachable by Tab: True"
+  ]
+ },
+ "news-carousel": {
+  "mouse": [
+   "initial {'current': '0', 'active': '0,1,2,3', 'dot': 1}",
+   "after Next {'current': '1', 'active': '1,2,3,4', 'dot': 2}",
+   "after Previous {'current': '0', 'active': '0,1,2,3', 'dot': 1}",
+   "after dot 3 {'current': '2', 'active': '2,3,4', 'dot': 3}"
+  ],
+  "keyboard": [
+   "initial {'current': '0', 'active': '0,1,2,3', 'dot': 1}",
+   "Tab x46 -> focus button.slick-next.slick-arrow \"Next\"",
+   "press Enter -> focus button.slick-next.slick-arrow \"Next\" url https://www.irs.gov/",
+   "after Enter on Next {'current': '1', 'active': '1,2,3,4', 'dot': 2}",
+   "press   -> focus button.slick-next.slick-arrow \"Next\" url https://www.irs.gov/",
+   "after Space on Next {'current': '2', 'active': '2,3,4', 'dot': 3}",
+   "Shift+Tab x5 -> focus button.slick-prev.slick-arrow \"Previous\"",
+   "press Enter -> focus button.slick-prev.slick-arrow \"Previous\" url https://www.irs.gov/",
+   "after Enter on Previous {'current': '1', 'active': '1,2,3,4', 'dot': 2}",
+   "Tab x8 -> focus button \"Go to slide 3 : Volunteers needed\"",
+   "press Enter -> focus button \"Go to slide 3 : Volunteers needed\" url https://www.irs.gov/",
+   "after Enter on dot 3 {'current': '2', 'active': '2,3,4', 'dot': 3}"
+  ]
+ }
+}

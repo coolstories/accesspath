@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Garden club search</title>
+<style>.box{display:inline-block;padding:8px 14px;border:1px solid #333;margin:6px;cursor:pointer}#form,#map{display:none}</style></head>
+<body>
+<header>
+  <div class="box" id="search-box" tabindex="0" aria-label="Search the garden club"><span id="search-caption">Search the garden club</span></div>
+  <div class="box" id="plot-box" tabindex="0" aria-label="Find a plot"><span>Find a plot</span></div>
+  <div class="box" id="map-box" tabindex="0" aria-label="Show the allotment map"><span id="map-caption">Show the allotment map</span></div>
+</header>
+<main>
+  <form id="form" action="/sites/t8-live/focus-container" method="get"><input name="q" aria-label="Search the garden club"> <button>Go</button><p>Search form open</p></form>
+  <p id="map">Allotment map shown</p>
+  <div id="plot" style="display:none"><input aria-label="Find a plot"><p>Plot finder open</p></div>
+</main>
+<script>
+  // Opens on click only (like a header search box with only an onclick).
+  document.getElementById('search-box').addEventListener('click', () => { document.getElementById('form').style.display = 'block'; document.querySelector('#form input').focus(); });
+  // Opens on click and on Enter/Space.
+  const map = document.getElementById('map-box');
+  const show = () => { document.getElementById('map').style.display = 'block'; };
+  map.addEventListener('click', show);
+  map.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+  // A field opener that works by keyboard too.
+  const plot = document.getElementById('plot-box');
+  const openPlot = () => { document.getElementById('plot').style.display = 'block'; document.querySelector('#plot input').focus(); };
+  plot.addEventListener('click', openPlot);
+  plot.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); openPlot(); } });
+</script>
+</body>
+</html>

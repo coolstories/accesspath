@@ -1,0 +1,77 @@
+site: govuk-council
+audited_at: 2026-12-10T00:40:19Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright, headless, 1280x900). Every POST/PUT/PATCH/DELETE request was aborted and WebSockets were
+  not connected. GET /search/all is disallowed by robots.txt for "*", so that navigation was aborted too and recorded,
+  not loaded. The postcode lookup form uses method="post" (action /find-local-council), so its result page cannot be
+  loaded under the safety rules; for that task "completed" means the Find button was activated with the postcode set,
+  as shown by the intercepted request body.
+tasks:
+  - id: lookup-council-by-postcode
+    task: 'Enter a postcode and press Find to find the local council.'
+    page: /find-local-council
+    controls: 'cookie banner (Reject additional cookies), postcode text input (#postcode), Find submit button'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard: from page load, Tab x2 reached "Reject additional cookies" (the cookie banner is first in tab order);
+      Enter rejected cookies and moved focus to the confirmation message. Then Tab x10 (change your cookie settings,
+      Hide cookie message, Skip to main content, GOV.UK logo, Show navigation menu, Show search menu, 3 breadcrumb
+      links) landed on input#postcode; typed "SW1A 1AA"; Tab x1 to button "Find"; Enter submitted. Intercepted
+      request: POST https://www.gov.uk/find-local-council with body postcode=SW1A+1AA (plus authenticity_token).
+      Mouse: clicked Reject additional cookies, clicked the postcode field, typed SW1A 1AA, clicked Find; the same
+      POST with postcode=SW1A+1AA was intercepted.
+    notes: >
+      Result page not viewed because the lookup is a POST (safety rule), so what follows (e.g. a two-tier council
+      result or an error message for an invalid postcode) was not checked. No keyboard issues seen on the form;
+      the input has a visible label and the Find button is a native button.
+  - id: open-navigation-menu
+    task: 'Open the header navigation menu and reach a topic link (e.g. Benefits).'
+    page: /find-local-council
+    controls: '"Show navigation menu" toggle button (#super-navigation-menu-toggle, aria-expanded), menu links'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard (cookies already chosen): Tab x3 (Skip to main content, logo, menu toggle) to the toggle; Enter set
+      aria-expanded=true, label changed to "Hide navigation menu" and #super-navigation-menu became visible. Tab x1
+      landed on the first menu link "Benefits" (/browse/benefits). Escape closed the menu and returned focus to the
+      toggle (aria-expanded=false). Mouse: click on the toggle opened the menu (aria-expanded=true, menu visible).
+    notes: 'Good disclosure pattern; focus order goes straight into the opened menu; Escape closes and restores focus.'
+  - id: site-search-from-header
+    task: 'Open the header search, type a query (using the suggestion list) and run the search.'
+    page: /find-local-council
+    controls: '"Show search menu" toggle (#super-search-menu-toggle), search combobox input with autocomplete suggestions, Search button'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard: Tab x4 to "Show search menu"; Enter (and in a second run Space) expanded it; Tab x1 to the search
+      input (role=combobox). Run 1: typed "council tax", Tab x1 to "Search" button, Enter -> GET
+      /search/all?keywords=council+tax requested (aborted: robots.txt disallows /search/all). Run 2: typed "council
+      tax", 5 suggestions appeared (council tax, council tax band, ...); ArrowDown x2 moved focus to option 2
+      "council tax band"; Enter -> GET /search/all?keywords=council+tax+band requested (aborted). Mouse: clicked the
+      search toggle, clicked the input, typed, clicked the submit button -> GET /search/all?keywords=council+tax.
+    notes: >
+      The results page was not loaded (robots.txt disallows /search/all for "*", and it is outside the
+      /find-local-council scope), so "completed" here means the search was submitted with the right query. Arrow
+      keys move real DOM focus onto the option elements (not aria-activedescendant); it works.
+  - id: report-a-problem-with-page
+    task: 'Open "Report a problem with this page", fill in the form and press Send.'
+    page: /find-local-council
+    controls: '"Report a problem with this page" button, two textareas (what were you doing / what went wrong), Send button'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard: from the cookie confirmation, Tab x17 reached "Report a problem with this page"; Enter opened the
+      form and moved focus into the first textarea; Tab to the second textarea, typed "Testing only"; Tab to "Send";
+      Enter -> POST https://www.gov.uk/contact/govuk/problem_reports with what_wrong=Testing+only (aborted, never
+      sent; the page then showed "Sorry, we're unable to receive your message right now", caused by the abort).
+      Mouse: clicked the button, clicked and filled both textareas, clicked Send -> the same POST was intercepted.
+    notes: >
+      The neighbouring "No, this page is not useful" button opens a panel whose only content is an external
+      SmartSurvey link plus Cancel; after pressing Enter on it, document.activeElement became <body> (focus not moved
+      into the panel), though the next Tab did reach the survey link. Not blocking.

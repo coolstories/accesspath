@@ -1,0 +1,22 @@
+[mouse] cookie banner: clicked Reject All at (180, 522) banner still visible: False
+[mouse] clicked place box at (612, 396) active: input#location-search-input "Search for a place"
+[mouse] suggestions: ['Exeter Met Office (Devon)', 'Exeter (Devon)', 'Exeter Airport (Devon)', 'Exeter Airport - Climate Station (Devon)', 'Exeter Youth Hostel (Devon)']
+[mouse] live region: 5 suggested locations listed below. Exeter Met Office,Devon; Exeter,Devon; Exeter Airport,Devon; Exeter Airport - Climate Station,Devon; And Exeter Youth Hostel,Devon;
+[mouse] clicked 'Exeter (Devon)' at (644, 539) url now chrome-error://chromewebdata/
+[mouse] blocked writes: [] count 0
+[mouse] blocked navs: ['https://weather.metoffice.gov.uk/forecast/gcj2x8gt4']
+[keyboard] initial active: a "IAB Transparency and Consent Framework (TCF). (Opens in a new window)" href=https://iabeurope.eu/iab-europe-transparency-consent-framework-policies/
+[keyboard] Tab x3 -> Reject All; path: ['a "cookie policy. (Opens in a new window)" href=https://www.metoffice.gov.uk/about-us/legal/cookies', 'button#ccc-recommended-settings "Accept All"', 'button#ccc-reject-settings "Reject All"']
+[keyboard] Enter on Reject All -> active: body "Skip to main content Weather & climate Research programmes Services Ab" banner visible: False
+[keyboard] Tab x16 -> place box; path: ['a "Skip to main content" href=#content', 'a "" href=https://www.metoffice.gov.uk', 'a "Weather & climate" href=https://weather.metoffice.gov.uk', 'a "Research programmes" href=/research', 'a "Services" href=/services', 'a "About us" href=/about-us', 'a "Careers" href=https://careers.metoffice.gov.uk/', 'a "Find a forecast" href=/', 'a "Warnings & advice" href=https://weather.metoffice.gov.uk/warnings-and-advice', 'a "Maps & charts" href=https://weather.metoffice.gov.uk/maps-and-charts', 'a "Climate" href=https://weather.metoffice.gov.uk/climate', 'a "Specialist forecasts" href=https://weather.metoffice.gov.uk/specialist-forecasts', 'a "Learn about..." href=https://weather.metoffice.gov.uk/learn-about', 'button#large-screen-settings-button "Settings"', 'button#search-button ""', 'input#location-search-input "Search for a place"']
+[keyboard] typed Exeter; suggestions: ['Exeter Met Office (Devon)', 'Exeter (Devon)', 'Exeter Airport (Devon)', 'Exeter Airport - Climate Station (Devon)', 'Exeter Youth Hostel (Devon)'] active: input#location-search-input "Exeter"
+[keyboard] ArrowDown 1 a "Exeter Met Office (Devon)" href=https://weather.metoffice.gov.uk/forecast/gcj88fw61 []
+[keyboard] ArrowDown 2 a "Exeter (Devon)" href=https://weather.metoffice.gov.uk/forecast/gcj2x8gt4 []
+[keyboard] Enter -> active body "" url chrome-error://chromewebdata/
+[keyboard] blocked writes: [] count 0
+[keyboard] blocked navs: ['https://weather.metoffice.gov.uk/forecast/gcj2x8gt4']
+[keyboard-submit] Tab x16 to box, typed Exeter, Enter -> url chrome-error://chromewebdata/ active body ""
+[keyboard-submit] page text: 
+[keyboard-submit] Tab xNone -> body ""
+[keyboard-submit] blocked writes: [] count 0
+[keyboard-submit] blocked navs: ['https://weather.metoffice.gov.uk/forecast/gcj88fw61']

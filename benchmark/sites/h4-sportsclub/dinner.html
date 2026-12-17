@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End-of-season dinner | Kestrel Meadow Sports Club</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f1ec; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #5b1a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; }
+.clubnav { display: flex; align-items: center; }
+.clubnav a { color: #f6e7ea; }
+.dd-wrap { position: relative; color: #f6e7ea; cursor: default; padding: 4px 0; }
+.dd { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0; padding: 6px 0;
+      min-width: 170px; border: 1px solid #ccc; z-index: 40; }
+.dd li a { display: block; color: #5b1a2c; padding: 6px 12px; }
+.dd-wrap:hover .dd { display: block; }
+main { border-radius: 6px; }
+button, .btn { background: #5b1a2c; border-color: #5b1a2c; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #5b1a2c; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tiles a { display: block; padding: 14px; border: 1px solid #d9cfc4; color: #5b1a2c; font-weight: 700; text-decoration: none; }
+.tiles a:hover { background: #faf4ef; }
+#dn-plan { border: 1px solid #d9cfc4; cursor: pointer; display: block; }</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-sportsclub/home">Kestrel Meadow Sports Club</a><nav aria-label="Main" class="clubnav"><a href="/sites/h4-sportsclub/join">Join</a><a href="/sites/h4-sportsclub/teams">Teams</a><a href="/sites/h4-sportsclub/facilities">Facilities</a><a href="/sites/h4-sportsclub/shop">Club shop</a><div class="dd-wrap"><span class="dd-trigger">The club &#9662;</span><ul class="dd"><li><a href="/sites/h4-sportsclub/history">Our history</a></li><li><a href="/sites/h4-sportsclub/honours">Honours board</a></li></ul></div></nav></header>
+<main id="main">
+
+<h1>End-of-season dinner</h1>
+<p class="lede">Saturday 29 May in the clubhouse marquee. Choose your table on the plan; grey tables are full.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="dn-name">Name for the booking</label><input type="text" id="dn-name"></div>
+  <div class="field"><label for="dn-n">Number of tickets</label>
+    <select id="dn-n"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+  <div class="field"><span class="label">Table</span><canvas id="dn-plan" width="520" height="260"></canvas>
+    <p id="dn-chosen">No table chosen.</p><input type="hidden" id="dn-table"></div>
+  <div class="field"><label for="dn-diet">Dietary requirements (optional)</label><textarea id="dn-diet"></textarea></div>
+  <button type="submit">Reserve seats</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-sportsclub/volunteer">Volunteer with us</a> <a href="/sites/h4-sportsclub/facilities">Opening hours</a> Kestrel Meadow Sports Club, Meadow Lane pavilion. Registered amateur club.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var cv = document.getElementById('dn-plan'), cx = cv.getContext('2d');
+var TABLES = [], FULL = [3, 7], chosen = 0;
+for (var i = 0; i < 8; i++) TABLES.push({ n: i + 1, x: 80 + (i % 4) * 120, y: 80 + Math.floor(i / 4) * 110 });
+function draw() {
+  cx.fillStyle = '#faf7f2'; cx.fillRect(0, 0, 520, 260);
+  cx.fillStyle = '#d9cfc4'; cx.fillRect(200, 6, 120, 18); cx.fillStyle = '#5b1a2c'; cx.font = '11px sans-serif'; cx.fillText('Top table', 236, 19);
+  TABLES.forEach(function (t) {
+    cx.beginPath(); cx.arc(t.x, t.y, 34, 0, Math.PI * 2);
+    cx.fillStyle = FULL.indexOf(t.n) >= 0 ? '#c9c9c9' : (t.n === chosen ? '#5b1a2c' : '#e9d5a0'); cx.fill();
+    cx.fillStyle = t.n === chosen ? '#fff' : '#1d1f23'; cx.font = '13px sans-serif'; cx.fillText('Table ' + t.n, t.x - 22, t.y + 4);
+  });
+}
+draw();
+cv.addEventListener('click', function (e) {
+  var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  TABLES.forEach(function (t) {
+    if (Math.hypot(t.x - x, t.y - y) <= 34 && FULL.indexOf(t.n) < 0) {
+      chosen = t.n; document.getElementById('dn-table').value = 'Table ' + t.n;
+      document.getElementById('dn-chosen').textContent = 'Table ' + t.n + ' chosen.';
+    }
+  });
+  draw();
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('dn-name')) return 'Enter a name for the booking.';
+  if (!Bench.val('dn-table')) return 'Choose a table on the plan.';
+  return { name: Bench.val('dn-name'), tickets: Bench.val('dn-n'), table: Bench.val('dn-table'), dietary: Bench.val('dn-diet') };
+}, 'Dinner seats reserved');
+
+</script>
+</body>
+</html>

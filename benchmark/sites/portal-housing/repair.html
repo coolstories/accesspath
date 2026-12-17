@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report a repair (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Willow Court Housing (fictional)</span>
+  <nav aria-label="Main"><a href="/sites/portal-housing/home">Home</a><a href="/sites/portal-housing/contact">Contact</a></nav>
+</header>
+<main>
+  <h1>Report a repair</h1>
+  <form id="rp" novalidate>
+    <div class="field"><label for="rflat">Flat number</label><input id="rflat" type="text" autocomplete="off"></div>
+    <p>What needs fixing?</p>
+    <div class="types">
+      <span class="type" onclick="pickType(this, 'Plumbing')" style="display:inline-block;border:1px solid #888;padding:4px;cursor:pointer"><img alt="Plumbing" width="48" height="48" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect x='20' y='4' width='8' height='30' fill='%2336c'/%3E%3Ccircle cx='24' cy='38' r='6' fill='%2336c'/%3E%3C/svg%3E"></span>
+      <span class="type" onclick="pickType(this, 'Electrical')" style="display:inline-block;border:1px solid #888;padding:4px;cursor:pointer"><img alt="Electrical" width="48" height="48" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpolygon points='28,2 10,28 22,28 18,46 38,18 26,18' fill='%23e90'/%3E%3C/svg%3E"></span>
+      <span class="type" onclick="pickType(this, 'Heating')" style="display:inline-block;border:1px solid #888;padding:4px;cursor:pointer"><img alt="Heating" width="48" height="48" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 4 C34 18 34 30 24 44 C14 30 14 18 24 4Z' fill='%23d33'/%3E%3C/svg%3E"></span>
+    </div>
+    <p class="small">Selected: <span id="type-out">none</span></p>
+    <div class="field"><label for="rdesc">Describe the problem</label><input id="rdesc" type="text" autocomplete="off"></div>
+    <button type="submit">Send repair report</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  let type = '';
+  window.pickType = (el, t) => { type = t; document.querySelectorAll('.type').forEach((o) => { o.style.background = o === el ? '#dde7fb' : ''; });
+    document.getElementById('type-out').textContent = t; };
+  Bench.wire(document.getElementById('rp'), () => {
+    const f = { flat: Bench.val('rflat'), type, description: Bench.val('rdesc') };
+    if (!f.flat || !f.type || !f.description) return 'Enter your flat, choose what needs fixing and describe it.';
+    return f;
+  }, 'Repair reported');
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Register: step 2</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Register, step 2 of 2 (synthetic)</h1>
+<p><label for="p">Plan</label> <select id="p"><option>Basic</option><option>Family</option></select></p>
+<p><button type="button" id="done">Register</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+function go(path){ location.assign(path + location.search); }
+</script>
+<script>document.getElementById('done').addEventListener('click',()=>apSubmit('wizard',{name: sessionStorage.getItem('wiz-name')||'', plan: document.getElementById('p').value}));</script></body></html>

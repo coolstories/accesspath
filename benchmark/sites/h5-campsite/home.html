@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch up in the hollow | Bracken Hollow Holiday Park</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f5efe2; font-family: "Trebuchet MS", system-ui, sans-serif; }
+.c-top { background: #2f4a2a; padding: 10px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
+.c-brand { color: #fff; font-weight: 700; font-size: 19px; display: flex; gap: 8px; align-items: center; }
+.c-brand em { font-weight: 400; color: #d9a441; font-style: normal; }
+.c-top nav a { color: #f5efe2; text-decoration: none; margin-right: 6px; padding: 6px 10px; border-radius: 14px; }
+.c-top nav a:hover { background: #46663f; }
+main { border: 2px solid #d8ccb0; border-radius: 10px; }
+h1 { color: #2f4a2a; }
+main button { background: #c46d2b; border-color: #c46d2b; border-radius: 6px; }
+main button.secondary { background: #fff; color: #2f4a2a; border-color: #2f4a2a; }
+.c-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5b5440; }
+.c-foot a, .c-flink { color: #2f4a2a; margin-right: 14px; text-decoration: underline; cursor: pointer; }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cards3 a { display: block; padding: 14px; border: 1px solid #c9bb98; border-radius: 8px; color: #2f4a2a; text-decoration: none; background: #fffaf0; }
+.cards3 a:hover { border-color: #2f4a2a; }
+
+</style>
+</head>
+<body>
+<header class="c-top">
+  <div class="c-brand"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M2 24 L17 3 L32 24 Z" fill="#d9a441"/><path d="M14 24 L17 15 L20 24 Z" fill="#2f4a2a"/></svg>Bracken Hollow <em>Holiday Park</em></div>
+  <nav aria-label="Primary"><a href="/sites/h5-campsite/home">Home</a><a href="/sites/h5-campsite/stay">Stay with us</a><a href="/sites/h5-campsite/availability">Check availability</a><a href="/sites/h5-campsite/activities">Activities</a><a href="/sites/h5-campsite/my-booking">My booking</a></nav>
+</header>
+<main id="main">
+<h1>Pitch up in the hollow</h1>
+
+<p class="lede">Grass and hardstanding pitches, four lodges and a lake for paddling. Open March to November.</p>
+<div class="cards3">
+  <a href="/sites/h5-campsite/stay"><strong>Stay with us</strong><br>Pitches and lodges</a>
+  <a href="/sites/h5-campsite/availability"><strong>What's free?</strong><br>Search dates</a>
+  <a href="/sites/h5-campsite/activities"><strong>Things to do</strong><br>Kayaks and kids' club</a>
+</div>
+</main>
+<footer class="c-foot"><a href="/sites/h5-campsite/enquire">Make an enquiry</a><a href="/sites/h5-campsite/park-rules">Park rules</a><span class="c-flink" data-go="/sites/h5-campsite/dog-areas">Dog-friendly areas</span>
+<p>Bracken Hollow is a fictional holiday park on a synthetic test site.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+document.querySelectorAll('.c-flink').forEach(function (s) { s.addEventListener('click', function () { location.href = s.dataset.go; }); });
+
+
+})();
+</script>
+</body>
+</html>

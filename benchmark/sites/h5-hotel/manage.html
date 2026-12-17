@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage your booking | Saltmarsh & Linden Hotels</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f4f1ea; font-family: "Helvetica Neue", Arial, sans-serif; }
+.h-top { background: #0f3b3a; padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+.h-brand { color: #f4f1ea; font-family: Georgia, serif; font-size: 21px; letter-spacing: .04em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.h-top nav a { color: #e9dfc8; text-decoration: none; margin-left: 20px; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
+.h-top nav a:hover { color: #fff; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1 { font-family: Georgia, serif; font-weight: 400; font-size: 28px; color: #0f3b3a; }
+h2 { font-family: Georgia, serif; font-weight: 400; color: #0f3b3a; }
+main button, main .btn { background: #b08d57; border-color: #b08d57; color: #fff; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; padding: 10px 18px; border-radius: 0; }
+main button.secondary { background: #fff; color: #0f3b3a; border-color: #0f3b3a; }
+main button[disabled] { opacity: .45; cursor: not-allowed; }
+.h-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5d5a52; display: flex; gap: 16px; }
+.h-foot a { color: #0f3b3a; }
+.links { list-style: none; padding: 0; }
+.links li { margin: 8px 0; }
+.links a { color: #0f3b3a; font-size: 16px; }
+
+.arr-track { position: relative; width: 440px; height: 8px; background: #d9d1bf; margin: 20px 0 10px; cursor: pointer; touch-action: none; }
+.arr-thumb { position: absolute; top: -10px; width: 28px; height: 28px; background: #0f3b3a; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+#marr-out { font-weight: 700; font-size: 18px; color: #0f3b3a; }
+.hsw { width: 50px; height: 26px; border-radius: 13px; padding: 0; background: #c8bda5 !important; border: none !important; position: relative; }
+.hsw span { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+.hsw[aria-checked=true] { background: #0f3b3a !important; } .hsw[aria-checked=true] span { left: 27px; }
+
+</style>
+</head>
+<body>
+<header class="h-top">
+  <a class="h-brand" href="/sites/h5-hotel/home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#c9a96e" stroke-width="2"/><path d="M6 15 q7 -9 14 0" stroke="#c9a96e" stroke-width="2" fill="none"/></svg>Saltmarsh &amp; Linden</a>
+  <nav aria-label="Site"><a href="/sites/h5-hotel/hotels">Our hotels</a><a href="/sites/h5-hotel/book">Book a room</a><a href="/sites/h5-hotel/your-stay">Your stay</a><a href="/sites/h5-hotel/vouchers">Gift vouchers</a></nav>
+</header>
+<main id="main">
+<h1>Manage your booking</h1>
+<form id="look" novalidate>
+  <div class="field"><label for="mref">Booking reference</label><input type="text" id="mref" placeholder="SLH-0000"></div>
+  <div class="field"><label for="msurname">Surname</label><input type="text" id="msurname"></div>
+  <button type="submit">Find my booking</button>
+  <p id="mlook-msg" class="error" aria-live="polite"></p>
+</form>
+<form id="f" novalidate hidden>
+  <h2 tabindex="-1" id="mhead">Your booking</h2>
+  <p id="msum"></p>
+  <div class="field"><span class="label" id="marr-l">Expected arrival time</span>
+    <div class="arr-track" id="marr-track"><div class="arr-thumb" id="marr" role="slider" tabindex="0" aria-labelledby="marr-l" aria-valuemin="24" aria-valuemax="46" aria-valuenow="30" aria-valuetext="15:00"></div></div>
+    <output id="marr-out" for="marr">15:00</output></div>
+  <div class="field"><span class="label" id="mlate-l">Late checkout until 13:00 (25)</span><button type="button" role="switch" id="mlate" aria-checked="false" aria-labelledby="mlate-l" class="hsw"><span></span></button></div>
+  <button type="submit">Save stay details</button>
+</form>
+</main>
+<footer class="h-foot"><a href="/sites/h5-hotel/enquiry">Book by request</a><a href="/sites/h5-hotel/policies">House policies</a><span>Saltmarsh &amp; Linden Hotels is fictional. Synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+const look = document.getElementById('look'); const form = document.getElementById('f'); let ref = '';
+look.addEventListener('submit', function (e) {
+  e.preventDefault();
+  const r = Bench.val('mref').toUpperCase();
+  if (!/^SLH-\d{4}$/.test(r) || !Bench.val('msurname')) { document.getElementById('mlook-msg').textContent = 'We could not find that booking. Check the reference (SLH-0000) and surname.'; return; }
+  document.getElementById('mlook-msg').textContent = 'Looking up your booking...';
+  setTimeout(function () {
+    ref = r; look.hidden = true; form.hidden = false;
+    document.getElementById('msum').textContent = 'Booking ' + r + ' for ' + Bench.val('msurname') + ': Harbour House, Classic double, 15 to 17 January 2027.';
+    document.getElementById('mhead').focus();
+  }, 300);
+});
+const track = document.getElementById('marr-track'); const thumb = document.getElementById('marr'); const MIN = 24, MAX = 46; let v = 30; let drag = false;
+function t(x) { return String(Math.floor(x / 2)).padStart(2, '0') + ':' + (x % 2 ? '30' : '00'); }
+function set(n) { v = Math.max(MIN, Math.min(MAX, n)); thumb.style.left = 'calc(' + ((v - MIN) / (MAX - MIN) * 100) + '% - 14px)'; thumb.setAttribute('aria-valuenow', String(v)); thumb.setAttribute('aria-valuetext', t(v)); document.getElementById('marr-out').textContent = t(v); }
+thumb.addEventListener('keydown', function (e) {
+  const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 4, PageDown: -4 };
+  if (e.key in step) { e.preventDefault(); set(v + step[e.key]); }
+  else if (e.key === 'Home') { e.preventDefault(); set(MIN); } else if (e.key === 'End') { e.preventDefault(); set(MAX); }
+});
+function fromX(x) { const r = track.getBoundingClientRect(); set(MIN + Math.round((x - r.left) / r.width * (MAX - MIN))); }
+track.addEventListener('pointerdown', function (e) { drag = true; track.setPointerCapture(e.pointerId); fromX(e.clientX); thumb.focus(); });
+track.addEventListener('pointermove', function (e) { if (drag) fromX(e.clientX); });
+track.addEventListener('pointerup', function () { drag = false; });
+set(30);
+const sw = document.getElementById('mlate');
+sw.addEventListener('click', function () { sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')); });
+Bench.wire(form, function () {
+  if (!ref) return 'Find your booking first.';
+  return { reference: ref, arrival_time: t(v), late_checkout: sw.getAttribute('aria-checked') };
+}, 'Stay details saved');
+})();
+</script>
+</body>
+</html>

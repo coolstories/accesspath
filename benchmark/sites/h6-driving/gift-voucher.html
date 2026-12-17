@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift voucher | Steadyhand Driving School</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f6ef; font-family: Georgia, "Times New Roman", serif; }
+.sh-top { background: #1f5f3a; color: #fff; padding: 0 24px; display: flex; align-items: stretch; gap: 26px; border-bottom: 6px solid #f2c230; }
+.sh-brand { color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; padding: 14px 0; }
+.sh-brand span { background: #fff; color: #c8102e; border: 2px solid #c8102e; padding: 0 5px; margin-right: 8px; font-family: system-ui, sans-serif; }
+.sh-top nav { display: flex; }
+.sh-top nav a { color: #f6f8f1; text-decoration: none; padding: 16px 12px; }
+.sh-top nav a:hover { background: #2a7a4b; }
+main { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+h1 { font-weight: 400; font-size: 26px; color: #1f5f3a; }
+button, .btn { background: #f2c230; color: #1d1f23; border: 1px solid #b38d14; font-family: system-ui, sans-serif; font-weight: 600; border-radius: 0; }
+button.secondary { background: #fff; }
+.promo-card { border: 2px solid #1f5f3a; padding: 14px; margin: 14px 0; cursor: pointer; background: #fbfcf8; }
+.promo-card:hover { background: #eef4ea; }
+.sh-list { list-style: none; padding: 0; }
+.sh-list li { border-left: 4px solid #f2c230; padding: 6px 12px; margin: 8px 0; background: #fafbf6; }
+
+.gv-track { background: #eef4ea; border-color: #1f5f3a; }
+.gv-track .thumb { background: #1f5f3a; }
+</style>
+</head>
+<body>
+<header class="sh-top">
+  <a class="sh-brand" href="/sites/h6-driving/home"><span>L</span>Steadyhand</a>
+  <nav aria-label="Site">
+    <a href="/sites/h6-driving/lessons">Lessons</a>
+    <a href="/sites/h6-driving/courses">Courses</a>
+    <a href="/sites/h6-driving/theory-test">Theory practice</a>
+    <a href="/sites/h6-driving/callback">Call me back</a>
+  </nav>
+</header>
+<main>
+<h1>Buy a gift voucher</h1>
+<p class="lede">Lesson hours as a present, valid for a year. We email an invoice; nothing is charged on this page.</p>
+<form id="gv-form" novalidate>
+  <div class="field"><label for="gv-to">Recipient's name</label><input id="gv-to" type="text"></div>
+  <div class="field"><label for="gv-email">Your email</label><input id="gv-email" type="email"></div>
+  <div class="field"><span class="label">Lesson hours</span>
+    <div class="track gv-track" id="gv-track"><div class="thumb" id="gv-thumb">0</div><span class="track-label">slide to choose</span></div>
+    <p>Voucher for <strong id="gv-out">0 hours</strong></p></div>
+  <fieldset><legend>Card design</legend>
+    <label><input type="radio" name="gv-design" value="L-plate" checked> L-plate</label>
+    <label><input type="radio" name="gv-design" value="Open road"> Open road</label>
+    <label><input type="radio" name="gv-design" value="Plain"> Plain</label>
+  </fieldset>
+  <div class="field"><label for="gv-msg">Message</label><textarea id="gv-msg"></textarea></div>
+  <button type="submit">Buy voucher</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p>Steadyhand Driving School is a fictional business on a synthetic test site. Instructors named here are invented.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+function dragSlider(track, thumb, min, max, onValue) {
+  const span = function () { return track.clientWidth - thumb.offsetWidth - 4; };
+  let dragging = false;
+  function place(v) { thumb.style.left = (2 + (v - min) / (max - min) * span()) + 'px'; }
+  function fromX(clientX) {
+    const r = track.getBoundingClientRect();
+    let x = clientX - r.left - thumb.offsetWidth / 2;
+    x = Math.max(0, Math.min(span(), x));
+    return Math.round(min + x / span() * (max - min));
+  }
+  thumb.addEventListener('pointerdown', function (e) { dragging = true; thumb.setPointerCapture(e.pointerId); e.preventDefault(); });
+  thumb.addEventListener('pointermove', function (e) { if (!dragging) return; const v = fromX(e.clientX); place(v); onValue(v); });
+  thumb.addEventListener('pointerup', function () { dragging = false; });
+  return place;
+}
+
+(function () {
+  let hours = 0;
+  const thumb = document.getElementById('gv-thumb');
+  dragSlider(document.getElementById('gv-track'), thumb, 0, 10, function (v) {
+    hours = v; thumb.textContent = v;
+    document.getElementById('gv-out').textContent = v + (v === 1 ? ' hour' : ' hours');
+  });
+  Bench.wire(document.getElementById('gv-form'), function () {
+    const to = Bench.val('gv-to'), email = Bench.val('gv-email');
+    const d = document.querySelector('input[name=gv-design]:checked');
+    if (!to || !email) return "Enter the recipient's name and your email.";
+    if (hours < 1) return 'Choose at least one lesson hour.';
+    return { recipient: to, email: email, hours: String(hours), design: d.value, message: Bench.val('gv-msg') };
+  }, 'Gift voucher ordered');
+})();
+</script>
+</body>
+</html>

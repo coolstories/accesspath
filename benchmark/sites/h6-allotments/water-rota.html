@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water rota | Furrowbank Allotment Society</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f0e6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #2f4a1d; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #e9f1df; }
+main { border: 1px solid #c8bfa4; border-radius: 6px; }
+h1 { color: #2f4a1d; font-weight: 600; }
+button, .btn { background: #4d6b2c; border-color: #4d6b2c; border-radius: 16px; }
+.sites-menu { position: relative; display: inline-block; color: #e9f1df; cursor: default; margin-left: 6px; }
+.sites-menu .sites-list { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #6b7f4a; padding: 6px 0; min-width: 210px; z-index: 40; }
+.sites-menu:hover .sites-list { display: block; }
+.site-header .sites-list a { display: block; color: #2f4a1d; padding: 6px 12px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.cards a { display: block; border: 1px solid #b6c29a; border-radius: 6px; padding: 12px; text-decoration: none; color: #2f4a1d; background: #fbfaf4; }
+.cards a span { display: block; color: #5b5f4b; font-size: 13px; }
+
+
+.weeks { display: flex; flex-wrap: wrap; gap: 0; }
+.wk { padding: 8px 12px; border: 1px solid #4d6b2c; margin: 0 -1px -1px 0; cursor: pointer; background: #fff; }
+.wk[aria-checked=true] { background: #4d6b2c; color: #fff; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-allotments/home">Furrowbank Allotment Society</a><nav aria-label="Main"><a href="/sites/h6-allotments/apply">Apply for a plot</a> <a href="/sites/h6-allotments/members">Members' area</a> <a href="/sites/h6-allotments/shop-order">Society shop</a><span class="sites-menu">Our sites &#9662;<span class="sites-list"><a href="/sites/h6-allotments/site-map">Site maps and gate codes</a></span></span></nav></header>
+<main id="main">
+
+<h1>Water trough rota</h1>
+<p class="lede">Each week one member checks the float valves and tops up the troughs. Pick a week that suits you.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="rplot">Plot number</label><input id="rplot" type="text" inputmode="numeric"></div>
+  <div class="field"><span class="label" id="wk-l">Week</span>
+    <div role="radiogroup" id="weeks" class="weeks" aria-labelledby="wk-l"><div role="radio" id="wk-1" class="wk" tabindex="0" aria-checked="false" data-week="4 to 10 May">4 to 10 May</div><div role="radio" id="wk-2" class="wk" tabindex="-1" aria-checked="false" data-week="11 to 17 May">11 to 17 May</div><div role="radio" id="wk-3" class="wk" tabindex="-1" aria-checked="false" data-week="18 to 24 May">18 to 24 May</div><div role="radio" id="wk-4" class="wk" tabindex="-1" aria-checked="false" data-week="25 to 31 May">25 to 31 May</div><div role="radio" id="wk-5" class="wk" tabindex="-1" aria-checked="false" data-week="1 to 7 June">1 to 7 June</div><div role="radio" id="wk-6" class="wk" tabindex="-1" aria-checked="false" data-week="8 to 14 June">8 to 14 June</div></div></div>
+  <div class="field"><label for="rduty">Duty</label><select id="rduty"><option value="">Choose</option><option>Morning fill</option><option>Evening check</option></select></div>
+  <button type="submit" id="rsubmit">Add me to the rota</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-allotments/waitlist-check">Waiting list position</a> <a href="/sites/h6-allotments/members">Members' area</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+const group = document.getElementById('weeks'), radios = [...group.querySelectorAll('[role=radio]')]; let week = '';
+function choose(r) { radios.forEach(x => { x.setAttribute('aria-checked', String(x === r)); x.tabIndex = x === r ? 0 : -1; }); week = r.dataset.week; }
+group.addEventListener('click', e => { const r = e.target.closest('[role=radio]'); if (r) { choose(r); r.focus(); } });
+group.addEventListener('keydown', e => {
+  if (e.key === ' ' || e.key === 'Enter') { const r = e.target.closest('[role=radio]'); if (r) { e.preventDefault(); choose(r); } }
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('rplot')) return 'Enter your plot number.';
+  if (!week) return 'Choose a week.';
+  if (!Bench.val('rduty')) return 'Choose a duty.';
+  return { plot: Bench.val('rplot'), week, duty: Bench.val('rduty') };
+}, 'You are on the water rota');
+
+</script>
+</body>
+</html>

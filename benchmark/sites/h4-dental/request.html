@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment request | Harbourview Family Dental</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f7fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:#1f3b5a}
+.hv-top{background:#fff;border-bottom:3px solid #6aa7d8;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.hv-brand{font-family:Georgia,serif;font-size:21px;color:#1f3b5a;text-decoration:none;display:flex;align-items:center;gap:10px}
+.hv-top nav a{color:#1f3b5a;text-decoration:none;margin-left:20px;font-weight:600}
+.hv-top nav a.cta{background:#1f3b5a;color:#fff;padding:7px 14px;border-radius:18px}
+main{border-radius:16px;border:0;box-shadow:0 2px 14px rgba(31,59,90,.08)}
+.hv-foot{max-width:760px;margin:0 auto 30px;padding:14px 0;color:#4a5a6a;font-size:13px;border-top:1px solid #d5e1ec}
+.hv-foot a{color:#1f3b5a;font-weight:600}
+button,.btn{background:#2f6fa3;border-color:#2f6fa3;border-radius:6px}
+button.secondary{background:#fff;color:#2f6fa3}
+.section-links{list-style:none;padding:0}.section-links li{margin:10px 0;padding:10px 14px;background:#f3f7fb;border-radius:8px}
+.section-links a{color:#1f3b5a;font-weight:700}
+</style>
+</head>
+<body>
+<header class="hv-top"><a class="hv-brand" href="/sites/h4-dental/home"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M5 2c3 0 5 2 8 2s5-2 8-2 4 3 4 7-2 6-3 10-2 7-4 7-2-6-5-6-3 6-5 6-3-3-4-7S1 13 1 9s1-7 4-7z" fill="#fff" stroke="#2f6fa3" stroke-width="2"/></svg>Harbourview Family Dental</a>
+<nav aria-label="Main"><a href="/sites/h4-dental/patients">Patients</a><a href="/sites/h4-dental/treatments">Treatments</a><a href="/sites/h4-dental/fees">Fees</a><a class="cta" href="/sites/h4-dental/book">Book online</a></nav></header>
+<main id="main">
+
+<h1>Appointment request</h1>
+<p class="lede">Tell us when suits you; we will reply with a time within one working day.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="rq-reason">Reason for visit</label><select id="rq-reason"><option value="">Choose</option><option>Check-up</option><option>Hygiene visit</option><option>Filling or repair</option><option>Something else</option></select></div>
+  <fieldset><legend>Days that suit you</legend>
+    <label><input type="checkbox" name="d" value="Monday"> Mon</label> <label><input type="checkbox" name="d" value="Tuesday"> Tue</label>
+    <label><input type="checkbox" name="d" value="Wednesday"> Wed</label> <label><input type="checkbox" name="d" value="Thursday"> Thu</label>
+    <label><input type="checkbox" name="d" value="Friday"> Fri</label> <label><input type="checkbox" name="d" value="Saturday"> Sat</label></fieldset>
+  <fieldset><legend>Time of day</legend>
+    <label><input type="radio" name="tod" value="Morning"> Morning</label> <label><input type="radio" name="tod" value="Afternoon"> Afternoon</label>
+    <label><input type="radio" name="tod" value="Any time"> Any time</label></fieldset>
+  <div class="field"><label for="rq-name">Name</label><input id="rq-name" type="text"></div>
+  <div class="field"><label for="rq-email">Email</label><input id="rq-email" type="email"></div>
+  <button type="submit">Send request</button>
+</form>
+</main>
+<footer class="hv-foot">Mon&ndash;Fri 8:00&ndash;18:00, Sat 9:00&ndash;13:00 &middot; <a href="/sites/h4-dental/callback">Request a call back</a> &middot; Harbourview Family Dental is fictional; this is a synthetic test site.</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+Bench.wire(document.getElementById('f'), () => {
+  const days = Array.from(document.querySelectorAll('input[name=d]:checked')).map((c) => c.value);
+  const tod = document.querySelector('input[name=tod]:checked');
+  if (!Bench.val('rq-reason')) return 'Please choose a reason.';
+  if (!days.length) return 'Please tick at least one day.';
+  if (!tod) return 'Please choose a time of day.';
+  if (!Bench.val('rq-name')) return 'Please enter your name.';
+  return { reason: Bench.val('rq-reason'), days: days.join(', '), time_of_day: tod.value, name: Bench.val('rq-name'), email: Bench.val('rq-email') };
+}, 'Request received. We will be in touch.');
+
+</script>
+</body>
+</html>

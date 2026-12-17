@@ -1,0 +1,21 @@
+id: modal-promo-close-span
+title: Order tracking behind a promotional dialog
+workflow: E-commerce support
+objective: Track synthetic order W-2041 with billing ZIP 97205.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Order number
+  value: W-2041
+- action: fill
+  target: Billing ZIP code
+  value: '97205'
+- action: activate
+  target: Track order
+completion:
+  server_state:
+    order: W-2041
+    zip: '97205'
+  text_present: Order found

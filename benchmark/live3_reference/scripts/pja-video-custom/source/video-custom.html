@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<title>Video Custom Controls Accessibility Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+<style>
+button {
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    line-height: normal;
+    overflow: visible;
+    padding: 0;
+    -webkit-appearance: button; /* for input */
+    -webkit-user-select: none; /* for button */
+        -moz-user-select: none;
+        -ms-user-select: none;
+}
+button[aria-pressed=true] {border-bottom: 3px solid black;}    
+    
+*:focus {outline:3px solid #27B; outline-offset: 2px;}
+
+
+.slider-color {
+  -webkit-appearance: none;
+  height: 15px;
+  border-radius: 5px;
+  background: #d3d3d3;
+  opacity:0.7;
+  -webkit-transition: opacity .15s ease-in-out;
+  transition: opacity .15s ease-in-out;
+}
+.slider-color:hover {
+  opacity:1;
+}
+.slider-color::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: black;
+  cursor: pointer;
+}
+.slider-color::-moz-range-thumb {
+  width: 25px;
+  height: 25px;
+  border: 0;
+  border-radius: 50%;
+  background: #4CAF50;
+  cursor: pointer;
+}
+#seekbar {width: 320px;}
+
+
+@supports (-webkit-touch-callout: none) {
+  #volume {display: none;}
+}
+
+button#fullscreen svg {
+  position: relative;
+  left: -.3em;
+}
+button#pip svg, button#airplay svg {
+  bottom: -.5em;
+}
+.custom-controls {
+    position: relative;
+    top: -5em;
+    background-color: white;
+    padding-top:1em;
+}
+</style>
+</head>
+
+<body>
+<nav><a href="http://pauljadam.com/demos">&lt; Back to Demos</a> | <a href="http://pauljadam.com">Learn more at PaulJAdam.com &gt;</a></nav>
+
+<main>
+    <h1>Video Custom Controls Accessibility Demo</h1>
+      <p>Custom &lt;video&gt; Player Controls using &lt;button&gt; & &lt;input type="range"&gt;</p>
+      <video tabindex="0" id="video" height="560" width="320" playsinline preload="auto">
+          <source src="VoiceOverPracticeFeatureDemoiniOS7.mp4" type="video/mp4">
+          <source src="VoiceOverPracticeFeatureDemoiniOS7.webm" type="video/webm">
+        <track label="English Captions" srclang="en" kind="captions" src="captions.vtt" default=""></track>
+          Your browser does not support the HTML5 &lt;video&gt; tag.
+      </video>
+    
+        <div class="custom-controls" hidden>
+            <input aria-label="Current Time" type="range" class="slider-color" id="seekbar" value="0" aria-valuetext="00:00" step="0.01">
+            <br>
+            <button id="play" aria-label="Play"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20"><rect width="100%" height="100%" fill="white" /><path d="M8 5v14l11-7z"/></svg></button>
+            <span id="time">00:00</span><span> / </span><span id="maxTime">00:00</span>
+           <button aria-expanded="false" id="mute" aria-label="Mute"><img height="24" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+Cjxzdmcgd2lkdGg9Ijg5NiIgaGVpZ2h0PSIxMDI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgoKIDxnPgogIDx0aXRsZT5iYWNrZ3JvdW5kPC90aXRsZT4KICA8cmVjdCBmaWxsPSIjZmZmZmZmIiBpZD0iY2FudmFzX2JhY2tncm91bmQiIGhlaWdodD0iMTAyNiIgd2lkdGg9Ijg5OCIgeT0iLTEiIHg9Ii0xIi8+CiA8L2c+CiA8Zz4KICA8dGl0bGU+TGF5ZXIgMTwvdGl0bGU+CiAgPHBhdGggaWQ9InN2Z18xIiBkPSJtMTI4LDM4NGwtMTI4LDBsMCwyNTZsMTI4LDBsMjU2LDE5Mmw2NCwwbDAsLTY0MGwtNjQsMGwtMjU2LDE5MnptNDEwLjUxMDAxLDM3LjQ4OTk5Yy0xMi40OTU5NzIsLTEyLjQ5NzAwOSAtMzIuNzU3OTk2LC0xMi40OTcwMDkgLTQ1LjI1NTAwNSwwYy0xMi40OTYwMDIsMTIuNDk2MDAyIC0xMi40OTYwMDIsMzIuNzU3OTk2IDAsNDUuMjU1MDA1YzI0Ljk5NDAxOSwyNC45OTI5ODEgMjQuOTk0MDE5LDY1LjUxNTk5MSAwLDkwLjUxMDAxYy0xMi40OTYwMDIsMTIuNDk1OTcyIC0xMi40OTYwMDIsMzIuNzU3OTk2IDAsNDUuMjU1MDA1YzEyLjQ5NzAwOSwxMi40OTU5NzIgMzIuNzU5MDMzLDEyLjQ5NTk3MiA0NS4yNTUwMDUsMGM0OS45ODcsLTQ5Ljk4OTAxNCA0OS45ODcsLTEzMS4wMzMwMiAwLC0xODEuMDIwMDJ6bTkwLjUxMDAxLC05MC41MDkwMDNjLTEyLjQ5NDk5NSwtMTIuNDk3MDA5IC0zMi43NTc5OTYsLTEyLjQ5NzAwOSAtNDUuMjU1MDA1LDBjLTEyLjQ5NDk5NSwxMi40OTYwMDIgLTEyLjQ5NDk5NSwzMi43NTc5OTYgMCw0NS4yNTUwMDVjNzQuOTgxMDE4LDc0Ljk4MDAxMSA3NC45ODEwMTgsMTk2LjU0ODAwNCAwLDI3MS41Mjc5ODVjLTEyLjQ5NDk5NSwxMi40OTcwMDkgLTEyLjQ5NDk5NSwzMi43NjAwMSAwLDQ1LjI1NjA0MmMxMi40OTcwMDksMTIuNDk1OTcyIDMyLjc2MDAxLDEyLjQ5NTk3MiA0NS4yNTUwMDUsMGM5OS45NzM5OTksLTk5Ljk3Mzk5OSA5OS45NzM5OTksLTI2Mi4wNjUwMzMgMCwtMzYyLjAzOTAzMnptOTAuNTA4OTcyLC05MC41MDk5OTVjLTEyLjQ5NzAwOSwtMTIuNDk3MDA5IC0zMi43NjAwMSwtMTIuNDk3MDA5IC00NS4yNTUwMDUsMGMtMTIuNDk1OTcyLDEyLjQ5NjAwMiAtMTIuNDk1OTcyLDMyLjc1ODAxMSAwLDQ1LjI1NDk5YzEyNC45NjgwMTgsMTI0Ljk2ODAxOCAxMjQuOTY4MDE4LDMyNy41Nzk5ODcgMCw0NTIuNTQ4MDA0Yy0xMi40OTU5NzIsMTIuNDk3MDA5IC0xMi40OTU5NzIsMzIuNzU5MDMzIDAsNDUuMjU1MDA1YzEyLjQ5NDk5NSwxMi40OTcwMDkgMzIuNzU3OTk2LDEyLjQ5NzAwOSA0NS4yNTUwMDUsMGMxNDkuOTYwOTk5LC0xNDkuOTYxOTc1IDE0OS45NjA5OTksLTM5My4wOTY5ODUgMCwtNTQzLjA1Nzk5OXoiLz4KIDwvZz4KPC9zdmc+"></button><input hidden aria-label="Volume" class="slider-color" id="volume" type="range" value="100" min="0" max="100" step="1">
+            <button id="captions" aria-pressed="true"><img alt="Captions" width="24" src="https://upload.wikimedia.org/wikipedia/commons/0/09/Closed_captioning_symbol.svg"></button>
+            <button aria-label="Fullscreen" id="fullscreen"><svg width="30" height="30" version="1.1" viewBox="0 0 26 26" width="30"><rect width="100%" height="100%" fill="white" />
+              <path d="m 10,16 2,0 0,-4 4,0 0,-2 L 10,10 l 0,6 0,0 z"></path>
+              <path d="m 20,10 0,2 4,0 0,4 2,0 L 26,10 l -6,0 0,0 z"></path>
+              <path d="m 24,24 -4,0 0,2 L 26,26 l 0,-6 -2,0 0,4 0,0 z"></path>
+              <path d="M 12,20 10,20 10,26 l 6,0 0,-2 -4,0 0,-4 0,0 z"></path>
+              </svg></button>
+            <button hidden aria-label="Picture in Picture" id="pip" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect width="100%" height="100%" fill="white" /><path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 1.98 2 1.98h18c1.1 0 2-.88 2-1.98V5c0-1.1-.9-2-2-2zm0 16.01H3V4.98h18v14.03z"/></svg></button>
+            <button id="airplay" hidden aria-label="AirPlay"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect width="100%" height="100%" fill="white" /><path d="M6 22h12l-6-6zM21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4v-2H3V5h18v12h-4v2h4c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg></button>
+            <label for="speed">Speed</label>
+            <select id="speed">
+              <option value=".5">.5</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.5">1.5</option>
+              <option value="2">2</option>
+            </select>
+        </div>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+</main>
+<script>
+let video = document.getElementById('video'),
+play = document.getElementById('play'),
+mute = document.getElementById('mute'),
+volume = document.getElementById('volume'),
+seekbar = document.getElementById('seekbar'),
+time = document.getElementById('time'),
+maxTime = document.getElementById('maxTime'),
+captions = document.getElementById('captions'),
+fullscreen = document.getElementById('fullscreen'),
+pip = document.getElementById('pip'),
+airplay = document.getElementById('airplay'),
+muteImage = document.querySelector('#mute img'),
+speed = document.getElementById('speed'),
+customControls = document.querySelector('.custom-controls')
+
+play.addEventListener('click', function(){
+    if (video.paused) {
+        video.play()
+    } else {
+        video.pause()
+    }
+})
+mute.addEventListener('click', function(){
+    if (video.muted) {
+        video.muted = false
+    } else {
+        video.muted = true
+    }
+})
+video.addEventListener('volumechange', function(){
+    if (video.muted) {
+        mute.innerHTML = '<img height="24" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+Cjxzdmcgd2lkdGg9Ijg5NiIgaGVpZ2h0PSIxMDI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgoKIDxnPgogIDx0aXRsZT5iYWNrZ3JvdW5kPC90aXRsZT4KICA8cmVjdCBmaWxsPSIjZmZmZmZmIiBpZD0iY2FudmFzX2JhY2tncm91bmQiIGhlaWdodD0iMTAyNiIgd2lkdGg9Ijg5OCIgeT0iLTEiIHg9Ii0xIi8+CiA8L2c+CiA8Zz4KICA8dGl0bGU+TGF5ZXIgMTwvdGl0bGU+CiAgPHBhdGggaWQ9InN2Z18xIiBkPSJtMTI4LDM4NGwtMTI4LDBsMCwyNTZsMTI4LDBsMjU2LDE5Mmw2NCwwbDAsLTY0MGwtNjQsMGwtMjU2LDE5MnptNzM2LDMybC02NCwtNjRsLTk2LDk2bC05NiwtOTZsLTYzLDYzLjVsOTUsOTYuNWwtOTYsOTZsNjQsNjRsOTYsLTk2bDk2LDk2bDY0LC02NGwtOTYsLTk2bDk2LC05NnoiLz4KIDwvZz4KPC9zdmc+">'
+        mute.setAttribute('aria-label', 'Unmute')
+        muteImage = document.querySelector('#mute img')
+        setupMuteImage()
+        volume.value = 0
+    } else {
+        mute.innerHTML = '<img height="24" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+Cjxzdmcgd2lkdGg9Ijg5NiIgaGVpZ2h0PSIxMDI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgoKIDxnPgogIDx0aXRsZT5iYWNrZ3JvdW5kPC90aXRsZT4KICA8cmVjdCBmaWxsPSIjZmZmZmZmIiBpZD0iY2FudmFzX2JhY2tncm91bmQiIGhlaWdodD0iMTAyNiIgd2lkdGg9Ijg5OCIgeT0iLTEiIHg9Ii0xIi8+CiA8L2c+CiA8Zz4KICA8dGl0bGU+TGF5ZXIgMTwvdGl0bGU+CiAgPHBhdGggaWQ9InN2Z18xIiBkPSJtMTI4LDM4NGwtMTI4LDBsMCwyNTZsMTI4LDBsMjU2LDE5Mmw2NCwwbDAsLTY0MGwtNjQsMGwtMjU2LDE5MnptNDEwLjUxMDAxLDM3LjQ4OTk5Yy0xMi40OTU5NzIsLTEyLjQ5NzAwOSAtMzIuNzU3OTk2LC0xMi40OTcwMDkgLTQ1LjI1NTAwNSwwYy0xMi40OTYwMDIsMTIuNDk2MDAyIC0xMi40OTYwMDIsMzIuNzU3OTk2IDAsNDUuMjU1MDA1YzI0Ljk5NDAxOSwyNC45OTI5ODEgMjQuOTk0MDE5LDY1LjUxNTk5MSAwLDkwLjUxMDAxYy0xMi40OTYwMDIsMTIuNDk1OTcyIC0xMi40OTYwMDIsMzIuNzU3OTk2IDAsNDUuMjU1MDA1YzEyLjQ5NzAwOSwxMi40OTU5NzIgMzIuNzU5MDMzLDEyLjQ5NTk3MiA0NS4yNTUwMDUsMGM0OS45ODcsLTQ5Ljk4OTAxNCA0OS45ODcsLTEzMS4wMzMwMiAwLC0xODEuMDIwMDJ6bTkwLjUxMDAxLC05MC41MDkwMDNjLTEyLjQ5NDk5NSwtMTIuNDk3MDA5IC0zMi43NTc5OTYsLTEyLjQ5NzAwOSAtNDUuMjU1MDA1LDBjLTEyLjQ5NDk5NSwxMi40OTYwMDIgLTEyLjQ5NDk5NSwzMi43NTc5OTYgMCw0NS4yNTUwMDVjNzQuOTgxMDE4LDc0Ljk4MDAxMSA3NC45ODEwMTgsMTk2LjU0ODAwNCAwLDI3MS41Mjc5ODVjLTEyLjQ5NDk5NSwxMi40OTcwMDkgLTEyLjQ5NDk5NSwzMi43NjAwMSAwLDQ1LjI1NjA0MmMxMi40OTcwMDksMTIuNDk1OTcyIDMyLjc2MDAxLDEyLjQ5NTk3MiA0NS4yNTUwMDUsMGM5OS45NzM5OTksLTk5Ljk3Mzk5OSA5OS45NzM5OTksLTI2Mi4wNjUwMzMgMCwtMzYyLjAzOTAzMnptOTAuNTA4OTcyLC05MC41MDk5OTVjLTEyLjQ5NzAwOSwtMTIuNDk3MDA5IC0zMi43NjAwMSwtMTIuNDk3MDA5IC00NS4yNTUwMDUsMGMtMTIuNDk1OTcyLDEyLjQ5NjAwMiAtMTIuNDk1OTcyLDMyLjc1ODAxMSAwLDQ1LjI1NDk5YzEyNC45NjgwMTgsMTI0Ljk2ODAxOCAxMjQuOTY4MDE4LDMyNy41Nzk5ODcgMCw0NTIuNTQ4MDA0Yy0xMi40OTU5NzIsMTIuNDk3MDA5IC0xMi40OTU5NzIsMzIuNzU5MDMzIDAsNDUuMjU1MDA1YzEyLjQ5NDk5NSwxMi40OTcwMDkgMzIuNzU3OTk2LDEyLjQ5NzAwOSA0NS4yNTUwMDUsMGMxNDkuOTYwOTk5LC0xNDkuOTYxOTc1IDE0OS45NjA5OTksLTM5My4wOTY5ODUgMCwtNTQzLjA1Nzk5OXoiLz4KIDwvZz4KPC9zdmc+">'
+        mute.setAttribute('aria-label', 'Mute')
+        muteImage = document.querySelector('#mute img')
+        setupMuteImage()
+        volume.value = video.volume * 100
+    }
+})
+volume.addEventListener('input', function(){
+    video.volume = this.value / 100
+    if (this.value == 0) {
+      video.muted = true
+    } else {
+      video.muted = false
+    }
+})
+volume.addEventListener('change', function(){
+    video.volume = this.value / 100
+    if (this.value == 0) {
+      video.muted = true
+    } else {
+      video.muted = false
+    }
+})
+video.addEventListener('loadedmetadata', function () {
+    seekbar.max = video.duration
+    var sec= new Number();
+    var min= new Number();
+    sec = Math.floor( video.duration );    
+    min = Math.floor( sec / 60 );
+    min = min >= 10 ? min : '0' + min;    
+    sec = Math.floor( sec % 60 );
+    sec = sec >= 10 ? sec : '0' + sec;
+    maxTime.innerHTML = min + ":"+ sec;
+})
+seekbar.addEventListener('input', function () {
+    video.currentTime = seekbar.value
+})
+video.addEventListener('timeupdate', function () {
+    seekbar.value = video.currentTime
+
+    var sec= new Number();
+    var min= new Number();
+    sec = Math.floor( video.currentTime );    
+    min = Math.floor( sec / 60 );
+    min = min >= 10 ? min : '0' + min;    
+    sec = Math.floor( sec % 60 );
+    sec = sec >= 10 ? sec : '0' + sec;
+
+    seekbar.setAttribute('aria-valuetext',min + ":"+ sec);
+    time.innerHTML = min + ":"+ sec;
+})
+video.addEventListener('pause',function (){
+    play.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20"><rect width="100%" height="100%" fill="white" /><path d="M8 5v14l11-7z"/></svg>'
+    play.setAttribute('aria-label', 'Play')
+})
+video.addEventListener('play',function (){
+    play.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 20 20"><rect width="100%" height="100%" fill="white" /><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>'
+    play.setAttribute('aria-label', 'Pause')
+})
+captions.addEventListener('click',function(){
+    if (video.textTracks[0].mode == "showing") {
+		   video.textTracks[0].mode = "hidden";
+           captions.setAttribute('aria-pressed','false')	
+    } else {
+        video.textTracks[0].mode = "showing";	
+        captions.setAttribute('aria-pressed','true')	
+    }
+})
+video.textTracks.addEventListener('change', function() {
+    if (video.textTracks[0].mode == "showing") {
+           captions.setAttribute('aria-pressed','true')	
+    } else {
+        captions.setAttribute('aria-pressed','false')	
+    }
+})
+fullscreen.addEventListener('click', function() {
+    if (video.mozRequestFullScreen) {
+        video.mozRequestFullScreen()
+    } else if (video.webkitRequestFullScreen) {
+        video.webkitRequestFullScreen()
+    } else {
+        video.webkitEnterFullscreen()
+       video.enterFullscreen()
+    }
+
+})
+
+video.addEventListener('webkitfullscreenchange', function() {
+    makeVideoModal()
+})
+video.addEventListener('mozfullscreenchange', function() {
+    makeVideoModal()
+})
+video.addEventListener('fullscreenchange', function() {
+    makeVideoModal()
+})
+function makeVideoModal() {
+    var state = document.fullScreen || document.mozFullScreen || document.webkitIsFullScreen
+    var videoSiblings = video.parentNode.childNodes
+    var event = state ? 'FullscreenOn' : 'FullscreenOff'
+    switch(event) {
+    case "FullscreenOn":
+        for (var i=0; i<videoSiblings.length; i++) {
+            if (videoSiblings[i] !== video) {
+                videoSiblings[i].hidden = true
+            }
+        }
+        video.parentNode.previousElementSibling.hidden = true
+        break;
+    case "FullscreenOff":
+        for (var i=0; i<videoSiblings.length; i++) {
+        videoSiblings[i].hidden = false
+        }
+        video.parentNode.previousElementSibling.hidden = false
+        break;
+    default:
+    }
+
+}
+pip.addEventListener('click', function() {
+if ('pictureInPictureEnabled' in document) {
+    if (document.pictureInPictureElement) {
+    document.exitPictureInPicture()
+    } else {
+        video.requestPictureInPicture();
+    }
+
+}
+
+})
+video.addEventListener('enterpictureinpicture', function() {
+    pip.setAttribute('aria-pressed', 'true')
+})
+video.addEventListener('leavepictureinpicture', function() {
+    pip.setAttribute('aria-pressed', 'false')
+})
+
+if ('pictureInPictureEnabled' in document) {
+    pip.hidden = false
+}
+
+  var mouseOverVolume = false,
+  mouseOverMute= false,
+  focusOnVolume = false;
+  setupMuteImage()
+  function setupMuteImage() {
+      muteImage.addEventListener('mouseover', function(element) {
+        mouseOverMute = true
+        showVolume()
+      })
+      muteImage.addEventListener('mouseout', function() {
+        mouseOverMute = false;
+        setTimeout(function() { 
+          if (!mouseOverVolume) {
+            hideVolume()
+          }
+        }, 100)
+      })
+  }
+  mute.addEventListener('focus', function() {
+    showVolume()
+  })
+  mute.addEventListener('blur', function() {
+    setTimeout(function(){ 
+      if (!focusOnVolume && !mouseOverMute) {
+        hideVolume()
+      }
+    }, 100)
+  })
+  mute.addEventListener('keyup', function() {
+    if(event.keyCode==27){hideVolume()}
+  })
+  volume.addEventListener('keyup', function() {
+    if(event.keyCode==27){hideVolume()}
+  })
+  volume.addEventListener('mouseenter', function() {
+    mouseOverVolume = true
+  })
+  volume.addEventListener('mouseleave', function() {
+    mouseOverVolume = false
+    setTimeout(function(){ 
+      if (!mouseOverMute) {
+        hideVolume()
+      }
+    }, 100)
+  })
+  volume.addEventListener('focus', function() {
+    focusOnVolume = true
+    showVolume()
+  })
+  volume.addEventListener('blur', function() {
+    focusOnVolume = false
+    hideVolume()
+  })
+  function showVolume () {
+    volume.hidden = false
+    mute.setAttribute('aria-expanded', 'true')
+  }
+  function hideVolume () {
+    volume.hidden = true
+    mute.setAttribute('aria-expanded', 'false')
+  }
+
+  if (window.WebKitPlaybackTargetAvailabilityEvent) {
+     video.addEventListener('webkitplaybacktargetavailabilitychanged',
+         function(event) {
+             switch (event.availability) {
+             case "available":
+                 airplay.hidden = false
+                 airplay.disabled = false
+                 break
+             case "not-available":
+                airplay.hidden = true
+                airplay.disabled = true
+                 break
+} })
+} 
+
+airplay.addEventListener('click', function(event) {
+     video.webkitShowPlaybackTargetPicker()
+ })
+
+speed.addEventListener('change', function(event) {
+  video.playbackRate = event.target.value
+}) 
+video.addEventListener('click', function() {
+    if (video.paused) {
+        video.play()
+        setTimeout(function(){ 
+            customControls.hidden = true
+            captionsDown()
+         }, 3000)
+    } else {
+        video.pause()
+    }
+})
+video.addEventListener('keydown', function(event) {
+    if(event.keyCode==32 || event.keyCode==13){
+        event.preventDefault()
+        if (video.paused) {
+            video.play()
+        } else {
+            video.pause()
+        }
+    }
+})
+var mouseOverControls = false,
+  mouseOverVideo = false,
+  focusOnControls = false,
+  focusOnVideo = false
+video.addEventListener('focus', function() {
+    customControls.hidden = false
+    focusOnVideo = true
+    captionsUp()
+})
+video.addEventListener('blur', function() {
+    focusOnVideo = false
+    setTimeout(function(){ 
+        if (!focusOnControls && !mouseOverVideo && !mouseOverControls && !customControls.contains(document.activeElement)) {
+        customControls.hidden = true
+        captionsDown()
+        }
+    }, 100)
+})
+video.addEventListener('mouseleave', function() {
+    mouseOverVideo = false
+    setTimeout(function(){ 
+        if (!mouseOverVideo && !mouseOverControls && !customControls.contains(document.activeElement)) {
+        customControls.hidden = true
+        captionsDown()
+        }
+    }, 100)
+})
+video.addEventListener('mouseenter', function() {
+    customControls.hidden = false
+    mouseOverVideo = true
+    captionsUp()
+})
+customControls.addEventListener('mouseover', function(element) {
+    mouseOverControls = true
+    customControls.hidden = false
+    captionsUp()
+})
+customControls.addEventListener('mouseout', function() {
+    setTimeout(function() { 
+        if (!mouseOverVideo && !mouseOverControls) {
+        customControls.hidden = true
+        captionsDown()
+        }
+    }, 100)
+    mouseOverControls = false
+})
+customControls.addEventListener('focusin', function() {
+    customControls.hidden = false
+    focusOnControls = true
+    captionsUp()
+})
+customControls.addEventListener('focusout', function() {
+    setTimeout(function(){ 
+        if (!focusOnVideo && !mouseOverVideo && !mouseOverControls && !focusOnControls) {
+        customControls.hidden = true
+        captionsDown()
+        }
+    }, 100)
+    focusOnControls = false
+})
+customControls.addEventListener('keyup', function() {
+    if(event.keyCode==27){
+        customControls.hidden = true
+        captionsDown()
+    }
+})
+video.addEventListener('keyup', function() {
+    if(event.keyCode==27){
+        customControls.hidden = true
+        captionsDown()
+    }
+})
+
+
+function captionsUp() {
+    if (video.textTracks[0].activeCues[0]) {
+        video.textTracks[0].activeCues[0].line = -7
+    }
+    var cues = video.textTracks[0].cues
+    for (i = 0; i < cues.length; i++) {
+        cues[i].line = -7
+    }
+}
+function captionsDown() {
+    if (video.textTracks[0].activeCues[0]) {
+        video.textTracks[0].activeCues[0].line = -4
+    }
+    var cues = video.textTracks[0].cues
+    for (i = 0; i < cues.length; i++) {
+        cues[i].line = -4
+    }
+}
+video.addEventListener('touchend', function(addEventListener){
+    event.preventDefault()
+    if (customControls.hidden) {
+        customControls.hidden = false
+        captionsUp()
+    } else {
+        customControls.hidden = true
+        captionsDown()
+    }
+})
+
+let isIOS = /iPad|iPhone|iPod/.test(navigator.platform)
+|| (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+
+if (isIOS) {
+    video.controls = true
+    video.addEventListener('play', function(){
+        video.controls = false
+    })
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose a membership</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>[role=radio]{display:inline-block;border:1px solid #889;padding:6px 10px;margin:4px;cursor:pointer}[role=radio][aria-checked=true]{background:#def}</style></head>
+<body><main id="main"><h1>Choose a membership</h1>
+<form id="f">
+ <span id="tier-l">Membership tier</span>
+ <div id="tier" role="radiogroup" aria-labelledby="tier-l">
+  <span role="radio" aria-checked="false" data-v="Basic">Basic</span>
+  <span role="radio" aria-checked="false" data-v="Family">Family</span>
+  <span role="radio" aria-checked="false" data-v="Patron">Patron</span>
+ </div>
+ <label for="mname">Member name</label> <input id="mname">
+ <button type="submit">Join</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const rs=[...document.querySelectorAll('#tier [role=radio]')];
+function sync(){ rs.forEach(r=>{ r.tabIndex = r.getAttribute('aria-checked')==='true' ? 0 : -1; }); }
+function choose(r){ rs.forEach(x=>x.setAttribute('aria-checked',String(x===r))); sync(); r.focus(); }
+rs.forEach((r,i)=>{ r.addEventListener('click',()=>choose(r));
+  r.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();choose(rs[(i+1)%rs.length]);}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();choose(rs[(i+rs.length-1)%rs.length]);}
+    else if(e.key===' '){e.preventDefault();choose(r);} }); });
+sync(); setInterval(sync, 500);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const t=rs.find(r=>r.getAttribute('aria-checked')==='true'); if(!t) return;
+  apSubmit('tabindex-reset',{tier:t.dataset.v, name:document.getElementById('mname').value});});
+</script></body></html>

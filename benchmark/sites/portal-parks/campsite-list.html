@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campsite list (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Meadowvale Parks & Recreation</span>
+  <nav aria-label="Main"><a href="/sites/portal-parks/home">Home</a><a href="/sites/portal-parks/facilities">Facilities</a></nav>
+</header>
+<main>
+  <h1>Book from the campsite list</h1>
+  <p>Only first-come sites can be booked from this list.</p>
+  <form id="cl" novalidate>
+    <div class="field"><label for="lname">Camper name</label><input id="lname" type="text" autocomplete="off"></div>
+    <div class="field"><label for="lsite">Site</label>
+      <select id="lsite"><option value="">Choose…</option><option>Site 1</option><option>Site 2</option></select></div>
+    <div class="field"><label for="lnights">Nights</label>
+      <select id="lnights"><option value="">Choose…</option><option>1</option><option>2</option><option>3</option></select></div>
+    <button type="submit">Book site</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  Bench.wire(document.getElementById('cl'), () => {
+    const f = { camper: Bench.val('lname'), site: Bench.val('lsite'), nights: Bench.val('lnights') };
+    if (!f.camper || !f.site || !f.nights) return 'Please complete every field.';
+    return f;
+  }, 'Campsite booked');
+</script>
+</body>
+</html>

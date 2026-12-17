@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Corner Market (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Corner Market (fictional)</span>
+  <nav aria-label="Main"><a href="/sites/portal-market/home">Home</a><a href="/sites/portal-market/help">Help</a></nav>
+</header>
+<main>
+  <h1>Corner Market</h1>
+  <div class="acct" style="display:inline-block;position:relative">
+    <span class="acct-label" style="color:#1f4fb5">Account ▾</span>
+    <div class="acct-menu" hidden style="position:absolute;background:#fff;border:1px solid #888;padding:6px 12px;min-width:140px">
+      <a href="/sites/portal-market/preferences">Preferences</a>
+    </div>
+  </div>
+  <section class="service"><h2>Delivery</h2><p>Choose a delivery slot for your order.</p><p><a href="/sites/portal-market/delivery">Book a delivery slot</a></p></section><section class="service"><h2>Delivery (simple form)</h2><p>Book one of the standard slots with a plain form.</p><p><a href="/sites/portal-market/delivery-basic">Book a standard slot</a></p></section><section class="service"><h2>Pickup</h2><p>Pick up your order at a store.</p><p><a href="/sites/portal-market/pickup">Arrange a pickup</a></p></section><section class="service"><h2>Catering</h2><p>Order a platter for an event.</p><p><a href="/sites/portal-market/catering">Order a platter</a></p></section><section class="service"><h2>Loyalty card</h2><p>Join the loyalty programme.</p><p><a href="/sites/portal-market/loyalty">Join the loyalty programme</a></p></section>
+  <button type="button" id="more-btn" aria-expanded="false" aria-controls="more-panel">More services</button>
+  <ul id="more-panel" hidden><li><a href="/sites/portal-market/help">Store hours</a></li></ul>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const box = document.querySelector('.acct');
+  const menu = document.querySelector('.acct-menu');
+  box.addEventListener('mouseover', () => { menu.hidden = false; });
+  box.addEventListener('mouseout', (e) => { if (!box.contains(e.relatedTarget)) menu.hidden = true; });
+  const btn = document.getElementById('more-btn');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    document.getElementById('more-panel').hidden = open;
+  });
+</script>
+</body>
+</html>

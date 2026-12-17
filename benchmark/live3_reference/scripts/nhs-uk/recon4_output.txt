@@ -1,0 +1,45 @@
+   loaded: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults title='Calculate your body mass index (BMI) for adults - NHS'
+
+
+<a class="nhsuk-button nhsuk-tools-button" data-module="nhsuk-button" role="button" draggable="false" href="/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/confirm-consent" id="nhsuk-bmit
+Calculate your body mass index (BMI) for adults
+
+Use this service to:
+
+check the BMI of an adult aged 18 and over
+get information about what to do next
+
+You should not use this tool to diagnose any symptoms. If you are worried about your weight, contact your local pharmacist or GP surgery.
+
+Who should not use this tool
+
+You should not use this tool if you, or the person you're using it for:
+
+are under 18 years old
+are pregnant
+have been diagnosed with an eating disorder, or think you may have one
+have a condition that affects your height
+Information: 
+
+If you or your child are aged between 2 and 17, calculate BMI for children and teenagers.
+
+What you will need
+
+To use the calculator, you will need to know your:
+
+height
+weight
+Ethnic background
+
+The calculator will also ask for information on your ethnic background.
+
+This is because people from an Asian, Black African, African-Caribbean or Middle Eastern ethnic background have a higher chance of developing health problems at a lower BMI.
+
+When you enter information on your ethnic background, the calculator will give you more accurate advice about your BMI result.
+
+Your result
+
+Your BMI result will be displayed as a number with one o
+
+=== SAFETY LOG (attempted and aborted) ===
+  (none)

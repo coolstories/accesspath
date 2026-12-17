@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose a locker size</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sizes label{display:inline-flex;gap:6px;align-items:center;border:2px solid #789;padding:8px;margin:4px;cursor:pointer}input:checked+label{border-color:#036;background:#def}input:focus-visible+label{outline:3px solid #036}</style></head>
+<body><main id="main"><h1>Choose a locker size</h1>
+
+<form id="f">
+ <fieldset><legend>Locker size</legend><div class="sizes">
+  <input type="radio" name="size" id="sz-s" value="Small" class="sr-only"><label for="sz-s"><svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect x="2" y="5" width="26" height="10" rx="3"/></svg>Small</label>
+  <input type="radio" name="size" id="sz-m" value="Medium" class="sr-only"><label for="sz-m"><svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect x="2" y="5" width="26" height="10" rx="3"/></svg>Medium</label>
+  <input type="radio" name="size" id="sz-l" value="Large" class="sr-only"><label for="sz-l"><svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect x="2" y="5" width="26" height="10" rx="3"/></svg>Large</label>
+ </div></fieldset>
+ <button type="submit">Rent locker</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+  const s=document.querySelector('input[name=size]:checked'); if(!s) return; apSubmit('radio-svg',{size:s.value});});
+</script></body></html>

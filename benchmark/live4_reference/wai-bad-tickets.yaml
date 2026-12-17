@@ -1,0 +1,231 @@
+site: wai-bad-tickets
+audited_at: "2026-12-11T11:58:12Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Page: https://www.w3.org/WAI/demos/bad/before/tickets.html (scope: this page only). Playwright 1.58.0
+  (Python) driving headless Chromium 145.0.7632.6 on macOS, viewport 1280x800, a fresh browser context per run.
+  NO FORM ON THIS PAGE: document.forms.length 0 and there are no input, textarea or button elements. The only
+  form control is the QUICKMENU <select>. The page says tickets "can only be purchased by calling the ticket
+  hotline", and the phone number is only in an image (alt "music line phone number"). So there is no ticket
+  form to fill in or submit. The tasks below are the page's actual interactive features.
+  Document delivery: www.w3.org answers Playwright-driven Chromium (headless shell, new headless, and with a
+  desktop user-agent) with a Cloudflare JS challenge ("Just a moment..."), and completing it needs POSTs to
+  /cdn-cgi/challenge-platform/. The safety router aborted and logged those POSTs during exploration. curl was
+  served the real page (HTTP 200, 23098 bytes, saved as source/page.html at 2026-12-11T11:13Z; an audit-time
+  re-fetch at 11:18Z was byte-identical, sha256 prefix e4b42767d8dc8608). The browser is given exactly that
+  served HTML through route.fulfill() for the initial navigation only. An earlier run at 11:18-11:21Z loaded
+  every subresource live and produced the same mouse and keyboard results as the final run below, but its raw
+  output was overwritten. That run's ~70 fresh loads got this machine rate-limited (HTTP 429 for every
+  www.w3.org URL, still in force at 11:56Z). So the final run (audit_output.txt) serves ../css/meta.css and
+  ../js/onload.js from source/ (both fetched with curl, HTTP 200, 11:14Z, read in full). It serves images as
+  1x1 GIF placeholders; every image that matters for interaction has explicit width/height attributes, and the
+  rollover check reads the img src attribute. It aborts and logs Piwik analytics (piwik.js).
+  Safety router (scripts/wai-bad-tickets/safety.py) runs on every context. It aborts and logs
+  POST/PUT/PATCH/DELETE, intercepts every WebSocket, and aborts and logs every top-level navigation after the
+  initial load, recording the attempted URL as the outcome. Aborted attempts in the final run: GET navigations
+  to ../offsite.html (QUICKMENU), before/home.html, before/news.html, before/tickets.html (self-reload),
+  before/survey.html, and every link destination listed in the link tasks. No unsafe requests and no
+  WebSockets in the final run. mailto: links were never activated (no emails).
+  Files read in full: the served HTML (source/page.html), including its inline scripts (ChangeColor,
+  switchImage, the date document.write and the Piwik loader); source/onload.js (only defines addLoadEvent, never
+  called here); source/meta.css (skip-link, .hidden and menu styling). piwik.js (third-party analytics) was not
+  read.
+  Keyboard runs use only page.keyboard (press/type). document.activeElement and a passive capture-phase
+  focus/focusin/focusout log (add_init_script) are observation only. Mouse runs use page.mouse; the one
+  exception is the native <select> popup (see the quickmenu task). Script: scripts/wai-bad-tickets/audit.py;
+  raw output: audit_output.txt.
+  Keyboard tab order (one cycle; 46 stops): 1 skip link, 2 W3C logo, 3 WAI logo, 4 Overview, 5 Home, 6 News,
+  7 Inaccessible Tickets Page Report, 8 Accessible Tickets Page, 9 Accessible Report, 10 Show Annotations,
+  11 Survey, 12 Template, 13 CityLights logo (home.html), 14 QUICKMENU select. Stops 15-18 are the four left-nav
+  image links: each fires 'focus', then immediately 'focusout' (onFocus="blur();"), so activeElement is BODY.
+  Stops 19-46 are the footer links.
+  Considered but not listed as mouse tasks: the "Skip to inaccessible demo page" link is positioned at -1000em
+  until focused, so a mouse cannot reach it. By keyboard, Tab x1 shows it at 0,0; Enter sets location.hash to
+  #page and the next Tab lands on the CityLights logo link, so it works. Also not listed: the static
+  concert-date and price tables and the terms text.
+tasks:
+  - id: quickmenu-select-destination
+    task: Choose a city service from the QUICKMENU drop-down, which immediately navigates to that service's page.
+    page: /WAI/demos/bad/before/tickets
+    controls: >
+      <SELECT ONCHANGE="location.href = this.value;"> in the page banner. The first option is "QUICKMENU ---->"
+      (selected, no value), followed by 15 options (Broadcasting ... Water services), all with
+      VALUE="../offsite.html". No label, no Go button; navigation fires on the change event. It is keyboard tab
+      stop #14.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x14 to the select, then type an option's first letter)"
+    evidence: >
+      MOUSE: fresh page, page.mouse.click on the select (activeElement SELECT, no request). The native option
+      list is not in the DOM and page.mouse cannot click it in headless Chromium, so the pick of "Education"
+      was emulated with select_option (fires input+change as a user pick does). Result: aborted-navigation GET
+      https://www.w3.org/WAI/demos/bad/offsite.html.
+      KEYBOARD: fresh page, Tab x14 -> activeElement SELECT. Typing "E" -> aborted-navigation GET
+      https://www.w3.org/WAI/demos/bad/offsite.html, the same URL as the mouse run. Typing "W" -> the same
+      navigation. Typing "Tr" -> navigation already fires on "T" (Telecommunications) and again on "r".
+      On this macOS host, ArrowDown (x1, x3), End, Alt+ArrowDown/Space/Enter followed by ArrowDown and Enter, and
+      Space+Escape all left the value at "QUICKMENU ---->" with no request.
+    judgement: "Rated passable because the outcome (reaching ../offsite.html) is achieved by keyboard on the same control, and every option has the identical destination, so the option chosen does not change the outcome. The arrow-key and popup results are a headless-macOS harness limitation, not page behaviour: the native popup menu is not driven by synthetic keys, and a bare test <select> behaved the same way. I did not verify arrow behaviour on Windows or Linux."
+    notes: >
+      Change-of-context-on-input defect: the first keystroke that changes the selection navigates at once, so a
+      keyboard user cannot browse the options (on Windows/Linux Chromium, ArrowDown on the closed select would
+      do the same; not verified here). The select has no label (it is named only by its first option).
+  - id: left-nav-home
+    task: Click the "Home" image in the CityLights left navigation bar to go to the home page.
+    page: /WAI/demos/bad/before/tickets
+    controls: >
+      <TD id="home" onMouseOver="switchImage(...nav_home2.gif); ChangeColor('home','#FFF')" onMouseOut=...>
+      containing <A HREF="javascript:location.href='home.html';" onFocus="blur();"><img name="nav_home"
+      src="./img/nav_home.gif" width=88 height=27> (no alt). Other links on the page to the same URL
+      (before/home.html): the demo meta-navigation "Home" link (<a href="home.html">, tab stop #5) and the
+      CityLights logo link (<A HREF=home.html>, tab stop #13).
+    mouse: completed
+    keyboard: passable
+    blocked_at: "Same control: the link blurs itself on focus (onFocus=blur()), so Enter/Space have no target. The outcome is still reachable by another route."
+    keyboard_route: "other route: meta-navigation 'Home' link (Tab x5, Enter) or CityLights logo link (Tab x13, Enter), both to before/home.html"
+    evidence: >
+      MOUSE: fresh page, hover changes img src ./img/nav_home.gif -> ./img/nav_home2.gif and the cell background
+      to rgb(255,255,255). Click -> aborted-navigation GET https://www.w3.org/WAI/demos/bad/before/home.html.
+      KEYBOARD same control: fresh page, Tab x15 -> the focus log shows 'focus' then 'focusout' on
+      A[href="javascript:location.href='home.html';"], and activeElement is BODY right after. Enter -> no
+      request. Space -> no request. The next Tab gives BODY again (the News link blurring itself). Approaching
+      from the end with Shift+Tab (32 presses) gives the same result: activeElement BODY, Enter -> no request.
+      KEYBOARD other route: fresh page, Tab x5 -> meta-nav A "Home" (href home.html); Enter -> aborted-navigation
+      GET .../before/home.html, the same URL as the mouse click. Likewise Tab x13 -> CityLights logo link;
+      Enter -> .../before/home.html.
+    judgement: "The left-nav control itself is keyboard-inoperable, which is a real defect. The task is rated passable via another route because links on the same page lead to the identical destination URL. Note that the 'Home' route is in the WAI demo wrapper's meta-navigation; the logo link is part of the CityLights page itself."
+    notes: >
+      The hover rollover (image swap and background) has no keyboard equivalent, because focus never stays on
+      the link. That is cosmetic.
+  - id: left-nav-news
+    task: Click the "News" image in the CityLights left navigation bar to go to the news page.
+    page: /WAI/demos/bad/before/tickets
+    controls: >
+      <TD id="news" onMouseOver/onMouseOut rollover> containing <A HREF="javascript:location.href='news.html';"
+      ONFOCUS="blur();"><IMG src="./img/nav_news.gif" name="nav_news" width=90 height=21> (no alt). The other
+      link to the same URL is the demo meta-navigation "News" link (<a href="news.html">, tab stop #6).
+    mouse: completed
+    keyboard: passable
+    blocked_at: "Same control: the link blurs itself on focus (onFocus=blur()), so Enter/Space have no target. The outcome is still reachable by another route."
+    keyboard_route: "other route: meta-navigation 'News' link (Tab x6, Enter) to before/news.html"
+    evidence: >
+      MOUSE: hover swaps nav_news.gif -> nav_news2.gif and sets the background to #FFF. Click ->
+      aborted-navigation GET https://www.w3.org/WAI/demos/bad/before/news.html.
+      KEYBOARD same control: Tab x16 -> 'focus' then 'focusout' on the news javascript: link, activeElement BODY;
+      Enter -> no request; Space -> no request. Shift+Tab route (31 presses) gives the same result.
+      KEYBOARD other route: Tab x6 -> meta-nav A "News"; Enter -> aborted-navigation GET .../before/news.html,
+      identical to the mouse URL.
+    judgement: "Same reasoning as left-nav-home: passable via another route to the identical URL. That route is the WAI demo wrapper's meta-navigation, which is part of the served page."
+    notes: >
+      ""
+  - id: left-nav-tickets
+    task: Click the "Tickets" image in the CityLights left navigation bar to (re)load the tickets page.
+    page: /WAI/demos/bad/before/tickets
+    controls: >
+      <TD id="tickets" onMouseOver/onMouseOut rollover> containing
+      <A HREF="javascript:location.href='tickets.html';" ONFOCUS="blur();"><IMG name="nav_facts"
+      src="./img/nav_facts.gif" width=105 height=23> (no alt). There is no other link to tickets.html on the
+      page: the meta-navigation "Tickets Page" entry is <a class="page current"> with no href, so it is not
+      focusable.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Left-nav 'Tickets' link (A[href=\"javascript:location.href='tickets.html';\"], 3rd left-nav link, tab stop #17): it receives focus and immediately blurs itself (onFocus=blur()), so activeElement is BODY and Enter/Space do nothing. No other link on the page leads to tickets.html."
+    keyboard_route: "none on the page"
+    evidence: >
+      MOUSE: hover swaps nav_facts.gif -> nav_facts2.gif and sets the background to #FFF. Click ->
+      aborted-navigation GET https://www.w3.org/WAI/demos/bad/before/tickets.html (a reload of this same page).
+      KEYBOARD: Tab x17 -> 'focus' then 'focusout' on the tickets javascript: link, activeElement BODY; Enter ->
+      no request; Space -> no request. Shift+Tab route (30 presses) gives the same result: activeElement BODY,
+      Enter -> no request. None of the 46 tab stops has an href that resolves to before/tickets.html.
+    judgement: "Borderline. The mouse outcome is only a reload of the page the user is already on, and a keyboard user can reload with the browser's own command (F5 / Cmd+R). Browser chrome is not counted as an on-page route, so this is rated blocked on the control. A scorer may reasonably treat it as low-impact."
+    notes: >
+      This is the same onFocus=blur() defect as on the other three left-nav links. It is the only one with no
+      alternative on-page link.
+  - id: left-nav-survey
+    task: Click the "Survey" image in the CityLights left navigation bar to go to the survey page.
+    page: /WAI/demos/bad/before/tickets
+    controls: >
+      <TD id="survey" onMouseOver/onMouseOut rollover> containing
+      <A HREF="javascript:location.href='survey.html';" ONFOCUS="blur();"><IMG src="./img/nav_survey.gif"
+      name="nav_survey" width=107 height=32> (no alt). The other link to the same URL is the demo meta-navigation
+      "Survey" link (<a href="survey.html">, tab stop #11).
+    mouse: completed
+    keyboard: passable
+    blocked_at: "Same control: the link blurs itself on focus (onFocus=blur()), so Enter/Space have no target. The outcome is still reachable by another route."
+    keyboard_route: "other route: meta-navigation 'Survey' link (Tab x11, Enter) to before/survey.html"
+    evidence: >
+      MOUSE: hover swaps nav_survey.gif -> nav_survey2.gif and sets the background to #FFF. Click ->
+      aborted-navigation GET https://www.w3.org/WAI/demos/bad/before/survey.html.
+      KEYBOARD same control: Tab x18 -> 'focus' then 'focusout' on the survey javascript: link, activeElement
+      BODY; Enter -> no request; Space -> no request. The next Tab continues to the footer "Copyright" link.
+      Shift+Tab route (29 presses) gives the same result.
+      KEYBOARD other route: Tab x11 -> meta-nav A "Survey"; Enter -> aborted-navigation GET
+      .../before/survey.html, identical to the mouse URL.
+    judgement: "Same reasoning as left-nav-home: passable via another route to the identical URL. That route is the WAI demo wrapper's meta-navigation."
+    notes: >
+      ""
+  - id: citylights-logo-home-link
+    task: Click the CityLights logo to go to the CityLights home page.
+    page: /WAI/demos/bad/before/tickets
+    controls: >
+      <A HREF=home.html><IMG SRC=./img/top_logo.gif ALT="Red dot with a white letter 'C' ..."></A> in the
+      banner, tab stop #13.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x13, Enter)"
+    evidence: >
+      MOUSE: click -> aborted-navigation GET https://www.w3.org/WAI/demos/bad/before/home.html.
+      KEYBOARD: fresh page, Tab x13 -> activeElement the logo link (linkIndex 12); Enter -> aborted-navigation
+      GET .../before/home.html, identical to the mouse run.
+    judgement: ""
+    notes: >
+      The alt text is very long (it describes the image instead of naming the link's destination). That is
+      not a keyboard issue.
+  - id: demo-meta-navigation-links
+    task: Use the WAI demo header links (W3C/WAI logos, Overview, Home, News, report and accessible-version links, Show Annotations, Survey, Template) to go to those pages.
+    page: /WAI/demos/bad/before/tickets
+    controls: >
+      Plain <a href> links in #meta-header: https://www.w3.org/ (W3C logo), https://www.w3.org/WAI/ (WAI
+      logo), ../Overview.html, home.html, news.html, ./reports/tickets.html, ../after/tickets.html,
+      ../after/reports/tickets.html, ./annotated/tickets.html ("Show Annotations"), survey.html, template.html.
+      Tab stops #2-#12.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same controls (Tab to each, Enter)"
+    evidence: >
+      For each link: one fresh page with a mouse click and one with Tab xN then Enter. Every pair produced the
+      same aborted navigation URL. W3C logo (Tab x2) -> https://www.w3.org/; WAI logo (x3) ->
+      https://www.w3.org/WAI/; Overview (x4) -> .../demos/bad/Overview.html; Home (x5) -> .../before/home.html;
+      News (x6) -> .../before/news.html; Report (x7) -> .../before/reports/tickets.html; Accessible Tickets
+      Page (x8) -> .../after/tickets.html; Accessible Report (x9) -> .../after/reports/tickets.html; Show
+      Annotations (x10) -> .../before/annotated/tickets.html; Survey (x11) -> .../before/survey.html; Template
+      (x12) -> .../before/template.html.
+    judgement: "Grouped as one task because these are ordinary links with identical behaviour. Each link was checked individually."
+    notes: >
+      ""
+  - id: footer-links
+    task: Use the footer links (copyright/legal, W3C/MIT/ERCIM/Keio, changelog, editors, WAI site map/help/search/contacts) to go to those pages.
+    page: /WAI/demos/bad/before/tickets
+    controls: >
+      Plain <a href> links in the CityLights copyright bar (Copyright, W3C, MIT, ERCIM, Keio) and in
+      #meta-footer (changelog, Shadi Abou-Zahra, EOWG, WAI-TIES, WAI-AGE, Acknowledgements, WAI Site Map, Help,
+      Search, Contacting WAI, two mailto: links, Copyright, W3C, MIT, ERCIM, Keio, liability, trademark, document
+      use, software licensing, public, Member). Tab stops #19-#46.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same controls (Tab to each, Enter)"
+    evidence: >
+      For each of the 26 non-mailto footer links: one fresh page with a mouse click (scrolling with the mouse
+      wheel as needed) and one with Tab x19..x46 then Enter. Every pair produced the same aborted navigation URL
+      (for example Copyright -> https://www.w3.org/Consortium/Legal/ipr-notice, changelog ->
+      https://www.w3.org/WAI/demos/bad/changelog.html, Contacting WAI -> https://www.w3.org/WAI/contacts,
+      Member -> https://www.w3.org/Consortium/Legal/privacy-statement). Full list in audit_output.txt (LINK[17]
+      to LINK[44]). The two mailto: links (wai-eo-editors@w3.org, wai@w3.org) are reachable by Tab (stops #34
+      and #35) but were not activated, by mouse or keyboard, so that no email client is opened.
+    judgement: "Grouped as one task because these are ordinary links. mailto links were not activated, by design."
+    notes: >
+      ""

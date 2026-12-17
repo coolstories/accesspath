@@ -1,0 +1,82 @@
+site: bbc-weather
+audited_at: 2026-12-10T00:40:19Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright, headless, 1280x900). Every POST/PUT/PATCH/DELETE request (including the consent choice,
+  analytics and ad bids) was aborted and WebSockets were not connected. The page opens with a modal "Terms of Use &
+  Privacy" consent dialog (Sourcepoint, cross-origin iframe, single "Accept and Continue" button in the variant
+  served); focus starts inside it. The dialog closed on Accept even though its POST was aborted. bbc.com /search is
+  robots-disallowed and out of scope, so BBC-wide search was not tested. The location page used for day/hourly/unit
+  tasks was https://www.bbc.com/weather/2643743 (London).
+tasks:
+  - id: search-location-autocomplete
+    task: 'Type a place name in "Enter a city", choose a suggestion, and get that location''s forecast page.'
+    page: /weather
+    controls: 'consent dialog Accept button (iframe), location search combobox (#ls-c-search__input-label), suggestion list (#location-list links), Search button'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard: focus starts in the consent iframe; Tab x6 (dialog text, Terms of Use, Privacy Policy, Advertising
+      FAQs, here) to "Accept and Continue"; Enter closed the dialog (focus to body). Then Tab x16 (a survey iframe
+      body, Homepage, Skip to content, Accessibility Help, Sign in, 7 BBC nav links, All BBC destinations menu, Search
+      BBC, BBC Weather) to the combobox; typed "London" -> 6 suggestions shown (aria-expanded=true, aria-owns
+      location-list). ArrowDown moved focus onto the first suggestion link, a second ArrowDown to "London, Canada";
+      Enter loaded /weather/6058560 "London - BBC Weather". Second run: typed "Leeds", Tab moved through the
+      suggestion links (Leeds, Leeds; Leeds, United States; Leeds, Kent), Enter on one loaded /weather/2644689
+      "Leeds - BBC Weather". Mouse: clicked Accept and Continue in the iframe, clicked the field, typed London,
+      clicked the first suggestion -> /weather/2643743 "London - BBC Weather".
+    notes: >
+      After the consent dialog the first Tab stop is the body of an invisible third-party survey iframe
+      (edigitalsurvey.com) - a stray, unlabelled tab stop. The Search button comes after the suggestion links in the
+      tab order. The consent dialog offers only "Accept and Continue" in this (US-served) variant.
+  - id: switch-forecast-day
+    task: 'On a location''s forecast page, switch the forecast to another day (e.g. Fri 11th).'
+    page: /weather/2643743
+    controls: 'day tabs (links #daylink-0..9 with href /weather/<id>/dayN), "See earlier/later days" buttons'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard: after accepting consent (6 Tabs + Enter), Tab x24 reached #daylink-2 "Fri 11th, High 7 Low 2"
+      (passing Search, then Sign in, Register, Close location search, Add to your locations, daylink-0, daylink-1);
+      Enter made daylink-2 the active day (its <li> got class wr-day--active; label gained the day summary "Sunny and
+      light winds") and focus stayed on it. Mouse: click on #daylink-2 gave the same active state.
+    notes: >
+      The day links are plain links styled as tabs; no role=tab/aria-selected, and the active day is only marked by
+      a CSS class (state not exposed to assistive tech). Three zero-size controls ("Sign in", "Register", "Close
+      location search" of a hidden location-search panel; 0x0 bounding box) receive Tab focus between the Search
+      button and the page content: focus becomes invisible for 3 presses. Pressing Enter on "See later days" sent
+      focus to <body>. None of these block the task.
+  - id: expand-hourly-forecast
+    task: 'Open the details for an hour in the hourly forecast strip.'
+    page: /weather/2643743
+    controls: 'hourly time-slot buttons (aria-expanded), "See earlier/later hours" buttons'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard: continuing from the day links, Tab past "See later days", "See earlier hours" and a "Go to weather
+      for Thursday" link reached the first time-slot button ("06:00, 7 degrees, 9% chance of precipitation..."),
+      aria-expanded=true by default; Enter toggled it to aria-expanded=false, and Enter on another slot also toggled
+      it. Mouse: click on the second slot button changed aria-expanded false -> true.
+    notes: 'Native buttons with aria-expanded; works with Enter.'
+  - id: change-temperature-unit
+    task: 'Change the temperature unit from Celsius to Fahrenheit with the settings select in the page footer.'
+    page: /weather/2643743
+    controls: 'native <select id="wr-unit--temperature-aria-id"> (Celsius/Fahrenheit), no apply button'
+    mouse: could not determine
+    keyboard: could not determine
+    blocked_at: null
+    evidence: >
+      Keyboard: Tab x53 (after consent) reached the temperature select. In headless macOS Chromium, End/ArrowDown and
+      Space+ArrowDown+Enter open the native popup and did not change the value (platform/headless behaviour); typing
+      "F" on the focused select changed its value to "f" and fired input and change events. Mouse: the native popup
+      cannot be clicked with page.mouse in headless mode; Playwright select_option('f') (equivalent of a mouse
+      choice) fired the same input/change events. In BOTH cases the displayed temperatures stayed in Celsius
+      (visible .wr-value--temperature--c values unchanged) and after reload the select was back to Celsius.
+    notes: >
+      No keyboard-specific barrier observed: the control is a native select that is in the tab order and keyboard
+      operable, and keyboard and pointer selection produce identical events. The unit change had no visible effect
+      for either input method in this environment (possibly because consent/preference requests were blocked), so
+      task completion could not be determined.

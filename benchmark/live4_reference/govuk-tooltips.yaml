@@ -1,0 +1,63 @@
+site: govuk-tooltips
+audited_at: "2026-12-11T11:16:53Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Page: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-tooltips-dont-receive-keyboard-focus.html
+  (scope: this page only). Playwright 1.58.0 (Python) driving headless Chromium 145.0.7632.6 on macOS,
+  viewport 1280x800, a fresh browser context per run. Safety router (scripts/govuk-tooltips/safety.py) on every
+  context: aborts and logs POST/PUT/PATCH/DELETE, intercepts every WebSocket, aborts and logs every top-level
+  navigation after the initial load (including popups). Nothing was aborted on this page (no form, no
+  navigation, no unsafe requests, no WebSockets). Files read in full: served HTML (source/page.html),
+  ../assets/javascript/main.js (source/main.js; no handler touches the tooltip or the input) and
+  ../assets/stylesheets/tests.css (source/tests.css; the tooltip is pure CSS:
+  `.tooltips-not-focusable .tooltip-information {display:none}` and
+  `.tooltip-icon:hover + .tooltip-information {display:block}`; there is no :focus or :focus-within rule).
+  Script: scripts/govuk-tooltips/audit.py; raw output: audit_output.txt; mouse-hover screenshot:
+  scripts/govuk-tooltips/mouse_hover_tooltip.png. Keyboard runs use only page.keyboard; mouse runs use only
+  page.mouse (plus typing into the field the mouse focused). Accessible names read via CDP
+  Accessibility.getFullAXTree (observation only). Synthetic value used: TESTX123456AB9CD.
+tasks:
+  - id: reveal-licence-number-tooltip
+    task: Open the "?" help tooltip next to the driving licence number label to read where the number is found.
+    page: /accessibility-tool-audit/tests/keyboard-access-tooltips-dont-receive-keyboard-focus
+    controls: >
+      <span class="tooltip-icon">?</span> inside <label class="tooltips-not-focusable" for="drivers-licence-no">;
+      no tabindex (tabIndex -1), no role, cursor:pointer. Sibling <span class="tooltip-information"> (text "Your
+      driving licence number can be found in section 5 of your driving licence photocard") is display:none and
+      shown only by the CSS rule .tooltip-icon:hover + .tooltip-information.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "The '?' icon (span.tooltip-icon) is not focusable and the tooltip has no :focus/:focus-within trigger; Tab only ever reaches input#drivers-licence-no, and no key on that input shows the tooltip."
+    keyboard_route: "none (same control unreachable; no other route on the page exposes the text)"
+    evidence: >
+      MOUSE: fresh page, page.mouse.move to the centre of span.tooltip-icon -> .tooltip-information computed
+      display none -> block, Playwright is_visible true, rect x110 y-56 w224 h104; moving the mouse away hides it
+      again (display none). Clicking the icon keeps it visible while hovered (the click focuses the input via the
+      label). KEYBOARD: fresh page, Tab x4 -> activeElement INPUT#drivers-licence-no, BODY, INPUT, BODY; tooltip
+      display stays none at every step. Shift+Tab x3 -> INPUT, BODY, INPUT; tooltip none. With focus on the
+      input, pressed Enter, Space, ArrowDown, ArrowUp, F1, Escape, Shift+Tab, Tab, Home, End, PageDown, PageUp and
+      "?" (Shift+Slash): tooltip display none after every key. The tooltip text is not in the rendered
+      innerText of <main> (display:none), so in-page find cannot reach it either.
+    judgement: "Rated blocked because the task outcome (seeing the help text) cannot be achieved by keyboard at all. The input's accessible name (CDP: textbox name 'Your driving licence number ?') does not include the tooltip text, so the information is not available to keyboard or screen-reader users by any other route."
+    notes: >
+      Mouse-side defect unrelated to keyboard: at 1280x800 the tooltip's top edge is at y=-56 (above the top of
+      the document, cannot be scrolled to), so a mouse user sees only the last line(s), "your driving licence
+      photocard" (screenshot mouse_hover_tooltip.png). Mouse is still rated completed because the tooltip opens.
+  - id: enter-driving-licence-number
+    task: Type a driving licence number into the "Your driving licence number" text field.
+    page: /accessibility-tool-audit/tests/keyboard-access-tooltips-dont-receive-keyboard-focus
+    controls: >
+      <input id="drivers-licence-no" type="text"/> labelled by <label for="drivers-licence-no">; not inside a
+      <form> (document.forms.length 0), so there is no submission.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab then type)"
+    evidence: >
+      MOUSE: fresh page, page.mouse.click inside the input, typed TESTX123456AB9CD -> input value
+      "TESTX123456AB9CD", activeElement INPUT#drivers-licence-no. Clicking the label text also focuses the input.
+      KEYBOARD: fresh page, Tab x1 -> activeElement INPUT#drivers-licence-no; typed TESTX123456AB9CD -> value
+      "TESTX123456AB9CD" (identical to the mouse run). Enter in the field -> no request, no navigation (no form).
+    judgement: ""
+    notes: >
+      Included so the page's only other interactive outcome is covered. There is nothing to submit on this page.

@@ -1,0 +1,61 @@
+site: usps-zip
+audited_at: 2026-12-10T00:50:00Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+environment: >-
+  Chromium (Playwright, headless), viewport 1280x900, en-US. Every POST/PUT/PATCH/DELETE was aborted. The ZIP
+  lookups are POSTs to /tools/app/ziplookup/{zipByAddress,zipByCityState,cityByZip}; an aborted POST to that endpoint
+  with the typed values, issued immediately after activating Find, is the completion evidence (no lookup was ever
+  sent). Aborting also blocked a bot-sensor POST (sensor_data) and Google Analytics beacons; no bot wall appeared and
+  the page then shows its generic "Unfortunately, this information wasn't found" message because the request failed.
+  Synthetic inputs only. Keyboard runs used only page.keyboard.press/type after page.goto.
+tasks:
+  - id: zip-by-address
+    task: Look up the ZIP code for a street address (street, city, state chosen from the State select) and press Find.
+    page: /zip-code-lookup.htm
+    controls: '"By Address" / "Find by Address" (a role=button), Street Address, Apt, City inputs, State select (#tState), ZIP input, Find (a#zip-by-address role=button href="")'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      From load, 19 Tabs to the "By Address" link-button (a role=button); Enter switched the view to ?byaddress, but
+      focus was reset to <body>. Then 6 Tabs (four sub-tab links ZIP Code by Address / by City and State / Cities by
+      ZIP / FAQs, then Company) to "*Street Address" (#tAddress); typed "475 L'Enfant Plaza SW"; Tab, Tab to City;
+      typed "Washington"; Tab to State, which is a native <select> (not a custom widget); typing "DC - D" selected
+      value DC by type-ahead; Tab (ZIP), Tab -> Find (a#zip-by-address, role=button). Enter on Find immediately issued
+      POST /tools/app/ziplookup/zipByAddress with body
+      companyName=&address1=475+L'Enfant+Plaza+SW&address2=&city=Washington&state=DC&urbanCode=&zip= (aborted).
+      Mouse: clicked "Find by Address", clicked fields and typed, set the State select (select_option, since the
+      native picker popup cannot be clicked in headless Chromium), clicked Find -> the same zipByAddress POST with the
+      same body (aborted).
+    notes: >-
+      Find is an <a role="button" href=""> rather than a <button>: Enter activates it but Space does not (tested on
+      the city/state form's Find: Space only scrolled the page, no lookup POST). Not blocking because Enter works, but
+      it breaks the expected button behaviour. After choosing a lookup mode, focus is dropped to <body> instead of
+      being moved to the form. The State control is a native select, so it is keyboard-operable.
+  - id: zip-by-city-state
+    task: List the ZIP codes for a city by entering the city and choosing its state, then Find.
+    page: /zip-code-lookup.htm
+    controls: '"By City and State" link-button, City input (#tCity-city-state), State select (#tState-city-state), Find (a#zip-by-city-and-state role=button href="#")'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      From load, 21 Tabs to "By City and State" (a role=button); Enter switched to ?bycitystate (focus reset to body);
+      5 Tabs to "*City"; typed "Washington"; Tab to "*State" (native select), typed "DC - D" -> value DC; Tab -> Find;
+      Enter issued POST /tools/app/ziplookup/zipByCityState with body city=Washington&state=DC (aborted). Space on the
+      same Find control did nothing except scroll (scrollY 103, no POST). Mouse: clicked the mode link, the City field
+      (typed), set State to DC, clicked Find -> same zipByCityState POST (aborted).
+    notes: Same Space-on-link-button and focus-to-body issues as zip-by-address.
+  - id: cities-by-zip
+    task: Find which cities a ZIP code belongs to by entering a ZIP and pressing Find.
+    page: /zip-code-lookup.htm
+    controls: '"Cities by ZIP Code" link-button, "Enter ZIP Code" input (#tZip), Find (a#cities-by-zip-code role=button)'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      From load, 23 Tabs to "Cities by ZIP Code" (a role=button); Enter switched to ?citybyzipcode (focus reset to
+      body); 5 Tabs to "Enter ZIP Code" (#tZip); typed "20260"; 1 Tab -> Find; Enter issued POST
+      /tools/app/ziplookup/cityByZip with body zip=20260 (aborted). Mouse: clicked mode link, field, typed, clicked
+      Find -> same cityByZip POST (aborted).
+    notes: Same Find-as-link (Enter only) and focus-reset issues.

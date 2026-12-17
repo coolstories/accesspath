@@ -1,0 +1,138 @@
+audit start 2026-12-11T19:43:05.859402Z
+chromium 145.0.7632.6
+
+===== search/mouse =====
+[SAFETY] ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+[SAFETY] ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+[SAFETY] ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: clicked 'Reject cookies'
+   clicked header 'Search' link -> {'url': 'https://www.nationalarchives.gov.uk/search/', 'status': 202, 'title': '', 'body_start': '', 'forms': 0}
+  RESULT: {"url": "https://www.nationalarchives.gov.uk/search/", "status": 202, "title": "", "body_start": "", "forms": 0}
+
+===== search/keyboard =====
+[SAFETY] ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+[SAFETY] ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+[SAFETY] ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: Tab x2 to 'Reject cookies', Enter -> focus div.tna-column.tna-column--full "You have rejected optional cookies. You can change"
+   Tab x12 -> focus a.tna-global-header__top-navigation-link "Search"
+   Enter -> {'url': 'https://www.nationalarchives.gov.uk/search/', 'status': 202, 'title': '', 'body_start': '', 'forms': 0}
+  RESULT: {"url": "https://www.nationalarchives.gov.uk/search/", "status": 202, "title": "", "body_start": "", "forms": 0}
+
+===== nav-visit/mouse =====
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: clicked 'Reject cookies'
+   clicked primary nav 'Visit' -> {'url': 'https://www.nationalarchives.gov.uk/visit/', 'status': 200, 'title': 'Visit - The National Archives', 'body_start': 'Skip to main content \nSERVICE PHASE:\nBETA\n\nThis is a new service. Help us improve it and give your feedback (opens in ne'}
+  RESULT: {"url": "https://www.nationalarchives.gov.uk/visit/", "status": 200, "title": "Visit - The National Archives", "body_start": "Skip to main content \nSERVICE PHASE:\nBETA\n\nThis is a new service. Help us improve it and give your feedback (opens in ne"}
+
+===== nav-visit/keyboard =====
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: Tab x2 to 'Reject cookies', Enter -> focus div.tna-column.tna-column--full "You have rejected optional cookies. You can change"
+   Tab x6 -> focus a.tna-global-header__navigation-item-link "Visit"
+   Enter on primary nav 'Visit' -> {'url': 'https://www.nationalarchives.gov.uk/visit/', 'status': 200, 'title': 'Visit - The National Archives', 'body_start': 'Skip to main content \nSERVICE PHASE:\nBETA\n\nThis is a new service. Help us improve it and give your feedback (opens in ne'}
+  RESULT: {"url": "https://www.nationalarchives.gov.uk/visit/", "status": 200, "title": "Visit - The National Archives", "body_start": "Skip to main content \nSERVICE PHASE:\nBETA\n\nThis is a new service. Help us improve it and give your feedback (opens in ne", "tabs": 6}
+
+===== hero-cta/mouse =====
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-2CP7QT8TDG&gtm=45je6c91v887372463za20ozb6215575zd6215575xf1&_p=1797018217405&gcs=G101&gcd=13p3t3p3p7l1&npa=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-2CP7QT8TDG&gtm=45je6c91v887372463za20ozb6215575zd6215575xf1&_p=1797018217405&gcs=G101&gcd=13p3t3p3p7l1&npa=1&dma_cps=
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: clicked 'Reject cookies'
+   clicked hero button 'Help with your research' -> {'url': 'https://www.nationalarchives.gov.uk/help-with-your-research/', 'status': 200, 'title': 'Help with your research - The National Archives', 'body_start': 'Skip to main content\nVisit\nWhat’s on\nExplore the collection\nHelp using the archive\nEducation\nProfessional guidance and s'}
+  RESULT: {"url": "https://www.nationalarchives.gov.uk/help-with-your-research/", "status": 200, "title": "Help with your research - The National Archives", "body_start": "Skip to main content\nVisit\nWhat\u2019s on\nExplore the collection\nHelp using the archive\nEducation\nProfessional guidance and s"}
+
+===== hero-cta/keyboard =====
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-2CP7QT8TDG&gtm=45je6c91v887372463za20ozb6215575zd6215575xf1&_p=1797018224417&gcs=G101&gcd=13p3t3p3p7l1&npa=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-2CP7QT8TDG&gtm=45je6c91v887372463za20ozb6215575zd6215575xf1&_p=1797018224417&gcs=G101&gcd=13p3t3p3p7l1&npa=1&dma_cps=
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: Tab x2 to 'Reject cookies', Enter -> focus div.tna-column.tna-column--full "You have rejected optional cookies. You can change"
+   Tab x15 -> focus a.tna-button.tna-button--solid-hover "Help with your research"
+   Enter on hero button 'Help with your research' -> {'url': 'https://www.nationalarchives.gov.uk/help-with-your-research/', 'status': 200, 'title': 'Help with your research - The National Archives', 'body_start': 'Skip to main content\nVisit\nWhat’s on\nExplore the collection\nHelp using the archive\nEducation\nProfessional guidance and s'}
+  RESULT: {"url": "https://www.nationalarchives.gov.uk/help-with-your-research/", "status": 200, "title": "Help with your research - The National Archives", "body_start": "Skip to main content\nVisit\nWhat\u2019s on\nExplore the collection\nHelp using the archive\nEducation\nProfessional guidance and s", "tabs": 15}
+
+===== card/mouse =====
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: clicked 'Reject cookies'
+   element under mouse at card image centre (1056,430): A.tna-card__heading-link
+   page.mouse.click on image of full-click card 'Events' -> {'url': 'https://www.nationalarchives.gov.uk/whats-on/events/', 'status': 200, 'title': 'Events - The National Archives', 'body_start': 'Skip to main content \nSERVICE PHASE:\nBETA\n\nThis is a new service. Help us improve it and give your feedback (opens in ne'}
+  RESULT: {"url": "https://www.nationalarchives.gov.uk/whats-on/events/", "status": 200, "title": "Events - The National Archives", "body_start": "Skip to main content \nSERVICE PHASE:\nBETA\n\nThis is a new service. Help us improve it and give your feedback (opens in ne"}
+
+===== card/keyboard =====
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: Tab x2 to 'Reject cookies', Enter -> focus div.tna-column.tna-column--full "You have rejected optional cookies. You can change"
+   Tab x20 -> focus a.tna-card__heading-link "Events"
+   Enter on card heading link 'Events' -> {'url': 'https://www.nationalarchives.gov.uk/whats-on/events/', 'status': 200, 'title': 'Events - The National Archives', 'body_start': 'Skip to main content \nSERVICE PHASE:\nBETA\n\nThis is a new service. Help us improve it and give your feedback (opens in ne'}
+  RESULT: {"url": "https://www.nationalarchives.gov.uk/whats-on/events/", "status": 200, "title": "Events - The National Archives", "body_start": "Skip to main content \nSERVICE PHASE:\nBETA\n\nThis is a new service. Help us improve it and give your feedback (opens in ne", "tabs": 20}
+
+===== theme/mouse =====
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: clicked 'Reject cookies'
+   before: {'html_class': 'tna-template tna-template--system-theme tna-template--green-accent tna-template--js-enabled tna-template--clicked', 'alert_present': True, 'dismiss_visible': False, 'theme_notice_hidden': False, 'theme_aria_current': 'system', 'cookie_preferences': '%7B%22usage%22%3Afalse%2C%22settings%22%3Afalse%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D', 'theme_cookie': None, 'dismissed_notifications': None}
+   clicked 'Dark theme' button (centre) -> {'html_class': 'tna-template tna-template--green-accent tna-template--js-enabled tna-template--clicked tna-template--dark-theme', 'alert_present': True, 'dismiss_visible': False, 'theme_notice_hidden': False, 'theme_aria_current': 'dark', 'cookie_preferences': '%7B%22usage%22%3Afalse%2C%22settings%22%3Afalse%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D', 'theme_cookie': None, 'dismissed_notifications': None}
+  RESULT: {"html_class": "tna-template tna-template--green-accent tna-template--js-enabled tna-template--clicked tna-template--dark-theme", "alert_present": true, "dismiss_visible": false, "theme_notice_hidden": false, "theme_aria_current": "dark", "cookie_preferences": "%7B%22usage%22%3Afalse%2C%22settings%22%3Afalse%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D", "theme_cookie": null, "dismissed_notifications": null}
+
+===== theme/mouse-icon =====
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: clicked 'Reject cookies'
+   (variant) clicked on the moon icon inside 'Dark theme' -> {'html_class': 'tna-template tna-template--system-theme tna-template--green-accent tna-template--js-enabled tna-template--clicked', 'alert_present': True, 'dismiss_visible': False, 'theme_notice_hidden': False, 'theme_aria_current': None, 'cookie_preferences': '%7B%22usage%22%3Afalse%2C%22settings%22%3Afalse%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D', 'theme_cookie': None, 'dismissed_notifications': None}
+  RESULT: {"html_class": "tna-template tna-template--system-theme tna-template--green-accent tna-template--js-enabled tna-template--clicked", "alert_present": true, "dismiss_visible": false, "theme_notice_hidden": false, "theme_aria_current": null, "cookie_preferences": "%7B%22usage%22%3Afalse%2C%22settings%22%3Afalse%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D", "theme_cookie": null, "dismissed_notifications": null}
+
+===== theme/keyboard =====
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: Tab x2 to 'Reject cookies', Enter -> focus div.tna-column.tna-column--full "You have rejected optional cookies. You can change"
+   Tab x30 -> focus button.tna-button.tna-footer__theme-selector-button "Change to using the dark theme"
+   Enter -> {'html_class': 'tna-template tna-template--green-accent tna-template--js-enabled tna-template--tabbed tna-template--dark-theme', 'alert_present': True, 'dismiss_visible': False, 'theme_notice_hidden': False, 'theme_aria_current': 'dark', 'cookie_preferences': '%7B%22usage%22%3Afalse%2C%22settings%22%3Afalse%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D', 'theme_cookie': None, 'dismissed_notifications': None}
+   Shift+Tab -> button.tna-button.tna-footer__theme-selector-button "Change to using the light theme", Space -> {'html_class': 'tna-template tna-template--green-accent tna-template--js-enabled tna-template--tabbed', 'alert_present': True, 'dismiss_visible': False, 'theme_notice_hidden': False, 'theme_aria_current': 'light', 'cookie_preferences': '%7B%22usage%22%3Afalse%2C%22settings%22%3Afalse%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D', 'theme_cookie': None, 'dismissed_notifications': None}
+  RESULT: {"after_enter_on_dark": {"html_class": "tna-template tna-template--green-accent tna-template--js-enabled tna-template--tabbed tna-template--dark-theme", "alert_present": true, "dismiss_visible": false, "theme_notice_hidden": false, "theme_aria_current": "dark", "cookie_preferences": "%7B%22usage%22%3Afalse%2C%22settings%22%3Afalse%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D", "theme_cookie": null, "dismissed_notifications": null}, "after_space_on_light": {"html_class": "tna-template tna-template--green-accent tna-template--js-enabled tna-template--tabbed", "alert_present": true, "dismiss_visible": false, "theme_notice_hidden": false, "theme_aria_current": "light", "cookie_preferences": "%7B%22usage%22%3Afalse%2C%22settings%22%3Afalse%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D", "theme_cookie": null, "dismissed_notifications": null}}
+
+===== settings/mouse =====
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: clicked 'Reject cookies'
+   before: {'html_class': 'tna-template tna-template--system-theme tna-template--green-accent tna-template--js-enabled tna-template--clicked', 'alert_present': True, 'dismiss_visible': False, 'theme_notice_hidden': False, 'theme_aria_current': 'system', 'cookie_preferences': '%7B%22usage%22%3Afalse%2C%22settings%22%3Afalse%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D', 'theme_cookie': None, 'dismissed_notifications': None}
+   clicked 'enable settings cookies' -> {'html_class': 'tna-template tna-template--system-theme tna-template--green-accent tna-template--js-enabled tna-template--clicked', 'alert_present': True, 'dismiss_visible': False, 'theme_notice_hidden': True, 'theme_aria_current': 'system', 'cookie_preferences': '%7B%22usage%22%3Afalse%2C%22settings%22%3Atrue%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D', 'theme_cookie': 'system', 'dismissed_notifications': None}
+  RESULT: {"html_class": "tna-template tna-template--system-theme tna-template--green-accent tna-template--js-enabled tna-template--clicked", "alert_present": true, "dismiss_visible": false, "theme_notice_hidden": true, "theme_aria_current": "system", "cookie_preferences": "%7B%22usage%22%3Afalse%2C%22settings%22%3Atrue%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D", "theme_cookie": "system", "dismissed_notifications": null}
+
+===== settings/keyboard =====
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: Tab x2 to 'Reject cookies', Enter -> focus div.tna-column.tna-column--full "You have rejected optional cookies. You can change"
+   before: {'html_class': 'tna-template tna-template--system-theme tna-template--green-accent tna-template--js-enabled tna-template--tabbed', 'alert_present': True, 'dismiss_visible': False, 'theme_notice_hidden': False, 'theme_aria_current': 'system', 'cookie_preferences': '%7B%22usage%22%3Afalse%2C%22settings%22%3Afalse%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D', 'theme_cookie': None, 'dismissed_notifications': None}
+   Tab x31 -> focus button.tna-footer__theme-selector-enable-settings-cookies "enable settings cookies"
+   Enter -> {'html_class': 'tna-template tna-template--system-theme tna-template--green-accent tna-template--js-enabled tna-template--tabbed', 'alert_present': True, 'dismiss_visible': False, 'theme_notice_hidden': True, 'theme_aria_current': 'system', 'cookie_preferences': '%7B%22usage%22%3Afalse%2C%22settings%22%3Atrue%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D', 'theme_cookie': 'system', 'dismissed_notifications': None}; focus body.tna-template__body "You have rejected optional cookies. You can change"
+  RESULT: {"html_class": "tna-template tna-template--system-theme tna-template--green-accent tna-template--js-enabled tna-template--tabbed", "alert_present": true, "dismiss_visible": false, "theme_notice_hidden": true, "theme_aria_current": "system", "cookie_preferences": "%7B%22usage%22%3Afalse%2C%22settings%22%3Atrue%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D", "theme_cookie": "system", "dismissed_notifications": null}
+
+===== dismiss/mouse =====
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: clicked 'Reject cookies'
+   before: dismiss_visible False
+   clicked 'enable settings cookies' -> dismiss_visible False, settings cookie %7B%22usage%22%3Afalse%2C%22settings%22%3Atrue%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D
+   clicked header logo (home page reload) -> dismiss_visible True
+   clicked 'Dismiss notification' -> alert_present False, dismissed_notifications %5B1797004576484%5D
+   after reload -> alert_present False
+  RESULT: {"dismiss_visible_same_page": false, "dismiss_visible_after_reload": true, "after_dismiss": {"html_class": "tna-template tna-template--system-theme tna-template--green-accent tna-template--js-enabled tna-template--clicked", "alert_present": false, "dismiss_visible": false, "theme_notice_hidden": true, "theme_aria_current": "system", "cookie_preferences": "%7B%22usage%22%3Afalse%2C%22settings%22%3Atrue%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D", "theme_cookie": "system", "dismissed_notifications": "%5B1797004576484%5D"}, "after_reload_alert_present": false}
+
+===== dismiss/keyboard =====
+   loaded https://www.nationalarchives.gov.uk/ status 200
+   cookie banner: Tab x2 to 'Reject cookies', Enter -> focus div.tna-column.tna-column--full "You have rejected optional cookies. You can change"
+   (initial check) tabbing 40x for 'Dismiss notification' before enabling settings: not reachable (button hidden)
+   Tab x54 more -> focus button.tna-footer__theme-selector-enable-settings-cookies "enable settings cookies"
+   Enter on 'enable settings cookies' -> dismiss_visible False, settings cookie %7B%22usage%22%3Afalse%2C%22settings%22%3Atrue%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D; focus body.tna-template__body "You have rejected optional cookies. You can change"
+   Shift+Tab towards top looking for 'Dismiss notification' on the same page: not found; focus now a.tna-footer__social-item-link "The National Archives Facebook page"
+   Tab x33 -> focus a.tna-global-header__logo.tna-global-header__logo--link "The National Archives home page"
+   Enter on logo -> https://www.nationalarchives.gov.uk/; dismiss_visible True
+   Tab x13 -> focus button.tna-button.etna-global-alert__dismiss "Dismiss notification"
+   Enter on 'Dismiss notification' -> alert_present False, dismissed_notifications %5B1797004576484%5D; focus body.tna-template__body "Skip to main content SERVICE PHASE: BETA This is a"
+   next Tab -> focus a.tna-button.tna-button--solid-hover "Help with your research"
+  RESULT: {"dismiss_visible_same_page": false, "after_dismiss": {"html_class": "tna-template tna-template--system-theme tna-template--green-accent tna-template--js-enabled tna-template--tabbed", "alert_present": false, "dismiss_visible": false, "theme_notice_hidden": true, "theme_aria_current": "system", "cookie_preferences": "%7B%22usage%22%3Afalse%2C%22settings%22%3Atrue%2C%22marketing%22%3Afalse%2C%22essential%22%3Atrue%7D", "theme_cookie": "system", "dismissed_notifications": "%5B1797004576484%5D"}}
+
+SAFETY LOG:
+   ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+   ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+   ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+   ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+   ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+   ABORTED POST https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/mp_verify?region=us-west-1
+   ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-2CP7QT8TDG&gtm=45je6c91v887372463za20ozb6215575zd6215575xf1&_p=1797018217405&gcs=G101&gcd=13p3t3p3p7l1&npa=
+   ABORTED POST https://www.google.com/g/collect?v=2&tid=G-2CP7QT8TDG&gtm=45je6c91v887372463za20ozb6215575zd6215575xf1&_p=1797018217405&gcs=G101&gcd=13p3t3p3p7l1&npa=1&dma_cps=
+   ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-2CP7QT8TDG&gtm=45je6c91v887372463za20ozb6215575zd6215575xf1&_p=1797018224417&gcs=G101&gcd=13p3t3p3p7l1&npa=
+   ABORTED POST https://www.google.com/g/collect?v=2&tid=G-2CP7QT8TDG&gtm=45je6c91v887372463za20ozb6215575zd6215575xf1&_p=1797018224417&gcs=G101&gcd=13p3t3p3p7l1&npa=1&dma_cps=
+audit end 2026-12-11T19:44:57.306919Z

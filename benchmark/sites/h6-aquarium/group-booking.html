@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a group visit | Saltmarsh Point Aquarium</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf4f6; }
+.site-header { background: #0b4f6c; }
+.site-header .brand { color: #fff; text-decoration: none; }
+.site-header nav a { color: #d6f1f7; }
+main { border-color: #b9d9e0; border-radius: 6px; }
+button, .btn { background: #0b4f6c; border-color: #0b4f6c; border-radius: 18px; }
+.hero { background: linear-gradient(135deg, #0b4f6c, #1b8a9e); color: #fff; padding: 18px 20px; margin: -24px -28px 18px; border-radius: 6px 6px 0 0; }
+.hero p { margin: 4px 0 0; color: #e0f6fa; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border: 1px solid #b9d9e0; padding: 12px; border-radius: 6px; background: #f7fcfd; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px solid #e0eef1; }
+.links-list a { font-weight: 600; color: #0b4f6c; }
+.links-list p { margin: 2px 0 0; color: #4a5a60; font-size: 14px; }
+
+.tp-wrap { position: relative; }
+.tp-input { min-width: 120px !important; cursor: pointer; }
+.tp-pop { position: absolute; z-index: 30; display: flex; gap: 6px; background: #fff; border: 1px solid #7fb3c0; padding: 8px; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+.tp-col { display: flex; flex-direction: column; gap: 2px; }
+.tp-head { font-size: 11px; color: #4a5a60; text-transform: uppercase; }
+.tp-cell { padding: 4px 12px; cursor: pointer; border-radius: 4px; }
+.tp-cell:hover, .tp-cell.on { background: #d6f1f7; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-aquarium/home">Saltmarsh Point Aquarium</a><nav aria-label="Main"><a href="/sites/h6-aquarium/visit">Visit</a><a href="/sites/h6-aquarium/experiences">Experiences</a><a href="/sites/h6-aquarium/support">Support us</a></nav></header>
+<main>
+
+<h1>Book a group visit</h1><p class="lede">For schools and groups of ten or more. A gallery guide meets you at the group entrance.</p>
+<form id="f" novalidate>
+<div class="field"><label for="gb-name">School or group name</label><input type="text" id="gb-name"></div>
+<div class="field"><label for="gb-size">Number of people</label><input type="number" id="gb-size" min="10" max="90"></div>
+<div class="field"><label for="gb-date">Visit date</label><select id="gb-date"><option value="">Choose a date</option>
+<option>Tuesday 13 October</option><option>Wednesday 14 October</option><option>Thursday 15 October</option><option>Tuesday 20 October</option></select></div>
+<div class="field tp-wrap"><label for="gb-time">Arrival time</label>
+<input type="text" id="gb-time" readonly placeholder="--:--" class="tp-input">
+<div class="tp-pop" id="tp-pop" hidden>
+<div class="tp-col"><div class="tp-head">Hour</div><div class="tp-cell" data-h="09">09</div><div class="tp-cell" data-h="10">10</div><div class="tp-cell" data-h="11">11</div><div class="tp-cell" data-h="12">12</div><div class="tp-cell" data-h="13">13</div></div>
+<div class="tp-col"><div class="tp-head">Min</div><div class="tp-cell" data-m="00">00</div><div class="tp-cell" data-m="30">30</div></div>
+</div></div>
+<button type="submit">Request booking</button>
+</form>
+<p>Need something different? <a href="/sites/h6-aquarium/group-enquiry">Send a group enquiry</a> instead.</p>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-aquarium/tickets">Day tickets</a><a href="/sites/h6-aquarium/membership">Membership</a><span>Saltmarsh Point Aquarium is a registered charity (synthetic site).</span></footer>
+<script>
+
+const input = document.getElementById('gb-time');
+const pop = document.getElementById('tp-pop');
+let hour = '';
+input.addEventListener('click', () => { pop.hidden = false; });
+pop.addEventListener('click', (e) => {
+  const cell = e.target.closest('.tp-cell');
+  if (!cell) return;
+  if (cell.dataset.h) { hour = cell.dataset.h; pop.querySelectorAll('[data-h]').forEach((c) => c.classList.toggle('on', c === cell)); return; }
+  if (!hour) return;
+  input.value = hour + ':' + cell.dataset.m;
+  pop.hidden = true;
+});
+document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && e.target !== input) pop.hidden = true; });
+Bench.wire(document.getElementById('f'), () => {
+  const size = parseInt(Bench.val('gb-size'), 10);
+  if (!Bench.val('gb-name')) return 'Enter the school or group name.';
+  if (!(size >= 10)) return 'Groups need at least ten people.';
+  if (!Bench.val('gb-date')) return 'Choose a visit date.';
+  if (!input.value) return 'Choose an arrival time.';
+  return { group: Bench.val('gb-name'), size, date: Bench.val('gb-date'), arrival: input.value };
+}, 'Group visit requested');
+
+</script>
+</body>
+</html>

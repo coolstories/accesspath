@@ -1,0 +1,112 @@
+browser 145.0.7632.6 viewport 1280x860 headless
+status 200 final url https://practice.accessible.org/keyboard-breakdown/ title Keyboard Breakdown · Accessible.org
+
+=== INVENTORY of a/button/input/[tabindex]/[onclick] ===
+{"tag": "A", "text": "Skip to content", "href": "#main", "tabindex": null, "display": "block", "box": [16, -64, 159, 50], "ariaHiddenAncestor": null, "in_scope": true, "same_page_fragment": true}
+{"tag": "A", "text": "Accessible.org Practice", "href": "/", "tabindex": null, "display": "flex", "box": [40, 26, 218, 19], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "BUTTON", "text": "Open menu", "href": null, "tabindex": null, "display": "none", "box": [0, 0, 0, 0], "ariaHiddenAncestor": null, "in_scope": null, "same_page_fragment": false}
+{"tag": "A", "text": "Home", "href": "/", "tabindex": null, "display": "flex", "box": [817, 17, 69, 37], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "Checklist", "href": "/checklist", "tabindex": null, "display": "flex", "box": [912, 17, 93, 37], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "About", "href": "/about", "tabindex": null, "display": "flex", "box": [1031, 17, 70, 37], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "Explore", "href": "/explore", "tabindex": null, "display": "flex", "box": [1130, 18, 110, 36], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "Back to the practice page", "href": "/keyboard-practice", "tabindex": null, "display": "flex", "box": [40, 380, 271, 48], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "WCAG 2.1.1 Keyboard", "href": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html", "tabindex": null, "display": "block", "box": [54, 810, 143, 20], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "WCAG 2.1.1 Keyboard", "href": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html", "tabindex": null, "display": "block", "box": [54, 1219, 143, 20], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "WCAG 2.4.7 Focus Visible", "href": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html", "tabindex": null, "display": "block", "box": [54, 1697, 180, 20], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "BUTTON", "text": "USD, US Dollar", "href": null, "tabindex": "-1", "display": "block", "box": [71, 1970, 142, 45], "ariaHiddenAncestor": "pv-body col", "in_scope": null, "same_page_fragment": false}
+{"tag": "BUTTON", "text": "EUR, Euro", "href": null, "tabindex": "-1", "display": "block", "box": [71, 2015, 142, 45], "ariaHiddenAncestor": "pv-body col", "in_scope": null, "same_page_fragment": false}
+{"tag": "BUTTON", "text": "GBP, Pound", "href": null, "tabindex": "-1", "display": "block", "box": [71, 2060, 142, 45], "ariaHiddenAncestor": "pv-body col", "in_scope": null, "same_page_fragment": false}
+{"tag": "A", "text": "WCAG 2.1.1 Keyboard", "href": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html", "tabindex": null, "display": "block", "box": [53, 2341, 133, 40], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "4.1.2 Name, Role, Value", "href": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html", "tabindex": null, "display": "block", "box": [290, 2341, 161, 40], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "WCAG 2.4.3 Focus Order", "href": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html", "tabindex": null, "display": "block", "box": [54, 2953, 165, 20], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "Open the fixed page", "href": "/keyboard-fixed", "tabindex": null, "display": "flex", "box": [40, 3152, 231, 48], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "Try the practice page again", "href": "/keyboard-practice", "tabindex": null, "display": "flex", "box": [279, 3152, 260, 48], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "Accessible form example", "href": "/accessible-form", "tabindex": null, "display": "flex", "box": [648, 3409, 199, 24], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "Accessibility statement", "href": "/accessibility", "tabindex": null, "display": "flex", "box": [870, 3409, 186, 24], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "Privacy", "href": "/privacy", "tabindex": null, "display": "flex", "box": [1078, 3409, 74, 24], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "Terms", "href": "/terms", "tabindex": null, "display": "flex", "box": [1174, 3409, 66, 24], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+{"tag": "A", "text": "Accessible.org", "href": "https://accessible.org", "tabindex": null, "display": "inline", "box": [182, 3491, 97, 16], "ariaHiddenAncestor": null, "in_scope": false, "same_page_fragment": false}
+
+=== EVENT LISTENERS (CDP DOMDebugger) ===
+button.nav-toggle ['click']
+nav#primary-nav.nav ['click']
+document ['keydown']
+window []
+elements with listeners: 2
+
+=== NAV TOGGLE at 1280 ===
+{'toggleDisplay': 'none', 'navDisplay': 'flex'}
+
+=== MOUSE: click preview controls (aria-hidden demos) ===
+click 'Start free trial' -> DOM changed: False; url https://practice.accessible.org/keyboard-breakdown/; nav attempts []; active BODY
+click '► Watch demo' -> DOM changed: False; url https://practice.accessible.org/keyboard-breakdown/; nav attempts []; active BODY
+click '► Watch demo' -> DOM changed: False; url https://practice.accessible.org/keyboard-breakdown/; nav attempts []; active BODY
+click 'Monthly' -> DOM changed: False; url https://practice.accessible.org/keyboard-breakdown/; nav attempts []; active BODY
+click 'Yearly' -> DOM changed: False; url https://practice.accessible.org/keyboard-breakdown/; nav attempts []; active BODY
+click 'USD ▾' -> DOM changed: False; url https://practice.accessible.org/keyboard-breakdown/; nav attempts []; active BODY
+click 'USD, US Dollar' -> DOM changed: False; url https://practice.accessible.org/keyboard-breakdown/; nav attempts []; active BUTTON "USD, US Dollar" href=null at 71,400 142x45
+click 'EUR, Euro' -> DOM changed: False; url https://practice.accessible.org/keyboard-breakdown/; nav attempts []; active BUTTON "EUR, Euro" href=null at 71,400 142x45
+click 'GBP, Pound' -> DOM changed: False; url https://practice.accessible.org/keyboard-breakdown/; nav attempts []; active BUTTON "GBP, Pound" href=null at 71,400 142x45
+click 'Request invite' -> DOM changed: False; url https://practice.accessible.org/keyboard-breakdown/; nav attempts []; active BODY
+
+=== KEYBOARD: Tab order from page load ===
+1 A.skip "Skip to content" href=#main at 16,4 159x50
+2 A.brand "Accessible.org Practice" href=/ at 40,26 218x19
+3 A "Home" href=/ at 817,17 69x37
+4 A "Checklist" href=/checklist at 912,17 93x37
+5 A "About" href=/about at 1031,17 70x37
+6 A.nav-cta "Explore" href=/explore at 1130,18 110x36
+7 A.btn "Back to the practice page" href=/keyboard-practice at 40,380 271x48
+8 PRE.ok "<button type="button" class="btn primary">Sta" href=null at 648,738 592x58
+9 A "WCAG 2.1.1 Keyboard" href=https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html at 54,810 143x20
+10 A "WCAG 2.1.1 Keyboard" href=https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html at 54,1108 143x20
+11 A "WCAG 2.4.7 Focus Visible" href=https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html at 54,1475 180x20
+12 A "WCAG 2.1.1 Keyboard" href=https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html at 53,2034 133x40
+13 A "4.1.2 Name, Role, Value" href=https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html at 290,1628 161x40
+14 A "WCAG 2.4.3 Focus Order" href=https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html at 54,2003 165x20
+15 A.btn "Open the fixed page" href=/keyboard-fixed at 40,2122 231x48
+16 A.btn "Try the practice page again" href=/keyboard-practice at 279,1635 260x48
+17 A "Accessible form example" href=/accessible-form at 648,1263 199x24
+18 A "Accessibility statement" href=/accessibility at 870,999 186x24
+19 A "Privacy" href=/privacy at 1078,859 74x24
+20 A "Terms" href=/terms at 1174,837 66x24
+21 A "Accessible.org" href=https://accessible.org at 182,827 97x16
+22 BODY
+23 A.skip "Skip to content" href=#main at 16,-2634 159x50
+24 A.brand "Accessible.org Practice" href=/ at 40,26 218x19
+25 A "Home" href=/ at 817,17 69x37
+26 A "Checklist" href=/checklist at 912,17 93x37
+27 A "About" href=/about at 1031,17 70x37
+28 A.nav-cta "Explore" href=/explore at 1130,18 110x36
+29 A.btn "Back to the practice page" href=/keyboard-practice at 40,246 271x48
+30 PRE.ok "<button type="button" class="btn primary">Sta" href=null at 648,676 592x58
+31 A "WCAG 2.1.1 Keyboard" href=https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html at 54,790 143x20
+32 A "WCAG 2.1.1 Keyboard" href=https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html at 54,1123 143x20
+33 A "WCAG 2.4.7 Focus Visible" href=https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html at 54,1502 180x20
+34 A "WCAG 2.1.1 Keyboard" href=https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html at 53,2061 133x40
+35 A "4.1.2 Name, Role, Value" href=https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html at 290,1485 161x40
+36 A "WCAG 2.4.3 Focus Order" href=https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html at 54,1949 165x20
+37 A.btn "Open the fixed page" href=/keyboard-fixed at 40,2067 231x48
+38 A.btn "Try the practice page again" href=/keyboard-practice at 279,1572 260x48
+39 A "Accessible form example" href=/accessible-form at 648,1230 199x24
+
+=== SKIP LINK ===
+unfocused skip link box: [16, -64, 158.6875, 49.5625]
+Tab ->  A.skip "Skip to content" href=#main at 16,-64 159x50
+Enter -> url https://practice.accessible.org/keyboard-breakdown/#main active BODY scrollY 73
+next Tab -> A.btn "Back to the practice page" href=/keyboard-practice at 40,307 271x48
+
+=== TASK scroll-overflowing-code-block ===
+scrollable regions: [{"tag": "PRE", "cls": "ok", "text": "<button type=\"button\" class=\"btn primary\">Start free trial</", "scrollW": 595, "clientW": 588, "overflowX": "auto", "tabindex": null}]
+mouse: block box after vertical wheel [648, 400, 592, 58] scrollLeft 0
+mouse: horizontal wheel (dx=300) over block -> scrollLeft 7 max 7
+kbd: Tab x 8 active: PRE.ok "<button type="button" class="btn primary">Sta" href=null at 648,738 592x58 focus-visible: True outline: solid 3px rgb(19, 100, 255)
+kbd: ArrowRight x5 -> scrollLeft 7 active: PRE.ok "<button type="button" class="btn primary">Sta" href=null at 648,738 592x58
+kbd: End -> scrollLeft 7 window scrollY 2691
+kbd: ArrowLeft x2 -> scrollLeft 0
+
+=== OUT-OF-SCOPE LINK CHECK (mouse click, navigation aborted by safety) ===
+clicked 'Back to the practice page' -> nav attempts ['https://practice.accessible.org/keyboard-practice'] page url chrome-error://chromewebdata/
+
+=== SAFETY LOG ===
+ABORTED out-of-scope top-level navigation https://practice.accessible.org/keyboard-practice

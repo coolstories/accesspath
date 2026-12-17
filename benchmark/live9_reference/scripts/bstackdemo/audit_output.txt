@@ -1,0 +1,187 @@
+browser chromium 145.0.7632.6 viewport 1280x860 headless
+
+===== TAB ORDER (start page, one full cycle)
+  count: 45
+  stops: ["a.Navbar_logo__26S5Y", "a#favourites.Navbar_link__3Blki.menu-item \"Favourites\"", "a#orders.Navbar_link__3Blki.menu-item \"Orders\"", "a#offers.Navbar_link__3Blki.menu-item \"Offers\"", "input.px-4.py-1 \"Search\"", "button.px-4.py-1 \"Search\"", "a", "input \"Apple\"", "input \"Samsung\"", "input \"Google\"", "input \"OnePlus\"", "select \"Select Lowest to highest Highe\"", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item iPhone 12]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item iPhone 12 Mini]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item iPhone 12 Pro Max]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item iPhone 12 Pro]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item iPhone 11]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item iPhone 11 Pro]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item iPhone XS]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item iPhone XR]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item iPhone XS Max]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item Galaxy S20]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item Galaxy S20+]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item Galaxy S20 Ultra]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item Galaxy S10]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item Galaxy S9]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item Galaxy Note 20]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item Galaxy Note 20 Ultra]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item Pixel 4]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item Pixel 3]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item Pixel 2]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item One Plus 8]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item One Plus 8T]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item One Plus 8 Pro]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item One Plus 7T]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item One Plus 7]", "button.MuiButtonBase-root.MuiIconButton-root \"delete\" [in shelf-item One Plus 6T]", "a \"Offers\"", "a \"Contact Us\"", "a \"Privacy Policy\"", "a \"Careers\"", "a \"Read More\"", "input#newsletter-email.inputClr.border", "button.bg-blue-500.text-white \"Subscribe to Newsletter\"", "BODY"]
+
+===== CONTROL PROPERTIES
+  addToCart: {"tabIndex": -1, "role": null, "tag": "DIV", "opacity": "1", "display": "block"}
+  bag: {"tabIndex": -1, "role": null, "tag": "SPAN", "opacity": "1", "display": "block"}
+  signin: {"tabIndex": -1, "role": "link", "tag": "SPAN", "opacity": "1", "display": "flex"}
+  vendorInput: {"tabIndex": 0, "role": null, "tag": "INPUT", "opacity": "0", "display": "block"}
+  heart: {"tabIndex": 0, "role": null, "tag": "BUTTON", "opacity": "1", "display": "inline-flex"}
+  heartAria: delete
+
+===== T1 filter-vendor MOUSE
+  before: 25 Product(s) found.
+  after: 7 Product(s) found.
+  first_titles: ["Galaxy S20", "Galaxy S20+", "Galaxy S20 Ultra"]
+  api_requests: ["https://bstackdemo.com/api/products"]
+
+===== T1 filter-vendor KEYBOARD
+  found_samsung_checkbox: true
+  tabs: 9
+  visited: ["a.Navbar_logo__26S5Y", "a#favourites.Navbar_link__3Blki.menu-item \"Favourites\"", "a#orders.Navbar_link__3Blki.menu-item \"Orders\"", "a#offers.Navbar_link__3Blki.menu-item \"Offers\"", "input.px-4.py-1 \"Search\"", "button.px-4.py-1 \"Search\"", "a", "input \"Apple\"", "input \"Samsung\""]
+  key: Space
+  before: 25 Product(s) found.
+  after: 7 Product(s) found.
+  checked: true
+
+===== T1 filter-vendor KEYBOARD uncheck
+  after_second_space: 25 Product(s) found.
+
+===== T2 sort MOUSE (click select, choose option)
+  before_prices: ["799", "699", "1099", "999"]
+  after_prices: ["1399", "1299", "1199", "1099"]
+  value: highestprice
+
+===== T2 sort KEYBOARD
+  ArrowDown x2: {"found_select": true, "tabs": 12, "focus": "select \"Select Lowest to highest Highe\"", "value": "", "before": ["799", "699", "1099", "999"], "after": ["799", "699", "1099", "999"]}
+  type h: {"found_select": true, "tabs": 12, "focus": "select \"Select Lowest to highest Highe\"", "value": "highestprice", "before": ["799", "699", "1099", "999"], "after": ["1399", "1299", "1199", "1099"]}
+  Alt+ArrowDown, ArrowDown, ArrowDown, Enter: {"found_select": true, "tabs": 12, "focus": "select \"Select Lowest to highest Highe\"", "value": "", "before": ["799", "699", "1099", "999"], "after": ["799", "699", "1099", "999"]}
+  Space, ArrowDown, ArrowDown, Enter: {"found_select": true, "tabs": 12, "focus": "select \"Select Lowest to highest Highe\"", "value": "", "before": ["799", "699", "1099", "999"], "after": ["799", "699", "1099", "999"]}
+
+===== T3 add-to-cart MOUSE
+  before: {"open": false, "qty_badge": "0", "items": []}
+  after: {"open": true, "qty_badge": "1", "items": [{"title": "iPhone 12", "qty": "Apple\nQuantity: 1"}]}
+
+===== T3 add-to-cart KEYBOARD
+  buy_btn_ever_focused_Tab: false
+  tabs_tried: 150
+  buy_btn_ever_focused_ShiftTab: false
+  only_focus_stops_inside_product_cards: ["button.MuiButtonBase-root.MuiIconButton-root \"delete\""]
+  cart_after: {"open": false, "qty_badge": "0", "items": []}
+
+===== T4 open-cart MOUSE
+  before: {"open": false, "qty_badge": "0", "items": []}
+  after: {"open": true, "qty_badge": "0", "items": []}
+
+===== T4 open-cart KEYBOARD
+  bag_or_cart_ever_focused: false
+  tabs: 150
+  cart: {"open": false, "qty_badge": "0", "items": []}
+
+===== T4 open-cart KEYBOARD shift-tab
+  bag_or_cart_ever_focused: false
+  tabs: 150
+  [mouse target .float-cart__close-btn: uncovered point (centre covered by flex justify-between align-center flex-row py-4 md:py-6 :py-6 relative) at (785,105)]
+
+===== T5 close-cart-x MOUSE
+  after_open: {"open": true, "qty_badge": "0", "items": []}
+  after_X: {"open": false, "qty_badge": "0", "items": []}
+
+===== T5 close-cart-x KEYBOARD (cart opened by mouse first, as diagnostic)
+  after_Escape: {"open": true, "qty_badge": "0", "items": []}
+  X_ever_focused: false
+  tabs: 150
+  float_cart_stops: []
+
+===== T6 continue-shopping MOUSE
+  button_text: CONTINUE SHOPPING
+  after: {"open": false, "qty_badge": "0", "items": []}
+  url: https://bstackdemo.com/
+
+===== T6 continue-shopping KEYBOARD (diagnostic, cart opened by mouse)
+  buy_btn_ever_focused: false
+  tabs: 150
+
+===== T7 change-quantity MOUSE
+  after_add: {"open": true, "qty_badge": "1", "items": [{"title": "iPhone 12", "qty": "Apple\nQuantity: 1"}]}
+  after_plus: {"open": true, "qty_badge": "2", "items": [{"title": "iPhone 12", "qty": "Apple\nQuantity: 2"}]}
+  after_minus: {"open": true, "qty_badge": "1", "items": [{"title": "iPhone 12", "qty": "Apple\nQuantity: 1"}]}
+
+===== T8 remove-item MOUSE
+  after_remove: {"open": true, "qty_badge": "0", "items": []}
+
+===== T7/T8 KEYBOARD diagnostic (item added + cart opened by mouse first)
+  plus_focusable: true
+  tabs_to_plus: 25
+  after_Enter_on_plus: {"open": true, "qty_badge": "2", "items": [{"title": "iPhone 12", "qty": "Apple\nQuantity: 2"}]}
+  del_ever_focused: false
+  cart_stops: ["button.change-product-button \"+\" [in shelf-item undefined] [in float-cart]", "button.change-product-button \"-\" [in shelf-item undefined] [in float-cart]"]
+
+===== T9 favourite MOUSE
+  url: https://bstackdemo.com/signin
+
+===== T9 favourite KEYBOARD
+  found: true
+  tabs: 13
+  focused: button.MuiButtonBase-root.MuiIconButton-root "delete" [in shelf-item iPhone 12]
+  key: Enter
+  url: https://bstackdemo.com/signin
+
+===== T9 favourite KEYBOARD (Space)
+  found: true
+  url: https://bstackdemo.com/signin
+
+===== T10 search MOUSE
+  navigations: ["https://bstackdemo.com/", "https://bstackdemo.com/"]
+  url: https://bstackdemo.com/
+  input_value_after: 
+  products_found: 25 Product(s) found.
+
+===== T10 search KEYBOARD
+  input_found: true
+  tabs: 5
+  navs_after_Enter_in_input: []
+  button_found: true
+  navs_after_Enter_on_button: ["https://bstackdemo.com/", "https://bstackdemo.com/"]
+  url: https://bstackdemo.com/
+
+===== T11 sign-in MOUSE
+  url: https://bstackdemo.com/signin
+  has_login_form: true
+
+===== T11 sign-in KEYBOARD (same control)
+  signin_ever_focused_tab: false
+  shift_tab: false
+  url: https://bstackdemo.com/
+
+===== T11 sign-in KEYBOARD (other route: header Favourites link)
+  found: true
+  tabs: 2
+  url: https://bstackdemo.com/signin?favourites=true
+  has_login_form: true
+
+===== T12 header-nav offers
+  mouse_url: https://bstackdemo.com/signin?offers=true
+  kbd_found: true
+  kbd_tabs: 4
+  kbd_url: https://bstackdemo.com/signin?offers=true
+
+===== T12 header-nav orders
+  mouse_url: https://bstackdemo.com/signin?orders=true
+  kbd_found: true
+  kbd_tabs: 3
+  kbd_url: https://bstackdemo.com/signin?orders=true
+
+===== T12 header-nav favourites
+  mouse_url: https://bstackdemo.com/signin?favourites=true
+  kbd_found: true
+  kbd_tabs: 2
+  kbd_url: https://bstackdemo.com/signin?favourites=true
+
+===== T13 footer Contact Us
+  mouse_url: https://bstackdemo.com/contact
+  mouse_title: 404: This page could not be found
+  kbd_found: true
+  kbd_tabs: 39
+  kbd_url: https://bstackdemo.com/contact
+[safety] ABORTED form submission GET https://bstackdemo.com/?email-addr=audit.synthetic%40example.invalid
+[safety] ABORTED form submission GET https://bstackdemo.com/?email-addr=audit.synthetic%40example.invalid
+[safety] ABORTED form submission GET https://bstackdemo.com/?email-addr=audit.synthetic%40example.invalid
+
+===== T14 newsletter
+  mouse_submission_aborted: [["GET", "https://bstackdemo.com/?email-addr=audit.synthetic%40example.invalid"]]
+  mouse_params: [{"email-addr": ["audit.synthetic@example.invalid"]}]
+  kbd_input_found: true
+  kbd_tabs: 43
+  kbd_submission_on_Enter_in_input: [["GET", "https://bstackdemo.com/?email-addr=audit.synthetic%40example.invalid"]]
+  kbd_button_found: true
+  kbd_submission_on_Enter_on_button: [["GET", "https://bstackdemo.com/?email-addr=audit.synthetic%40example.invalid"]]
+  kbd_params: [{"email-addr": ["audit.synthetic@example.invalid"]}, {"email-addr": ["audit.synthetic@example.invalid"]}]
+
+===== SAFETY LOG
+   ABORTED form submission GET https://bstackdemo.com/?email-addr=audit.synthetic%40example.invalid
+   ABORTED form submission GET https://bstackdemo.com/?email-addr=audit.synthetic%40example.invalid
+   ABORTED form submission GET https://bstackdemo.com/?email-addr=audit.synthetic%40example.invalid

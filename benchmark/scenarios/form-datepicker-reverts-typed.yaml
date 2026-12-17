@@ -1,0 +1,25 @@
+id: form-datepicker-reverts-typed
+title: Flight search with a departure date picker
+workflow: Travel booking
+objective: Search for flights from Boston to Denver departing October 3, 2026.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: From
+  value: Boston
+- action: select
+  target: To
+  value: Denver (DEN)
+- action: set_date
+  target: Departure date
+  value: '2026-10-03'
+- action: activate
+  target: Search flights
+completion:
+  server_state:
+    from: Boston
+    to: Denver (DEN)
+    date: '2026-10-03'
+  text_present: Flights found

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Register a garden waste bin</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#sug{list-style:none;border:1px solid #789;margin:0;padding:0;width:200px}#sug li{padding:4px;cursor:pointer}</style></head>
+<body><main id="main"><h1>Register a garden waste bin</h1>
+
+<form id="f">
+ <label for="pc">Postcode</label><input id="pc" autocomplete="off"><ul id="sug" hidden></ul>
+ <fieldset><legend>Bin size</legend>
+  <label><input type="radio" name="size" value="140 litre"> 140 litre</label>
+  <label><input type="radio" name="size" value="240 litre"> 240 litre</label></fieldset>
+ <button type="submit">Register bin</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+const pc=document.getElementById('pc'), sug=document.getElementById('sug'); let picked='';
+pc.addEventListener('input',()=>{ picked=''; sug.innerHTML='';
+  ['FB1 2AA','FB1 2AB','FB1 3CD'].filter(x=>x.toLowerCase().startsWith(pc.value.trim().toLowerCase())&&pc.value.trim().length>1)
+   .forEach(x=>{const li=document.createElement('li'); li.textContent=x; li.addEventListener('mousedown',e=>e.preventDefault());
+     li.addEventListener('click',()=>{pc.value=x; picked=x; sug.hidden=true;}); sug.appendChild(li);});
+  sug.hidden=!sug.children.length; });
+pc.addEventListener('blur',()=>{ if(!sug.hidden && !picked) setTimeout(()=>pc.focus(),0); });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const s=document.querySelector('input[name=size]:checked');
+  if(!picked||!s) return; apSubmit('refocus-lookup',{postcode:picked,size:s.value});});
+</script></body></html>

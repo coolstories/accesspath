@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection times | Inkwell Lane Print &amp; Copy</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f2f5; font-family: "Helvetica Neue", Arial, sans-serif; }
+.site-header { background: #232129; border-bottom: 4px solid #c2186b; }
+.site-header .brand { color: #fff; font-weight: 800; text-decoration: none; font-size: 18px; text-transform: uppercase; letter-spacing: 1px; }
+.site-header nav a { color: #f1d6e4; }
+main { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+button, .btn { background: #c2186b; border-color: #c2186b; border-radius: 0; text-transform: uppercase; letter-spacing: .5px; font-size: 13px; padding: 10px 18px; }
+button.secondary { background: #fff; color: #c2186b; }
+.cat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.cat a { display: block; border: 1px solid #ddd; padding: 16px; color: #232129; text-decoration: none; font-weight: 700; }
+.cat a span { display: block; font-weight: 400; color: #666; font-size: 13px; }
+
+.tp { display: flex; align-items: center; gap: 6px; }
+.tp .col { display: flex; flex-direction: column; align-items: center; }
+.spin { font-size: 22px; font-weight: 700; border: 1px solid #8a8f96; padding: 6px 10px; min-width: 52px; text-align: center; }
+.sb { background: #fff; color: #c2186b; padding: 0 12px; font-size: 11px; border: 1px solid #ddd; }
+.colon { font-size: 22px; font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-printshop/home">Inkwell Lane Print &amp; Copy</a><nav aria-label="Main"><a href="/sites/h4-printshop/products">Products</a><a href="/sites/h4-printshop/reorder">Reorder</a><a href="/sites/h4-printshop/pickup">Collection times</a><a href="/sites/h4-printshop/proof">Approve a proof</a></nav></header>
+<main id="main">
+
+<h1>Choose a collection time</h1>
+<p class="lede">We will have your order bagged and waiting at the counter.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="pk-order">Order number</label><input type="text" id="pk-order"></div>
+  <div class="field"><label for="pk-day">Day</label>
+    <select id="pk-day"><option value="">Choose a day</option><option>Today</option><option>Tomorrow</option><option>Saturday</option></select></div>
+  <div class="field"><span class="label" id="pk-time-l">Collection time</span>
+    <div class="tp" role="group" aria-labelledby="pk-time-l">
+      <div class="col"><button type="button" class="sb" tabindex="-1" aria-hidden="true" data-for="pk-hour" data-d="1">&#9650;</button>
+        <div id="pk-hour" class="spin" role="spinbutton" tabindex="0" aria-label="Hour" aria-valuemin="8" aria-valuemax="17" aria-valuetext="not set">--</div>
+        <button type="button" class="sb" tabindex="-1" aria-hidden="true" data-for="pk-hour" data-d="-1">&#9660;</button></div>
+      <span class="colon">:</span>
+      <div class="col"><button type="button" class="sb" tabindex="-1" aria-hidden="true" data-for="pk-min" data-d="1">&#9650;</button>
+        <div id="pk-min" class="spin" role="spinbutton" tabindex="0" aria-label="Minutes" aria-valuemin="0" aria-valuemax="45" aria-valuetext="not set">--</div>
+        <button type="button" class="sb" tabindex="-1" aria-hidden="true" data-for="pk-min" data-d="-1">&#9660;</button></div>
+    </div><p class="hint">Collections between 08:00 and 17:45.</p></div>
+  <button type="submit">Confirm collection</button>
+</form>
+</main>
+<footer class="site-footer"><p>Inkwell Lane Print &amp; Copy, open Monday to Saturday 8:00 to 18:00. Same-day printing on orders before 11:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var SP = {
+  'pk-hour': { vals: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17], i: -1 },
+  'pk-min': { vals: [0, 15, 30, 45], i: -1 }
+};
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function render(id) {
+  var s = SP[id], el = document.getElementById(id);
+  if (s.i < 0) { el.textContent = '--'; el.removeAttribute('aria-valuenow'); el.setAttribute('aria-valuetext', 'not set'); return; }
+  var v = s.vals[s.i]; el.textContent = pad(v); el.setAttribute('aria-valuenow', String(v)); el.setAttribute('aria-valuetext', pad(v));
+}
+function step(id, d) {
+  var s = SP[id];
+  if (s.i < 0) s.i = d > 0 ? 0 : s.vals.length - 1; else s.i = Math.max(0, Math.min(s.vals.length - 1, s.i + d));
+  render(id);
+}
+Object.keys(SP).forEach(function (id) {
+  var el = document.getElementById(id);
+  el.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowUp') { e.preventDefault(); step(id, 1); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); step(id, -1); }
+    else if (e.key === 'Home') { e.preventDefault(); SP[id].i = 0; render(id); }
+    else if (e.key === 'End') { e.preventDefault(); SP[id].i = SP[id].vals.length - 1; render(id); }
+  });
+});
+document.querySelectorAll('.sb').forEach(function (b) {
+  b.addEventListener('click', function () { step(b.getAttribute('data-for'), Number(b.getAttribute('data-d'))); });
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('pk-order')) return 'Enter your order number.';
+  if (!Bench.val('pk-day')) return 'Choose a day.';
+  if (SP['pk-hour'].i < 0 || SP['pk-min'].i < 0) return 'Choose a collection time.';
+  return { order: Bench.val('pk-order'), day: Bench.val('pk-day'), time: pad(SP['pk-hour'].vals[SP['pk-hour'].i]) + ':' + pad(SP['pk-min'].vals[SP['pk-min'].i]) };
+}, 'Collection time confirmed');
+
+</script>
+</body>
+</html>

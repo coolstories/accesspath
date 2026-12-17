@@ -1,0 +1,96 @@
+audit start 2026-12-11T11:15:11+00:00
+browser 145.0.7632.6
+
+== inventory of focusable / interactive elements
+A class="open-lightbox-close-button" href=# tabindex=null tabIndexProp=0 role=null visible=true
+DIV class="lightbox close-button hidden" href=null tabindex=null tabIndexProp=-1 role=null visible=false
+SPAN class="close-button" href=null tabindex=null tabIndexProp=-1 role=null visible=false
+A class="" href=http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act tabindex=null tabIndexProp=0 role=null visible=false
+
+== open-lightbox / MOUSE
+  visible before: False
+  visible after mouse click on 'Open lightbox': True | url: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-lightbox-close-button-doesnt-receive-focus.html
+
+== open-lightbox / KEYBOARD (Tab, Enter)
+  initial focus: body
+    key Tab        -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key Enter      -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+  lightbox visible: True | url: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-lightbox-close-button-doesnt-receive-focus.html
+  note: script calls $lClose.focus() on the div; activeElement is now: a.open-lightbox-close-button[href="#"] "Open lightbox"
+
+== open-lightbox / KEYBOARD alt (Tab, Space)
+    key Tab        -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key Space      -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+  lightbox visible after Space on link: False
+
+== close-lightbox / MOUSE
+  visible after open: True
+  X span bounding box: {'x': 841.4375, 'y': 173, 'width': 11.5625, 'height': 18}
+  visible after mouse click on X: False
+
+== close-lightbox / KEYBOARD: open, then full Tab cycle looking for the X
+    key Tab        -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key Enter      -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+  visible: True
+    key Tab        -> focus: a[href="http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act"] "information about mental capacity"
+    key Tab        -> focus: body
+    key Tab        -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key Tab        -> focus: a[href="http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act"] "information about mental capacity"
+    key Tab        -> focus: body
+    key Tab        -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+  X span ever focused via Tab: False
+  Shift+Tab cycle:
+    key Shift+Tab  -> focus: body
+    key Shift+Tab  -> focus: a[href="http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act"] "information about mental capacity"
+    key Shift+Tab  -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key Shift+Tab  -> focus: body
+    key Shift+Tab  -> focus: a[href="http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act"] "information about mental capacity"
+    key Shift+Tab  -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+  visible after Tab cycles: True
+
+== close-lightbox / KEYBOARD: Enter/Space/arrows on reachable elements do not close; Escape does
+    key Tab        -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key Enter      -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+  visible after open: True
+    key Enter      -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+  visible after Enter again on Open link: True
+    key Space      -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key ArrowDown  -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key ArrowRight -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key Home       -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key End        -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+  visible after Space/arrows/Home/End: True
+    key Escape     -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+  visible after Escape: False
+
+== close-lightbox / KEYBOARD: Escape while focus is on the in-lightbox link
+    key Tab        -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key Enter      -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key Tab        -> focus: a[href="http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act"] "information about mental capacity"
+  visible: True
+    key Escape     -> focus: body
+  visible after Escape: False
+  focus after close: body
+
+== follow-mental-capacity-link / MOUSE
+    [safety] ABORTED-NAVIGATION: http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act
+    [safety] POPUP-OPENED: new page/window created by the site
+  safety events from this click: [('2026-12-11T11:15:21+00:00', 'ABORTED-NAVIGATION', 'http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act'), ('2026-12-11T11:15:21+00:00', 'POPUP-OPENED', 'new page/window created by the site')]
+  pages in context: ['https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-lightbox-close-button-doesnt-receive-focus.html', 'chrome-error://chromewebdata/']
+
+== follow-mental-capacity-link / KEYBOARD (Tab, Enter, Tab, Enter)
+    key Tab        -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key Enter      -> focus: a.open-lightbox-close-button[href="#"] "Open lightbox"
+    key Tab        -> focus: a[href="http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act"] "information about mental capacity"
+    [safety] ABORTED-NAVIGATION: http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act
+    [safety] POPUP-OPENED: new page/window created by the site
+    key Enter      -> focus: a[href="http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act"] "information about mental capacity"
+  safety events from this key: [('2026-12-11T11:15:24+00:00', 'ABORTED-NAVIGATION', 'http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act'), ('2026-12-11T11:15:24+00:00', 'POPUP-OPENED', 'new page/window created by the site')]
+  pages in context: ['https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-lightbox-close-button-doesnt-receive-focus.html', 'chrome-error://chromewebdata/']
+
+== safety log (all)
+   ('2026-12-11T11:15:21+00:00', 'ABORTED-NAVIGATION', 'http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act')
+   ('2026-12-11T11:15:21+00:00', 'POPUP-OPENED', 'new page/window created by the site')
+   ('2026-12-11T11:15:24+00:00', 'ABORTED-NAVIGATION', 'http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act')
+   ('2026-12-11T11:15:24+00:00', 'POPUP-OPENED', 'new page/window created by the site')
+audit end 2026-12-11T11:15:25+00:00

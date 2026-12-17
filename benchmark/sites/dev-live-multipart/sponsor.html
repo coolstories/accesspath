@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sponsor a bench (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body>
+<main><h1>Sponsor a park bench (synthetic)</h1>
+<p>Test fixture for live mode: the form is posted as multipart/form-data by fetch(FormData), as hosted form services do.
+Its hidden fields change on every page load (a start time and a control code). A draft save and an autosaved note also
+post forms, but neither is the sponsorship.</p>
+<form id="f" method="post" action="/sites/api/submit">
+<input type="hidden" name="form_id" value="sponsor-1">
+<input type="hidden" name="time_started" id="ts">
+<input type="hidden" name="control" id="ctl">
+<p><label for="name">Your name</label> <input id="name" name="name" autocomplete="off"></p>
+<fieldset><legend>Plaque size</legend>
+<label><input type="radio" name="plaque" value="small"> Small plaque</label>
+<label><input type="radio" name="plaque" value="large"> Large plaque</label></fieldset>
+<p><button type="button" id="draft">Save draft</button> <button type="button" id="tips">Show tips</button></p>
+<p id="tip" hidden>Tip: plaques take four weeks.</p>
+<p><label for="notes">Notes</label> <textarea id="notes" name="notes"></textarea></p>
+<p><button type="submit">Send sponsorship</button></p>
+</form>
+<p id="status" role="status"></p>
+</main>
+<script>
+document.getElementById('ts').value = String(Math.floor(Date.now() / 1000));
+document.getElementById('ctl').value = Array.from(crypto.getRandomValues(new Uint8Array(16)),
+  b => b.toString(16).padStart(2, '0')).join('');
+function formData() {
+  const fd = new FormData(document.getElementById('f'));
+  fd.append('attachment', new File(['Synthetic note.'], 'note.txt', {type: 'text/plain'}));
+  return fd;
+}
+function post(fd) { fetch('/sites/api/submit', {method: 'POST', body: fd}).catch(() => {}); }
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  post(formData());
+  document.getElementById('status').textContent = 'Thank you, your sponsorship was sent.';
+});
+document.getElementById('draft').addEventListener('click', () => post(formData()));
+document.getElementById('tips').addEventListener('click', () => { document.getElementById('tip').hidden = false; });
+document.getElementById('notes').addEventListener('input', () => {
+  const fd = new FormData(); fd.append('notes_autosave', document.getElementById('notes').value); post(fd);
+});
+</script></body></html>

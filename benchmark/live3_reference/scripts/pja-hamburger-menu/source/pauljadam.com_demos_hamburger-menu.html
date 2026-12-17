@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<title>Accessible Hamburger Menu Demo for Responsive Web Design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+<style>
+  *:focus{ outline: 3px solid orangered; outline-offset: 1px;}
+button {
+    background: none;
+    border: 0;
+    color: inherit;
+    /* cursor: default; */
+    font: inherit;
+    line-height: normal;
+    overflow: visible;
+    padding: 0;
+    -webkit-appearance: button; /* for input */
+    -webkit-user-select: none; /* for button */
+       -moz-user-select: none;
+        -ms-user-select: none;
+}
+.sidenav {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: #111;
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+    visibility: hidden;
+}
+
+.sidenav a, .sidenav button {
+    padding: 8px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 25px;
+    color: #818181;
+    display: block;
+}
+
+.sidenav a:hover, .sidenav a:focus, .sidenav button:hover, .sidenav button:focus{
+    color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+}
+
+#main {
+    transition: margin-left .5s;
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+
+</style>
+</head>
+
+<body>
+<nav id="mySidenav" class="sidenav">
+  <button id="closenav" class="closebtn" onclick="closeNav()" aria-label="Close Navigation Menu">&times;</button>
+  <a href="#">About</a>
+  <a href="#">Services</a>
+  <a href="#">Clients</a>
+  <a href="#">Contact</a>
+</nav>
+
+<main id="main">
+  <p><a href="http://pauljadam.com/demos">&lt; Back to Demos</a> | <a href="http://pauljadam.com">Learn more at PaulJAdam.com &gt;</a></p>
+  <button id="opennav" style="font-size:30px;cursor:pointer" onclick="openNav()" aria-label="Navigation Menu" aria-expanded="false">&#9776;</button>
+  <h1>Accessible Hamburger Menu Demo for Responsive Web Design</h1>
+  <p>Click on the hamburger icon to open the side navigation menu and push this content to the right. This accessible hamburger menu demo is based on this inaccessible <a href="https://www.w3schools.com/howto/howto_js_sidenav.asp">How To Create a Side Navigation Menu</a> tutorial.</p>
+</main>
+
+<script>
+function openNav() {
+    document.getElementById("mySidenav").style.width = "250px";
+    document.getElementById("main").style.marginLeft = "250px";
+    document.body.style.backgroundColor = "rgba(0,0,0,0.4)";
+    document.getElementById("mySidenav").style.visibility = "visible";
+    document.getElementById("main").setAttribute('aria-hidden','true');
+    var mainLinks = document.getElementById("main").getElementsByTagName("a");
+    for (var i = 0; i < mainLinks.length; i++) {
+      mainLinks[i].setAttribute('tabindex', '-1');
+    }
+    var mainButtons = document.getElementById("main").getElementsByTagName("button");
+    for (var i = 0; i < mainButtons.length; i++) {
+      mainButtons[i].setAttribute('disabled', 'true');
+    }
+    setTimeout(function(){ document.getElementById("closenav").focus(); }, 500);
+}
+
+function closeNav() {
+    document.getElementById("mySidenav").style.width = "0";
+    document.getElementById("main").style.marginLeft= "0";
+    document.body.style.backgroundColor = "white";
+    document.getElementById("mySidenav").style.visibility = "hidden";
+    document.getElementById("main").removeAttribute('aria-hidden');
+    var mainLinks = document.getElementById("main").getElementsByTagName("a");
+    for (var i = 0; i < mainLinks.length; i++) {
+      mainLinks[i].removeAttribute('tabindex');
+    }
+    var mainButtons = document.getElementById("main").getElementsByTagName("button");
+    for (var i = 0; i < mainButtons.length; i++) {
+      mainButtons[i].removeAttribute('disabled');
+    }
+    document.getElementById("opennav").focus();
+}
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Card designer</title>
+<style>
+body{margin:0;font:14px system-ui,sans-serif;background:#2a251e;color:#f1e7d3;padding:10px}
+.designs{display:flex;gap:8px;margin:6px 0 10px}
+.design{width:110px;height:70px;border:2px solid #6d604b;border-radius:8px;color:#fff;font:600 12px system-ui;cursor:pointer;display:flex;align-items:flex-end;padding:6px}
+.design[aria-pressed=true]{border-color:#f0b54a;box-shadow:0 0 0 2px #f0b54a}
+.design:focus-visible,#preview:focus-visible{outline:3px solid #c4570c;outline-offset:2px}
+#preview{font:inherit;background:#f0b54a;border:0;padding:6px 12px;border-radius:4px;cursor:pointer}
+</style></head><body>
+<div>Choose a card design</div>
+<div class="designs">
+<button type="button" class="design" aria-pressed="false" data-d="Classic marquee" style="background:linear-gradient(#7a1f1f,#3b0d0d)">Classic marquee</button>
+<button type="button" class="design" aria-pressed="false" data-d="Popcorn" style="background:linear-gradient(#d9a23a,#8a5a12)">Popcorn</button>
+<button type="button" class="design" aria-pressed="false" data-d="Starry night" style="background:linear-gradient(#1b2a52,#0a1024)">Starry night</button>
+<button type="button" class="design" aria-pressed="false" data-d="Film reel" style="background:linear-gradient(#444,#111)">Film reel</button>
+</div>
+<button type="button" id="preview">Preview card</button> <span id="pv"></span>
+<script>
+const items = () => Array.from(document.querySelectorAll('button'));
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  e.preventDefault();
+  const it = items(); let i = it.indexOf(document.activeElement);
+  i = e.shiftKey ? (i <= 0 ? it.length - 1 : i - 1) : (i + 1) % it.length;
+  it[i].focus();
+});
+let chosen = null;
+document.querySelector('.designs').addEventListener('click', (e) => {
+  const b = e.target.closest('.design'); if (!b) return;
+  chosen = b.dataset.d;
+  document.querySelectorAll('.design').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  parent.postMessage({ type: 'lantern-card-design', design: chosen }, location.origin);
+});
+document.getElementById('preview').addEventListener('click', () => {
+  document.getElementById('pv').textContent = chosen ? 'Previewing: ' + chosen : 'Pick a design first';
+});
+</script></body></html>

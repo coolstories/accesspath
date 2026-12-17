@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register | Harbourview Family Dental</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f7fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:#1f3b5a}
+.hv-top{background:#fff;border-bottom:3px solid #6aa7d8;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.hv-brand{font-family:Georgia,serif;font-size:21px;color:#1f3b5a;text-decoration:none;display:flex;align-items:center;gap:10px}
+.hv-top nav a{color:#1f3b5a;text-decoration:none;margin-left:20px;font-weight:600}
+.hv-top nav a.cta{background:#1f3b5a;color:#fff;padding:7px 14px;border-radius:18px}
+main{border-radius:16px;border:0;box-shadow:0 2px 14px rgba(31,59,90,.08)}
+.hv-foot{max-width:760px;margin:0 auto 30px;padding:14px 0;color:#4a5a6a;font-size:13px;border-top:1px solid #d5e1ec}
+.hv-foot a{color:#1f3b5a;font-weight:600}
+button,.btn{background:#2f6fa3;border-color:#2f6fa3;border-radius:6px}
+button.secondary{background:#fff;color:#2f6fa3}
+.section-links{list-style:none;padding:0}.section-links li{margin:10px 0;padding:10px 14px;background:#f3f7fb;border-radius:8px}
+.section-links a{color:#1f3b5a;font-weight:700}
+
+.dob{display:flex;gap:10px}
+.dd{position:relative;border:1px solid #8a8f96;border-radius:6px;padding:7px 30px 7px 10px;min-width:96px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%231f3b5a'/%3E%3C/svg%3E") no-repeat right 10px center}
+.dd:focus{outline:3px solid #6aa7d8}
+.dd-menu{position:absolute;left:-1px;top:100%;z-index:20;list-style:none;margin:2px 0 0;padding:4px 0;background:#fff;border:1px solid #8a8f96;max-height:200px;overflow:auto;min-width:100%}
+.dd-menu li{padding:4px 10px;white-space:nowrap}.dd-menu li:hover{background:#e6f0f8}
+</style>
+</head>
+<body>
+<header class="hv-top"><a class="hv-brand" href="/sites/h4-dental/home"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M5 2c3 0 5 2 8 2s5-2 8-2 4 3 4 7-2 6-3 10-2 7-4 7-2-6-5-6-3 6-5 6-3-3-4-7S1 13 1 9s1-7 4-7z" fill="#fff" stroke="#2f6fa3" stroke-width="2"/></svg>Harbourview Family Dental</a>
+<nav aria-label="Main"><a href="/sites/h4-dental/patients">Patients</a><a href="/sites/h4-dental/treatments">Treatments</a><a href="/sites/h4-dental/fees">Fees</a><a class="cta" href="/sites/h4-dental/book">Book online</a></nav></header>
+<main id="main">
+
+<h1>Register as a patient</h1>
+<form id="f" novalidate>
+  <div class="row"><div class="field"><label for="rg-first">First name</label><input id="rg-first" type="text" style="min-width:200px"></div>
+  <div class="field"><label for="rg-last">Last name</label><input id="rg-last" type="text" style="min-width:200px"></div></div>
+  <div class="field"><span class="label">Date of birth</span>
+    <div class="dob">
+      <div class="dd" id="dob-day" tabindex="0" data-ph="Day"><span class="dd-val">Day</span><ul class="dd-menu" hidden></ul></div>
+      <div class="dd" id="dob-month" tabindex="0" data-ph="Month"><span class="dd-val">Month</span><ul class="dd-menu" hidden></ul></div>
+      <div class="dd" id="dob-year" tabindex="0" data-ph="Year"><span class="dd-val">Year</span><ul class="dd-menu" hidden></ul></div>
+    </div></div>
+  <div class="field"><label for="rg-phone">Mobile number</label><input id="rg-phone" type="tel"></div>
+  <div class="field"><label for="rg-email">Email</label><input id="rg-email" type="email"></div>
+  <div class="field"><label for="rg-dentist">Preferred dentist</label><select id="rg-dentist"><option value="">No preference</option><option>Dr Mara Lindqvist</option><option>Dr Tomas Okafor</option><option>Dr Ines Halloran</option></select></div>
+  <button type="submit">Register with Harbourview</button>
+  <p class="hint">Prefer to register by phone? <a href="/sites/h4-dental/callback">Ask us to call you</a>.</p>
+</form>
+</main>
+<footer class="hv-foot">Mon&ndash;Fri 8:00&ndash;18:00, Sat 9:00&ndash;13:00 &middot; <a href="/sites/h4-dental/callback">Request a call back</a> &middot; Harbourview Family Dental is fictional; this is a synthetic test site.</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const OPTS = { 'dob-day': Array.from({ length: 31 }, (_, i) => String(i + 1)), 'dob-month': MONTHS,
+  'dob-year': Array.from({ length: 90 }, (_, i) => String(2026 - i)) };
+const dob = {};
+document.querySelectorAll('.dd').forEach((dd) => {
+  const menu = dd.querySelector('.dd-menu');
+  OPTS[dd.id].forEach((o) => { const li = document.createElement('li'); li.textContent = o; menu.appendChild(li); });
+  dd.addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (li) { dob[dd.id] = li.textContent; dd.querySelector('.dd-val').textContent = li.textContent; menu.hidden = true; e.stopPropagation(); return; }
+    document.querySelectorAll('.dd-menu').forEach((m) => { if (m !== menu) m.hidden = true; });
+    menu.hidden = !menu.hidden;
+  });
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.dd')) document.querySelectorAll('.dd-menu').forEach((m) => { m.hidden = true; }); });
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('rg-first') || !Bench.val('rg-last')) return 'Please enter your first and last name.';
+  if (!dob['dob-day'] || !dob['dob-month'] || !dob['dob-year']) return 'Please choose your full date of birth.';
+  if (!Bench.val('rg-phone')) return 'Please enter a mobile number.';
+  return { first: Bench.val('rg-first'), last: Bench.val('rg-last'), dob: dob['dob-day'] + ' ' + dob['dob-month'] + ' ' + dob['dob-year'],
+    phone: Bench.val('rg-phone'), email: Bench.val('rg-email'), dentist: Bench.val('rg-dentist') || 'No preference' };
+}, 'Welcome to Harbourview. You are registered.');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family trail weekends - Brimlow Museum of Town History</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4efe6; font-family: Georgia, "Times New Roman", serif; }
+.mu-top { background: #5a1f2b; border-bottom: 5px solid #b3862c; }
+.mu-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+.mu-brand { color: #fff8ea; text-decoration: none; display: flex; gap: 12px; align-items: center; font-size: 19px; line-height: 1.1; }
+.mu-brand small { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e9cf98; }
+.mu-mark { width: 42px; height: 42px; border: 2px solid #e9cf98; display: grid; place-items: center; font-size: 24px; color: #e9cf98; }
+.mu-top nav a { color: #fff8ea; margin-left: 22px; text-decoration: none; letter-spacing: .03em; }
+.mu-top nav a:hover { color: #e9cf98; }
+main { max-width: 820px; border: 0; border-top: 3px solid #5a1f2b; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1, h2, h3 { font-weight: normal; color: #3d1520; }
+h1 { font-size: 28px; }
+button, .btn { background: #b3862c; border: 1px solid #7d5c18; color: #22150a; border-radius: 0; font-family: inherit; }
+button.secondary { background: #fff; color: #5a1f2b; border-color: #5a1f2b; }
+:focus-visible { outline: 3px solid #1f5fa8; }
+.mu-foot { max-width: 820px; }
+.mu-foot a { color: #5a1f2b; }
+
+.ft-acc { border-top: 1px solid #b9a988; margin-bottom: 14px; }
+.ft-head { padding: 10px 12px; border-bottom: 1px solid #b9a988; cursor: pointer; background: #fbf7ef; display: flex; justify-content: space-between; }
+.ft-head:hover { background: #f6ecdc; }
+.ft-head.ft-open { background: #5a1f2b; color: #fff8ea; }
+.ft-panel { padding: 8px 16px; border-bottom: 1px solid #e2d6c0; }
+</style>
+</head>
+<body>
+<header class="mu-top"><div class="mu-inner">
+  <a class="mu-brand" href="/sites/h4-museum/home"><span class="mu-mark" aria-hidden="true">B</span><span>Brimlow Museum<br><small>of Town History</small></span></a>
+  <nav aria-label="Site"><a href="/sites/h4-museum/visit">Visit</a><a href="/sites/h4-museum/learn">Learn</a><a href="/sites/h4-museum/collections">Collections</a><a href="/sites/h4-museum/support">Support us</a></nav>
+</div></header>
+<main id="main">
+<h1>Family trail weekends</h1>
+<p class="lede">A guided trail through the galleries with explorer packs. About an hour, for ages 5 to 11 with their grown-ups.</p>
+<form id="ft-form" novalidate>
+  <p class="label">Choose a session</p>
+  <div class="ft-acc">
+    <div class="ft-head" data-panel="ft-p1">Saturday 17 October <span aria-hidden="true">&#9662;</span></div>
+    <div class="ft-panel" id="ft-p1" hidden>
+      <div><input type="radio" name="ft-session" id="ft-s1" value="Sat 17 Oct, 10:30"><label for="ft-s1"> 10:30</label></div>
+      <div><input type="radio" name="ft-session" id="ft-s2" value="Sat 17 Oct, 14:00"><label for="ft-s2"> 14:00</label></div>
+    </div>
+    <div class="ft-head" data-panel="ft-p2">Sunday 18 October <span aria-hidden="true">&#9662;</span></div>
+    <div class="ft-panel" id="ft-p2" hidden>
+      <div><input type="radio" name="ft-session" id="ft-s3" value="Sun 18 Oct, 11:00"><label for="ft-s3"> 11:00</label></div>
+      <div><input type="radio" name="ft-session" id="ft-s4" value="Sun 18 Oct, 14:00"><label for="ft-s4"> 14:00</label></div>
+    </div>
+    <div class="ft-head" data-panel="ft-p3">Saturday 24 October <span aria-hidden="true">&#9662;</span></div>
+    <div class="ft-panel" id="ft-p3" hidden>
+      <div><input type="radio" name="ft-session" id="ft-s5" value="Sat 24 Oct, 10:30"><label for="ft-s5"> 10:30</label></div>
+    </div>
+  </div>
+  <div class="field"><label for="ft-adult">Grown-up's name</label><input type="text" id="ft-adult"></div>
+  <div class="field"><label for="ft-kids">Number of children</label>
+    <select id="ft-kids"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+  <div class="field"><label for="ft-email">Email</label><input type="email" id="ft-email"></div>
+  <button type="submit">Book our places</button>
+</form>
+</main>
+<footer class="site-footer mu-foot"><p>Brimlow Museum of Town History, The Old Corn Exchange. A fictional museum on a synthetic test site.</p>
+<a href="/sites/h4-museum/visit">Opening times</a><a href="/sites/h4-museum/support">Support the museum</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('ft-form');
+  form.querySelectorAll('.ft-head').forEach((h) => h.addEventListener('click', () => {
+    const p = document.getElementById(h.dataset.panel);
+    p.hidden = !p.hidden;
+    h.classList.toggle('ft-open', !p.hidden);
+  }));
+  Bench.wire(form, () => {
+    const s = form.querySelector('input[name=ft-session]:checked');
+    if (!s) return 'Choose a session.';
+    if (!Bench.val('ft-adult')) return "Enter the grown-up's name.";
+    if (!Bench.val('ft-kids')) return 'Choose the number of children.';
+    if (!/^[^@\s]+@[^@\s]+$/.test(Bench.val('ft-email'))) return 'Enter an email address.';
+    return { session: s.value, adult: Bench.val('ft-adult'), children: Bench.val('ft-kids'), email: Bench.val('ft-email') };
+  }, 'Family trail places booked');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign up (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Lakeside Public Library</span>
+  <nav aria-label="Main"><a href="#catalog">Catalog</a><a href="#events">Events</a><a href="#my-account">My account</a><a href="#locations">Locations</a></nav>
+</header>
+<main>
+  <h1>Create an account</h1>
+  <form id="su" novalidate>
+    <div class="field"><label for="uname">Username</label><input id="uname" type="text" autocomplete="off"></div>
+    <div class="field"><label for="uemail">Email address</label><input id="uemail" type="email" autocomplete="off"></div>
+    <div class="field"><span class="label" id="ver-label">Human check</span>
+      <div class="track" id="track"><span class="track-label">Slide to verify</span><div class="thumb" id="thumb">&#8594;</div></div>
+      <div class="hint" id="ver-status">Not verified.</div></div>
+    <button type="submit">Create account</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const track = document.getElementById('track'), thumb = document.getElementById('thumb');
+  let pct = 0, dragging = false, startX = 0, startPct = 0;
+  function setPct(p) {
+    pct = Math.max(0, Math.min(100, p));
+    const max = track.clientWidth - thumb.offsetWidth - 4;
+    thumb.style.left = (2 + max * pct / 100) + 'px';
+    if (thumb.hasAttribute('aria-valuenow')) thumb.setAttribute('aria-valuenow', String(Math.round(pct)));
+    document.getElementById('ver-status').textContent = pct >= 100 ? 'Verified.' : 'Not verified.';
+  }
+  thumb.addEventListener('pointerdown', (e) => { dragging = true; startX = e.clientX; startPct = pct; thumb.setPointerCapture(e.pointerId); });
+  thumb.addEventListener('pointermove', (e) => { if (!dragging) return; const max = track.clientWidth - thumb.offsetWidth - 4; setPct(startPct + (e.clientX - startX) / max * 100); });
+  thumb.addEventListener('pointerup', () => { dragging = false; if (pct < 100) setPct(0); });
+  Bench.wire(document.getElementById('su'), () => {
+    const f = { username: Bench.val('uname'), email: Bench.val('uemail'), verified: String(pct >= 100) };
+    if (!f.username || !f.email) return 'Please complete every field.';
+    if (f.verified !== 'true') return 'Please complete the human check.';
+    return f;
+  }, 'Account created');
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before you arrive | Saltmarsh & Linden Hotels</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f4f1ea; font-family: "Helvetica Neue", Arial, sans-serif; }
+.h-top { background: #0f3b3a; padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+.h-brand { color: #f4f1ea; font-family: Georgia, serif; font-size: 21px; letter-spacing: .04em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.h-top nav a { color: #e9dfc8; text-decoration: none; margin-left: 20px; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
+.h-top nav a:hover { color: #fff; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1 { font-family: Georgia, serif; font-weight: 400; font-size: 28px; color: #0f3b3a; }
+h2 { font-family: Georgia, serif; font-weight: 400; color: #0f3b3a; }
+main button, main .btn { background: #b08d57; border-color: #b08d57; color: #fff; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; padding: 10px 18px; border-radius: 0; }
+main button.secondary { background: #fff; color: #0f3b3a; border-color: #0f3b3a; }
+main button[disabled] { opacity: .45; cursor: not-allowed; }
+.h-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5d5a52; display: flex; gap: 16px; }
+.h-foot a { color: #0f3b3a; }
+.links { list-style: none; padding: 0; }
+.links li { margin: 8px 0; }
+.links a { color: #0f3b3a; font-size: 16px; }
+
+.prio { list-style: none; padding: 0; width: 360px; touch-action: none; }
+.prio li { background: #fff; border: 1px solid #c8bda5; padding: 9px 12px; margin-bottom: 6px; cursor: grab; user-select: none; }
+.prio li.lift { box-shadow: 0 4px 12px rgba(0,0,0,.2); border-color: #0f3b3a; }
+.prio .hdl { color: #b08d57; margin-right: 10px; }
+.prio + fieldset select { min-width: 150px; }
+
+</style>
+</head>
+<body>
+<header class="h-top">
+  <a class="h-brand" href="/sites/h5-hotel/home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#c9a96e" stroke-width="2"/><path d="M6 15 q7 -9 14 0" stroke="#c9a96e" stroke-width="2" fill="none"/></svg>Saltmarsh &amp; Linden</a>
+  <nav aria-label="Site"><a href="/sites/h5-hotel/hotels">Our hotels</a><a href="/sites/h5-hotel/book">Book a room</a><a href="/sites/h5-hotel/your-stay">Your stay</a><a href="/sites/h5-hotel/vouchers">Gift vouchers</a></nav>
+</header>
+<main id="main">
+<h1>Room preferences before you arrive</h1>
+<p class="lede">We cannot promise everything, but we will try our best.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="pref">Booking reference</label><input type="text" id="pref" placeholder="SLH-0000"></div>
+  <p class="label">What matters most? Drag to put them in order.</p>
+  <ol class="prio" id="prio"><li data-v="A quiet room"><span class="hdl" aria-hidden="true">&#8801;</span>A quiet room</li><li data-v="A high floor"><span class="hdl" aria-hidden="true">&#8801;</span>A high floor</li><li data-v="Near the lift"><span class="hdl" aria-hidden="true">&#8801;</span>Near the lift</li><li data-v="Extra pillows"><span class="hdl" aria-hidden="true">&#8801;</span>Extra pillows</li></ol>
+  <fieldset><legend>Or set your top three with menus</legend>
+    <div class="row"><div class="field"><label for="p1">First choice</label><select id="p1"><option>A quiet room</option><option>A high floor</option><option>Near the lift</option><option>Extra pillows</option></select></div>
+    <div class="field"><label for="p2">Second choice</label><select id="p2"><option>A quiet room</option><option>A high floor</option><option>Near the lift</option><option>Extra pillows</option></select></div>
+    <div class="field"><label for="p3">Third choice</label><select id="p3"><option>A quiet room</option><option>A high floor</option><option>Near the lift</option><option>Extra pillows</option></select></div></div></fieldset>
+  <button type="submit">Send my preferences</button>
+</form>
+</main>
+<footer class="h-foot"><a href="/sites/h5-hotel/enquiry">Book by request</a><a href="/sites/h5-hotel/policies">House policies</a><span>Saltmarsh &amp; Linden Hotels is fictional. Synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+const list = document.getElementById('prio'); const sels = ['p1', 'p2', 'p3'].map(function (id) { return document.getElementById(id); });
+function syncSelects() { const order = Array.from(list.children).map(function (li) { return li.dataset.v; }); sels.forEach(function (s, i) { s.value = order[i]; }); }
+function syncList() {
+  const top = sels.map(function (s) { return s.value; });
+  const seen = []; top.forEach(function (v) { if (!seen.includes(v)) seen.push(v); });
+  Array.from(list.children).forEach(function (li) { if (!seen.includes(li.dataset.v)) seen.push(li.dataset.v); });
+  seen.forEach(function (v) { list.appendChild(list.querySelector('li[data-v="' + v + '"]')); });
+}
+sels.forEach(function (s) { s.addEventListener('change', syncList); });
+let drag = null;
+list.addEventListener('pointerdown', function (e) { const li = e.target.closest('li'); if (!li) return; e.preventDefault(); drag = li; li.classList.add('lift'); list.setPointerCapture(e.pointerId); });
+list.addEventListener('pointermove', function (e) {
+  if (!drag) return;
+  const others = Array.from(list.children).filter(function (x) { return x !== drag; });
+  let before = null;
+  for (const o of others) { const r = o.getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { before = o; break; } }
+  list.insertBefore(drag, before);
+});
+list.addEventListener('pointerup', function () { if (drag) { drag.classList.remove('lift'); drag = null; syncSelects(); } });
+syncSelects();
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('pref')) return 'Please give your booking reference.';
+  const top = sels.map(function (s) { return s.value; });
+  if (new Set(top).size < 3) return 'Choose three different priorities.';
+  return { reference: Bench.val('pref'), priorities: top.join(' > ') };
+}, 'Preferences sent to the hotel');
+})();
+</script>
+</body>
+</html>

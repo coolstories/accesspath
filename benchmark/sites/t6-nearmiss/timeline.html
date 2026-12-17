@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pick a delivery slot</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Pick a delivery slot (synthetic)</h1>
+<!-- A canvas timeline of narrow slot bars with gaps between them; only a press on a bar picks it (pointer only). -->
+<canvas id="tl" width="500" height="80"></canvas>
+<p id="out" aria-live="polite">No slot picked.</p>
+<button type="button" id="go">Book slot</button></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, it was sent.</p>");
+}
+</script>
+<script>
+const cv=document.getElementById('tl'), cx=cv.getContext('2d'); const bars=[]; let pick=null;
+for(let i=0;i<10;i++) bars.push({n:i+1,x:10+i*48,w:30});
+function draw(){cx.clearRect(0,0,500,80);bars.forEach(b=>{cx.fillStyle=b.n===pick?'#225':'#9ab';cx.fillRect(b.x,20,b.w,40);});}
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)*500/r.width,y=(e.clientY-r.top)*80/r.height;
+  const b=bars.find(b=>x>=b.x&&x<=b.x+b.w&&y>=20&&y<=60); if(!b) return; pick=b.n; draw(); document.getElementById('out').textContent='Slot '+b.n+' picked.';});
+draw();
+document.getElementById('go').addEventListener('click',()=>{ if(pick) apSubmit('timeline',{slot:String(pick)}); });
+</script></body></html>

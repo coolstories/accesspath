@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open day registration | Corrin Fells University</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f1ee; }
+.u-top { background: #3b1f2b; color: #fff; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.u-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; padding: 12px 0; }
+.u-brand small { font-weight: 400; color: #e9c46a; border-left: 1px solid #8a6a76; padding-left: 10px; }
+.u-nav { display: flex; align-items: center; gap: 4px; }
+.u-nav > a, .mega-trigger { color: #fbeff3; text-decoration: none; padding: 18px 10px; display: inline-block; }
+.u-nav > a:hover, .mega:hover .mega-trigger { background: #552f3f; }
+.mega { position: relative; }
+.mega-trigger { cursor: default; }
+.mega-panel { display: none; position: absolute; right: 0; top: 100%; background: #fff; min-width: 220px; border: 1px solid #c9bcc1; box-shadow: 0 6px 18px rgba(0,0,0,.18); z-index: 40; }
+.mega:hover .mega-panel { display: block; }
+.mega-panel a { display: block; padding: 10px 14px; color: #3b1f2b; text-decoration: none; }
+.mega-panel a:hover { background: #f5e9ee; }
+main { border-top: 4px solid #e9c46a; }
+h1 { font-family: Georgia, "Times New Roman", serif; color: #3b1f2b; font-size: 26px; }
+.u-btn, main button[type=submit] { background: #3b1f2b; border-color: #3b1f2b; border-radius: 20px; padding: 9px 22px; }
+.u-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5a4a50; }
+.u-foot a { color: #3b1f2b; margin-right: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0; }
+.tiles a { display: block; border: 1px solid #c9bcc1; padding: 12px 14px; color: #3b1f2b; text-decoration: none; background: #fbf8f9; }
+.tiles a strong { display: block; font-size: 16px; }
+.tiles a:hover { border-color: #3b1f2b; }
+
+.ocal { border: 1px solid #c9bcc1; padding: 10px 12px; width: 330px; background: #fffdfb; }
+.ocal-head { display: flex; justify-content: space-between; align-items: center; }
+.ocal-head h2 { font-size: 16px; margin: 0; }
+.ocal-head button { padding: 2px 12px; border-radius: 4px; }
+#cal { border-collapse: collapse; width: 100%; margin-top: 6px; }
+#cal th { font-size: 12px; color: #6b5a60; }
+#cal td { text-align: center; padding: 6px 0; color: #9b8d92; }
+#cal td.open { color: #3b1f2b; font-weight: 700; cursor: pointer; position: relative; }
+#cal td.open::after { content: ''; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: #c0392b; }
+#cal td[aria-selected=true] { background: #3b1f2b; color: #fff; }
+.osess { display: flex; gap: 8px; }
+.osess [role=radio] { border: 1px solid #8a7a80; border-radius: 18px; padding: 6px 14px; cursor: pointer; }
+.osess [role=radio][aria-checked=true] { background: #3b1f2b; color: #fff; }
+
+</style>
+</head>
+<body>
+<header class="u-top">
+  <div class="u-brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 L28 9 L15 16 L2 9 Z" fill="#e9c46a"/><path d="M7 12 v8 c4 4 12 4 16 0 v-8" fill="none" stroke="#e9c46a" stroke-width="2"/></svg>
+    <span>Corrin Fells University</span><small>Admissions</small></div>
+  <nav class="u-nav" aria-label="Main">
+    <a href="/sites/h5-university/home">Home</a><a href="/sites/h5-university/courses">Courses</a><a href="/sites/h5-university/visit">Visit us</a><a href="/sites/h5-university/apply">Apply</a><a href="/sites/h5-university/funding">Fees &amp; funding</a>
+    <div class="mega"><span class="mega-trigger">Student life &#9662;</span>
+      <div class="mega-panel"><a href="/sites/h5-university/halls-gallery">Halls photo tour</a><a href="/sites/h5-university/accommodation">Rank your halls</a></div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<h1>Register for an open day</h1>
+<p class="lede">Meet academics, tour the halls and ask current students anything.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="oname">Your name</label><input type="text" id="oname"></div>
+  <div class="field"><label for="oemail">Email</label><input type="email" id="oemail"></div>
+  <div class="field"><span class="label" id="cal-label">Choose an open day</span>
+    <div class="ocal">
+      <div class="ocal-head"><button type="button" id="cal-prev" class="secondary" aria-label="Previous month">&#8249;</button><h2 id="cal-month" aria-live="polite"></h2><button type="button" id="cal-next" class="secondary" aria-label="Next month">&#8250;</button></div>
+      <table role="grid" id="cal" aria-labelledby="cal-label cal-month"><thead><tr><th scope="col" abbr="Sunday">Su</th><th scope="col" abbr="Monday">Mo</th><th scope="col" abbr="Tuesday">Tu</th><th scope="col" abbr="Wednesday">We</th><th scope="col" abbr="Thursday">Th</th><th scope="col" abbr="Friday">Fr</th><th scope="col" abbr="Saturday">Sa</th></tr></thead><tbody></tbody></table>
+      <p class="hint">Open days are marked with a dot. Arrow keys move between days; Enter picks one.</p>
+      <p id="cal-chosen" aria-live="polite">No day chosen yet.</p>
+    </div></div>
+  <fieldset><legend id="sess-l">Session</legend>
+    <div role="radiogroup" aria-labelledby="sess-l" id="sess" class="osess">
+      <div role="radio" aria-checked="false" tabindex="0" data-v="Morning (10:00)">Morning, 10:00</div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Afternoon (13:30)">Afternoon, 13:30</div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Twilight (17:00)">Twilight, 17:00</div>
+    </div></fieldset>
+  <div class="field"><label for="oguests">People coming with you</label><select id="oguests"><option>0</option><option>1</option><option>2</option></select></div>
+  <button type="submit">Reserve my place</button>
+</form>
+</main>
+<footer class="u-foot"><a href="/sites/h5-university/prospectus">Order a prospectus</a><a href="/sites/h5-university/accommodation">Accommodation</a><a href="/sites/h5-university/privacy">Privacy notice</a>
+<p>Corrin Fells University is a fictional institution on a synthetic test site.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+const OPEN = ['2026-10-10', '2026-10-24', '2026-11-07', '2026-11-21'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const cal = document.getElementById('cal'); const tb = cal.tBodies[0];
+let vy = 2026, vm = 9, focusIso = '2026-10-10', chosen = '';
+const iso = function (y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); };
+function render(focus) {
+  document.getElementById('cal-month').textContent = MONTHS[vm] + ' ' + vy;
+  tb.innerHTML = '';
+  const first = new Date(vy, vm, 1).getDay(); const days = new Date(vy, vm + 1, 0).getDate();
+  let tr = document.createElement('tr');
+  for (let i = 0; i < first; i++) tr.appendChild(document.createElement('td'));
+  for (let d = 1; d <= days; d++) {
+    if (tr.children.length === 7) { tb.appendChild(tr); tr = document.createElement('tr'); }
+    const td = document.createElement('td'); const k = iso(vy, vm, d); const open = OPEN.includes(k);
+    td.dataset.date = k; td.setAttribute('role', 'gridcell'); td.textContent = d;
+    td.tabIndex = k === focusIso ? 0 : -1;
+    td.setAttribute('aria-label', DAYS[new Date(vy, vm, d).getDay()] + ' ' + d + ' ' + MONTHS[vm] + (open ? ', open day' : ''));
+    if (open) td.classList.add('open'); else td.setAttribute('aria-disabled', 'true');
+    if (k === chosen) td.setAttribute('aria-selected', 'true');
+    tr.appendChild(td);
+  }
+  tb.appendChild(tr);
+  if (focus) { const c = tb.querySelector('td[tabindex="0"]'); if (c) c.focus(); }
+}
+function pick(k) {
+  const out = document.getElementById('cal-chosen');
+  if (!OPEN.includes(k)) { out.textContent = 'That day is not an open day.'; return; }
+  chosen = k; focusIso = k; render(true);
+  const p = k.split('-').map(Number);
+  out.textContent = 'Chosen: ' + DAYS[new Date(p[0], p[1] - 1, p[2]).getDay()] + ' ' + p[2] + ' ' + MONTHS[p[1] - 1];
+}
+cal.addEventListener('keydown', function (e) {
+  const td = e.target.closest('td[data-date]'); if (!td) return;
+  const d = Number(td.textContent); const days = new Date(vy, vm + 1, 0).getDate(); let n = d;
+  switch (e.key) {
+    case 'ArrowRight': n = d + 1; break; case 'ArrowLeft': n = d - 1; break;
+    case 'ArrowDown': n = d + 7; break; case 'ArrowUp': n = d - 7; break;
+    case 'Home': n = 1; break; case 'End': n = days; break;
+    case 'Enter': case ' ': e.preventDefault(); pick(td.dataset.date); return;
+    default: return;
+  }
+  e.preventDefault(); n = Math.max(1, Math.min(days, n)); focusIso = iso(vy, vm, n); render(true);
+});
+cal.addEventListener('click', function (e) { const td = e.target.closest('td[data-date]'); if (td) pick(td.dataset.date); });
+function month(delta) {
+  const nm = vm + delta; if (nm < 9 || nm > 10) return;
+  vm = nm; focusIso = OPEN.find(function (k) { return Number(k.split('-')[1]) === vm + 1; }); render(false);
+}
+document.getElementById('cal-prev').addEventListener('click', function () { month(-1); });
+document.getElementById('cal-next').addEventListener('click', function () { month(1); });
+render(false);
+const sess = document.getElementById('sess'); const radios = Array.from(sess.querySelectorAll('[role=radio]')); let sessVal = '';
+function check(r) { radios.forEach(function (x) { const on = x === r; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; }); sessVal = r.dataset.v; r.focus(); }
+sess.addEventListener('click', function (e) { const r = e.target.closest('[role=radio]'); if (r) check(r); });
+sess.addEventListener('keydown', function (e) {
+  const i = radios.indexOf(e.target); if (i < 0) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); check(radios[(i + 1) % radios.length]); }
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); check(radios[(i + radios.length - 1) % radios.length]); }
+  else if (e.key === ' ') { e.preventDefault(); check(radios[i]); }
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('oname') || !Bench.val('oemail')) return 'Please give your name and email.';
+  if (!chosen) return 'Choose an open day in the calendar.';
+  if (!sessVal) return 'Choose a session.';
+  return { name: Bench.val('oname'), email: Bench.val('oemail'), date: chosen, session: sessVal, guests: Bench.val('oguests') };
+}, 'You are booked on an open day');
+})();
+</script>
+</body>
+</html>

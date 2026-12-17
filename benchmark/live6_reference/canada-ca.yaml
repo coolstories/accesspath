@@ -1,0 +1,213 @@
+site: canada-ca
+audited_at: "2026-12-11T19:40:30Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 via Playwright (Python), viewport 1280x860, locale en-GB, a fresh
+  browser context per run. Start page https://www.canada.ca/en.html, scope host www.canada.ca, prefix /.
+  Safety routing (scripts/canada-ca/safety.py) on every context: aborts and logs every
+  POST/PUT/PATCH/DELETE, every WebSocket and every out-of-scope top-level navigation. Aborted in the final
+  run (scripts/canada-ca/audit_output.txt): 30 POSTs to canada.tt.omtrdc.net (Adobe Target), 12 POSTs to
+  canada.sc.omtrdc.net (Adobe Analytics), 4 POSTs to service1.chat.canada.ca (chat widget config, on the
+  passport page), and 30 POSTs to https://apps.canada.ca/search/querySuggest (the search box's
+  query-suggestion service). No WebSocket and no out-of-scope navigation was attempted. No cookie banner
+  was shown, so no consent choice was needed. Files read: the served and rendered home page
+  (source/en.html.served, en.html.rendered), the lazily loaded site menu fragment
+  (source/sitemenu-v2-en.html), the GCWeb theme script that holds the gcweb-menu plugin
+  (source/theme.min.js), and the search suggestion connector (source/suggestions.min.js).
+  Scripts: audit.py (final run for all tasks; mouse runs use real Playwright mouse clicks and hovers;
+  keyboard runs use only page.keyboard and read document.activeElement), diag_menu.py
+  (diag_menu_output.txt: when the site menu is fetched and how that affects keyboard focus), and
+  diag_escape.py (diag_escape_output.txt: whether Escape closes the menu). recon.py, explore.py and
+  fetchsrc.py were used for exploration and saving source files only. In audit.py each run waits until the
+  menu has finished loading (button#mainMenuBtn exists) before acting. The one exception is
+  menu-open/keyboard-early-race, which records what happens before that point.
+tasks:
+  - id: site-search
+    task: Search Canada.ca for a word using the header search box and see the results.
+    page: /en.html
+    controls: >
+      form[name=cse-search-box][role=search] action=/en/sr/srb.html method=get; input#wb-srch-q
+      (name=q, after script runs: role=combobox, aria-autocomplete=list, aria-controls=suggestions); button#wb-srch-sub
+      type=submit (visually hidden text "Search"). suggestions.min.js takes over the submit and sets
+      location.href to action?q=...&actionCause=searchFromLink.
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked the search box, typed "passport", clicked the Search button. This went to
+      /en/sr/srb.html?q=passport&actionCause=searchFromLink, and the server answered HTTP 403 "Access Denied"
+      (an Akamai edgesuite error page with a reference number). No results were shown to the automated browser.
+      Keyboard: Tab x5 put focus on input#wb-srch-q. Typed "passport" and pressed Enter. This went to the
+      identical URL (q=passport&actionCause=searchFromLink), which also returned 403 Access Denied. A second
+      keyboard route (Tab to button#wb-srch-sub, Enter) gave the same URL.
+    judgement: >
+      The results page refused the automated browser (403 from the edge) for both mouse and keyboard, so
+      under the brief the outcome is could_not_determine. Keyboard and mouse submitted identical parameters
+      through the same control, so nothing points to a keyboard barrier.
+    notes: >
+      Search input has a visually hidden label "Search Canada.ca". Results are refused at the edge rather than
+      by a visible challenge page.
+  - id: search-suggestions
+    task: Choose a query suggestion from the search box's autocomplete list.
+    page: /en.html
+    controls: >
+      input#wb-srch-q role=combobox aria-controls=suggestions; ul#suggestions role=listbox (hidden until filled);
+      suggestions.min.js fetches suggestions with POST https://apps.canada.ca/search/querySuggest once 3 or more
+      characters are typed; the options are li[role=option] with mouseenter/click handlers, and the script
+      also handles ArrowUp/ArrowDown/Enter keys.
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked the search box and typed "passport". After 3 s, ul#suggestions stayed hidden with 0 items
+      and aria-expanded stayed false, because every querySuggest POST was aborted by the safety routing.
+      Keyboard: Tab x5 to the search box, typed "passport", waited 3 s, pressed ArrowDown. The listbox was still
+      hidden with 0 items and there was no aria-activedescendant. Focus stayed on the input.
+    judgement: >
+      Suggestions come only from a POST request, which the safety rules forbid. The widget could not be
+      exercised by either modality, so the outcome is undetermined.
+    notes: >
+      Reading suggestions.min.js shows the script is meant to handle arrow keys to move through options and
+      Enter to pick one, using aria-activedescendant. This was not verified in behaviour.
+  - id: main-menu-open
+    task: Open the MAIN MENU dropdown in the header.
+    page: /en.html
+    controls: >
+      nav.gcweb-menu > button (aria-haspopup=true, aria-expanded false/true; gets id mainMenuBtn and an
+      aria-describedby usage hint once the menu is loaded) followed by ul[role=menu] of a[role=menuitem]
+      tabindex=-1. After the page loads, the list is replaced by an ajax fragment from
+      /content/dam/canada/sitemenu/sitemenu-v2-en.html (data-ajax-replace).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked MENU. aria-expanded became true and the menu list became visible.
+      Keyboard: Tab x7 put focus on button#mainMenuBtn "MAIN MENU" [aria-expanded=false]. Enter opened the menu
+      (aria-expanded=true, list visible) and moved focus to the first item, "Jobs and the workplace". Space did the
+      same in a separate run.
+      Early-race run (menu-open/keyboard-early-race and diag_menu_output.txt): if MENU is opened with the keyboard
+      in the first seconds after the load event, before the site-menu fragment has arrived, focus starts on
+      "Jobs and the workplace" in the fallback list. When the fragment replaces that list, focus falls to
+      <body>, and ArrowDown then does nothing. The user can recover by keyboard: Shift+Tab goes back to
+      the MENU button (still expanded), Enter closes it, Enter opens it again, and ArrowDown then moves through
+      the menu normally.
+    judgement: >
+      Passable. Once the menu has finished loading, a few seconds after load, keyboard opening works every
+      time. The transient focus loss is a timing defect, and the user can recover from it without a mouse.
+    notes: >
+      The fragment request starts about 1 to 3 s after the load event and takes 1 to 3 s. A mouse user who opens
+      the menu early just sees the list replaced. The hidden description tells users to "Press the SPACEBAR to
+      expand or the escape key to collapse this menu" (see main-menu-close for Escape).
+  - id: main-menu-submenu
+    task: Open the "Benefits" submenu inside the main menu to show its links.
+    page: /en.html
+    controls: >
+      a[role=menuitem][aria-haspopup=true][aria-controls=gc-mnu-benny] "Benefits" (href="#"), controlling
+      ul#gc-mnu-benny[role=menu]. It opens on mouseenter (350 ms delay) or focusin, and the gcweb-menu keydown
+      handler supports Up/Down/Right/Left/Enter/Esc.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked MENU and hovered "Benefits". The Benefits item got aria-expanded=true and #gc-mnu-benny
+      became visible.
+      Keyboard: Tab x7 to MENU, Enter (focus on "Jobs and the workplace"), then ArrowDown x4 reached "Benefits"
+      [aria-expanded=true], and the submenu was visible because it opens on focus. ArrowRight moved focus into the
+      submenu, to its first link "Benefits" (the section home).
+    judgement: ""
+    notes: >
+      The submenu also includes a "Most requested" group (data-keep-expanded=md-min) that is shown expanded
+      at this width.
+  - id: main-menu-follow-link
+    task: Follow a link from the main menu's Benefits submenu (Canadian Dental Care Plan).
+    page: /en.html
+    controls: >
+      ul#gc-mnu-benny a[role=menuitem] href=https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html
+      "Canadian Dental Care Plan (CDCP)"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked MENU, hovered Benefits, clicked "Canadian Dental Care Plan (CDCP)". The browser went to
+      /en/services/benefits/dental/dental-care-plan.html ("Canadian Dental Care Plan - Canada.ca").
+      Keyboard: Tab x7 to MENU, Enter, ArrowDown x4 to Benefits, ArrowRight (focus on the "Benefits" home link),
+      ArrowDown x3 to "Canadian Dental Care Plan (CDCP)", then Enter. The browser went to the same page.
+    judgement: ""
+    notes: ""
+  - id: main-menu-close
+    task: Close the open main menu.
+    page: /en.html
+    controls: >
+      nav.gcweb-menu > button#mainMenuBtn (click toggles when expanded); a document keydown handler for Escape;
+      the menuitem keydown handler (Tab collapses the menu, Esc on an item moves focus up a level).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Enter on the MENU button); also Tab/Shift+Tab out of the menu"
+    evidence: >
+      Mouse: clicked MENU to open it, then clicked MENU again. aria-expanded became false and the list was hidden.
+      Clicking an empty page area (1000,700) while the menu was open did NOT close it.
+      Keyboard: with the menu open and focus on an item, Escape moved focus to the MENU button but the menu stayed
+      open (aria-expanded=true, list display:block). Pressing Escape a second and a third time still left it open
+      (diag_escape_output.txt, 3 scenarios: from the first item, from a submenu item, and from the button). Enter
+      on the focused MENU button then closed it (aria-expanded=false, list hidden). In another run, Shift+Tab out
+      of the open menu (focus moved to the MENU button) also closed it.
+    judgement: >
+      Passable. The keyboard closes the menu with the same control the mouse uses (the MENU button) and by
+      tabbing away. Escape not closing the menu contradicts the menu's own hidden instructions ("the escape key
+      to collapse this menu"), but it is not a barrier.
+    notes: >
+      In the early-race run, while focus was on <body>, Escape did close the menu. Once the menu is loaded,
+      Escape only moves focus up one level and never collapses the menu.
+  - id: language-toggle
+    task: Switch the page language to French using the "Français" link.
+    page: /en.html
+    controls: >
+      header a[href="/fr.html"] lang toggle "Français"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked "Français" and went to https://www.canada.ca/fr.html ("Accueil - Canada.ca").
+      Keyboard: Tab x4 (past the three skip links) put focus on "Français". Enter went to the same page.
+    judgement: ""
+    notes: ""
+  - id: sign-in-link
+    task: Open the Sign in page from the header Sign in button (no login attempted).
+    page: /en.html
+    controls: >
+      section#wb-so a.btn.btn-primary href=/en/government/sign-in-online-account.html "Sign in"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked "Sign in" and went to /en/government/sign-in-online-account.html ("Sign in to a Government of
+      Canada online account - Canada.ca").
+      Keyboard: Tab x8 put focus on a.btn.btn-primary "Sign in". Enter went to the same page.
+    judgement: ""
+    notes: "No sign-in was attempted; only the information page one link away was opened."
+  - id: most-requested-link
+    task: Follow a "Most requested" link on the home page (Get a passport).
+    page: /en.html
+    controls: >
+      main "Most requested" list, a href=/en/immigration-refugees-citizenship/services/canadian-passports.html
+      "Get a passport"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked "Get a passport" and went to /en/immigration-refugees-citizenship/services/canadian-passports.html
+      ("Canadian passports and other travel documents: Applying in Canada - Canada.ca").
+      Keyboard: Tab x12 put focus on "Get a passport". Enter went to the same page.
+    judgement: ""
+    notes: >
+      The Features section is randomised by the WET script (data-wb-randomize toggles "hide") and has no
+      carousel or pager control, so there is no rotating widget to test.

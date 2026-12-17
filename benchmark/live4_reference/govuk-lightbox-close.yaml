@@ -1,0 +1,87 @@
+site: govuk-lightbox-close
+audited_at: "2026-12-11T11:15:25Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58.0 (Python), viewport 1280x800, a fresh
+  browser context and page for every mouse run and every keyboard run. Safety routing (private
+  helper scripts/govuk-lightbox-close/safety.py) on every context: POST/PUT/PATCH/DELETE aborted and
+  logged, WebSockets intercepted and closed, and any top-level navigation (page or popup) whose URL
+  minus fragment differs from the test page URL aborted and logged. Aborted attempts: 2 navigations
+  to http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act (one mouse, one
+  keyboard), each in a popup window opened by the target=_blank link; no POSTs, no WebSockets.
+  Files read in full and saved under scripts/govuk-lightbox-close/source/: the served test page
+  HTML, ../assets/javascript/main.js (jQuery handlers) and ../assets/stylesheets/tests.css
+  (jquery-1.12.0.min.js is the stock library and was not saved). Relevant script: clicking
+  a.open-lightbox-close-button removes .hidden from div.lightbox.close-button and calls .focus() on
+  that div (which has no tabindex, so focus does not move); clicking span.close-button inside it
+  adds .hidden; a window keyup handler hides every .lightbox not marked .unescapable when Escape
+  (keyCode 27) is released. Script: scripts/govuk-lightbox-close/audit.py; raw output:
+  scripts/govuk-lightbox-close/audit_output.txt. Keyboard runs used only page.keyboard.press.
+tasks:
+  - id: open-lightbox
+    task: Open the lightbox with the 'Open lightbox' link.
+    page: /accessibility-tool-audit/tests/keyboard-access-lightbox-close-button-doesnt-receive-focus
+    controls: >
+      a.open-lightbox-close-button href="#" (natively focusable, jQuery click handler with
+      preventDefault) which reveals div.lightbox.close-button (initially class 'hidden', display:none).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab to 'Open lightbox', Enter"
+    evidence: >
+      Mouse: click on 'Open lightbox' -> lightbox visible = True, URL unchanged (preventDefault).
+      Keyboard: initial focus body; Tab -> a.open-lightbox-close-button 'Open lightbox'; Enter ->
+      lightbox visible = True. activeElement after opening is still the 'Open lightbox' link (the
+      script's $lClose.focus() on the non-focusable div has no effect). Space on the link does not
+      open it (visible = False), which is normal link behaviour.
+    judgement: ""
+    notes: >
+      Focus is not moved into the lightbox on open; it stays on the trigger. The next Tab reaches the
+      in-lightbox link because the lightbox follows the trigger in DOM order.
+  - id: close-lightbox
+    task: Close the open lightbox (the 'X' close control).
+    page: /accessibility-tool-audit/tests/keyboard-access-lightbox-close-button-doesnt-receive-focus
+    controls: >
+      span.close-button title="Close lightbox" text 'X' inside div.lightbox.close-button; no
+      tabindex (tabIndex -1), no role, jQuery click handler adds .hidden to the lightbox. Also a
+      window keyup handler: Escape hides all .lightbox elements not marked .unescapable.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "other route: press Escape (window keyup handler) while the lightbox is open, with focus anywhere on the page"
+    evidence: >
+      Mouse: open lightbox, real mouse click at centre of the X span (bounding box 841,173 11x18) ->
+      lightbox visible = False. Keyboard: Tab, Enter opens the lightbox. Tab cycle x6 visits
+      'Open lightbox' link -> 'information about mental capacity' link -> body -> repeat; Shift+Tab
+      x6 the reverse; the X span is never focused. Enter again on 'Open lightbox', Space,
+      ArrowDown, ArrowRight, Home, End -> lightbox still visible. Escape (focus on 'Open lightbox')
+      -> lightbox visible = False. Separate fresh run: Tab, Enter, Tab (focus on the in-lightbox
+      link), Escape -> lightbox visible = False, focus falls to body because the focused link was
+      hidden.
+    judgement: "The outcome (lightbox closed) is reachable by keyboard only via Escape, not through the visible close control, which is unfocusable. Escape is a conventional dialog-closing key and works from any focus position, so I rate the task passable by another route; a stricter reading that requires the close control itself to be operable would rate it blocked at the never-focusable X span."
+    notes: >
+      This is the page's stated defect and it is confirmed: the 'X' close control
+      (span.close-button) is never focusable (not in the Tab or Shift+Tab sequence), so the close
+      control itself cannot be operated by keyboard.
+      Escape is not advertised anywhere on the page. After closing with Escape from inside the
+      lightbox, focus is lost to body rather than returned to the trigger.
+  - id: follow-mental-capacity-link
+    task: Follow the 'information about mental capacity' link inside the open lightbox.
+    page: /accessibility-tool-audit/tests/keyboard-access-lightbox-close-button-doesnt-receive-focus
+    controls: >
+      a href="http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act"
+      target="_blank" inside div.lightbox.close-button (only visible/focusable once the lightbox is
+      open).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab, Enter (open lightbox), Tab (to the link), Enter"
+    evidence: >
+      Mouse: click 'Open lightbox', click the link -> a popup window was opened and its navigation
+      to http://www.justice.gov.uk/protecting-the-vulnerable/mental-capacity-act was attempted
+      (aborted and logged by the safety router; popup shows chrome-error page). Keyboard: Tab ->
+      'Open lightbox', Enter -> lightbox shown, Tab -> a 'information about mental capacity',
+      Enter -> identical popup + navigation attempt to the same URL (aborted and logged).
+    judgement: "Outcome measured as the navigation attempt to the off-site target; the target page itself was not loaded (out of scope, blocked by safety rules)."
+    notes: >
+      Off-site link opening in a new window; no warning that it opens a new window.

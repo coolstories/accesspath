@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a school workshop - Brimlow Museum of Town History</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4efe6; font-family: Georgia, "Times New Roman", serif; }
+.mu-top { background: #5a1f2b; border-bottom: 5px solid #b3862c; }
+.mu-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+.mu-brand { color: #fff8ea; text-decoration: none; display: flex; gap: 12px; align-items: center; font-size: 19px; line-height: 1.1; }
+.mu-brand small { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e9cf98; }
+.mu-mark { width: 42px; height: 42px; border: 2px solid #e9cf98; display: grid; place-items: center; font-size: 24px; color: #e9cf98; }
+.mu-top nav a { color: #fff8ea; margin-left: 22px; text-decoration: none; letter-spacing: .03em; }
+.mu-top nav a:hover { color: #e9cf98; }
+main { max-width: 820px; border: 0; border-top: 3px solid #5a1f2b; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1, h2, h3 { font-weight: normal; color: #3d1520; }
+h1 { font-size: 28px; }
+button, .btn { background: #b3862c; border: 1px solid #7d5c18; color: #22150a; border-radius: 0; font-family: inherit; }
+button.secondary { background: #fff; color: #5a1f2b; border-color: #5a1f2b; }
+:focus-visible { outline: 3px solid #1f5fa8; }
+.mu-foot { max-width: 820px; }
+.mu-foot a { color: #5a1f2b; }
+
+.sv-tabs { border: 1px solid #b9a988; margin-bottom: 14px; }
+.sv-tabs [role=tablist] { display: flex; background: #f6ecdc; }
+.sv-tabs [role=tab] { background: transparent; color: #3d1520; border: 0; border-bottom: 3px solid transparent; padding: 10px 16px; }
+.sv-tabs [role=tab][aria-selected=true] { background: #fff; border-bottom-color: #5a1f2b; font-weight: bold; }
+.sv-tabs [role=tabpanel] { padding: 6px 16px 4px; }
+</style>
+</head>
+<body>
+<header class="mu-top"><div class="mu-inner">
+  <a class="mu-brand" href="/sites/h4-museum/home"><span class="mu-mark" aria-hidden="true">B</span><span>Brimlow Museum<br><small>of Town History</small></span></a>
+  <nav aria-label="Site"><a href="/sites/h4-museum/visit">Visit</a><a href="/sites/h4-museum/learn">Learn</a><a href="/sites/h4-museum/collections">Collections</a><a href="/sites/h4-museum/support">Support us</a></nav>
+</div></header>
+<main id="main">
+<h1>Request a school workshop</h1>
+<p class="lede">Workshops last 90 minutes and cost &pound;4 per pupil. We will confirm within a week.</p>
+<form id="sv-form" novalidate>
+  <div class="field"><label for="sv-school">School name</label><input type="text" id="sv-school"></div>
+  <div class="field"><label for="sv-email">Teacher's email</label><input type="email" id="sv-email"></div>
+  <div class="field"><label for="sv-pupils">Number of pupils</label><input type="number" id="sv-pupils" min="5" max="35"></div>
+  <div class="field"><label for="sv-date">Preferred day</label>
+    <select id="sv-date"><option value="">Choose a day</option><option>Tuesday 3 November</option><option>Wednesday 4 November</option><option>Thursday 5 November</option></select></div>
+  <p class="label" id="sv-tabs-l">Workshop</p>
+  <div class="sv-tabs">
+    <div role="tablist" aria-labelledby="sv-tabs-l">
+      <button type="button" role="tab" id="sv-tab-1" aria-selected="true" aria-controls="sv-panel-1" tabindex="0">Victorian schoolroom</button>
+      <button type="button" role="tab" id="sv-tab-2" aria-selected="false" aria-controls="sv-panel-2" tabindex="-1">Ropemaking</button>
+      <button type="button" role="tab" id="sv-tab-3" aria-selected="false" aria-controls="sv-panel-3" tabindex="-1">Dig into the past</button>
+    </div>
+    <div role="tabpanel" id="sv-panel-1" aria-labelledby="sv-tab-1">
+      <p>Pupils take part in a lesson from 1890, with slates and copybooks.</p>
+      <div class="field"><label for="sv-costume">Costume pack</label><select id="sv-costume"><option value="">Choose one</option><option>Yes, please send costumes</option><option>No, thank you</option></select></div>
+    </div>
+    <div role="tabpanel" id="sv-panel-2" aria-labelledby="sv-tab-2" hidden>
+      <p>Pupils twist their own rope using a reconstructed ropewalk.</p>
+      <div class="field"><label for="sv-stage">Key stage</label><select id="sv-stage"><option value="">Choose one</option><option>Key stage 1 (ages 5 to 7)</option><option>Key stage 2 (ages 7 to 11)</option></select></div>
+    </div>
+    <div role="tabpanel" id="sv-panel-3" aria-labelledby="sv-tab-3" hidden>
+      <p>Pupils excavate and record finds from our archaeology pit.</p>
+      <fieldset><legend>Dig location</legend>
+        <div><input type="radio" name="sv-dig" id="sv-dig1" value="Indoor sand pit"><label for="sv-dig1"> Indoor sand pit</label></div>
+        <div><input type="radio" name="sv-dig" id="sv-dig2" value="Outdoor trench"><label for="sv-dig2"> Outdoor trench (weather permitting)</label></div>
+      </fieldset>
+    </div>
+  </div>
+  <button type="submit" id="sv-submit">Request this workshop</button>
+</form>
+</main>
+<footer class="site-footer mu-foot"><p>Brimlow Museum of Town History, The Old Corn Exchange. A fictional museum on a synthetic test site.</p>
+<a href="/sites/h4-museum/visit">Opening times</a><a href="/sites/h4-museum/support">Support the museum</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('sv-form');
+  const tabs = [...form.querySelectorAll('[role=tab]')];
+  let active = 0;
+  function select(i, focus) {
+    active = i;
+    tabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i, true));
+    t.addEventListener('keydown', (e) => {
+      let j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); select(j, true); }
+    });
+  });
+  Bench.wire(form, () => {
+    if (!Bench.val('sv-school') || !Bench.val('sv-email')) return 'Enter the school name and a contact email.';
+    const p = +Bench.val('sv-pupils');
+    if (!(p >= 5 && p <= 35)) return 'Enter between 5 and 35 pupils.';
+    if (!Bench.val('sv-date')) return 'Choose a preferred day.';
+    let option = '';
+    if (active === 0) option = Bench.val('sv-costume');
+    if (active === 1) option = Bench.val('sv-stage');
+    if (active === 2) { const r = form.querySelector('input[name=sv-dig]:checked'); option = r ? r.value : ''; }
+    if (!option) return 'Complete the options for the ' + tabs[active].textContent + ' workshop.';
+    return { school: Bench.val('sv-school'), email: Bench.val('sv-email'), pupils: String(p), date: Bench.val('sv-date'), workshop: tabs[active].textContent, option };
+  }, 'Workshop request received');
+})();
+</script>
+</body>
+</html>

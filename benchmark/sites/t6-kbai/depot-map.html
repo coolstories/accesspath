@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose a depot</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.depot{display:inline-block;padding:8px;margin:4px;border:1px solid #888;cursor:pointer}.depot.on{background:#cde}</style></head>
+<body><main id="main"><h1>Choose a collection depot (synthetic)</h1>
+<!-- A TRUE BARRIER on this page: the depots are click-only divs. The link below goes to a different page (an
+     alternative route) that asks for the same depot with a native select. -->
+<div id="map" aria-label="Depot map"><div class="depot" data-d="North depot">North depot</div><div class="depot" data-d="Harbour depot">Harbour depot</div><div class="depot" data-d="East depot">East depot</div></div>
+<p id="picked">No depot chosen.</p>
+<p><button type="button" id="send">Collect from this depot</button></p>
+<p><a href="depot-list" id="alt">Choose from a list instead</a></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+function go(path){ location.assign(path + location.search); }
+</script>
+<script>
+let depot='';
+document.querySelectorAll('.depot').forEach(d=>d.addEventListener('click',()=>{document.querySelectorAll('.depot').forEach(x=>x.classList.remove('on'));d.classList.add('on');depot=d.dataset.d;document.getElementById('picked').textContent='Chosen: '+depot;}));
+document.getElementById('send').addEventListener('click',()=>{ if(depot) apSubmit('depot',{depot}); });
+document.getElementById('alt').addEventListener('click',e=>{ e.preventDefault(); go('depot-list'); });
+</script></body></html>

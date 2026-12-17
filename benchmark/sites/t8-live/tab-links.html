@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rainfall (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<style>
+  .tabs { list-style: none; display: flex; gap: .5rem; padding: 0; }
+  .tabs li { padding: .4rem 1rem; border: 1px solid #999; cursor: pointer; text-transform: uppercase; }
+  .tabs li[aria-selected=true] { background: #dde; }
+  [role=tabpanel][hidden] { display: none; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Riverside Weather</span></header>
+<main>
+  <h1>Monthly rainfall</h1>
+  <!-- The role=tab is the list item (not focusable); the link inside it, with its own id, takes focus and switches the
+       panel on Enter as well as on click. A keyboard user reaches the tab through its link. -->
+  <ul class="tabs" role="tablist">
+    <li role="tab" aria-selected="true"><a id="tab-graph" tabindex="0" aria-controls="panel-graph">Graph</a></li>
+    <li role="tab" aria-selected="false"><a id="tab-table" tabindex="0" aria-controls="panel-table">Table</a></li>
+  </ul>
+  <div role="tabpanel" id="panel-graph"><p>[A bar chart of rainfall by month.]</p></div>
+  <div role="tabpanel" id="panel-table" hidden>
+    <table><tr><th>Month</th><th>Rainfall (mm)</th></tr><tr><td>March</td><td>61</td></tr><tr><td>April</td><td>74</td></tr></table>
+  </div>
+</main>
+<script>
+  const show = (id) => {
+    document.querySelectorAll('[role=tab]').forEach((t) => t.setAttribute('aria-selected', String(t.querySelector('a').getAttribute('aria-controls') === id)));
+    document.querySelectorAll('[role=tabpanel]').forEach((p) => { p.hidden = p.id !== id; });
+  };
+  document.querySelectorAll('[role=tab]').forEach((t) => {
+    const a = t.querySelector('a');
+    t.addEventListener('click', () => show(a.getAttribute('aria-controls')));
+    a.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(a.getAttribute('aria-controls')); } });
+  });
+</script>
+</body>
+</html>

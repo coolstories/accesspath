@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap plots | Furrowbank Allotment Society</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f0e6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #2f4a1d; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #e9f1df; }
+main { border: 1px solid #c8bfa4; border-radius: 6px; }
+h1 { color: #2f4a1d; font-weight: 600; }
+button, .btn { background: #4d6b2c; border-color: #4d6b2c; border-radius: 16px; }
+.sites-menu { position: relative; display: inline-block; color: #e9f1df; cursor: default; margin-left: 6px; }
+.sites-menu .sites-list { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #6b7f4a; padding: 6px 0; min-width: 210px; z-index: 40; }
+.sites-menu:hover .sites-list { display: block; }
+.site-header .sites-list a { display: block; color: #2f4a1d; padding: 6px 12px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.cards a { display: block; border: 1px solid #b6c29a; border-radius: 6px; padding: 12px; text-decoration: none; color: #2f4a1d; background: #fbfaf4; }
+.cards a span { display: block; color: #5b5f4b; font-size: 13px; }
+
+
+.swap-area { display: flex; gap: 16px; align-items: flex-start; }
+.token { width: 80px; padding: 6px; background: #b5652b; color: #fff; text-align: center; border-radius: 4px; cursor: grab; touch-action: none; user-select: none; }
+.token.dragging { position: fixed; pointer-events: none; opacity: .85; z-index: 60; }
+.plan { display: grid; grid-template-columns: repeat(6, 52px); gap: 4px; }
+.tile { height: 46px; border: 1px solid #9c9c88; background: #e6e3d6; color: #6e6e5c; text-align: center; font-size: 13px; padding-top: 4px; user-select: none; }
+.tile small { display: block; font-size: 10px; }
+.tile.vacant { background: #eef6e2; border: 2px dashed #4d6b2c; color: #2f4a1d; }
+.tile.chosen { background: #4d6b2c; color: #fff; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-allotments/home">Furrowbank Allotment Society</a><nav aria-label="Main"><a href="/sites/h6-allotments/apply">Apply for a plot</a> <a href="/sites/h6-allotments/members">Members' area</a> <a href="/sites/h6-allotments/shop-order">Society shop</a><span class="sites-menu">Our sites &#9662;<span class="sites-list"><a href="/sites/h6-allotments/site-map">Site maps and gate codes</a></span></span></nav></header>
+<main id="main">
+
+<h1>Swap to a vacant plot</h1>
+<p class="lede">Moving plots keeps your membership and your place on the water rota.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="scurrent">Your current plot number</label><input id="scurrent" type="text" inputmode="numeric"></div>
+  <div class="field"><span class="label">Drag your marker onto the plot you would like</span>
+    <div class="swap-area"><div class="token" id="token" tabindex="0" role="button" aria-roledescription="draggable">Your plot</div>
+      <div class="plan" id="plan"><div class="tile" data-plot="1">1</div><div class="tile" data-plot="2">2</div><div class="tile" data-plot="3">3</div><div class="tile" data-plot="4">4</div><div class="tile" data-plot="5">5</div><div class="tile" data-plot="6">6</div><div class="tile vacant" data-plot="7">7<small>vacant</small></div><div class="tile" data-plot="8">8</div><div class="tile" data-plot="9">9</div><div class="tile" data-plot="10">10</div><div class="tile" data-plot="11">11</div><div class="tile vacant" data-plot="12">12<small>vacant</small></div><div class="tile" data-plot="13">13</div><div class="tile" data-plot="14">14</div><div class="tile" data-plot="15">15</div><div class="tile" data-plot="16">16</div><div class="tile" data-plot="17">17</div><div class="tile" data-plot="18">18</div><div class="tile vacant" data-plot="19">19<small>vacant</small></div><div class="tile" data-plot="20">20</div><div class="tile" data-plot="21">21</div><div class="tile vacant" data-plot="22">22<small>vacant</small></div><div class="tile" data-plot="23">23</div><div class="tile" data-plot="24">24</div></div></div>
+    <p class="hint" id="swap-out">Furrowbank Road, North field. Vacant plots are dashed.</p></div>
+  <div class="field"><label for="sreason">Reason</label><select id="sreason"><option value="">Choose</option><option>Closer to the water trough</option><option>Less shade</option><option>Smaller plot</option><option>Larger plot</option><option>Other</option></select></div>
+  <button type="submit" id="swsubmit">Request the swap</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-allotments/waitlist-check">Waiting list position</a> <a href="/sites/h6-allotments/members">Members' area</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+let target = '12', dropped = false, dragging = false;
+const token = document.getElementById('token');
+function follow(e) { token.style.left = (e.clientX - 40) + 'px'; token.style.top = (e.clientY - 15) + 'px'; }
+token.addEventListener('pointerdown', e => { e.preventDefault(); dragging = true; token.classList.add('dragging'); follow(e); });
+document.addEventListener('pointermove', e => { if (dragging) follow(e); });
+document.addEventListener('pointerup', e => {
+  if (!dragging) return; dragging = false; token.classList.remove('dragging'); token.style.left = token.style.top = '';
+  const el = document.elementFromPoint(e.clientX, e.clientY), tile = el && el.closest('.tile.vacant');
+  if (!tile) return;
+  target = tile.dataset.plot; dropped = true;
+  document.querySelectorAll('.tile').forEach(t => t.classList.toggle('chosen', t === tile));
+  document.getElementById('swap-out').textContent = 'Swap to plot ' + target + '.';
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('scurrent')) return 'Enter your current plot number.';
+  if (!dropped) return 'Drag your marker onto the vacant plot you would like.';
+  if (!Bench.val('sreason')) return 'Choose a reason.';
+  return { current_plot: Bench.val('scurrent'), target_plot: target, reason: Bench.val('sreason') };
+}, 'Swap requested');
+
+</script>
+</body>
+</html>

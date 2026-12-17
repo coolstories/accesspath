@@ -1,0 +1,14 @@
+HTTP/2 200 
+server: Apache
+x-content-type-options: nosniff
+referrer-policy: no-referrer
+content-security-policy: default-src 'self'           *.weather.gov *.noaa.gov           code.jquery.com           cdn.gov.cfigroup.com           s.go-mpulse.net           *.digitalgov.gov           *.google-analytics.com           www.googletagmanager.com           *.arcgis.com *.arcgisonline.com            *.google.com           *.youtube.com *.youtube-nocookie.com           *.twitter.com *.x.com           *.facebook.com           data: * mediastream: * blob: * about: * 'unsafe-eval' 'unsafe-inline'    
+x-content-security-policy: default-src 'self' 'unsafe-inline' 'unsafe-eval' *
+x-xss-protection: 1; mode=block
+access-control-allow-origin: *
+content-type: text/html; charset=UTF-8
+cache-control: max-age=124
+expires: Fri, 11 Dec 2026 11:16:40 GMT
+date: Fri, 11 Dec 2026 11:14:36 GMT
+strict-transport-security: max-age=31536000 ; includeSubDomains ; preload
+

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a bulky waste collection | Fernbrook Valley Waste &amp; Recycling</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eef3ee; }
+.site-header { background: #1e4a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
+.site-header nav a { color: #e3f1e6; }
+main { border-top: 4px solid #4f9a3a; }
+button, .btn { background: #1e4a2c; border-color: #1e4a2c; }
+button.secondary { background: #fff; color: #1e4a2c; }
+.linklist { list-style: none; padding: 0; }
+.linklist li { padding: 8px 0; border-bottom: 1px solid #dfe6df; }
+.linklist a { font-weight: 600; color: #1e4a2c; }
+
+.steps { display: flex; gap: 18px; list-style: none; padding: 0; color: #666; }
+.steps li.current { color: #1e4a2c; font-weight: 700; border-bottom: 3px solid #4f9a3a; }
+.items { border-collapse: collapse; margin-bottom: 10px; }
+.items td, .items th { padding: 4px 14px 4px 0; text-align: left; }
+.items input[type=number] { min-width: 0; width: 60px; }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid #4f9a3a; border-radius: 16px; padding: 6px 14px; cursor: pointer; background: #fff; user-select: none; }
+.chip.on { background: #1e4a2c; color: #fff; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-recycling/home">Fernbrook Valley Waste &amp; Recycling</a><nav aria-label="Main"><a href="/sites/h4-recycling/bins">Bins &amp; collections</a><a href="/sites/h4-recycling/bulky">Bulky waste</a><a href="/sites/h4-recycling/centres">Recycling centres</a><a href="/sites/h4-recycling/report">Report a problem</a></nav></header>
+<main id="main">
+
+<h1>Book a bulky waste collection</h1>
+<ol class="steps" aria-label="Progress"><li data-step="items">Items</li><li data-step="date">Collection date</li><li data-step="review">Review</li></ol>
+<form id="f" novalidate>
+  <section data-view="items">
+    <h2 tabindex="-1">What do you need collected?</h2>
+    <p class="hint">Up to six items per collection. Prices are per item.</p>
+    <table class="items"><thead><tr><th>Item</th><th>How many</th><th>Price</th></tr></thead><tbody><tr><td><input type="checkbox" id="bk-sofa" data-item="Sofa or armchair"> <label for="bk-sofa">Sofa or armchair</label></td><td><label class="sr-only" for="bk-sofa-n">Sofa or armchair quantity</label><input type="number" id="bk-sofa-n" min="1" max="3" value="1"></td><td>18.00</td></tr><tr><td><input type="checkbox" id="bk-mattress" data-item="Mattress"> <label for="bk-mattress">Mattress</label></td><td><label class="sr-only" for="bk-mattress-n">Mattress quantity</label><input type="number" id="bk-mattress-n" min="1" max="3" value="1"></td><td>12.00</td></tr><tr><td><input type="checkbox" id="bk-fridge" data-item="Fridge or freezer"> <label for="bk-fridge">Fridge or freezer</label></td><td><label class="sr-only" for="bk-fridge-n">Fridge or freezer quantity</label><input type="number" id="bk-fridge-n" min="1" max="3" value="1"></td><td>22.00</td></tr><tr><td><input type="checkbox" id="bk-washer" data-item="Washing machine"> <label for="bk-washer">Washing machine</label></td><td><label class="sr-only" for="bk-washer-n">Washing machine quantity</label><input type="number" id="bk-washer-n" min="1" max="3" value="1"></td><td>15.00</td></tr><tr><td><input type="checkbox" id="bk-bed" data-item="Bed frame"> <label for="bk-bed">Bed frame</label></td><td><label class="sr-only" for="bk-bed-n">Bed frame quantity</label><input type="number" id="bk-bed-n" min="1" max="3" value="1"></td><td>14.00</td></tr></tbody></table>
+    <p class="error" id="bk-items-err" hidden>Choose at least one item.</p>
+    <button type="button" data-next="date">Continue to dates</button>
+  </section>
+  <section data-view="date" hidden>
+    <h2 tabindex="-1">Choose a collection date</h2>
+    <p class="hint">Collections start from 7:00. Leave items at the kerb the night before.</p>
+    <ul class="chips" id="bk-dates"><li class="chip" data-date="2027-01-12">Tue 12 January</li><li class="chip" data-date="2027-01-14">Thu 14 January</li><li class="chip" data-date="2027-01-19">Tue 19 January</li><li class="chip" data-date="2027-01-21">Thu 21 January</li><li class="chip" data-date="2027-01-26">Tue 26 January</li></ul>
+    <input type="hidden" id="bk-date">
+    <p class="error" id="bk-date-err" hidden>Choose a collection date to continue.</p>
+    <button type="button" class="secondary" data-next="items">Back</button>
+    <button type="button" data-next="review">Continue to review</button>
+  </section>
+  <section data-view="review" hidden>
+    <h2 tabindex="-1">Check your booking</h2>
+    <dl id="bk-summary"></dl>
+    <div class="field"><label for="bk-notes">Where will the items be left? (optional)</label><textarea id="bk-notes"></textarea></div>
+    <button type="button" class="secondary" data-next="date">Back</button>
+    <button type="submit">Confirm booking</button>
+  </section>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-recycling/a-z">A to Z of services</a> Fernbrook Valley Waste Partnership. Collections Monday to Friday, 6:30 to 16:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+function chosenItems() {
+  return Array.prototype.slice.call(document.querySelectorAll('[data-item]')).filter(function (c) { return c.checked; })
+    .map(function (c) { return c.getAttribute('data-item') + ' x' + (document.getElementById(c.id + '-n').value || '1'); });
+}
+function show(step, quiet) {
+  if (step === 'date' && !chosenItems().length) step = 'items';
+  if (step === 'review' && !Bench.val('bk-date')) step = chosenItems().length ? 'date' : 'items';
+  document.querySelectorAll('[data-view]').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== step; });
+  document.querySelectorAll('.steps li').forEach(function (li) { li.classList.toggle('current', li.getAttribute('data-step') === step); });
+  if (step === 'review') {
+    var d = document.querySelector('.chip.on');
+    document.getElementById('bk-summary').innerHTML = '<dt>Items</dt><dd>' + chosenItems().join(', ') + '</dd><dt>Date</dt><dd>' + (d ? d.textContent : '') + '</dd>';
+  }
+  var h = document.querySelector('[data-view="' + step + '"] h2');
+  if (h && !quiet) h.focus();
+}
+function route(quiet) { show((location.hash || '#/items').replace('#/', ''), quiet === true); }
+window.addEventListener('hashchange', function () { route(false); });
+document.querySelectorAll('[data-next]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var to = b.getAttribute('data-next');
+    if (to === 'date' && !chosenItems().length) { document.getElementById('bk-items-err').hidden = false; return; }
+    if (to === 'review' && !Bench.val('bk-date')) { document.getElementById('bk-date-err').hidden = false; return; }
+    location.hash = '#/' + to;
+  });
+});
+document.getElementById('bk-dates').addEventListener('pointerdown', function (e) {
+  var c = e.target.closest('.chip');
+  if (!c) return;
+  document.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', x === c); });
+  document.getElementById('bk-date').value = c.getAttribute('data-date');
+  document.getElementById('bk-date-err').hidden = true;
+});
+if (location.hash && location.hash !== '#/items') history.replaceState(null, '', location.pathname + location.search);
+route(true);
+Bench.wire(document.getElementById('f'), function () {
+  if (!chosenItems().length) return 'Choose at least one item.';
+  if (!Bench.val('bk-date')) return 'Choose a collection date.';
+  return { items: chosenItems().join('; '), date: Bench.val('bk-date'), notes: Bench.val('bk-notes') };
+}, 'Bulky waste collection booked');
+
+</script>
+</body>
+</html>

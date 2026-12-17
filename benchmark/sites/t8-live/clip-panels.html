@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Allotment guide (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<style>
+  /* Panels laid out but clipped shut: their text is in innerText while a person sees nothing. */
+  .panel { max-height: 0; overflow: hidden; transition: max-height .2s ease; }
+  .panel.open { max-height: 600px; }
+  .head { cursor: pointer; padding: .4rem; border: 1px solid #ccc; margin-top: .4rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  #search-box { display: none; margin: .4rem 0; }
+  #search-box.open { display: block; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Riverside Allotments</span>
+  <!-- A search toggle that shows a field: the field is what is shown, there is no new text. -->
+  <button type="button" id="search-toggle" aria-expanded="false">Open search</button>
+  <form id="search-box" action="/sites/t8-live/widget-only" method="get" role="search">
+    <input type="search" name="q" aria-label="Search the allotment guide">
+  </form>
+</header>
+<main>
+  <h1>Allotment guide</h1>
+  <p class="sr-only">Screen reader note: the guide has three sections</p>
+  <!-- Headers: div role=button with tabindex 0 and an Enter/Space handler (keyboard users can open them). -->
+  <div class="head" role="button" tabindex="0" id="h1">Watering times</div>
+  <div class="panel" id="p1"><p>Water early in the morning before the sun is high</p></div>
+  <div class="head" role="button" tabindex="0" id="h2">Shared tools</div>
+  <div class="panel" id="p2"><p>Borrow wheelbarrows from the shed by the north gate</p></div>
+</main>
+<script>
+  document.querySelectorAll('.head').forEach((h) => {
+    const toggle = () => { const p = h.nextElementSibling; p.classList.toggle('open'); };
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+  const t = document.getElementById('search-toggle');
+  t.addEventListener('click', () => {
+    const box = document.getElementById('search-box');
+    box.classList.toggle('open');
+    t.setAttribute('aria-expanded', box.classList.contains('open') ? 'true' : 'false');
+  });
+</script>
+</body>
+</html>

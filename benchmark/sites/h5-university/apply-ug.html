@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undergraduate application | Corrin Fells University</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f1ee; }
+.u-top { background: #3b1f2b; color: #fff; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.u-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; padding: 12px 0; }
+.u-brand small { font-weight: 400; color: #e9c46a; border-left: 1px solid #8a6a76; padding-left: 10px; }
+.u-nav { display: flex; align-items: center; gap: 4px; }
+.u-nav > a, .mega-trigger { color: #fbeff3; text-decoration: none; padding: 18px 10px; display: inline-block; }
+.u-nav > a:hover, .mega:hover .mega-trigger { background: #552f3f; }
+.mega { position: relative; }
+.mega-trigger { cursor: default; }
+.mega-panel { display: none; position: absolute; right: 0; top: 100%; background: #fff; min-width: 220px; border: 1px solid #c9bcc1; box-shadow: 0 6px 18px rgba(0,0,0,.18); z-index: 40; }
+.mega:hover .mega-panel { display: block; }
+.mega-panel a { display: block; padding: 10px 14px; color: #3b1f2b; text-decoration: none; }
+.mega-panel a:hover { background: #f5e9ee; }
+main { border-top: 4px solid #e9c46a; }
+h1 { font-family: Georgia, "Times New Roman", serif; color: #3b1f2b; font-size: 26px; }
+.u-btn, main button[type=submit] { background: #3b1f2b; border-color: #3b1f2b; border-radius: 20px; padding: 9px 22px; }
+.u-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5a4a50; }
+.u-foot a { color: #3b1f2b; margin-right: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0; }
+.tiles a { display: block; border: 1px solid #c9bcc1; padding: 12px 14px; color: #3b1f2b; text-decoration: none; background: #fbf8f9; }
+.tiles a strong { display: block; font-size: 16px; }
+.tiles a:hover { border-color: #3b1f2b; }
+
+.steps { display: flex; gap: 18px; list-style: none; padding: 0; color: #7a6a70; }
+.steps li[aria-current] { color: #3b1f2b; font-weight: 700; border-bottom: 3px solid #e9c46a; }
+.seg label { display: inline-block; margin-right: 16px; }
+.addr { list-style: none; margin: 2px 0 0; padding: 0; border: 1px solid #8a7a80; background: #fff; width: 340px; }
+.addr li { padding: 7px 10px; cursor: pointer; } .addr li:hover { background: #f5e9ee; }
+#usum dt { font-weight: 700; } #usum dd { margin: 0 0 8px; }
+
+</style>
+</head>
+<body>
+<header class="u-top">
+  <div class="u-brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 L28 9 L15 16 L2 9 Z" fill="#e9c46a"/><path d="M7 12 v8 c4 4 12 4 16 0 v-8" fill="none" stroke="#e9c46a" stroke-width="2"/></svg>
+    <span>Corrin Fells University</span><small>Admissions</small></div>
+  <nav class="u-nav" aria-label="Main">
+    <a href="/sites/h5-university/home">Home</a><a href="/sites/h5-university/courses">Courses</a><a href="/sites/h5-university/visit">Visit us</a><a href="/sites/h5-university/apply">Apply</a><a href="/sites/h5-university/funding">Fees &amp; funding</a>
+    <div class="mega"><span class="mega-trigger">Student life &#9662;</span>
+      <div class="mega-panel"><a href="/sites/h5-university/halls-gallery">Halls photo tour</a><a href="/sites/h5-university/accommodation">Rank your halls</a></div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<h1>Undergraduate application, 2027 entry</h1>
+<form id="f" novalidate>
+  <ol class="steps" aria-label="Application progress"><li data-s="details">Your details</li><li data-s="address">Address</li><li data-s="review">Check and send</li></ol>
+  <section id="s-details" data-step="details">
+    <h2>Your details</h2>
+    <div class="row"><div class="field"><label for="ufirst">First name</label><input type="text" id="ufirst"></div><div class="field"><label for="ulast">Last name</label><input type="text" id="ulast"></div></div>
+    <div class="field"><label for="uemail">Email</label><input type="email" id="uemail"></div>
+    <div class="field"><label for="ucourse">Course</label><select id="ucourse"><option value="">Select a course</option><option>Marine Ecology BSc</option><option>Modern History BA</option><option>Computer Science BSc</option><option>Nursing (Adult) BSc</option></select></div>
+    <fieldset class="seg"><legend>Year of entry</legend><label><input type="radio" name="uyear" value="2027"> September 2027</label><label><input type="radio" name="uyear" value="2028"> September 2028 (deferred entry)</label></fieldset>
+    <button type="button" id="to-address">Continue to address</button>
+  </section>
+  <section id="s-address" data-step="address" hidden>
+    <h2 tabindex="-1">Home address</h2>
+    <div class="field relative"><label for="upost">Postcode</label><input type="text" id="upost" autocomplete="off">
+      <ul id="uresults" class="addr" hidden></ul>
+      <p class="hint">Type your postcode and pick your address.</p>
+      <p id="upost-msg" class="error" aria-live="polite"></p></div>
+    <p id="uaddr"></p>
+    <button type="button" id="to-review">Continue to check your answers</button>
+  </section>
+  <section id="s-review" data-step="review" hidden>
+    <h2 tabindex="-1">Check your answers</h2>
+    <dl id="usum"></dl>
+    <button type="submit">Send my application</button>
+  </section>
+</form>
+</main>
+<footer class="u-foot"><a href="/sites/h5-university/prospectus">Order a prospectus</a><a href="/sites/h5-university/accommodation">Accommodation</a><a href="/sites/h5-university/privacy">Privacy notice</a>
+<p>Corrin Fells University is a fictional institution on a synthetic test site.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+const form = document.getElementById('f');
+const post = document.getElementById('upost'); const results = document.getElementById('uresults'); const msg = document.getElementById('upost-msg');
+const state = { address: '' }; let timer = null;
+function year() { const r = document.querySelector('input[name=uyear]:checked'); return r ? r.value : ''; }
+function detailsOk() { return Bench.val('ufirst') && Bench.val('ulast') && Bench.val('uemail') && Bench.val('ucourse') && year(); }
+function show(step) {
+  form.querySelectorAll('section[data-step]').forEach(function (s) { s.hidden = s.dataset.step !== step; });
+  form.querySelectorAll('.steps li').forEach(function (li) { if (li.dataset.s === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  if (step !== 'details') { const h = document.querySelector('#s-' + step + ' h2'); if (h) h.focus(); }
+}
+function route() {
+  const step = (location.hash || '#details').slice(1);
+  if (step === 'address' && !detailsOk()) { location.hash = '#details'; return; }
+  if (step === 'review') {
+    if (!state.address) { location.hash = '#address'; return; }
+    const rows = [['Name', Bench.val('ufirst') + ' ' + Bench.val('ulast')], ['Email', Bench.val('uemail')], ['Course', Bench.val('ucourse')], ['Entry', year()], ['Address', state.address]];
+    document.getElementById('usum').innerHTML = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd></dd>'; }).join('');
+    document.querySelectorAll('#usum dd').forEach(function (dd, i) { dd.textContent = rows[i][1]; });
+  }
+  show(['details', 'address', 'review'].includes(step) ? step : 'details');
+}
+window.addEventListener('hashchange', route);
+history.replaceState(null, '', '#details'); route();
+document.getElementById('to-address').addEventListener('click', function () {
+  if (!detailsOk()) { Bench.showError(form, 'Please complete your details, choose a course and a year of entry.'); return; }
+  const e = form.querySelector('.form-error'); if (e) e.textContent = '';
+  location.hash = '#address';
+});
+post.addEventListener('input', function () {
+  clearTimeout(timer); state.address = ''; document.getElementById('uaddr').textContent = '';
+  const pc = post.value.trim().toUpperCase();
+  if (pc.replace(/\s/g, '').length < 5) { results.hidden = true; return; }
+  timer = setTimeout(function () {
+    const list = ['1 Quarry Lane', '2 Quarry Lane', 'Flat 3, Mill House, Quarry Lane'];
+    results.innerHTML = list.map(function (a) { return '<li data-addr="' + a + ', ' + pc + '">' + a + ', ' + pc + '</li>'; }).join('');
+    results.hidden = false;
+  }, 250);
+});
+results.addEventListener('mousedown', function (e) { e.preventDefault(); });
+results.addEventListener('click', function (e) {
+  const li = e.target.closest('li'); if (!li) return;
+  state.address = li.dataset.addr; results.hidden = true; msg.textContent = '';
+  document.getElementById('uaddr').textContent = 'Address: ' + state.address;
+});
+post.addEventListener('blur', function () {
+  if (!results.hidden && !state.address) { msg.textContent = 'Select your address from the list to continue.'; setTimeout(function () { post.focus(); }, 0); }
+});
+document.getElementById('to-review').addEventListener('click', function () {
+  if (!state.address) { msg.textContent = 'Select your address from the list to continue.'; return; }
+  location.hash = '#review';
+});
+Bench.wire(form, function () {
+  if (location.hash !== '#review' || !state.address || !detailsOk()) return 'Please complete every step first.';
+  return { first: Bench.val('ufirst'), last: Bench.val('ulast'), email: Bench.val('uemail'), course: Bench.val('ucourse'), entry_year: year(), address: state.address };
+}, 'Application submitted');
+})();
+</script>
+</body>
+</html>

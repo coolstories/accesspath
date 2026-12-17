@@ -1,0 +1,70 @@
+audit started 2026-12-11T07:28:46.409104+00:00
+
+== Full Tab cycle from fresh load ==
+Tab x1: a "Back to Demos"
+Tab x2: a "Learn more at PaulJAdam.com"
+Tab x3: select#select "Choose a State Alabama Alaska Arizona Arkansas Cal"
+Tab x4: button#custom-select[role=combobox] "Choose a State"
+Tab x5: a "Combobox Design Pattern - WAI-ARIA Authoring Pract"
+Tab x6: body "< Back to Demos | Learn more at PaulJAdam.com > Cu"
+Tab x7: a "Back to Demos"
+Tab x8: a "Learn more at PaulJAdam.com"
+
+== Task 1: native select ==
+MOUSE click select at (90,224); active=select#select "Choose a State Alabama Alaska Arizona Arkansas Cal"; value=Choose a State / Choose a State
+  MOUSE click ~6 rows below select; value=Choose a State / Choose a State; active=body "< Back to Demos | Learn more at PaulJAdam.com > Cu"
+KEYBOARD: Tab x3 -> select#select "Choose a State Alabama Alaska Arizona Arkansas Cal"
+  ArrowDown x1 -> value=Choose a State / Choose a State
+  ArrowDown x4 more -> value=Choose a State / Choose a State
+  Enter -> value=Choose a State / Choose a State; active=select#select "Choose a State Alabama Alaska Arizona Arkansas Cal"
+KEYBOARD (type-ahead): Tab x3 -> select#select "Choose a State Alabama Alaska Arizona Arkansas Cal"
+  type 'Cal' -> value=CA / California
+  Tab away -> value=CA / California; active=button#custom-select[role=combobox] "Choose a State"
+KEYBOARD (Space/Alt+Down popup): Tab x3 -> select#select "Choose a State Alabama Alaska Arizona Arkansas Cal"
+  Space, ArrowDown x3, Enter -> value=Choose a State / Choose a State; active=select#select "Choose a State Alabama Alaska Arizona Arkansas Cal"
+
+== Task 2: custom select ==
+initial: {'combobox_text': 'Choose a State', 'expanded': 'false', 'listbox_hidden': True, 'selected': 'opt00 Choose a State', 'activeOption': None}
+MOUSE click combobox (258,225) -> {'combobox_text': '', 'expanded': 'true', 'listbox_hidden': False, 'selected': 'opt00 Choose a State', 'activeOption': 'opt00'}; active=button#opt00[role=option] "Choose a State"
+  California option box: {'x': 190, 'y': 328.84375, 'width': 160, 'height': 22.796875}
+  MOUSE click 'California' (270,340) -> {'combobox_text': 'California', 'expanded': 'false', 'listbox_hidden': True, 'selected': 'opt05 California', 'activeOption': None}; active=button#custom-select[role=combobox] "California"
+KEYBOARD: Tab x4 to combobox, press Enter -> {'combobox_text': 'Choose a State', 'expanded': 'false', 'listbox_hidden': True, 'selected': 'opt00 Choose a State', 'activeOption': None}; active=button#custom-select[role=combobox] "Choose a State"
+KEYBOARD: Tab x4 to combobox, press Space -> {'combobox_text': '', 'expanded': 'true', 'listbox_hidden': False, 'selected': 'opt00 Choose a State', 'activeOption': 'opt00'}; active=button#opt00[role=option] "Choose a State"
+KEYBOARD: Tab x4 to combobox, press ArrowDown -> {'combobox_text': '', 'expanded': 'true', 'listbox_hidden': False, 'selected': 'opt00 Choose a State', 'activeOption': 'opt00'}; active=button#opt00[role=option] "Choose a State"
+KEYBOARD: Tab x4 to combobox, press ArrowUp -> {'combobox_text': '', 'expanded': 'true', 'listbox_hidden': False, 'selected': 'opt00 Choose a State', 'activeOption': 'opt00'}; active=button#opt00[role=option] "Choose a State"
+
+KEYBOARD path A: Tab x4 -> button#custom-select[role=combobox] "Choose a State"
+  ArrowDown (open) -> active=button#opt00[role=option] "Choose a State"
+  ArrowDown x1 -> active=button#opt01[role=option] "Alabama"
+  ArrowDown x2 -> active=button#opt02[role=option] "Alaska"
+  ArrowDown x3 -> active=button#opt03[role=option] "Arizona"
+  ArrowDown x4 -> active=button#opt04[role=option] "Arkansas"
+  ArrowDown x5 -> active=button#opt05[role=option] "California"
+  Enter -> {'combobox_text': 'California', 'expanded': 'false', 'listbox_hidden': True, 'selected': 'opt05 California', 'activeOption': None}; active=button#custom-select[role=combobox] "California"
+
+KEYBOARD path B: Tab x4, Space -> active=button#opt00[role=option] "Choose a State"
+  ArrowDown x3 -> active=button#opt03[role=option] "Arizona"
+  Space -> {'combobox_text': 'Arizona', 'expanded': 'false', 'listbox_hidden': True, 'selected': 'opt03 Arizona', 'activeOption': None}; active=button#custom-select[role=combobox] "Arizona"
+
+KEYBOARD path C: Tab x4, ArrowDown -> active=button#opt00[role=option] "Choose a State"
+  End -> active=button#opt51[role=option] "Wyoming"
+  Home -> active=button#opt00[role=option] "Choose a State"
+  Tab -> active=button#opt00[role=option] "Choose a State" {'combobox_text': '', 'expanded': 'true', 'listbox_hidden': False, 'selected': 'opt00 Choose a State', 'activeOption': 'opt00'}
+  Shift+Tab -> active=button#opt00[role=option] "Choose a State"
+  type 'new y' -> active=button#custom-select[role=combobox] "New York"
+  Escape -> {'combobox_text': 'New York', 'expanded': 'false', 'listbox_hidden': True, 'selected': 'opt33 New York', 'activeOption': None}; active=button#custom-select[role=combobox] "New York"
+
+KEYBOARD path D: Tab x4, type 'Te' on closed combobox -> {'combobox_text': 'Tennessee', 'expanded': 'false', 'listbox_hidden': True, 'selected': 'opt43 Tennessee', 'activeOption': None}; active=button#custom-select[role=combobox] "Tennessee"
+
+KEYBOARD path E: Tab x4, ArrowDown, type 'Ore' -> active=button#opt38[role=option] "Oregon"
+  Enter -> {'combobox_text': 'Oregon', 'expanded': 'false', 'listbox_hidden': True, 'selected': 'opt38 Oregon', 'activeOption': None}; active=button#custom-select[role=combobox] "Oregon"
+
+KEYBOARD path F: Tab x4, ArrowDown (open), ArrowDown x2 -> active=button#opt02[role=option] "Alaska"
+  Escape -> {'combobox_text': 'Choose a State', 'expanded': 'false', 'listbox_hidden': True, 'selected': 'opt00 Choose a State', 'activeOption': None}; active=button#custom-select[role=combobox] "Choose a State"
+  Tab -> active=a "Combobox Design Pattern - WAI-ARIA Authoring Pract"
+
+KEYBOARD path G: Tab x4, ArrowDown, type 'new' -> active=button#opt30[role=option] "New Hampshire" {'combobox_text': '', 'expanded': 'true', 'listbox_hidden': False, 'selected': 'opt00 Choose a State', 'activeOption': 'opt30'}
+  Space -> {'combobox_text': 'New Hampshire', 'expanded': 'false', 'listbox_hidden': True, 'selected': 'opt30 New Hampshire', 'activeOption': None}; active=button#custom-select[role=combobox] "New Hampshire"
+
+Safety log: no POST/PUT/PATCH/DELETE, WebSocket or out-of-scope navigation attempted
+audit finished 2026-12-11T07:29:09.964426+00:00

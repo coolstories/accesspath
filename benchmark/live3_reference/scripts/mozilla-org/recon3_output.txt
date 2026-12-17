@@ -1,0 +1,13 @@
+   loaded: https://www.mozilla.org/en-US/products/vpn/ title='Get Mozilla VPN — Mozilla (US)'
+<a class="m24-c-menu-title" href="/en-US/products/" aria-haspopup="true" aria-controls="m24-c-menu-panel-products" data-testid="m24-navigation-link-products" aria-expanded="false">Products</a>
+<a class="m24-c-menu-title" href="/en-US/about/" aria-haspopup="true" aria-controls="m24-c-menu-panel-about" data-testid="m24-navigation-link-about-us" aria-expanded="false">About us</a>
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+focus: <a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-products href=/en-US/products/> "Products" display=none vis=visible h=0 w=0
+ArrowDown <a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-products href=/en-US/products/> "Products" display=none vis=visible h=0 w=0 https://www.mozilla.org/en-US/
+Space <a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-products href=/en-US/products/> "Products" display=none vis=visible h=0 w=0 https://www.mozilla.org/en-US/
+lang select onchange code? <select id="page-language-select" class="mzp-js-language-switcher-select" name="lang" dir="ltr" data-testid="footer-language-select" data-previous-language="en-US">
+       
+         <option lang="an"  form=<form id="lang_form" class="moz24-c-language-switcher" method="get" action="#"> <a class="mzp-c-language-switcher-link" href="/locales/">All languages</a> <label for="page-language-select">Language</label> <select id="page-language-select" class="mzp-js-language-switcher-select" name="lang" dir="ltr
+
+=== SAFETY LOG (attempted and aborted) ===
+  1x attempted and aborted POST https://gtm.mozilla.org/g/collect?v=2&tid=G-MQ7767QQQW&gtm=45he6c91v877483787za20kzb71075029zd71075029xf3xg4&_p=17969745

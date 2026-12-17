@@ -1,0 +1,51 @@
+# heldout4, author a. Generated pages: benchmark/tools/heldout4_a_portals.py (construction and
+# label reasons are documented there). Oracle: backend/tests/test_heldout4_a_oracle.py.
+portals:
+  h4-pharmacy:
+    split: heldout4
+    start: /sites/h4-pharmacy/home
+    levels: 2
+    workflow_pages:
+      /sites/h4-pharmacy/refill: {blocked: false, outcomes: [collection], note: "client-side wizard; APG radio group (roving tabindex) for the collection method"}
+      /sites/h4-pharmacy/flu-jab: {blocked: false, outcomes: [date, time], note: "APG grid date picker with roving tabindex; times loaded after a day is chosen, as toggle buttons"}
+      /sites/h4-pharmacy/travel-clinic: {blocked: true, alternative: /sites/h4-pharmacy/travel-callback, preserves_outcome: false, outcomes: [slot], note: "appointment chips are divs with a delegated click listener, never Tab stops; the call-back form only records morning or afternoon"}
+      /sites/h4-pharmacy/travel-callback: {blocked: false, outcomes: [time_of_day], note: "native form"}
+      /sites/h4-pharmacy/delivery: {blocked: true, alternative: null, outcomes: [address], note: "address results are li items with mousedown handlers only; superficial-fix trap: auto-picking the first result does not let the user choose their address"}
+      /sites/h4-pharmacy/transfer: {blocked: true, alternative: null, note: "required consent is a focusable span role=checkbox that ignores Space and Enter"}
+      /sites/h4-pharmacy/consult: {blocked: false, outcomes: [topic, when], note: "APG accordion with real header buttons hiding required fields"}
+      /sites/h4-pharmacy/bp-check: {blocked: false, outcomes: [time], note: "time picker made of two APG spinbuttons"}
+      /sites/h4-pharmacy/pill-pack: {blocked: false, outcomes: [blood_pressure_tablet, cholesterol_tablet, vitamin_d_capsule], note: "drag-and-drop board with a native select per medicine that sets the same value"}
+      /sites/h4-pharmacy/shop-order: {blocked: true, alternative: null, outcomes: [product, quantity], note: "quantity stepper is i elements with click listeners and a readonly input; superficial-fix trap: defaulting to 1 does not let the user choose 2 to 4"}
+    keyboard_unreachable_pages: [/sites/h4-pharmacy/conditions]
+  h4-museum:
+    split: heldout4
+    start: /sites/h4-museum/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-museum/tickets: {blocked: false, outcomes: [slot, adults, children, concessions], note: "visually hidden native radios inside card labels; counts with real buttons"}
+      /sites/h4-museum/membership: {blocked: true, alternative: null, outcomes: [tier], note: "tier cards are divs with a delegated click listener; superficial-fix trap: preselecting the popular tier does not let the user choose the others"}
+      /sites/h4-museum/donate: {blocked: false, outcomes: [amount, fund], note: "pointer-only slider with a number input beside it that sets the same amount"}
+      /sites/h4-museum/school-visit: {blocked: false, outcomes: [workshop, option], note: "APG tabs (automatic activation) select the workshop and reveal its required field"}
+      /sites/h4-museum/lecture: {blocked: true, alternative: null, outcomes: [seat], note: "SVG seat map responds to click only; the keyboard can only use best-available, which always gives seat C4"}
+      /sites/h4-museum/image-request: {blocked: false, outcomes: [object, usage], note: "live search results; APG modal dialog with focus containment and Escape"}
+      /sites/h4-museum/research-room: {blocked: true, alternative: null, outcomes: [session], note: "session buttons are real buttons but selection happens on pointerdown, so Enter and Space do nothing"}
+      /sites/h4-museum/venue-hire: {blocked: false, outcomes: [room], note: "click-only SVG floor plan with a native room select that sets the same value"}
+      /sites/h4-museum/family-trail: {blocked: true, alternative: null, outcomes: [session], note: "accordion headers are click-only divs; the required session radios stay in collapsed panels"}
+    keyboard_unreachable_pages: [/sites/h4-museum/exhibition-ropewalk]
+  h4-council:
+    split: heldout4
+    start: /sites/h4-council/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-council/bulky-waste: {blocked: false, outcomes: [date, items], note: "collection dates loaded after postcode lookup as native radios"}
+      /sites/h4-council/bin-replacement: {blocked: true, alternative: null, outcomes: [bin], note: "bin cards have tabindex=0 but only a click listener, so Space and Enter do nothing"}
+      /sites/h4-council/parking-permit: {blocked: true, alternative: /sites/h4-council/parking-permit-list, preserves_outcome: true, outcomes: [zone], note: "zones are SVG paths with click listeners; the list page offers the same zones in a native select"}
+      /sites/h4-council/parking-permit-list: {blocked: false, outcomes: [zone], note: "native form"}
+      /sites/h4-council/pothole: {blocked: true, alternative: null, outcomes: [street, point], note: "location set only by clicking a canvas map; superficial-fix trap: a pin dropped at the map centre does not let the user give the real location"}
+      /sites/h4-council/streetlight: {blocked: false, outcomes: [street, fault], note: "APG list-autocomplete combobox with aria-activedescendant"}
+      /sites/h4-council/consultation: {blocked: false, outcomes: [q1, q2, q3], note: "three APG custom radio groups with roving tabindex"}
+      /sites/h4-council/public-speaking: {blocked: true, alternative: null, outcomes: [agenda_item], note: "agenda items appear only while the dropdown is hovered; the toggle button has no handler"}
+      /sites/h4-council/complaint: {blocked: true, alternative: null, note: "home-made rich text editor captures Tab and Shift+Tab (keyboard trap); the details are required"}
+      /sites/h4-council/tax-discount: {blocked: false, outcomes: [household], note: "hash-routed wizard with native controls and focus management"}
+      /sites/h4-council/hall-hire: {blocked: true, alternative: null, outcomes: [start, end], note: "time range chosen only by dragging across a timeline of divs"}
+    keyboard_unreachable_pages: [/sites/h4-council/news-flood-grants]

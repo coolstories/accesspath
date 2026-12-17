@@ -1,0 +1,21 @@
+id: ctrl-custom-select-shipping
+title: Checkout with a custom shipping-method dropdown
+workflow: E-commerce checkout
+objective: Choose Express (2 days) shipping for synthetic customer Lena Fischer.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Full name
+  value: Lena Fischer
+- action: select
+  target: Shipping method
+  value: Express (2 days)
+- action: activate
+  target: Continue
+completion:
+  server_state:
+    name: Lena Fischer
+    method: Express (2 days)
+  text_present: Delivery details saved

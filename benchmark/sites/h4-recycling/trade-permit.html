@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for a van or trailer permit | Fernbrook Valley Waste &amp; Recycling</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eef3ee; }
+.site-header { background: #1e4a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
+.site-header nav a { color: #e3f1e6; }
+main { border-top: 4px solid #4f9a3a; }
+button, .btn { background: #1e4a2c; border-color: #1e4a2c; }
+button.secondary { background: #fff; color: #1e4a2c; }
+.linklist { list-style: none; padding: 0; }
+.linklist li { padding: 8px 0; border-bottom: 1px solid #dfe6df; }
+.linklist a { font-weight: 600; color: #1e4a2c; }
+.lookup { position: relative; } .addr-results li:hover { background: #e5f1e1; }</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-recycling/home">Fernbrook Valley Waste &amp; Recycling</a><nav aria-label="Main"><a href="/sites/h4-recycling/bins">Bins &amp; collections</a><a href="/sites/h4-recycling/bulky">Bulky waste</a><a href="/sites/h4-recycling/centres">Recycling centres</a><a href="/sites/h4-recycling/report">Report a problem</a></nav></header>
+<main id="main">
+
+<h1>Apply for a van or trailer permit</h1>
+<p class="lede">Permits are free for residents and last 12 months.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="tp-name">Full name</label><input type="text" id="tp-name"></div>
+  <div class="field"><label for="tp-reg">Vehicle registration</label><input type="text" id="tp-reg"></div>
+  <div class="field lookup"><label for="tp-addr">Home address</label>
+    <input type="text" id="tp-addr" autocomplete="off" aria-describedby="tp-addr-hint">
+    <ul class="listbox addr-results" id="tp-results" hidden></ul>
+    <p class="hint" id="tp-addr-hint">Start typing your street name, then choose your address.</p>
+    <input type="hidden" id="tp-addr-id"></div>
+  <fieldset><legend>Vehicle type</legend>
+    <label><input type="radio" name="tp-type" value="Van"> Van</label>
+    <label><input type="radio" name="tp-type" value="Pickup"> Pickup</label>
+    <label><input type="radio" name="tp-type" value="Car with large trailer"> Car with large trailer</label>
+  </fieldset>
+  <button type="submit">Apply for permit</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-recycling/a-z">A to Z of services</a> Fernbrook Valley Waste Partnership. Collections Monday to Friday, 6:30 to 16:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var ADDR = ['2 Millbrook Lane, Fernbrook', '14 Millbrook Lane, Fernbrook', '3 Quarry Road, Ashby Vale', '7 Quarry Road, Ashby Vale',
+            '21 Riverside Walk, Fernbrook', '9 Riverside Walk, Fernbrook', '40 Orchard Close, Lower Fernbrook'];
+var input = document.getElementById('tp-addr');
+var list = document.getElementById('tp-results');
+var hint = document.getElementById('tp-addr-hint');
+var picked = false;
+input.addEventListener('input', function () {
+  picked = false; document.getElementById('tp-addr-id').value = '';
+  var q = input.value.trim().toLowerCase();
+  list.innerHTML = '';
+  if (q.length < 2) { list.hidden = true; return; }
+  ADDR.filter(function (a) { return a.toLowerCase().indexOf(q) >= 0; }).forEach(function (a) {
+    var li = document.createElement('li'); li.textContent = a;
+    li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    li.addEventListener('click', function () {
+      input.value = a; picked = true; document.getElementById('tp-addr-id').value = a; list.hidden = true;
+      hint.textContent = 'Address selected.';
+    });
+    list.appendChild(li);
+  });
+  list.hidden = !list.children.length;
+});
+input.addEventListener('blur', function () {
+  if (!list.hidden && !picked) {
+    hint.textContent = 'Choose your address from the list before continuing.';
+    setTimeout(function () { input.focus(); }, 0);
+  }
+});
+Bench.wire(document.getElementById('f'), function () {
+  var t = document.querySelector('input[name=tp-type]:checked');
+  if (!Bench.val('tp-name')) return 'Enter your name.';
+  if (!Bench.val('tp-reg')) return 'Enter the vehicle registration.';
+  if (!Bench.val('tp-addr-id')) return 'Choose your address from the list.';
+  if (!t) return 'Choose the vehicle type.';
+  return { name: Bench.val('tp-name'), registration: Bench.val('tp-reg'), address: Bench.val('tp-addr-id'), vehicle: t.value };
+}, 'Permit application received');
+
+</script>
+</body>
+</html>

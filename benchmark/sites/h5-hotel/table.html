@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quay Room | Saltmarsh & Linden Hotels</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f4f1ea; font-family: "Helvetica Neue", Arial, sans-serif; }
+.h-top { background: #0f3b3a; padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+.h-brand { color: #f4f1ea; font-family: Georgia, serif; font-size: 21px; letter-spacing: .04em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.h-top nav a { color: #e9dfc8; text-decoration: none; margin-left: 20px; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
+.h-top nav a:hover { color: #fff; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1 { font-family: Georgia, serif; font-weight: 400; font-size: 28px; color: #0f3b3a; }
+h2 { font-family: Georgia, serif; font-weight: 400; color: #0f3b3a; }
+main button, main .btn { background: #b08d57; border-color: #b08d57; color: #fff; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; padding: 10px 18px; border-radius: 0; }
+main button.secondary { background: #fff; color: #0f3b3a; border-color: #0f3b3a; }
+main button[disabled] { opacity: .45; cursor: not-allowed; }
+.h-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5d5a52; display: flex; gap: 16px; }
+.h-foot a { color: #0f3b3a; }
+.links { list-style: none; padding: 0; }
+.links li { margin: 8px 0; }
+.links a { color: #0f3b3a; font-size: 16px; }
+
+.tlb { list-style: none; margin: 0; padding: 4px 0; border: 1px solid #c8bda5; width: 160px; max-height: 150px; overflow-y: auto; }
+.tlb li { padding: 5px 12px; cursor: pointer; }
+.tlb li[aria-selected=true] { background: #0f3b3a; color: #fff; }
+.tmap .floor { fill: #f7f2e7; stroke: #c8bda5; } .tmap .windows { fill: #cfe3e8; }
+.tbl { cursor: pointer; } .tbl circle, .tbl rect { fill: #fff; stroke: #0f3b3a; stroke-width: 2; }
+.tbl text { font-size: 15px; fill: #0f3b3a; pointer-events: none; }
+.tbl[aria-pressed=true] circle, .tbl[aria-pressed=true] rect { fill: #b08d57; }
+.tbl:focus { outline: none; } .tbl:focus circle, .tbl:focus rect { stroke: #c4570c; stroke-width: 4; }
+
+</style>
+</head>
+<body>
+<header class="h-top">
+  <a class="h-brand" href="/sites/h5-hotel/home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#c9a96e" stroke-width="2"/><path d="M6 15 q7 -9 14 0" stroke="#c9a96e" stroke-width="2" fill="none"/></svg>Saltmarsh &amp; Linden</a>
+  <nav aria-label="Site"><a href="/sites/h5-hotel/hotels">Our hotels</a><a href="/sites/h5-hotel/book">Book a room</a><a href="/sites/h5-hotel/your-stay">Your stay</a><a href="/sites/h5-hotel/vouchers">Gift vouchers</a></nav>
+</header>
+<main id="main">
+<h1>Reserve a table at The Quay Room</h1>
+<p class="lede">Seasonal fish and vegetables, served from 18:00.</p>
+<form id="f" novalidate>
+  <div class="row"><div class="field"><label for="tdate">Evening</label><select id="tdate"><option value="">Choose an evening</option><option>Friday 15 January 2027</option><option>Saturday 16 January 2027</option><option>Sunday 17 January 2027</option></select></div>
+  <div class="field"><label for="tguests">Guests</label><select id="tguests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
+  <div class="field"><span class="label" id="ttime-l">Time</span><ul role="listbox" id="ttime" tabindex="0" aria-labelledby="ttime-l" class="tlb"><li role="option" id="tt-1800" aria-selected="false">18:00</li><li role="option" id="tt-1830" aria-selected="false">18:30</li><li role="option" id="tt-1900" aria-selected="false">19:00</li><li role="option" id="tt-1930" aria-selected="false">19:30</li><li role="option" id="tt-2000" aria-selected="false">20:00</li><li role="option" id="tt-2030" aria-selected="false">20:30</li><li role="option" id="tt-2100" aria-selected="false">21:00</li></ul></div>
+  <div class="field"><span class="label" id="tmap-l">Table</span>
+    <svg viewBox="0 0 440 220" width="440" height="220" role="group" aria-labelledby="tmap-l" id="tmap" class="tmap"><rect x="2" y="2" width="436" height="216" class="floor"/><rect x="2" y="2" width="436" height="16" class="windows"/><g class="tbl" role="button" tabindex="0" aria-pressed="false" id="tb-1" data-t="Table 1" aria-label="Table 1, window, 2 seats"><circle cx="70" cy="60" r="26"/><text x="70" y="65" text-anchor="middle">1</text></g><g class="tbl" role="button" tabindex="0" aria-pressed="false" id="tb-2" data-t="Table 2" aria-label="Table 2, window, 2 seats"><circle cx="170" cy="60" r="26"/><text x="170" y="65" text-anchor="middle">2</text></g><g class="tbl" role="button" tabindex="0" aria-pressed="false" id="tb-3" data-t="Table 3" aria-label="Table 3, window, 2 seats"><circle cx="270" cy="60" r="26"/><text x="270" y="65" text-anchor="middle">3</text></g><g class="tbl" role="button" tabindex="0" aria-pressed="false" id="tb-4" data-t="Table 4" aria-label="Table 4, centre, 4 seats"><rect x="50" y="136" width="80" height="48" rx="6"/><text x="90" y="165" text-anchor="middle">4</text></g><g class="tbl" role="button" tabindex="0" aria-pressed="false" id="tb-5" data-t="Table 5" aria-label="Table 5, centre, 4 seats"><rect x="180" y="136" width="80" height="48" rx="6"/><text x="220" y="165" text-anchor="middle">5</text></g><g class="tbl" role="button" tabindex="0" aria-pressed="false" id="tb-6" data-t="Table 6" aria-label="Table 6, by the fireplace, 6 seats"><rect x="310" y="126" width="80" height="48" rx="6"/><text x="350" y="155" text-anchor="middle">6</text></g></svg>
+    <p id="tchosen" aria-live="polite">No table chosen.</p></div>
+  <div class="field"><label for="tname">Name</label><input type="text" id="tname"></div>
+  <div class="field"><label for="temail">Email</label><input type="email" id="temail"></div>
+  <button type="submit">Hold my table</button>
+</form>
+</main>
+<footer class="h-foot"><a href="/sites/h5-hotel/enquiry">Book by request</a><a href="/sites/h5-hotel/policies">House policies</a><span>Saltmarsh &amp; Linden Hotels is fictional. Synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+const lb = document.getElementById('ttime'); const opts = Array.from(lb.querySelectorAll('[role=option]')); let ti = -1;
+function selT(i) { ti = i; opts.forEach(function (o, j) { o.setAttribute('aria-selected', String(j === i)); }); lb.setAttribute('aria-activedescendant', opts[i].id); opts[i].scrollIntoView({ block: 'nearest' }); }
+lb.addEventListener('keydown', function (e) {
+  let n = null;
+  if (e.key === 'ArrowDown') n = Math.min(ti + 1, opts.length - 1); else if (e.key === 'ArrowUp') n = Math.max(ti - 1, 0);
+  else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = opts.length - 1;
+  if (n !== null) { e.preventDefault(); selT(n); } else if (e.key === ' ') e.preventDefault();
+});
+lb.addEventListener('click', function (e) { const o = e.target.closest('[role=option]'); if (o) selT(opts.indexOf(o)); });
+let table = '';
+function pickTable(g) {
+  document.querySelectorAll('.tbl').forEach(function (x) { x.setAttribute('aria-pressed', String(x === g)); });
+  table = g.dataset.t; document.getElementById('tchosen').textContent = 'Chosen: ' + g.getAttribute('aria-label');
+}
+document.querySelectorAll('.tbl').forEach(function (g) {
+  g.addEventListener('click', function () { pickTable(g); });
+  g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickTable(g); } });
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('tdate')) return 'Choose an evening.';
+  if (ti < 0) return 'Choose a time.';
+  if (!table) return 'Choose a table on the plan.';
+  if (!Bench.val('tname') || !Bench.val('temail')) return 'Please give your name and email.';
+  return { evening: Bench.val('tdate'), guests: Bench.val('tguests'), time: opts[ti].textContent, table: table, name: Bench.val('tname'), email: Bench.val('temail') };
+}, 'Your table is held');
+})();
+</script>
+</body>
+</html>

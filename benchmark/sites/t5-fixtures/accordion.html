@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Medical history</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style></head>
+<body><main id="main"><h1>Medical history</h1>
+
+<form id="f">
+ <h2><button type="button" aria-expanded="false" aria-controls="s1" class="acc">1. General health</button></h2>
+ <div id="s1" hidden><div class="field"><label for="gp">Your doctor's practice</label><input id="gp" autocomplete="off"></div></div>
+ <h2><button type="button" aria-expanded="false" aria-controls="s2" class="acc">2. Medicines</button></h2>
+ <div id="s2" hidden><div class="field"><label for="meds">Medicines you take</label><input id="meds" autocomplete="off"></div></div>
+ <button type="submit">Send history</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+document.querySelectorAll('.acc').forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',String(!open)); document.getElementById(b.getAttribute('aria-controls')).hidden=open;}));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+  const g=document.getElementById('gp').value, m=document.getElementById('meds').value; if(!g) return;
+  apSubmit('accordion',{gp:g,meds:m});});
+</script></body></html>

@@ -1,0 +1,99 @@
+   loaded: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/ title='Calculate your body mass index (BMI) - NHS - NHS'
+
+<button class="nhsuk-button" id="nhsuk-cookie-banner__link_accept_analytics"> Accept analytics cookies </button>
+<button class="nhsuk-button" id="nhsuk-cookie-banner__link_accept"> Reject analytics cookies </button>
+<a id="nhsuk-cookie-banner__link" href="/our-policies/choose-your-cookie-settings/">Choose your cookie settings</a>
+<a href="/our-policies/choose-your-cookie-settings/">cookie settings page</a>
+<a class="nhsuk-skip-link" data-module="nhsuk-skip-link" href="#maincontent" data-nhsuk-skip-link-init="">Skip to main content</a>
+<a class="nhsuk-header__service-logo" href="/" aria-label="NHS homepage"> <svg class="nhsuk-header__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" height="40" width=
+<input aria-describedby="search-field__assistiveHint" aria-expanded="false" aria-controls="search-field__listbox" aria-autocomplete="list" autocomplete="off" class="autocomplete__i
+<button class="nhsuk-button nhsuk-button--small" type="submit"> <svg class="nhsuk-icon nhsuk-icon--search" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"
+<a class="nhsuk-header__account-link" href="https://www.nhs.uk/nhs-app/account/">My account</a>
+<a class="nhsuk-header__navigation-link" href="/health-a-to-z/"> Health A to Z </a>
+<a class="nhsuk-header__navigation-link" href="/nhs-services/"> NHS services </a>
+<a class="nhsuk-header__navigation-link" href="/live-well/"> Healthy living </a>
+<a class="nhsuk-header__navigation-link" href="/mental-health/"> Mental health </a>
+<a class="nhsuk-header__navigation-link" href="/social-care-and-support/"> Care and support </a>
+<button class="nhsuk-header__menu-toggle nhsuk-header__navigation-link" id="toggle-menu" aria-expanded="false"> <span class="nhsuk-u-visually-hidden">Browse</span> More </button>
+<a href="/" class="nhsuk-breadcrumb__link">Home</a>
+<a href="/health-assessment-tools/" class="nhsuk-breadcrumb__link">Health assessment tools</a>
+<a href="/health-assessment-tools/" class="nhsuk-back-link"> <span class="nhsuk-u-visually-hidden">Back to </span> Health assessment tools </a>
+<a href="https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/"> Calculate your BMI for adults </a>
+<a href="https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-children-teenagers/"> Calculate BMI for children and teenagers </a>
+<a class="nhsuk-footer__list-item-link" href="/">Home</a>
+<a class="nhsuk-footer__list-item-link" href="/health-a-to-z/">Health A to Z</a>
+<a class="nhsuk-footer__list-item-link" href="/nhs-services/">NHS services</a>
+<a class="nhsuk-footer__list-item-link" href="/live-well/">Healthy living</a>
+<a class="nhsuk-footer__list-item-link" href="/mental-health/">Mental health</a>
+<a class="nhsuk-footer__list-item-link" href="/social-care-and-support/">Care and support</a>
+<a class="nhsuk-footer__list-item-link" href="/nhs-app/">NHS App</a>
+<a class="nhsuk-footer__list-item-link" href="/nhs-services/gps/view-your-test-results/">View your test results</a>
+<a class="nhsuk-footer__list-item-link" href="/using-the-nhs/about-the-nhs/">About the NHS</a>
+<a class="nhsuk-footer__list-item-link" href="/using-the-nhs/healthcare-abroad/">Healthcare abroad</a>
+<a class="nhsuk-footer__list-item-link" href="/our-policies/manage-nhs-profiles/">Manage NHS profiles</a>
+<a class="nhsuk-footer__list-item-link" href="/nhs-sites/">Other NHS websites</a>
+<a class="nhsuk-footer__list-item-link" href="/about-us/">About us</a>
+<a class="nhsuk-footer__list-item-link" href="/report-an-issue-with-the-nhs-website">Report an issue with the NHS website</a>
+<a class="nhsuk-footer__list-item-link" href="/accessibility-statement/">Accessibility statement</a>
+<a class="nhsuk-footer__list-item-link" href="/our-policies/">Our policies</a>
+<a class="nhsuk-footer__list-item-link" href="/our-policies/choose-your-cookie-settings/">Cookies</a>
+Cookies on the NHS website
+
+We use some cookies to make this website work.
+
+Help improve online NHS services by also accepting analytics cookies.
+
+Your choice will be remembered for other online NHS services, such as the NHS App.
+
+Accept analytics cookies
+Reject analytics cookies
+Choose your cookie settings
+Skip to main content
+Search the NHS website
+Search
+My account
+Health A to Z
+NHS services
+Healthy living
+Mental health
+Care and support
+Home
+Health assessment tools
+Calculate your body mass index (BMI)
+
+Check an adult's or child's BMI to find out if they're a healthy weight. It's important to use the right calculator for adults (aged 18 and over) or children and teenagers (aged between 2 and 17).
+
+Calculate your BMI for adults
+Calculate BMI for children and teenagers
+Support links
+Home
+Health A to Z
+NHS services
+Healthy living
+Mental health
+Care and support
+NHS App
+View your test results
+About the NHS
+Healthcare abroad
+Manage NHS profiles
+Other NHS websites
+About us
+Report an issue with the NHS website
+Accessibility statement
+Our policies
+Cookies
+
+© Crown copyright
+   loaded: https://www.nhs.uk/medicines/paracetamol-for-adults/ title='Paracetamol for adults: painkiller for pain and high temperature - NHS'
+<input aria-describedby="search-field__assistiveHint" aria-expanded="false" aria-controls="search-field__listbox" aria-autocomplete="list" autocomplete="off" class="autocomplete__input autocomplete__input--default" id="s
+<button class="nhsuk-header__menu-toggle nhsuk-header__navigation-link" id="toggle-menu" aria-expanded="false"> <span class="nhsuk-u-visually-hidden">Browse</span> More </button>
+<details class="nhsuk-details nhsuk-expander"> <summary class="nhsuk-details__summary"> <span class="nhsuk-details__summary-text"> 500mg or 1g tablets and capsules </span> </summary> <div class="nhsuk-details__text"> <p 
+<details class="nhsuk-details nhsuk-expander"> <summary class="nhsuk-details__summary"> <span class="nhsuk-details__summary-text"> 250mg/5ml or 500mg/5ml liquid (oral suspension) </span> </summary> <div class="nhsuk-deta
+<details class="nhsuk-details nhsuk-expander"> <summary class="nhsuk-details__summary"> <span class="nhsuk-details__summary-text"> 500mg suppositories </span> </summary> <div class="nhsuk-details__text"> <p data-block-ke
+<details class="nhsuk-details nhsuk-expander"> <summary class="nhsuk-details__summary"> <span class="nhsuk-details__summary-text"> 1g suppositories </span> </summary> <div class="nhsuk-details__text"> <p data-block-key="
+   loaded: https://www.nhs.uk/ title='NHS website for England - NHS'
+<ul aria-labelledby="search-field" id="search-field__listbox" role="listbox" class="autocomplete__menu autocomplete__menu--inline autocomplete__menu--hidden"></ul>
+
+=== SAFETY LOG (attempted and aborted) ===
+  (none)

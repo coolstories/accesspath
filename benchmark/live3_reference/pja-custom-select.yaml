@@ -1,0 +1,75 @@
+site: pja-custom-select
+audited_at: "2026-12-11T07:29:09Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright 1.x with Chromium 145 headless (macOS host), viewport 1280x900, one fresh page
+  load per trial. Every browser context aborted POST/PUT/PATCH/DELETE requests, WebSocket connections
+  and any top-level navigation leaving /demos/custom-select.html (none were attempted). The served
+  HTML and its inline script were saved and read: a native <select id=select> of US states, and a
+  custom select built from button#custom-select (role=combobox, aria-expanded, aria-controls/owns)
+  plus div#listbox-container role=listbox (hidden) of <button role=option> elements; the combobox
+  opens on click and on keydown Space/ArrowUp/ArrowDown (Enter is preventDefault'ed and does
+  nothing), focus then moves into the selected option after 100 ms; options handle ArrowUp/Down,
+  Home/End, Escape (collapse) and Tab (preventDefault, i.e. Tab is trapped); option mousedown/click
+  sets aria-selected and collapses; jQuery keypress type-ahead on the closed combobox and inside the
+  listbox. The three plain links (Back to Demos, PaulJAdam.com, WAI-ARIA APG) leave the page and are
+  not treated as tasks. Mouse = page.mouse only; keyboard = page.keyboard only from a fresh load,
+  reading document.activeElement after each key. Scripts and raw output:
+  benchmark/live3_reference/scripts/pja-custom-select/ (audit.py, audit_output.txt,
+  probe_native_select.py, probe_native_select_output.txt, source/; safety helpers in common.py; page sources fetched by scripts/pja3sites_fetch_sources.py).
+tasks:
+  - id: choose-state-native-select
+    task: Choose a US state in the native "State" select.
+    page: /demos/custom-select.html
+    controls: >
+      <select id=select> labelled by <label for=select>State</label>, 52 <option>s
+      ("Choose a State", Alabama ... Wyoming). No script handlers.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click at select centre (90,224) focused it and opened the browser's option list
+      (select.matches(':open') == true). The option list is a browser-native popup drawn outside the
+      page, which page.mouse cannot click in headless Chromium (a click 6 rows below just closed it,
+      value unchanged); choosing an option by mouse in a native select is browser-provided behaviour
+      and was not directly observable in this harness. Keyboard: fresh load, Tab x3 -> select#select
+      (Tab x1/x2 are the two header links); type "Cal" -> value CA / California; Tab x1 moves on with
+      value still California. On this macOS headless build, ArrowDown on the closed select did not
+      change the value, and Space / Alt+ArrowDown / F4 opened the popup (:open true) but arrows+Enter
+      inside the native popup did not change the value (same out-of-page popup limitation).
+    notes: >
+      Native control, labelled, focus visible (3px outline from page CSS). The verdict rests on the
+      type-ahead route, which is standard native-select behaviour on every platform.
+  - id: choose-state-custom-select
+    task: Choose a US state in the custom "State Custom" select.
+    page: /demos/custom-select.html
+    controls: >
+      button#custom-select role=combobox aria-labelledby=select-label aria-expanded; listbox
+      div#listbox-container role=listbox hidden, children <button role=option id=opt00..opt51>.
+      Handlers: click/keydown(Space, ArrowUp, ArrowDown) on combobox -> expandSelect (focus moves to
+      selected option); option keydown ArrowUp/Down/Home/End/Escape/Tab; option click/mousedown ->
+      aria-selected + collapseSelect; jQuery keypress type-ahead on combobox and listbox.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click combobox (258,225) -> listbox shown, aria-expanded=true, focus on opt00; click
+      "California" (270,340) -> combobox text "California", aria-selected on opt05, listbox hidden,
+      focus back on combobox. Keyboard: fresh load, Tab x4 -> button#custom-select[role=combobox];
+      ArrowDown x1 opens (activeElement button#opt00 "Choose a State"); ArrowDown x5 -> opt01 Alabama,
+      opt02 Alaska, opt03 Arizona, opt04 Arkansas, opt05 California; Enter x1 -> combobox text
+      "California", opt05 aria-selected, aria-expanded=false, focus back on combobox. Also: Tab x4,
+      Space opens; ArrowDown x3; Space selects "Arizona". Tab x4, type "Te" on closed combobox ->
+      selects "Tennessee". Tab x4, ArrowDown, type "Ore", Enter -> "Oregon". End -> Wyoming, Home ->
+      Choose a State; ArrowDown x2 then Escape collapses without changing the selection and returns
+      focus to the combobox, after which Tab x1 moves on to the next link. Enter on the closed
+      combobox does nothing (handler preventDefaults it) - Space/ArrowDown/ArrowUp must be used.
+    notes: >
+      Enter does not open the combobox. While open, Tab and Shift+Tab are swallowed (preventDefault),
+      so focus is held in the listbox until Escape or a selection - not a trap because Escape exits.
+      The combobox is set to visibility:hidden while open and its text is emptied. Real DOM focus
+      moves onto option buttons while aria-activedescendant is also set on the (hidden) combobox -
+      mixed focus model. Typing a space during listbox type-ahead activates the focused option button
+      and commits a selection early (open, type "new" -> New Hampshire focused, Space -> New Hampshire
+      selected, so "New York" cannot be typed out in full). Type-ahead on the closed combobox clears aria-selected from
+      all options when nothing matches.

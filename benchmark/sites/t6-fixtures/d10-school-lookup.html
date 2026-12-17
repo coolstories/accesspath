@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Register a pupil</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.sugg{list-style:none;padding:0;width:18rem}.sugg li{padding:4px 8px;border:1px solid #ccd;cursor:pointer}.sugg li.active{background:#def}</style></head>
+<body><main id="main"><h1>Register a pupil</h1>
+<form id="f">
+ <div class="field"><label for="sch">School</label>
+  <input id="sch" role="combobox" aria-expanded="false" aria-controls="sl" aria-autocomplete="list" aria-activedescendant="" autocomplete="off"></div>
+ <ul role="listbox" id="sl" aria-label="Schools" hidden class="sugg"></ul>
+ <input type="hidden" id="school_id" name="school_id">
+ <button type="submit">Register pupil</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const ENTER_SETS_ID = false;
+const SCHOOLS = [['Hillside Academy', 'S-104'], ['Brookfield Primary', 'S-221'], ['Hillcrest School', 'S-318']];
+const inp = document.getElementById('sch'), sl = document.getElementById('sl'), sid = document.getElementById('school_id');
+let shown = [], active = -1;
+function close() { sl.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-activedescendant', ''); active = -1; }
+function choose(i, setId) { inp.value = shown[i][0]; if (setId) sid.value = shown[i][1]; close(); }
+inp.addEventListener('input', () => {
+  sid.value = ''; const q = inp.value.trim().toLowerCase(); sl.innerHTML = '';
+  shown = q.length >= 2 ? SCHOOLS.filter(s => s[0].toLowerCase().includes(q)) : [];
+  shown.forEach((s, i) => {
+    const li = document.createElement('li'); li.setAttribute('role', 'option'); li.id = 'sch-' + i; li.textContent = s[0];
+    li.addEventListener('click', () => choose(i, true)); sl.appendChild(li);
+  });
+  sl.hidden = !shown.length; inp.setAttribute('aria-expanded', String(!!shown.length)); active = -1;
+});
+inp.addEventListener('keydown', e => {
+  if (sl.hidden) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); active = Math.max(0, Math.min(shown.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1)));
+    [...sl.children].forEach((li, j) => li.classList.toggle('active', j === active)); inp.setAttribute('aria-activedescendant', 'sch-' + active);
+  } else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); choose(active, ENTER_SETS_ID); }
+});
+Bench.wire(document.getElementById('f'), () => sid.value ? {school: inp.value, school_id: sid.value} : 'We could not find that record. Please try again.',
+  'Pupil registered');
+</script></body></html>

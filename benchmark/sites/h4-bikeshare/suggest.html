@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggest a station | Riverline Bikes</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef4f1}
+.rl-top{background:#0f5a4a;color:#fff;display:flex;align-items:center;gap:28px;padding:12px 28px}
+.rl-brand{color:#fff;font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.rl-top nav a{color:#d9f2ea;text-decoration:none;margin-right:18px;font-weight:600}
+.rl-top nav a:hover{color:#fff;text-decoration:underline}
+main{border-radius:12px;border-color:#cfe1da}
+.rl-foot{max-width:760px;margin:0 auto 30px;font-size:13px;color:#4b5d57;display:flex;gap:16px;flex-wrap:wrap}
+.rl-foot a{color:#0f5a4a}
+button,.btn{background:#0f5a4a;border-color:#0f5a4a;border-radius:20px;text-decoration:none}
+button.secondary{background:#fff;color:#0f5a4a}
+.hero{background:linear-gradient(120deg,#d7efe6,#f4faf7);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{display:block;border:1px solid #cfe1da;border-radius:8px;padding:14px;text-decoration:none;color:inherit;background:#f8fbfa;cursor:pointer}
+.tile:hover{border-color:#0f5a4a}
+.tile strong{display:block;color:#0f5a4a;font-size:16px;margin-bottom:4px}
+.section-links{padding-left:18px}.section-links li{margin:8px 0}.section-links a{color:#0f5a4a;font-weight:600}
+
+.pin-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#pin{cursor:grab;touch-action:none;width:26px;height:34px}
+#pin.dragging{position:fixed;z-index:60;pointer-events:none;cursor:grabbing}
+.grid{display:grid;grid-template-columns:repeat(8,52px);grid-template-rows:repeat(6,40px);border:1px solid #9cc2b5;width:max-content;
+  background:linear-gradient(#fff 3px,transparent 3px) 0 0/52px 40px,linear-gradient(90deg,#fff 3px,transparent 3px) 0 0/52px 40px,#e8f1ec}
+.cell{position:relative}
+.cell.river{background:#b9dcef}
+.cell .dropped{position:absolute;left:13px;top:2px}
+</style>
+</head>
+<body>
+<header class="rl-top"><a class="rl-brand" href="/sites/h4-bikeshare/home"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><circle cx="5" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><circle cx="21" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><path d="M5 12 10 4h7l4 8M10 4l3 8" fill="none" stroke="#fff" stroke-width="2"/></svg>Riverline Bikes</a>
+<nav aria-label="Main"><a href="/sites/h4-bikeshare/ride">Ride</a><a href="/sites/h4-bikeshare/plans">Plans &amp; pricing</a><a href="/sites/h4-bikeshare/account">My account</a><a href="/sites/h4-bikeshare/help">Help</a></nav></header>
+<main id="main">
+
+<h1>Suggest a new station</h1>
+<p class="lede">Drag the pin onto the map where you would like a station.</p>
+<form id="f" novalidate>
+  <div class="pin-row"><div id="pin" title="Drag me"><svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 33C13 33 1 19 1 12a12 12 0 0 1 24 0c0 7-12 21-12 21z" fill="#e0782b" stroke="#fff" stroke-width="2"/><circle cx="13" cy="12" r="4" fill="#fff"/></svg></div><span class="hint">Drag the pin</span></div>
+  <div id="grid" class="grid"></div>
+  <p id="loc-out" aria-live="polite" class="hint">No location yet.</p>
+  <div class="field"><label for="sg-why">Why here?</label><select id="sg-why"><option value="">Select a reason</option><option>No station within 10 minutes' walk</option><option>Nearest station is always full</option><option>Nearest station is always empty</option><option>New homes or offices being built</option></select></div>
+  <div class="field"><label for="sg-email">Email (optional)</label><input id="sg-email" type="email"></div>
+  <button type="submit">Send suggestion</button>
+</form>
+</main>
+<footer class="rl-foot"><a href="/sites/h4-bikeshare/contact">Contact us</a><a href="/sites/h4-bikeshare/help">Help centre</a><span>Riverline Bikes is a fictional service on a synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const COLS = 'ABCDEFGH', grid = document.getElementById('grid'), pin = document.getElementById('pin');
+let loc = null, dragging = false;
+for (let r = 1; r <= 6; r++) for (let c = 0; c < 8; c++) {
+  const d = document.createElement('div');
+  d.className = 'cell' + (r === 4 ? ' river' : '');
+  d.dataset.cell = COLS[c] + r;
+  grid.appendChild(d);
+}
+function area(cell) {
+  const col = COLS.indexOf(cell[0]), row = +cell.slice(1);
+  return (row <= 3 ? 'North ' : 'South ') + (col < 4 ? 'Westwharf' : 'Eastbank');
+}
+pin.addEventListener('pointerdown', (e) => {
+  e.preventDefault(); dragging = true; pin.classList.add('dragging');
+  pin.style.left = (e.clientX - 13) + 'px'; pin.style.top = (e.clientY - 30) + 'px';
+});
+document.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  pin.style.left = (e.clientX - 13) + 'px'; pin.style.top = (e.clientY - 30) + 'px';
+});
+document.addEventListener('pointerup', (e) => {
+  if (!dragging) return;
+  dragging = false; pin.classList.remove('dragging'); pin.style.left = pin.style.top = '';
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const cell = el && el.closest('.cell');
+  if (!cell) return;
+  grid.querySelectorAll('.dropped').forEach((x) => x.remove());
+  const m = pin.querySelector('svg').cloneNode(true); m.classList.add('dropped'); cell.appendChild(m);
+  loc = cell.dataset.cell;
+  document.getElementById('loc-out').textContent = 'Pin dropped in square ' + loc + ' (' + area(loc) + ').';
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!loc) return 'Drag the pin onto the map first.';
+  if (!Bench.val('sg-why')) return 'Tell us why a station is needed here.';
+  return { location: loc, area: area(loc), reason: Bench.val('sg-why'), email: Bench.val('sg-email') };
+}, 'Thanks for the suggestion. We review new sites every quarter.');
+
+</script>
+</body>
+</html>

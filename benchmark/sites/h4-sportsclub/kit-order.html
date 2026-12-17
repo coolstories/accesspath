@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home shirt | Kestrel Meadow Sports Club</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f1ec; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #5b1a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; }
+.clubnav { display: flex; align-items: center; }
+.clubnav a { color: #f6e7ea; }
+.dd-wrap { position: relative; color: #f6e7ea; cursor: default; padding: 4px 0; }
+.dd { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0; padding: 6px 0;
+      min-width: 170px; border: 1px solid #ccc; z-index: 40; }
+.dd li a { display: block; color: #5b1a2c; padding: 6px 12px; }
+.dd-wrap:hover .dd { display: block; }
+main { border-radius: 6px; }
+button, .btn { background: #5b1a2c; border-color: #5b1a2c; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #5b1a2c; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tiles a { display: block; padding: 14px; border: 1px solid #d9cfc4; color: #5b1a2c; font-weight: 700; text-decoration: none; }
+.tiles a:hover { background: #faf4ef; }
+
+.product { display: flex; gap: 20px; }
+.price { font-size: 20px; font-weight: 700; margin: 0 0 10px; }
+.sizes { display: flex; gap: 6px; align-items: center; }
+.size { background: #fff; color: #5b1a2c; border-radius: 4px; min-width: 44px; padding: 6px 8px; }
+.size[aria-pressed=true] { background: #5b1a2c; color: #fff; }
+.more-wrap { position: relative; padding: 6px 0; }
+.more { color: #5b1a2c; text-decoration: underline; cursor: pointer; padding: 6px 4px; }
+.more-pop { position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #ccc; padding: 6px; display: flex; gap: 6px; z-index: 10; }
+.more-pop[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-sportsclub/home">Kestrel Meadow Sports Club</a><nav aria-label="Main" class="clubnav"><a href="/sites/h4-sportsclub/join">Join</a><a href="/sites/h4-sportsclub/teams">Teams</a><a href="/sites/h4-sportsclub/facilities">Facilities</a><a href="/sites/h4-sportsclub/shop">Club shop</a><div class="dd-wrap"><span class="dd-trigger">The club &#9662;</span><ul class="dd"><li><a href="/sites/h4-sportsclub/history">Our history</a></li><li><a href="/sites/h4-sportsclub/honours">Honours board</a></li></ul></div></nav></header>
+<main id="main">
+
+<h1>Club kit: home shirt</h1>
+<div class="product">
+  <svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><path d="M40 20 L60 12 Q70 22 80 12 L100 20 L124 44 L108 58 L100 50 L100 128 L40 128 L40 50 L32 58 L16 44 Z" fill="#5b1a2c"/><rect x="40" y="66" width="60" height="8" fill="#e8c547"/></svg>
+  <div>
+    <p class="price">28.00</p>
+    <form id="f" novalidate>
+      <div class="field"><span class="label" id="ko-size-l">Size</span>
+        <div class="sizes" id="ko-sizes" role="group" aria-labelledby="ko-size-l">
+          <button type="button" class="size" data-size="S" aria-pressed="false">S</button>
+          <button type="button" class="size" data-size="M" aria-pressed="false">M</button>
+          <span class="more-wrap" id="ko-more"><span class="more">More sizes &#9656;</span>
+            <span class="more-pop" hidden>
+              <button type="button" class="size" data-size="L" aria-pressed="false">L</button>
+              <button type="button" class="size" data-size="XL" aria-pressed="false">XL</button>
+              <button type="button" class="size" data-size="XXL" aria-pressed="false">XXL</button>
+            </span></span>
+        </div>
+        <p class="hint" id="ko-chosen">Adult sizes L to XXL are under More sizes.</p>
+        <input type="hidden" id="ko-size"></div>
+      <div class="field"><label for="ko-print">Name on the back (optional, up to 12 letters)</label><input type="text" id="ko-print" maxlength="12"></div>
+      <div class="field"><label for="ko-qty">Quantity</label><select id="ko-qty"><option>1</option><option>2</option><option>3</option></select></div>
+      <button type="submit">Add to kit order</button>
+    </form>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-sportsclub/volunteer">Volunteer with us</a> <a href="/sites/h4-sportsclub/facilities">Opening hours</a> Kestrel Meadow Sports Club, Meadow Lane pavilion. Registered amateur club.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var wrap = document.getElementById('ko-more'), pop = wrap.querySelector('.more-pop');
+wrap.addEventListener('mouseenter', function () { pop.hidden = false; });
+wrap.addEventListener('mouseleave', function () { pop.hidden = true; });
+document.getElementById('ko-sizes').addEventListener('click', function (e) {
+  var b = e.target.closest('.size'); if (!b) return;
+  document.querySelectorAll('.size').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  document.getElementById('ko-size').value = b.getAttribute('data-size');
+  document.getElementById('ko-chosen').textContent = 'Size ' + b.getAttribute('data-size') + ' chosen.';
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('ko-size')) return 'Choose a size.';
+  return { item: 'Home shirt', size: Bench.val('ko-size'), name_print: Bench.val('ko-print'), quantity: Bench.val('ko-qty') };
+}, 'Added to your kit order');
+
+</script>
+</body>
+</html>

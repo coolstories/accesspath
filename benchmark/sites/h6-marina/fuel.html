@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel dock | Saltmarsh Reach Marina</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eaf1f4; }
+.site-header { background: #0f2a3d; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .02em; }
+.site-header nav a { color: #cfe6f2; }
+main { border-top: 4px solid #2a8c9c; }
+h1 { color: #0f2a3d; }
+button, .btn { background: #155e75; border-color: #155e75; }
+button.secondary { background: #fff; color: #155e75; }
+.m-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+.m-tile, .m-card-link { display: block; border: 1px solid #9bb7c4; padding: 12px 14px; text-decoration: none; color: #0f2a3d; background: #f7fbfc; }
+.m-tile span, .m-card-link span { display: block; color: #4a6572; font-size: 13px; }
+.m-card-link { cursor: pointer; }
+.m-card-link:hover, .m-tile:hover { background: #e2eff3; }
+.links { padding-left: 18px; } .links li { margin: 6px 0; }
+
+
+.seg { display: flex; border: 0; padding: 0; gap: 0; }
+.seg legend { font-weight: 600; margin-bottom: 4px; padding: 0; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg span { display: inline-block; padding: 8px 16px; border: 1px solid #155e75; color: #155e75; cursor: pointer; margin-right: -1px; }
+.seg input:checked + span { background: #155e75; color: #fff; }
+.seg input:focus-visible + span { outline: 3px solid #c4570c; outline-offset: 2px; }
+.stepper { display: flex; align-items: stretch; } .stepper input { min-width: 80px; width: 80px; text-align: center; }
+.stepper button { padding: 4px 12px; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-marina/home">Saltmarsh Reach Marina</a><nav aria-label="Main"><a href="/sites/h6-marina/berthing">Berthing</a> <a href="/sites/h6-marina/boatyard">Boatyard</a> <a href="/sites/h6-marina/tides">Tides</a> <a href="/sites/h6-marina/office">Contact</a></nav></header>
+<main id="main">
+
+<h1>Pre-order fuel</h1>
+<p class="lede">Order ahead and we will have the pump ready on the fuel pontoon.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="fboat">Boat name</label><input id="fboat" type="text"></div>
+  <fieldset class="seg"><legend>Fuel</legend>
+    <label><input type="radio" name="fuel" value="Marine diesel"><span>Marine diesel</span></label><label><input type="radio" name="fuel" value="Petrol (unleaded)"><span>Petrol</span></label><label><input type="radio" name="fuel" value="Diesel and AdBlue"><span>Diesel + AdBlue</span></label>
+  </fieldset>
+  <div class="field"><span class="label" id="lit-l">Litres</span>
+    <div class="stepper"><button type="button" id="lit-dec" aria-label="10 litres fewer">&minus;</button><input id="litres" type="text" inputmode="numeric" value="20" aria-labelledby="lit-l"><button type="button" id="lit-inc" aria-label="10 litres more">+</button></div></div>
+  <div class="field"><label for="fwhen">Arriving</label><select id="fwhen"><option value="">Choose a window</option><option>Morning (08:00 to 12:00)</option><option>Afternoon (12:00 to 17:00)</option><option>Evening (17:00 to 19:00)</option></select></div>
+  <button type="submit" id="fsubmit">Pre-order fuel</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-marina/berth-visitor">Visitor berths</a> <a href="/sites/h6-marina/fuel">Fuel dock</a> <a href="/sites/h6-marina/office">Marina office</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+const lit = document.getElementById('litres');
+function bump(d) { const n = Math.max(10, Math.min(400, (parseInt(lit.value, 10) || 0) + d)); lit.value = String(n); }
+document.getElementById('lit-dec').addEventListener('click', () => bump(-10));
+document.getElementById('lit-inc').addEventListener('click', () => bump(10));
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('fboat')) return 'Enter the boat name.';
+  const f = document.querySelector('input[name=fuel]:checked');
+  if (!f) return 'Choose a fuel.';
+  if (!(parseInt(lit.value, 10) > 0)) return 'Enter how many litres.';
+  if (!Bench.val('fwhen')) return 'Choose when you will arrive.';
+  return { boat: Bench.val('fboat'), fuel: f.value, litres: String(parseInt(lit.value, 10)), arriving: Bench.val('fwhen') };
+}, 'Fuel pre-ordered');
+
+</script>
+</body>
+</html>

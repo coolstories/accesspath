@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other changes | Kestrel Car Hire</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f1efec; }
+.kh-top { background: #262a2f; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+.kh-brand { color: #ff8a3d; font-weight: 800; font-size: 20px; text-decoration: none; text-transform: uppercase; letter-spacing: .08em; }
+.kh-top nav a { color: #f3f3f3; text-decoration: none; margin-left: 18px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+.kh-top nav a:hover { color: #ff8a3d; }
+main { border: 0; border-left: 6px solid #d9661f; }
+h1 { font-size: 24px; text-transform: uppercase; letter-spacing: .03em; }
+button, .btn { background: #d9661f; border-color: #b14f12; border-radius: 4px; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; font-weight: 700; }
+button.secondary { background: #fff; color: #b14f12; }
+.fleet-card { border: 1px solid #c7c2bb; border-radius: 8px; padding: 16px; margin: 16px 0; cursor: pointer; background: #fff7f1; }
+.fleet-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.kh-links li { margin: 8px 0; }
+</style>
+</head>
+<body>
+<header class="kh-top">
+  <a class="kh-brand" href="/sites/h6-carhire/home">Kestrel</a>
+  <nav aria-label="Primary">
+    <a href="/sites/h6-carhire/quote">Get a quote</a>
+    <a href="/sites/h6-carhire/branch-finder">Branches</a>
+    <a href="/sites/h6-carhire/upgrade">Upgrades</a>
+    <a href="/sites/h6-carhire/account">Manage booking</a>
+  </nav>
+</header>
+<main>
+<h1>Request a change to your booking</h1>
+<p class="lede">The branch confirms changes by email, usually within the hour.</p>
+<form id="mb-form" novalidate>
+  <div class="field"><label for="mb-ref">Booking reference</label><input id="mb-ref" type="text" placeholder="KH-"></div>
+  <div class="field"><label for="mb-change">What would you like to change?</label>
+    <select id="mb-change"><option value="">Choose a change</option><option>Pick-up time</option><option>Return time</option><option>Add a driver</option><option>Cancel booking</option></select></div>
+  <div class="field"><label for="mb-time">New time (for a time change)</label>
+    <select id="mb-time"><option value="">Not changing a time</option><option>07:00</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option></select></div>
+  <div class="field"><label for="mb-email">Email</label><input id="mb-email" type="email"></div>
+  <div class="field"><label for="mb-notes">Anything else</label><textarea id="mb-notes"></textarea></div>
+  <button type="submit">Send change request</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-carhire/manage-booking">Change a booking</a>
+  <a href="/sites/h6-carhire/branch-finder">Find a branch</a>
+  <span>Kestrel Car Hire is fictional; no vehicles are hired from this synthetic site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+Bench.wire(document.getElementById('mb-form'), function () {
+  const ref = Bench.val('mb-ref'), change = Bench.val('mb-change'), t = Bench.val('mb-time'), email = Bench.val('mb-email');
+  if (!ref) return 'Enter your booking reference.';
+  if (!change) return 'Choose what to change.';
+  if (/time/.test(change) && !t) return 'Choose the new time.';
+  if (!email) return 'Enter your email.';
+  return { ref: ref, change: change, new_time: t, email: email, notes: Bench.val('mb-notes') };
+}, 'Change request sent');
+</script>
+</body>
+</html>

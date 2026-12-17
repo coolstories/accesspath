@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move or cancel a lesson | Steadyhand Driving School</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f6ef; font-family: Georgia, "Times New Roman", serif; }
+.sh-top { background: #1f5f3a; color: #fff; padding: 0 24px; display: flex; align-items: stretch; gap: 26px; border-bottom: 6px solid #f2c230; }
+.sh-brand { color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; padding: 14px 0; }
+.sh-brand span { background: #fff; color: #c8102e; border: 2px solid #c8102e; padding: 0 5px; margin-right: 8px; font-family: system-ui, sans-serif; }
+.sh-top nav { display: flex; }
+.sh-top nav a { color: #f6f8f1; text-decoration: none; padding: 16px 12px; }
+.sh-top nav a:hover { background: #2a7a4b; }
+main { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+h1 { font-weight: 400; font-size: 26px; color: #1f5f3a; }
+button, .btn { background: #f2c230; color: #1d1f23; border: 1px solid #b38d14; font-family: system-ui, sans-serif; font-weight: 600; border-radius: 0; }
+button.secondary { background: #fff; }
+.promo-card { border: 2px solid #1f5f3a; padding: 14px; margin: 14px 0; cursor: pointer; background: #fbfcf8; }
+.promo-card:hover { background: #eef4ea; }
+.sh-list { list-style: none; padding: 0; }
+.sh-list li { border-left: 4px solid #f2c230; padding: 6px 12px; margin: 8px 0; background: #fafbf6; }
+
+.cl-table { border-collapse: collapse; width: 100%; font-family: system-ui, sans-serif; }
+.cl-table td, .cl-table th { border-bottom: 1px solid #d6d9d0; padding: 8px; text-align: left; }
+.cl-table .cl-opt { visibility: hidden; padding: 3px 10px; }
+.cl-table tr:hover .cl-opt { visibility: visible; }
+.cl-menu { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #9aa493; z-index: 10; display: flex; flex-direction: column; min-width: 170px; }
+.cl-menu button { border: 0; text-align: left; }
+</style>
+</head>
+<body>
+<header class="sh-top">
+  <a class="sh-brand" href="/sites/h6-driving/home"><span>L</span>Steadyhand</a>
+  <nav aria-label="Site">
+    <a href="/sites/h6-driving/lessons">Lessons</a>
+    <a href="/sites/h6-driving/courses">Courses</a>
+    <a href="/sites/h6-driving/theory-test">Theory practice</a>
+    <a href="/sites/h6-driving/callback">Call me back</a>
+  </nav>
+</header>
+<main>
+<h1>Move or cancel a lesson</h1>
+<p class="lede">Changes made more than 48 hours ahead are free.</p>
+<form id="cl-form" novalidate>
+  <table class="cl-table" id="cl-table"><thead><tr><th>Date</th><th>Time</th><th>Instructor</th><th><span class="sr-only">Options</span></th></tr></thead>
+  <tbody>
+    <tr data-lesson="Tue 13 Jan 10:00"><td>Tue 13 Jan</td><td>10:00</td><td>R. Venn</td><td class="relative"><button type="button" class="secondary cl-opt">&#8943; Options</button><div class="cl-menu" hidden><button type="button" class="secondary" data-act="Move to next week">Move to next week</button><button type="button" class="secondary" data-act="Cancel lesson">Cancel lesson</button></div></td></tr>
+    <tr data-lesson="Thu 15 Jan 17:00"><td>Thu 15 Jan</td><td>17:00</td><td>R. Venn</td><td class="relative"><button type="button" class="secondary cl-opt">&#8943; Options</button><div class="cl-menu" hidden><button type="button" class="secondary" data-act="Move to next week">Move to next week</button><button type="button" class="secondary" data-act="Cancel lesson">Cancel lesson</button></div></td></tr>
+    <tr data-lesson="Sat 17 Jan 09:00"><td>Sat 17 Jan</td><td>09:00</td><td>M. Okafor</td><td class="relative"><button type="button" class="secondary cl-opt">&#8943; Options</button><div class="cl-menu" hidden><button type="button" class="secondary" data-act="Move to next week">Move to next week</button><button type="button" class="secondary" data-act="Cancel lesson">Cancel lesson</button></div></td></tr>
+  </tbody></table>
+  <p>Change: <strong id="cl-out">nothing chosen</strong></p>
+  <div class="field"><label for="cl-reason">Reason</label>
+    <select id="cl-reason"><option value="">Choose a reason</option><option>Illness</option><option>Work</option><option>Car trouble</option><option>Something else</option></select></div>
+  <button type="submit">Send change</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p>Steadyhand Driving School is a fictional business on a synthetic test site. Instructors named here are invented.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  let lesson = '', action = '';
+  const table = document.getElementById('cl-table');
+  table.addEventListener('click', function (e) {
+    const opt = e.target.closest('.cl-opt');
+    if (opt) {
+      const m = opt.nextElementSibling;
+      table.querySelectorAll('.cl-menu').forEach(function (x) { if (x !== m) x.hidden = true; });
+      m.hidden = !m.hidden; return;
+    }
+    const act = e.target.closest('[data-act]');
+    if (act) {
+      lesson = act.closest('tr').dataset.lesson; action = act.dataset.act;
+      act.closest('.cl-menu').hidden = true;
+      document.getElementById('cl-out').textContent = action + ' (' + lesson + ')';
+    }
+  });
+  Bench.wire(document.getElementById('cl-form'), function () {
+    const reason = Bench.val('cl-reason');
+    if (!action) return 'Choose a lesson and what to do with it.';
+    if (!reason) return 'Choose a reason.';
+    return { lesson: lesson, action: action, reason: reason };
+  }, 'Your change has been sent');
+})();
+</script>
+</body>
+</html>

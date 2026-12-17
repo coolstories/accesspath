@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student enrollment – Riverbend Unified (synthetic)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Riverbend Unified School District</span>
+  <nav aria-label="Main"><a href="#schools">Schools</a><a href="#calendar">Calendar</a><a href="#transport">Transportation</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <h1>New student enrollment</h1>
+  <p class="lede">Enroll a student for the 2026–27 school year. All fields are required.</p>
+  <form id="enroll" novalidate>
+    <div class="row">
+      <div class="field"><label for="first">Student first name</label><input id="first" type="text" autocomplete="off"></div>
+      <div class="field"><label for="last">Student last name</label><input id="last" type="text" autocomplete="off"></div>
+    </div>
+    <div class="field"><label for="grade">Grade</label>
+      <select id="grade"><option value="">Choose a grade</option><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option></select>
+    </div>
+    <div class="field relative"><label for="start">Start date</label>
+      <input id="start" type="text" placeholder="MM/DD/YYYY" aria-describedby="start-hint" autocomplete="off">
+      <button type="button" id="start-btn" class="secondary">Choose start date</button>
+      <div class="hint" id="start-hint">Type the date as MM/DD/YYYY or use the calendar button.</div>
+    </div>
+    <div class="field"><label for="email">Guardian email</label><input id="email" type="email" autocomplete="off"></div>
+    <button type="submit">Submit enrollment</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility</a></footer>
+<script>
+  Widgets.datePicker({ input: document.getElementById('start'), button: document.getElementById('start-btn'), mode: 'apg', initialMonth: '2026-08' });
+  Bench.wire(document.getElementById('enroll'), () => {
+    const f = { first_name: Bench.val('first'), last_name: Bench.val('last'), grade: Bench.val('grade'),
+                start_date: Bench.isoFromUS(Bench.val('start')), guardian_email: Bench.val('email') };
+    if (!f.first_name || !f.last_name || !f.grade || !f.start_date || !f.guardian_email) return 'Please complete every field.';
+    return f;
+  }, 'Enrollment received');
+</script>
+</body>
+</html>

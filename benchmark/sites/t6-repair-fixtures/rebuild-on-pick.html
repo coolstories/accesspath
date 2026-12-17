@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pick a broadband plan</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.plans{display:flex;gap:8px}.card{border:1px solid #889;padding:10px;cursor:pointer;width:120px}.card.on{border-width:3px}</style></head>
+<body><main id="main"><h1>Pick a broadband plan</h1>
+<form id="f">
+ <h2 id="plans-h">Plans</h2>
+ <div class="plans" id="plans"></div>
+ <p id="chosen">No plan chosen.</p>
+ <button type="submit">Continue</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const PLANS=[['Lite','30 Mb'],['Plus','150 Mb'],['Max','900 Mb']]; let plan='';
+function render(){ document.getElementById('plans').innerHTML=PLANS.map(p=>'<div class="card'+(plan===p[0]?' on':'')+'" data-plan="'+p[0]+'"><b>'+p[0]+'</b><br>'+p[1]+'</div>').join(''); }
+document.getElementById('plans').addEventListener('click',e=>{ const c=e.target.closest('.card'); if(!c) return; plan=c.dataset.plan; render();
+  document.getElementById('chosen').textContent='Plan: '+plan; });
+render();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!plan) return; apSubmit('rebuild-on-pick',{plan});});
+</script></body></html>

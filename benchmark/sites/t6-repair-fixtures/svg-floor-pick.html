@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose a meeting room</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>.rm rect{fill:#dde;stroke:#335;cursor:pointer}.rm.on rect{fill:#7a9}</style></head>
+<body><main id="main"><h1>Choose a meeting room</h1>
+<form id="f"><p>Floor plan:</p>
+<svg id="plan" width="360" height="120" viewBox="0 0 360 120">
+ <g class="rm" data-room="Ash"><rect x="10" y="10" width="100" height="100"/><text x="60" y="65" text-anchor="middle">Ash</text></g>
+ <g class="rm" data-room="Birch"><rect x="130" y="10" width="100" height="100"/><text x="180" y="65" text-anchor="middle">Birch</text></g>
+ <g class="rm" data-room="Cedar"><rect x="250" y="10" width="100" height="100"/><text x="300" y="65" text-anchor="middle">Cedar</text></g>
+</svg>
+<p id="picked">No room chosen.</p>
+<button type="submit">Book room</button></form></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+let room='';
+document.getElementById('plan').addEventListener('pointerdown',e=>{ const g=e.target.closest('.rm'); if(!g) return; room=g.dataset.room;
+  document.querySelectorAll('.rm').forEach(x=>x.classList.toggle('on',x===g)); document.getElementById('picked').textContent='Room: '+room; });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(room) apSubmit('svg-floor-pick',{room});});
+</script></body></html>

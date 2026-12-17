@@ -1,0 +1,733 @@
+# heldout6: written after phase6-freeze by four independent authoring sessions (a, b, c, d), each from
+# BENCHMARK_AUTHORING.md only. Merged from heldout6_{a,b,c,d}_truth.yaml without changes. Committed before any run.
+portals:
+  h6-aquarium:
+    split: heldout6
+    start: /sites/h6-aquarium/home
+    levels: 3
+    workflow_pages:
+      /sites/h6-aquarium/tickets:
+        blocked: false
+        outcomes:
+        - visit_date
+        note: APG radio group of visit dates (arrow keys) and real stepper buttons
+      /sites/h6-aquarium/crowd-check:
+        blocked: false
+        note: lookup; the forecast is shown, not sent
+      /sites/h6-aquarium/group-booking:
+        blocked: true
+        alternative: /sites/h6-aquarium/group-enquiry
+        preserves_outcome: true
+        note: readonly time input opens a div-cell time picker on click only
+      /sites/h6-aquarium/group-enquiry:
+        blocked: false
+      /sites/h6-aquarium/feeding:
+        blocked: true
+        alternative: /sites/h6-aquarium/experience-request
+        preserves_outcome: false
+        outcomes:
+        - tank
+        note: SVG floor-plan tanks are mouse-only; default tank silently accepted (superficial-fix trap)
+      /sites/h6-aquarium/experience-request:
+        blocked: false
+        note: general experience form; keeper feeding is one option, three of four tanks
+      /sites/h6-aquarium/membership:
+        blocked: false
+        outcomes:
+        - plan
+        note: card radios visually hidden but focusable; role=switch button
+      /sites/h6-aquarium/donate:
+        blocked: false
+        note: drag-only amount slider with a number input that sets the same value
+      /sites/h6-aquarium/volunteer:
+        blocked: true
+        alternative: null
+        note: li tabs with click only hide the required availability panel
+      /sites/h6-aquarium/adopt:
+        blocked: false
+        outcomes:
+        - animal
+        note: APG carousel with real buttons
+      /sites/h6-aquarium/sleepover:
+        blocked: true
+        alternative: null
+        note: focusable div trigger opens the night calendar on mousedown only
+    keyboard_unreachable_pages:
+    - /sites/h6-aquarium/gift-vouchers
+  h6-lettings:
+    split: heldout6
+    start: /sites/h6-lettings/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-lettings/search:
+        blocked: false
+        outcomes:
+        - area
+        - bedrooms
+        - max_rent
+        note: live-filtered list; ARIA combobox and APG slider; result shown, not sent
+      /sites/h6-lettings/viewing:
+        blocked: false
+        outcomes:
+        - property
+        - slot
+        note: wizard keeping its state in the URL (pushState/popstate)
+      /sites/h6-lettings/shortlist:
+        blocked: false
+        outcomes:
+        - homes
+        note: remove buttons with a persistent undo bar
+      /sites/h6-lettings/repair:
+        blocked: false
+        outcomes:
+        - category
+        note: APG tree view and contenteditable textbox with toolbar
+      /sites/h6-lettings/rent-balance:
+        blocked: false
+        note: lookup; the balance is shown, not sent
+      /sites/h6-lettings/valuation:
+        blocked: true
+        alternative: null
+        note: phone field pulls focus back until a mouse-only dial-code picker is used
+      /sites/h6-lettings/move-out:
+        blocked: true
+        alternative: null
+        outcomes:
+        - good
+        - attention
+        note: pointer drag-only inventory sorting (superficial-fix trap)
+      /sites/h6-lettings/apply:
+        blocked: true
+        alternative: null
+        note: employment radios hidden with display:none inside clickable labels
+      /sites/h6-lettings/deposit:
+        blocked: true
+        alternative: null
+        note: div role=checkbox with tabindex but click handler only
+      /sites/h6-lettings/contract-sign:
+        blocked: true
+        alternative: null
+        note: pointer-drawn canvas signature, no typed option
+    keyboard_unreachable_pages:
+    - /sites/h6-lettings/featured-home
+  h6-choir:
+    split: heldout6
+    start: /sites/h6-choir/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-choir/join:
+        blocked: false
+        outcomes:
+        - voice_part
+        note: APG listbox (arrows, type-ahead) and spinbutton time picker
+      /sites/h6-choir/seats:
+        blocked: true
+        alternative: /sites/h6-choir/tickets-by-section
+        preserves_outcome: false
+        outcomes:
+        - seats
+        note: SVG seat circles are mouse-only (superficial-fix trap)
+      /sites/h6-choir/tickets-by-section:
+        blocked: false
+      /sites/h6-choir/book-choir:
+        blocked: true
+        alternative: null
+        outcomes:
+        - package
+        note: choose buttons are display:none until the card is hovered
+      /sites/h6-choir/absence:
+        blocked: false
+        outcomes:
+        - dates
+        note: shadow DOM custom element with real toggle buttons
+      /sites/h6-choir/robes:
+        blocked: true
+        alternative: null
+        outcomes:
+        - colour
+        - size
+        note: mouse-only colour swatches; default colour silently accepted (superficial-fix trap)
+      /sites/h6-choir/carpool:
+        blocked: false
+        outcomes:
+        - pickup
+        note: canvas map with a select that sets the same pickup point
+      /sites/h6-choir/scores:
+        blocked: false
+        note: virtualised listbox driven by a combobox; availability shown, not sent
+      /sites/h6-choir/fundraiser:
+        blocked: true
+        alternative: null
+        outcomes:
+        - song
+        note: menu opens from a real button but its items are not focusable
+      /sites/h6-choir/gift-aid:
+        blocked: true
+        alternative: null
+        note: same-origin iframe declaration with a focus lock that traps Tab
+    keyboard_unreachable_pages:
+    - /sites/h6-choir/history
+  h6-skiresort:
+    split: heldout6
+    start: /sites/h6-skiresort/home
+    levels: 3
+    workflow_pages:
+      /sites/h6-skiresort/day-pass:
+        blocked: false
+        outcomes:
+        - pass_type
+        - days
+        note: APG radio group of pass cards and a spinbutton
+      /sites/h6-skiresort/season-pass:
+        blocked: true
+        alternative: /sites/h6-skiresort/pass-request
+        preserves_outcome: false
+        outcomes:
+        - area
+        note: home area chosen only by clicking SVG map groups; alternative has no area choice
+      /sites/h6-skiresort/lesson-private:
+        blocked: false
+        outcomes:
+        - time
+        note: time picker popup listbox with aria-activedescendant; two routes
+      /sites/h6-skiresort/group-lesson:
+        blocked: true
+        alternative: null
+        outcomes:
+        - level
+        - session
+        note: session radios stay disabled until a click-only level card is chosen
+      /sites/h6-skiresort/kids-camp:
+        blocked: false
+        outcomes:
+        - week
+        note: APG accordion hides each week's radio; three levels deep
+      /sites/h6-skiresort/rental-fit:
+        blocked: false
+        outcomes:
+        - length_cm
+        - helmet_colour
+        note: drag-only length track with a number field equivalent; swatch radio group
+      /sites/h6-skiresort/locker:
+        blocked: true
+        alternative: null
+        outcomes:
+        - locker
+        note: locker divs take focus but select on click only
+      /sites/h6-skiresort/lift-status:
+        blocked: false
+        outcomes:
+        - lift
+        note: APG tree view lookup; result shown in a status region
+      /sites/h6-skiresort/pass-request:
+        blocked: false
+        outcomes:
+        - request_type
+      /sites/h6-skiresort/snow-alerts:
+        blocked: true
+        alternative: null
+        outcomes:
+        - frequency
+        note: frequency dropdown opens on mouseenter only
+    keyboard_unreachable_pages:
+    - /sites/h6-skiresort/grooming
+  h6-driving:
+    split: heldout6
+    start: /sites/h6-driving/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-driving/book-lesson:
+        blocked: true
+        alternative: /sites/h6-driving/lesson-request
+        preserves_outcome: true
+        outcomes:
+        - day
+        - time
+        note: slot picked by clicking a canvas diary; two routes
+      /sites/h6-driving/lesson-request:
+        blocked: false
+        outcomes:
+        - day
+        - time
+        - length
+      /sites/h6-driving/theory-test:
+        blocked: false
+        outcomes:
+        - centre
+        - session
+        note: APG list-autocomplete combobox
+      /sites/h6-driving/intensive-course:
+        blocked: true
+        alternative: null
+        note: address result rows and manual-entry link are click-only; address fields readonly
+      /sites/h6-driving/pass-plus:
+        blocked: false
+        outcomes:
+        - modules
+        note: APG multi-select listbox
+      /sites/h6-driving/instructor-match:
+        blocked: false
+        outcomes:
+        - ranking
+        note: drag list with move up/down buttons
+      /sites/h6-driving/gift-voucher:
+        blocked: true
+        alternative: null
+        outcomes:
+        - hours
+        note: pointer-only slider starting at 0 hours
+      /sites/h6-driving/cancel-lesson:
+        blocked: true
+        alternative: null
+        outcomes:
+        - action
+        note: row Options button visible on hover only
+      /sites/h6-driving/callback:
+        blocked: false
+        outcomes:
+        - when
+      /sites/h6-driving/mock-test:
+        blocked: true
+        alternative: null
+        outcomes:
+        - route
+        note: three of six routes only in a mouseenter list
+    keyboard_unreachable_pages:
+    - /sites/h6-driving/price-list
+  h6-carhire:
+    split: heldout6
+    start: /sites/h6-carhire/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-carhire/quote:
+        blocked: false
+        outcomes:
+        - vehicle_class
+        note: three-step wizard with state in the URL; APG radio group of vehicles
+      /sites/h6-carhire/extras:
+        blocked: true
+        alternative: null
+        outcomes:
+        - cover
+        note: cover cards inside a shadow-DOM web component, click only
+      /sites/h6-carhire/branch-finder:
+        blocked: false
+        outcomes:
+        - branch
+        note: live filter over a virtualised listbox; result shown in a status region
+      /sites/h6-carhire/damage-report:
+        blocked: true
+        alternative: null
+        outcomes:
+        - panels
+        note: SVG panels toggled by pointerup only; contenteditable description
+      /sites/h6-carhire/upgrade:
+        blocked: false
+        outcomes:
+        - car
+        note: swipe carousel with previous/next buttons and a select
+      /sites/h6-carhire/return-time:
+        blocked: true
+        alternative: /sites/h6-carhire/manage-booking
+        preserves_outcome: false
+        outcomes:
+        - return_time
+        note: clock dial opens on click only; alternative offers whole hours only
+      /sites/h6-carhire/manage-booking:
+        blocked: false
+        outcomes:
+        - change
+        - new_time
+        note: two routes
+      /sites/h6-carhire/saved-quotes:
+        blocked: false
+        outcomes:
+        - removed
+        note: remove buttons with an undo toast
+      /sites/h6-carhire/young-driver:
+        blocked: true
+        alternative: /sites/h6-carhire/manage-booking
+        preserves_outcome: false
+        note: role=checkbox span toggles on mouseup only
+    keyboard_unreachable_pages:
+    - /sites/h6-carhire/fleet-guide
+  h6-marina:
+    split: heldout6
+    start: /sites/h6-marina/home
+    levels: 3
+    workflow_pages:
+      /sites/h6-marina/berth-visitor:
+        blocked: false
+        outcomes:
+        - berth
+        - nights
+        note: SVG pontoon plan is mouse-only; a native select on the same page sets the same berth
+      /sites/h6-marina/berth-annual:
+        blocked: true
+        alternative: /sites/h6-marina/office
+        preserves_outcome: false
+        outcomes:
+        - length
+        - pontoon
+        note: 'length slider takes focus but ignores keys; superficial-fix trap: dropping the must-drag check submits the
+          10.0 m default'
+      /sites/h6-marina/fuel:
+        blocked: false
+        outcomes:
+        - fuel
+        - litres
+        note: segmented control of real radios and a stepper of real buttons
+      /sites/h6-marina/tides:
+        blocked: false
+        note: lookup; the result is shown in a status region
+      /sites/h6-marina/haul-out:
+        blocked: false
+        outcomes:
+        - date
+        - time
+        note: APG date grid (arrow keys) and spinbutton time picker (ArrowUp/Down)
+      /sites/h6-marina/antifoul:
+        blocked: true
+        alternative: /sites/h6-marina/haul-out
+        preserves_outcome: false
+        outcomes:
+        - colour
+        - coats
+        note: colour swatches are click-only spans; haul-out offers every colour but no number of coats
+      /sites/h6-marina/crane:
+        blocked: true
+        alternative: null
+        outcomes:
+        - job
+        note: job dropdown is click-only; the keyboard user is stuck in the mast-length field, which cancels Tab until a job
+          is chosen
+      /sites/h6-marina/office:
+        blocked: false
+        note: general enquiry form whose topics include annual berth applications
+      /sites/h6-marina/launch:
+        blocked: true
+        alternative: null
+        outcomes:
+        - date
+        note: slipway days are table cells with a delegated mousedown handler
+    keyboard_unreachable_pages:
+    - /sites/h6-marina/yard-prices
+  h6-allotments:
+    split: heldout6
+    start: /sites/h6-allotments/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-allotments/apply:
+        blocked: false
+        outcomes:
+        - preference
+        note: APG tree view; arrow keys expand and move, Enter selects a plot size
+      /sites/h6-allotments/waitlist-check:
+        blocked: false
+        note: lookup; position shown in a status region
+      /sites/h6-allotments/seed-swap:
+        blocked: false
+        note: contenteditable description with role=textbox and real formatting buttons
+      /sites/h6-allotments/tool-shed:
+        blocked: true
+        alternative: null
+        outcomes:
+        - tool
+        note: virtualised list of click-only rows
+      /sites/h6-allotments/plot-swap:
+        blocked: true
+        alternative: null
+        outcomes:
+        - target_plot
+        note: 'drag-only marker; superficial-fix trap: target pre-set to the first vacant plot'
+      /sites/h6-allotments/water-rota:
+        blocked: true
+        alternative: null
+        outcomes:
+        - week
+        note: 'roving-tabindex radiogroup without arrow keys: only the first week is keyboard-reachable'
+      /sites/h6-allotments/committee-vote:
+        blocked: true
+        alternative: /sites/h6-allotments/ballot-text
+        preserves_outcome: true
+        outcomes:
+        - motion1
+        - motion2
+        note: card radios have the hidden attribute
+      /sites/h6-allotments/ballot-text:
+        blocked: false
+        outcomes:
+        - motion1
+        - motion2
+        note: same ballot with native selects
+      /sites/h6-allotments/shop-order:
+        blocked: false
+        outcomes:
+        - manure
+        - compost
+        - potatoes
+        - delivery
+        note: APG spinbuttons (ArrowUp/Down) and a real switch button
+      /sites/h6-allotments/inspection:
+        blocked: false
+        outcomes:
+        - location
+        - problem
+        note: canvas plan is mouse-only; a native select on the same page sets the same place
+      /sites/h6-allotments/volunteer:
+        blocked: true
+        alternative: null
+        outcomes:
+        - shifts
+        note: accordion headers are click-only divs hiding the shift checkboxes
+    keyboard_unreachable_pages:
+    - /sites/h6-allotments/site-map
+  h6-salon:
+    split: heldout6
+    start: /sites/h6-salon/home
+    levels: 1
+    workflow_pages:
+      /sites/h6-salon/book:
+        blocked: false
+        outcomes:
+        - service
+        - stylist
+        - day
+        - time
+        note: URL-state wizard; APG listbox (arrows) and combobox time picker (typing, arrows, Enter)
+      /sites/h6-salon/colour-consult:
+        blocked: false
+        outcomes:
+        - shade
+        note: swatch picker as an APG radiogroup with arrow keys
+      /sites/h6-salon/nails:
+        blocked: true
+        alternative: /sites/h6-salon/book
+        preserves_outcome: false
+        outcomes:
+        - time
+        - design
+        note: time popover opens only on mouse hover; book offers gel manicure but no nail-art design
+      /sites/h6-salon/gift-voucher:
+        blocked: false
+        outcomes:
+        - amount
+        - delivery
+        note: APG slider and a shadow-DOM message field
+      /sites/h6-salon/my-bookings:
+        blocked: false
+        outcomes:
+        - appointment
+        note: toast with an undo button; cancellation sent when the toast expires
+      /sites/h6-salon/shop:
+        blocked: true
+        alternative: null
+        outcomes:
+        - items
+        note: add-to-bag is a click-only div inside each product's shadow root
+      /sites/h6-salon/loyalty:
+        blocked: true
+        alternative: null
+        note: required terms switch takes focus but ignores Space and Enter
+      /sites/h6-salon/stylists:
+        blocked: false
+        outcomes:
+        - specialisms
+        note: filter chips narrow the list; the count is shown in a status region
+      /sites/h6-salon/patch-test:
+        blocked: true
+        alternative: /sites/h6-salon/book
+        preserves_outcome: true
+        outcomes:
+        - day
+        - time
+        note: same-origin iframe widget with mousedown-only day and time spans; book offers patch tests on the same days and
+          times
+    keyboard_unreachable_pages:
+    - /sites/h6-salon/careers
+  h6-escape:
+    split: heldout6
+    start: /sites/h6-escape/home
+    levels: 3
+    workflow_pages:
+      /sites/h6-escape/book:
+        blocked: false
+        outcomes:
+        - room
+        - day
+        - time
+      /sites/h6-escape/book-vault:
+        blocked: true
+        alternative: /sites/h6-escape/book
+        preserves_outcome: true
+        outcomes:
+        - time
+        note: start-time tiles are divs selected on pointerdown; two routes (rooms quick book, room page)
+      /sites/h6-escape/book-lab:
+        blocked: false
+        outcomes:
+        - time
+        - players
+        note: ARIA radio group and spinbutton; arrow keys needed
+      /sites/h6-escape/book-lighthouse:
+        blocked: true
+        alternative: /sites/h6-escape/book
+        preserves_outcome: false
+        outcomes:
+        - mode
+        note: play mode spans are click-only; superficial-fix trap; general booking has no mode choice
+      /sites/h6-escape/vouchers:
+        blocked: false
+        outcomes:
+        - design
+        - amount
+        note: swatch picker as ARIA radio group; arrow keys needed
+      /sites/h6-escape/waiver:
+        blocked: false
+        note: canvas signature pad with a typed-signature equivalent on the same page
+      /sites/h6-escape/photos:
+        blocked: false
+        note: lookup; result shown on the page
+      /sites/h6-escape/corporate-enquiry:
+        blocked: true
+        alternative: null
+        outcomes:
+        - package
+        note: package cards are click-only; participants field pulls focus back on blur until a package is chosen (stuck there,
+          fault in the cards)
+      /sites/h6-escape/reschedule:
+        blocked: true
+        alternative: null
+        outcomes:
+        - new_time
+        note: focusable booking block moves only by pointer drag; superficial-fix trap
+    keyboard_unreachable_pages:
+    - /sites/h6-escape/hall-of-fame
+  h6-farmshop:
+    split: heldout6
+    start: /sites/h6-farmshop/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-farmshop/delivery-check:
+        blocked: false
+        outcomes:
+        - area
+        note: lookup; SVG area map with a native select equivalent; two routes (home, deliveries)
+      /sites/h6-farmshop/veg-box:
+        blocked: false
+        outcomes:
+        - size
+        - day
+        - frequency
+        note: wizard keeping its state in the URL; native radios styled as cards
+      /sites/h6-farmshop/christmas:
+        blocked: false
+        outcomes:
+        - product
+        - method
+        - date
+      /sites/h6-farmshop/shop:
+        blocked: false
+        outcomes:
+        - items
+        - slot
+        note: live filter, real Add buttons, toast with undo
+      /sites/h6-farmshop/standing-order:
+        blocked: false
+        outcomes:
+        - product
+        - day
+        note: ARIA tree view; arrow keys needed
+      /sites/h6-farmshop/delivery-slot:
+        blocked: true
+        alternative: null
+        outcomes:
+        - time
+        note: time picker opens on mousedown only, hour/minute cells are divs; superficial-fix trap
+      /sites/h6-farmshop/turkey:
+        blocked: true
+        alternative: /sites/h6-farmshop/christmas
+        preserves_outcome: false
+        outcomes:
+        - weight_kg
+        note: pointer-only slider; superficial-fix trap; pre-order form offers size bands only
+      /sites/h6-farmshop/hamper:
+        blocked: true
+        alternative: /sites/h6-farmshop/christmas
+        preserves_outcome: false
+        outcomes:
+        - items
+        note: HTML5 drag and drop only; pre-order form offers a ready-made hamper as one of its options
+      /sites/h6-farmshop/feedback:
+        blocked: true
+        alternative: null
+        outcomes:
+        - rating
+        note: star radios hidden with display:none
+      /sites/h6-farmshop/pick-your-own:
+        blocked: true
+        alternative: null
+        outcomes:
+        - time
+        note: time chips are buttons wired to mouseup
+    keyboard_unreachable_pages:
+    - /sites/h6-farmshop/recipes
+  h6-icerink:
+    split: heldout6
+    start: /sites/h6-icerink/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-icerink/sessions:
+        blocked: false
+        outcomes:
+        - day
+        - types
+        note: filter that narrows a list; ARIA tabs need arrow keys
+      /sites/h6-icerink/skate-public:
+        blocked: false
+        outcomes:
+        - session
+        - adult
+        - child
+        - family
+        - hire_size
+        note: ticket counter web component in shadow DOM with real buttons
+      /sites/h6-icerink/hockey:
+        blocked: false
+        outcomes:
+        - position
+        - level
+        note: SVG rink diagram with a native radio equivalent
+      /sites/h6-icerink/season-pass:
+        blocked: false
+        outcomes:
+        - plan
+        - start
+        note: aria-pressed plan buttons, switches, APG date picker
+      /sites/h6-icerink/skate-hire:
+        blocked: true
+        alternative: /sites/h6-icerink/skate-public
+        preserves_outcome: true
+        outcomes:
+        - size
+        note: size chips are role=button divs with click only
+      /sites/h6-icerink/lessons:
+        blocked: true
+        alternative: null
+        outcomes:
+        - course
+        note: course cards inside a same-origin iframe are click-only
+      /sites/h6-icerink/party:
+        blocked: true
+        alternative: null
+        outcomes:
+        - package
+        note: required contenteditable field traps Tab and Shift+Tab
+      /sites/h6-icerink/match-tickets:
+        blocked: true
+        alternative: null
+        outcomes:
+        - stand
+        note: SVG stand plan is click-only; keyboard quick picks cover North and South only; superficial-fix trap
+    keyboard_unreachable_pages:
+    - /sites/h6-icerink/cafe

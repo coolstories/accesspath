@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adopt an animal | Fernhollow City Zoo</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+.site-header.zoo { background: #1f4d2b; flex-wrap: wrap; }
+.zoo nav { display: flex; align-items: center; flex-wrap: wrap; }
+.zoo nav a { color: #f3f7e9; }
+.mega { position: relative; display: inline-block; margin-right: 14px; color: #f3f7e9; cursor: default; }
+.mega-trigger { display: inline-block; padding: 4px 0; }
+.mega-panel { display: none; position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #9bb38f; padding: 10px 14px; min-width: 220px; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.mega:hover .mega-panel { display: block; }
+.mega-panel a { display: block; color: #1f4d2b !important; padding: 4px 0; }
+.mega-panel span { display: block; color: #6b6f66; padding: 4px 0; }
+main { border-top: 4px solid #e08a1e; }
+button, .btn { background: #2f6b3a; border-color: #2f6b3a; border-radius: 18px; }
+.promo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 18px; }
+.promo a { display: block; padding: 16px; border: 1px solid #cfd9c8; background: #f4f8ef; color: #1f4d2b; text-decoration: none; font-weight: 600; border-radius: 6px; }
+.link-list li { margin: 0 0 8px; }
+
+.lb { list-style: none; margin: 0; padding: 4px 0; border: 1px solid #8a8f96; max-width: 340px; border-radius: 4px; }
+.lb li { padding: 6px 12px; cursor: pointer; }
+.lb li.focus { background: #2f6b3a; color: #fff; }
+.tiers { display: flex; gap: 10px; }
+.tier span { display: block; border: 2px solid #cfd9c8; border-radius: 8px; padding: 10px 14px; cursor: pointer; min-width: 130px; }
+.tier input:checked + span { border-color: #2f6b3a; background: #eef5ea; }
+.tier input:focus-visible + span { outline: 3px solid #c4570c; outline-offset: 2px; }
+
+</style>
+</head>
+<body>
+<header class="site-header zoo">
+  <span class="brand">Fernhollow City Zoo</span>
+  <nav aria-label="Main">
+    <a href="/sites/h5-zoo/home">Home</a>
+    <a href="/sites/h5-zoo/visit">Plan your visit</a>
+    <div class="mega"><span class="mega-trigger">Animals &#9662;</span>
+      <div class="mega-panel">
+        <a href="/sites/h5-zoo/keeper-diaries">Keeper diaries</a>
+        <span>Animal A&ndash;Z (coming soon)</span>
+        <span>Conservation projects (coming soon)</span>
+      </div>
+    </div>
+    <a href="/sites/h5-zoo/support">Support us</a>
+    <a href="/sites/h5-zoo/learn">Learning</a>
+    <a href="/sites/h5-zoo/tickets">Buy tickets</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Adopt an animal</h1>
+<p class="lede">A symbolic adoption pays for a week of food and enrichment. Choose an animal and a pack.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label" id="an-l">Animal to adopt</span>
+  <ul id="animals" role="listbox" tabindex="0" aria-labelledby="an-l" class="lb">
+    <li role="option" id="an-0" aria-selected="false" data-v="Snow leopard (Tashi)">Snow leopard (Tashi)</li>
+    <li role="option" id="an-1" aria-selected="false" data-v="Okapi (Bramble)">Okapi (Bramble)</li>
+    <li role="option" id="an-2" aria-selected="false" data-v="Rockhopper penguin (Pebble)">Rockhopper penguin (Pebble)</li>
+    <li role="option" id="an-3" aria-selected="false" data-v="Fennec fox (Sable)">Fennec fox (Sable)</li>
+    <li role="option" id="an-4" aria-selected="false" data-v="Komodo dragon (Ember)">Komodo dragon (Ember)</li>
+    <li role="option" id="an-5" aria-selected="false" data-v="Red panda (Juniper)">Red panda (Juniper)</li>
+  </ul></div>
+  <fieldset class="tiers"><legend>Adoption pack</legend>
+    <label class="tier"><input type="radio" name="pack" value="Digital pack" class="sr-only"><span>Digital pack<br><b>$25</b></span></label>
+    <label class="tier"><input type="radio" name="pack" value="Plush pack" class="sr-only"><span>Plush toy pack<br><b>$45</b></span></label>
+    <label class="tier"><input type="radio" name="pack" value="Keeper pack" class="sr-only"><span>Keeper for a day pack<br><b>$90</b></span></label>
+  </fieldset>
+  <div class="field"><label for="arecip">Name on the certificate</label><input type="text" id="arecip"></div>
+  <div class="field"><label for="aemail">Your email</label><input type="email" id="aemail"></div>
+  <button type="submit">Complete adoption</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-zoo/encounter-list">Animal encounters: full list</a><a href="/sites/h5-zoo/feedback">Rate your visit</a><a href="/sites/h5-zoo/support">Ways to give</a></p>
+  <p>Fernhollow City Zoo is a fictional organisation on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const lb = document.getElementById('animals');
+const opts = Array.from(lb.querySelectorAll('[role=option]'));
+let active = -1;
+function select(i) {
+  active = Math.max(0, Math.min(opts.length - 1, i));
+  opts.forEach((o, j) => { o.setAttribute('aria-selected', String(j === active)); o.classList.toggle('focus', j === active); });
+  lb.setAttribute('aria-activedescendant', opts[active].id);
+  opts[active].scrollIntoView({ block: 'nearest' });
+}
+lb.addEventListener('focus', () => { if (active < 0) select(0); });
+lb.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); select(active + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); select(active - 1); }
+  else if (e.key === 'Home') { e.preventDefault(); select(0); }
+  else if (e.key === 'End') { e.preventDefault(); select(opts.length - 1); }
+  else if (/^[a-z]$/i.test(e.key)) {
+    const k = e.key.toLowerCase();
+    for (let s = 1; s <= opts.length; s++) { const j = (active + s) % opts.length; if (opts[j].dataset.v.toLowerCase().startsWith(k)) { select(j); break; } }
+  }
+});
+opts.forEach((o, i) => o.addEventListener('click', () => { select(i); lb.focus(); }));
+Bench.wire(form, () => {
+  const sel = opts.find((o) => o.getAttribute('aria-selected') === 'true');
+  if (!sel) return 'Choose an animal to adopt.';
+  const p = form.querySelector('input[name=pack]:checked');
+  if (!p) return 'Choose an adoption pack.';
+  const email = Bench.val('aemail');
+  if (!email.includes('@')) return 'Enter your email address.';
+  return { animal: sel.dataset.v, pack: p.value, certificate_name: Bench.val('arecip'), email };
+}, 'Thank you for adopting');
+
+</script>
+</body>
+</html>

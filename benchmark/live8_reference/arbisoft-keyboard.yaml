@@ -1,0 +1,301 @@
+site: arbisoft-keyboard
+audited_at: "2026-12-12T13:14:12Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 (Playwright 1.58.0), viewport 1280x860. Start page
+  https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+  (Next.js app). Every attempt ran in a fresh browser context (fresh localStorage) with
+  a route handler (scripts/arbisoft-keyboard/safety.py) that aborts and logs any
+  POST/PUT/PATCH/DELETE, any WebSocket, and any top-level navigation leaving
+  /developers-guidelines/operable/keyboard-accessible/ on this host. Final run: no
+  request had to be aborted (safety log empty); no 429 or bot challenge. Page loads were
+  spaced >= 2.5 s apart. Clipboard read/write permission granted to the origin in every
+  context (needed so the Copy Code handler can succeed in headless Chromium, both modes).
+  Files read: served and rendered HTML of the page and the same-site Next.js chunks
+  (saved in scripts/arbisoft-keyboard/source/; js_a7b4e77d7be5876d.js holds the page
+  body: tabs, copy, checklist, quiz; js_b2ee8fd788830ce6.js holds header, About Us menu,
+  site search combobox and the accessibility-tools widget). Scripts: recon.py
+  (inventory), audit.py (all tasks; output in audit_output.txt). Keyboard attempts used
+  only page.keyboard; state was observed with read-only evaluate calls. Task selection:
+  the page in scope has no live demo widget (the Good/Bad example previews are static
+  images); all header/footer links except the search results lead outside the scope
+  prefix, so the only in-scope navigation is via the site search. The accessibility-tools
+  panel exposes ~20 setting buttons; because of the 15-task cap one representative
+  pressed-toggle (Dark Contrast) was audited, plus opening and closing the panel. The
+  skip link is keyboard-only (off-screen until focused) and so not a mouse task.
+tasks:
+  - id: about-menu-open
+    task: Open the "About Us" dropdown menu in the header.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      button#more-button (aria-haspopup="true", aria-expanded, aria-controls="more-menu")
+      toggles div#more-menu[role=menu] with three a[role=menuitem][tabindex=-1] links
+      (Team, Our Activity, Blogs). Button has onKeyDown for ArrowDown/Enter/Space.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click About Us -> aria-expanded=true, #more-menu display block, visible.
+      Keyboard: Tab x4 from page start -> button#more-button; Enter -> menu opens and focus
+      moves to first menuitem "Team"; ArrowDown -> "Our Activity", ArrowDown -> "Blogs".
+    judgement: ""
+    notes: >
+      The menu links themselves lead outside the audit scope (/our-team etc.) and were not
+      followed.
+  - id: about-menu-close
+    task: Close the open "About Us" dropdown menu.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      Same button#more-button / div#more-menu[role=menu]; menu onKeyDown handles Escape
+      (close + refocus button); document mousedown outside closes it.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click About Us (open), click again -> display none, aria-expanded=false;
+      reopen and click on page body -> also closes. Keyboard: Tab x4, Enter (open, focus on
+      "Team"), Escape -> menu display none, aria-expanded=false, focus back on
+      button#more-button.
+    judgement: ""
+    notes: >
+      Minor focus-management defect: pressing Tab on the last menu item ("Blogs") closes
+      the menu and the handler tries to focus input[aria-label='Search'], which does not
+      exist, so focus drops to <body>; the next Tab lands on the search input, so the user
+      is not stuck.
+  - id: site-search-show-results
+    task: Type a query into the header site search and see the matching results list.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      input[role=combobox][aria-autocomplete=list] (placeholder "Search guidelines…",
+      no aria-label) inside the header; on input it shows a popup with a category
+      tablist and ul[role=listbox] of li[role=option] containing links.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the input, type "keyboard" -> aria-expanded=true, listbox with 3 options
+      (dev keyboard, dev no-keyboard-trap, PM keyboard). Keyboard: Tab x5 -> search input,
+      type "keyboard" -> same popup and same 3 options.
+    judgement: ""
+    notes: >
+      Purely client-side filter of a static index; no request is sent.
+  - id: site-search-category-filter
+    task: Filter the search results by category (e.g. switch from "All" to "PMs").
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      div[role=tablist][aria-label="Search categories"] with button[role=tab] All / Design
+      / Devs / PMs (roving tabindex); a document-level keydown handler maps
+      ArrowLeft/ArrowRight to category changes while the popup is open.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: type "keyboard", click "PMs" tab -> aria-selected PMs, results reduced to the
+      single PM keyboard page. Keyboard: Tab x5 to search input, type "keyboard",
+      ArrowLeft -> category wraps from All to PMs, focus moves to the PMs tab, results
+      reduced to the PM page; ArrowRight -> back to All.
+    judgement: ""
+    notes: >
+      Side effect: ArrowLeft/ArrowRight are captured globally while the popup is open, so
+      they cannot move the text caret inside the search input.
+  - id: site-search-open-in-scope-result
+    task: Use the site search to open the in-scope "No Keyboard Trap" guideline page.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      Search combobox + li[role=option] > a[href="/developers-guidelines/operable/keyboard-accessible/no-keyboard-trap"];
+      ArrowDown/ArrowUp set aria-activedescendant, Enter does window.location.href to the
+      active option.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: type "trap", click the single result -> URL
+      /developers-guidelines/operable/keyboard-accessible/no-keyboard-trap, h1 "What is No
+      Keyboard Trap?". Keyboard: Tab x5 to input, type "trap", ArrowDown
+      (aria-activedescendant=..-result-0, focus stays in input), Enter -> same URL and h1.
+    judgement: ""
+    notes: ""
+  - id: example-tab-show-bad
+    task: Switch the "Good vs Bad Examples" tabs to show the Bad Example.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      div[role=tablist][aria-label="Keyboard example filter"] with button#good-example-tab
+      and button#bad-example-tab (role=tab, aria-selected, roving tabindex 0/-1,
+      arrow/Home/End handlers) controlling div#example-panel[role=tabpanel].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click "Bad Example" -> aria-selected=true, panel label "Bad Example of
+      Keyboard" with code <div onclick="save()">Save</div>. Keyboard: Tab x7 ->
+      #good-example-tab; ArrowRight -> focus and selection move to #bad-example-tab, panel
+      shows the Bad Example.
+    judgement: ""
+    notes: >
+      The Bad Example's <div onclick> "Save" is only shown as a code snippet and a static
+      image, not as a live control, so there is nothing to operate in it.
+  - id: example-tab-back-to-good
+    task: Switch the example tabs back from Bad Example to Good Example.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      Same tablist (#good-example-tab / #bad-example-tab).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Bad, then click Good -> Good aria-selected=true, label "Good Example of
+      Keyboard". Keyboard: Tab x7 to Good tab, End -> Bad selected, Home -> Good selected;
+      also ArrowRight then ArrowLeft returns to Good.
+    judgement: ""
+    notes: ""
+  - id: copy-code
+    task: Copy the example code snippet with the "Copy Code" button.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      <button aria-live="polite"> "Copy Code" inside #example-panel; onClick calls
+      navigator.clipboard.writeText(code) and shows "Copied!" for 2 s.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> label "Copied!", clipboard = <button type="button">Save</button>.
+      Keyboard: Tab x8 -> "Copy Code" button, Enter -> "Copied!", same clipboard text.
+    judgement: ""
+    notes: >
+      Clipboard permission was granted to the context so headless Chromium allows the
+      write in both modes.
+  - id: checklist-tick-item
+    task: Tick an item in the Implementation Checklist and see the progress update.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      Native input[type=checkbox]#checklist-0..4 with label[for]; progress text in
+      span[aria-live=polite] and div[role=progressbar].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click #checklist-0 -> "1 / 5 completed (20%)"; click label of item 1 -> "2 /
+      5". Keyboard: Tab x10 -> #checklist-0, Space -> "1 / 5 completed (20%)"; Tab, Space
+      -> "2 / 5".
+    judgement: ""
+    notes: ""
+  - id: checklist-reset
+    task: Reset the Implementation Checklist with the "Reset" button.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      Native <button type=button> "Reset" (before the checkboxes in DOM order) which
+      unchecks all items.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: tick items 0 and 2 ("2 / 5"), click Reset -> "0 / 5 completed (0%)", all
+      unchecked. Keyboard: Tab x10 to #checklist-0, Space, Tab, Tab, Space ("2 / 5"),
+      Shift+Tab x3 -> Reset, Enter -> "0 / 5", all unchecked.
+    judgement: ""
+    notes: ""
+  - id: knowledge-check-answer
+    task: Answer a Knowledge Check question (Yes/No) and see the score update.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      Native Yes/No <button type=button> per question; after answering both buttons get
+      disabled; score in div[aria-live=polite] ("Score: n / 3 · Answered: n / 3") and a
+      correct/wrong reason paragraph appears.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Q1 "Yes" -> "Score: 1 / 3 · Answered: 1 / 3", feedback "Correct. The
+      good example follows the intended accessible pattern." Keyboard: Tab x15 -> Q1 "Yes",
+      Enter -> same score text.
+    judgement: ""
+    notes: >
+      Focus-management defect: the answered button becomes disabled, so focus drops to
+      <body>. Chromium keeps the sequential focus starting point, so the next Tab lands on
+      the next question's "Yes" button and the user can continue.
+  - id: knowledge-check-reattempt
+    task: After answering all three questions, reset the quiz with "Reattempt".
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      Result box (aria-live=polite) appears when 3/3 answered, containing a native
+      <button> "Reattempt" which clears all answers.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Yes on Q1, Q2, Q3 -> "Score: 2 / 3 · Answered: 3 / 3", Reattempt shown;
+      click Reattempt -> "Answered: 0 / 3". Keyboard: Tab x15 -> Q1 Yes, Enter; Tab x1 ->
+      Q2 Yes, Enter; Tab x1 -> Q3 Yes, Enter (result + Reattempt shown); Tab x1 ->
+      Reattempt, Enter -> "Score: 0 / 3 · Answered: 0 / 3".
+    judgement: ""
+    notes: >
+      After every Enter in this flow focus fell to <body> (button disabled or removed);
+      Tab continued from the right place each time.
+  - id: a11y-panel-open
+    task: Open the floating "Accessibility Tools" panel.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      Fixed round <button aria-expanded aria-controls="a11y-widget-panel"> (sr-only text
+      "Toggle accessibility tools") toggling div#a11y-widget-panel[role=dialog] which is
+      inert + aria-hidden + opacity 0 when closed.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the floating button -> aria-expanded=true, panel not inert, opacity 1.
+      Keyboard: Tab x28 from page start (it is last in DOM order) -> toggle button, Enter ->
+      same open state; Tab -> panel's "Close" button. Shift+Tab x1 from page start also
+      reaches the toggle.
+    judgement: ""
+    notes: >
+      Focus is not moved into the panel on open, but the panel follows the toggle in DOM
+      order so the next Tab enters it.
+  - id: a11y-panel-close
+    task: Close the Accessibility Tools panel.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      "Close" <button> in the panel header (sr-only "Close accessibility panel"); a window
+      keydown listener also closes the panel on Escape.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: open, click Close -> aria-expanded=false, panel inert, opacity 0. Keyboard:
+      Shift+Tab x1 -> toggle, Enter (open), Tab -> Close, Enter -> closed (inert). Second
+      route: reopen, Tab x2 into panel, Escape -> closed.
+    judgement: ""
+    notes: >
+      After closing (Close button or Escape) focus drops to <body> instead of returning to
+      the toggle button; not blocking.
+  - id: a11y-panel-dark-contrast
+    task: Turn on the "Dark Contrast" setting in the Accessibility Tools panel.
+    page: /developers-guidelines/operable/keyboard-accessible/keyboard
+    controls: >
+      <button type=button aria-pressed> "Dark Contrast" in #a11y-widget-panel; sets
+      document.documentElement data-a11y-dark-contrast="on" (also Alt+Shift+D shortcut).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: open panel, click Dark Contrast -> aria-pressed=true,
+      html[data-a11y-dark-contrast=on]. Keyboard: Shift+Tab x1 -> toggle, Enter, Tab x5 ->
+      "Dark Contrast", Enter -> aria-pressed=true, data-a11y-dark-contrast=on.
+    judgement: "Chosen as the representative of the panel's ~18 same-kind setting buttons (15-task cap)."
+    notes: >
+      Some panel tools are inherently pointer-driven (Text Magnifier, Reading Mask, Reading
+      Guide follow mousemove) and were not audited as tasks.

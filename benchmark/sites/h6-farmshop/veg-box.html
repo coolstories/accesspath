@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veg boxes | Hollin Farm Shop</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3eee2; font-family: "Trebuchet MS", system-ui, sans-serif; }
+.hf-top { background: #3d5a2a; padding: 0 26px; display: flex; align-items: stretch; gap: 26px; }
+.hf-brand { color: #fff8e6; font: 700 21px "Trebuchet MS", sans-serif; text-decoration: none; padding: 14px 0; }
+.hf-top nav { display: flex; gap: 2px; align-items: stretch; }
+.hf-top nav a { color: #f1ecd8; text-decoration: none; padding: 16px 12px; }
+.hf-top nav a:hover { background: #2f4720; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(60, 50, 20, .12); max-width: 800px; }
+h1 { color: #3d5a2a; font-size: 25px; }
+button, .btn { background: #b4572a; border-color: #b4572a; border-radius: 20px; }
+button.secondary { background: #fff; color: #7e3a1a; border-color: #b4572a; }
+.hf-foot { max-width: 800px; margin: 0 auto 30px; font-size: 13px; color: #6b6450; }
+.hf-foot a { color: #3d5a2a; margin-right: 14px; }
+.promo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.promo > * { background: #fbf7ec; border: 1px solid #d8cfb4; border-radius: 8px; padding: 12px; }
+
+
+.steps { display: flex; gap: 0; list-style: none; padding: 0; margin: 0 0 16px; }
+.steps li { flex: 1; padding: 6px 10px; background: #ece5cf; color: #6b6450; border-right: 2px solid #fff; }
+.steps li.cur { background: #3d5a2a; color: #fff; }
+.box-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.box-card { border: 2px solid #d8cfb4; border-radius: 8px; padding: 10px; cursor: pointer; display: block; }
+.box-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.box-card b { display: block; font-size: 17px; }
+.box-card span { font-size: 13px; color: #6b6450; }
+.box-card:has(input:checked) { border-color: #3d5a2a; background: #eef3e4; }
+.box-card:has(input:focus-visible) { outline: 3px solid #b4572a; outline-offset: 2px; }</style>
+</head>
+<body>
+<header class="hf-top">
+  <a class="hf-brand" href="/sites/h6-farmshop/home">Hollin Farm Shop</a>
+  <nav aria-label="Shop">
+    <a href="/sites/h6-farmshop/shop">Click &amp; collect</a>
+    <a href="/sites/h6-farmshop/veg-box">Veg boxes</a>
+    <a href="/sites/h6-farmshop/deliveries">Deliveries</a>
+    <a href="/sites/h6-farmshop/christmas-hub">Christmas</a>
+    <a href="/sites/h6-farmshop/pick-your-own">Pick your own</a>
+    <a href="/sites/h6-farmshop/feedback">Reviews</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Start a veg box</h1>
+<ol class="steps" id="vb-steps"><li data-s="1">Box size</li><li data-s="2">Extras</li><li data-s="3">Delivery</li></ol>
+<form id="f" novalidate>
+  <section data-step="1">
+    <h2 tabindex="-1">Which size?</h2>
+    <fieldset><legend>Box size</legend><div class="box-cards"><label class="box-card"><input type="radio" name="size" value="Small"><b>Small</b><span>for 1 to 2, &pound;14 a box</span></label><label class="box-card"><input type="radio" name="size" value="Medium"><b>Medium</b><span>for 2 to 3, &pound;19 a box</span></label><label class="box-card"><input type="radio" name="size" value="Large"><b>Large</b><span>for 3 to 4, &pound;24 a box</span></label><label class="box-card"><input type="radio" name="size" value="Family"><b>Family</b><span>for 5 or more, &pound;30 a box</span></label></div></fieldset>
+    <button type="button" data-next="2">Next: extras</button>
+  </section>
+  <section data-step="2" hidden>
+    <h2 tabindex="-1">Anything extra?</h2>
+    <fieldset><legend>Add to every box (optional)</legend><label><input type="checkbox" name="extra" value="Half a dozen eggs"> Half a dozen eggs</label><br><label><input type="checkbox" name="extra" value="Sourdough loaf"> Sourdough loaf</label><br><label><input type="checkbox" name="extra" value="Two pints of milk"> Two pints of milk</label><br><label><input type="checkbox" name="extra" value="Seasonal fruit bag"> Seasonal fruit bag</label><br></fieldset>
+    <button type="button" class="secondary" data-back>Back</button> <button type="button" data-next="3">Next: delivery</button>
+  </section>
+  <section data-step="3" hidden>
+    <h2 tabindex="-1">When should it arrive?</h2>
+    <div class="field"><label for="vb-day">Delivery day</label><select id="vb-day"><option value="">Choose a day</option><option>Tuesday</option><option>Thursday</option><option>Saturday</option></select></div>
+    <fieldset><legend>How often?</legend>
+      <label><input type="radio" name="freq" value="Weekly"> Every week</label><br>
+      <label><input type="radio" name="freq" value="Fortnightly"> Every other week</label></fieldset>
+    <div class="field"><label for="vb-name">Name</label><input type="text" id="vb-name"></div>
+    <div class="field"><label for="vb-email">Email</label><input type="email" id="vb-email"></div>
+    <button type="button" class="secondary" data-back>Back</button> <button type="submit">Start my box</button>
+  </section>
+</form>
+</main>
+<footer class="hf-foot">
+  <p>Open Tuesday to Sunday, 9 till 5. <a href="/sites/h6-farmshop/deliveries">Delivery information</a> <a href="/sites/h6-farmshop/home">Home</a></p>
+  <p>Hollin Farm Shop is a fictional business on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+
+var form = document.getElementById('f');
+function qp() { return new URLSearchParams(location.search); }
+function step() { return qp().get('step') || '1'; }
+function show(focus) {
+  var p = qp(), s = step();
+  form.querySelectorAll('section[data-step]').forEach(function (sec) { sec.hidden = sec.dataset.step !== s; });
+  document.querySelectorAll('#vb-steps li').forEach(function (li) { li.classList.toggle('cur', li.dataset.s === s); });
+  form.querySelectorAll('input[name=size]').forEach(function (r) { r.checked = r.value === p.get('size'); });
+  var ex = (p.get('extras') || '').split('|');
+  form.querySelectorAll('input[name=extra]').forEach(function (c) { c.checked = ex.indexOf(c.value) >= 0; });
+  if (focus) form.querySelector('section[data-step="' + s + '"] h2').focus();
+}
+function go(s) { var p = qp(); p.set('step', s); history.pushState({}, '', location.pathname + '?' + p.toString()); show(true); }
+function save() {
+  var p = qp(), sz = form.querySelector('input[name=size]:checked');
+  if (sz) p.set('size', sz.value); else p.delete('size');
+  var ex = Array.prototype.map.call(form.querySelectorAll('input[name=extra]:checked'), function (c) { return c.value; });
+  if (step() === '2') p.set('extras', ex.join('|'));
+  history.replaceState({}, '', location.pathname + '?' + p.toString());
+}
+function next() {
+  save();
+  if (step() === '1') { if (!qp().get('size')) { Bench.showError(form, 'Choose a box size.'); return; } go('2'); }
+  else if (step() === '2') go('3');
+  var err = form.querySelector('.form-error'); if (err && step() !== '1') err.remove();
+}
+form.querySelectorAll('[data-next]').forEach(function (b) { b.addEventListener('click', next); });
+form.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { save(); history.back(); }); });
+window.addEventListener('popstate', function () { show(true); });
+form.addEventListener('submit', async function (e) {
+  e.preventDefault();
+  if (step() !== '3') { next(); return; }
+  var p = qp(), freq = form.querySelector('input[name=freq]:checked');
+  var f = {size: p.get('size') || '', extras: p.get('extras') || '', day: Bench.val('vb-day'), frequency: freq ? freq.value : '', name: Bench.val('vb-name'), email: Bench.val('vb-email')};
+  if (!f.size) { Bench.showError(form, 'Go back and choose a box size.'); return; }
+  if (!f.day || !f.frequency) { Bench.showError(form, 'Choose a delivery day and how often.'); return; }
+  if (!f.name || !/.+@.+/.test(f.email)) { Bench.showError(form, 'Please enter your name and email.'); return; }
+  try { var res = await Bench.submit(f); Bench.confirmation(form, 'Your veg box is set up', res.reference); }
+  catch (err) { Bench.showError(form, 'Something went wrong. Please try again.'); }
+});
+show(false);
+</script>
+</body>
+</html>

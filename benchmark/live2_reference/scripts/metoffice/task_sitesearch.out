@@ -1,0 +1,17 @@
+[mouse] clicked search icon at (1256, 226) input visible: True active: input#site-search-input-large-screen "Search"
+[mouse] submit button visible: True
+[mouse] clicked submit at (1180, 226)
+[mouse] url https://www.metoffice.gov.uk/search?query=climate+change summary: Search results (4380) Page 1 of 438
+[mouse] pager links: [['A', 'Next', None, '/search?query=climate change&page=2']]
+[mouse] clicked next at (1103, 450) url https://www.metoffice.gov.uk/search?query=climate%20change&page=2 summary: Search results (4369) Page 2 of 437
+[mouse] first result: Climate change in your area
+[mouse] blocked writes: [] count 0
+[mouse] blocked navs: []
+[keyboard] banner: Tab x3 -> Reject All, Enter
+[keyboard] Tab x15 -> button#search-button "" (accessible name of icon button: aria-label on inner span 'Expand search')
+[keyboard] Enter -> input#site-search-input-large-screen "Search" input visible: True
+[keyboard] typed, Enter -> https://www.metoffice.gov.uk/search?query=climate+change summary: Search results (4380) Page 1 of 438 active: body "Skip to main content Weather & climate Research programmes Services Ab"
+[keyboard] Tab x28 -> a "Next" href=/search?query=climate change&page=2
+[keyboard] Enter -> https://www.metoffice.gov.uk/search?query=climate%20change&page=2 summary: Search results (4369) Page 2 of 437
+[keyboard] blocked writes: [] count 0
+[keyboard] blocked navs: []

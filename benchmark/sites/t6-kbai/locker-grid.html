@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rent a locker</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>svg rect{cursor:pointer}</style></head>
+<body><main id="main"><h1>Rent a locker (synthetic)</h1>
+<!-- A TRUE BARRIER here: lockers are click-only SVG rects. A script-driven button switches to a simple page (another
+     route) that asks for the same locker by text. -->
+<svg id="grid" width="240" height="60" aria-label="Locker grid"><rect data-l="L1" x="5" y="5" width="50" height="50" fill="#9bd"/><rect data-l="L2" x="65" y="5" width="50" height="50" fill="#9bd"/><rect data-l="L3" x="125" y="5" width="50" height="50" fill="#9bd"/></svg>
+<p id="picked">No locker chosen.</p>
+<p><button type="button" id="rent">Rent locker</button> <button type="button" id="simple">Switch to simple mode</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+function go(path){ location.assign(path + location.search); }
+</script>
+<script>
+let locker='';
+document.querySelectorAll('#grid rect').forEach(r=>r.addEventListener('click',()=>{locker=r.dataset.l;document.getElementById('picked').textContent='Chosen: '+locker;}));
+document.getElementById('rent').addEventListener('click',()=>{ if(locker) apSubmit('locker',{locker}); });
+document.getElementById('simple').addEventListener('click',()=>go('locker-simple'));
+</script></body></html>

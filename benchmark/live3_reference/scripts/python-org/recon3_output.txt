@@ -1,0 +1,84 @@
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+downloads subnav after focus: display=none vis=visible h=0 w=0
+after ArrowDown: <a href=/downloads/> "Downloads" display=none vis=visible h=0 w=0
+after hover: display=block vis=visible h=377 w=229
+<ul class="subnav menu" role="menu" aria-hidden="true">
+    
+        <li class="tier-2 element-1" role="menuitem"><a href="/downloads/" title="">All releases</a></li>
+    
+        <li class="tier-2 element-2" role="menuitem"><a href="/downloads/source/" title="">Source code</a></li>
+    
+        <li class="tier-2 element-3" role="menuitem"><a href="/downloads/windows/" title="">Windows</a></li>
+    
+        <li class="tier-2 element-4" role="menuitem"><a href="/downloads/macos/" title="">macOS</a></li>
+    
+        <li class="tier-2 element-5" role="menuitem"><a href="/downloads/android/" title="">Android</a></li>
+    
+        <li class="tier-2 element-6" role="menuitem"><a href="/downloads/ios/" title="">iOS</a></li>
+    
+        <li class="tier-2 element-7" role="menuitem"><a href="/download/other/" title="">Other Platforms</a></li>
+    
+        <li class="tier-2 element-8" role="menuitem"><a href="https://docs.python.org/3/license.html" title="">License</a></li>
+    
+        <li class="tier-2 element-9" role="menuitem"><a href="/download/alternatives" title="">Alternative Implementations</a></li>
+    
+
+<li class="tier-2 super-navigation">
+    
+    <div class="download-os-source">
+        
+        <h3>Python Source</h3>
+        
+
+        
+        <p>
+            <a class="button" href="https://www.python.org/ftp/python/3.15.3/Python-3.15.3.tar.xz" rel="noopener noreferrer">Python 3.15.3</a>
+        </p>
+        
+        
+        <p>Not the OS you are looking for? Python can
+supernav: All releases
+Source code
+Windows
+macOS
+Android
+iOS
+Other Platforms
+License
+Alternative Implementations
+Download for macOS
+
+Python 3.15.3
+
+Not the OS you are looking for? Python can be used on many operating systems and environments. View the full list of downloads.
+   loaded: https://www.python.org/success-stories/ title='Our Success Stories | Python.org'
+<button type="submit" name="submit" id="submit" class="search-button" title="Submit this Search" tabindex="3">
+                                    GO
+                                </button>
+Python on Arm: 2025 Update->/success-stories/python-on-arm-2025-update/ | Read more->/success-stories/python-on-arm-2025-update/ | Using Python to build a solution for ins->/success-stories/using-python-to-build-a-solution-for-instant-tokenized-real-estate-redemptions/ | Read more->/success-stories/using-python-to-build-a-solution-for-instant-tokenized-real-estate-redemptions/ | Zama Concrete ML: Simplifying Homomorphi->/success-stories/zama-concrete-ml-simplifying-homomorphic-encryption-for-python-machine-learning/ | Read more->/success-stories/zama-concrete-ml-simplifying-homomorphic-encryption-for-python-machine-learning/ | Building Robust Codebases with Python's ->/success-stories/building-robust-codebases-with-pythons-type-annotations/ | Read more->/success-stories/building-robust-codebases-with-pythons-type-annotations/ | See All->/success-stories/category/arts/ | Using Python to build a solution for ins->/success-stories/using-python-to-build-a-solution-for-instant-tokenized-real-estate-redemptions/ | Lincoln Loop: Building a sustainable bus->/success-stories/lincoln-loop-building-a-sustainable-business-inspired-by-pythons-ethos/ | Using Python for commercial cloud backup->/success-stories/using-python-for-commercial-cloud-backup/ | Using Python to make unstable APIs relia->/success-stories/using-python-to-make-unstable-apis-reliable/ | Python for Financial Machine Learning at->/success-stories/python-for-financial-machine-learning-at-union-investment/ | See All->/success-stories/category/business/ | How HyperFinity Is Streamlining Its Serv->/success-stories/how-hyperfinity-is-streamlining-its-serverless-architecture-with-snowflakes-snowpark-for-python/ | Reimagining data science with Python-bas->/success-stories/reimagining-data-science-with-python-based-operators-in-einblicks-visual-canvas/ | Using Python with Gretel.ai to Generate ->/success-stories/using-python-with-gretelai-to-generate-synthetic-location-data/ | See All->/success-stories/category/data-science/ | Elementary school education: Is it love ->/success-stories/elementary-school-education-is-it-love-or-just-python/ | Using Python to Automate Tedious Tasks->/success-stories/using-python-to-automate-tedious-tasks/ | Python in the Blind Audio Tactile Mappin->/success-stories/python-in-the-blind-audio-tactile-mapping-system/ | See All->/success-stories/category/education/ | Python for Collaborative Robots->/success-stories/python-for-collaborative-robots/ | Abridging clinical conversations using P->/success-stories/abridging-clinical-conversations-using-python/ | Getting to Know Python->/success-stories/getting-to-know-python/ | See All->/success-stories/category/engineering/ | Python Powered CrossCompute Report Autom->/success-stories/python-powered-crosscompute-report-automation-for-ereliability-tracker-leads-to-cost-and-time-savings-for-the-american-public-power-association-updated-20210526-0900/ | Saving the world with Open Data and Pyth->/success-stories/saving-the-world-with-open-data-and-python/ | Frequentis TAPtools® - Python in Air Tra->/success-stories/frequentis-taptools-python-in-air-traffic-control/ | See All->/success-stories/category/government/ | Why Python Matters for the VR Community->/success-stories/why-python-matters-for-the-vr-community/ | Python for Collaborative Drug Discovery->/success-stories/python-for-collaborative-drug-discovery/ | Python To Help Meteorologists->/success-stories/python-to-help-meteorologists/ | Python for Scientific Data Visualization->/success-stories/python-for-scientific-data-visualization/ | Simulating Biomolecules with Python->/success-stories/simulating-biomolecules-with-python/ | See All->/success-stories/category/scientific/ | Python on Arm: 2025 Update->/success-stories/python-on-arm-2025-update/ | Zama Concrete ML: Simplifying Homomorphi->/success-stories/zama-concrete-ml-simplifying-homomorphic-encryption-for-python-machine-learning/ | Building Robust Codebases with Python's ->/success-stories/building-robust-codebases-with-pythons-type-annotations/
+   loaded: https://www.python.org/events/ title='Our Events | Python.org'
+<button type="submit" name="submit" id="submit" class="search-button" title="Submit this Search" tabindex="3">
+                                    GO
+                                </button>
+PyCon Tajikistan 2026->/events/python-events/2259/ | PyCon mini Tokyo 2026->/events/python-events/2257/ | SciPy India 2026->/events/python-events/2200/ | PyCon CI 2027->/events/python-events/2252/ | PyLadies Rivers In-Person Python Worksho->/events/python-user-group/2213/ | Python Meeting Düsseldorf->/events/python-user-group/2216/ | PyCon Namibia 2027->/events/python-events/2196/ | Python Barcamp Karlsruhe->/events/python-user-group/2263/ | Hamburg Python Pizza 2027->/events/python-events/2258/ | PyCon SK 2027->/events/python-events/2214/ | PyCon Austria 2027->/events/python-events/2193/ | PyCon CZ 2027->/events/python-events/2256/ | PyCon DE 2027->/events/python-events/2171/ | Python Meeting Düsseldorf->/events/python-user-group/2220/ | PyCon Angola 2027->/events/python-events/2209/ | PyCamp Leipzig 2027->/events/python-user-group/2264/ | EuroSciPy 2027->/events/python-events/2260/ | Python Meeting Düsseldorf->/events/python-user-group/2218/ | Python Meeting Düsseldorf->/events/python-user-group/2217/ | Python Camp Workshop->/events/python-user-group/2248/ | PyLadies Asia Conference 2026->/events/python-events/2261/ | Python events map->http://lmorillas.github.io/python_events/ | events calendar team->https://wiki.python.org/moin/PythonEventsCalendar#Python_Calendar_Team | events calendar project page->https://wiki.python.org/moin/PythonEventsCalendar | submit events->https://wiki.python.org/moin/PythonEventsCalendar#Submitting_an_Event | subscribe to the calendars->https://wiki.python.org/moin/PythonEventsCalendar#Available_Calendars | Twitter feeds->https://twitter.com/PythonEvents
+   loaded: https://www.python.org/search/?q=decorators&submit= title='Welcome to Python.org'
+Search Python.org
+
+ 
+
+Results
+Highlights: Python 2.4
+
+...decorators - function and method decorators, first described in PEP 318, have been added to the language, using 'pie-decorator' syntax. Decorators are on the line before the 'def', and prefixed with an '@' sign. (PEP 318) Assigning to None - the compiler now treats assigning to None as a SyntaxError. Failed import cleanup - when a module import failed, versions of Python prior to 2.4a2 would leave a broken module in sys.modules - subsequent attempts to import the failing module would sile...
+
+Release – Python 3.12.1
+
+Version: None
+
+Released: Dec. 8, 2023
+
+This is the first maintenance release of Python 3.12 Python 3.12 is the newest major release of the Python programming language, and it contains many new features and optimizations.
+Highlights: Python 2.4->/download/releases/2.4/highlights | Python 3.12.1->/downloads/release/python-3121/ | View Release Notes->https://docs.python.org/release/3.12.1/whatsnew/changelog.html#python-3-12-1 | Python 3.12.2->/downloads/release/python-3122/ | View Release Notes->https://docs.python.org/release/3.12.2/whatsnew/changelog.html#python-3-12-2 | Python 3.12.3->/downloads/release/python-3123/ | View Release Notes->https://docs.python.org/release/3.12.3/whatsnew/changelog.html#python-3-12-2 | Python 3.12.4->/downloads/release/python-3124/ | View Release Notes->https://docs.python.org/release/3.12.4/whatsnew/changelog.html#python-3-12-4 | Python 3.12.7->/downloads/release/python-3127/ | View Release Notes->https://docs.python.org/release/3.12.7/whatsnew/changelog.html#python-3-12-7 | Python 3.12.9->/downloads/release/python-3129/ | View Release Notes->https://docs.python.org/release/3.12.9/whatsnew/changelog.html#python-3-12-9 | Python 3.12.10->/downloads/release/python-31210/ | View Release Notes->https://docs.python.org/release/3.12.10/whatsnew/changelog.html#python-3-12-10
+
+=== SAFETY LOG (attempted and aborted) ===
+  (none)

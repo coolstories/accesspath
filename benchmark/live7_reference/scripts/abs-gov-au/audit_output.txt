@@ -1,0 +1,95 @@
+run at 2026-12-12T10:39:24Z
+chromium 145.0.7632.6
+
+=== search-toggle-open-close : MOUSE
+  [search-toggle-open-close/mouse] before: {'toggleExpanded': 'false', 'regionDisplay': 'none', 'regionH': 0, 'inputVisible': False}
+  [search-toggle-open-close/mouse] after mouse click on search icon: {'toggleExpanded': 'true', 'regionDisplay': 'block', 'regionH': 168, 'inputVisible': True}; focus INPUT#funnelback-search-query "Search ABS"
+  [search-toggle-open-close/mouse] after second click (close icon): {'toggleExpanded': 'false', 'regionDisplay': 'none', 'regionH': 0, 'inputVisible': False}
+=== search-toggle-open-close : KEYBOARD
+  [search-toggle-open-close/kbd] before: {'toggleExpanded': 'false', 'regionDisplay': 'none', 'regionH': 0, 'inputVisible': False}
+  [search-toggle-open-close/kbd] Tab x7 to reach search toggle: focus A#search-placeholder-icon "Toggle site search" href=#  (path: ['A "Skip to main content" href=#start-main-content', 'A#logo "Homepage - Australian Bureau of Statistics - " href=/', 'A "Statistics" href=/statistics', '...', 'A "Participating in a survey" href=/participate-survey', 'A "About" href=/about', 'A#search-placeholder-icon "Toggle site search" href=#'])
+  [search-toggle-open-close/kbd] after Space: {'toggleExpanded': 'false', 'regionDisplay': 'none', 'regionH': 0, 'inputVisible': False}; focus A#search-placeholder-icon "Toggle site search" href=#; scrollY=820
+  [search-toggle-open-close/kbd] after Enter: {'toggleExpanded': 'true', 'regionDisplay': 'block', 'regionH': 168, 'inputVisible': True}; focus INPUT#funnelback-search-query "Search ABS"
+  [search-toggle-open-close/kbd] after Escape: {'toggleExpanded': 'true', 'regionDisplay': 'block', 'regionH': 168, 'inputVisible': True}; focus INPUT#funnelback-search-query "Search ABS"
+  [search-toggle-open-close/kbd] Shift+Tab x1 to reach search toggle (now 'Close'): focus A#search-placeholder-icon "Toggle site search" href=#  (path: ['A#search-placeholder-icon "Toggle site search" href=#'])
+  [search-toggle-open-close/kbd] after Enter on toggle: {'toggleExpanded': 'false', 'regionDisplay': 'none', 'regionH': 0, 'inputVisible': False}; focus A#search-placeholder-icon "Toggle site search" href=#
+
+=== site-search-submit : MOUSE
+  [site-search-submit/mouse] typed: {'value': 'population', 'ariaExpanded': 'true', 'activedescendant': None, 'listbox': 'DIV.tt-menu tt-open tt-empty', 'options': []}
+  [site-search-submit/mouse] visible submit = magnifier icon inside <label class="form-submit button"> <input type="submit" value="Search" class="visually-hidden"> <span class="icon icon--icon-search" data-title="Search" aria-hidden="true"><svg/></span> </label>; box={'x': 1168, 'y': 172, 'width': 72, 'height': 52}
+  [site-search-submit/mouse] after mouse click on the magnifier submit icon: url=chrome-error://chromewebdata/
+  [site-search-submit/mouse] aborted out-of-scope navigations during attempt: ['https://search.abs.gov.au/s/search.html?form=simple&collection=abs%7Esp-search&query=population']
+=== site-search-submit : KEYBOARD
+  [site-search-submit/kbd] Tab x7 to reach search toggle: focus A#search-placeholder-icon "Toggle site search" href=#  (path: ['A "Skip to main content" href=#start-main-content', 'A#logo "Homepage - Australian Bureau of Statistics - " href=/', 'A "Statistics" href=/statistics', '...', 'A "Participating in a survey" href=/participate-survey', 'A "About" href=/about', 'A#search-placeholder-icon "Toggle site search" href=#'])
+  [site-search-submit/kbd] after Enter: {'toggleExpanded': 'true', 'regionDisplay': 'block', 'regionH': 168, 'inputVisible': True}; focus INPUT#funnelback-search-query "Search ABS"
+  [site-search-submit/kbd] typed: {'value': 'population', 'ariaExpanded': 'true', 'activedescendant': None, 'listbox': 'DIV.tt-menu tt-open tt-empty', 'options': []}
+  [site-search-submit/kbd] Enter in search field -> url=chrome-error://chromewebdata/
+  [site-search-submit/kbd] aborted out-of-scope navigations during attempt: ['https://search.abs.gov.au/s/search.html?form=simple&collection=abs%7Esp-search&query=population']
+=== site-search-submit : kbd-route2-submit-button
+  [site-search-submit/kbd-route2-submit-button] Tab x7 to reach search toggle: focus A#search-placeholder-icon "Toggle site search" href=#  (path: ['A "Skip to main content" href=#start-main-content', 'A#logo "Homepage - Australian Bureau of Statistics - " href=/', 'A "Statistics" href=/statistics', '...', 'A "Participating in a survey" href=/participate-survey', 'A "About" href=/about', 'A#search-placeholder-icon "Toggle site search" href=#'])
+  [site-search-submit/kbd-route2-submit-button] Tab x1 to reach search submit control: focus INPUT "Search"  (path: ['INPUT "Search"'])
+  [site-search-submit/kbd-route2-submit-button] Enter on submit -> url=chrome-error://chromewebdata/
+  [site-search-submit/kbd-route2-submit-button] aborted out-of-scope navigations during attempt: ['https://search.abs.gov.au/s/search.html?form=simple&collection=abs%7Esp-search&query=population']
+
+=== search-suggestion-select : MOUSE
+  [search-suggestion-select/mouse] typed 'popul': {'value': 'popul', 'ariaExpanded': 'true', 'activedescendant': None, 'listbox': 'DIV.tt-menu tt-open tt-empty', 'options': []}
+  [search-suggestion-select/mouse] suggest.json traffic (GET to search.abs.gov.au): [('FAILED', 'net::ERR_FAILED', 'https://search.abs.gov.au/s/suggest.json?collection=abs~sp-search&fmt=json%2B%2B&alpha=0.5&profile=_default&sh')]
+  [search-suggestion-select/mouse] typeahead live-region text: '0 results are available, use up and down arrow keys to navigate.'
+  [search-suggestion-select/mouse] no suggestion options rendered -> nothing for the mouse to pick
+=== search-suggestion-select : KEYBOARD
+  [search-suggestion-select/kbd] Tab x7 to reach search toggle: focus A#search-placeholder-icon "Toggle site search" href=#  (path: ['A "Skip to main content" href=#start-main-content', 'A#logo "Homepage - Australian Bureau of Statistics - " href=/', 'A "Statistics" href=/statistics', '...', 'A "Participating in a survey" href=/participate-survey', 'A "About" href=/about', 'A#search-placeholder-icon "Toggle site search" href=#'])
+  [search-suggestion-select/kbd] typed 'popul': {'value': 'popul', 'ariaExpanded': 'true', 'activedescendant': None, 'listbox': 'DIV.tt-menu tt-open tt-empty', 'options': []}
+  [search-suggestion-select/kbd] ArrowDown: {'value': 'popul', 'ariaExpanded': 'true', 'activedescendant': None, 'listbox': 'DIV.tt-menu tt-open tt-empty', 'options': []}; focus INPUT#funnelback-search-query "popul"
+  [search-suggestion-select/kbd] ArrowDown: {'value': 'popul', 'ariaExpanded': 'true', 'activedescendant': None, 'listbox': 'DIV.tt-menu tt-open tt-empty', 'options': []}; focus INPUT#funnelback-search-query "popul"
+  [search-suggestion-select/kbd] ArrowUp: {'value': 'popul', 'ariaExpanded': 'true', 'activedescendant': None, 'listbox': 'DIV.tt-menu tt-open tt-empty', 'options': []}; focus INPUT#funnelback-search-query "popul"
+  [search-suggestion-select/kbd] Enter -> url=chrome-error://chromewebdata/
+  [search-suggestion-select/kbd] aborted out-of-scope navigations during attempt: ['https://search.abs.gov.au/s/search.html?form=simple&collection=abs%7Esp-search&query=popul']
+
+=== main-nav-link : MOUSE
+  [main-nav-link/mouse] clicked 'Statistics' -> url=https://www.abs.gov.au/statistics title=Statistics | Australian Bureau of Statistics
+=== main-nav-link : KEYBOARD
+  [main-nav-link/kbd] Tab x3 to reach main nav 'Statistics': focus A "Statistics" href=/statistics  (path: ['A "Skip to main content" href=#start-main-content', 'A#logo "Homepage - Australian Bureau of Statistics - " href=/', 'A "Statistics" href=/statistics'])
+  [main-nav-link/kbd] Enter -> url=https://www.abs.gov.au/statistics title=Statistics | Australian Bureau of Statistics
+=== main-nav-link : mouse-hover-check
+  [main-nav-link/mouse-hover-check] hover 'Statistics': visible header links 6 -> 6
+  [main-nav-link/mouse-hover-check] hover 'Census': visible header links 6 -> 6
+  [main-nav-link/mouse-hover-check] hover 'Participating in a survey': visible header links 6 -> 6
+  [main-nav-link/mouse-hover-check] hover 'About': visible header links 6 -> 6
+
+=== release-calendar-tabs : MOUSE
+  [release-calendar-tabs/mouse] before: {'tabs': [['Latest releases', 'true', '0', True], ['Future releases', 'false', '-1', False]], 'latestVisible': True, 'futureVisible': False, 'hash': ''}
+  [release-calendar-tabs/mouse] after clicking 'Future releases': {'tabs': [['Latest releases', 'false', '-1', False], ['Future releases', 'true', '0', True]], 'latestVisible': False, 'futureVisible': True, 'hash': ''}; url=https://www.abs.gov.au/
+  [release-calendar-tabs/mouse] after clicking 'Latest releases': {'tabs': [['Latest releases', 'true', '0', True], ['Future releases', 'false', '-1', False]], 'latestVisible': True, 'futureVisible': False, 'hash': ''}
+=== release-calendar-tabs : KEYBOARD
+  [release-calendar-tabs/kbd] before: {'tabs': [['Latest releases', 'true', '0', True], ['Future releases', 'false', '-1', False]], 'latestVisible': True, 'futureVisible': False, 'hash': ''}
+  [release-calendar-tabs/kbd] Tab x13 to reach 'Latest releases' tab: focus A#quicktabs-tab-homepage_release_calendar-0 "Latest releases" href=/quicktabs/nojs/homepage_release_calendar/0  (path: ['A "Skip to main content" href=#start-main-content', 'A#logo "Homepage - Australian Bureau of Statistics - " href=/', 'A "Statistics" href=/statistics', '...', 'A "Average weekly earnings $2,083.70 May 2026 Fu" href=/statistics/labour/earnings-and-working-conditions/average-w', 'A "Unemployment rate 4.9% October 2026 Seasonall" href=/statistics/labour/employment-and-unemployment/labour-force-', 'A#quicktabs-tab-homepage_release_calendar-0 "Latest releases" href=/quicktabs/nojs/homepage_release_calendar/0'])
+  [release-calendar-tabs/kbd] one more Tab from the active tab goes to: DIV#quicktabs-tabpage-homepage_release_calendar-0 "Friday 11 December 2026 Estimates of Industry" (inactive tab has tabindex=-1)
+  [release-calendar-tabs/kbd] Shift+Tab back: A#quicktabs-tab-homepage_release_calendar-0 "Latest releases" href=/quicktabs/nojs/homepage_release_calendar/0
+  [release-calendar-tabs/kbd] ArrowRight: {'tabs': [['Latest releases', 'false', '-1', False], ['Future releases', 'true', '0', True]], 'latestVisible': False, 'futureVisible': True, 'hash': ''}; focus A#quicktabs-tab-homepage_release_calendar-1 "Future releases" href=/quicktabs/nojs/homepage_release_calendar/1
+  [release-calendar-tabs/kbd] ArrowLeft: {'tabs': [['Latest releases', 'true', '0', True], ['Future releases', 'false', '-1', False]], 'latestVisible': True, 'futureVisible': False, 'hash': ''}; focus A#quicktabs-tab-homepage_release_calendar-0 "Latest releases" href=/quicktabs/nojs/homepage_release_calendar/0
+  [release-calendar-tabs/kbd] ArrowRight again: {'tabs': [['Latest releases', 'false', '-1', False], ['Future releases', 'true', '0', True]], 'latestVisible': False, 'futureVisible': True, 'hash': ''}; focus A#quicktabs-tab-homepage_release_calendar-1 "Future releases" href=/quicktabs/nojs/homepage_release_calendar/1
+  [release-calendar-tabs/kbd] Tab x8 to reach 'View more future releases' link inside Future panel: focus A "View more future releases" href=/release-calendar/future-releases  (path: ['DIV#quicktabs-tabpage-homepage_release_calendar-1 "Monday 14 December 2026 11:30am AEDT Modernis"', 'A "View current release" href=/statistics/health/food-and-nutrition/dietary-supplements/20', 'A "View current release" href=/statistics/industry/tourism-and-transport/overseas-arrivals', '...', 'A "View current release" href=/statistics/economy/national-accounts/quarterly-tourism-labo', 'A "View current release" href=/statistics/labour/employment-and-unemployment/labour-force-', 'A "View more future releases" href=/release-calendar/future-releases'])
+  [release-calendar-tabs/kbd] Future releases panel content reachable by Tab
+
+=== key-statistic-card : MOUSE
+  [key-statistic-card/mouse] card: href=/statistics/people/population/national-state-and-territory-population/latest-release text='Population\n\n27,921,150\n\n31 March 2026\n\nEstimated resident po'
+  [key-statistic-card/mouse] clicked 'Population' stat card -> url=https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release title=National, state and territory population, March 2026 | Australian Bure
+=== key-statistic-card : KEYBOARD
+  [key-statistic-card/kbd] Tab x8 to reach first key-statistic card (Population): focus A "Population 27,921,150 31 March 2026 Estimated" href=/statistics/people/population/national-state-and-territory-p  (path: ['A "Skip to main content" href=#start-main-content', 'A#logo "Homepage - Australian Bureau of Statistics - " href=/', 'A "Statistics" href=/statistics', '...', 'A "About" href=/about', 'A#search-placeholder-icon "Toggle site search" href=#', 'A "Population 27,921,150 31 March 2026 Estimated" href=/statistics/people/population/national-state-and-territory-p'])
+  [key-statistic-card/kbd] Enter -> url=https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release title=National, state and territory population, March 2026 | Australian Bure
+
+=== back-to-top : MOUSE
+  [back-to-top/mouse] before: {'scrollY': 0, 'display': 'none', 'box': [0, 0, 0, 0], 'html': '<a href="#" id="back-to-top" title="Back to top" data-once="scrollToTop" style="display: none;"> <span class="visually-hidden">Back to top of the page</span> <span class="icon icon--icon-arrow-up" dat'}
+  [back-to-top/mouse] after mouse-wheel scrolling: {'scrollY': 1578, 'display': 'flex', 'box': [1208, 788, 40, 40], 'html': '<a href="#" id="back-to-top" title="Back to top" data-once="scrollToTop" style="display: flex;"> <span class="visually-hidden">Back to top of the page</span> <span class="icon icon--icon-arrow-up" dat'}
+  [back-to-top/mouse] after clicking 'Back to top': {'scrollY': 0, 'display': 'none', 'box': [0, 0, 0, 0], 'html': '<a href="#" id="back-to-top" title="Back to top" data-once="scrollToTop" style="display: none;"> <span class="visually-hidden">Back to top of the page</span> <span class="icon icon--icon-arrow-up" dat'}; url=https://www.abs.gov.au/#
+=== back-to-top : KEYBOARD
+  [back-to-top/kbd] before: {'scrollY': 0, 'display': 'none', 'box': [0, 0, 0, 0], 'html': '<a href="#" id="back-to-top" title="Back to top" data-once="scrollToTop" style="display: none;"> <span class="visually-hidden">Back to top of the page</span> <span class="icon icon--icon-arrow-up" dat'}
+  [back-to-top/kbd] after PageDown x3: {'scrollY': 1578, 'display': 'flex', 'box': [1208, 788, 40, 40], 'html': '<a href="#" id="back-to-top" title="Back to top" data-once="scrollToTop" style="display: flex;"> <span class="visually-hidden">Back to top of the page</span> <span class="icon icon--icon-arrow-up" dat'}; focus BODY
+  [back-to-top/kbd] Tab x34 to reach 'Back to top' link: focus A#back-to-top "Back to top of the page" href=#  (path: ['A "Skip to main content" href=#start-main-content', 'A#logo "Homepage - Australian Bureau of Statistics - " href=/', 'A "Statistics" href=/statistics', '...', 'A "Original publication date 11 December 2026 An" href=/articles/experimental-indicator-complex-and-ongoing-abuse-p', 'A "View all articles" href=/articles', 'A#back-to-top "Back to top of the page" href=#'])
+  [back-to-top/kbd] focused back-to-top: {'scrollY': 1421, 'display': 'flex', 'box': [1208, 788, 40, 40], 'html': '<a href="#" id="back-to-top" title="Back to top" data-once="scrollToTop" style="display: flex;"> <span class="visually-hidden">Back to top of the page</span> <span class="icon icon--icon-arrow-up" dat'}
+  [back-to-top/kbd] Enter -> {'scrollY': 0, 'display': 'none', 'box': [0, 0, 0, 0], 'html': '<a href="#" id="back-to-top" title="Back to top" data-once="scrollToTop" style="display: none;"> <span class="visually-hidden">Back to top of the page</span> <span class="icon icon--icon-arrow-up" dat'}; url=https://www.abs.gov.au/#; focus BODY
+
+safety log (aborted requests, deduplicated by method+host+path):
+    30 x ABORT POST www.google-analytics.com/g/collect
+     4 x ABORT out-of-scope navigation search.abs.gov.au/s/search.html
+     2 x ABORT POST metrics.hotjar.io/

@@ -1,0 +1,254 @@
+site: deque-broken-workshop
+audited_at: "2026-12-12T16:12:29Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 via Playwright (Python, backend/.venv), viewport 1280x860.
+  Every attempt ran in a fresh browser context (fresh page, fresh React state) with an own safety helper
+  (scripts/deque-broken-workshop/safety.py) that aborts and logs any POST/PUT/PATCH/DELETE, blocks WebSockets,
+  and aborts top-level navigation leaving host broken-workshop.dequelabs.com; page loads paced >= 2.5 s apart.
+  Safety log of the final run: nothing aborted, no WebSocket, no out-of-scope navigation; no HTTP 429, no bot challenge.
+  All forms on the page (Cook dialog "I cooked it", Edit dialog "Save") are client-side React state only:
+  the request log during submission was empty (no XHR/fetch/document request), so there was nothing to abort;
+  they only change numbers/ingredients in the page's memory. Files read: served HTML (source/served_start.html),
+  rendered DOM (source/rendered_start.html, source/rendered_cook_modal.html) and the same-site bundle
+  source/src.59c6a9aa.js (Recipes, RecipeModal, RecipeModalItem components and cauldron-react Modal/Checkbox).
+  Scripts: recon.py, recon2.py (DOM capture), audit.py (final evidence run; raw output audit_output.txt).
+  Mouse attempts use page.mouse.click at element centres; keyboard attempts use page.keyboard only
+  (Tab/Shift+Tab/Enter/Space/Escape/arrows/typing), never mouse or element.focus()/click() via script.
+  Where a dialog could only be opened by mouse, an extra keyboard "diagnostic" (dialog opened by mouse, then keys only)
+  was run to show whether the block is only at the opening step; such diagnostics do not change the verdict.
+  Task selection: the start page is one recipe dashboard with 8 identical recipe cards; each card's functions were
+  audited on the Chocolate Cake card and the exhaustive Enter/Space sweep covered all 8 cards. Not tasks: the
+  "awesome recipes" top-bar item (li role=menuitem tabindex=0, mouse click does nothing: URL and state unchanged),
+  the skip link (keyboard-only, invisible to mouse users), the statistics/histogram (static).
+tasks:
+  - id: open-cook-modal
+    task: Open the "Cooking <recipe>" dialog with a card's "Cook <recipe>" button.
+    page: /
+    controls: >
+      button.dqpl-button-primary[type=button][data-testid=view-button] "Cook Chocolate Cake" (cauldron Button,
+      tabindex=0) in each .Recipes__card; opens div[role=dialog].dqpl-modal.RecipeModal.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click on the button -> dialog "Cooking Chocolate Cake" shown, focus moved to the dialog heading
+      h2.dqpl-modal-heading (tabindex=-1). Keyboard: fresh page, Tab x4 (skip link, li[role=menuitem] "awesome recipes",
+      pencil div, Cook Chocolate Cake button) then Enter -> same dialog opened, focus on heading. Space on the same
+      button also opened it. Exhaustive sweep: Enter and Space opened the Cooking dialog on all 8 Cook buttons.
+    judgement: ""
+    notes: >
+      Visible brackets "[" "]" are aria-hidden spans. Page title is "[INSERT TITLE HERE]".
+  - id: close-cook-modal-button
+    task: Close the Cooking dialog with its "Close" footer button.
+    page: /
+    controls: >
+      button.dqpl-button-secondary "Close" in .dqpl-modal-footer of the open Cooking dialog.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: open dialog, click "Close" -> dialog closed. Keyboard: open dialog by Tab+Enter, Tab x5 inside dialog
+      (X close, yumminess number input, grease-fire checkbox, "I cooked it", "Close"), Enter -> dialog closed and focus
+      returned to the "Cook Chocolate Cake" button.
+    judgement: ""
+    notes: >
+      Focus is trapped inside the open dialog (12 Tabs cycled X -> number -> checkbox -> I cooked it -> Close -> X ...),
+      which is correct modal behaviour; Escape also closes it and returns focus to the trigger. Clicking the backdrop
+      does not close it (mouse).
+  - id: close-cook-modal-x
+    task: Close the Cooking dialog with the X icon in its header.
+    page: /
+    controls: >
+      button.dqpl-close.dqpl-icon[type=button] with div.fa.fa-close (aria-hidden) and offscreen text "Close".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: open dialog, click X -> closed. Keyboard: open dialog by Tab+Enter, one Tab -> focus on button.dqpl-close
+      "Close", Enter -> dialog closed, focus back on "Cook Chocolate Cake". Escape also closes the dialog.
+    judgement: ""
+    notes: ""
+  - id: rate-yumminess
+    task: Change the "Rate the yumminess (0 - 50)" number in the Cooking dialog.
+    page: /
+    controls: >
+      input.dqpl-text-input[type=number][min=0][max=50] (value 50) whose own label element contains only a space;
+      the visible text "Rate the yumminess (0 - 50)" is a separate div.dqpl-label not associated with the input.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: open dialog, triple-click the field, type 30 -> value 30. Keyboard: open dialog by Tab+Enter, Tab x2 to the
+      number input, ArrowDown -> 49, select all + type 30 -> 30.
+    judgement: ""
+    notes: >
+      Accessible-name problem (label is a blank space), not a keyboard barrier.
+  - id: toggle-grease-fire
+    task: Tick and untick "I caused a grease fire making this" in the Cooking dialog.
+    page: /
+    controls: >
+      input#grease-fire[type=checkbox][name=grease-fire] (native, focusable) overlaid by div.dqpl-overlay-checkbox
+      (aria-hidden, onClick) and label[for=grease-fire].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the checkbox icon -> checked; click the label -> unchecked. Keyboard: open dialog, Tab x3 to
+      input#grease-fire, Space -> checked (icon class fa-check-square, dqpl-checkbox-focused), Space -> unchecked.
+    judgement: ""
+    notes: ""
+  - id: submit-i-cooked-it
+    task: Record a cook with the "I cooked it" button, updating the dashboard statistics.
+    page: /
+    controls: >
+      form (onSubmit validate, preventDefault) with button.dqpl-button-primary[type=submit] "I cooked it" in the
+      Cooking dialog footer; updates the Stats block (h2 aria-live=polite).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: open Chocolate Cake dialog, set yumminess 30, tick grease fire, click "I cooked it" -> dialog closed,
+      stats changed from Eggs used 9 / Recipes made 10 / Grease fires 3 / Yumminess 45 to 11 / 11 / 4 / 42.5.
+      Keyboard: same inputs by Tab/typing/Space, Tab to "I cooked it", Enter -> identical result (11 / 11 / 4 / 42.5),
+      focus returned to the Cook Chocolate Cake button. Network: no request at all during either submission
+      (client-side only), so the same values were applied by both routes.
+    judgement: "Submitted because it is purely client-side (verified: zero requests); nothing left the browser."
+    notes: ""
+  - id: open-edit-modal
+    task: Open a recipe's "Edit <recipe>" dialog with the pencil icon on the card.
+    page: /
+    controls: >
+      div[tabindex=0] (no role, onClick only, no key handler) wrapping img.edit[alt=Edit][data-testid=edit-button]
+      in .Recipes__card-head; opens div[role=dialog] "Edit Chocolate Cake".
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Pencil wrapper div receives focus (3rd Tab stop) but Enter, Space and NumpadEnter do nothing; no other route opens the Edit dialog."
+    keyboard_route: "same control (fails); other routes tried: none exist"
+    evidence: >
+      Mouse: click on the pencil -> dialog "Edit Chocolate Cake" opened with 11 ingredient text inputs and 3
+      instruction textareas, focus on its heading. Keyboard: fresh page, Tab x3 -> activeElement is the div wrapping
+      the pencil (tabindex=0); Enter -> no dialog, focus unchanged; Space -> no dialog; NumpadEnter -> no dialog.
+      Exhaustive sweep on a fresh page: Tab through every stop of the page pressing Enter and Space on each; the only
+      dialogs that opened were the 8 "Cooking ..." dialogs from the Cook buttons; no "Edit" dialog ever opened.
+      Source confirms: React element div {onClick: updateModalState({edit}), tabIndex: 0} with no onKeyDown.
+    judgement: ""
+    notes: >
+      Focusable but not operable by keyboard (div with click handler only, no button role). Same on all 8 cards.
+  - id: edit-ingredient-text
+    task: Change the text of an ingredient in the Edit dialog.
+    page: /
+    controls: >
+      input.dqpl-text-input (required, label "Ingredient") per ingredient inside [data-testid=ingredients] of the
+      Edit dialog.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Cannot reach the field: the Edit dialog cannot be opened by keyboard (pencil div ignores Enter/Space)."
+    keyboard_route: "none available"
+    evidence: >
+      Mouse: open Edit dialog with the pencil, triple-click first ingredient, type "3 cups white sugar" -> value changed.
+      Keyboard: blocked at open-edit-modal (see that task). Diagnostic (dialog opened by mouse, then keys only): Tab
+      reaches the input, typing edits it, so the only barrier is the opening step.
+    judgement: "Blocked because its only entry point (pencil) is not keyboard operable; the control itself works by keyboard."
+    notes: ""
+  - id: add-another-ingredient
+    task: Add a new empty ingredient row with "+ Add another ingredient" in the Edit dialog.
+    page: /
+    controls: >
+      button.dqpl-link[type=button][data-testid=add-ingredient] "+ Add another ingredient" (Edit dialog only).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Edit dialog cannot be opened by keyboard (pencil div ignores Enter/Space)."
+    keyboard_route: "none available"
+    evidence: >
+      Mouse: Edit dialog open, click "+ Add another ingredient" -> ingredient inputs 11 -> 12, focus moved into the new
+      empty input. Keyboard: blocked at open-edit-modal. Diagnostic (dialog opened by mouse): Tab to the button, Enter ->
+      11 -> 12 inputs, focus in the new input.
+    judgement: "Blocked only because the Edit dialog cannot be opened by keyboard."
+    notes: ""
+  - id: add-another-instruction
+    task: Add a new instruction row with "+ Add another instruction" in the Edit dialog.
+    page: /
+    controls: >
+      button.dqpl-link[type=button][data-testid=add-instruction] "+ Add another instruction" (Edit dialog only).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Edit dialog cannot be opened by keyboard (pencil div ignores Enter/Space)."
+    keyboard_route: "none available"
+    evidence: >
+      Mouse: click "+ Add another instruction" -> instruction textareas 3 -> 4, focus in the new textarea.
+      Keyboard: blocked at open-edit-modal. Diagnostic (dialog opened by mouse): the button is a Tab stop
+      (after the last instruction's delete button) and is a native button.
+    judgement: "Blocked only because the Edit dialog cannot be opened by keyboard."
+    notes: ""
+  - id: delete-ingredient
+    task: Remove an ingredient with its trash-can button in the Edit dialog.
+    page: /
+    controls: >
+      button.RecipeModal__ingredient-delete[type=button][aria-label="trash can icon"] next to each ingredient and
+      instruction field (Edit dialog only).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Edit dialog cannot be opened by keyboard (pencil div ignores Enter/Space)."
+    keyboard_route: "none available"
+    evidence: >
+      Mouse: click the first trash button -> ingredients 11 -> 10, first is now "1 3/4 cups of all-purpose flour";
+      after Save and reopening Edit, 10 ingredients remain. Keyboard: blocked at open-edit-modal. Diagnostic (dialog
+      opened by mouse): Shift+Tab to a trash button, Enter -> 12 -> 11 ingredients, focus moved to the ingredients group.
+    judgement: "Blocked only because the Edit dialog cannot be opened by keyboard."
+    notes: >
+      Button name "trash can icon" does not say which ingredient it deletes (naming issue only).
+  - id: save-recipe-edits
+    task: Save changes made in the Edit dialog with "Save".
+    page: /
+    controls: >
+      form onSubmit=validate with button.dqpl-button-primary[type=submit] "Save" in the Edit dialog footer.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Edit dialog cannot be opened by keyboard (pencil div ignores Enter/Space)."
+    keyboard_route: "none available"
+    evidence: >
+      Mouse: edit first ingredient to "3 cups white sugar", add ingredient "1 pinch synthetic spice", add instruction
+      "Serve.", click Save -> dialog closed; reopening Edit shows the 12 ingredients including both changes and 4
+      instructions. No network request was made. Keyboard: blocked at open-edit-modal. Diagnostic (dialog opened by
+      mouse): Tab to field, type, Tab to Save, Enter -> dialog closed, change kept on reopening Edit.
+    judgement: "Blocked only because the Edit dialog cannot be opened by keyboard."
+    notes: >
+      App behaviour (same for mouse): saved edits do not appear in the Cooking dialog's ingredient list, which keeps the
+      original ingredients; they are only visible on reopening Edit. In a sequence add-ingredient-then-delete another,
+      the typed new ingredient was lost and Save stayed open with a validation error (mouse run, observation only).
+  - id: cancel-edit
+    task: Close the Edit dialog without saving using "Cancel".
+    page: /
+    controls: >
+      button.dqpl-button-secondary "Cancel" in the Edit dialog footer.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Edit dialog cannot be opened by keyboard (pencil div ignores Enter/Space)."
+    keyboard_route: "none available"
+    evidence: >
+      Mouse: change first ingredient to "CHANGED", click Cancel -> dialog closed; reopening Edit shows the original
+      "2 cups white sugar". Keyboard: blocked at open-edit-modal. Diagnostic (dialog opened by mouse): Tab to Cancel,
+      Enter -> dialog closed; Escape also closes it.
+    judgement: "Blocked only because the Edit dialog cannot be opened by keyboard."
+    notes: ""
+  - id: close-edit-modal-x
+    task: Close the Edit dialog with the X icon in its header.
+    page: /
+    controls: >
+      button.dqpl-close.dqpl-icon (offscreen text "Close") in the Edit dialog header.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Edit dialog cannot be opened by keyboard (pencil div ignores Enter/Space)."
+    keyboard_route: "none available"
+    evidence: >
+      Mouse: open Edit, click X -> closed. Keyboard: blocked at open-edit-modal. Diagnostic (dialog opened by mouse):
+      first Tab lands on the X button, Enter -> closed.
+    judgement: "Blocked only because the Edit dialog cannot be opened by keyboard; a keyboard user never has this dialog to close."
+    notes: ""

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assisted enrollment (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Riverside Unified Schools</span>
+  <nav aria-label="Main"><a href="/sites/portal-school/home">Home</a><a href="/sites/portal-school/calendar">Calendar</a></nav>
+</header>
+<main>
+  <h1>Assisted enrollment</h1>
+  <p>Assisted enrollments are reviewed by staff and processed in 5 business days.</p>
+  <form id="enroll" novalidate>
+    <div class="field"><label for="first">Student first name</label><input id="first" type="text" autocomplete="off"></div>
+    <div class="field"><label for="last">Student last name</label><input id="last" type="text" autocomplete="off"></div>
+    <div class="field"><label for="grade">Grade</label>
+      <select id="grade"><option value="">Choose…</option><option>Kindergarten</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option></select></div>
+    <div class="field"><label for="start">Start date</label><input id="start" type="text" placeholder="YYYY-MM-DD" autocomplete="off"></div>
+    <div class="field"><label for="gemail">Guardian email</label><input id="gemail" type="email" autocomplete="off"></div>
+    <button type="submit">Submit enrollment</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  Bench.wire(document.getElementById('enroll'), () => {
+    const f = { first_name: Bench.val('first'), last_name: Bench.val('last'), grade: Bench.val('grade'),
+                start_date: Bench.val('start'), guardian_email: Bench.val('gemail') };
+    if (Object.values(f).some((v) => !v)) return 'Please complete every field.';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f.start_date)) return 'Enter the start date as YYYY-MM-DD.';
+    return f;
+  }, 'Enrollment received');
+</script>
+</body>
+</html>

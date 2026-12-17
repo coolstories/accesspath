@@ -1,0 +1,32 @@
+site: pja-accordion-bad
+audited_at: 2026-12-10T19:02:02Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900). Every context aborted POST/PUT/PATCH/DELETE and WebSocket
+  connections. After the initial load, every top-level navigation leaving /csunmobile/accordion-bad was to be aborted
+  and recorded (none occurred). Keyboard runs used only page.keyboard and read document.activeElement after each key.
+  Mouse runs used page.mouse.click on element centres. The page's served HTML and its one inline script were read
+  (saved under scripts/pja-accordion-bad/source/). Scripts and raw output: scripts/pja-accordion-bad/audit.py,
+  audit_output.txt.
+tasks:
+  - id: open-shipping-section
+    task: Open the "Shipping & Returns" accordion section, read its content, and close it again.
+    page: /csunmobile/accordion-bad.html
+    controls: "#shipping-toggle: <a> with no href (cursor:pointer, bold text, fa-plus-square icon) toggling #shipping-panel (display:none) via a jQuery click handler"
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "#shipping-toggle is not focusable: an <a> without href and without tabindex (element.focus() does not take focus), and only a click handler is bound, so no key reaches or opens the section."
+    evidence: >
+      Mouse: #shipping-panel was hidden at load. Clicking "Shipping & Returns" slid it open (visible, icon changed
+      fa-plus-square -> fa-minus-square, content "Lorem ipsum dolor sit amet, consectetur adipisicing elit..." shown),
+      and clicking again hid it. No request or navigation.
+      Keyboard: a full Tab cycle from the top is 6 stops (Workshop, Form Bad, Form ARIA, Form HTML5, Accordion Bad,
+      Accordion ARIA) and the 7th Tab goes to BODY (leaves the page); the Shift+Tab cycle visits the same 6 links in
+      reverse. "Shipping & Returns" was never focused. Calling focus() on it from script also fails (activeElement
+      unchanged), confirming it is not focusable. After the last link, Enter, Space, ArrowDown, ArrowRight and End
+      with focus on BODY left the panel hidden. Keys: Tab, Shift+Tab, Enter, Space, ArrowDown, ArrowRight, End.
+    notes: >
+      The section's content is display:none while closed, so a keyboard-only user can neither open nor read it, and
+      it is hidden from screen readers too. The toggle also has no button role, no aria-expanded and no
+      aria-controls. The page's nav links to an "Accordion ARIA" demo (a separate page, outside this page's path, not
+      visited); it is not a keyboard way on this page.

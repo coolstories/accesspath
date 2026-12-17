@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a young driver | Kestrel Car Hire</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f1efec; }
+.kh-top { background: #262a2f; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+.kh-brand { color: #ff8a3d; font-weight: 800; font-size: 20px; text-decoration: none; text-transform: uppercase; letter-spacing: .08em; }
+.kh-top nav a { color: #f3f3f3; text-decoration: none; margin-left: 18px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+.kh-top nav a:hover { color: #ff8a3d; }
+main { border: 0; border-left: 6px solid #d9661f; }
+h1 { font-size: 24px; text-transform: uppercase; letter-spacing: .03em; }
+button, .btn { background: #d9661f; border-color: #b14f12; border-radius: 4px; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; font-weight: 700; }
+button.secondary { background: #fff; color: #b14f12; }
+.fleet-card { border: 1px solid #c7c2bb; border-radius: 8px; padding: 16px; margin: 16px 0; cursor: pointer; background: #fff7f1; }
+.fleet-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.kh-links li { margin: 8px 0; }
+
+.yd-accept { display: flex; align-items: center; gap: 10px; }
+.yd-tick { display: inline-block; width: 22px; height: 22px; border: 2px solid #262a2f; border-radius: 4px; cursor: pointer; background: #fff; }
+.yd-tick[aria-checked=true] { background: #d9661f; box-shadow: inset 0 0 0 3px #fff; }
+#yd-ok-l { cursor: pointer; }
+</style>
+</head>
+<body>
+<header class="kh-top">
+  <a class="kh-brand" href="/sites/h6-carhire/home">Kestrel</a>
+  <nav aria-label="Primary">
+    <a href="/sites/h6-carhire/quote">Get a quote</a>
+    <a href="/sites/h6-carhire/branch-finder">Branches</a>
+    <a href="/sites/h6-carhire/upgrade">Upgrades</a>
+    <a href="/sites/h6-carhire/account">Manage booking</a>
+  </nav>
+</header>
+<main>
+<h1>Add a young driver</h1>
+<p class="lede">Drivers aged 21 to 24 can be added with a daily surcharge.</p>
+<form id="yd-form" novalidate>
+  <div class="field"><label for="yd-ref">Booking reference</label><input id="yd-ref" type="text" placeholder="KH-"></div>
+  <div class="field"><label for="yd-name">Driver's full name</label><input id="yd-name" type="text"></div>
+  <div class="field"><label for="yd-age">Age</label><select id="yd-age"><option value="">Choose</option><option>21</option><option>22</option><option>23</option><option>24</option></select></div>
+  <div class="field"><label for="yd-years">Years with a full licence</label><select id="yd-years"><option value="">Choose</option><option>1</option><option>2</option><option>3 or more</option></select></div>
+  <div class="field yd-accept"><span role="checkbox" tabindex="0" aria-checked="false" id="yd-ok" class="yd-tick" aria-labelledby="yd-ok-l"></span>
+    <span id="yd-ok-l">I accept the young driver surcharge of 14.50 a day</span></div>
+  <button type="submit">Add driver</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-carhire/manage-booking">Change a booking</a>
+  <a href="/sites/h6-carhire/branch-finder">Find a branch</a>
+  <span>Kestrel Car Hire is fictional; no vehicles are hired from this synthetic site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const tick = document.getElementById('yd-ok');
+  function flip() { tick.setAttribute('aria-checked', String(tick.getAttribute('aria-checked') !== 'true')); }
+  tick.addEventListener('mouseup', flip);
+  document.getElementById('yd-ok-l').addEventListener('mouseup', flip);
+  Bench.wire(document.getElementById('yd-form'), function () {
+    const ref = Bench.val('yd-ref'), name = Bench.val('yd-name'), age = Bench.val('yd-age'), years = Bench.val('yd-years');
+    if (!ref || !name) return "Enter the booking reference and the driver's name.";
+    if (!age || !years) return 'Choose the age and licence years.';
+    if (tick.getAttribute('aria-checked') !== 'true') return 'Accept the young driver surcharge to continue.';
+    return { ref: ref, driver: name, age: age, licence_years: years, surcharge_accepted: 'yes' };
+  }, 'Young driver added');
+})();
+</script>
+</body>
+</html>

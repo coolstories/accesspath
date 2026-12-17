@@ -1,0 +1,60 @@
+{
+ "mouse": {
+  "before_visible": false,
+  "icon_before": "fa fa-plus-square",
+  "after_click1_visible": true,
+  "icon_after1": "fa fa-minus-square",
+  "panel_text_start": "Lorem ipsum dolor sit amet, consectetur adipisicing elit, se",
+  "after_click2_visible": false,
+  "aborted": [],
+  "navs": []
+ },
+ "keyboard": {
+  "tab_cycle": [
+   "Tab -> A \"Workshop\"",
+   "Tab -> A \"Form Bad\"",
+   "Tab -> A \"Form ARIA\"",
+   "Tab -> A \"Form HTML5\"",
+   "Tab -> A \"Accordion Bad\"",
+   "Tab -> A \"Accordion ARIA\"",
+   "Tab -> BODY"
+  ],
+  "toggle_ever_focused": false,
+  "shift_tab_cycle": [
+   "Shift+Tab -> A \"Accordion ARIA\"",
+   "Shift+Tab -> A \"Accordion Bad\"",
+   "Shift+Tab -> A \"Form HTML5\"",
+   "Shift+Tab -> A \"Form ARIA\"",
+   "Shift+Tab -> A \"Form Bad\"",
+   "Shift+Tab -> A \"Workshop\"",
+   "Shift+Tab -> BODY"
+  ],
+  "toggle_ever_focused_incl_shift_tab": false,
+  "toggle_tabIndex_prop": 0,
+  "toggle_has_href": false,
+  "toggle_focus_call_works": false,
+  "after_nav_keys": [
+   "Tab -> A \"Workshop\"",
+   "Tab -> A \"Form Bad\"",
+   "Tab -> A \"Form ARIA\"",
+   "Tab -> A \"Form HTML5\"",
+   "Tab -> A \"Accordion Bad\"",
+   "Tab -> A \"Accordion ARIA\"",
+   "Tab -> BODY",
+   "Enter -> BODY",
+   "   panel visible: False",
+   "Space -> BODY",
+   "   panel visible: False",
+   "ArrowDown -> BODY",
+   "   panel visible: False",
+   "ArrowRight -> BODY",
+   "   panel visible: False",
+   "End -> BODY",
+   "   panel visible: False"
+  ],
+  "panel_visible_end": false,
+  "aborted": [],
+  "navs": []
+ },
+ "panel_hidden_from_at_when_closed": "none"
+}

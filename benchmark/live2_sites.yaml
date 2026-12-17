@@ -1,0 +1,78 @@
+# live2: real websites for the independent evaluation after Phase 7/8, chosen on 2026-12-10 BEFORE any engine run on
+# them, by rules, not from engine output. None is in live1 or was used in development (calculator.net, the live1 sites
+# and the Phase 7 synthetic fixtures are development data). Run once on the frozen engine in live-site mode: a
+# submission the person triggers is never sent (intercepted and recorded), nothing typed leaves except as a search
+# query, navigation stays on the site and inside `prefix`, private addresses are refused. No logins, synthetic values.
+#
+# Rules: public, no sign-in, no transaction needed, loads for a headless browser without a bot wall, not dominated by
+# ads. Mix: 2 sites whose owners publish them as accessibility teaching demos (one built to fail, one built to the
+# standard) and 4 ordinary sites covering what Phase 7/8 added: lookup, search, filter and paging, tabs, a slideshow.
+# Considered and left out before any run (recorded, not hidden):
+#   - W3C ARIA APG examples (www.w3.org): Cloudflare challenge (HTTP 403 "Just a moment...") for the headless browser.
+#   - Smithsonian (www.si.edu): bot verification page (HTTP 403).
+#   - gpacalculator.net (an add-a-row form): 126 requests on load, most to ad and tracking hosts (as timeanddate in live1).
+#   - weather.gov: its forecast lookup leaves the site for forecast.weather.gov (outside the scope a run may navigate).
+#   - Paul J. Adam's "A11y Gone Wrong" page: no task to perform (static examples).
+# No ordinary site with an add-a-row form passed the rules; that Phase 7 mechanism is not covered by live2.
+sites:
+  - name: pja-contact-before
+    start: https://pauljadam.com/bootcamp/contact-before.html
+    prefix: /bootcamp/contact-before
+    kind: demo-inaccessible
+    why: Paul J. Adam's "Mobile Accessibility Bootcamp" contact form, the "before" (inaccessible) version
+  - name: wet-tabs
+    start: https://wet-boew.github.io/v4.0-ci/demos/tabs/tabs-en.html
+    prefix: /v4.0-ci/demos/tabs/
+    kind: demo-accessible
+    why: Government of Canada Web Experience Toolkit tabbed interface and carousel examples (published as accessible)
+  - name: metoffice
+    start: https://www.metoffice.gov.uk/
+    prefix: /
+    kind: everyday
+    why: UK Met Office, forecast location search with suggestions, forecast day tabs
+  - name: datagov-catalog
+    # Scope corrected before any engine run: /dataset redirects to /, and search, sort and filters load /?... (found by
+    # the reference audit's navigation log). The audit was made with /dataset as the scope and says so.
+    start: https://catalog.data.gov/
+    prefix: /
+    kind: everyday
+    why: US open-data catalogue, dataset search with facet filters, sorting and paging
+  - name: loc-gov
+    start: https://www.loc.gov/
+    prefix: /
+    kind: everyday
+    why: Library of Congress home page, site search with a format choice, featured-content carousels
+  - name: gutenberg
+    start: https://www.gutenberg.org/
+    prefix: /
+    kind: everyday
+    why: Project Gutenberg, book search and result paging, browse lists
+  # Added 2026-12-10, before any engine run on any live2 site: the first reference audits found keyboard barriers on
+  # none of the sites above (the contact demo's failures are labels and validation, not keyboard access), so live2
+  # could measure only false positives. By rule, every other page on the same demo index that its owner labels
+  # "bad", "before" or "fail" and that has something to operate was added (not chosen by looking at barriers).
+  - name: pja-accordion-bad
+    start: https://pauljadam.com/csunmobile/accordion-bad.html
+    prefix: /csunmobile/accordion-bad
+    kind: demo-inaccessible
+    why: Paul J. Adam's "Accordion Bad Demo"
+  - name: pja-form-bad
+    start: https://pauljadam.com/csunmobile/form-bad.html
+    prefix: /csunmobile/form-bad
+    kind: demo-inaccessible
+    why: Paul J. Adam's "Form Bad" workshop demo
+  - name: pja-badav
+    start: https://pauljadam.com/demos/badav.html
+    prefix: /demos/badav
+    kind: demo-inaccessible
+    why: Paul J. Adam's bad audio/video player demo
+  - name: pja-aria-modal-bad
+    start: https://pauljadam.com/demos/aria-modal-bad.html
+    prefix: /demos/aria-modal-bad
+    kind: demo-inaccessible
+    why: Paul J. Adam's "aria-modal=true bad demo" (a menu dialog)
+  - name: pja-positive-tabindex
+    start: https://pauljadam.com/demos/positivetabindexfail.html
+    prefix: /demos/positivetabindexfail
+    kind: demo-inaccessible
+    why: Paul J. Adam's positive tabindex failure demo

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Join the loyalty programme (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Corner Market (fictional)</span>
+  <nav aria-label="Main"><a href="/sites/portal-market/home">Home</a><a href="/sites/portal-market/help">Help</a></nav>
+</header>
+<main>
+  <h1>Join the loyalty programme</h1>
+  <form id="ly" novalidate>
+    <div class="field"><label for="lname">Name</label><input id="lname" type="text" autocomplete="off"></div>
+    <div class="field"><span id="hh-l">Household members</span>
+      <button type="button" id="minus" aria-label="Fewer household members">−</button>
+      <output id="hh" aria-labelledby="hh-l">1</output>
+      <button type="button" id="plus" aria-label="More household members">+</button></div>
+    <div class="field"><span id="news-l">Weekly offers by email</span>
+      <span role="switch" id="news" tabindex="0" aria-checked="false" aria-labelledby="news-l"
+            style="display:inline-block;border:1px solid #888;padding:2px 8px;cursor:pointer">off</span></div>
+    <div class="field"><label for="lemail">Email</label><input id="lemail" type="email" autocomplete="off"></div>
+    <button type="submit">Join</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  let n = 1;
+  const out = document.getElementById('hh');
+  document.getElementById('plus').addEventListener('click', () => { n = Math.min(8, n + 1); out.textContent = n; });
+  document.getElementById('minus').addEventListener('click', () => { n = Math.max(1, n - 1); out.textContent = n; });
+  const sw = document.getElementById('news');
+  const flip = () => { const on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', String(on)); sw.textContent = on ? 'on' : 'off'; };
+  sw.addEventListener('click', flip);
+  sw.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+  Bench.wire(document.getElementById('ly'), () => {
+    const f = { name: Bench.val('lname'), household: String(n), offers: sw.getAttribute('aria-checked'), email: Bench.val('lemail') };
+    if (!f.name || !f.email) return 'Enter your name and email.';
+    return f;
+  }, 'Welcome to the loyalty programme');
+</script>
+</body>
+</html>

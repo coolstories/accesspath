@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Set a tip</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#rail{position:relative;width:400px;height:8px;background:#99a;margin:24px 0}#knob{position:absolute;top:-10px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#357;cursor:grab;touch-action:none}</style></head>
+<body><main id="main"><h1>Set a tip</h1>
+<form id="f">
+ <p>Drag the knob to choose the tip.</p>
+ <div id="rail"><div id="knob" style="left:0%"></div></div>
+ <p id="tip-out">Tip: 0%</p>
+ <button type="submit">Pay</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const rail=document.getElementById('rail'), knob=document.getElementById('knob'); let tip=0, drag=false;
+knob.addEventListener('pointerdown',e=>{ drag=true; knob.setPointerCapture(e.pointerId); e.preventDefault(); });
+knob.addEventListener('pointermove',e=>{ if(!drag) return; const r=rail.getBoundingClientRect(); const f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+  tip=Math.round(f*4)*5; knob.style.left=(tip/20*100)+'%'; document.getElementById('tip-out').textContent='Tip: '+tip+'%'; });
+knob.addEventListener('pointerup',()=>{drag=false;});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); apSubmit('knob-percent',{tip:String(tip)});});
+</script></body></html>

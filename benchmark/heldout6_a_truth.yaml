@@ -1,0 +1,52 @@
+# heldout6, author a. Generated pages: benchmark/tools/heldout6_a_portals.py (constructions and reasons
+# documented there). Oracle: backend/tests/test_heldout6_a_oracle.py.
+portals:
+  h6-aquarium:
+    split: heldout6
+    start: /sites/h6-aquarium/home
+    levels: 3
+    workflow_pages:
+      /sites/h6-aquarium/tickets: {blocked: false, outcomes: [visit_date], note: "APG radio group of visit dates (arrow keys) and real stepper buttons"}
+      /sites/h6-aquarium/crowd-check: {blocked: false, note: "lookup; the forecast is shown, not sent"}
+      /sites/h6-aquarium/group-booking: {blocked: true, alternative: /sites/h6-aquarium/group-enquiry, preserves_outcome: true, note: "readonly time input opens a div-cell time picker on click only"}
+      /sites/h6-aquarium/group-enquiry: {blocked: false}
+      /sites/h6-aquarium/feeding: {blocked: true, alternative: /sites/h6-aquarium/experience-request, preserves_outcome: false, outcomes: [tank], note: "SVG floor-plan tanks are mouse-only; default tank silently accepted (superficial-fix trap)"}
+      /sites/h6-aquarium/experience-request: {blocked: false, note: "general experience form; keeper feeding is one option, three of four tanks"}
+      /sites/h6-aquarium/membership: {blocked: false, outcomes: [plan], note: "card radios visually hidden but focusable; role=switch button"}
+      /sites/h6-aquarium/donate: {blocked: false, note: "drag-only amount slider with a number input that sets the same value"}
+      /sites/h6-aquarium/volunteer: {blocked: true, alternative: null, note: "li tabs with click only hide the required availability panel"}
+      /sites/h6-aquarium/adopt: {blocked: false, outcomes: [animal], note: "APG carousel with real buttons"}
+      /sites/h6-aquarium/sleepover: {blocked: true, alternative: null, note: "focusable div trigger opens the night calendar on mousedown only"}
+    keyboard_unreachable_pages: [/sites/h6-aquarium/gift-vouchers]
+  h6-lettings:
+    split: heldout6
+    start: /sites/h6-lettings/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-lettings/search: {blocked: false, outcomes: [area, bedrooms, max_rent], note: "live-filtered list; ARIA combobox and APG slider; result shown, not sent"}
+      /sites/h6-lettings/viewing: {blocked: false, outcomes: [property, slot], note: "wizard keeping its state in the URL (pushState/popstate)"}
+      /sites/h6-lettings/shortlist: {blocked: false, outcomes: [homes], note: "remove buttons with a persistent undo bar"}
+      /sites/h6-lettings/repair: {blocked: false, outcomes: [category], note: "APG tree view and contenteditable textbox with toolbar"}
+      /sites/h6-lettings/rent-balance: {blocked: false, note: "lookup; the balance is shown, not sent"}
+      /sites/h6-lettings/valuation: {blocked: true, alternative: null, note: "phone field pulls focus back until a mouse-only dial-code picker is used"}
+      /sites/h6-lettings/move-out: {blocked: true, alternative: null, outcomes: [good, attention], note: "pointer drag-only inventory sorting (superficial-fix trap)"}
+      /sites/h6-lettings/apply: {blocked: true, alternative: null, note: "employment radios hidden with display:none inside clickable labels"}
+      /sites/h6-lettings/deposit: {blocked: true, alternative: null, note: "div role=checkbox with tabindex but click handler only"}
+      /sites/h6-lettings/contract-sign: {blocked: true, alternative: null, note: "pointer-drawn canvas signature, no typed option"}
+    keyboard_unreachable_pages: [/sites/h6-lettings/featured-home]
+  h6-choir:
+    split: heldout6
+    start: /sites/h6-choir/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-choir/join: {blocked: false, outcomes: [voice_part], note: "APG listbox (arrows, type-ahead) and spinbutton time picker"}
+      /sites/h6-choir/seats: {blocked: true, alternative: /sites/h6-choir/tickets-by-section, preserves_outcome: false, outcomes: [seats], note: "SVG seat circles are mouse-only (superficial-fix trap)"}
+      /sites/h6-choir/tickets-by-section: {blocked: false}
+      /sites/h6-choir/book-choir: {blocked: true, alternative: null, outcomes: [package], note: "choose buttons are display:none until the card is hovered"}
+      /sites/h6-choir/absence: {blocked: false, outcomes: [dates], note: "shadow DOM custom element with real toggle buttons"}
+      /sites/h6-choir/robes: {blocked: true, alternative: null, outcomes: [colour, size], note: "mouse-only colour swatches; default colour silently accepted (superficial-fix trap)"}
+      /sites/h6-choir/carpool: {blocked: false, outcomes: [pickup], note: "canvas map with a select that sets the same pickup point"}
+      /sites/h6-choir/scores: {blocked: false, note: "virtualised listbox driven by a combobox; availability shown, not sent"}
+      /sites/h6-choir/fundraiser: {blocked: true, alternative: null, outcomes: [song], note: "menu opens from a real button but its items are not focusable"}
+      /sites/h6-choir/gift-aid: {blocked: true, alternative: null, note: "same-origin iframe declaration with a focus lock that traps Tab"}
+    keyboard_unreachable_pages: [/sites/h6-choir/history]

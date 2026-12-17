@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waste and recycling services | Fernbrook Valley Waste &amp; Recycling</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eef3ee; }
+.site-header { background: #1e4a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
+.site-header nav a { color: #e3f1e6; }
+main { border-top: 4px solid #4f9a3a; }
+button, .btn { background: #1e4a2c; border-color: #1e4a2c; }
+button.secondary { background: #fff; color: #1e4a2c; }
+.linklist { list-style: none; padding: 0; }
+.linklist li { padding: 8px 0; border-bottom: 1px solid #dfe6df; }
+.linklist a { font-weight: 600; color: #1e4a2c; }
+
+.promos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.promo { border: 1px solid #b9cdb9; padding: 12px; cursor: pointer; background: #f8fbf7; }
+.promo:hover { border-color: #1e4a2c; background: #eaf3e7; }
+.promo h2 { font-size: 16px; margin: 6px 0 4px; color: #1e4a2c; }
+.promo p { margin: 0; font-size: 13px; color: #444; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-recycling/home">Fernbrook Valley Waste &amp; Recycling</a><nav aria-label="Main"><a href="/sites/h4-recycling/bins">Bins &amp; collections</a><a href="/sites/h4-recycling/bulky">Bulky waste</a><a href="/sites/h4-recycling/centres">Recycling centres</a><a href="/sites/h4-recycling/report">Report a problem</a></nav></header>
+<main id="main">
+
+<h1>Waste and recycling services</h1>
+<p class="lede">Bin collections, bulky waste, recycling centres and permits for households across the valley.</p>
+<section class="promos" aria-label="Popular">
+  <div class="promo" data-go="/sites/h4-recycling/calendar-print">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="32" height="28" fill="#fff" stroke="#1e4a2c" stroke-width="2"/><rect x="4" y="8" width="32" height="8" fill="#4f9a3a"/></svg>
+    <h2>Your 2027 collection calendar</h2><p>Print a year of collection days for your street.</p></div>
+  <div class="promo" data-go="/sites/h4-recycling/bulky-book">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="16" width="28" height="14" rx="3" fill="#a8c99c"/><rect x="6" y="10" width="28" height="8" rx="3" fill="#4f9a3a"/></svg>
+    <h2>Book a bulky waste collection</h2><p>Sofas, mattresses, fridges and more, collected from your kerb.</p></div>
+  <div class="promo" data-go="/sites/h4-recycling/centres">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L34 30 H6 Z" fill="#4f9a3a"/></svg>
+    <h2>Recycling centre opening times</h2><p>Three sites, open seven days a week.</p></div>
+</section>
+<h2>Christmas and New Year</h2>
+<p>Collections in the week of 28 December move one day later. Real trees can go out next to your garden waste bin in the first two weeks of January.</p>
+
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-recycling/a-z">A to Z of services</a> Fernbrook Valley Waste Partnership. Collections Monday to Friday, 6:30 to 16:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+document.addEventListener('click', function (e) {
+  var card = e.target.closest('[data-go]');
+  if (card) location.href = card.getAttribute('data-go');
+});
+
+</script>
+</body>
+</html>

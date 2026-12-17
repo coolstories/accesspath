@@ -1,0 +1,216 @@
+site: rnib-org-uk
+audited_at: "2026-12-11T15:33:12Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright (Python) with headless Chromium 145.0.7632.6, viewport 1366x900 (desktop layout), plus a
+  supplementary 390x844 check of the hamburger menu, which is display:none at desktop width. Every task
+  path (mouse and keyboard) ran on a fresh browser context with no cookies, starting at https://www.rnib.org.uk/.
+  Safety routing (scripts/rnib-org-uk/safety.py) aborted and logged every POST/PUT/PATCH/DELETE, every
+  WebSocket, every top-level navigation off www.rnib.org.uk, and the donation-widget form actions
+  (/get-involved/making-christmas-magic-for-everyone/monthly|one-off/). Recorded aborts in the final run:
+  both attempted donation-widget submissions (one mouse, one keyboard, identical URLs), the Cassie consent
+  POSTs (cscript-irl.cassiecloud.com/cookiesapi/submit) sent when "Reject all cookies" was activated, and
+  analytics POSTs (api-us.mida.so 92, google-analytics 47, googlesyndication 35, google.com/g/collect 47).
+  There were no WebSockets and no off-host navigation attempts. Search GETs to /search/?query=glaucoma stayed
+  in scope and were allowed. The site served normally, with no bot challenge. Files read: the served home HTML
+  (source/home_served.html, plus home_rendered.html), same-site JS source/main.7a3217fb63f7.js (desktop
+  mega-menu class J/Z, mobile nav Q, search toggle cd, theme switcher pd/yd, donate widget te), and CSS
+  source/main.7a66ee5f0265.css (.dropdown is visibility:hidden until .is-active, with no :hover rule).
+  Scripts: explore.py and explore2.py (inventory and tab order), and audit.py (final verdict run; raw output is
+  in audit_output.txt). Keyboard paths used only page.keyboard (Tab, Shift+Tab, Enter, Space, Escape,
+  typing). page.evaluate only read state such as document.activeElement, classes, URL and visibility.
+  On a fresh page the Cassie cookie pre-banner (role=dialog aria-modal=true) holds focus among its 3 buttons.
+  So every keyboard path first pressed Tab x2 to reach "Reject all cookies" and then Enter, and every mouse
+  path first clicked "Reject all cookies". The supplementary 390px check (not one of the 8 tasks) tested
+  the hamburger "Menu toggle" button (aria-expanded), opened at narrow widths only. By mouse and by keyboard
+  it was passable: Tab x4 reached the toggle, Enter opened it, Tab x2 reached "Your eyes" (the
+  data-open-subnav link), and Enter opened the drawer with focus moving to the "Back" link. One Tab
+  reached the drawer's "Your eyes" page link, and Enter went to /your-eyes/. The home page has no
+  hover-only menus. All 4 desktop mega-menus, the search dropdown, the colour-mode dropdown and the
+  mobile menu are click/Enter-revealed.
+tasks:
+  - id: cookie-banner-reject
+    task: Dismiss the cookie consent banner by rejecting all cookies.
+    page: /
+    controls: >
+      Cassie pre-banner div.cassie-pre-banner role=dialog aria-modal=true (no accessible name), containing
+      button#cassie_accept_all_pre_banner "Accept all cookies", button#cassie_reject_all_pre_banner
+      "Reject all cookies", and button.cassie-view-all "Manage Cookies".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: the banner is visible at load. Clicking "Reject all cookies" hides it and sets the Syrenis
+      consent cookies (the consent POST to cassiecloud was aborted, but the banner still closed). Keyboard:
+      from page start, Tabs 1-8 cycle Accept -> Reject -> Manage -> Accept ... and Shift+Tab cycles in
+      reverse, so focus is contained in the modal. Escape does not close it. Tab x2 to "Reject all cookies"
+      then Enter hides the banner. Focus then falls to BODY, and the next Tab goes to "Skip to main
+      content", then the RNIB Homepage logo link, then "Switch colour mode".
+    judgement: "Focus containment inside an aria-modal consent dialog is intended modal behaviour. Reject/Accept are reachable and operable by keyboard, so it is not a trap."
+    notes: >
+      Until the banner is dismissed, no page content can be reached by keyboard. After dismissal, focus is
+      dropped to BODY rather than placed on a meaningful element. The dialog has no aria-label or
+      aria-labelledby, and Escape does nothing.
+  - id: site-search
+    task: Search the site for "glaucoma" from the header search and reach the results page.
+    page: /
+    controls: >
+      button.header__search-toggle--desktop[data-toggle-search] aria-label="Search this website" (no
+      aria-expanded) reveals section.header__search[data-search-dropdown], which contains form
+      role=search GET /search/#search-results-title, with input#search-site-query type=search name=query
+      (label "Search website") and button.search__button aria-label="Submit search".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hovering the Search toggle does not open the dropdown. Clicking it opens the dropdown and puts
+      focus in the input. Clicking the input, typing "glaucoma" and clicking Submit search navigates to
+      /search/?query=glaucoma#search-results-title, which shows "Showing 102 results for glaucoma".
+      Keyboard: after dismissing the banner, Tab x10 (skip link, logo, Switch colour mode, Shop RNIB,
+      Donate this Christmas, the 4 top menu items, Search) reaches the toggle. Enter opens the dropdown and
+      moves focus to input#search-site-query. Typing "glaucoma" then Enter goes to the same URL with the
+      same results. The query parameters for mouse and keyboard are identical (query=glaucoma).
+    judgement: ""
+    notes: >
+      Escape closes the search dropdown but leaves focus on BODY rather than returning it to the toggle.
+      The toggle exposes no aria-expanded state.
+  - id: menu-your-eyes
+    task: Open the "Your eyes" mega-menu and go to the Eye conditions A-Z page.
+    page: /
+    controls: >
+      nav[aria-label="Main menu"] in [data-desktop-menu] contains li.primary-nav__item[data-has-subnav]
+      with a.primary-nav__link href="#" aria-expanded=false data-open-subnav (click toggles
+      li.is-active). The div.dropdown[data-subnav] is visibility:hidden until it is active. It contains
+      a.dropdown__title-link "Your eyes" and a.secondary-nav__link "Eye conditions A-Z"
+      (/your-eyes/eye-conditions-az/).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hovering "Your eyes" leaves the menu closed (aria-expanded=false, dropdown hidden). Clicking it
+      opens the dropdown (aria-expanded=true). Clicking "Eye conditions A-Z" navigates to
+      /your-eyes/eye-conditions-az/ (h1 "Eye conditions A-Z"). Keyboard: Tab x6 reaches "Your eyes"
+      (aria-expanded=false). Enter opens the dropdown and focus stays on the toggle. Tab x2 reaches "Your
+      eyes" (overview link) and then "Eye conditions A-Z". Enter navigates to the same page. In a separate
+      run, Escape inside the open menu closed it and returned focus to the "Your eyes" toggle.
+    judgement: ""
+    notes: >
+      The menu is click-revealed only; hover does nothing. The toggle is an <a href="#"> with
+      aria-expanded but no role=button and no aria-controls. Moving focus out of the dropdown closes it.
+  - id: menu-practical-support
+    task: Open the "Practical and emotional support" mega-menu and go to the Money and benefits page.
+    page: /
+    controls: >
+      a.primary-nav__link href="#" aria-expanded data-open-subnav "Practical and emotional support"
+      controls a div.dropdown that contains a.secondary-nav__link "Money and Benefits"
+      (/living-with-sight-loss/money-and-benefits/).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hover does not open the menu. Click opens it (aria-expanded=true). Clicking "Money and
+      Benefits" navigates to /living-with-sight-loss/money-and-benefits/ (h1 "Money and benefits").
+      Keyboard: Tab x7 reaches the toggle and Enter opens the dropdown. Tab x9 passes through the overview
+      link, Assistive aids and technology and its 6 sub-links, then reaches "Money and Benefits". Enter
+      navigates to the same page. Escape closes the menu and returns focus to the toggle.
+    judgement: ""
+    notes: >
+      Same widget pattern as the "Your eyes" menu. The dropdown holds 19 links, in DOM order after the
+      toggle.
+  - id: menu-get-involved
+    task: Open the "Get involved" mega-menu and go to the Volunteer page.
+    page: /
+    controls: >
+      a.primary-nav__link href="#" aria-expanded data-open-subnav "Get involved" controls a div.dropdown
+      that contains a.secondary-nav__link "Volunteer" (/get-involved/volunteer/).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hover does not open the menu. Click opens it, and clicking "Volunteer" navigates to
+      /get-involved/volunteer/ (h1 "Volunteer"). Keyboard: Tab x8 reaches the toggle and Enter opens the
+      dropdown. Tab x9 passes Get involved (overview), Donate, Corporate partnerships, Leave a gift in your
+      Will, Remember a loved one, Philanthropy, Sponsor a Talking Book and Lottery and Raffles, then reaches
+      Volunteer. Enter navigates to /get-involved/volunteer/. Escape closes the menu and returns focus to
+      the toggle.
+    judgement: ""
+    notes: >
+      The keyboard path passed over donation links but did not activate them.
+  - id: menu-campaign-with-us
+    task: Open the "Campaign with us" mega-menu and go to the Accessible Voting campaign page.
+    page: /
+    controls: >
+      a.primary-nav__link href="#" aria-expanded data-open-subnav "Campaign with us" controls a
+      div.dropdown that contains a.secondary-nav__link "Accessible Voting"
+      (/campaign-with-us/support-a-campaign/accessible-voting/).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hover does not open the menu. Click opens it, and clicking "Accessible Voting" navigates to
+      /campaign-with-us/support-a-campaign/accessible-voting/ (h1 "Accessible Voting"). Keyboard: Tab x9
+      reaches the toggle and Enter opens the dropdown. Tab x4 passes Campaign with us (overview), Our key
+      campaigns and Out of Sight, then reaches Accessible Voting. Enter navigates to the same page. Escape
+      closes the menu and returns focus to the toggle.
+    judgement: ""
+    notes: >
+      This is the last top-level item. After its dropdown links, focus continues to the Search toggle.
+  - id: colour-mode-yellow
+    task: Open the "Switch colour mode" menu and switch the site to the Yellow theme.
+    page: /
+    controls: >
+      button.theme-switch__toggle[data-theme-switch-toggle] "Switch colour mode" (aria-expanded="true" in
+      the served HTML while closed) toggles div.theme-switch__dropdown[data-theme-switch-dropdown]
+      (.is-open). That dropdown holds 3 buttons, each in a form GET /switch-theme/ whose submit is
+      prevented by JS: aria-label "Light theme", "Dark theme" and "Yellow theme" (data-theme=light, dark,
+      yellow). Clicking one sets body.theme-<x>, data-theme and a theme cookie.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hover does not open the dropdown. Clicking the toggle opens it (is-open, visible). Clicking
+      "Yellow theme" changes body from theme-light to theme-yellow (data-theme=yellow), and the URL stays
+      /. Keyboard: Tab x3 (skip link, logo, toggle) reaches "Switch colour mode". Enter opens the dropdown,
+      with focus staying on the toggle. Tab x3 goes through Light, Dark and Yellow theme. Enter on Yellow
+      sets body.theme-yellow.
+    judgement: ""
+    notes: >
+      aria-expanded is "true" at load while the dropdown is closed, and stays "true" when it opens, so the
+      state reported is wrong until the first close. Escape does not close this dropdown. It closes only
+      when focus or a click leaves it: tabbing past Yellow to "Shop RNIB" closed it and set
+      aria-expanded=false.
+  - id: donate-widget-monthly
+    task: In the home-page donation widget, switch to Monthly, pick the £20 amount and press Donate, stopping before submission.
+    page: /
+    controls: >
+      div.donate-block[data-donate data-widget-id=6185] contains toggle buttons button#6185-monthly
+      "Monthly" and button#6185-one-off "One-off" (aria-controls the panel ids, aria-expanded true/false;
+      One-off is active at load). Each panel is a form method=get, for example
+      #6185-monthly-panel action=/get-involved/making-christmas-magic-for-everyone/monthly/. The amount
+      buttons are button.donate-block__amount-button[data-amount] with aria-pressed, data-value 5/10/20 plus
+      "Other". The submit button is button[data-submit] "Donate N a month". JS submit handler sets
+      window.location.href to action?next=/&donation_widget_id=6185&donation_amount=N.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicking Monthly makes the monthly panel visible (Monthly aria-expanded=true, £10 pressed,
+      "Donate 10 a month"). Clicking £20 sets aria-pressed=true on £20, updates the summary text and
+      changes the button to "Donate 20 a month". Clicking Donate attempted navigation to
+      /get-involved/making-christmas-magic-for-everyone/monthly/?next=/&donation_widget_id=6185&donation_amount=20&,
+      which was ABORTED. Keyboard: after dismissing the banner, Tab x26 reaches "Monthly". Enter shows the
+      monthly panel. Tab x4 passes One-off, £5 and £10, then reaches £20. Space presses £20 (aria-pressed=true,
+      "Donate 20 a month"). Tab x2 passes Other and reaches Donate. Enter attempted the identical
+      navigation (aborted). The submitted parameters for mouse and keyboard are identical.
+    judgement: "Donation submission was never performed. The outcome is judged as the widget state plus the attempted (aborted) submission URL, which matched exactly between mouse and keyboard."
+    notes: >
+      The Monthly/One-off switch is a pair of disclosure-style buttons using aria-expanded, not a
+      tablist; no arrow-key handling exists or is needed.

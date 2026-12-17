@@ -1,0 +1,130 @@
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+--- tab order (first 80) ---
+1: <input id=id-search-field type=search name=q> ""
+2: <button id=submit type=submit name=submit> "GO"
+3: <a href=#content> "Skip to content"
+4: <a href=/> "Python"
+5: <a href=https://www.python.org/psf/> "PSF"
+6: <a href=https://docs.python.org> "Docs"
+7: <a href=https://pypi.org/> "PyPI"
+8: <a href=/jobs/> "Jobs"
+9: <a href=/community/> "Community"
+10: <a href=/> ""
+11: <a href=https://donate.python.org/> "Donate"
+12: <a href=#> "Socialize"
+13: <a href=/about/> "About"
+14: <a href=/downloads/> "Downloads"
+15: <a href=/doc/> "Documentation"
+16: <a href=/community/> "Community"
+17: <a href=/success-stories/> "Success Stories"
+18: <a href=/blogs/> "News"
+19: <a href=/events/> "Events"
+20: <a id=start-shell href=/shell/> ">_ Launch Interactive Shell"
+21: <a href=https://docs.python.org/3/tutorial/controlflow.html#defining-functions> "More about defining functions"
+22: <a href=/doc/> "Learn More"
+23: <a href=https://jb.gg/ln1xxm> "GET 30% OFF PYCHARM"
+24: <a href=/about/gettingstarted/> "Start with our Beginner’s Guide"
+25: <a href=/downloads/release/python-3153/> "Python 3.15.3"
+26: <a href=https://docs.python.org> "docs.python.org"
+27: <a href=//jobs.python.org> "jobs.python.org"
+28: <a href=/blogs/> "More news"
+29: <a href=https://blog.python.org/2026/12/python-3153-31411/> "Python 3.15.3 and 3.14.11 are out"
+30: <a href=https://pyfound.blogspot.com/2026/12/psf-grants-program-funding-round-2027-1.htm> "PSF Grants Program Funding Round: May 1 - September 30, 2027"
+31: <a href=https://pyfound.blogspot.com/2026/12/python-is-for-everyone-grab-pycharm-pro.htm> "Python is for Everyone: Grab PyCharm Pro for 30% off!"
+32: <a href=https://pyfound.blogspot.com/2026/11/psf-security-roadmap-2027.html> "Announcing the PSF Security Roadmap for Python and PyPI"
+33: <a href=https://pyfound.blogspot.com/2026/11/reopening-psf-grants-program-with-twice.htm> "Reopening the PSF Grants Program with Twice-Yearly Funding R"
+34: <a href=/events/calendars/> "More"
+35: <a href=/events/python-events/2257/> "PyCon mini Tokyo 2026"
+36: <a href=/events/python-events/2259/> "PyCon Tajikistan 2026"
+37: <a href=/events/python-events/2200/> "SciPy India 2026"
+38: <a href=/events/python-events/2252/> "PyCon CI 2027"
+39: <a href=/events/python-user-group/2213/> "PyLadies Rivers In-Person Python Workshop"
+40: <a href=/success-stories/> "More"
+41: <a href=/success-stories/python-provides-convenience-and-flexibility-for-scalable-mlai/> "Python's convenience has made it the most popular language f"
+42: <a href=/success-stories/python-provides-convenience-and-flexibility-for-scalable-mlai/> "Python provides convenience and flexibility for scalable ML/"
+43: <a href=/about/apps> "More"
+44: <a href=https://www.djangoproject.com/> "Django"
+45: <a href=https://trypyramid.com/> "Pyramid"
+46: <a href=https://bottlepy.org> "Bottle"
+47: <a href=https://www.tornadoweb.org/> "Tornado"
+48: <a href=https://flask.palletsprojects.com/> "Flask"
+49: <a href=https://litestar.dev/> "Litestar"
+50: <a href=https://fastapi.tiangolo.com/> "FastAPI"
+51: <a href=https://en.wikipedia.org/wiki/Tkinter> "tkInter"
+52: <a href=https://pygobject.gnome.org/> "PyGObject"
+53: <a href=https://riverbankcomputing.com/software/pyqt/intro> "PyQt"
+54: <a href=https://wiki.qt.io/Qt_for_Python> "PySide"
+55: <a href=https://kivy.org/> "Kivy"
+56: <a href=https://www.wxpython.org/> "wxPython"
+57: <a href=https://dearpygui.readthedocs.io/en/latest/> "DearPyGui"
+58: <a href=https://pytorch.org/> "PyTorch"
+59: <a href=https://www.tensorflow.org/> "TensorFlow"
+60: <a href=https://scikit-learn.org/> "scikit-learn"
+61: <a href=https://huggingface.co/docs/transformers/> "Transformers"
+62: <a href=https://docs.anthropic.com/> "Anthropic"
+63: <a href=https://langchain.com/> "LangChain"
+64: <a href=https://scipy.org/> "SciPy"
+65: <a href=https://pandas.pydata.org/> "Pandas"
+66: <a href=https://ipython.org/> "IPython"
+67: <a href=https://buildbot.net/> "Buildbot"
+68: <a href=https://trac.edgewall.org/> "Trac"
+69: <a href=https://www.roundup-tracker.org/> "Roundup"
+70: <a href=https://docs.ansible.com/> "Ansible"
+71: <a href=https://saltproject.io/> "Salt"
+72: <a href=https://www.openstack.org/> "OpenStack"
+73: <a href=https://xon.sh/> "xonsh"
+74: <a href=/psf/> "Python Software Foundation"
+75: <a href=/psf/> "Learn more"
+76: <a href=/psf/membership/> "Become a Member"
+77: <a href=/psf/donations/> "Donate to the PSF"
+78: <a href=/about/> "About"
+79: <a href=/about/apps/> "Applications"
+80: <a href=/about/quotes/> "Quotes"
+--- nav structure ---
+<a href="/about/" title="" class="">About</a> | sub links: 5 | class=tier-1 element-1   with-supernav
+<a href="/downloads/" title="" class="">Downloads</a> | sub links: 17 | class=tier-1 element-2   with-supernav
+<a href="/doc/" title="" class="">Documentation</a> | sub links: 10 | class=tier-1 element-3   with-supernav
+<a href="/community/" title="" class="">Community</a> | sub links: 13 | class=tier-1 element-4   with-supernav
+<a href="/success-stories/" title="success-stories" class="">Success Stories</a> | sub links: 8 | class=tier-1 element-5   with-supernav
+<a href="/blogs/" title="News from around the Python world" class="">News</a> | sub links: 6 | class=tier-1 element-6  
+<a href="/events/" title="" class="">Events</a> | sub links: 5 | class=tier-1 element-7   with-supernav
+--- search form ---
+<form class="search-the-site" action="/search/" method="get">
+                            <fieldset title="Search Python.org">
+
+                                <span aria-hidden="true" class="icon-search"></span>
+
+                                <label class="screen-reader-text" for="id-search-field">Search This Site</label>
+                                <input id="id-search-field" name="q" type="search" class="search-field" placeholder="Search" value="" tabindex="1">
+
+                                <button type="submit" name="submit" id="submit" class="search-button" title="Submit this Search" tabindex="3">
+                                    GO
+                                </button>
+
+                            </fieldset>
+                        </form>
+--- tabbed widgets on home ---
+
+--- stylesheet rules that open subnav ---
+.no-touch .adjust-font-size .element-1:hover .subnav, .no-touch .adjust-font-size .element-1:focus .subnav, .no-touch .adjust-font-size .element-2:hover .subnav, .no-touch .adjust-font-size .element-2:focus .subnav, .no-
+.no-touch .adjust-font-size .element-5:hover .subnav, .no-touch .adjust-font-size .element-5:focus .subnav, .no-touch .adjust-font-size .element-6:hover .subnav, .no-touch .adjust-font-size .element-6:focus .subnav, .no-
+.touch .adjust-font-size .element-1:hover .subnav, .touch .adjust-font-size .element-1 .subnav.touched, .touch .adjust-font-size .element-2:hover .subnav, .touch .adjust-font-size .element-2 .subnav.touched, .touch .adju
+.touch .adjust-font-size .element-5:hover .subnav, .touch .adjust-font-size .element-5 .subnav.touched, .touch .adjust-font-size .element-6:hover .subnav, .touch .adjust-font-size .element-6 .subnav.touched, .touch .adju
+.adjust-font-size .subnav a:hover, .adjust-font-size .subnav a:focus, .winkwink-nudgenudge .subnav a:hover, .winkwink-nudgenudge .subnav a:focus, .account-signin .subnav a:hover, .account-signin .subnav a:focus { color: 
+.adjust-font-size :hover .subnav, .winkwink-nudgenudge :hover .subnav, .account-signin :hover .subnav { display: block; }
+.sitemap .subnav a:hover, .sitemap .subnav a:focus { background-color: rgb(236, 237, 239); }
+@media (min-width: 39.9375em) and (max-width: 58.75em) {
+  body::after { content: "drawer_navigation"; display: none; speak: none; }
+  .main-navigation { text-align: center; overflow: visible; }
+  .main-navigation .menu 
+@media (min-width: 40em) {
+  body::after { content: "drawer_navigation"; display: none; speak: none; }
+  .touch body, .touch #touchnav-wrapper { position: relative; width: 100%; }
+  .touch .default-page .main-header { po
+@media (min-width: 58.75em) {
+  body::after { content: "drawer_navigation load_supernavs"; display: none; speak: none; }
+  .main-navigation { text-align: center; overflow: visible; }
+  .main-navigation .menu { margin-bot
+
+=== SAFETY LOG (attempted and aborted) ===
+  (none)

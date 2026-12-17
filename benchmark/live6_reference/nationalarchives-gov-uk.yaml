@@ -1,0 +1,177 @@
+site: nationalarchives-gov-uk
+audited_at: "2026-12-11T19:44:57Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 via Playwright (Python), viewport 1280x860, locale en-GB, one fresh
+  browser context per run. Start page https://www.nationalarchives.gov.uk/, scope host
+  www.nationalarchives.gov.uk, prefix /. Safety routing (scripts/nationalarchives-gov-uk/safety.py) on
+  every context aborts and logs every POST/PUT/PATCH/DELETE, every WebSocket and every out-of-scope
+  top-level navigation. In the final run (scripts/nationalarchives-gov-uk/audit_output.txt) it aborted:
+  6 POSTs to an AWS WAF token endpoint (...token.awswaf.com/.../mp_verify), made by the bot-challenge
+  script on /search/, and 4 POSTs to google-analytics.com / google.com g/collect, made on
+  /help-with-your-research/ even though cookies were rejected. There were no WebSockets and no attempts
+  to navigate out of scope.
+  Cookie banner: in every run it was answered "Reject cookies", by mouse click in mouse runs and by
+  Tab x2 + Enter in keyboard runs. This is not a task.
+  Files read: the served and rendered home page (source/index.html.served, index.html.rendered) and the
+  same-site script source/main.min.js (cookie banner, footer theme selector, global alert dismiss logic).
+  /search/ returned an empty 202 bot-challenge response; the empty render is saved as
+  source/search.html.rendered.
+  Scripts: audit.py runs the final pass for every task. Mouse runs use real Playwright clicks or
+  page.mouse. Keyboard runs use only page.keyboard and read document.activeElement. recon.py, explore.py
+  and fetchsrc.py were used only for exploring the site and saving source files.
+  At 1280 px the header "Menu" button (tna-global-header__navigation-button) is hidden, and the
+  navigation is shown as plain links, so there is no dropdown to test.
+tasks:
+  - id: site-search
+    task: Search the website using the header "Search" link and the search page it leads to.
+    page: /
+    controls: >
+      header nav[aria-label=Secondary] a.tna-global-header__top-navigation-link href=/search/ "Search". The
+      home page has no search form of its own.
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked the header "Search" link. The browser went to /search/, which returned HTTP 202 with an
+      empty body, no title and 0 forms. That is an AWS WAF bot challenge, and its verification script then
+      tried POSTs to ...token.awswaf.com/.../mp_verify, which the safety routing aborted. No search form was
+      ever shown.
+      Keyboard: Reject cookies (Tab x2, Enter), then Tab x12 put focus on a "Search". Enter went to /search/
+      with the same empty 202 challenge.
+    judgement: >
+      The search page sits behind a bot challenge that needs POST requests the safety rules forbid. Under
+      the brief this is could_not_determine. The link itself is reachable and works by keyboard. Whether the
+      search form works by keyboard could not be observed.
+    notes: ""
+  - id: primary-nav-link
+    task: Follow a link in the primary header navigation (Visit).
+    page: /
+    controls: >
+      nav#tna-header__navigation[aria-label=Primary] a.tna-global-header__navigation-item-link href=/visit/
+      "Visit" (the other links are What's on, Explore the collection, Help using the archive, Education,
+      Professional guidance and services).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: Reject cookies, then clicked "Visit". The browser went to /visit/ (HTTP 200, "Visit - The National
+      Archives").
+      Keyboard: Reject cookies (Tab x2, Enter). Focus moved to the confirmation message
+      div.tna-column--full. Tab x6 put focus on a "Visit". Enter went to /visit/ (200, same title).
+    judgement: ""
+    notes: >
+      The navigation is a flat list of links with no dropdowns at this width.
+  - id: hero-call-to-action
+    task: Use the hero button "Help with your research".
+    page: /
+    controls: >
+      ul.tna-button-group a.tna-button.tna-button--solid-hover href=/help-with-your-research/ "Help with your
+      research" (siblings: "Search the catalogue", which goes off-host to discovery.nationalarchives.gov.uk,
+      and "Plan your visit" -> /visit/).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked "Help with your research". The browser went to /help-with-your-research/ (200, "Help with
+      your research - The National Archives").
+      Keyboard: Reject cookies, then Tab x15 put focus on a.tna-button "Help with your research". Enter went to
+      the same page.
+    judgement: ""
+    notes: >
+      On /help-with-your-research/ Google Analytics tried to send g/collect POSTs after cookies had been
+      rejected (the requests carried consent-mode parameters). The safety routing aborted them. This is a
+      privacy observation, not an accessibility one.
+  - id: full-click-card
+    task: Open the "Events" content card by clicking anywhere on the card.
+    page: /
+    controls: >
+      article.tna-card.tna-card--full-click containing h2 > a.tna-card__heading-link
+      href=https://www.nationalarchives.gov.uk/whats-on/events/ "Events", an image and a description. The
+      whole-card click comes from CSS: the heading link's hit area covers the card.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (the card's heading link)"
+    evidence: >
+      Mouse: page.mouse.click at the centre of the card image (1056,430). elementFromPoint there is
+      A.tna-card__heading-link. The browser went to /whats-on/events/ (200, "Events - The National Archives").
+      Keyboard: Reject cookies, then Tab x20 put focus on a.tna-card__heading-link "Events". Enter went to the
+      same page.
+    judgement: ""
+    notes: ""
+  - id: theme-selector
+    task: Change the site colour theme to Dark using the footer theme buttons.
+    page: /
+    controls: >
+      footer section.tna-footer__theme-selector (un-hidden by script), with three buttons:
+      button.tna-footer__theme-selector-button value=system|light|dark, aria-label "Change to using the ... theme",
+      aria-current on the active one. The click handler reads event.target.value.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked the centre of "Dark theme". html gained tna-template--dark-theme, lost
+      tna-template--system-theme, and aria-current moved to dark.
+      Keyboard: Reject cookies, then Tab x30 put focus on the "Change to using the dark theme" button. Enter added
+      tna-template--dark-theme and set aria-current=dark. Shift+Tab moved to "Change to using the light theme",
+      and Space removed the dark class and set aria-current=light.
+    judgement: ""
+    notes: >
+      Mouse-only defect: clicking on the moon icon (svg) inside the Dark button does not select dark. The
+      handler reads event.target.value, which is undefined on the svg, so the site falls back to the system
+      theme and no button keeps aria-current. Keyboard activation always targets the button, so it is not
+      affected. With settings cookies off, the choice is not saved (no theme cookie).
+  - id: enable-settings-cookies
+    task: Enable settings cookies from the theme selector notice, so the theme choice is saved.
+    page: /
+    controls: >
+      div.tna-footer__theme-selector-notice (visible while settings cookies are off) containing
+      button.tna-footer__theme-selector-enable-settings-cookies "enable settings cookies"; clicking it calls
+      cookies.enablePreference("settings").
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: Reject cookies, then clicked "enable settings cookies". The cookie_preferences cookie changed to
+      settings:true, a theme=system cookie was set, and the notice was hidden.
+      Keyboard: Reject cookies, then Tab x31 put focus on the "enable settings cookies" button. Enter gave the same
+      outcome (settings:true, theme cookie set, notice hidden).
+    judgement: ""
+    notes: >
+      After Enter, the focused button disappears along with its notice, and document.activeElement falls to
+      <body>. Focus is lost, but the next Tab continues from that point in the page.
+  - id: dismiss-notification
+    task: Dismiss the "Visitor Notice" alert at the top of the home page.
+    page: /
+    controls: >
+      section.etna-global-alert containing button.etna-global-alert__dismiss "Dismiss notification" value=<id>
+      (hidden in the served HTML). main.min.js un-hides it only on a page load where settings cookies are
+      already enabled. Clicking it removes the alert and stores the id in a session cookie,
+      dismissed_notifications.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (after enabling settings cookies and reloading the home page via the header logo link)"
+    evidence: >
+      With cookies rejected, the Dismiss button stays hidden for every user. Tabbing 40 times did not reach it.
+      Mouse: clicked "enable settings cookies" in the footer. The button stayed hidden on the same page. Clicked
+      the header logo, which reloads the home page, and the button became visible. Clicked "Dismiss notification":
+      the alert was removed, dismissed_notifications=[1797004576484] was set, and after a reload the alert stayed
+      gone.
+      Keyboard: Reject cookies, Tab to "enable settings cookies", Enter (settings:true). Shift+Tab back through the
+      page did not find a Dismiss button, because it is still hidden on this page. Tab x33 reached the header logo
+      link "The National Archives home page", and Enter reloaded /. Tab x13 put focus on button "Dismiss
+      notification". Enter removed the alert and set dismissed_notifications. Focus fell to <body>, and the next
+      Tab went to "Help with your research".
+    judgement: >
+      Passable. The keyboard route follows the same steps as the mouse route (enable settings cookies, load the
+      home page, press the button). The Dismiss control only appears for users who allowed settings cookies,
+      and only after a page load. That affects mouse and keyboard users equally.
+    notes: >
+      Focus is lost to <body> after dismissing, because the focused button is removed from the page.

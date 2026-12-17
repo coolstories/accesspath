@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an assessor visit | Harbourline</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef2f5;font-family:"Segoe UI",system-ui,sans-serif}
+.site-header{background:#14365a;border-bottom:4px solid #0f7c80}
+main{border:0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{color:#14365a}
+button,.btn{background:#0f7c80;border-color:#0f7c80;border-radius:0;text-transform:none;font-weight:600}
+button.secondary{background:#fff;color:#0f7c80}
+main a{color:#0d5f63}
+.tools{position:relative;color:#e6f0f4;cursor:default;display:inline-block;padding:0 4px}
+.tools-menu{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid #8a8f96;padding:6px 0;min-width:210px;z-index:40}
+.tools:hover .tools-menu{display:block}
+.tools-menu a{display:block;color:#14365a !important;padding:6px 12px;margin:0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cards3 > div{border-top:4px solid #0f7c80;background:#f6f9fb;padding:12px}
+.hublist{list-style:none;padding:0}.hublist li{padding:10px 0;border-bottom:1px solid #dde3e8}
+.hublist li span{display:block;color:#555b63;font-size:13px}
+.addr-list{list-style:none;margin:2px 0 0;padding:4px 0;border:1px solid #8a8f96;background:#fff;position:absolute;z-index:30;min-width:320px}
+.addr-list li{padding:6px 10px;cursor:pointer}.addr-list li:hover{background:#e3f1f1}
+.room-row{display:grid;grid-template-columns:130px 300px 130px;align-items:center;gap:12px;margin:10px 0}
+.bar{position:relative;width:300px;height:22px;background:#dde3e8;cursor:pointer;touch-action:none}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:#0f7c80;width:0}
+.room-row input{min-width:0;width:120px}
+.plan{display:block;border:1px solid #8a8f96;background:#fff}
+.plan .room rect{fill:#f6f9fb;stroke:#14365a;stroke-width:2;cursor:pointer}
+.plan .room.sel rect{fill:#9fd3d4}
+.plan text{font-size:13px;pointer-events:none;fill:#14365a}
+.dlist{list-style:none;padding:0;max-width:440px}
+.dlist li{display:flex;align-items:center;gap:8px;border:1px solid #c5ced6;background:#fff;padding:6px 8px;margin:4px 0}
+.dlist li.dragging{opacity:.6;border-style:dashed}
+.dlist .grip{cursor:grab;color:#8a8f96;user-select:none;touch-action:none;padding:0 4px}
+.dlist .iname{flex:1}
+.dlist .mv{padding:2px 8px;background:#fff;color:#0f7c80}
+.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.ph{border:2px solid #dde3e8;padding:6px;text-align:center;cursor:pointer;font-size:13px}
+.ph.on{border-color:#0f7c80;background:#e3f1f1}
+.daygrid{border-collapse:collapse;margin:8px 0}
+.daygrid td{width:42px;height:36px;text-align:center;border:1px solid #c5ced6;cursor:pointer;background:#fff}
+.daygrid td.on{background:#0f7c80;color:#fff}
+.docs{list-style:none;padding:0}
+.doc{display:flex;align-items:center;gap:12px;border-bottom:1px solid #dde3e8;padding:10px 4px}
+.doc div{flex:1}.doc span.meta{display:block;color:#555b63;font-size:13px}
+.kebab{cursor:pointer;font-size:20px;padding:0 10px;color:#14365a;user-select:none}
+.ctx [role=menuitem]{padding:7px 12px;cursor:pointer}.ctx [role=menuitem]:hover{background:#e3f1f1}
+.segmented{display:inline-flex;border:1px solid #0f7c80}
+.segmented [role=radio]{background:#fff;color:#0f7c80;border:0;border-right:1px solid #0f7c80;border-radius:0}
+.segmented [role=radio]:last-child{border-right:0}
+.segmented [role=radio][aria-checked=true]{background:#0f7c80;color:#fff}
+.tabs{display:flex;gap:2px;border-bottom:2px solid #0f7c80}
+.tabs [role=tab]{background:#e3e9ee;color:#14365a;border:0}
+.tabs [role=tab][aria-selected=true]{background:#0f7c80;color:#fff}
+[role=tabpanel]{padding:12px 4px}
+.calendar td[tabindex]{border-radius:3px}
+.calendar td:focus{outline:3px solid #c4570c}
+.muted{color:#6a7079}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand">Harbourline Home Insurance</span><nav aria-label="Main"><a href="/sites/h5-insurer/home">Home</a><a href="/sites/h5-insurer/quotes">Quotes</a><a href="/sites/h5-insurer/claims">Claims</a><a href="/sites/h5-insurer/policy">Your policy</a><a href="/sites/h5-insurer/help">Help</a><span class="tools">Tools &#9662;<span class="tools-menu"><a href="/sites/h5-insurer/flood-map">Flood risk explorer</a><a href="/sites/h5-insurer/help">Jargon buster</a></span></span></nav></header>
+<main>
+
+<h1>Book a loss assessor visit</h1>
+<form id="tv" novalidate>
+<div class="field"><label for="cref">Claim reference</label><input id="cref" type="text" placeholder="HL-00000"></div>
+<div class="field relative"><span class="label" id="vd-l">Visit date</span>
+<div class="row"><input id="vdate" type="text" readonly aria-labelledby="vd-l" placeholder="No date chosen"><button type="button" id="vd-btn" aria-haspopup="dialog" aria-expanded="false">Choose date</button></div>
+<div id="cal" class="calendar" role="dialog" aria-modal="true" aria-label="Choose a visit date" hidden></div></div>
+<fieldset><legend>Time of visit</legend>
+<label><input type="radio" name="slot" value="Morning (8am to 12pm)"> Morning (8am to 12pm)</label><br>
+<label><input type="radio" name="slot" value="Afternoon (12pm to 5pm)"> Afternoon (12pm to 5pm)</label></fieldset>
+<button type="submit">Book assessor visit</button>
+</form>
+</main>
+<footer class="site-footer">Harbourline Home Insurance is a fictional insurer on a synthetic test site. <a href="/sites/h5-insurer/help">Help and contact</a></footer>
+<script>
+
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+var cal = document.getElementById('cal'), btn = document.getElementById('vd-btn'), out = document.getElementById('vdate');
+var view = new Date(2027, 0, 1), focusD = new Date(2027, 0, 4), picked = null;
+function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function same(a, b) { return a && b && iso(a) === iso(b); }
+function render() {
+  cal.innerHTML = '';
+  var head = document.createElement('div'); head.className = 'cal-head';
+  var prev = document.createElement('button'); prev.type = 'button'; prev.className = 'cal-nav'; prev.textContent = '‹'; prev.setAttribute('aria-label', 'Previous month');
+  var h = document.createElement('h2'); h.id = 'cal-h'; h.style.fontSize = '15px'; h.style.margin = '0'; h.setAttribute('aria-live', 'polite');
+  h.textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear();
+  var next = document.createElement('button'); next.type = 'button'; next.className = 'cal-nav'; next.textContent = '›'; next.setAttribute('aria-label', 'Next month');
+  prev.addEventListener('click', function () { shift(-1); prev.focus(); });
+  next.addEventListener('click', function () { shift(1); cal.querySelector('[aria-label="Next month"]').focus(); });
+  head.append(prev, h, next);
+  var t = document.createElement('table'); t.setAttribute('role', 'grid'); t.setAttribute('aria-labelledby', 'cal-h');
+  t.innerHTML = '<thead><tr><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th><th>Su</th></tr></thead>';
+  var tb = document.createElement('tbody'), first = new Date(view.getFullYear(), view.getMonth(), 1);
+  var start = new Date(first); start.setDate(1 - ((first.getDay() + 6) % 7));
+  for (var w = 0; w < 6; w++) {
+    var tr = document.createElement('tr');
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(start); d.setDate(start.getDate() + w * 7 + i);
+      var td = document.createElement('td');
+      if (d.getMonth() === view.getMonth()) {
+        td.textContent = d.getDate(); td.dataset.date = iso(d);
+        td.setAttribute('aria-label', d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear());
+        td.tabIndex = same(d, focusD) ? 0 : -1;
+        if (same(d, picked)) td.setAttribute('aria-selected', 'true');
+        (function (dd) { td.addEventListener('click', function () { pick(dd); }); })(d);
+      } else td.className = 'outside';
+      tr.append(td);
+    }
+    tb.append(tr);
+  }
+  t.append(tb);
+  var acts = document.createElement('div'); acts.className = 'cal-actions';
+  var cancel = document.createElement('button'); cancel.type = 'button'; cancel.className = 'secondary'; cancel.textContent = 'Cancel';
+  cancel.addEventListener('click', function () { close(); });
+  acts.append(cancel);
+  cal.append(head, t, acts);
+}
+function focusCell() { var c = cal.querySelector('td[data-date="' + iso(focusD) + '"]'); if (c) c.focus(); }
+function shift(m) { var d = new Date(focusD.getFullYear(), focusD.getMonth() + m, 1); var last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); d.setDate(Math.min(focusD.getDate(), last)); focusD = d; view = new Date(d.getFullYear(), d.getMonth(), 1); render(); }
+function moveTo(d) { focusD = d; if (d.getMonth() !== view.getMonth() || d.getFullYear() !== view.getFullYear()) view = new Date(d.getFullYear(), d.getMonth(), 1); render(); focusCell(); }
+function pick(d) { picked = d; out.value = d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); out.dataset.iso = iso(d); close(); }
+function open() { cal.hidden = false; btn.setAttribute('aria-expanded', 'true'); if (picked) { focusD = picked; view = new Date(picked.getFullYear(), picked.getMonth(), 1); } render(); focusCell(); }
+function close() { cal.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+btn.addEventListener('click', function () { if (cal.hidden) open(); else close(); });
+cal.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+  if (e.key === 'Tab') {
+    var items = Array.prototype.slice.call(cal.querySelectorAll('button, td[tabindex="0"]'));
+    var i = items.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+    else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+    return;
+  }
+  if (e.target.tagName !== 'TD') return;
+  var d = new Date(focusD);
+  switch (e.key) {
+    case 'ArrowRight': d.setDate(d.getDate() + 1); break;
+    case 'ArrowLeft': d.setDate(d.getDate() - 1); break;
+    case 'ArrowDown': d.setDate(d.getDate() + 7); break;
+    case 'ArrowUp': d.setDate(d.getDate() - 7); break;
+    case 'PageDown': e.preventDefault(); shift(1); focusCell(); return;
+    case 'PageUp': e.preventDefault(); shift(-1); focusCell(); return;
+    case 'Enter': case ' ': e.preventDefault(); pick(focusD); return;
+    default: return;
+  }
+  e.preventDefault(); moveTo(d);
+});
+Bench.wire(document.getElementById('tv'), function () {
+  var s = document.querySelector('input[name=slot]:checked');
+  if (!Bench.val('cref')) return 'Enter your claim reference.';
+  if (!out.dataset.iso) return 'Choose a visit date.';
+  if (!s) return 'Choose a time of visit.';
+  return { claim_ref: Bench.val('cref'), visit_date: out.dataset.iso, slot: s.value };
+}, 'Your assessor visit is booked');
+</script>
+</body>
+</html>

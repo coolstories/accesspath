@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancel and refund | Saltmere Ferry Company</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eef4f8; }
+.site-header { background: #0c4a6e; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .5px; }
+main { border-top: 4px solid #14b8a6; }
+button, .btn { background: #0c4a6e; border-color: #0c4a6e; text-transform: uppercase; letter-spacing: .4px; font-size: 13px; }
+button.secondary { background: #fff; color: #0c4a6e; }
+.hero-cta { display: inline-block; background: #14b8a6; color: #04222f; padding: 10px 18px; font-weight: 700; text-decoration: none; }
+#portmap .hotspot { cursor: pointer; }
+#portmap .hotspot:hover rect { fill: #99f6e4; }
+.steps { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 14px; }
+.steps li { padding: 4px 10px; background: #dbe7ef; font-size: 13px; }
+.steps li.on { background: #0c4a6e; color: #fff; }
+.combo { position: relative; }
+.combo [role=listbox] { list-style: none; margin: 2px 0 0; padding: 4px 0; border: 1px solid #8a8f96; background: #fff; position: absolute; z-index: 30; min-width: 280px; }
+.combo [role=option] { padding: 6px 10px; cursor: pointer; }
+.combo [role=option].active, .combo [role=option]:hover { background: #dbeef3; }
+.vehicles { display: flex; gap: 8px; flex-wrap: wrap; }
+.vehicles input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.vehicles label { border: 1px solid #0c4a6e; padding: 8px 14px; cursor: pointer; display: flex; flex-direction: column; align-items: center; min-width: 90px; }
+.vehicles svg { width: 36px; height: 24px; fill: #0c4a6e; }
+.vehicles input:checked + label { background: #0c4a6e; color: #fff; }
+.vehicles input:checked + label svg { fill: #fff; }
+.vehicles input:focus-visible + label { outline: 3px solid #c4570c; outline-offset: 2px; }
+.spin { display: inline-flex; align-items: center; border: 1px solid #8a8f96; }
+.spin button { background: #e6eef3; color: #0c4a6e; border: none; padding: 6px 12px; }
+.spin [role=spinbutton] { min-width: 80px; text-align: center; padding: 6px; }
+canvas#deck { border: 1px solid #8fb3c7; background: #f8fbfd; display: block; cursor: pointer; }
+.routes { list-style: none; padding: 0; }
+.routes li { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid #dbe7ef; }
+.cbx { width: 20px; height: 20px; border: 2px solid #0c4a6e; display: inline-block; cursor: pointer; position: relative; }
+.cbx[aria-checked=true]::after { content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid #0c4a6e; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+#seatmap .seat { fill: #fff; stroke: #0c4a6e; cursor: pointer; }
+#seatmap .seat.taken { fill: #c3ccd2; cursor: not-allowed; }
+#seatmap .seat.sel { fill: #14b8a6; }
+#seatmap text { font-size: 11px; fill: #44515a; }
+.timelist { border: 1px solid #8a8f96; max-height: 130px; overflow-y: auto; width: 220px; }
+.timelist .t { padding: 6px 10px; cursor: pointer; }
+.timelist .t:hover, .timelist .t:focus { background: #dbeef3; }
+.timelist .t.sel { background: #0c4a6e; color: #fff; }
+.opts { display: flex; gap: 10px; }
+.opt { border: 1px solid #0c4a6e; padding: 10px 14px; cursor: pointer; width: 240px; }
+.opt span { display: block; font-size: 13px; color: #44515a; }
+.opt.sel { background: #dbeef3; border-width: 3px; }
+.carousel { display: flex; align-items: center; gap: 10px; }
+.carousel .arrow { font-size: 30px; cursor: pointer; user-select: none; color: #0c4a6e; padding: 0 6px; }
+.carousel .slide { border: 1px solid #8fb3c7; padding: 12px; width: 420px; }
+.carousel .slide svg { width: 100%; height: 90px; }
+.dots { text-align: center; }
+.dots .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c3ccd2; margin: 0 3px; cursor: pointer; }
+.dots .dot.on { background: #0c4a6e; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/sites/h4-ferry/home">SALTMERE FERRIES</a>
+  <nav aria-label="Primary">
+    <a href="/sites/h4-ferry/book">Book</a>
+    <a href="/sites/h4-ferry/timetable-alerts">Timetable alerts</a>
+    <a href="/sites/h4-ferry/manage">Manage booking</a>
+    <a href="/sites/h4-ferry/travel">Travel information</a>
+  </nav>
+</header>
+<main id="main">
+<h1>Cancel and refund</h1>
+<form id="f" novalidate>
+  <div class="field"><label for="rf-ref">Booking reference</label><input type="text" id="rf-ref"></div>
+  <div class="field"><label for="rf-reason">Reason</label>
+    <select id="rf-reason"><option value="">Select&hellip;</option><option>Plans changed</option><option>Illness</option><option>Sailing disrupted</option></select></div>
+  <div class="field"><span class="label" id="to-label">Where should the refund go?</span>
+    <div class="opts" id="rf-opts" role="group" aria-labelledby="to-label">
+      <div class="opt" role="button" tabindex="0" data-to="Original payment method"><strong>Original payment method</strong><span>Three to five working days</span></div>
+      <div class="opt" role="button" tabindex="0" data-to="Travel credit"><strong>Saltmere travel credit</strong><span>Instant, with 10% added</span></div>
+    </div></div>
+  <button type="submit">Cancel and refund</button>
+</form>
+</main>
+<footer class="site-footer">
+  <span>Saltmere Ferry Company &middot; Crossings to Kittle Isle and Brannock, every day of the year.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  let to = '';
+  const box = document.getElementById('rf-opts');
+  box.addEventListener('mousedown', (e) => {
+    const o = e.target.closest('.opt');
+    if (!o) return;
+    box.querySelectorAll('.opt').forEach((x) => x.classList.toggle('sel', x === o));
+    to = o.dataset.to;
+  });
+  Bench.wire(document.getElementById('f'), () => {
+    if (!Bench.val('rf-ref')) return 'Enter your booking reference.';
+    if (!Bench.val('rf-reason')) return 'Choose a reason.';
+    if (!to) return 'Choose where the refund should go.';
+    return { booking: Bench.val('rf-ref'), reason: Bench.val('rf-reason'), refund_to: to };
+  }, 'Booking cancelled');
+})();
+</script>
+</body>
+</html>

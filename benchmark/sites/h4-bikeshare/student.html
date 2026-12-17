@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student membership | Riverline Bikes</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef4f1}
+.rl-top{background:#0f5a4a;color:#fff;display:flex;align-items:center;gap:28px;padding:12px 28px}
+.rl-brand{color:#fff;font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.rl-top nav a{color:#d9f2ea;text-decoration:none;margin-right:18px;font-weight:600}
+.rl-top nav a:hover{color:#fff;text-decoration:underline}
+main{border-radius:12px;border-color:#cfe1da}
+.rl-foot{max-width:760px;margin:0 auto 30px;font-size:13px;color:#4b5d57;display:flex;gap:16px;flex-wrap:wrap}
+.rl-foot a{color:#0f5a4a}
+button,.btn{background:#0f5a4a;border-color:#0f5a4a;border-radius:20px;text-decoration:none}
+button.secondary{background:#fff;color:#0f5a4a}
+.hero{background:linear-gradient(120deg,#d7efe6,#f4faf7);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{display:block;border:1px solid #cfe1da;border-radius:8px;padding:14px;text-decoration:none;color:inherit;background:#f8fbfa;cursor:pointer}
+.tile:hover{border-color:#0f5a4a}
+.tile strong{display:block;color:#0f5a4a;font-size:16px;margin-bottom:4px}
+.section-links{padding-left:18px}.section-links li{margin:8px 0}.section-links a{color:#0f5a4a;font-weight:600}
+</style>
+</head>
+<body>
+<header class="rl-top"><a class="rl-brand" href="/sites/h4-bikeshare/home"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><circle cx="5" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><circle cx="21" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><path d="M5 12 10 4h7l4 8M10 4l3 8" fill="none" stroke="#fff" stroke-width="2"/></svg>Riverline Bikes</a>
+<nav aria-label="Main"><a href="/sites/h4-bikeshare/ride">Ride</a><a href="/sites/h4-bikeshare/plans">Plans &amp; pricing</a><a href="/sites/h4-bikeshare/account">My account</a><a href="/sites/h4-bikeshare/help">Help</a></nav></header>
+<main id="main">
+
+<h1>Student membership</h1>
+<p class="lede">Half-price annual membership for students at partner institutions.</p>
+<form id="f" novalidate>
+  <div class="field relative"><label for="uni">Your institution</label>
+    <input id="uni" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="uni-list" autocomplete="off">
+    <ul id="uni-list" role="listbox" class="listbox" aria-label="Institutions" hidden></ul></div>
+  <div class="field"><label for="st-email">Student email address</label><input id="st-email" type="email"></div>
+  <div class="field"><label for="st-end">Course ends</label><select id="st-end"><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div>
+  <button type="submit">Request student rate</button>
+</form>
+</main>
+<footer class="rl-foot"><a href="/sites/h4-bikeshare/contact">Contact us</a><a href="/sites/h4-bikeshare/help">Help centre</a><span>Riverline Bikes is a fictional service on a synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const UNIS = ['Riverline University', 'Northgate College of Art', 'Eastbank Institute of Technology', "St Aldric's College", 'Kingsmoor University', 'Westwharf School of Music'];
+const input = document.getElementById('uni'), list = document.getElementById('uni-list');
+let matches = [], active = -1, chosen = null;
+function render() {
+  const q = input.value.trim().toLowerCase();
+  matches = UNIS.filter((u) => u.toLowerCase().includes(q));
+  list.innerHTML = '';
+  matches.forEach((u, i) => {
+    const li = document.createElement('li'); li.id = 'uni-opt-' + i; li.setAttribute('role', 'option'); li.textContent = u;
+    li.setAttribute('aria-selected', 'false'); list.appendChild(li);
+  });
+  active = -1; input.removeAttribute('aria-activedescendant');
+}
+function open() { if (!matches.length) return; list.hidden = false; input.setAttribute('aria-expanded', 'true'); }
+function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; }
+function setActive(i) {
+  active = i;
+  Array.from(list.children).forEach((li, j) => { li.classList.toggle('active', j === i); li.setAttribute('aria-selected', String(j === i)); });
+  input.setAttribute('aria-activedescendant', 'uni-opt-' + i);
+}
+function choose(u) { input.value = u; chosen = u; close(); }
+input.addEventListener('input', () => { chosen = null; render(); open(); });
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) { render(); open(); } if (matches.length) setActive(Math.min(active + 1, matches.length - 1)); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); if (!list.hidden && active > 0) setActive(active - 1); }
+  else if (e.key === 'Enter') { if (!list.hidden && active >= 0) { e.preventDefault(); choose(matches[active]); } }
+  else if (e.key === 'Escape') { close(); }
+});
+input.addEventListener('blur', () => setTimeout(close, 150));
+list.addEventListener('mousedown', (e) => e.preventDefault());
+list.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) choose(li.textContent); });
+Bench.wire(document.getElementById('f'), () => {
+  if (!chosen || !UNIS.includes(chosen)) return 'Choose your institution from the list.';
+  if (!Bench.val('st-email').includes('@')) return 'Enter your student email address.';
+  return { institution: chosen, email: Bench.val('st-email'), course_end: Bench.val('st-end') };
+}, 'Thanks. We will email you to verify your student status.');
+
+</script>
+</body>
+</html>

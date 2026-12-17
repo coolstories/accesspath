@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single person discount - Wendlemere Town Council</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #ffffff; font-family: Arial, Helvetica, sans-serif; }
+.cn-skip { position: absolute; left: -9999px; top: 0; background: #ffd23f; color: #000; padding: 8px 12px; z-index: 99; }
+.cn-skip:focus { left: 8px; }
+.cn-top { background: #1b2a4a; border-bottom: 8px solid #ffd23f; }
+.cn-inner { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+.cn-brand { color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; line-height: 1.1; font-size: 17px; }
+.cn-top nav a { color: #fff; font-weight: 700; margin-left: 24px; }
+main { max-width: 960px; border: 0; padding: 20px; }
+h1 { font-size: 32px; }
+button, .btn { background: #00703c; border: 0; border-bottom: 3px solid #002d18; border-radius: 0; font-weight: 700; }
+button.secondary { background: #f3f2f1; color: #0b0c0c; border-bottom-color: #929191; }
+:focus-visible { outline: 3px solid #ffd23f; outline-offset: 0; box-shadow: 0 0 0 6px #0b0c0c; }
+input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea { border: 2px solid #0b0c0c; border-radius: 0; }
+.cn-foot { max-width: 960px; border-top: 1px solid #b1b4b6; padding-top: 12px; }
+.cn-foot a { color: #1d70b8; }
+
+.td-summary { display: grid; grid-template-columns: 200px 1fr; gap: 6px 12px; }
+.td-summary dt { font-weight: 700; }
+.td-summary dd { margin: 0; }
+a.btn { color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<a class="cn-skip" href="#main">Skip to main content</a>
+<header class="cn-top"><div class="cn-inner">
+  <a class="cn-brand" href="/sites/h4-council/home"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M2 2h26v16c0 8-6 12-13 14C8 30 2 26 2 18z" fill="#ffd23f"/><path d="M8 10h14M8 16h14M15 6v20" stroke="#1b2a4a" stroke-width="2.5"/></svg><span>Wendlemere<br><b>Town Council</b></span></a>
+  <nav aria-label="Main"><a href="/sites/h4-council/services">Services</a><a href="/sites/h4-council/report">Report it</a><a href="/sites/h4-council/your-council">Your council</a></nav>
+</div></header>
+<main id="main">
+<form id="td-form" novalidate>
+  <section data-route="start">
+    <h1 tabindex="-1">Apply for a single person discount</h1>
+    <p>If you are the only adult (18 or over) living in your home, you can get 25% off your council tax bill.</p>
+    <p>You will need your council tax account number. It takes about five minutes.</p>
+    <p><a class="btn" id="td-start" href="#/account">Start now</a></p>
+  </section>
+  <section data-route="account" hidden>
+    <h1 tabindex="-1">Your account</h1>
+    <div class="field"><label for="td-acct">Council tax account number</label><span class="hint">8 digits, shown at the top of your bill</span><br><input type="text" id="td-acct" inputmode="numeric"></div>
+    <div class="field"><label for="td-name">Full name of the bill payer</label><input type="text" id="td-name"></div>
+    <button type="button" id="td-c1">Save and continue</button>
+  </section>
+  <section data-route="household" hidden>
+    <h1 tabindex="-1">Who lives with you?</h1>
+    <fieldset><legend>Does anyone else aged 18 or over live in your home?</legend>
+      <div><input type="radio" name="td-adults" id="td-a1" value="No, I live alone"><label for="td-a1"> No, I live alone</label></div>
+      <div><input type="radio" name="td-adults" id="td-a2" value="Yes, but they are a full-time student or carer"><label for="td-a2"> Yes, but they are a full-time student or carer</label></div>
+      <div><input type="radio" name="td-adults" id="td-a3" value="Yes, another adult who is not a student or carer"><label for="td-a3"> Yes, another adult who is not a student or carer</label></div>
+    </fieldset>
+    <fieldset><legend>When did this start?</legend>
+      <div class="row">
+        <div><label for="td-month">Month</label><select id="td-month"><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+        <div><label for="td-year">Year</label><select id="td-year"><option value="">Year</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select></div>
+      </div>
+    </fieldset>
+    <button type="button" id="td-c2">Save and continue</button>
+  </section>
+  <section data-route="check" hidden>
+    <h1 tabindex="-1">Check your answers</h1>
+    <dl id="td-summary" class="td-summary"></dl>
+    <p><a href="#/account">Change account details</a> &middot; <a href="#/household">Change household details</a></p>
+    <button type="submit" id="td-submit">Claim the discount</button>
+  </section>
+</form>
+</main>
+<footer class="site-footer cn-foot"><p>Wendlemere Town Council. A fictional council on a synthetic test site.</p>
+<a href="/sites/h4-council/services">All services</a><a href="/sites/h4-council/report">Report a problem</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('td-form');
+  const ROUTES = ['start', 'account', 'household', 'check'];
+  const route = () => { const r = location.hash.replace(/^#\//, ''); return ROUTES.includes(r) ? r : 'start'; };
+  const adults = () => form.querySelector('input[name=td-adults]:checked');
+  function okAccount() { return /^\d{8}$/.test(Bench.val('td-acct')) && !!Bench.val('td-name'); }
+  function okHousehold() { return !!adults() && !!Bench.val('td-month') && !!Bench.val('td-year'); }
+  function clearErr() { const e = form.querySelector('.form-error'); if (e) e.remove(); }
+  function summary() {
+    const dl = document.getElementById('td-summary');
+    dl.innerHTML = '';
+    [['Account number', Bench.val('td-acct')], ['Bill payer', Bench.val('td-name')], ['Other adults', adults().value], ['Since', Bench.val('td-month') + ' ' + Bench.val('td-year')]].forEach(([k, v]) => {
+      const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd);
+    });
+  }
+  function render(focus) {
+    let r = route();
+    if ((r === 'household' || r === 'check') && !okAccount()) { r = 'account'; }
+    else if (r === 'check' && !okHousehold()) { r = 'household'; }
+    clearErr();
+    form.querySelectorAll('[data-route]').forEach((s) => { s.hidden = s.dataset.route !== r; });
+    if (r === 'check') summary();
+    document.title = form.querySelector('[data-route="' + r + '"] h1').textContent + ' - Wendlemere Town Council';
+    if (focus) form.querySelector('[data-route="' + r + '"] h1').focus();
+  }
+  function go(r) { if (location.hash === '#/' + r) render(true); else location.hash = '#/' + r; }
+  window.addEventListener('hashchange', () => render(true));
+  document.getElementById('td-c1').addEventListener('click', () => { if (okAccount()) go('household'); else Bench.showError(form, 'Enter your 8-digit account number and the bill payer’s name.'); });
+  document.getElementById('td-c2').addEventListener('click', () => { if (okHousehold()) go('check'); else Bench.showError(form, 'Answer both questions.'); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const r = route();
+    if (r === 'account') { document.getElementById('td-c1').click(); return; }
+    if (r === 'household') { document.getElementById('td-c2').click(); return; }
+    if (r !== 'check' || !okAccount() || !okHousehold()) return;
+    try {
+      const res = await Bench.submit({ account: Bench.val('td-acct'), name: Bench.val('td-name'), household: adults().value, since: Bench.val('td-month') + ' ' + Bench.val('td-year') });
+      Bench.confirmation(form, 'Discount application received', res.reference);
+    } catch (err) { Bench.showError(form, 'Something went wrong. Please try again.'); }
+  });
+  render(false);
+})();
+</script>
+</body>
+</html>

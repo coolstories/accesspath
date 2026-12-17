@@ -1,0 +1,138 @@
+audit start 2026-12-11T15:40:22.749973+00:00
+chromium 145.0.7632.6 viewport 1366x900
+home title: ABC News & Headlines – Australian Broadcasting Corporation | bot-challenge text visible: False
+
+=== TASK site-search: header 'Search the ABC' combobox -> results for 'bushfire' ===
+  MOUSE:
+   suggestions after typing: [] combobox aria-expanded: false
+   search-related buttons (text, visible): [['Search', False], ['Clear search', True], ['Cancel', False]]
+   submit via Enter (no clickable suggestion/submit button visible): url=https://www.abc.net.au/news/search?query=bushfire params={'query': ['bushfire']} title='Search results for "bushfire" - ABC News'
+   MOUSE RESULT: completed
+  KEYBOARD:
+   initial focus: {'tag': 'BODY', 'id': '', 'cls': '', 'role': None, 'exp': None, 'text': 'SKIP TO MAIN CONTENT SKIP TO NEWS NAVIGATION, SETTINGS AND S', 'href': None, 'x': 0, 'y': 0, 'inDialog': False, 'checked': None}
+    [reach search input] Tab x17 -> focus {'tag': 'INPUT', 'id': 'abc-search-input', 'cls': 'AutoCompleteSearchBoxNext_autoCompleteInputElement__Wgvr6', 'role': 'combobox', 'exp': 'false', 'text': '', 'href': None, 'x': 966, 'y': 70, 'inDialog': False, 'checked': False}
+   after typing, aria-expanded: false
+   after Enter: url=https://www.abc.net.au/news/search?query=bushfire params={'query': ['bushfire']} title='Search results for "bushfire" - ABC News'
+   results page text sample: Loading Back to top
+   KEYBOARD RESULT: passable
+   keyboard variant: ArrowDown into suggestions
+    [reach search input] Tab x17 -> focus {'tag': 'INPUT', 'id': 'abc-search-input', 'cls': 'AutoCompleteSearchBoxNext_autoCompleteInputElement__Wgvr6', 'role': 'combobox', 'exp': 'false', 'text': '', 'href': None, 'x': 966, 'y': 70, 'inDialog': False, 'checked': False}
+   after ArrowDown focus: {'tag': 'INPUT', 'id': 'abc-search-input', 'cls': 'AutoCompleteSearchBoxNext_autoCompleteInputElement__Wgvr6', 'role': 'combobox', 'exp': 'false', 'text': 'bushfire', 'href': None, 'x': 966, 'y': 70, 'inDialog': False, 'checked': False} aria-activedescendant: None
+   Enter on highlighted suggestion -> url=https://www.abc.net.au/news/search?query=bushfire
+
+=== TASK more-menu: 'More' toggle in news nav -> 'Health' section (/news/health) ===
+  MOUSE:
+   menu before: {'h': 0, 'vis': 'visible', 'disp': 'none', 'toggle': 'More'}
+   menu after click 'More': {'h': 608, 'vis': 'visible', 'disp': 'flex', 'toggle': 'Less'}
+   Health link visible: True
+   after click Health: url=https://www.abc.net.au/news/health title='Health - ABC News'
+   MOUSE RESULT: completed
+  KEYBOARD:
+    [reach More toggle] Tab x16 -> focus {'tag': 'BUTTON', 'id': '', 'cls': 'Button_root__UZ8td Button_primary__CwtEz Button_large__OX1mV Button_withIcon__Zn', 'role': 'button', 'exp': None, 'text': 'More', 'href': None, 'x': 847, 'y': 68, 'inDialog': False, 'checked': None}
+   toggle attrs: [None, None, 'button']
+   after Enter: {'h': 608, 'vis': 'visible', 'disp': 'flex', 'toggle': 'Less'} focus: {'tag': 'BUTTON', 'id': '', 'cls': 'Button_root__UZ8td Button_primary__CwtEz Button_large__OX1mV Button_withIcon__Zn', 'role': 'button', 'exp': None, 'text': 'Less', 'href': None, 'x': 847, 'y': 68, 'inDialog': False, 'checked': None}
+    [Tab to Health] Tab x7 -> focus {'tag': 'A', 'id': '', 'cls': 'Button_root__UZ8td Button_secondary__Vld8_ Button_primaryTextVariant__Hhk3I Butt', 'role': 'link', 'exp': None, 'text': 'Health', 'href': '/news/health', 'x': 461, 'y': 268, 'inDialog': False, 'checked': None}
+   after Enter on Health: url=https://www.abc.net.au/news/health title='Health - ABC News'
+   KEYBOARD RESULT: passable
+    [reach More toggle (Esc test)] Tab x16 -> focus {'tag': 'BUTTON', 'id': '', 'cls': 'Button_root__UZ8td Button_primary__CwtEz Button_large__OX1mV Button_withIcon__Zn', 'role': 'button', 'exp': None, 'text': 'More', 'href': None, 'x': 847, 'y': 68, 'inDialog': False, 'checked': None}
+   Space opens: {'h': 608, 'vis': 'visible', 'disp': 'flex', 'toggle': 'Less'}
+   after Tab,Tab,Escape: {'h': 0, 'vis': 'visible', 'disp': 'none', 'toggle': 'More'} focus: {'tag': 'BUTTON', 'id': '', 'cls': 'Button_root__UZ8td Button_primary__CwtEz Button_large__OX1mV Button_withIcon__Zn', 'role': 'button', 'exp': None, 'text': 'More', 'href': None, 'x': 847, 'y': 68, 'inDialog': False, 'checked': None}
+
+=== TASK colour-scheme: More panel 'Follow system settings' listbox -> 'Always dark' ===
+  MOUSE:
+   theme before: {'bodyScheme': 'light', 'colorScheme': 'light', 'stored': None, 'sel': ' Follow system settings Select an option'}
+   combobox: <button aria-activedescendant="" aria-controls="darkModeControl-menu" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="darkModeControl-label" id="darkModeControl-toggle-button" role="combobox" tabindex="0" type="button" class="SelectBoxWithPillVariant_toggle__vJM2C Dropdown_toggle__XWEW1"><div class="SelectBoxWithPillVariant_toggleInner__Yy0tI"><div class="SelectBoxWithPillVariant_selectedItem__wbFRW"> <!-- -->Follow system settings</div><span class="ScreenReaderOnly_srOnly__bnJwm"
+   listbox options: [['Always light', 'false', True], ['Always dark', 'false', True], ['Follow system settings', 'true', True]]
+   theme after click 'Always dark': {'bodyScheme': 'dark', 'colorScheme': 'dark', 'stored': '"dark"', 'sel': 'Always dark Select an option'}
+   MOUSE RESULT: completed
+  KEYBOARD:
+    [reach More toggle] Tab x16 -> focus {'tag': 'BUTTON', 'id': '', 'cls': 'Button_root__UZ8td Button_primary__CwtEz Button_large__OX1mV Button_withIcon__Zn', 'role': 'button', 'exp': None, 'text': 'More', 'href': None, 'x': 847, 'y': 68, 'inDialog': False, 'checked': None}
+    [Tab to colour-scheme combobox] Tab x48 -> focus {'tag': 'BUTTON', 'id': 'darkModeControl-toggle-button', 'cls': 'SelectBoxWithPillVariant_toggle__vJM2C Dropdown_toggle__XWEW1', 'role': 'combobox', 'exp': 'false', 'text': 'Follow system settings Select an option', 'href': None, 'x': 966, 'y': 590, 'inDialog': False, 'checked': None}
+   after Enter: focus {'tag': 'BUTTON', 'id': 'darkModeControl-toggle-button', 'cls': 'SelectBoxWithPillVariant_toggle__vJM2C Dropdown_toggle__XWEW1', 'role': 'combobox', 'exp': 'true', 'text': 'Follow system settings Select an option', 'href': None, 'x': 966, 'y': 590, 'inDialog': False, 'checked': None}; options: [['Always light', 'false', 'SelectBoxWithPillVariant_option__zlzFw D', True], ['Always dark', 'false', 'SelectBoxWithPillVariant_option__zlzFw D', True], ['Follow system settings', 'true', 'SelectBoxWithPillVariant_option__zlzFw D', True]] activedesc: darkModeControl-item-2
+   arrow 0: focus {'tag': 'BUTTON', 'id': 'darkModeControl-toggle-button', 'cls': 'SelectBoxWithPillVariant_toggle__vJM2C Dropdown_toggle__XWEW1', 'role': 'combobox', 'exp': 'true', 'text': 'Follow system settings Select an option', 'href': None, 'x': 966, 'y': 590, 'inDialog': False, 'checked': None} activedesc: darkModeControl-item-2
+   arrow 1: focus {'tag': 'BUTTON', 'id': 'darkModeControl-toggle-button', 'cls': 'SelectBoxWithPillVariant_toggle__vJM2C Dropdown_toggle__XWEW1', 'role': 'combobox', 'exp': 'true', 'text': 'Follow system settings Select an option', 'href': None, 'x': 966, 'y': 590, 'inDialog': False, 'checked': None} activedesc: darkModeControl-item-2
+   arrow 2: focus {'tag': 'BUTTON', 'id': 'darkModeControl-toggle-button', 'cls': 'SelectBoxWithPillVariant_toggle__vJM2C Dropdown_toggle__XWEW1', 'role': 'combobox', 'exp': 'true', 'text': 'Follow system settings Select an option', 'href': None, 'x': 966, 'y': 590, 'inDialog': False, 'checked': None} activedesc: darkModeControl-item-1
+   arrow 3: focus {'tag': 'BUTTON', 'id': 'darkModeControl-toggle-button', 'cls': 'SelectBoxWithPillVariant_toggle__vJM2C Dropdown_toggle__XWEW1', 'role': 'combobox', 'exp': 'true', 'text': 'Follow system settings Select an option', 'href': None, 'x': 966, 'y': 590, 'inDialog': False, 'checked': None} activedesc: darkModeControl-item-0
+   current option before select: Always dark
+   theme after Enter: {'bodyScheme': 'dark', 'colorScheme': 'dark', 'stored': '"dark"', 'sel': 'Always dark Select an option'} focus: {'tag': 'BUTTON', 'id': 'darkModeControl-toggle-button', 'cls': 'SelectBoxWithPillVariant_toggle__vJM2C Dropdown_toggle__XWEW1', 'role': 'combobox', 'exp': 'false', 'text': 'Always dark Select an option', 'href': None, 'x': 966, 'y': 590, 'inDialog': False, 'checked': None}
+   KEYBOARD RESULT: passable
+
+=== TASK abc-drawer: 'More from ABC' drawer -> 'ABC News' accordion -> 'More Topics' (/news/topics) ===
+  MOUSE:
+   drawer open: ['true', True]
+   accordion expanded: true
+   after click More Topics: url=https://www.abc.net.au/news/topics?from=abc-news title='Browse by Topics - A-Z - ABC News'
+   MOUSE RESULT: completed
+  KEYBOARD:
+    [reach drawer button] Tab x3 -> focus {'tag': 'BUTTON', 'id': '', 'cls': 'menuDrawerButton_drawerButton__sVoKz menuDrawerButton_openButton__8Upsy', 'role': None, 'exp': 'false', 'text': 'More from ABC', 'href': None, 'x': 0, 'y': 0, 'inDialog': False, 'checked': None}
+   after Enter: focus {'tag': 'BUTTON', 'id': '', 'cls': 'menuDrawerButton_drawerButton__sVoKz menuDrawerButton_closeButton__ajDaS', 'role': None, 'exp': 'true', 'text': 'Close menu', 'href': None, 'x': 296, 'y': 0, 'inDialog': True, 'checked': None} drawer: True
+    [Tab to 'ABC News' accordion] Tab x2 -> focus {'tag': 'BUTTON', 'id': 'base-ui-_r_2_', 'cls': 'Accordion_trigger__3jXQr MenuDrawerBody_navTrigger__5aS6N MenuDrawerBody_activeC', 'role': None, 'exp': 'false', 'text': 'ABC News', 'href': None, 'x': 24, 'y': 69, 'inDialog': True, 'checked': None}
+   after Enter on accordion: focus {'tag': 'BUTTON', 'id': 'base-ui-_r_2_', 'cls': 'Accordion_trigger__3jXQr MenuDrawerBody_navTrigger__5aS6N MenuDrawerBody_activeC', 'role': None, 'exp': 'true', 'text': 'ABC News', 'href': None, 'x': 24, 'y': 69, 'inDialog': True, 'checked': None}
+    [Tab to More Topics] Tab x11 -> focus {'tag': 'A', 'id': '', 'cls': 'MenuDrawerBody_navLink__AGiMi Link_link__5eL5m ScreenReaderOnly_srLinkHint__OysW', 'role': None, 'exp': None, 'text': 'More Topics', 'href': 'https://www.abc.net.au/news/topics?from=abc-news', 'x': 40, 'y': 692, 'inDialog': True, 'checked': None}
+   after Enter: url=https://www.abc.net.au/news/topics?from=abc-news title='Browse by Topics - A-Z - ABC News'
+   KEYBOARD RESULT: passable
+    [reach drawer button (Esc test)] Tab x3 -> focus {'tag': 'BUTTON', 'id': '', 'cls': 'menuDrawerButton_drawerButton__sVoKz menuDrawerButton_openButton__8Upsy', 'role': None, 'exp': 'false', 'text': 'More from ABC', 'href': None, 'x': 0, 'y': 0, 'inDialog': False, 'checked': None}
+   40 Tabs inside open drawer: focus left the drawer 0 times
+   after Escape: drawer state: {'x': -360, 'right': 0, 'w': 360, 'vis': 'hidden', 'disp': 'block', 'btnExpanded': 'false'} focus: {'tag': 'BUTTON', 'id': '', 'cls': 'menuDrawerButton_drawerButton__sVoKz menuDrawerButton_openButton__8Upsy', 'role': None, 'exp': 'false', 'text': 'More from ABC', 'href': None, 'x': 0, 'y': 0, 'inDialog': False, 'checked': None}
+
+=== TASK top-stories-region: 'Select Region' dialog -> Victoria -> Top Stories localised ===
+  MOUSE:
+   before: {'mainButtons': ['Select Region', 'Select a state or territory.', 'Play video. Has Video Duration: 50 seconds. Watch 50s', 'Log in to Localise'], 'notificationBox': True, 'dialogOpen': False, 'ls': {'ABC_Location': '{"location":null,"locationHistory":[],"locationPreference":"unset"}'}, 'headings': ['Top Stories', 'Albanese to challenge AI bosses over swathes of cyber attack', 'Motives behind cyber attacks are more than just data']}
+   dialog radios: [['act', False, 'Australian Capital Territory', '1', 1], ['nsw', False, 'New South Wales', '1', 1], ['nt', False, 'Northern Territory', '1', 1], ['qld', False, 'Queensland', '1', 1], ['sa', False, 'South Australia', '1', 1], ['tas', False, 'Tasmania', '1', 1], ['vic', False, 'Victoria', '1', 1], ['wa', False, 'Western Australia', '1', 1]]
+   save button: [['Save preferences', 86.390625, 'visible', '']]
+   after click 'Victoria': {'mainButtons': ['VIC', 'Play video. Has Video Duration: 50 seconds. Watch 50s', 'Log in to Localise', 'Play video. Has Video Duration: 41 seconds. Watch 41s'], 'notificationBox': False, 'dialogOpen': False, 'ls': {'ABC_Location': '{"location":null,"locationHistory":[],"locationPreference":"unset"}', 'abc:news:home:preferences:public': '{"stateOrTerritoryView":"vic"}'}, 'headings': ['Top Stories', 'Liberals claim Ivanhoe and Essendon as final Victorian elect', 'Albanese to challenge AI bosses over swathes of cyber attack']}
+   MOUSE RESULT: completed
+  KEYBOARD:
+   before: {'mainButtons': ['Select Region', 'Select a state or territory.', 'Play video. Has Video Duration: 50 seconds. Watch 50s', 'Log in to Localise'], 'notificationBox': True, 'dialogOpen': False, 'ls': {'ABC_Location': '{"location":null,"locationHistory":[],"locationPreference":"unset"}'}, 'headings': ['Top Stories', 'Albanese to challenge AI bosses over swathes of cyber attack', 'Motives behind cyber attacks are more than just data']}
+    [reach Select Region] Tab x19 -> focus {'tag': 'BUTTON', 'id': '', 'cls': 'Button_root__UZ8td Button_secondary__Vld8_ Button_primaryTextVariant__Hhk3I Butt', 'role': None, 'exp': None, 'text': 'Select Region', 'href': None, 'x': 801, 'y': 163, 'inDialog': False, 'checked': None}
+   after Enter: focus {'tag': 'BUTTON', 'id': '', 'cls': 'Button_root__UZ8td Button_large__OX1mV Button_withIcon__Znha0 Button_iconOnly__E', 'role': 'button', 'exp': None, 'text': 'Close modal', 'href': None, 'x': 925, 'y': 278, 'inDialog': True, 'checked': None}
+    [Tab into radio group] Tab x1 -> focus {'tag': 'INPUT', 'id': 'userPreferences_stateOrTerritoryView_act', 'cls': 'RadioPill_input__98sJZ', 'role': None, 'exp': None, 'text': 'act', 'href': None, 'x': 398, 'y': 414, 'inDialog': True, 'checked': False}
+    radio step (0, 'act', False, True, ['Select Region', 'Select a state or territory.'])
+    radio step (1, 'nsw', True, True, ['Select Region', 'Select a state or territory.'])
+    radio step (2, 'nt', True, True, ['Select Region', 'Select a state or territory.'])
+    radio step (3, 'qld', True, True, ['Select Region', 'Select a state or territory.'])
+    radio step (4, 'sa', True, True, ['Select Region', 'Select a state or territory.'])
+    radio step (5, 'tas', True, True, ['Select Region', 'Select a state or territory.'])
+    radio step (6, 'vic', True, True, ['Select Region', 'Select a state or territory.'])
+   focus now: {'tag': 'INPUT', 'id': 'userPreferences_stateOrTerritoryView_vic', 'cls': 'RadioPill_input__98sJZ', 'role': None, 'exp': None, 'text': 'vic', 'href': None, 'x': 398, 'y': 542, 'inDialog': True, 'checked': True}
+   (arrow keys move the checked radio but nothing is applied yet; dialog still open: True )
+   after Space on checked 'vic': ['Select Region', 'Select a state or territory.'] dialogOpen: True
+   after Enter on 'vic' radio (implicit form submit): {'mainButtons': ["I'm in Victoria", 'Change', 'VIC', 'Play video. Has Video Duration: 50 seconds. Watch 50s'], 'notificationBox': True, 'dialogOpen': False, 'ls': {'ABC_Location': '{"location":null,"locationHistory":[],"locationPreference":"unset"}', 'abc:news:home:preferences:public': '{"stateOrTerritoryView":"vic"}'}, 'headings': ['Top Stories', 'Liberals claim Ivanhoe and Essendon as final Victorian elect', 'Albanese to challenge AI bosses over swathes of cyber attack']} focus: {'tag': 'BUTTON', 'id': '', 'cls': 'Button_root__UZ8td Button_secondary__Vld8_ Button_primaryTextVariant__Hhk3I Butt', 'role': None, 'exp': None, 'text': 'Change', 'href': None, 'x': 841, 'y': 164, 'inDialog': False, 'checked': None}
+   KEYBOARD RESULT: passable
+  KEYBOARD route 2 (Save preferences button) + Escape diagnostic:
+    [reach Select Region] Tab x19 -> focus {'tag': 'BUTTON', 'id': '', 'cls': 'Button_root__UZ8td Button_secondary__Vld8_ Button_primaryTextVariant__Hhk3I Butt', 'role': None, 'exp': None, 'text': 'Select Region', 'href': None, 'x': 801, 'y': 163, 'inDialog': False, 'checked': None}
+   Escape in dialog -> dialogOpen: True focus: {'tag': 'BUTTON', 'id': '', 'cls': 'Button_root__UZ8td Button_large__OX1mV Button_withIcon__Znha0 Button_iconOnly__E', 'role': 'button', 'exp': None, 'text': 'Close modal', 'href': None, 'x': 925, 'y': 278, 'inDialog': True, 'checked': None}
+    [Tab into radio group] Tab x1 -> focus {'tag': 'INPUT', 'id': 'userPreferences_stateOrTerritoryView_act', 'cls': 'RadioPill_input__98sJZ', 'role': None, 'exp': None, 'text': 'act', 'href': None, 'x': 398, 'y': 414, 'inDialog': True, 'checked': False}
+   radio now: vic
+    [Tab to Save preferences] Tab x1 -> focus {'tag': 'BUTTON', 'id': '', 'cls': '', 'role': None, 'exp': None, 'text': 'Save preferences', 'href': None, 'x': 382, 'y': 565, 'inDialog': True, 'checked': None}
+   Save button geometry/clip: {'x': 382, 'y': 565, 'w': 86, 'parentClip': 'rect(0px, 0px, 0px, 0px)', 'parentPos': 'absolute', 'parentClass': 'ScreenReaderOnly_srOnly__bnJwm'}
+   after Enter on Save preferences: ["I'm in Victoria", 'Change', 'VIC'] dialogOpen: False ls: {'ABC_Location': '{"location":null,"locationHistory":[],"locationPreference":"unset"}', 'abc:news:home:preferences:public': '{"stateOrTerritoryView":"vic"}'}
+
+=== TASK video-shorts: scroll 'Video Shorts' carousel to the 4th video and play it ===
+  MOUSE:
+   initial: {'scrollLeft': 0, 'inView': [0, 1], 'videoDialog': False, 'dialogText': '', 'playing': 0}
+   target card #4 title: How the data breaches affect you
+   after click 'Move right' #1: {'scrollLeft': 800, 'inView': [2, 3], 'videoDialog': False, 'dialogText': '', 'playing': 0}
+   after click card #4: {'scrollLeft': 800, 'inView': [2, 3], 'videoDialog': True, 'dialogText': " Close video 0 of 2 minutes, 27 secondsVolume 90% Close video PREVIOUS VIDEO. IT'S BEEN A YEAR SINCE THE SOCIAL MEDIA BAN STARTED NEXT VIDEO. AOC IS NOT RUNNING", 'playing': 1}
+   MOUSE RESULT: completed
+  KEYBOARD:
+   carousel arrow buttons: [['Move left', -1, True, 'true'], ['Move right', -1, False, 'true']]
+    [reach first Video Shorts card] Tab x147 -> focus {'tag': 'BUTTON', 'id': '', 'cls': 'VerticalVideoCard_button__Tcph7', 'role': None, 'exp': None, 'text': 'Duration: 1 minute 54 seconds 1m 54s Eisenkot ousts Netanyah', 'href': None, 'x': 56, 'y': 180, 'inDialog': False, 'checked': None}
+   carousel: {'scrollLeft': 0, 'inView': [0, 1], 'videoDialog': False, 'dialogText': '', 'playing': 0}
+   Tab 1: focus 'Duration: 1 minute 26 seconds 1m 26s Outrage over fatal atta' carousel {'scrollLeft': 0, 'inView': [0, 1], 'videoDialog': False, 'dialogText': '', 'playing': 0}
+   Tab 2: focus "Duration: 2 minutes 46 seconds 2m 46s It's been a year since" carousel {'scrollLeft': 0, 'inView': [0, 1], 'videoDialog': False, 'dialogText': '', 'playing': 0}
+   Tab 3: focus 'Duration: 2 minutes 27 seconds 2m 27s How the data breaches ' carousel {'scrollLeft': 800, 'inView': [2, 3], 'videoDialog': False, 'dialogText': '', 'playing': 0}
+   after Enter on card #4: {'scrollLeft': 800, 'inView': [2, 3], 'videoDialog': True, 'dialogText': " Close video Close video PREVIOUS VIDEO. IT'S BEEN A YEAR SINCE THE SOCIAL MEDIA BAN STARTED NEXT VIDEO. AOC IS NOT RUNNING FOR US PRESIDENT IN 2028", 'playing': 1} focus: {'tag': 'BUTTON', 'id': '', 'cls': 'Button_root__UZ8td Button_custom__xFAT0 Button_medium__3_7Ev Button_withIcon__Zn', 'role': None, 'exp': None, 'text': 'Pause', 'href': None, 'x': 852, 'y': 630, 'inDialog': True, 'checked': None}
+   KEYBOARD RESULT: passable
+   after Escape: {'scrollLeft': 800, 'inView': [2, 3], 'videoDialog': False, 'dialogText': '', 'playing': 0} focus: {'tag': 'BUTTON', 'id': '', 'cls': 'VerticalVideoCard_button__Tcph7', 'role': None, 'exp': None, 'text': 'Duration: 2 minutes 27 seconds 2m 27s How the data breaches ', 'href': None, 'x': 450, 'y': 180, 'inDialog': False, 'checked': None}
+
+--- safety log (aborted requests) ---
+  ABORT_METHOD: 169
+         7 x POST https://au-script.dotmetrics.net/BeaconEvent.dotmetrics
+       116 x POST https://collector.abc.net.au/com.snowplowanalytics.snowplow/tp2
+         3 x POST https://mr0jflpbar-1.algolianet.com/1/indexes
+         3 x POST https://mr0jflpbar-2.algolianet.com/1/indexes
+         3 x POST https://mr0jflpbar-3.algolianet.com/1/indexes
+         3 x POST https://mr0jflpbar-dsn.algolia.net/1/indexes
+        34 x POST https://siteintercept.qualtrics.com/WRSiteInterceptEngine/Targeting.php
+audit end 2026-12-11T15:43:27.777718+00:00

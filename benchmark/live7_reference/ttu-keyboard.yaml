@@ -1,0 +1,261 @@
+site: ttu-keyboard
+audited_at: "2026-12-12T10:25:28Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 via Playwright (backend/.venv python), viewport 1280x860.
+  Start page https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php;
+  scope is that single page on host www.ttu.edu, so every top-level navigation to another page was out of scope
+  and was aborted by the safety router (scripts/ttu-keyboard/safety.py: aborts and logs POST/PUT/PATCH/DELETE,
+  replaces window.WebSocket, aborts out-of-scope main-frame navigations). Aborted attempts recorded: 624 POST
+  analytics beacons (google-analytics.com, google.com, pagead2.googlesyndication.com) and 2 out-of-scope
+  navigations, both the site-search submission https://www.ttu.edu/search/?q=library (one mouse run, one
+  keyboard run). No WebSocket seen. Every attempt ran in a fresh browser context, so the Silktide cookie banner
+  appeared each time; the choice made every time was "Reject non-essential" (mouse runs: mouse click; keyboard
+  runs: the banner puts initial focus on "Accept all" and keeps Tab inside the banner until a choice is made,
+  so Tab once + Enter). Files read: served HTML (source/page_served.html), rendered DOM (source/page_rendered.html),
+  same-site JS app-v2.1.js, scroll.js, classie.js, stickykit.js, silktide-consent-manager.js, and the
+  template stylesheet styles_v2_1_8.min.css (all saved under scripts/ttu-keyboard/source/). Scripts: explore.py
+  (inventory), probe*.py (exploration), audit.py (final run; raw output audit_output.txt). Keyboard runs used only
+  page.keyboard (Tab, Shift+Tab, Enter, Space, Escape, typing); state was only read through page.evaluate.
+  Mouse runs used Playwright mouse clicks/hover.
+tasks:
+  - id: skip-to-main-content
+    task: Use the "Skip to main content" link to move past the header to the main content.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      a.skip-btn href="#ttu_main_content" tabindex="1", visible at top-left (0,1, 143x24). scroll.js intercepts
+      clicks on hash links, animates scroll to target top - 200 and focuses the target (section#ttu_main_content,
+      given tabindex=0).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked the link; document.activeElement became SECTION#ttu_main_content (no visible scroll, the
+      section already starts at y=189). Keyboard: after the cookie choice, Tab x1 focused the skip link (positive
+      tabindex puts it first), Enter moved focus to SECTION#ttu_main_content; the next Tab landed on the first
+      accordion header "Visual Focus Indicators" inside main content, skipping all header/nav links.
+    judgement: "Outcome judged as focus moving to the main content; the page is already scrolled to the top so there is no visible scroll."
+    notes: >
+      URL hash is not changed (scroll.js returns false). tabindex="1" on the skip link is a positive tabindex
+      (the page itself advises against that) but it does no harm here because it is the first element anyway.
+  - id: open-search
+    task: Open the site search box from the magnifier icon in the top bar.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      a.ttu-search-trigger href="#ttu-search" aria-label="Open Search" (icon link, 1210,25 44x44); app-v2.1.js
+      click handler toggles class is-visible on div#ttu-search and focuses the Google CSE input#gsc-i-id1.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click on the icon -> #ttu-search gets is-visible, visibility visible, input focused. Keyboard: Tab x7
+      reached A.ttu-search-trigger "Open Search"; Enter -> search panel open, focus moved into INPUT#gsc-i-id1.
+    judgement: ""
+    notes: ""
+  - id: close-search
+    task: Close the open search box.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      Same a.ttu-search-trigger (toggles; shows an X when open); app-v2.1.js keydown listener on the search input
+      closes the panel on Escape or Tab when the input's clear button is not shown.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control's keyboard handler (Escape in the search field); Tab from the empty field also closes it"
+    evidence: >
+      Mouse: open, click the icon again -> #ttu-search loses is-visible (visibility hidden). Keyboard: Tab x7, Enter
+      opens it with focus in the input; Escape -> panel closed (open=false, visibility hidden). Alternative: open
+      then Tab from the empty input -> panel closed as well.
+    judgement: ""
+    notes: >
+      After closing with Escape or Tab, document.activeElement is BODY (focus is dropped rather than returned to the
+      search icon), so the keyboard user restarts from the top of the tab order. Not blocking.
+  - id: submit-search
+    task: Search the site for a word (synthetic query "library").
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      Google CSE searchbox-only in div#ttu-search: input#gsc-i-id1.gsc-input name="search" aria-label="Search Texas
+      Tech"; button.gsc-search-button (aria-label "Submit search") is display:none, so there is no visible submit
+      button; a.gsst_a "x" clear-search button appears once text is typed. Submission is a GET navigation to
+      https://www.ttu.edu/search/?q=<query> (outside the one-page scope, so aborted and recorded).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Enter in the search field)"
+    evidence: >
+      Mouse: click icon, click the field, type "library"; the submit button is not visible (display:none) so the
+      only way to submit is Enter in the field -> attempted navigation https://www.ttu.edu/search/?q=library
+      (aborted, out of scope). Keyboard: Tab x7, Enter (panel opens, input focused), type "library", Enter ->
+      attempted navigation https://www.ttu.edu/search/?q=library (aborted). Mouse and keyboard submitted identical
+      parameters (q=library).
+    judgement: "The mouse run necessarily used the Enter key to submit because the page has no visible submit button; counted as completed since that is how every user submits this search."
+    notes: >
+      Observation: with text typed, Tab moves from the field to the "x" clear button (A.gsst_a) and Enter on it
+      clears the field and returns focus to the input (keyboard), same result as a mouse click on the x. With an
+      empty field, Tab closes the search panel instead (see close-search).
+  - id: open-about-menu
+    task: Open the "About" dropdown in the main navigation.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      .ttu-primary-nav > li.has-children > a href="#" "About"; app-v2.1.js click handler removes is-hidden from the
+      sibling ul.ttu-secondary-nav (is-hidden = visibility:hidden; opacity:0) and adds .selected. No hover behaviour.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hover alone does nothing; click -> submenu visible with links Overview, Meet Our Team, Message from the
+      Provost. Keyboard: Tab x9 to "About", Enter -> same submenu visible; the next three Tabs focus Overview, Meet
+      Our Team, Message from the Provost, then the next top-level item "Training & Events".
+    judgement: ""
+    notes: "No aria-expanded on the toggle links (screen-reader issue only)."
+  - id: open-training-events-menu
+    task: Open the "Training & Events" dropdown in the main navigation.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      .ttu-primary-nav > li.has-children > a href="#" "Training & Events" toggling ul.ttu-secondary-nav.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> submenu visible (Training Schedule and Registration, Recorded Trainings & Events). Keyboard:
+      Tab x10, Enter -> same submenu visible; next Tabs focus both submenu links in order.
+    judgement: ""
+    notes: ""
+  - id: open-guides-tools-menu
+    task: Open the "Guides & Tools" dropdown in the main navigation.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      .ttu-primary-nav > li.has-children > a href="#" "Guides & Tools" toggling a multi-column ul.ttu-secondary-nav
+      (column headings Accessible Web Pages, Accessible Social Media, Accessible Documents, Accessible Audio &
+      Video, Accessible Forms with nested links).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> mega menu visible with all five columns. Keyboard: Tab x11, Enter -> same mega menu visible;
+      next Tabs: Accessible Web Pages, Silktide Web Testing Tool, Accessible Social Media, Accessible Documents ...
+    judgement: ""
+    notes: >
+      The "Accessible Forms" column heading is a.c-sitemenu-nolink href="#"; a mouse click on it is intercepted by
+      its li (Playwright reported the li intercepts pointer events), so it is not a mouse-operable function and was
+      not made a task.
+  - id: open-vendors-vpat-menu
+    task: Open the "Vendors/VPAT" dropdown in the main navigation.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      .ttu-primary-nav > li.has-children > a href="#" "Vendors/VPAT" toggling ul.ttu-secondary-nav.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> submenu visible (Procuring Accessible Software, Guide for Vendors, Vendors/VPAT FAQ). Keyboard:
+      Tab x12, Enter -> same; next Tabs go through the three links then to "Contact Us".
+    judgement: ""
+    notes: ""
+  - id: open-additional-resources-menu
+    task: Open the "Additional Resources" dropdown in the main navigation.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      .ttu-primary-nav > li.has-children > a href="#" "Additional Resources" toggling ul.ttu-secondary-nav.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> submenu visible (Accessibility at Texas Tech, Student Support, Creating Accessible Courses,
+      Faculty and Staff Support). Keyboard: Tab x16, Enter -> same; next Tabs focus the four links in order.
+    judgement: ""
+    notes: ""
+  - id: close-nav-menu
+    task: Close an open main-navigation dropdown (About).
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      The same top-level a href="#" toggle (shows an X icon while open); app-v2.1.js toggles is-hidden on each click.
+      No Escape handler for the desktop dropdowns.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Enter on the toggle again); Escape does nothing"
+    evidence: >
+      Mouse: click About (opens), click About again -> submenu hidden. Keyboard: Tab x9, Enter opens; Escape -> no
+      change (still open, focus stays on About); Enter again on About -> submenu hidden. Alternative: open, Tab into
+      "Overview", Shift+Tab back to About, Enter -> closed.
+    judgement: "Escape not closing the menu is an inconvenience, not a block, because Enter on the same toggle closes it."
+    notes: >
+      If the keyboard user tabs out of an open dropdown (open About, Tab x5 to "Guides & Tools") the About
+      submenu stays open and overlays the page until toggled; not blocking.
+  - id: expand-visual-focus-indicators
+    task: Expand the "Visual Focus Indicators" accordion section.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      div.accordion-header role="button" tabindex="0" aria-expanded="false"; inline script click handler toggles
+      .active on header and next .accordion-content (only one open at a time); keydown handler maps Enter/Space to
+      click().
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> header/content .active, content height 0 -> 215px. Keyboard: Tab x21 (or Tab x1 after the skip
+      link) to the header, Enter -> content opened (215px). Space also opens it (fresh page) without scrolling the page.
+    judgement: ""
+    notes: "aria-expanded stays \"false\" after opening (never updated by the script); affects screen-reader users, not keyboard operability."
+  - id: expand-logical-tab-order
+    task: Expand the "Logical Tab Order" accordion section.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      div.accordion-header role="button" tabindex="0" aria-expanded="false" (second header).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> content opened (246px). Keyboard: Tab x22, Enter -> content opened (246px); Space also works.
+    judgement: ""
+    notes: "aria-expanded not updated."
+  - id: expand-interactive-elements
+    task: Expand the "Interactive Elements" accordion section.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      div.accordion-header role="button" tabindex="0" aria-expanded="false" (third header).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> content opened (308px). Keyboard: Tab x23, Enter -> content opened (308px); Space also works.
+    judgement: ""
+    notes: "aria-expanded not updated."
+  - id: expand-keyboard-traps
+    task: Expand the "Keyboard Traps" accordion section.
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      div.accordion-header role="button" tabindex="0" aria-expanded="false" (fourth header).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> content opened (215px). Keyboard: Tab x24, Enter -> content opened (215px); Space also works.
+    judgement: ""
+    notes: "aria-expanded not updated."
+  - id: collapse-accordion
+    task: Collapse an open accordion section (Logical Tab Order).
+    page: /accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+    controls: >
+      Same div.accordion-header role="button" tabindex="0"; clicking an active header removes .active.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click opens (246px), click again -> closed (0px, no section open). Keyboard: Tab x22, Enter opens, Enter
+      again -> closed (focus stays on the header); Space -> opens, Space again -> closed.
+    judgement: ""
+    notes: ""

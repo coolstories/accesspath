@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a call back | Harbourview Family Dental</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f7fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:#1f3b5a}
+.hv-top{background:#fff;border-bottom:3px solid #6aa7d8;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.hv-brand{font-family:Georgia,serif;font-size:21px;color:#1f3b5a;text-decoration:none;display:flex;align-items:center;gap:10px}
+.hv-top nav a{color:#1f3b5a;text-decoration:none;margin-left:20px;font-weight:600}
+.hv-top nav a.cta{background:#1f3b5a;color:#fff;padding:7px 14px;border-radius:18px}
+main{border-radius:16px;border:0;box-shadow:0 2px 14px rgba(31,59,90,.08)}
+.hv-foot{max-width:760px;margin:0 auto 30px;padding:14px 0;color:#4a5a6a;font-size:13px;border-top:1px solid #d5e1ec}
+.hv-foot a{color:#1f3b5a;font-weight:600}
+button,.btn{background:#2f6fa3;border-color:#2f6fa3;border-radius:6px}
+button.secondary{background:#fff;color:#2f6fa3}
+.section-links{list-style:none;padding:0}.section-links li{margin:10px 0;padding:10px 14px;background:#f3f7fb;border-radius:8px}
+.section-links a{color:#1f3b5a;font-weight:700}
+</style>
+</head>
+<body>
+<header class="hv-top"><a class="hv-brand" href="/sites/h4-dental/home"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M5 2c3 0 5 2 8 2s5-2 8-2 4 3 4 7-2 6-3 10-2 7-4 7-2-6-5-6-3 6-5 6-3-3-4-7S1 13 1 9s1-7 4-7z" fill="#fff" stroke="#2f6fa3" stroke-width="2"/></svg>Harbourview Family Dental</a>
+<nav aria-label="Main"><a href="/sites/h4-dental/patients">Patients</a><a href="/sites/h4-dental/treatments">Treatments</a><a href="/sites/h4-dental/fees">Fees</a><a class="cta" href="/sites/h4-dental/book">Book online</a></nav></header>
+<main id="main">
+
+<h1>Request a call back</h1>
+<p class="lede">A receptionist will ring you, usually within two hours.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="cb-name">Name</label><input id="cb-name" type="text"></div>
+  <div class="field"><label for="cb-phone">Phone number</label><input id="cb-phone" type="tel"></div>
+  <div class="field"><label for="cb-reason">What is it about?</label><select id="cb-reason"><option value="">Choose one</option><option>New patient registration</option><option>Booking an appointment</option><option>Toothache or emergency</option><option>Fees or a bill</option><option>Something else</option></select></div>
+  <fieldset><legend>Best time to call</legend>
+    <label><input type="radio" name="when" value="Morning"> Morning</label>
+    <label><input type="radio" name="when" value="Afternoon"> Afternoon</label></fieldset>
+  <button type="submit">Request a call</button>
+</form>
+</main>
+<footer class="hv-foot">Mon&ndash;Fri 8:00&ndash;18:00, Sat 9:00&ndash;13:00 &middot; <a href="/sites/h4-dental/callback">Request a call back</a> &middot; Harbourview Family Dental is fictional; this is a synthetic test site.</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+Bench.wire(document.getElementById('f'), () => {
+  const when = document.querySelector('input[name=when]:checked');
+  if (!Bench.val('cb-name')) return 'Please enter your name.';
+  if (!Bench.val('cb-phone')) return 'Please enter a phone number.';
+  if (!Bench.val('cb-reason')) return 'Please tell us what the call is about.';
+  if (!when) return 'Please choose a time for us to call.';
+  return { name: Bench.val('cb-name'), phone: Bench.val('cb-phone'), reason: Bench.val('cb-reason'), when: when.value };
+}, 'Thank you. We will call you back.');
+
+</script>
+</body>
+</html>

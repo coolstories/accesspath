@@ -1,0 +1,125 @@
+audit start 2026-12-11T07:40:52Z
+
+=== TASK search-and-open-result ===
+-- MOUSE --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   MOUSE click search field at (954,108)
+   MOUSE click GO button at (1100,107)
+   -> URL https://www.python.org/search/?q=decorators&submit= | h1 ''
+   first result: 'Highlights: Python 2.4' href=/download/releases/2.4/highlights
+   MOUSE click first result at (160,557)
+   -> URL https://www.python.org/download/releases/2.4/highlights/ | h1 'Highlights: Python 2.4'
+-- KEYBOARD --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   Tab: <input id=id-search-field type=search name=q> ""
+   typed 'decorators'
+   -> URL https://www.python.org/search/?q=decorators&submit= | h1 ''
+   Tab #1: <input id=id-search-field type=search name=q> "decorators"
+   Tab #2: <button id=submit type=submit name=submit> "GO"
+   Tab #3: <a href=#content> "Skip to content"
+   Tab #4: <a href=/> "Python"
+   Tab #5: <a href=https://www.python.org/psf/> "PSF"
+   Tab #6: <a href=https://docs.python.org> "Docs"
+   Tab #7: <a href=https://pypi.org/> "PyPI"
+   Tab #8: <a href=/jobs/> "Jobs"
+   Tab #9: <a href=/community/> "Community"
+   Tab #10: <a href=/> ""
+   Tab #11: <a href=https://donate.python.org/> "Donate"
+   Tab #12: <a href=#> "Socialize"
+   Tab #13: <a href=/about/> "About"
+   Tab #14: <a href=/downloads/> "Downloads"
+   Tab #15: <a href=/doc/> "Documentation"
+   Tab #16: <a href=/community/> "Community"
+   Tab #17: <a href=/success-stories/> "Success Stories"
+   Tab #18: <a href=/blogs/> "News"
+   Tab #19: <a href=/events/> "Events"
+   Tab #20: <input type=text name=q> "decorators"
+   Tab #21: <input type=submit> "Search"
+   Tab #22: <a href=/download/releases/2.4/highlights> "Highlights: Python 2.4"
+   reached first result after Tab x22: <a href=/download/releases/2.4/highlights> "Highlights: Python 2.4"
+   -> URL https://www.python.org/download/releases/2.4/highlights/ | h1 'Highlights: Python 2.4'
+
+=== TASK downloads-menu-windows ===
+-- MOUSE --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   subnav after hover: visible=True
+   -> URL https://www.python.org/downloads/windows/ | h1 'Python Releases for Windows'
+   mouse result ok=True
+-- KEYBOARD: try to open the Downloads submenu --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   Tab x14 -> <a href=/downloads/> "Downloads"
+   subnav on focus: display=none h=0
+   ArrowDown: focus=<a href=/downloads/> "Downloads" subnav=display=none h=0 url=https://www.python.org/
+   ArrowRight: focus=<a href=/downloads/> "Downloads" subnav=display=none h=0 url=https://www.python.org/
+   next Tab goes to: <a href=/doc/> "Documentation" (submenu links skipped if this is the next top-level item)
+-- KEYBOARD: equivalent route via the footer sitemap link 'Windows' --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   Tab x86 -> <a href=/downloads/windows/> "Windows"
+   -> URL https://www.python.org/downloads/windows/ | h1 'Python Releases for Windows'
+-- KEYBOARD: equivalent route via Enter on 'Downloads' then Windows link on /downloads/ --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   Tab x14 + Enter ->
+   -> URL https://www.python.org/downloads/ | h1 'Download the latest version for Android'
+   Tab x21 -> <a href=/downloads/windows/> "Windows"
+
+=== TASK socialize-menu-irc ===
+-- MOUSE --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   Socialize submenu visible after hover: True
+   -> URL https://www.python.org/community/irc/ | h1 'Internet Relay Chat'
+-- KEYBOARD: try to open Socialize --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   Tab x12 -> <a href=#> "Socialize"
+   submenu on focus: display=none vis=visible h=0 w=0
+   Enter: focus=<a href=#> "Socialize" submenu=display=none vis=visible h=0 w=0 url=https://www.python.org/#
+   Space: focus=<a href=#> "Socialize" submenu=display=none vis=visible h=0 w=0 url=https://www.python.org/#
+   ArrowDown: focus=<a href=#> "Socialize" submenu=display=none vis=visible h=0 w=0 url=https://www.python.org/#
+   next Tab: <a href=/about/> "About"
+-- KEYBOARD: equivalent route via footer 'IRC' link --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   Tab x105 -> <a href=/community/irc/> "IRC"
+   -> URL https://www.python.org/community/irc/ | h1 'Internet Relay Chat'
+
+=== TASK slideshow-code-example ===
+-- MOUSE --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   current slide: 'Functions Defined'
+   pager #3 html: <a>3</a>
+   MOUSE click pager dot 3 at (881,483)
+   current slide after click: 'Compound Data Types'
+-- KEYBOARD --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   pager anchors: [{'href': None, 'tabindex': 0, 'role': None}, {'href': None, 'tabindex': 0, 'role': None}, {'href': None, 'tabindex': 0, 'role': None}, {'href': None, 'tabindex': 0, 'role': None}, {'href': None, 'tabindex': 0, 'role': None}]
+   Tab #154: focus left the document (wrapped) without ever reaching a pager control
+   pager reached by Tab: False
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   Tab x20 -> <a href=https://docs.python.org/3/tutorial/controlflow.html#defining-functions> "More about defining functions" ; slide='Functions Defined'
+   Tab: focus=<a href=/doc/> "Learn More" slide='Functions Defined'
+   ArrowRight: focus=<a href=/doc/> "Learn More" slide='All the Flow You’d Expect'
+   ArrowRight: focus=<a href=/doc/> "Learn More" slide='Compound Data Types'
+   ArrowLeft: focus=<a href=/doc/> "Learn More" slide='All the Flow You’d Expect'
+   waiting for auto-rotation with no input (focus stays on slide link):
+   slide sequence (seconds, title): [(0.0, 'All the Flow You’d Expect')]
+
+=== TASK success-stories-category ===
+-- MOUSE --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   subnav after hover: visible=True
+   -> URL https://www.python.org/success-stories/category/education/ | h1 'Education'
+   mouse result ok=True
+-- KEYBOARD: try submenu --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   Tab x17 -> <a href=/success-stories/> "Success Stories"
+   subnav on focus: display=none h=0
+   ArrowDown: focus=<a href=/success-stories/> "Success Stories" subnav=display=none h=0 url=https://www.python.org/
+   ArrowRight: focus=<a href=/success-stories/> "Success Stories" subnav=display=none h=0 url=https://www.python.org/
+   next Tab goes to: <a href=/blogs/> "News" (submenu links skipped if this is the next top-level item)
+-- KEYBOARD: Enter on 'Success Stories' then 'See All' for Education --
+   loaded: https://www.python.org/ title='Welcome to Python.org'
+   Tab x17 -> <a href=/success-stories/> "Success Stories"
+   -> URL https://www.python.org/success-stories/ | h1 ''
+   Tab x42 -> <a href=/success-stories/category/education/> "See All"
+   -> URL https://www.python.org/success-stories/category/education/ | h1 'Education'
+
+=== SAFETY LOG (attempted and aborted) ===
+  (none)

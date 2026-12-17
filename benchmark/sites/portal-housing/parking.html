@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply for a parking permit (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Willow Court Housing (fictional)</span>
+  <nav aria-label="Main"><a href="/sites/portal-housing/home">Home</a><a href="/sites/portal-housing/contact">Contact</a></nav>
+</header>
+<main>
+  <h1>Apply for a parking permit</h1>
+  <form id="pp" novalidate>
+    <div class="field"><label for="pflat">Flat number</label><input id="pflat" type="text" autocomplete="off"></div>
+    <div class="field"><label for="preg">Vehicle registration (test value)</label><input id="preg" type="text" autocomplete="off"></div>
+    <button type="button" id="review">Review application</button>
+    <dialog id="d1" aria-labelledby="d1h"><h2 id="d1h">Check your details</h2><p id="d1s"></p>
+      <button type="button" id="d1c">Continue</button> <button type="button" id="d1x">Back</button></dialog>
+    <dialog id="d2" aria-labelledby="d2h"><h2 id="d2h">Declaration</h2>
+      <div class="field"><input id="agree" type="checkbox"><label for="agree">The details are correct</label></div>
+      <button type="submit" id="send">Submit application</button></dialog>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const d1 = document.getElementById('d1'), d2 = document.getElementById('d2');
+  document.getElementById('review').addEventListener('click', () => {
+    document.getElementById('d1s').textContent = `Flat ${Bench.val('pflat')}, vehicle ${Bench.val('preg')}.`; d1.showModal(); });
+  document.getElementById('d1x').addEventListener('click', () => d1.close());
+  document.getElementById('d1c').addEventListener('click', () => { d1.close(); d2.showModal(); });
+  Bench.wire(document.getElementById('pp'), () => {
+    const f = { flat: Bench.val('pflat'), registration: Bench.val('preg'), agree: document.getElementById('agree').checked ? 'yes' : '' };
+    if (!f.flat || !f.registration || !f.agree) return 'Complete the form and confirm the declaration.';
+    d2.close();
+    return f;
+  }, 'Permit application received');
+</script>
+</body>
+</html>

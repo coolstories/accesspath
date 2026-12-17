@@ -1,0 +1,26 @@
+audit run at 2026-12-11T11:16:53.710701+00:00
+browser 145.0.7632.6
+inventory: [{"tag": "LABEL", "id": "", "cls": "tooltips-not-focusable", "tabIndex": -1, "tabindexAttr": null, "role": null, "text": "Your driving licence number ?"}, {"tag": "SPAN", "id": "", "cls": "tooltip-icon", "tabIndex": -1, "tabindexAttr": null, "role": null, "text": "?"}, {"tag": "SPAN", "id": "", "cls": "tooltip-information", "tabIndex": -1, "tabindexAttr": null, "role": null, "text": "Your driving licence number can be found in section 5 of your driving licence photocard"}, {"tag": "INPUT", "id": "drivers-licence-no", "cls": "", "tabIndex": 0, "tabindexAttr": null, "role": null, "text": ""}]
+forms: 0
+tooltip initial: {"display": "none", "visibility": "visible", "rect": [0, 0, 0, 0]}
+AX (textbox/static text): [{"role": "StaticText", "name": "Tooltips don't receive keyboard focus", "ignored": false}, {"role": "textbox", "name": "Your driving licence number ?", "ignored": false}, {"role": "StaticText", "name": "Your driving licence number ", "ignored": false}, {"role": "InlineTextBox", "name": "Your driving licence number ", "ignored": false}, {"role": "StaticText", "name": "?", "ignored": false}]
+safety-log-after-load: []
+icon box: {"x": 195.6875, "y": 79.875, "width": 24, "height": 24}
+MOUSE hover icon -> tooltip: {"display": "block", "visibility": "visible", "rect": [110, -56, 224, 104]}
+MOUSE hover icon -> tooltip text visible (playwright): true
+MOUSE hover screenshot: "mouse_hover_tooltip.png (tooltip top is above document top, y<0)"
+MOUSE click icon -> tooltip (still hovering): {"display": "block", "visibility": "visible", "rect": [110, -56, 224, 104]}
+MOUSE click icon -> active: {"tag": "INPUT", "id": "drivers-licence-no", "cls": "", "type": "text", "text": ""}
+MOUSE move away -> tooltip: {"display": "none", "visibility": "visible", "rect": [0, 0, 0, 0]}
+safety: []
+KB Tab x4 (active, tooltip): [{"active": {"tag": "INPUT", "id": "drivers-licence-no", "cls": "", "type": "text", "text": ""}, "tooltip": {"display": "none", "visibility": "visible", "rect": [0, 0, 0, 0]}}, {"active": {"tag": "BODY", "id": "", "cls": "", "type": null, "text": "Tooltips don't receive keyboard focus\nYour driving licence n"}, "tooltip": {"display": "none", "visibility": "visible", "rect": [0, 0, 0, 0]}}, {"active": {"tag": "INPUT", "id": "drivers-licence-no", "cls": "", "type": "text", "text": ""}, "tooltip": {"display": "none", "visibility": "visible", "rect": [0, 0, 0, 0]}}, {"active": {"tag": "BODY", "id": "", "cls": "", "type": null, "text": "Tooltips don't receive keyboard focus\nYour driving licence n"}, "tooltip": {"display": "none", "visibility": "visible", "rect": [0, 0, 0, 0]}}]
+KB Shift+Tab x3 (active, tooltip): [{"active": {"tag": "INPUT", "id": "drivers-licence-no", "cls": "", "type": "text", "text": ""}, "tooltip": {"display": "none", "visibility": "visible", "rect": [0, 0, 0, 0]}}, {"active": {"tag": "BODY", "id": "", "cls": "", "type": null, "text": "Tooltips don't receive keyboard focus\nYour driving licence n"}, "tooltip": {"display": "none", "visibility": "visible", "rect": [0, 0, 0, 0]}}, {"active": {"tag": "INPUT", "id": "drivers-licence-no", "cls": "", "type": "text", "text": ""}, "tooltip": {"display": "none", "visibility": "visible", "rect": [0, 0, 0, 0]}}]
+KB keys while on input / around (active tag, tooltip display): {"Enter": {"active": "INPUT", "tooltip": "none"}, "Space": {"active": "INPUT", "tooltip": "none"}, "ArrowDown": {"active": "INPUT", "tooltip": "none"}, "ArrowUp": {"active": "INPUT", "tooltip": "none"}, "F1": {"active": "INPUT", "tooltip": "none"}, "Escape": {"active": "INPUT", "tooltip": "none"}, "Shift+Tab": {"active": "BODY", "tooltip": "none"}, "Tab": {"active": "INPUT", "tooltip": "none"}, "Home": {"active": "INPUT", "tooltip": "none"}, "End": {"active": "INPUT", "tooltip": "none"}, "PageDown": {"active": "INPUT", "tooltip": "none"}, "PageUp": {"active": "INPUT", "tooltip": "none"}, "Shift+Slash": {"active": "INPUT", "tooltip": "none"}}
+safety: []
+rendered innerText of main contains tooltip text?: false
+MOUSE click input + type -> value: "TESTX123456AB9CD"
+MOUSE active: {"tag": "INPUT", "id": "drivers-licence-no", "cls": "", "type": "text", "text": ""}
+MOUSE click label text -> active: {"tag": "INPUT", "id": "drivers-licence-no", "cls": "", "type": "text", "text": ""}
+KB Tab x1 active: {"tag": "INPUT", "id": "drivers-licence-no", "cls": "", "type": "text", "text": ""}
+KB type -> value: "TESTX123456AB9CD"
+KB Enter in field -> safety (no form, expect nothing): []

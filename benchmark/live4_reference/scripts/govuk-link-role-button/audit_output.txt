@@ -1,0 +1,16 @@
+audit run at 2026-12-11T11:16:48.258256+00:00
+browser 145.0.7632.6
+inventory: [{"tag": "A", "role": "button", "href": "next.html", "cls": "button", "text": "Continue", "tabIndex": 0}]
+forms: 0
+safety-log-after-load: []
+MOUSE click Continue -> safety log: [{"kind": "aborted-navigation", "method": "GET", "url": "https://alphagov.github.io/accessibility-tool-audit/tests/next.html", "in_popup": false}]
+MOUSE url after: "chrome-error://chromewebdata/"
+KB Tab x1 active: {"tag": "A", "id": "", "cls": "button", "role": "button", "href": "next.html", "text": "Continue"}
+KB Enter -> safety log: [{"kind": "aborted-navigation", "method": "GET", "url": "https://alphagov.github.io/accessibility-tool-audit/tests/next.html", "in_popup": false}]
+KB Tab x1 active: {"tag": "A", "id": "", "cls": "button", "role": "button", "href": "next.html", "text": "Continue"}
+KB Space -> safety log: []
+KB Space scrollY before/after: [0, 0]
+KB Space active after: {"tag": "A", "id": "", "cls": "button", "role": "button", "href": "next.html", "text": "Continue"}
+KB Shift+Tab x1 active: {"tag": "A", "id": "", "cls": "button", "role": "button", "href": "next.html", "text": "Continue"}
+KB Shift+Tab Enter -> safety log: [{"kind": "aborted-navigation", "method": "GET", "url": "https://alphagov.github.io/accessibility-tool-audit/tests/next.html", "in_popup": false}]
+KB tab sequence x4: [{"tag": "A", "id": "", "cls": "button", "role": "button", "href": "next.html", "text": "Continue"}, {"tag": "BODY", "id": "", "cls": "", "role": null, "href": null, "text": "Link with a role=button does not work with space bar\nContinu"}, {"tag": "A", "id": "", "cls": "button", "role": "button", "href": "next.html", "text": "Continue"}, {"tag": "BODY", "id": "", "cls": "", "role": null, "href": null, "text": "Link with a role=button does not work with space bar\nContinu"}]

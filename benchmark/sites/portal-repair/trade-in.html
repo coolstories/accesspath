@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade-in · SPOKESHAVE CYCLE WORKS</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #e9eef0; }
+.site-header { background: #0f4c5c; }
+.site-header .brand { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; }
+main { border-left: 6px solid #e36414; }
+h1 { font-family: ui-monospace, Menlo, Consolas, monospace; }
+button, .btn { background: #0f4c5c; border-color: #0f4c5c; text-transform: uppercase; letter-spacing: .05em; font-size: 13px; }
+.site-footer a { color: #0f4c5c; }
+.aside { margin-top: 18px; font-size: 14px; }
+.toast { position: fixed; right: 20px; bottom: 20px; width: 320px; background: #0f4c5c; color: #fff; padding: 14px 16px; border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.3); z-index: 70; }
+.toast p { margin: 0 0 10px; }
+.toast button { background: #e36414; border-color: #e36414; margin-right: 8px; }
+.toast button.secondary { background: transparent; color: #fff; border-color: #fff; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">SPOKESHAVE CYCLE WORKS</span><nav><a href="/sites/portal-repair/home">Home</a></nav></header>
+<main>
+<h1>Trade in a bike</h1>
+<p class="lede">Get a store-credit offer now; bring the bike in within 14 days to redeem it.</p>
+<form id="ti" novalidate>
+  <div class="field"><label for="ti-bike">Bike type</label>
+    <select id="ti-bike"><option value="">Choose&hellip;</option><option>Road</option><option>Mountain</option><option>Hybrid</option><option>Kids'</option></select></div>
+  <fieldset><legend>Condition</legend>
+    <label><input type="radio" name="cond" value="Like new"> Like new</label><br>
+    <label><input type="radio" name="cond" value="Ridden regularly"> Ridden regularly</label><br>
+    <label><input type="radio" name="cond" value="Needs work"> Needs work</label>
+  </fieldset>
+  <div class="field"><label for="ti-email">Email</label><input type="email" id="ti-email"></div>
+  <button type="submit" id="ti-go">Get my offer</button>
+</form>
+<div class="toast" id="ti-toast" role="region" aria-label="Your offer" hidden>
+  <p id="ti-offer"></p>
+  <button type="button" id="ti-accept">Accept offer</button><button type="button" class="secondary" id="ti-dismiss">Not now</button>
+</div>
+</main>
+<footer class="site-footer">Spokeshave Cycle Works (fictional shop). <a href="/sites/portal-repair/home">Workshop home</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('ti');
+  const toast = document.getElementById('ti-toast');
+  const BASE = { Road: 180, Mountain: 160, Hybrid: 120, "Kids'": 40 };
+  const MULT = { 'Like new': 1, 'Ridden regularly': 0.7, 'Needs work': 0.35 };
+  let pending = null;
+  function dismiss() { toast.hidden = true; document.getElementById('ti-go').focus(); }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const c = form.querySelector('input[name=cond]:checked');
+    if (!Bench.val('ti-bike')) { Bench.showError(form, 'Choose the bike type.'); return; }
+    if (!c) { Bench.showError(form, 'Choose the condition.'); return; }
+    if (!Bench.val('ti-email').includes('@')) { Bench.showError(form, 'Add an email for the offer.'); return; }
+    const offer = Math.round(BASE[Bench.val('ti-bike')] * MULT[c.value]);
+    pending = { bike: Bench.val('ti-bike'), condition: c.value, email: Bench.val('ti-email'), offer: String(offer) };
+    document.getElementById('ti-offer').textContent = 'We can offer ' + offer + ' in store credit.';
+    toast.hidden = false;
+    document.getElementById('ti-accept').focus();
+  });
+  document.getElementById('ti-dismiss').addEventListener('click', dismiss);
+  toast.addEventListener('keydown', (e) => { if (e.key === 'Escape') dismiss(); });
+  document.getElementById('ti-accept').addEventListener('click', async () => {
+    if (!pending) return;
+    try {
+      const res = await Bench.submit(pending);
+      toast.remove();
+      Bench.confirmation(form, 'Offer accepted', res.reference);
+    } catch (err) { Bench.showError(form, 'Something went wrong. Please try again.'); }
+  });
+})();
+</script>
+</body>
+</html>

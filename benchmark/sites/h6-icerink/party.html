@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday parties | Frostgate Ice Rink</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: linear-gradient(#e8f3fb, #f7fbfe); }
+.fr-top { background: #0f3d63; color: #fff; padding: 12px 26px; }
+.fr-brand { color: #fff; font: 800 22px system-ui, sans-serif; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; }
+.fr-top nav { margin-top: 6px; }
+.fr-top nav a { color: #bfe3ff; margin-right: 16px; text-decoration: none; font-weight: 600; }
+.fr-top nav a:hover { color: #fff; }
+main { border: 1px solid #c4dbea; border-radius: 4px; max-width: 800px; }
+h1 { color: #0f3d63; }
+button, .btn { background: #1b78b8; border-color: #1b78b8; border-radius: 4px; }
+button.secondary { background: #fff; color: #0f3d63; border-color: #1b78b8; }
+.fr-foot { max-width: 800px; margin: 0 auto 30px; font-size: 13px; color: #4b6476; }
+.fr-foot a { color: #0f3d63; margin-right: 14px; cursor: pointer; text-decoration: underline; }
+
+
+.ed-bar { display: flex; gap: 4px; margin-bottom: 4px; }
+.ed-bar button { padding: 3px 10px; }
+.ed { min-height: 90px; border: 1px solid #8aa9bd; padding: 8px; background: #fff; }</style>
+</head>
+<body>
+<header class="fr-top">
+  <a class="fr-brand" href="/sites/h6-icerink/home">Frostgate Ice Rink</a>
+  <nav aria-label="Site">
+    <a href="/sites/h6-icerink/skating">Skating</a>
+    <a href="/sites/h6-icerink/sessions">Session times</a>
+    <a href="/sites/h6-icerink/lessons">Lessons</a>
+    <a href="/sites/h6-icerink/hockey-hub">Hockey</a>
+    <a href="/sites/h6-icerink/party">Parties</a>
+    <a href="/sites/h6-icerink/season-pass">Memberships</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Birthday parties on ice</h1>
+<p class="lede">90 minutes on the ice, then food in the party room.</p>
+<form id="f" novalidate>
+  <fieldset><legend>Package</legend>
+    <label><input type="radio" name="pkg" value="Bronze"> Bronze: skating and hot chocolate (&pound;12 a guest)</label><br>
+    <label><input type="radio" name="pkg" value="Silver"> Silver: plus party food (&pound;16 a guest)</label><br>
+    <label><input type="radio" name="pkg" value="Gold"> Gold: plus a coach-led games session (&pound;21 a guest)</label></fieldset>
+  <div class="field"><label for="pt-guests">Guests</label><select id="pt-guests"><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option></select></div>
+  <div class="field"><label for="pt-date">Date</label><select id="pt-date"><option>Saturday 9 January</option><option>Sunday 10 January</option><option>Saturday 16 January</option></select></div>
+  <div class="field"><label for="pt-email">Your email</label><input type="email" id="pt-email"></div>
+  <div class="field"><span class="label" id="pt-ed-label">About the birthday star (name, age, any allergies)</span>
+    <div class="ed-bar"><button type="button" class="secondary" data-cmd="bold"><b>B</b></button><button type="button" class="secondary" data-cmd="italic"><i>I</i></button><button type="button" class="secondary" data-cmd="insertUnorderedList">&bull; List</button></div>
+    <div id="pt-editor" class="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="pt-ed-label"></div>
+  </div>
+  <button type="submit">Book the party</button>
+</form>
+</main>
+<footer class="fr-foot">
+  <p><a id="cafe-link">Rinkside caf&eacute; menu</a> <a href="/sites/h6-icerink/skating">Skate hire</a> <a href="/sites/h6-icerink/home">Home</a></p>
+  <p>Frostgate Ice Rink is a fictional venue on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+document.getElementById('cafe-link').addEventListener('click', function () { location.href = '/sites/h6-icerink/cafe'; });
+
+(function () {
+  var ed = document.getElementById('pt-editor');
+  document.querySelectorAll('.ed-bar button').forEach(function (b) {
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function () { ed.focus(); document.execCommand(b.dataset.cmd); });
+  });
+  ed.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') { e.preventDefault(); document.execCommand(e.shiftKey ? 'outdent' : 'indent'); }
+  });
+})();
+Bench.wire(document.getElementById('f'), function () {
+  var p = document.querySelector('input[name=pkg]:checked');
+  var f = {package: p ? p.value : '', guests: Bench.val('pt-guests'), date: Bench.val('pt-date'), email: Bench.val('pt-email'), about: document.getElementById('pt-editor').innerText.trim()};
+  if (!f.package) return 'Choose a package.';
+  if (!/.+@.+/.test(f.email)) return 'Please enter your email.';
+  if (!f.about) return 'Tell us about the birthday star.';
+  return f;
+}, 'Party booked, see you on the ice');
+</script>
+</body>
+</html>

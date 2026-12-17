@@ -1,0 +1,21 @@
+id: modal-focus-trap-wrong-selector
+title: Order review with an edit-address dialog
+workflow: E-commerce checkout
+objective: Change the shipping street to 12 Elm Court and place the synthetic order.
+variants:
+- broken
+- fixed
+steps:
+- action: activate
+  target: Edit address
+- action: fill
+  target: Street address
+  value: 12 Elm Court
+- action: activate
+  target: Save address
+- action: activate
+  target: Place order
+completion:
+  server_state:
+    street: 12 Elm Court
+  text_present: Order placed

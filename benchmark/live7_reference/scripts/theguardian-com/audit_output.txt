@@ -1,0 +1,148 @@
+run at 2026-12-12T10:28:40Z
+chromium 145.0.7632.6
+
+=== site-search : MOUSE
+  [site-search/mouse] consent: mouse clicked 'Continue' -> banner visible=False
+  [site-search/mouse] menu opened; desktop search input visible=True
+  [site-search/mouse] mouse click at centre of submit arrow (1067,650) -> navigations=[]; button moved from x=1042 to x=1010 on mousedown (input blur), mouseup landed elsewhere, no submit
+  [site-search/mouse] second mouse click on the (now focused, moved) arrow at (1035,650) -> url=chrome-error://chromewebdata/
+  [site-search/mouse] aborted out-of-scope navigations during attempt: ['https://www.google.co.uk/search?q=climate&as_sitesearch=www.theguardian.com']
+=== site-search : KEYBOARD
+  [site-search/kbd] consent: keyboard Tab x7 to 'Continue' in consent iframe, Enter -> banner visible=False; focus now BODY
+  [site-search/kbd] Tab x20 to reach veggie burger 'Show more': focus LABEL#header-veggie-burger "Toggle main menu"  (path: ['A "Skip to main content" href=#maincontent', 'A "Skip to navigation" href=#navigation', 'A "Print subscriptions" href=https://support.theguardian.com/subscribe/weekly?REFPVID=mxk', '...', 'A "Culture" href=/culture', 'A "Lifestyle" href=/lifeandstyle', 'LABEL#header-veggie-burger "Toggle main menu"'])
+  [site-search/kbd] Enter on burger -> menu {'checked': True, 'menuH': 1, 'crosswordsVisible': True}, focus A "US news" href=/us-news
+  [site-search/kbd] Tab x61 to reach search input #gu-search-desktop: focus INPUT#gu-search-desktop "Search the Guardian"  (path: ['A "US politics" href=/us-news/us-politics', 'A "Midterms 2026" href=/us-news/us-midterm-elections-2026', 'A "World news" href=/world', '...', 'A "Corrections" href=/theguardian/series/corrections-and-clarifications', 'A "Tips" href=https://www.theguardian.com/tips', 'INPUT#gu-search-desktop "Search the Guardian"'])
+  [site-search/kbd] typed 'climate' + Enter -> url=chrome-error://chromewebdata/
+  [site-search/kbd] aborted out-of-scope navigations during attempt: ['https://www.google.co.uk/search?q=climate&as_sitesearch=www.theguardian.com']
+
+=== main-menu-open-close : MOUSE
+  [main-menu-open-close/mouse] consent: mouse clicked 'Continue' -> banner visible=False
+  [main-menu-open-close/mouse] before: {'checked': False, 'menuH': 1, 'crosswordsVisible': False}
+  [main-menu-open-close/mouse] after mouse click on 'Show more': {'checked': True, 'menuH': 1, 'crosswordsVisible': True}
+  [main-menu-open-close/mouse] after second click (Hide expanded menu): {'checked': False, 'menuH': 1, 'crosswordsVisible': False}
+=== main-menu-open-close : KEYBOARD
+  [main-menu-open-close/kbd] consent: keyboard Tab x7 to 'Continue' in consent iframe, Enter -> banner visible=False; focus now BODY
+  [main-menu-open-close/kbd] before: {'checked': False, 'menuH': 1, 'crosswordsVisible': False}
+  [main-menu-open-close/kbd] Tab x20 to reach veggie burger 'Show more': focus LABEL#header-veggie-burger "Toggle main menu"  (path: ['A "Skip to main content" href=#maincontent', 'A "Skip to navigation" href=#navigation', 'A "Print subscriptions" href=https://support.theguardian.com/subscribe/weekly?REFPVID=mxk', '...', 'A "Culture" href=/culture', 'A "Lifestyle" href=/lifeandstyle', 'LABEL#header-veggie-burger "Toggle main menu"'])
+  [main-menu-open-close/kbd] after Enter: {'checked': True, 'menuH': 1, 'crosswordsVisible': True}; focus A "US news" href=/us-news
+  [main-menu-open-close/kbd] after Escape: {'checked': False, 'menuH': 1, 'crosswordsVisible': False}; focus LABEL#header-veggie-burger "Toggle main menu"
+  [main-menu-open-close/kbd] after Space on burger: {'checked': True, 'menuH': 1, 'crosswordsVisible': True}; focus A "US news" href=/us-news
+  [main-menu-open-close/kbd] Shift+Tab x1 to reach burger (Shift+Tab back): focus LABEL#header-veggie-burger "Toggle main menu"  (path: ['LABEL#header-veggie-burger "Toggle main menu"'])
+  [main-menu-open-close/kbd] after Enter on burger again: {'checked': False, 'menuH': 1, 'crosswordsVisible': False}; focus LABEL#header-veggie-burger "Toggle main menu"
+
+=== main-menu-follow-link : MOUSE
+  [main-menu-follow-link/mouse] consent: mouse clicked 'Continue' -> banner visible=False
+  [main-menu-follow-link/mouse] clicked 'Crosswords' in expanded menu -> url=https://www.theguardian.com/crosswords title=Crosswords | Online and free | The Guardian
+=== main-menu-follow-link : KEYBOARD
+  [main-menu-follow-link/kbd] consent: keyboard Tab x7 to 'Continue' in consent iframe, Enter -> banner visible=False; focus now BODY
+  [main-menu-follow-link/kbd] Tab x20 to reach veggie burger: focus LABEL#header-veggie-burger "Toggle main menu"  (path: ['A "Skip to main content" href=#maincontent', 'A "Skip to navigation" href=#navigation', 'A "Print subscriptions" href=https://support.theguardian.com/subscribe/weekly?REFPVID=mxk', '...', 'A "Culture" href=/culture', 'A "Lifestyle" href=/lifeandstyle', 'LABEL#header-veggie-burger "Toggle main menu"'])
+  [main-menu-follow-link/kbd] Tab x57 to reach 'Crosswords' link in menu: focus A "Crosswords" href=/crosswords  (path: ['A "US politics" href=/us-news/us-politics', 'A "Midterms 2026" href=/us-news/us-midterm-elections-2026', 'A "World news" href=/world', '...', 'A "Inside the Guardian" href=https://www.theguardian.com/insidetheguardian', 'A "Guardian Weekly" href=https://www.theguardian.com/weekly?INTCMP=gdnwb_mawns_editor', 'A "Crosswords" href=/crosswords'])
+  [main-menu-follow-link/kbd] Enter -> url=https://www.theguardian.com/crosswords title=Crosswords | Online and free | The Guardian
+
+=== pillar-nav-link : MOUSE
+  [pillar-nav-link/mouse] consent: mouse clicked 'Continue' -> banner visible=False
+  [pillar-nav-link/mouse] clicked pillar 'Opinion' -> url=https://www.theguardian.com/us/commentisfree title=Comment, opinion and discussion from the Guardian US | The G
+=== pillar-nav-link : KEYBOARD
+  [pillar-nav-link/kbd] consent: keyboard Tab x7 to 'Continue' in consent iframe, Enter -> banner visible=False; focus now BODY
+  [pillar-nav-link/kbd] Tab x16 to reach pillar 'Opinion': focus A "Opinion" href=/commentisfree  (path: ['A "Skip to main content" href=#maincontent', 'A "Skip to navigation" href=#navigation', 'A "Print subscriptions" href=https://support.theguardian.com/subscribe/weekly?REFPVID=mxk', '...', 'A "The Guardian - Back to home The Guardian" href=/', 'A#navigation "News" href=/', 'A "Opinion" href=/commentisfree'])
+  [pillar-nav-link/kbd] Enter -> url=https://www.theguardian.com/us/commentisfree title=Comment, opinion and discussion from the Guardian US | The G
+
+=== subnav-link : MOUSE
+  [subnav-link/mouse] consent: mouse clicked 'Continue' -> banner visible=False
+  [subnav-link/mouse] subnav link: <a data-src-focus-disabled="true" href="https://www.theguardian.com/world" data-link-name="header : custom subnav : World" class="dcr-1u3c8uy">World</a>
+  [subnav-link/mouse] clicked subnav 'World' -> url=https://www.theguardian.com/world title=Latest news from around the world | The Guardian
+=== subnav-link : KEYBOARD
+  [subnav-link/kbd] consent: keyboard Tab x7 to 'Continue' in consent iframe, Enter -> banner visible=False; focus now BODY
+  [subnav-link/kbd] Tab x21 to reach subnav 'World': focus A "World" href=https://www.theguardian.com/world  (path: ['A "Skip to main content" href=#maincontent', 'A "Skip to navigation" href=#navigation', 'A "Print subscriptions" href=https://support.theguardian.com/subscribe/weekly?REFPVID=mxk', '...', 'A "Lifestyle" href=/lifeandstyle', 'LABEL#header-veggie-burger "Toggle main menu"', 'A "World" href=https://www.theguardian.com/world'])
+  [subnav-link/kbd] Enter -> url=https://www.theguardian.com/world title=Latest news from around the world | The Guardian
+
+=== edition-dropdown : MOUSE
+  [edition-dropdown/mouse] consent: mouse clicked 'Continue' -> banner visible=False
+  [edition-dropdown/mouse] before: {'expanded': 'false', 'ukLinkVisible': False}
+  [edition-dropdown/mouse] button html: <button aria-expanded="false" data-link-name="header : titlepiece : edition-picker: toggle" data-testid="dropdown-button" type="button" class="dcr-y0z16u">Edition</button>
+  [edition-dropdown/mouse] after click: {'expanded': 'true', 'ukLinkVisible': True}
+  [edition-dropdown/mouse] clicked 'UK edition' -> url=https://www.theguardian.com/uk?INTCMP=CE_UK title=Latest news, sport and opinion from the Guardian
+=== edition-dropdown : KEYBOARD
+  [edition-dropdown/kbd] consent: keyboard Tab x7 to 'Continue' in consent iframe, Enter -> banner visible=False; focus now BODY
+  [edition-dropdown/kbd] before: {'expanded': 'false', 'ukLinkVisible': False}
+  [edition-dropdown/kbd] Tab x13 to reach 'Edition' button: focus BUTTON "Edition"  (path: ['A "Skip to main content" href=#maincontent', 'A "Skip to navigation" href=#navigation', 'A "Print subscriptions" href=https://support.theguardian.com/subscribe/weekly?REFPVID=mxk', '...', 'A "The hardline challenger to Marine Le Pen" href=/world/2026/dec/12/david-lisnard-hardline-libertarian-challe', 'BUTTON "Move highlight stories backwards"', 'BUTTON "Edition"'])
+  [edition-dropdown/kbd] after Enter: {'expanded': 'true', 'ukLinkVisible': True}; focus BUTTON "Edition"
+  [edition-dropdown/kbd] after Escape: {'expanded': 'false', 'ukLinkVisible': False}; focus BUTTON "Edition"
+  [edition-dropdown/kbd] after Space: {'expanded': 'true', 'ukLinkVisible': True}; focus BUTTON "Edition"
+  [edition-dropdown/kbd] Tab x2 to reach 'UK edition' link: focus A "UK edition" href=/preference/edition/uk  (path: ['A "US edition" href=/preference/edition/us', 'A "UK edition" href=/preference/edition/uk'])
+  [edition-dropdown/kbd] Enter -> url=https://www.theguardian.com/uk?INTCMP=CE_UK title=Latest news, sport and opinion from the Guardian
+
+=== highlights-carousel-forward : MOUSE
+  [highlights-carousel-forward/mouse] consent: mouse clicked 'Continue' -> banner visible=False
+  [highlights-carousel-forward/mouse] before: {'scrollLeft': 0, 'backButton': False}
+  [highlights-carousel-forward/mouse] after click forwards: {'scrollLeft': 320, 'backButton': True}
+=== highlights-carousel-forward : KEYBOARD
+  [highlights-carousel-forward/kbd] consent: keyboard Tab x7 to 'Continue' in consent iframe, Enter -> banner visible=False; focus now BODY
+  [highlights-carousel-forward/kbd] before: {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd] Tab 1: focus A "Skip to main content" href=#maincontent | {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd] Tab 2: focus A "Skip to navigation" href=#navigation | {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd] Tab 3: focus IFRAME#google_ads_iframe_/59666047/theguardian.com/international/front/ng_0 | {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd] Tab 4: focus IFRAME#google_ads_iframe_/59666047/theguardian.com/international/front/ng_0 | {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd] Tab 5: focus A "Print subscriptions" href=https://support.theguardian.com/subscribe/week | {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd] Tab 6: focus A "Newsletters" href=/email-newsletters | {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd] Tab 7: focus A "Sign in" href=https://profile.theguardian.com/signin?INTCMP=DOTCOM_NEWHE | {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd] Tab 8: focus A "Will these new tactics win over meat-eaters?" href=/lifeandstyle/2026/de | {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd] Tab 9: focus A "How can we tell others we’re still grieving?" href=/commentisfree/2026/d | {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd] Tab 10: focus A "‘I apologised for being late six times’" href=/lifeandstyle/2026/dec/12/ | {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd] Tab 11: focus A "The indie trailblazers publishing the most ex" href=/books/2026/dec/12/w | {'scrollLeft': 640, 'max': 960, 'fwdButton': 'shown', 'backButton': 'shown'}
+  [highlights-carousel-forward/kbd] Tab 12: focus A "Our critic on JP Morgan’s plan to erect the b" href=/artanddesign/2026/d | {'scrollLeft': 640, 'max': 960, 'fwdButton': 'shown', 'backButton': 'shown'}
+  [highlights-carousel-forward/kbd] Tab 13: focus A "The hardline challenger to Marine Le Pen" href=/world/2026/dec/12/david- | {'scrollLeft': 960, 'max': 960, 'fwdButton': 'absent', 'backButton': 'shown'}
+  [highlights-carousel-forward/kbd] Tab 14: focus BUTTON "Move highlight stories backwards" | {'scrollLeft': 960, 'max': 960, 'fwdButton': 'absent', 'backButton': 'shown'}
+  [highlights-carousel-forward/kbd] Tab 15: focus BUTTON "Edition" | {'scrollLeft': 960, 'max': 960, 'fwdButton': 'absent', 'backButton': 'shown'}
+  [highlights-carousel-forward/kbd] forwards button reached by Tab: False
+  [highlights-carousel-forward/kbd] Shift+Tab 1: focus BUTTON "Move highlight stories backwards" | {'scrollLeft': 960, 'max': 960, 'fwdButton': 'absent', 'backButton': 'shown'}
+  [highlights-carousel-forward/kbd] Shift+Tab 2: focus A "The hardline challenger to Marine Le Pen" href=/world/2026/dec/12/david- | {'scrollLeft': 960, 'max': 960, 'fwdButton': 'absent', 'backButton': 'shown'}
+  [highlights-carousel-forward/kbd] Shift+Tab 3: focus A "Our critic on JP Morgan’s plan to erect the b" href=/artanddesign/2026/d | {'scrollLeft': 960, 'max': 960, 'fwdButton': 'absent', 'backButton': 'shown'}
+=== highlights-carousel-forward : KEYBOARD (route 2: arrow keys on a focused story link)
+  [highlights-carousel-forward/kbd2] consent: keyboard Tab x7 to 'Continue' in consent iframe, Enter -> banner visible=False; focus now BODY
+  [highlights-carousel-forward/kbd2] Tab x6 to reach first highlight story link: focus A "Will these new tactics win over meat-eaters?" href=/lifeandstyle/2026/dec/12/salmon-lice-steak-offsetting-savin  (path: ['A "Skip to main content" href=#maincontent', 'A "Skip to navigation" href=#navigation', 'A "Print subscriptions" href=https://support.theguardian.com/subscribe/weekly?REFPVID=mxk', 'A "Newsletters" href=/email-newsletters', 'A "Sign in" href=https://profile.theguardian.com/signin?INTCMP=DOTCOM_NEWHEAD', 'A "Will these new tactics win over meat-eaters?" href=/lifeandstyle/2026/dec/12/salmon-lice-steak-offsetting-savin'])
+  [highlights-carousel-forward/kbd2] at first highlight link: {'scrollLeft': 0, 'max': 960, 'fwdButton': 'shown', 'backButton': 'absent'}
+  [highlights-carousel-forward/kbd2] ArrowRight: {'scrollLeft': 320, 'max': 960, 'fwdButton': 'shown', 'backButton': 'shown'}; focus A "Will these new tactics win over meat-eaters?" href=/lifea
+  [highlights-carousel-forward/kbd2] ArrowRight: {'scrollLeft': 640, 'max': 960, 'fwdButton': 'shown', 'backButton': 'shown'}; focus A "Will these new tactics win over meat-eaters?" href=/lifea
+  [highlights-carousel-forward/kbd2] ArrowRight: {'scrollLeft': 960, 'max': 960, 'fwdButton': 'absent', 'backButton': 'shown'}; focus A "Will these new tactics win over meat-eaters?" href=/lifea
+
+=== slideshow-next : MOUSE
+  [slideshow-next/mouse] consent: mouse clicked 'Continue' -> banner visible=False
+  [slideshow-next/mouse] before: {'scrollLeft': 0, 'visibleSlides': [0], 'ariaHidden': 'false,true,true,true,true', 'prevDisabled': True, 'nextDisabled': False}
+  [slideshow-next/mouse] after click Next slide: {'scrollLeft': 620, 'visibleSlides': [1], 'ariaHidden': 'true,false,true,true,true', 'prevDisabled': False, 'nextDisabled': False}
+=== slideshow-next : KEYBOARD
+  [slideshow-next/kbd] consent: keyboard Tab x7 to 'Continue' in consent iframe, Enter -> banner visible=False; focus now BODY
+  [slideshow-next/kbd] before: {'scrollLeft': 0, 'visibleSlides': [0], 'ariaHidden': 'false,true,true,true,true', 'prevDisabled': True, 'nextDisabled': False}
+  [slideshow-next/kbd] Tab x80 to reach first slideshow 'Next slide' button: focus BUTTON "Next slide"  (path: ['A "Skip to main content" href=#maincontent', 'A "Skip to navigation" href=#navigation', 'IFRAME#google_ads_iframe_/59666047/theguardian.com/international/front/ng_0', '...', 'A "Joshua revels in moment of rock’n’roll glory " href=/sport/2026/dec/12/anthony-joshua-tyson-fury-boxing-fight-ro', 'A "Joshua revels in moment of rock’n’roll glory " href=/sport/2026/dec/12/anthony-joshua-tyson-fury-boxing-fight-ro', 'BUTTON "Next slide"'])
+  [slideshow-next/kbd] after Enter: {'scrollLeft': 620, 'visibleSlides': [1], 'ariaHidden': 'true,false,true,true,true', 'prevDisabled': False, 'nextDisabled': False}; focus BUTTON "Next slide"
+  [slideshow-next/kbd] after Space: {'scrollLeft': 1240, 'visibleSlides': [2], 'ariaHidden': 'true,true,false,true,true', 'prevDisabled': False, 'nextDisabled': False}; focus BUTTON "Next slide"
+
+=== close-edition-banner : MOUSE
+  [close-edition-banner/mouse] consent: mouse clicked 'Continue' -> banner visible=False
+  [close-edition-banner/mouse] before: {'closeButtonVisible': True, 'text': 'You are viewing the International homepage\xa0View the US homepage'}
+  [close-edition-banner/mouse] after click close: {'banner': 'absent'}; banner text present=0
+=== close-edition-banner : KEYBOARD
+  [close-edition-banner/kbd] consent: keyboard Tab x7 to 'Continue' in consent iframe, Enter -> banner visible=False; focus now BODY
+  [close-edition-banner/kbd] before: {'closeButtonVisible': True, 'text': 'You are viewing the International homepage\xa0View the US homepage'}
+  [close-edition-banner/kbd] Tab x36 to reach banner 'Close banner' button: focus BUTTON "Close banner"  (path: ['A "Skip to main content" href=#maincontent', 'A "Skip to navigation" href=#navigation', 'A "Print subscriptions" href=https://support.theguardian.com/subscribe/weekly?REFPVID=mxk', '...', 'A "Puzzles" href=https://www.theguardian.com/puzzles-and-games', 'A "View the US homepage" href=/us', 'BUTTON "Close banner"'])
+  [close-edition-banner/kbd] after Enter: {'banner': 'absent'}; banner text present=0; focus BODY
+
+safety log (aborted requests, deduplicated by method+host+path):
+    27 x ABORT POST sourcepoint.theguardian.com/wrapper/v2/pv-data
+    27 x ABORT POST contributions.guardianapis.com/header
+    27 x ABORT POST contributions.guardianapis.com/banner
+    19 x ABORT POST sourcepoint.theguardian.com/wrapper/v2/choice/usnat/11
+    19 x ABORT POST bcp.crwdcntrl.net/6/map
+    16 x ABORT POST performance-events.guardianapis.com/commercial-metrics
+    14 x ABORT POST plotbest.com/j1z3d7siv5eews6a8l5o2h58o
+     8 x ABORT POST feast-events.guardianapis.com/web-vitals
+     8 x ABORT POST collector-pxkceaxxxw.px-cloud.net/api/v2/collector
+     7 x ABORT POST collector-pxkceaxxxw.px-cloud.net/b/s
+     7 x ABORT POST collector-pxkceaxxxw.px-cdn.net/api/v2/collector
+     7 x ABORT POST collector-pxkceaxxxw.px-cdn.net/b/s
+     6 x ABORT POST collector-pxkceaxxxw.pxchk.net/api/v2/collector
+     6 x ABORT POST collector-pxkceaxxxw.pxchk.net/b/s
+     2 x ABORT out-of-scope navigation www.google.co.uk/search
+     1 x ABORT POST protected-by.clarium.io/log
+     1 x ABORT POST pagead2.googlesyndication.com/pcs/activeview
+     1 x ABORT POST pagead2.googlesyndication.com/pagead/ping

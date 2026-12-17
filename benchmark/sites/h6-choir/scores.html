@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music library | Wrenhollow Community Choir</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f6f1f8; }
+.site-header { background: #4a2559; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #ead7f2; }
+main { border-color: #dccbe4; }
+button, .btn { background: #6b3a80; border-color: #4a2559; border-radius: 4px; }
+.links-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.links-list li { border: 1px solid #dccbe4; padding: 10px 12px; background: #fcf9fd; }
+.links-list a { color: #4a2559; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #5b4c61; }
+.about { position: relative; color: #ead7f2; margin-left: auto; cursor: default; }
+.about-panel { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #b89cc5; padding: 6px 0; min-width: 180px; z-index: 40; }
+.about-panel a { display: block; padding: 6px 12px; color: #4a2559; }
+
+.vlistbox { position: relative; height: 280px; overflow-y: auto; border: 1px solid #8a8f96; background: #fff; }
+.vlistbox [role=option] { position: absolute; left: 0; right: 0; height: 32px; line-height: 32px; padding: 0 10px; cursor: pointer; white-space: nowrap; overflow: hidden; }
+.vlistbox [role=option]:hover { background: #f3eaf7; }
+.vlistbox [role=option].active { background: #6b3a80; color: #fff; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-choir/home">Wrenhollow Community Choir</a><nav aria-label="Main"><a href="/sites/h6-choir/concerts">Concerts</a><a href="/sites/h6-choir/sing">Sing with us</a><a href="/sites/h6-choir/members">Members</a><a href="/sites/h6-choir/support">Support</a></nav></header>
+<main>
+
+<h1>Music library</h1><p class="lede">Search the library, then check how many copies are on the shelf before Tuesday.</p>
+<div class="field"><label for="score-q" id="score-l">Search scores</label>
+<input type="text" id="score-q" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="score-list" autocomplete="off"></div>
+<p id="score-count" class="hint" aria-live="polite"></p>
+<div id="score-list" role="listbox" aria-labelledby="score-l" tabindex="-1" class="vlistbox"><div id="score-spacer"></div></div>
+<p>Chosen score: <strong id="score-chosen">none</strong></p>
+<p id="score-err" class="error" role="alert"></p>
+<button type="button" id="check">Check availability</button>
+<div id="score-out" role="status"></div>
+
+</main>
+<footer class="site-footer"><span>Wrenhollow Community Choir, rehearsing on Tuesdays (synthetic site).</span></footer>
+<script>
+
+const FORMS = ['Evening Canticle', 'Morning Anthem', 'Missa Brevis', 'Magnificat', 'Lullaby', 'Song of the Fields', 'Psalm Setting', 'Shepherds Carol', 'Harvest Hymn', 'Nocturne', 'Te Deum', 'Wassail'];
+const KEYS = ['in C', 'in D', 'in E flat', 'in F', 'in G', 'in A minor', 'in B flat', 'in D minor'];
+const COMPOSERS = ['A. Halloway', 'B. Penrose', 'C. Marrable', 'D. Thistlewood', 'E. Ashdown'];
+const ALL = [];
+FORMS.forEach((f) => KEYS.forEach((k) => COMPOSERS.forEach((c) => ALL.push(f + ' ' + k + ' (' + c + ')'))));
+const ROW = 32, VIEW = 280;
+const q = document.getElementById('score-q');
+const box = document.getElementById('score-list');
+const spacer = document.getElementById('score-spacer');
+let shown = ALL.slice(), active = -1, chosen = '';
+function render() {
+  spacer.style.height = (shown.length * ROW) + 'px';
+  box.querySelectorAll('[role=option]').forEach((r) => r.remove());
+  const first = Math.max(0, Math.floor(box.scrollTop / ROW) - 3);
+  const last = Math.min(shown.length, Math.ceil((box.scrollTop + VIEW) / ROW) + 3);
+  for (let i = first; i < last; i++) {
+    const r = document.createElement('div');
+    r.setAttribute('role', 'option'); r.id = 'score-opt-' + i; r.textContent = shown[i];
+    r.style.top = (i * ROW) + 'px'; r.setAttribute('aria-selected', String(i === active));
+    r.setAttribute('aria-setsize', shown.length); r.setAttribute('aria-posinset', i + 1);
+    if (i === active) r.classList.add('active');
+    r.addEventListener('mousedown', (e) => e.preventDefault());
+    r.addEventListener('click', () => { active = i; pick(); });
+    box.append(r);
+  }
+  if (active >= 0) q.setAttribute('aria-activedescendant', 'score-opt-' + active); else q.removeAttribute('aria-activedescendant');
+  document.getElementById('score-count').textContent = shown.length + ' scores';
+}
+function pick() { chosen = shown[active]; document.getElementById('score-chosen').textContent = chosen; render(); }
+function scrollToActive() {
+  const top = active * ROW;
+  if (top < box.scrollTop) box.scrollTop = top;
+  else if (top + ROW > box.scrollTop + VIEW) box.scrollTop = top + ROW - VIEW;
+  render();
+}
+box.addEventListener('scroll', render);
+q.addEventListener('input', () => {
+  const t = q.value.trim().toLowerCase();
+  shown = ALL.filter((s) => s.toLowerCase().includes(t)); active = -1; box.scrollTop = 0; render();
+});
+q.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, shown.length - 1); scrollToActive(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); scrollToActive(); }
+  else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); pick(); }
+});
+document.getElementById('check').addEventListener('click', async () => {
+  const err = document.getElementById('score-err');
+  if (!chosen) { err.textContent = 'Choose a score from the list first.'; return; }
+  err.textContent = '';
+  const copies = (chosen.length * 7) % 9;
+  try { await Bench.submit({ score: chosen, copies }); } catch (x) { err.textContent = 'The catalogue is unavailable.'; return; }
+  const out = document.getElementById('score-out');
+  out.className = 'status'; out.innerHTML = '<h2></h2><p></p>';
+  out.querySelector('h2').textContent = copies ? copies + ' copies on the shelf' : 'All copies are on loan';
+  out.querySelector('p').textContent = chosen;
+});
+render();
+
+</script>
+</body>
+</html>

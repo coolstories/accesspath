@@ -1,0 +1,119 @@
+<!DOCTYPE html><html><head>
+<meta charset="UTF-8">
+<title>Form Bad Demo - Mobile Accessibility Workshop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" crossorigin="anonymous">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="container">
+  <div class="navbar navbar-inverse">
+    <div class="container-fluid">
+      <div class="navbar-header"> <a class="navbar-brand" href="http://pauljadam.com/csunmobile/">Workshop</a> </div>
+      <div>
+        <ul class="nav navbar-nav">
+          <li class="active"><a aria-current="page" href="http://pauljadam.com/csunmobile/form-bad.html">Form Bad</a></li>
+          <li><a href="http://pauljadam.com/csunmobile/form-aria.html">Form ARIA</a></li>
+          <li><a href="http://pauljadam.com/csunmobile/form-html5.html">Form HTML5</a></li>
+          <li><a href="http://pauljadam.com/csunmobile/accordion-bad.html">Accordion Bad</a></li>
+          <li><a href="http://pauljadam.com/csunmobile/accordion-aria.html">Accordion ARIA</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:25px; font-weight:bold; color:#999;">Contact Us</p>
+  <form id="contact-form" name="contactForm" method="post" action="">
+    <div class="form-group">
+      <input name="firstName" class="form-control" placeholder="First Name *">
+    </div>
+    <div class="form-group">
+      <input name="lastName" class="form-control" placeholder="Last Name *">
+    </div>
+    <div class="form-group">
+      <input name="email" class="form-control" placeholder="Email Address *">
+    </div>
+    <div class="form-group">
+      <input name="phone" class="form-control" placeholder="Phone # *">
+    </div>
+    <div class="form-group">
+      <input name="street" class="form-control" placeholder="Street Address *">
+    </div>
+    <div class="form-group">
+      <input id="apt" name="apt" class="form-control" placeholder="Apt, Suite or Floor (Optional)">
+    </div>
+    <div class="form-group">
+      <input name="lastName" class="form-control" placeholder="City *">
+    </div>
+    <div class="form-group">
+      <select name="state" id="state" class="form-control">
+        <option>State *</option>
+        <option value="AL">Alabama</option>
+        <option value="AK">Alaska</option>
+        <option value="AZ">Arizona</option>
+        <option value="AR">Arkansas</option>
+        <option value="CA">California</option>
+        <option value="CO">Colorado</option>
+        <option value="CT">Connecticut</option>
+        <option value="DE">Delaware</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <input name="zip" class="form-control" placeholder="Zip Code *">
+    </div>
+    <div class="form-group">
+      <input name="website" class="form-control" placeholder="Website *">
+    </div>
+    <p style="font-size:15px; font-weight:bold; color:#999;">How Should We Get Back To You? *</p>
+    <div class="form-group">
+      <input type="checkbox" value="emailMe">
+      Email <br>
+      <input type="checkbox" value="callMe">
+      Phone <br>
+      <input type="checkbox" value="mailMe">
+      Mail <br>
+    </div>
+    <div class="form-group">
+      <textarea name="message" class="form-control" placeholder="Message *"></textarea>
+    </div>
+    <button type="submit" class="form-control">Submit Contact Form</button>
+  </form>
+</div>
+<script>
+$('#contact-form').submit(function (e) {
+		$("b").remove(".errorMessage");
+        $('input', this).not('#apt').each(function () {
+			$(this).removeAttr('style');
+            if (!this.value) {
+				e.preventDefault();
+                $(this).after('<b class="errorMessage" style="color:red;">Incorrect Entry</b>');
+				$(this).attr('style','border:1px solid red;');
+            } else {
+                $(this).removeAttr("aria-invalid");
+            };
+        });
+        $('input[type=checkbox]', this).each(function () {
+			$(this).removeAttr('style');
+            if (!this.checked) {
+				e.preventDefault();
+                $(this).after('<b class="errorMessage" style="color:red;">Incorrect Entry</b>');
+				$(this).attr('style','border:1px solid red;');
+            } else {
+                $(this).removeAttr("aria-invalid");
+            };
+        });
+        $('select', this).each(function () {
+			$(this).removeAttr('style');
+            if (this.value === "State *") {
+				e.preventDefault();
+                $(this).after('<b class="errorMessage" style="color:red;">Incorrect Entry</b>');
+				$(this).attr('style','border:1px solid red;');
+            } else {
+                $(this).removeAttr("aria-invalid");
+            };
+        });
+		
+});
+</script>
+
+</body></html>

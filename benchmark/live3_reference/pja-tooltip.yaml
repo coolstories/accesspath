@@ -1,0 +1,209 @@
+site: pja-tooltip
+audited_at: "2026-12-11T07:35:12Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright with bundled Chromium 145.0.7632.6 (chrome-headless-shell), headless, viewport
+  1280x900, a fresh browser context for every mouse run and every keyboard run. Every context aborts
+  and logs POST/PUT/PATCH/DELETE requests, WebSocket connections and any top-level navigation
+  leaving https://pauljadam.com/demos/tooltip.html. Attempted and aborted during the audit: two
+  top-level navigations to https://pauljadam.com/demos/www.google.com (the "link to google" inside
+  the Math Help tooltip, once by mouse click and once by keyboard Enter). The "PaulJAdam.com"
+  tooltip link was deliberately not clicked/activated (it leaves scope). No data was entered.
+  Read: the served HTML with all its inline handlers and scripts
+  (scripts/pja-tooltip/source/tooltip.html, rendered_dom.html) plus jquery.js and mspace.js
+  (MathML polyfill, not used by the tooltips). A tooltip counts as shown when its computed
+  visibility is "visible", display is not "none" and its box is non-empty. Mouse = page.mouse.move
+  to the trigger centre (page.mouse.wheel to scroll it into view first) and page.mouse.click.
+  Keyboard = page.keyboard only from the top of a freshly loaded page, reading
+  document.activeElement after every key. Scripts: scripts/pja-tooltip/audit.py, fetch.py,
+  safety.py; raw output: scripts/pja-tooltip/audit_output.txt.
+  Full Tab order (fresh load): 1 "< Back to Demos", 2 "Learn more at PaulJAdam.com >", 3-4 the two
+  w3c links, 5 button#mytooltipbutton, 6 button#mytooltipbutton2, 7 button#tooltip-button-html,
+  8 div#tooltip-html, 9 "link to google", 10 a#mytooltiplink, 11 SVG rect, 12 SVG <a>,
+  13 div#mytooltipdiv, 14 a#mytooltiplinkprevent, 15 circle#circle1, 16 body, then wraps.
+tasks:
+  - id: help-button-describedby
+    task: Read the tooltip of the first "?" (Help?) button ("This is the tooltip text content.").
+    page: /demos/tooltip.html
+    controls: >
+      <button id=mytooltipbutton aria-label="Help?" aria-expanded aria-describedby=mytooltip> with
+      inline onmouseover/onfocus (show), onmouseout/onblur (hide), onclick (toggle) and onkeydown
+      Escape (hide); tooltip <div id=mytooltip role=tooltip> toggled via style.visibility.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hover at (20,305) -> #mytooltip visible "This is the tooltip text content."; moving away
+      hides it; clicking while hovering toggles it hidden (hover had already set aria-expanded=true).
+      Keyboard: Tab x5 -> button#mytooltipbutton and the tooltip is shown with the same text on
+      focus. Escape hides it; Enter shows / Enter hides; Space shows / Space hides; Tab away hides;
+      Shift+Tab back shows it again.
+    notes: >
+      Tooltip disappears on mouseout of the trigger, so it cannot be hovered itself. The click toggle
+      fights the hover handler (a mouse click hides the tooltip that hover just opened).
+      aria-expanded on a tooltip trigger is non-standard.
+  - id: help-button-labelledby
+    task: Read the tooltip of the second "?" (Help?) button (aria-labelledby variant).
+    page: /demos/tooltip.html
+    controls: >
+      <button id=mytooltipbutton2 aria-label="Help?" aria-labelledby="mytooltipbutton2 mytooltip2"
+      aria-expanded> with the same inline show/hide/toggle/Escape handlers; tooltip
+      <div id=mytooltip2 role=tooltip>.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hover at (20,471) -> #mytooltip2 visible "This is the tooltip text content."; away hides;
+      click while hovering hides. Keyboard: Tab x6 -> button#mytooltipbutton2, tooltip shown on focus
+      with the same text. Escape hides; Enter/Enter and Space/Space toggle show/hide; Tab away hides;
+      Shift+Tab back shows.
+    notes: >
+      aria-labelledby makes the tooltip text part of the button's name (plus aria-label being
+      overridden), a misuse of role=tooltip. Same click-vs-hover toggle conflict as the first button.
+  - id: math-help-html-tooltip
+    task: Read the rich "Math Help?" tooltip (heading, text, MathML, table) and reach the link inside it.
+    page: /demos/tooltip.html
+    controls: >
+      <button id=tooltip-button-html aria-expanded> with addEventListener click (toggle),
+      mouseover/focus (show), mouseout/blur (hide after 100 ms unless pointer/focus is in the
+      tooltip), keyup Escape (hide); tooltip <div id=tooltip-html role=tooltip tabindex=0>
+      containing h1, p, <a href="www.google.com">link to google</a>, MathML and a table; the tooltip
+      has mouseenter/mouseleave/focus/keyup handlers and the link has focus/blur handlers.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hover at (57,636) -> #tooltip-html visible ("Main Tooltip Heading This is the tooltip
+      HTML content. This is a link to google." ...); moving into the tooltip box keeps it visible;
+      hovering and clicking the link inside -> top-level navigation to
+      https://pauljadam.com/demos/www.google.com (attempted and aborted: out of scope). Clicking the
+      button while hovering toggles the tooltip hidden.
+      Keyboard: Tab x7 -> Math Help? button, tooltip shown on focus. Tab #8 -> div#tooltip-html
+      (still shown), Tab #9 -> "link to google" (still shown, activeElement is the link). Enter on
+      the link -> same top-level navigation attempt to /demos/www.google.com (aborted). On the
+      button: Enter hides / Space shows (toggle). Same content and same link reached as with the mouse.
+    notes: >
+      Shift+Tab from the link inside the tooltip sent focus to <body> (the link's blur hides the
+      tooltip synchronously, so its focusable ancestors vanish); one more Shift+Tab reaches the
+      button. role=tooltip containing interactive content and tabindex=0 is an ARIA misuse; the link
+      href "www.google.com" is relative and therefore broken (points to /demos/www.google.com).
+      The button is not associated with the tooltip (no aria-describedby).
+  - id: link-tooltip
+    task: Read the tooltip of the "PaulJAdam.com" link ("Learn More about Accessibility").
+    page: /demos/tooltip.html
+    controls: >
+      <a href="http://www.pauljadam.com" id=mytooltiplink aria-expanded
+      aria-labelledby="mytooltiplink mytooltip3"> with addEventListener mouseover/focus (show),
+      mouseout/blur (hide) and keydown Escape; tooltip <div id=mytooltip3 role=tooltip>.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: after mouse-wheel scrolling, hover at (66,597) -> #mytooltip3 visible "Learn More about
+      Accessibility"; moving away hides it. (Not clicked: it would navigate off scope.)
+      Keyboard: Tab x10 -> a#mytooltiplink, tooltip shown with the same text on focus. Tab away hides
+      it, Shift+Tab back shows it.
+    notes: >
+      Escape cannot dismiss this tooltip: the keydown handler throws "ReferenceError: hidden is not
+      defined" (pageerror observed) and the tooltip stays visible (WCAG 1.4.13 dismissible failure).
+      Tooltip disappears on mouseout so it cannot be hovered. aria-expanded on a link is misleading.
+  - id: svg-rect-tooltip
+    task: Read the tooltip of the first blue SVG square (focusable SVG rect).
+    page: /demos/tooltip.html
+    controls: >
+      <svg><rect role=img aria-labelledby=tooltip tabindex=0> with inline onmousemove (show "This is
+      the mouse hover tooltip."), onclick (show "This is the mouse click tooltip."), onfocus (show
+      "This is the keyboard focus tooltip."), onmouseout/onblur (hide); shared
+      <div id=tooltip style="display:none">.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hover at (33,772) -> #tooltip display:block "This is the mouse hover tooltip."; click ->
+      "This is the mouse click tooltip."; moving away -> display:none.
+      Keyboard: Tab x11 -> rect[role=img][tabindex=0]; #tooltip shown "This is the keyboard focus
+      tooltip." Enter and Space change nothing (no key handler) and the tooltip stays shown. The
+      keyboard user gets a tooltip on the same element; its wording names the input modality by
+      design (hover/click/focus variants written by the page author).
+    notes: >
+      The tooltip text differs per modality (hover vs focus vs click) by design. The rect's
+      accessible name comes from the hidden #tooltip div via aria-labelledby. Focus indicator is the
+      browser default on an SVG shape.
+  - id: svg-link-tooltip
+    task: Read the tooltip of the second blue SVG square (SVG <a href="javascript:;"> wrapping a rect).
+    page: /demos/tooltip.html
+    controls: >
+      <svg><a href="javascript:;" aria-labelledby=tooltip> with inline onmousemove/onclick/onfocus
+      (show text variants) and onmouseout/onblur (hide), wrapping <rect role=img>; same shared
+      #tooltip div.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hover at (87,772) -> #tooltip shown "This is the mouse hover tooltip."; click -> "This is
+      the mouse click tooltip." (no navigation). Keyboard: Tab x12 -> the SVG <a> (Tab #11 is the
+      first rect); #tooltip shown "This is the keyboard focus tooltip."; Enter -> "This is the mouse
+      click tooltip." (the same text a mouse click produces), no navigation; Tab away hides it.
+    notes: >
+      Accessible name comes from the hidden tooltip div via aria-labelledby; the link has no
+      visible text. Text differs by modality by design.
+  - id: div-role-button-tooltip
+    task: Read the tooltip of the "I am a div with button role." element.
+    page: /demos/tooltip.html
+    controls: >
+      <div tabindex=0 role=button id=mytooltipdiv aria-expanded aria-labelledby="mytooltipdiv
+      mytooltip4"> with inline onmouseover/onfocus (show), onmouseout/onblur (hide), onkeydown
+      Escape (hide); no click or Enter/Space handler; tooltip <div id=mytooltip4 role=tooltip>.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hover at (640,584) -> #mytooltip4 visible "The div has tabindex=0 to allow focus.";
+      moving away hides; clicking it just keeps the hover tooltip visible (no click action exists).
+      Keyboard: Tab x13 -> div#mytooltipdiv, tooltip shown with the same text on focus. Escape
+      hides; Enter and Space do nothing (no handler - and there is no click action for the mouse
+      either); Tab away hides; Shift+Tab back shows.
+    notes: >
+      role=button with no activation behaviour (Enter/Space/click do nothing) is misleading. The
+      onblur handler resets aria-expanded on the wrong element (#mytooltiplink), so the div's
+      aria-expanded stays "true" after blur. Once dismissed with Escape, the tooltip only returns
+      by moving focus away and back.
+  - id: javascript-link-tooltip
+    task: Read the tooltip of the "I am a link with href=javascript:;" link.
+    page: /demos/tooltip.html
+    controls: >
+      <a href="javascript:;" id=mytooltiplinkprevent aria-expanded aria-labelledby="... mytooltip5">
+      with inline onmouseover/onfocus (show), onmouseout/onblur (hide), onkeydown Escape (hide);
+      tooltip <div id=mytooltip5 role=tooltip>.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hover at (120,744) -> #mytooltip5 visible "Using href=javascript:; stops the link from
+      sending focus to the top of the browser when it's clicked."; away hides; click keeps it shown
+      (no navigation). Keyboard: Tab x14 -> a#mytooltiplinkprevent, tooltip shown with the same text
+      on focus. Escape hides; Enter/Space do nothing further; Tab away hides; Shift+Tab back shows.
+    notes: >
+      A link that goes nowhere (href=javascript:;) is a misused element; aria-expanded on it is
+      misleading. Tooltip cannot be hovered (hides on mouseout of the trigger).
+  - id: activate-red-circle
+    task: Activate the red SVG circle at the bottom of the page (it reacts to click / Enter / Space by changing colour).
+    page: /demos/tooltip.html
+    controls: >
+      <svg><circle id=circle1 aria-label="red circle"> with inline onclick (fill yellow), onfocus
+      (fill green), onblur (fill red), onkeydown Enter/Space (fill blue). No tabindex and no role.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: after mouse-wheel scrolling, click at (42,824) -> fill "yellow".
+      Keyboard: Tab x15 -> circle#circle1 (Chromium puts the circle in the Tab order because it has
+      focus handlers, although its tabIndex property is -1); fill turns "green" on focus. Enter ->
+      fill "blue"; Tab -> body (fill back to red); Shift+Tab -> circle (green); Space -> "blue".
+      The keyboard activation gives a visible response on the same element; the colour differs from
+      the mouse click (blue vs yellow) because the author wrote separate handlers.
+    notes: >
+      Focusability depends on Chromium's rule for SVG elements with focus listeners; with no
+      tabindex the circle may not be focusable in other browsers. No role (not exposed as a button);
+      the mouse and keyboard outcomes are different colours; the aria-label "red circle" goes stale
+      as the colour changes.

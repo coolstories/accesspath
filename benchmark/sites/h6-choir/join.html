@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply to join | Wrenhollow Community Choir</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f6f1f8; }
+.site-header { background: #4a2559; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #ead7f2; }
+main { border-color: #dccbe4; }
+button, .btn { background: #6b3a80; border-color: #4a2559; border-radius: 4px; }
+.links-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.links-list li { border: 1px solid #dccbe4; padding: 10px 12px; background: #fcf9fd; }
+.links-list a { color: #4a2559; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #5b4c61; }
+.about { position: relative; color: #ead7f2; margin-left: auto; cursor: default; }
+.about-panel { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #b89cc5; padding: 6px 0; min-width: 180px; z-index: 40; }
+.about-panel a { display: block; padding: 6px 12px; color: #4a2559; }
+
+.vlist { list-style: none; padding: 4px 0; margin: 0; border: 1px solid #8a8f96; width: 240px; background: #fff; }
+.vlist li { padding: 6px 12px; cursor: pointer; }
+.vlist li.active { background: #6b3a80; color: #fff; }
+.timepick { display: flex; align-items: center; gap: 6px; }
+.spinwrap { display: flex; flex-direction: column; align-items: center; }
+.spin { border: 1px solid #8a8f96; padding: 6px 12px; min-width: 64px; text-align: center; background: #fff; }
+.sbtn { padding: 0 10px; font-size: 10px; background: #efe4f4; color: #4a2559; border-color: #cdb6d8; }
+.colon { font-weight: 700; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-choir/home">Wrenhollow Community Choir</a><nav aria-label="Main"><a href="/sites/h6-choir/concerts">Concerts</a><a href="/sites/h6-choir/sing">Sing with us</a><a href="/sites/h6-choir/members">Members</a><a href="/sites/h6-choir/support">Support</a></nav></header>
+<main>
+
+<h1>Apply to join</h1><p class="lede">No audition: a short voice placement helps us seat you in the right section.</p>
+<form id="f" novalidate>
+<div class="field"><label for="j-name">Name</label><input type="text" id="j-name"></div>
+<div class="field"><label for="j-email">Email</label><input type="email" id="j-email"></div>
+<div class="field"><span class="label" id="vp-l">Voice part</span>
+<ul role="listbox" id="voice-list" tabindex="0" aria-labelledby="vp-l" class="vlist"><li role="option" id="vp-soprano" aria-selected="false">Soprano</li><li role="option" id="vp-alto" aria-selected="false">Alto</li><li role="option" id="vp-tenor" aria-selected="false">Tenor</li><li role="option" id="vp-bass" aria-selected="false">Bass</li><li role="option" id="vp-not" aria-selected="false">Not sure yet</li></ul></div>
+<div class="field"><span class="label" id="at-l">Voice placement time (Tuesday 13 October)</span>
+<div class="timepick" role="group" aria-labelledby="at-l">
+<div class="spinwrap"><button type="button" tabindex="-1" class="sbtn" data-spin="at-hour" data-d="1" aria-label="Later hour">&#9650;</button>
+<span id="at-hour" class="spin" role="spinbutton" tabindex="0" aria-label="Hour" aria-valuemin="18" aria-valuemax="20" aria-valuenow="18" aria-valuetext="6 pm">6 pm</span>
+<button type="button" tabindex="-1" class="sbtn" data-spin="at-hour" data-d="-1" aria-label="Earlier hour">&#9660;</button></div>
+<span class="colon">:</span>
+<div class="spinwrap"><button type="button" tabindex="-1" class="sbtn" data-spin="at-min" data-d="1" aria-label="Later minutes">&#9650;</button>
+<span id="at-min" class="spin" role="spinbutton" tabindex="0" aria-label="Minutes" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0" aria-valuetext="00">00</span>
+<button type="button" tabindex="-1" class="sbtn" data-spin="at-min" data-d="-1" aria-label="Earlier minutes">&#9660;</button></div>
+</div></div>
+<fieldset><legend>Have you sung in a choir before?</legend>
+<label><input type="radio" name="exp" id="exp-yes" value="Yes"> Yes</label>
+<label><input type="radio" name="exp" id="exp-no" value="No"> No</label></fieldset>
+<button type="submit">Send my application</button>
+</form>
+
+</main>
+<footer class="site-footer"><span>Wrenhollow Community Choir, rehearsing on Tuesdays (synthetic site).</span></footer>
+<script>
+
+const lb = document.getElementById('voice-list');
+const opts = Array.from(lb.querySelectorAll('[role=option]'));
+let vi = -1;
+function sel(i) {
+  vi = Math.max(0, Math.min(opts.length - 1, i));
+  opts.forEach((o, j) => { o.setAttribute('aria-selected', String(j === vi)); o.classList.toggle('active', j === vi); });
+  lb.setAttribute('aria-activedescendant', opts[vi].id);
+}
+opts.forEach((o, i) => o.addEventListener('click', () => { sel(i); lb.focus(); }));
+lb.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); sel(vi + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); sel(vi < 0 ? 0 : vi - 1); }
+  else if (e.key === 'Home') { e.preventDefault(); sel(0); }
+  else if (e.key === 'End') { e.preventDefault(); sel(opts.length - 1); }
+  else if (e.key.length === 1 && /\S/.test(e.key)) {
+    const k = e.key.toLowerCase();
+    for (let n = 1; n <= opts.length; n++) { const j = (vi + n + opts.length) % opts.length; if (opts[j].textContent.toLowerCase().startsWith(k)) { sel(j); break; } }
+  }
+});
+const SPIN = {
+  'at-hour': { min: 18, max: 20, step: 1, text: (v) => (v - 12) + ' pm' },
+  'at-min': { min: 0, max: 45, step: 15, text: (v) => String(v).padStart(2, '0') },
+};
+function spin(id, d, abs) {
+  const el = document.getElementById(id); const s = SPIN[id];
+  let v = abs !== undefined ? abs : +el.getAttribute('aria-valuenow') + d * s.step;
+  v = Math.max(s.min, Math.min(s.max, v));
+  el.setAttribute('aria-valuenow', v); el.setAttribute('aria-valuetext', s.text(v)); el.textContent = s.text(v);
+}
+Object.keys(SPIN).forEach((id) => document.getElementById(id).addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowUp') { e.preventDefault(); spin(id, 1); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); spin(id, -1); }
+  else if (e.key === 'Home') { e.preventDefault(); spin(id, 0, SPIN[id].min); }
+  else if (e.key === 'End') { e.preventDefault(); spin(id, 0, SPIN[id].max); }
+}));
+document.querySelectorAll('.sbtn').forEach((b) => b.addEventListener('click', () => spin(b.dataset.spin, +b.dataset.d)));
+const form = document.getElementById('f');
+Bench.wire(form, () => {
+  if (!Bench.val('j-name') || !Bench.val('j-email').includes('@')) return 'Enter your name and email.';
+  if (vi < 0) return 'Choose your voice part.';
+  const exp = form.querySelector('input[name=exp]:checked');
+  if (!exp) return 'Tell us whether you have sung in a choir before.';
+  const h = document.getElementById('at-hour').getAttribute('aria-valuenow');
+  const m = String(document.getElementById('at-min').getAttribute('aria-valuenow')).padStart(2, '0');
+  return { name: Bench.val('j-name'), email: Bench.val('j-email'), voice_part: opts[vi].textContent, placement_time: h + ':' + m, experience: exp.value };
+}, 'Application sent');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review your stay | Bracken Hollow Holiday Park</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f5efe2; font-family: "Trebuchet MS", system-ui, sans-serif; }
+.c-top { background: #2f4a2a; padding: 10px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
+.c-brand { color: #fff; font-weight: 700; font-size: 19px; display: flex; gap: 8px; align-items: center; }
+.c-brand em { font-weight: 400; color: #d9a441; font-style: normal; }
+.c-top nav a { color: #f5efe2; text-decoration: none; margin-right: 6px; padding: 6px 10px; border-radius: 14px; }
+.c-top nav a:hover { background: #46663f; }
+main { border: 2px solid #d8ccb0; border-radius: 10px; }
+h1 { color: #2f4a2a; }
+main button { background: #c46d2b; border-color: #c46d2b; border-radius: 6px; }
+main button.secondary { background: #fff; color: #2f4a2a; border-color: #2f4a2a; }
+.c-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5b5440; }
+.c-foot a, .c-flink { color: #2f4a2a; margin-right: 14px; text-decoration: underline; cursor: pointer; }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cards3 a { display: block; padding: 14px; border: 1px solid #c9bb98; border-radius: 8px; color: #2f4a2a; text-decoration: none; background: #fffaf0; }
+.cards3 a:hover { border-color: #2f4a2a; }
+
+.stars { display: inline-flex; gap: 4px; }
+.stars [role=radio] { cursor: pointer; line-height: 0; border-radius: 4px; }
+.stars svg path { fill: #fff; stroke: #b07a1f; stroke-width: 1.4; }
+.stars .lit svg path { fill: #e3a72f; }
+
+</style>
+</head>
+<body>
+<header class="c-top">
+  <div class="c-brand"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M2 24 L17 3 L32 24 Z" fill="#d9a441"/><path d="M14 24 L17 15 L20 24 Z" fill="#2f4a2a"/></svg>Bracken Hollow <em>Holiday Park</em></div>
+  <nav aria-label="Primary"><a href="/sites/h5-campsite/home">Home</a><a href="/sites/h5-campsite/stay">Stay with us</a><a href="/sites/h5-campsite/availability">Check availability</a><a href="/sites/h5-campsite/activities">Activities</a><a href="/sites/h5-campsite/my-booking">My booking</a></nav>
+</header>
+<main id="main">
+<h1>How was your stay?</h1>
+<form id="f" novalidate>
+  <div class="field"><label for="vname">Name to show</label><input type="text" id="vname"></div>
+  <div class="field"><label for="varea">Where did you stay?</label><select id="varea"><option value="">Choose</option><option>Top meadow</option><option>By the trees</option><option>Lakeside</option><option>A lodge</option></select></div>
+  <div class="field"><span class="label" id="stars-l">Your rating</span><div role="radiogroup" aria-labelledby="stars-l" id="stars" class="stars"><span role="radio" id="star-1" aria-checked="false" tabindex="0" data-v="1" aria-label="1 star"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 l3 6.5 7 .8 -5.2 4.8 1.5 7 -6.3 -3.7 -6.3 3.7 1.5 -7 L2 9.3 l7 -.8 Z"/></svg></span><span role="radio" id="star-2" aria-checked="false" tabindex="-1" data-v="2" aria-label="2 stars"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 l3 6.5 7 .8 -5.2 4.8 1.5 7 -6.3 -3.7 -6.3 3.7 1.5 -7 L2 9.3 l7 -.8 Z"/></svg></span><span role="radio" id="star-3" aria-checked="false" tabindex="-1" data-v="3" aria-label="3 stars"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 l3 6.5 7 .8 -5.2 4.8 1.5 7 -6.3 -3.7 -6.3 3.7 1.5 -7 L2 9.3 l7 -.8 Z"/></svg></span><span role="radio" id="star-4" aria-checked="false" tabindex="-1" data-v="4" aria-label="4 stars"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 l3 6.5 7 .8 -5.2 4.8 1.5 7 -6.3 -3.7 -6.3 3.7 1.5 -7 L2 9.3 l7 -.8 Z"/></svg></span><span role="radio" id="star-5" aria-checked="false" tabindex="-1" data-v="5" aria-label="5 stars"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 l3 6.5 7 .8 -5.2 4.8 1.5 7 -6.3 -3.7 -6.3 3.7 1.5 -7 L2 9.3 l7 -.8 Z"/></svg></span></div><p id="stars-out" class="hint">Not rated yet.</p></div>
+  <div class="field"><label for="vcomment">Tell other campers about it</label><textarea id="vcomment"></textarea></div>
+  <button type="submit">Post my review</button>
+</form>
+</main>
+<footer class="c-foot"><a href="/sites/h5-campsite/enquire">Make an enquiry</a><a href="/sites/h5-campsite/park-rules">Park rules</a><span class="c-flink" data-go="/sites/h5-campsite/dog-areas">Dog-friendly areas</span>
+<p>Bracken Hollow is a fictional holiday park on a synthetic test site.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+document.querySelectorAll('.c-flink').forEach(function (s) { s.addEventListener('click', function () { location.href = s.dataset.go; }); });
+
+const box = document.getElementById('stars'); const st = Array.from(box.querySelectorAll('[role=radio]')); let rating = 0;
+function paint(n) { st.forEach(function (s, i) { s.classList.toggle('lit', i < n); }); }
+function rate(s) { st.forEach(function (x) { const on = x === s; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; }); rating = Number(s.dataset.v); paint(rating); s.focus(); document.getElementById('stars-out').textContent = rating + ' out of 5'; }
+box.addEventListener('click', function (e) { const s = e.target.closest('[role=radio]'); if (s) rate(s); });
+box.addEventListener('mouseover', function (e) { const s = e.target.closest('[role=radio]'); if (s) paint(Number(s.dataset.v)); });
+box.addEventListener('mouseleave', function () { paint(rating); });
+box.addEventListener('keydown', function (e) {
+  const i = st.indexOf(e.target); if (i < 0) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); rate(st[Math.min(i + 1, 4)]); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); rate(st[Math.max(i - 1, 0)]); }
+  else if (e.key === ' ') { e.preventDefault(); rate(st[i]); }
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('vname') || !Bench.val('varea')) return 'Please give a name and where you stayed.';
+  if (!rating) return 'Choose a star rating.';
+  return { name: Bench.val('vname'), area: Bench.val('varea'), rating: String(rating), comment: Bench.val('vcomment') };
+}, 'Thanks for your review');
+})();
+</script>
+</body>
+</html>

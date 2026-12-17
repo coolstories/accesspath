@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recreational league | Frostgate Ice Rink</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: linear-gradient(#e8f3fb, #f7fbfe); }
+.fr-top { background: #0f3d63; color: #fff; padding: 12px 26px; }
+.fr-brand { color: #fff; font: 800 22px system-ui, sans-serif; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; }
+.fr-top nav { margin-top: 6px; }
+.fr-top nav a { color: #bfe3ff; margin-right: 16px; text-decoration: none; font-weight: 600; }
+.fr-top nav a:hover { color: #fff; }
+main { border: 1px solid #c4dbea; border-radius: 4px; max-width: 800px; }
+h1 { color: #0f3d63; }
+button, .btn { background: #1b78b8; border-color: #1b78b8; border-radius: 4px; }
+button.secondary { background: #fff; color: #0f3d63; border-color: #1b78b8; }
+.fr-foot { max-width: 800px; margin: 0 auto 30px; font-size: 13px; color: #4b6476; }
+.fr-foot a { color: #0f3d63; margin-right: 14px; cursor: pointer; text-decoration: underline; }
+
+
+#hk-rink .zone rect { fill: rgba(27, 120, 184, .12); stroke: #1b78b8; cursor: pointer; }
+#hk-rink .zone:hover rect, #hk-rink .zone.on rect { fill: rgba(27, 120, 184, .45); }
+#hk-rink text { font: 600 13px system-ui; fill: #0f3d63; text-anchor: middle; pointer-events: none; }</style>
+</head>
+<body>
+<header class="fr-top">
+  <a class="fr-brand" href="/sites/h6-icerink/home">Frostgate Ice Rink</a>
+  <nav aria-label="Site">
+    <a href="/sites/h6-icerink/skating">Skating</a>
+    <a href="/sites/h6-icerink/sessions">Session times</a>
+    <a href="/sites/h6-icerink/lessons">Lessons</a>
+    <a href="/sites/h6-icerink/hockey-hub">Hockey</a>
+    <a href="/sites/h6-icerink/party">Parties</a>
+    <a href="/sites/h6-icerink/season-pass">Memberships</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Join the recreational league</h1>
+<p class="lede">Adult, non-contact, Monday nights. We place you in a team by level.</p>
+<form id="f" novalidate>
+  <p class="hint">Click where you like to play, or choose below.</p>
+  <svg viewBox="0 0 420 180" width="420" height="180" aria-hidden="true" id="hk-rink">
+    <rect x="2" y="2" width="416" height="176" rx="70" fill="#f4fbff" stroke="#0f3d63" stroke-width="3"/>
+    <line x1="210" y1="2" x2="210" y2="178" stroke="#c0392b" stroke-width="3"/>
+    <g class="zone" data-pos="Goalie"><rect x="18" y="60" width="56" height="60" rx="8"/><text x="46" y="95">Goal</text></g>
+    <g class="zone" data-pos="Defence"><rect x="84" y="20" width="90" height="140" rx="8"/><text x="129" y="95">Defence</text></g>
+    <g class="zone" data-pos="Forward"><rect x="226" y="20" width="170" height="140" rx="8"/><text x="311" y="95">Forward</text></g>
+  </svg>
+  <fieldset><legend>Position</legend>
+    <label><input type="radio" name="pos" value="Goalie"> Goalie</label>
+    <label><input type="radio" name="pos" value="Defence"> Defence</label>
+    <label><input type="radio" name="pos" value="Forward"> Forward</label></fieldset>
+  <div class="field"><label for="hk-level">Level</label><select id="hk-level"><option value="">Choose a level</option><option>Beginner</option><option>Intermediate</option><option>Experienced</option></select></div>
+  <div class="field"><label for="hk-name">Name</label><input type="text" id="hk-name"></div>
+  <div class="field"><label for="hk-email">Email</label><input type="email" id="hk-email"></div>
+  <button type="submit">Register for the league</button>
+</form>
+</main>
+<footer class="fr-foot">
+  <p><a id="cafe-link">Rinkside caf&eacute; menu</a> <a href="/sites/h6-icerink/skating">Skate hire</a> <a href="/sites/h6-icerink/home">Home</a></p>
+  <p>Frostgate Ice Rink is a fictional venue on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+document.getElementById('cafe-link').addEventListener('click', function () { location.href = '/sites/h6-icerink/cafe'; });
+
+document.querySelectorAll('#hk-rink .zone').forEach(function (z) {
+  z.addEventListener('click', function () {
+    document.querySelector('input[name=pos][value="' + z.dataset.pos + '"]').checked = true;
+    document.querySelectorAll('#hk-rink .zone').forEach(function (x) { x.classList.toggle('on', x === z); });
+  });
+});
+document.querySelectorAll('input[name=pos]').forEach(function (r) {
+  r.addEventListener('change', function () { document.querySelectorAll('#hk-rink .zone').forEach(function (x) { x.classList.toggle('on', x.dataset.pos === r.value); }); });
+});
+Bench.wire(document.getElementById('f'), function () {
+  var p = document.querySelector('input[name=pos]:checked');
+  var f = {position: p ? p.value : '', level: Bench.val('hk-level'), name: Bench.val('hk-name'), email: Bench.val('hk-email')};
+  if (!f.position) return 'Choose a position.';
+  if (!f.level) return 'Choose your level.';
+  if (!f.name || !/.+@.+/.test(f.email)) return 'Please enter your name and email.';
+  return f;
+}, "You're registered for the league");
+</script>
+</body>
+</html>

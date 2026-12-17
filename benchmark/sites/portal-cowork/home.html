@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member desk · Lanternworks Commons</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f0f8; }
+.site-header { background: #3b2a5a; }
+main { border-radius: 14px; border-color: #d9d0ea; box-shadow: 0 6px 20px rgba(59,42,90,.08); }
+button, .btn { background: #6a4fa3; border-color: #6a4fa3; border-radius: 999px; padding: 8px 20px; }
+input[type=text], input[type=email], select, textarea { border-radius: 8px; }
+.site-footer a { color: #6a4fa3; }
+.aside { margin-top: 18px; font-size: 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { display: block; border: 1px solid #d9d0ea; border-radius: 12px; padding: 14px 16px; text-decoration: none; color: #2b1f44; background: #fbfaff; }
+.tile:hover { border-color: #6a4fa3; }
+.tile strong { display: block; font-size: 16px; }
+.tile span { color: #5d5470; font-size: 13px; }
+.newhere { margin-top: 22px; color: #4a4258; }
+.tip { position: relative; display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #e6def5; color: #3b2a5a; text-align: center; line-height: 22px; cursor: help; }
+.tip-pop { position: absolute; left: 0; top: 100%; width: 240px; background: #fff; color: #2b1f44; border: 1px solid #6a4fa3; border-radius: 10px; padding: 10px 12px; text-align: left; line-height: 1.4; box-shadow: 0 6px 18px rgba(59,42,90,.2); z-index: 30; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Lanternworks Commons</span><nav><a href="/sites/portal-cowork/home">Home</a></nav></header>
+<main>
+<h1>Member desk</h1>
+<p class="lede">Bookings and services for Lanternworks members, all in one place.</p>
+<div class="grid2">
+  <a class="tile" href="/sites/portal-cowork/room"><strong>Meeting rooms</strong><span>Pick a room and a time slot</span></a>
+  <a class="tile" href="/sites/portal-cowork/room-request"><strong>Ask the front desk for a room</strong><span>We find a room and confirm by email</span></a>
+  <a class="tile" href="/sites/portal-cowork/desk"><strong>Hot desks</strong><span>Reserve a desk for a day</span></a>
+  <a class="tile" href="/sites/portal-cowork/locker"><strong>Lockers</strong><span>Monthly locker rental</span></a>
+  <a class="tile" href="/sites/portal-cowork/event"><strong>Event space</strong><span>Enquire about the ground-floor hall</span></a>
+  <a class="tile" href="/sites/portal-cowork/mail"><strong>Mail &amp; parcels</strong><span>Choose how we handle your post</span></a>
+</div>
+<p class="newhere">New to the building? <span class="tip" id="tour-tip">i<span class="tip-pop" hidden>Walk-throughs run every Friday at noon. <a href="/sites/portal-cowork/tour">Book a walk-through</a></span></span></p>
+</main>
+<footer class="site-footer">Lanternworks Commons member services (fictional). <a href="/sites/portal-cowork/home">Member desk</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const tip = document.getElementById('tour-tip');
+  const pop = tip.querySelector('.tip-pop');
+  tip.addEventListener('mouseenter', () => { pop.hidden = false; });
+  tip.addEventListener('mouseleave', () => { pop.hidden = true; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+{
+ "title": "Form Bad Demo - Mobile Accessibility Workshop",
+ "url": "https://pauljadam.com/csunmobile/form-bad.html",
+ "scripts": [
+  "https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js",
+  "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js",
+  "inline:1263"
+ ],
+ "elements": [
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Workshop",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Form Bad",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Form ARIA",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Form HTML5",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Accordion Bad",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Accordion ARIA",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "apt",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "SELECT",
+   "id": "state",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "State * Alabama Alaska Arizona Arkansas California Colorado ",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "emailMe",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "callMe",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "INPUT",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "mailMe",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "TEXTAREA",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "BUTTON",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Submit Contact Form",
+   "onclick": null,
+   "visible": true
+  }
+ ],
+ "aborted": [],
+ "navs": []
+}

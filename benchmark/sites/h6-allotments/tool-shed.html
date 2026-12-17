@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool shed | Furrowbank Allotment Society</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f0e6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #2f4a1d; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #e9f1df; }
+main { border: 1px solid #c8bfa4; border-radius: 6px; }
+h1 { color: #2f4a1d; font-weight: 600; }
+button, .btn { background: #4d6b2c; border-color: #4d6b2c; border-radius: 16px; }
+.sites-menu { position: relative; display: inline-block; color: #e9f1df; cursor: default; margin-left: 6px; }
+.sites-menu .sites-list { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #6b7f4a; padding: 6px 0; min-width: 210px; z-index: 40; }
+.sites-menu:hover .sites-list { display: block; }
+.site-header .sites-list a { display: block; color: #2f4a1d; padding: 6px 12px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.cards a { display: block; border: 1px solid #b6c29a; border-radius: 6px; padding: 12px; text-decoration: none; color: #2f4a1d; background: #fbfaf4; }
+.cards a span { display: block; color: #5b5f4b; font-size: 13px; }
+
+
+.vlist { height: 252px; overflow-y: auto; border: 1px solid #8a8f96; max-width: 420px; background: #fff; }
+.vinner { position: relative; }
+.vrow { position: absolute; left: 0; right: 0; height: 36px; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; border-bottom: 1px solid #eee9da; cursor: pointer; }
+.vrow:hover { background: #f1f4ea; } .vrow.on { background: #4d6b2c; color: #fff; }
+.vrow.out { color: #9a9a8c; cursor: not-allowed; } .vstate { font-size: 12px; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-allotments/home">Furrowbank Allotment Society</a><nav aria-label="Main"><a href="/sites/h6-allotments/apply">Apply for a plot</a> <a href="/sites/h6-allotments/members">Members' area</a> <a href="/sites/h6-allotments/shop-order">Society shop</a><span class="sites-menu">Our sites &#9662;<span class="sites-list"><a href="/sites/h6-allotments/site-map">Site maps and gate codes</a></span></span></nav></header>
+<main id="main">
+
+<h1>Reserve a shared tool</h1>
+<p class="lede">Tools are lent for a weekend, collected Friday evening and returned by Monday 09:00.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="tname">Member name</label><input id="tname" type="text"></div>
+  <div class="field"><span class="label">Tool (43 in the shed)</span>
+    <div class="vlist" id="vlist"><div class="vinner" id="vinner"></div></div>
+    <p class="hint" id="tout">No tool chosen.</p></div>
+  <div class="field"><label for="tweekend">Weekend</label><select id="tweekend"><option value="">Choose</option><option>22 to 24 May</option><option>29 to 31 May</option><option>5 to 7 June</option></select></div>
+  <button type="submit" id="tsubmit">Reserve for the weekend</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-allotments/waitlist-check">Waiting list position</a> <a href="/sites/h6-allotments/members">Members' area</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+const tools = [{"name": "Wheelbarrow #1", "out": false}, {"name": "Wheelbarrow #2", "out": false}, {"name": "Wheelbarrow #3", "out": false}, {"name": "Wheelbarrow #4", "out": false}, {"name": "Wheelbarrow #5", "out": false}, {"name": "Wheelbarrow #6", "out": false}, {"name": "Wheelbarrow #7", "out": false}, {"name": "Wheelbarrow #8", "out": false}, {"name": "Rotavator #1", "out": false}, {"name": "Rotavator #2", "out": true}, {"name": "Rotavator #3", "out": false}, {"name": "Strimmer #1", "out": false}, {"name": "Strimmer #2", "out": false}, {"name": "Strimmer #3", "out": true}, {"name": "Strimmer #4", "out": false}, {"name": "Hedge trimmer", "out": false}, {"name": "Leaf blower", "out": false}, {"name": "Edging shears", "out": false}, {"name": "Long-handled loppers", "out": false}, {"name": "Post-hole digger", "out": false}, {"name": "Fence-post driver", "out": false}, {"name": "Sack truck", "out": false}, {"name": "Pressure sprayer", "out": false}, {"name": "Watering can set #1", "out": false}, {"name": "Watering can set #2", "out": false}, {"name": "Watering can set #3", "out": false}, {"name": "Watering can set #4", "out": false}, {"name": "Watering can set #5", "out": false}, {"name": "Watering can set #6", "out": false}, {"name": "Pruning saw", "out": false}, {"name": "Bulb planter", "out": false}, {"name": "Soil sieve", "out": false}, {"name": "Lawn aerator", "out": false}, {"name": "Hand cultivator", "out": false}, {"name": "Fruit picker", "out": false}, {"name": "Ladder (3 m)", "out": false}, {"name": "Ladder (5 m)", "out": true}, {"name": "Shredder #1", "out": true}, {"name": "Shredder #2", "out": false}, {"name": "Log splitter", "out": false}, {"name": "Chipper", "out": false}, {"name": "Moisture meter", "out": false}, {"name": "Brush cutter", "out": false}];
+const box = document.getElementById('vlist'), inner = document.getElementById('vinner'), H = 36; let chosen = '';
+inner.style.height = (tools.length * H) + 'px';
+function render() {
+  const top = box.scrollTop, first = Math.max(0, Math.floor(top / H) - 2), last = Math.min(tools.length, Math.ceil((top + box.clientHeight) / H) + 2);
+  inner.textContent = '';
+  for (let i = first; i < last; i++) {
+    const t = tools[i], d = document.createElement('div');
+    d.className = 'vrow' + (t.out ? ' out' : '') + (t.name === chosen ? ' on' : '');
+    d.style.top = (i * H) + 'px'; d.dataset.tool = t.name;
+    d.innerHTML = '<span class="vname"></span><span class="vstate"></span>';
+    d.querySelector('.vname').textContent = t.name; d.querySelector('.vstate').textContent = t.out ? 'On loan' : 'Available';
+    inner.appendChild(d);
+  }
+}
+box.addEventListener('scroll', render);
+inner.addEventListener('click', e => {
+  const r = e.target.closest('.vrow'); if (!r || r.classList.contains('out')) return;
+  chosen = r.dataset.tool; document.getElementById('tout').textContent = 'Reserving: ' + chosen; render();
+});
+render();
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('tname')) return 'Enter your name.';
+  if (!chosen) return 'Choose a tool.';
+  if (!Bench.val('tweekend')) return 'Choose a weekend.';
+  return { member: Bench.val('tname'), tool: chosen, weekend: Bench.val('tweekend') };
+}, 'Tool reserved');
+
+</script>
+</body>
+</html>

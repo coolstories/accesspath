@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a replacement bin - Wendlemere Town Council</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #ffffff; font-family: Arial, Helvetica, sans-serif; }
+.cn-skip { position: absolute; left: -9999px; top: 0; background: #ffd23f; color: #000; padding: 8px 12px; z-index: 99; }
+.cn-skip:focus { left: 8px; }
+.cn-top { background: #1b2a4a; border-bottom: 8px solid #ffd23f; }
+.cn-inner { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+.cn-brand { color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; line-height: 1.1; font-size: 17px; }
+.cn-top nav a { color: #fff; font-weight: 700; margin-left: 24px; }
+main { max-width: 960px; border: 0; padding: 20px; }
+h1 { font-size: 32px; }
+button, .btn { background: #00703c; border: 0; border-bottom: 3px solid #002d18; border-radius: 0; font-weight: 700; }
+button.secondary { background: #f3f2f1; color: #0b0c0c; border-bottom-color: #929191; }
+:focus-visible { outline: 3px solid #ffd23f; outline-offset: 0; box-shadow: 0 0 0 6px #0b0c0c; }
+input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea { border: 2px solid #0b0c0c; border-radius: 0; }
+.cn-foot { max-width: 960px; border-top: 1px solid #b1b4b6; padding-top: 12px; }
+.cn-foot a { color: #1d70b8; }
+
+.br-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+.br-card { border: 2px solid #b1b4b6; padding: 10px; text-align: center; cursor: pointer; }
+.br-card span { display: block; font-weight: 700; margin-top: 4px; }
+.br-card:hover { border-color: #1d70b8; }
+.br-card.br-on { border: 4px solid #1d70b8; background: #e8f1f8; padding: 8px; }
+</style>
+</head>
+<body>
+<a class="cn-skip" href="#main">Skip to main content</a>
+<header class="cn-top"><div class="cn-inner">
+  <a class="cn-brand" href="/sites/h4-council/home"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M2 2h26v16c0 8-6 12-13 14C8 30 2 26 2 18z" fill="#ffd23f"/><path d="M8 10h14M8 16h14M15 6v20" stroke="#1b2a4a" stroke-width="2.5"/></svg><span>Wendlemere<br><b>Town Council</b></span></a>
+  <nav aria-label="Main"><a href="/sites/h4-council/services">Services</a><a href="/sites/h4-council/report">Report it</a><a href="/sites/h4-council/your-council">Your council</a></nav>
+</div></header>
+<main id="main">
+<h1>Order a replacement bin</h1>
+<p class="lede">Replacement bins are free if yours was damaged during collection. Otherwise there is a &pound;25 charge.</p>
+<form id="br-form" novalidate>
+  <p class="label">Which bin do you need?</p>
+  <div class="br-cards">
+    <div class="br-card" tabindex="0" data-bin="Grey general waste bin"><svg viewBox="0 0 40 50" width="40" height="50" aria-hidden="true"><rect x="5" y="8" width="30" height="40" fill="#6b6b6b"/><rect x="3" y="4" width="34" height="6" fill="#4b4b4b"/></svg><span>Grey general waste</span></div>
+    <div class="br-card" tabindex="0" data-bin="Blue recycling bin"><svg viewBox="0 0 40 50" width="40" height="50" aria-hidden="true"><rect x="5" y="8" width="30" height="40" fill="#1d70b8"/><rect x="3" y="4" width="34" height="6" fill="#144e81"/></svg><span>Blue recycling</span></div>
+    <div class="br-card" tabindex="0" data-bin="Green garden waste bin"><svg viewBox="0 0 40 50" width="40" height="50" aria-hidden="true"><rect x="5" y="8" width="30" height="40" fill="#00703c"/><rect x="3" y="4" width="34" height="6" fill="#004e2a"/></svg><span>Green garden waste</span></div>
+    <div class="br-card" tabindex="0" data-bin="Food waste caddy"><svg viewBox="0 0 40 50" width="40" height="50" aria-hidden="true"><rect x="8" y="20" width="24" height="26" fill="#8a5a2b"/><rect x="6" y="16" width="28" height="6" fill="#6a421d"/></svg><span>Food waste caddy</span></div>
+  </div>
+  <input type="hidden" id="br-bin">
+  <div class="field"><label for="br-reason">Why do you need a new one?</label>
+    <select id="br-reason"><option value="">Choose a reason</option><option>Damaged during collection</option><option>Lost or stolen</option><option>Moved into a new-build home</option></select></div>
+  <div class="field"><label for="br-address">First line of your address</label><input type="text" id="br-address"></div>
+  <div class="field"><label for="br-email">Email</label><input type="email" id="br-email"></div>
+  <button type="submit">Order a replacement</button>
+</form>
+</main>
+<footer class="site-footer cn-foot"><p>Wendlemere Town Council. A fictional council on a synthetic test site.</p>
+<a href="/sites/h4-council/services">All services</a><a href="/sites/h4-council/report">Report a problem</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('br-form');
+  form.querySelectorAll('.br-card').forEach((c) => c.addEventListener('click', () => {
+    form.querySelectorAll('.br-card').forEach((x) => x.classList.toggle('br-on', x === c));
+    document.getElementById('br-bin').value = c.dataset.bin;
+  }));
+  Bench.wire(form, () => {
+    if (!Bench.val('br-bin')) return 'Choose which bin you need.';
+    if (!Bench.val('br-reason')) return 'Tell us why you need a new bin.';
+    if (!Bench.val('br-address')) return 'Enter the first line of your address.';
+    if (!/^[^@\s]+@[^@\s]+$/.test(Bench.val('br-email'))) return 'Enter an email address.';
+    return { bin: Bench.val('br-bin'), reason: Bench.val('br-reason'), address: Bench.val('br-address'), email: Bench.val('br-email') };
+  }, 'Replacement bin ordered');
+})();
+</script>
+</body>
+</html>

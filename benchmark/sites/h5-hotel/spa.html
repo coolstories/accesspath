@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spa treatments | Saltmarsh & Linden Hotels</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f4f1ea; font-family: "Helvetica Neue", Arial, sans-serif; }
+.h-top { background: #0f3b3a; padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+.h-brand { color: #f4f1ea; font-family: Georgia, serif; font-size: 21px; letter-spacing: .04em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.h-top nav a { color: #e9dfc8; text-decoration: none; margin-left: 20px; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
+.h-top nav a:hover { color: #fff; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1 { font-family: Georgia, serif; font-weight: 400; font-size: 28px; color: #0f3b3a; }
+h2 { font-family: Georgia, serif; font-weight: 400; color: #0f3b3a; }
+main button, main .btn { background: #b08d57; border-color: #b08d57; color: #fff; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; padding: 10px 18px; border-radius: 0; }
+main button.secondary { background: #fff; color: #0f3b3a; border-color: #0f3b3a; }
+main button[disabled] { opacity: .45; cursor: not-allowed; }
+.h-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5d5a52; display: flex; gap: 16px; }
+.h-foot a { color: #0f3b3a; }
+.links { list-style: none; padding: 0; }
+.links li { margin: 8px 0; }
+.links a { color: #0f3b3a; font-size: 16px; }
+
+.spa-car { display: flex; align-items: center; gap: 10px; }
+.arr { font-size: 34px; color: #0f3b3a; cursor: pointer; padding: 0 10px; user-select: none; }
+.arr:hover { color: #b08d57; }
+.spa-slides { flex: 1; }
+.sl { display: none; background: #eef4f2; padding: 16px 20px; min-height: 130px; }
+.sl.current { display: block; }
+.sl h3 { font-family: Georgia, serif; font-weight: 400; margin-top: 0; }
+#spicked { font-weight: 700; }
+
+</style>
+</head>
+<body>
+<header class="h-top">
+  <a class="h-brand" href="/sites/h5-hotel/home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#c9a96e" stroke-width="2"/><path d="M6 15 q7 -9 14 0" stroke="#c9a96e" stroke-width="2" fill="none"/></svg>Saltmarsh &amp; Linden</a>
+  <nav aria-label="Site"><a href="/sites/h5-hotel/hotels">Our hotels</a><a href="/sites/h5-hotel/book">Book a room</a><a href="/sites/h5-hotel/your-stay">Your stay</a><a href="/sites/h5-hotel/vouchers">Gift vouchers</a></nav>
+</header>
+<main id="main">
+<h1>Book a spa treatment</h1>
+<p class="lede">At Orchard Lodge, for hotel guests and day visitors.</p>
+<form id="f" novalidate>
+  <div class="spa-car"><div class="arr prev">&#8249;</div><div class="spa-slides"><div class="sl current" data-tr="Seaweed body wrap"><h3>Seaweed body wrap</h3><p>60 minutes, 85</p><button type="button" class="choose">Select treatment</button></div>
+<div class="sl" data-tr="Hot stone massage"><h3>Hot stone massage</h3><p>75 minutes, 95</p><button type="button" class="choose">Select treatment</button></div>
+<div class="sl" data-tr="Orchard facial"><h3>Orchard facial</h3><p>50 minutes, 70</p><button type="button" class="choose">Select treatment</button></div>
+<div class="sl" data-tr="Sleep ritual"><h3>Sleep ritual</h3><p>90 minutes, 110</p><button type="button" class="choose">Select treatment</button></div></div><div class="arr next">&#8250;</div></div>
+  <p id="spicked">No treatment selected.</p>
+  <div class="row"><div class="field"><label for="sdate">Date</label><input type="date" id="sdate"></div>
+  <div class="field"><label for="stime">Time</label><select id="stime"><option value="">Choose a time</option><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option></select></div></div>
+  <div class="field"><label for="sname">Name</label><input type="text" id="sname"></div>
+  <div class="field"><label for="semail">Email</label><input type="email" id="semail"></div>
+  <button type="submit">Request treatment</button>
+</form>
+</main>
+<footer class="h-foot"><a href="/sites/h5-hotel/enquiry">Book by request</a><a href="/sites/h5-hotel/policies">House policies</a><span>Saltmarsh &amp; Linden Hotels is fictional. Synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+const sl = Array.from(document.querySelectorAll('.sl')); let cur = 0; let treat = '';
+function go(n) { cur = (n + sl.length) % sl.length; sl.forEach(function (s, i) { s.classList.toggle('current', i === cur); }); }
+document.querySelector('.arr.prev').addEventListener('click', function () { go(cur - 1); });
+document.querySelector('.arr.next').addEventListener('click', function () { go(cur + 1); });
+sl.forEach(function (s) { s.querySelector('.choose').addEventListener('click', function () { treat = s.dataset.tr; document.getElementById('spicked').textContent = 'Selected: ' + treat; }); });
+Bench.wire(document.getElementById('f'), function () {
+  if (!treat) return 'Select a treatment.';
+  if (!Bench.val('sdate') || !Bench.val('stime')) return 'Choose a date and time.';
+  if (!Bench.val('sname') || !Bench.val('semail')) return 'Please give your name and email.';
+  return { treatment: treat, date: Bench.val('sdate'), time: Bench.val('stime'), name: Bench.val('sname'), email: Bench.val('semail') };
+}, 'Treatment requested');
+})();
+</script>
+</body>
+</html>

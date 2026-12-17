@@ -1,0 +1,65 @@
+audit run at 2026-12-11T07:31:34.629714+00:00
+Browser: Chromium 145.0.7632.6 headless, viewport 1280x900
+
+======================================================================
+Geometry and tab order
+======================================================================
+    initial {'inputs': ['#0(min)=1', '#1(max)=9', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=1', 'span#1(max-value)=9', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    input #0 rect: {'x': 86.425, 'y': 184.796875, 'left': 67.125, 'width': 129, 'top': 171.46875, 'height': 26.65625}
+    input #1 rect: {'x': 176.825, 'y': 184.796875, 'left': 67.125, 'width': 129, 'top': 171.46875, 'height': 26.65625}
+    input #2 rect: {'x': 78.8578125, 'y': 247.046875, 'left': 67.125, 'width': 53.328125, 'top': 233.71875, 'height': 26.65625}
+    input #3 rect: {'x': 162.0484375, 'y': 247.046875, 'left': 120.453125, 'width': 53.328125, 'top': 233.71875, 'height': 26.65625}
+    duplicate ids: ['min:2', 'max:2', 'min-value:2', 'max-value:2']
+    labels: ['2 label(s): Min|Min', '2 label(s): Max|Max', '0 label(s): ', '0 label(s): ']
+    Tab #1: a "< Back to Demos" range-index=-1
+    Tab #2: a "Learn more at PaulJAdam.com >" range-index=-1
+    Tab #3: input#min "1" range-index=0
+    Tab #4: input#max "9" range-index=1
+    Tab #5: input#min "1" range-index=2
+    Tab #6: input#max "9" range-index=3
+    Tab #7: a "http://w3c.github.io/aria-practices/#slider" range-index=-1
+    Tab #8: body "< Back to Demos | Learn more at PaulJAdam.com > Mu" range-index=-1
+
+======================================================================
+TASK set-number-range (fieldset 1): MOUSE
+======================================================================
+    drag Min thumb 1 -> 3: thumb of input #0 at (86,185); elementFromPoint there = INPUT#min idx=0
+    mouse drag to x=109 (value 3) -> {'inputs': ['#0(min)=3', '#1(max)=9', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=9', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    drag Max thumb 9 -> 6: thumb of input #1 at (177,185); elementFromPoint there = INPUT#max idx=1
+    mouse drag to x=143 (value 6) -> {'inputs': ['#0(min)=3', '#1(max)=6', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=6', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    elementFromPoint on bare track: DIV# idx=-1
+    mouse click on bare track at 85% -> {'inputs': ['#0(min)=3', '#1(max)=6', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=6', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+
+======================================================================
+TASK set-number-range (fieldset 1): KEYBOARD
+======================================================================
+    after Tab x3: input#min "1"
+    key ArrowRight x2 -> active=input#min "3" {'inputs': ['#0(min)=3', '#1(max)=9', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=9', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    key ArrowUp x1 -> active=input#min "4" {'inputs': ['#0(min)=4', '#1(max)=9', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=4', 'span#1(max-value)=9', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    key ArrowLeft x1 -> active=input#min "3" {'inputs': ['#0(min)=3', '#1(max)=9', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=9', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    key Tab x1 -> active=input#max "9" {'inputs': ['#0(min)=3', '#1(max)=9', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=9', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    key ArrowLeft x3 -> active=input#max "6" {'inputs': ['#0(min)=3', '#1(max)=6', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=6', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    key ArrowDown x1 -> active=input#max "5" {'inputs': ['#0(min)=3', '#1(max)=5', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=5', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    key End x1 -> active=input#max "10" {'inputs': ['#0(min)=3', '#1(max)=10', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=10', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    key Home x1 -> active=input#max "0" {'inputs': ['#0(min)=3', '#1(max)=0', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=0', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    key PageUp x1 -> active=input#max "1" {'inputs': ['#0(min)=3', '#1(max)=1', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=1', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    key PageDown x1 -> active=input#max "0" {'inputs': ['#0(min)=3', '#1(max)=0', '#2(min)=1', '#3(max)=9'], 'outputs': ['span#0(min-value)=3', 'span#1(max-value)=0', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+
+======================================================================
+TASK set-number-range-margin-left (fieldset 2): MOUSE
+======================================================================
+    drag second-fieldset Min thumb 1 -> 4: thumb of input #2 at (79,247); elementFromPoint there = INPUT#min idx=2
+    mouse drag to x=90 (value 4) -> {'inputs': ['#0(min)=1', '#1(max)=9', '#2(min)=4', '#3(max)=9'], 'outputs': ['span#0(min-value)=4', 'span#1(max-value)=9', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    drag second-fieldset Max thumb 9 -> 7: thumb of input #3 at (162,247); elementFromPoint there = INPUT#max idx=3
+    mouse drag to x=155 (value 7) -> {'inputs': ['#0(min)=1', '#1(max)=9', '#2(min)=4', '#3(max)=7'], 'outputs': ['span#0(min-value)=4', 'span#1(max-value)=7', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+
+======================================================================
+TASK set-number-range-margin-left (fieldset 2): KEYBOARD
+======================================================================
+    after Tab x5: input#min "1" range-index= 2
+    key ArrowRight x3 -> active=input#min "4" {'inputs': ['#0(min)=1', '#1(max)=9', '#2(min)=4', '#3(max)=9'], 'outputs': ['span#0(min-value)=4', 'span#1(max-value)=9', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    key Tab x1 -> active=input#max "9" {'inputs': ['#0(min)=1', '#1(max)=9', '#2(min)=4', '#3(max)=9'], 'outputs': ['span#0(min-value)=4', 'span#1(max-value)=9', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+    range-index= 3
+    key ArrowLeft x2 -> active=input#max "7" {'inputs': ['#0(min)=1', '#1(max)=9', '#2(min)=4', '#3(max)=7'], 'outputs': ['span#0(min-value)=4', 'span#1(max-value)=7', 'span#2(min-value)=1', 'span#3(max-value)=9']}
+
+SAFETY LOG (attempted and aborted): none

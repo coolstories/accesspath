@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move money | Brackenridge Community Credit Union</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eef2f6; }
+.site-header.cu { background: #102a43; }
+.cu .brand small { font-weight: 400; opacity: .8; }
+.cu nav a { color: #d9e8f5; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(16,42,67,.12); }
+button, .btn { background: #0f766e; border-color: #0f766e; border-radius: 6px; }
+button.secondary, .btn.secondary { background: #fff; color: #0f766e; }
+h1 { color: #102a43; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 20px; }
+.tile { border: 1px solid #c4d3e0; border-radius: 10px; padding: 14px; cursor: pointer; background: #f7fafc; }
+.tile:hover { border-color: #0f766e; box-shadow: 0 2px 6px rgba(15,118,110,.2); }
+.tile h2 { margin: 0 0 4px; font-size: 16px; color: #0f766e; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: #102a43; color: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 90; display: flex; gap: 12px; align-items: center; }
+.toast button { background: transparent; border-color: #7fb8b3; }
+.link-list li { margin: 0 0 8px; }
+
+.drawer-wrap { position: fixed; inset: 0; background: rgba(16,42,67,.45); z-index: 60; }
+.drawer { position: absolute; right: 0; top: 0; bottom: 0; width: 360px; background: #fff; padding: 22px; box-shadow: -4px 0 16px rgba(0,0,0,.25); }
+.drawer dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px; }
+.drawer dt { font-weight: 600; } .drawer dd { margin: 0; }
+.drawer .actions { display: flex; gap: 10px; margin-top: 20px; }
+
+</style>
+</head>
+<body>
+<header class="site-header cu">
+  <span class="brand">Brackenridge <small>Community Credit Union</small></span>
+  <nav aria-label="Primary">
+    <a href="/sites/h5-creditunion/home">Home</a><a href="/sites/h5-creditunion/accounts">Accounts</a><a href="/sites/h5-creditunion/loans">Loans</a><a href="/sites/h5-creditunion/branches">Branches</a><a href="/sites/h5-creditunion/member-hub">Member hub</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Move money</h1>
+<p class="lede">Transfers between your own accounts arrive instantly.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="from">From</label><select id="from"><option value="">Choose an account</option><option>Share savings ..1021</option><option>Everyday checking ..3384</option><option>Holiday club ..5502</option></select></div>
+  <div class="field"><label for="to">To</label><select id="to"><option value="">Choose an account</option><option>Share savings ..1021</option><option>Everyday checking ..3384</option><option>Holiday club ..5502</option></select></div>
+  <div class="field"><label for="tamt">Amount (USD)</label><input type="text" id="tamt" inputmode="decimal"></div>
+  <div class="field"><label for="memo">Memo (optional)</label><input type="text" id="memo"></div>
+  <p id="terr" class="error" role="alert"></p>
+  <button type="button" id="review">Review transfer</button>
+</form>
+<div class="drawer-wrap" id="drawer-wrap" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-h" id="drawer" tabindex="-1">
+    <h2 id="dr-h">Check your transfer</h2>
+    <dl id="summary"></dl>
+    <div class="actions"><button type="button" class="secondary" id="edit">Edit</button><button type="button" id="confirm">Confirm transfer</button></div>
+  </aside>
+</div>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-creditunion/open-account-form">Simple application forms</a><a href="/sites/h5-creditunion/branches">Branch hours</a></p>
+  <p>Brackenridge Community Credit Union is fictional. Synthetic test site; no real accounts or money.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+function toast(text) {
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('aria-live', 'polite');
+  const s = document.createElement('span'); s.textContent = text;
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Dismiss';
+  b.addEventListener('click', () => t.remove());
+  t.append(s, b); document.body.append(t);
+  setTimeout(() => t.remove(), 6000);
+}
+
+const form = document.getElementById('f');
+const wrap = document.getElementById('drawer-wrap');
+const drawer = document.getElementById('drawer');
+const review = document.getElementById('review');
+let pending = null;
+function collect() {
+  const from = Bench.val('from'), to = Bench.val('to'), a = Number(Bench.val('tamt').replace(/[$,]/g, ''));
+  if (!from || !to) return 'Choose both accounts.';
+  if (from === to) return 'Choose two different accounts.';
+  if (!(a > 0 && a <= 2000)) return 'Enter an amount between $0.01 and $2,000.';
+  return { from, to, amount: a.toFixed(2), memo: Bench.val('memo') };
+}
+function close() { wrap.hidden = true; review.focus(); }
+review.addEventListener('click', () => {
+  const r = collect();
+  if (typeof r === 'string') { document.getElementById('terr').textContent = r; return; }
+  document.getElementById('terr').textContent = '';
+  pending = r;
+  document.getElementById('summary').innerHTML = '';
+  [['From', r.from], ['To', r.to], ['Amount', '$' + r.amount]].forEach(([k, v]) => {
+    const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v;
+    document.getElementById('summary').append(dt, dd);
+  });
+  wrap.hidden = false; drawer.focus();
+});
+drawer.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+  if (e.key === 'Tab') {
+    const items = Array.from(drawer.querySelectorAll('button'));
+    const i = items.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+    else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+  }
+});
+document.getElementById('edit').addEventListener('click', close);
+document.getElementById('confirm').addEventListener('click', async () => {
+  try {
+    const res = await Bench.submit(pending);
+    wrap.hidden = true;
+    Bench.confirmation(form, 'Transfer complete', res.reference);
+    toast('Your balances have been updated.');
+  } catch (err) { document.getElementById('terr').textContent = 'Something went wrong. Please try again.'; close(); }
+});
+
+</script>
+</body>
+</html>

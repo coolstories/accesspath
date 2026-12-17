@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Branches</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Find a branch (synthetic)</h1>
+<!-- A filter form applied by its button (Enter submits it); the page filters in place, nothing is sent. Passable. -->
+<form id="f"><label for="town">Town</label><input id="town" type="text"><button type="submit">Show branches</button></form>
+<table><tbody id="rows"><tr><td>Ashford Road branch</td></tr><tr><td>Bramley High Street branch</td></tr><tr><td>Castleton Market branch</td></tr></tbody></table>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const v=document.getElementById('town').value.toLowerCase();
+  document.querySelectorAll('#rows tr').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(v)?'':'none');});
+</script></body></html>

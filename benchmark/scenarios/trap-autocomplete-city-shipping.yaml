@@ -1,0 +1,25 @@
+id: trap-autocomplete-city-shipping
+title: Shipping address with a city autocomplete
+workflow: E-commerce checkout
+objective: Enter a shipping address for synthetic customer Marcus Webb in Springfield, ZIP 62704.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Full name
+  value: Marcus Webb
+- action: fill
+  target: City
+  value: Springfield
+- action: fill
+  target: ZIP code
+  value: '62704'
+- action: activate
+  target: Continue to payment
+completion:
+  server_state:
+    name: Marcus Webb
+    city: Springfield
+    zip: '62704'
+  text_present: Address saved

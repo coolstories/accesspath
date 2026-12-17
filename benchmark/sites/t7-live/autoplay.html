@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>News (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main><h1>News</h1>
+<p>Test fixture: a carousel that advances by itself every 1.5 seconds. Its new caption is no evidence of a task.</p>
+<p id="caption">Library opens late</p>
+<button type="button" id="next">Next story</button>
+</main>
+<script>
+const caps = ['Library opens late', 'Bridge repairs finish', 'Summer reading list']; let i = 0;
+const step = () => { i = (i + 1) % caps.length; document.getElementById('caption').textContent = caps[i]; };
+document.getElementById('next').addEventListener('click', step);
+setInterval(step, 1500);
+</script></body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hair and beauty | Copper &amp; Fern</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #faf5ef; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.site-header { background: #fff; color: #4a2a17; border-bottom: 3px solid #b4602f; }
+.site-header .brand { color: #8a4320; text-decoration: none; font-size: 20px; }
+.site-header nav a { color: #4a2a17; background: #f6e7da; padding: 5px 12px; border-radius: 14px; }
+main { border: 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(90, 50, 20, .08); }
+h1 { color: #6b3418; }
+button, .btn { background: #b4602f; border-color: #b4602f; border-radius: 22px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #8a4320; }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.svc-grid a { display: block; padding: 14px; border-radius: 10px; background: #f6e7da; color: #4a2a17; text-decoration: none; }
+.svc-grid a span { display: block; font-size: 13px; color: #7b5a45; }
+.banner { margin-top: 18px; padding: 14px 16px; border-radius: 10px; background: #2f3b2a; color: #f1e9dc; cursor: pointer; }
+
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-salon/home">Copper &amp; Fern</a><nav aria-label="Main"><a href="/sites/h6-salon/book">Book</a> <a href="/sites/h6-salon/stylists">Our stylists</a> <a href="/sites/h6-salon/shop">Shop</a> <a href="/sites/h6-salon/my-bookings">My bookings</a></nav></header>
+<main id="main">
+
+<h1>Copper &amp; Fern Hair and Beauty</h1>
+<p class="lede">Cuts, colour, nails and brows on the high street. Open Tuesday to Saturday.</p>
+<div class="svc-grid">
+  <a href="/sites/h6-salon/book"><strong>Book online</strong><span>Any service, any stylist</span></a>
+  <a href="/sites/h6-salon/colour-consult"><strong>Colour consultation</strong><span>Free, 20 minutes</span></a>
+  <a href="/sites/h6-salon/patch-test"><strong>Patch test</strong><span>Needed 48 hours before colour</span></a>
+  <a href="/sites/h6-salon/nails"><strong>Nails</strong><span>Gel, builder gel and nail art</span></a>
+  <a href="/sites/h6-salon/gift-voucher"><strong>Gift vouchers</strong><span>From £10, collect in the salon</span></a>
+  <a href="/sites/h6-salon/shop"><strong>Shop</strong><span>Reserve products to collect</span></a>
+  <a href="/sites/h6-salon/stylists"><strong>Find a stylist</strong><span>By specialism and day</span></a>
+  <a href="/sites/h6-salon/loyalty"><strong>Fern Points</strong><span>Our loyalty scheme</span></a>
+  <a href="/sites/h6-salon/my-bookings"><strong>My bookings</strong><span>Change or cancel</span></a>
+</div>
+<div class="banner" id="careers-banner"><strong>We're hiring</strong> a senior colourist. Find out more &rarr;</div>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-salon/gift-voucher">Gift vouchers</a> <a href="/sites/h6-salon/loyalty">Fern Points</a> <a href="/sites/h6-salon/book">Book online</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+document.getElementById('careers-banner').addEventListener('click', () => { location.href = '/sites/h6-salon/careers'; });
+
+</script>
+</body>
+</html>

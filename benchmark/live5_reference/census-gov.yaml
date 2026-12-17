@@ -1,0 +1,173 @@
+site: census-gov
+audited_at: "2026-12-11T15:30:21Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright 1.x driving headless Chromium 145.0.7632.6, viewport 1366x900, locale en-US.
+  Every browser context routes all requests through scripts/census-gov/safety.py. That script aborts
+  and logs any POST/PUT/PATCH/DELETE, aborts top-level navigations whose host is not www.census.gov,
+  and closes WebSockets. The final run aborted 558 POSTs (Google Analytics and DAP collect,
+  Cloudflare RUM and challenge-platform beacons, smetrics.census.gov,
+  data.census.gov/api/typeahead, www.census.gov/bin/faceted/getfacets on the search results page).
+  It recorded no off-scope top-level navigation and no WebSocket. There was no bot challenge: the page
+  loaded normally, and Cloudflare's passive JS-detection beacons were simply aborted.
+  Files read are in scripts/census-gov/source/: served and rendered home HTML, universalheader.min.js
+  (CensusSearchTypeahead and CensusUniversalHeader, including keypress() and toggleOverlay()),
+  census-js.min.js (CensusCalendar), uswds-init, search, carousel and accordion clientlibs, and the
+  help/topics/search-results pages to look for other search routes.
+  Script: scripts/census-gov/audit.py. Raw output: scripts/census-gov/audit_output.txt. Every task
+  ran the mouse path and the keyboard path on separate fresh page loads. Keyboard runs use only
+  page.keyboard (Tab, Shift+Tab, Enter, Space, arrows, Escape, typing).
+  Page-wide observation: on load, focus is moved into the data.census.gov search-widget iframe
+  (about y=364, mid-page). A keyboard user's first Tab therefore starts mid-page, and the header is
+  reached by Shift+Tab (3 to 7 presses).
+tasks:
+  - id: site-search
+    task: Search census.gov for "population" from the home page header and reach the search results page.
+    page: /
+    controls: >
+      Visible at 1366px: div.uscb-header-search-input with tabindex="0", aria-label="Search census.gov",
+      onclick="CensusSearchTypeahead.onSearchFocusBlur(true)". It has no role and no keydown handler.
+      Its click reveals div.uscb-header-search-container (display:none until then). That container
+      holds form#data-uscb-header-search-form (GET), input#data-uscb-header-input name=q, and
+      button.uscb-header-search-input-button-search ("Search", onclick submits the form).
+      button.uscb-header-search-icon.uscb-hide-gt-xl, a real button, is hidden at this width.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "div.uscb-header-search-input: focusable (tabindex=0), but Enter, Space and ArrowDown do nothing. It only has an onclick, so the search form, which stays display:none, never opens."
+    keyboard_route: "same control (no working route found at 1366px)"
+    evidence: >
+      MOUSE: clicked the "Search census.gov" div. The container switched from display:none to flex
+      and focus moved into input#data-uscb-header-input. Typed "population" and clicked "Search",
+      which navigated to /search-results.html?q=population&page=1&stateGeo=none&searchtype=web&cssp=SERP&_charset_=UTF-8
+      (title "Search Results").
+      KEYBOARD: initial focus was the data.census.gov iframe. Shift+Tab x3 reached the div
+      (activeElement DIV.uscb-header-search-input). Enter left the container at display:none with
+      the input not visible. Space only scrolled the page (scrollY 0 to 860). ArrowDown only
+      scrolled. Typing "population" while the div had focus left the input value empty, and Enter
+      stayed on https://www.census.gov/.
+      A full forward Tab walk of about 140 stops found no other census.gov site-search field. The
+      only text inputs were the footer newsletter email field and the data.census.gov iframe widget.
+    judgement: "Verdict is for the 1366x900 desktop layout. At 1024x768, or with browser zoom of about 133% or more, the div is hidden and the real <button aria-label='Clear'> 'Search' appears. That route works by keyboard: Shift+Tab x3, Enter opens the form, type, Enter submits the same GET parameters as the mouse run. I treated zooming or resizing the window as a browser workaround, not an in-page route. The data.census.gov iframe widget searches a different host, and the Help page FAQ search is a different outcome, so neither counts as the same route."
+    notes: >
+      The parameters the mouse run submitted were q=population, page=1, stateGeo=none,
+      searchtype=web, cssp=SERP, _charset_=UTF-8. The keyboard run submitted nothing.
+      The results list on search-results.html loads through POST /bin/faceted/getfacets, which the
+      safety rules aborted. The outcome was therefore judged on reaching the results URL with
+      q=population.
+  - id: topics-mega-menu
+    task: Open the "Topics" mega-menu in the main header and go to its "Housing" page.
+    page: /
+    controls: >
+      div.uscb-header-mainnav-tab has onmouseenter="CensusUniversalHeader.toggleOverlay(true,0)" and
+      onkeydown="CensusUniversalHeader.keypress(event,0)". It contains a.uscb-header-mainnav-tab-title
+      (href /topics.html). The overlay div.uscb-header-overlay-wrapper.uscb-hide >
+      .uscb-header-overlay-item-0 holds a.uscb-header-overlay-item-link-sub links, including
+      "Housing" (/topics/housing.html). The overlay comes later in the DOM, after the header search,
+      and has no aria-expanded or aria-controls.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: ArrowDown on the focused 'Topics' tab link (pressed twice), then Tab to the link"
+    evidence: >
+      MOUSE: hovering "Topics" took the overlay from wrapper-hidden to shown with item 0. Clicking
+      "Housing" opened /topics/housing.html (title "Housing").
+      KEYBOARD: Shift+Tab x7 from load focused A "Topics". Tab alone moves to "Data & Maps" without
+      opening anything. ArrowDown #1 opens the overlay after a 300 ms timer, but focus stays on
+      "Topics": keypress() calls firstLink.focus() while the overlay is still hidden. ArrowDown #2
+      moved focus to "View All Topics and Subtopics". Tab x11 reached "Housing"
+      (/topics/housing.html) with the overlay still shown, and Enter opened /topics/housing.html.
+    judgement: "Passable, although the first ArrowDown only opens the menu without moving focus, so a second ArrowDown is needed. Enter on the 'Topics' link also reaches /topics.html, which lists the same subtopics, giving a second route."
+    notes: >
+      Escape does not close the overlay: it stayed shown with focus kept on the menu link. There is
+      no aria-expanded state on the tab. Nothing tells keyboard users that ArrowDown opens the menu.
+  - id: data-maps-mega-menu
+    task: Open the "Data & Maps" mega-menu and go to its "Tables" page.
+    page: /
+    controls: >
+      Same widget as Topics with index 1: div.uscb-header-mainnav-tab (onmouseenter
+      toggleOverlay(true,1), onkeydown keypress(event,1)) and a "Data & Maps" link (/data.html).
+      The overlay item .uscb-header-overlay-item-1 has the "Tables" link (/data/tables.html).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: ArrowDown x2 on 'Data & Maps', then Tab x13 to 'Tables'"
+    evidence: >
+      MOUSE: hover showed overlay item 1. Clicking "Tables" opened /data/tables.html (title "Census
+      Data Tables").
+      KEYBOARD: Shift+Tab x6 reached "Data & Maps". ArrowDown #1 opened the overlay after 300 ms
+      with focus unchanged. ArrowDown #2 focused "Explore Data on data.census.gov". Tab x13 reached
+      "Tables", and Enter opened /data/tables.html.
+    judgement: "Passable. A second ArrowDown is needed (same timing issue as Topics)."
+    notes: >
+      Escape does not close the overlay. The first link in this menu, "Explore Data on
+      data.census.gov", points to /data/data-tools/data-cedsci.html, which is on census.gov.
+  - id: surveys-programs-mega-menu
+    task: Open the "Surveys & Programs" mega-menu and go to "American Community Survey (ACS)".
+    page: /
+    controls: >
+      div.uscb-header-mainnav-tab with index 2 (hover / keypress(event,2)) and a "Surveys & Programs"
+      link (/programs-surveys.html). Overlay item .uscb-header-overlay-item-2 has the "American
+      Community Survey (ACS)" link (/programs-surveys/acs.html).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: ArrowDown x2, then Tab x5"
+    evidence: >
+      MOUSE: hover showed overlay item 2. Clicking ACS opened /programs-surveys/acs.html (title
+      "American Community Survey (ACS)").
+      KEYBOARD: Shift+Tab x5 reached "Surveys & Programs". ArrowDown #1 opened the overlay without
+      moving focus. ArrowDown #2 focused "Survey Help". Tab x5 reached ACS, and Enter opened
+      /programs-surveys/acs.html.
+    judgement: "Passable (a second ArrowDown is needed)."
+    notes: >
+      Escape does not close the overlay.
+  - id: resource-library-mega-menu
+    task: Open the "Resource Library" mega-menu and go to "Publications".
+    page: /
+    controls: >
+      div.uscb-header-mainnav-tab with index 3 (hover / keypress(event,3)) and a "Resource Library"
+      link (/library.html). Overlay item .uscb-header-overlay-item-3 has the "Publications" link
+      (/library/publications.html).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: ArrowDown x2, then Tab x7"
+    evidence: >
+      MOUSE: hover showed overlay item 3. Clicking "Publications" opened /library/publications.html
+      (title "Census Publications").
+      KEYBOARD: Shift+Tab x4 reached "Resource Library". ArrowDown #1 opened the overlay without
+      moving focus. ArrowDown #2 focused "View All Library Resources". Tab x7 reached
+      "Publications", and Enter opened /library/publications.html.
+    judgement: "Passable (a second ArrowDown is needed)."
+    notes: >
+      Tab from "Resource Library" without ArrowDown goes to the search div, and the menu stays
+      closed. Escape does not close the overlay.
+  - id: month-ahead-calendar
+    task: In the home page "The Month Ahead" calendar, select another date with events and open one of that date's events.
+    page: /
+    controls: >
+      jQuery UI datepicker div#calendarview-1370043034. Enabled dates are a.ui-state-default with
+      href="#" role="button". onSelect calls displayCalendarEvent(), which rewrites
+      #data-calendarview-events-1370043034 with h3.selectedDateHeading (tabindex 0) and li items
+      whose inner a.uscb-cal-link-list-item has href="javascript:void(0)" and tabindex 0.
+      li.onclick navigates to /content/census/en/about/event-detail-template-page.html?...&viewType=detail.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab to date links, Enter, Tab to event, Enter"
+    evidence: >
+      MOUSE: the initial heading was "Friday — December 11, 2026" with 3 events. Clicking date 16
+      changed the heading to "Wednesday — December 16, 2026" with 2 Economic Indicator events.
+      Clicking the first event opened
+      event-detail-template-page.html?selectedDate=12%2F16%2F2026&nodeId=Row68&viewType=detail&calType=month-view&fm=calendar
+      (title "Event Detail").
+      KEYBOARD: Tab x56 from load reached date "1". Tab x8 reached "16", and Enter updated the
+      heading to "Wednesday — December 16, 2026" with the same 2 events, moving focus to the H3
+      heading. Tab x1 focused the first event link, and Enter opened the same event-detail URL as
+      the mouse run.
+    judgement: ""
+    notes: >
+      Each date link is its own Tab stop, so reaching a date can take many Tab presses. Disabled
+      dates are not focusable.
+      Supplementary check, not a task: the US-government banner button "Here's how you know"
+      (usa-banner__button) opens with Enter (aria-expanded=true, content shown).

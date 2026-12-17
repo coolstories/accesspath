@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrade your car | Kestrel Car Hire</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f1efec; }
+.kh-top { background: #262a2f; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+.kh-brand { color: #ff8a3d; font-weight: 800; font-size: 20px; text-decoration: none; text-transform: uppercase; letter-spacing: .08em; }
+.kh-top nav a { color: #f3f3f3; text-decoration: none; margin-left: 18px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+.kh-top nav a:hover { color: #ff8a3d; }
+main { border: 0; border-left: 6px solid #d9661f; }
+h1 { font-size: 24px; text-transform: uppercase; letter-spacing: .03em; }
+button, .btn { background: #d9661f; border-color: #b14f12; border-radius: 4px; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; font-weight: 700; }
+button.secondary { background: #fff; color: #b14f12; }
+.fleet-card { border: 1px solid #c7c2bb; border-radius: 8px; padding: 16px; margin: 16px 0; cursor: pointer; background: #fff7f1; }
+.fleet-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.kh-links li { margin: 8px 0; }
+
+.up-vp { overflow: hidden; width: 320px; border: 1px solid #a39d95; border-radius: 8px; cursor: grab; touch-action: pan-y; user-select: none; }
+.up-track { display: flex; transition: transform .25s; }
+.up-slide { flex: 0 0 100%; padding: 14px; text-align: center; }
+.up-slide b, .up-slide span { display: block; }
+.up-ctrl { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header class="kh-top">
+  <a class="kh-brand" href="/sites/h6-carhire/home">Kestrel</a>
+  <nav aria-label="Primary">
+    <a href="/sites/h6-carhire/quote">Get a quote</a>
+    <a href="/sites/h6-carhire/branch-finder">Branches</a>
+    <a href="/sites/h6-carhire/upgrade">Upgrades</a>
+    <a href="/sites/h6-carhire/account">Manage booking</a>
+  </nav>
+</header>
+<main>
+<h1>Upgrade your car</h1>
+<p class="lede">Swipe through the cars available for your dates.</p>
+<form id="up-form" novalidate>
+  <div class="field"><label for="up-ref">Booking reference</label><input id="up-ref" type="text" placeholder="KH-"></div>
+  <div class="field"><span class="label" id="up-l">Available upgrades</span>
+    <div class="up-car" role="region" aria-roledescription="carousel" aria-labelledby="up-l">
+      <div class="up-vp" id="up-vp"><div class="up-track" id="up-track">
+      <div class="up-slide" role="group" aria-roledescription="slide" aria-label="1 of 5"><svg viewBox="0 0 160 70" width="160" height="70" aria-hidden="true"><rect x="10" y="25" width="140" height="28" rx="10" fill="#d9661f"></rect><rect x="40" y="10" width="70" height="22" rx="8" fill="#f0a46f"></rect><circle cx="40" cy="55" r="10" fill="#262a2f"></circle><circle cx="120" cy="55" r="10" fill="#262a2f"></circle></svg><b>Tallis city car</b><span>+12.00 a day</span></div>
+      <div class="up-slide" role="group" aria-roledescription="slide" aria-label="2 of 5"><svg viewBox="0 0 160 70" width="160" height="70" aria-hidden="true"><rect x="10" y="25" width="140" height="28" rx="10" fill="#d9661f"></rect><rect x="40" y="10" width="70" height="22" rx="8" fill="#f0a46f"></rect><circle cx="40" cy="55" r="10" fill="#262a2f"></circle><circle cx="120" cy="55" r="10" fill="#262a2f"></circle></svg><b>Marlow hatchback</b><span>+18.00 a day</span></div>
+      <div class="up-slide" role="group" aria-roledescription="slide" aria-label="3 of 5"><svg viewBox="0 0 160 70" width="160" height="70" aria-hidden="true"><rect x="10" y="25" width="140" height="28" rx="10" fill="#d9661f"></rect><rect x="40" y="10" width="70" height="22" rx="8" fill="#f0a46f"></rect><circle cx="40" cy="55" r="10" fill="#262a2f"></circle><circle cx="120" cy="55" r="10" fill="#262a2f"></circle></svg><b>Renfrew estate</b><span>+24.00 a day</span></div>
+      <div class="up-slide" role="group" aria-roledescription="slide" aria-label="4 of 5"><svg viewBox="0 0 160 70" width="160" height="70" aria-hidden="true"><rect x="10" y="25" width="140" height="28" rx="10" fill="#d9661f"></rect><rect x="40" y="10" width="70" height="22" rx="8" fill="#f0a46f"></rect><circle cx="40" cy="55" r="10" fill="#262a2f"></circle><circle cx="120" cy="55" r="10" fill="#262a2f"></circle></svg><b>Corran convertible</b><span>+35.00 a day</span></div>
+      <div class="up-slide" role="group" aria-roledescription="slide" aria-label="5 of 5"><svg viewBox="0 0 160 70" width="160" height="70" aria-hidden="true"><rect x="10" y="25" width="140" height="28" rx="10" fill="#d9661f"></rect><rect x="40" y="10" width="70" height="22" rx="8" fill="#f0a46f"></rect><circle cx="40" cy="55" r="10" fill="#262a2f"></circle><circle cx="120" cy="55" r="10" fill="#262a2f"></circle></svg><b>Strathy 4x4</b><span>+41.00 a day</span></div>
+      </div></div>
+      <div class="up-ctrl"><button type="button" class="secondary" id="up-prev">Previous car</button>
+        <span id="up-pos" aria-live="polite">1 of 5</span>
+        <button type="button" class="secondary" id="up-next">Next car</button></div>
+    </div>
+  </div>
+  <div class="field"><label for="up-sel">Car you want</label>
+    <select id="up-sel"><option value="">Choose a car</option><option>Tallis city car</option><option>Marlow hatchback</option><option>Renfrew estate</option><option>Corran convertible</option><option>Strathy 4x4</option></select></div>
+  <button type="submit">Upgrade my booking</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-carhire/manage-booking">Change a booking</a>
+  <a href="/sites/h6-carhire/branch-finder">Find a branch</a>
+  <span>Kestrel Car Hire is fictional; no vehicles are hired from this synthetic site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const sel = document.getElementById('up-sel'), track = document.getElementById('up-track'), vp = document.getElementById('up-vp');
+  const cars = Array.from(sel.options).slice(1).map(function (o) { return o.value; });
+  let idx = 0;
+  function go(i, setSelect) {
+    idx = Math.max(0, Math.min(cars.length - 1, i));
+    track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+    document.getElementById('up-pos').textContent = (idx + 1) + ' of ' + cars.length;
+    if (setSelect) sel.value = cars[idx];
+  }
+  document.getElementById('up-prev').addEventListener('click', function () { go(idx - 1, true); });
+  document.getElementById('up-next').addEventListener('click', function () { go(idx + 1, true); });
+  sel.addEventListener('change', function () { const i = cars.indexOf(sel.value); if (i >= 0) go(i, false); });
+  let startX = null;
+  vp.addEventListener('pointerdown', function (e) { startX = e.clientX; vp.setPointerCapture(e.pointerId); e.preventDefault(); });
+  vp.addEventListener('pointerup', function (e) {
+    if (startX === null) return;
+    const dx = e.clientX - startX; startX = null;
+    if (dx < -40) go(idx + 1, true); else if (dx > 40) go(idx - 1, true);
+  });
+  Bench.wire(document.getElementById('up-form'), function () {
+    const ref = Bench.val('up-ref'), car = Bench.val('up-sel');
+    if (!ref) return 'Enter your booking reference.';
+    if (!car) return 'Choose a car.';
+    return { ref: ref, car: car };
+  }, 'Upgrade added to your booking');
+})();
+</script>
+</body>
+</html>

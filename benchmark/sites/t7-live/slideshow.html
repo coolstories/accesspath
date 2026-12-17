@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Town photos (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.arrow{display:inline-block;width:32px;height:32px;background:#333;color:#fff;text-align:center;cursor:pointer}</style></head>
+<body><main><h1>Town photos</h1>
+<p>Test fixture: a slideshow whose arrows respond only to the mouse (no name, not focusable).</p>
+<a href="#top">Back to top</a>
+<div id="show"><p id="caption">Harbour at dawn</p>
+<div class="arrow" id="prev">&#8249;</div> <div class="arrow" id="next">&#8250;</div></div>
+<button type="button">Print page</button>
+</main>
+<script>
+const caps = ['Harbour at dawn', 'Market street', 'Old lighthouse']; let i = 0;
+const show = () => { document.getElementById('caption').textContent = caps[i]; };
+document.getElementById('next').addEventListener('click', () => { i = (i + 1) % caps.length; show(); });
+document.getElementById('prev').addEventListener('click', () => { i = (i + caps.length - 1) % caps.length; show(); });
+</script></body></html>

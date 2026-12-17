@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phase 9 fixture: composites, late layers, partly covered controls</title>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  #topbar { position: fixed; top: 0; left: 0; right: 0; height: 60px; background: #234; color: #fff; z-index: 5; padding: 8px; }
+  #sticky { position: fixed; top: 60px; left: 0; right: 0; height: 40px; background: #ddd; display: none; z-index: 4; }
+  main { padding: 80px 20px 20px; }
+  [role=option] { padding: 4px; cursor: pointer; }
+  [role=option][aria-selected=true] { background: #cde; }
+  #close-x { position: fixed; top: 20px; left: 600px; width: 60px; height: 90px; background: #fcc; cursor: pointer; z-index: 3; text-align: center; line-height: 100px; }
+  #hint { width: 24px; height: 24px; background: #888; cursor: pointer; display: inline-block; }
+  #modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 10; display: none; }
+  #modal > div { background: #fff; width: 300px; margin: 200px auto; padding: 20px; }
+  .spacer { height: 1400px; }
+  footer span { cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="topbar">Fixture header</div>
+<div id="sticky"><a href="#top">Back to top</a> <button type="button">Menu</button></div>
+<div id="close-x" onclick="document.getElementById('xout').textContent = 'Panel closed by X'">X</div>
+<main>
+  <h1>Composite widgets</h1>
+  <p>Fruit (a list box that keeps focus on itself):</p>
+  <div id="fruit" role="listbox" tabindex="0" aria-label="Fruit" aria-activedescendant="opt-apple">
+    <div role="option" id="opt-apple" aria-selected="false">Apple</div>
+    <div role="option" id="opt-pear" aria-selected="false">Pear</div>
+    <div role="option" id="opt-plum" aria-selected="false">Plum</div>
+  </div>
+  <p id="fruit-out" aria-live="polite"></p>
+
+  <p>Colour (pointer only):</p>
+  <div id="colour" onclick="document.getElementById('colour-out').textContent = 'Colour chosen: teal'">Pick teal</div>
+  <p id="colour-out"></p>
+
+  <p>Help <span id="hint" onclick="document.getElementById('hint-text').style.display='block'"></span></p>
+  <p id="hint-text" style="display:none">Hint: amounts are in dollars.</p>
+  <p id="xout"></p>
+  <div class="spacer"></div>
+</main>
+<footer>
+  <span id="foot-about" onclick="void 0">ABOUT US</span>
+  <p>Footer text.</p>
+</footer>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Cookies">
+  <div><p>We use cookies.</p><button type="button" id="accept">Accept</button></div>
+</div>
+<script>
+  const box = document.getElementById('fruit');
+  const opts = Array.from(box.querySelectorAll('[role=option]'));
+  function choose(o) {
+    opts.forEach((x) => x.setAttribute('aria-selected', String(x === o)));
+    document.getElementById('fruit-out').textContent = 'Fruit chosen: ' + o.textContent;
+  }
+  opts.forEach((o) => o.addEventListener('click', () => { box.setAttribute('aria-activedescendant', o.id); choose(o); }));
+  box.addEventListener('keydown', (e) => {
+    let i = opts.findIndex((o) => o.id === box.getAttribute('aria-activedescendant'));
+    if (e.key === 'ArrowDown') { i = Math.min(opts.length - 1, i + 1); box.setAttribute('aria-activedescendant', opts[i].id); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { i = Math.max(0, i - 1); box.setAttribute('aria-activedescendant', opts[i].id); e.preventDefault(); }
+    else if (e.key === 'Enter' || e.key === ' ') { choose(opts[i]); e.preventDefault(); }
+  });
+  // A sticky bar shown once the page is scrolled (scrolling alone shows it, no control does).
+  addEventListener('scroll', () => { document.getElementById('sticky').style.display = scrollY > 300 ? 'block' : 'none'; });
+  // A consent modal that arrives after the page has loaded.
+  setTimeout(() => {
+    const m = document.getElementById('modal');
+    m.style.display = 'block';
+    document.getElementById('accept').focus();
+    document.getElementById('accept').addEventListener('click', () => { m.style.display = 'none'; });
+  }, 1200);
+</script>
+</body>
+</html>

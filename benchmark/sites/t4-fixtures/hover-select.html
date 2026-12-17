@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Claim type</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><script src="/sites/_shared/bench.js"></script>
+<style>.tile{display:inline-block;width:160px;padding:12px;border:1px solid #888;margin:4px}.tile button{display:none}.tile:hover button{display:block}</style></head>
+<body><main><h1>Test fixture: claim type</h1>
+<form id="f"><p>Category: <span id="cat">Nothing selected</span></p>
+<div class="tile"><strong>Frame</strong><button type="button" data-v="Frame">Select</button></div>
+<div class="tile"><strong>Wheels</strong><button type="button" data-v="Wheels">Select</button></div>
+<button type="submit">Submit claim</button></form></main>
+<script>
+let chosen='';
+document.querySelectorAll('.tile button').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.v;document.getElementById('cat').textContent=chosen;}));
+Bench.wire(document.getElementById('f'),()=>chosen?{category:chosen}:'Choose a category.','Claim filed');
+</script></body></html>

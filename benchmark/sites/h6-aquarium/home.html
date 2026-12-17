@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome | Saltmarsh Point Aquarium</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf4f6; }
+.site-header { background: #0b4f6c; }
+.site-header .brand { color: #fff; text-decoration: none; }
+.site-header nav a { color: #d6f1f7; }
+main { border-color: #b9d9e0; border-radius: 6px; }
+button, .btn { background: #0b4f6c; border-color: #0b4f6c; border-radius: 18px; }
+.hero { background: linear-gradient(135deg, #0b4f6c, #1b8a9e); color: #fff; padding: 18px 20px; margin: -24px -28px 18px; border-radius: 6px 6px 0 0; }
+.hero p { margin: 4px 0 0; color: #e0f6fa; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border: 1px solid #b9d9e0; padding: 12px; border-radius: 6px; background: #f7fcfd; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px solid #e0eef1; }
+.links-list a { font-weight: 600; color: #0b4f6c; }
+.links-list p { margin: 2px 0 0; color: #4a5a60; font-size: 14px; }
+
+.quick { position: relative; margin-left: auto; color: #fff; cursor: default; padding: 6px 10px; border: 1px solid #5fb3c4; border-radius: 16px; }
+.quick-panel { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #9cc9d3; padding: 6px 0; min-width: 200px; z-index: 40; }
+.quick-panel a { display: block; padding: 6px 14px; color: #0b4f6c; }
+.promo { margin-top: 18px; border: 2px dashed #1b8a9e; padding: 14px; background: #f3fbfc; cursor: pointer; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-aquarium/home">Saltmarsh Point Aquarium</a><nav aria-label="Main"><a href="/sites/h6-aquarium/visit">Visit</a><a href="/sites/h6-aquarium/experiences">Experiences</a><a href="/sites/h6-aquarium/support">Support us</a></nav><div class="quick" id="quick"><span>Book now &#9662;</span><div class="quick-panel" hidden>
+<a href="/sites/h6-aquarium/tickets">Day tickets</a><a href="/sites/h6-aquarium/feeding">Keeper feeding</a><a href="/sites/h6-aquarium/sleepover">Sleepovers</a></div></div></header>
+<main>
+
+<div class="hero"><h1>Meet the tides</h1><p>Seven galleries, two hundred species, one rocky shoreline.</p></div>
+<div class="tiles">
+  <div class="tile"><h2>Plan your day</h2><p>Opening hours, timed tickets and how busy we expect to be.</p><a href="/sites/h6-aquarium/visit">Plan a visit</a></div>
+  <div class="tile"><h2>Get closer</h2><p>Keeper feeds, behind-the-scenes tours and family sleepovers.</p><a href="/sites/h6-aquarium/experiences">See experiences</a></div>
+  <div class="tile"><h2>Protect the shore</h2><p>Members, donors, volunteers and animal adopters keep our rescue work going.</p><a href="/sites/h6-aquarium/support">Ways to support</a></div>
+  <div class="tile"><h2>Groups and schools</h2><p>Learning sessions for every key stage.</p><a href="/sites/h6-aquarium/visit">Group visits</a></div>
+</div>
+<div class="promo" id="promo"><strong>Gift vouchers</strong> make a splash at birthdays. Find out more &rarr;</div>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-aquarium/tickets">Day tickets</a><a href="/sites/h6-aquarium/membership">Membership</a><span>Saltmarsh Point Aquarium is a registered charity (synthetic site).</span></footer>
+<script>
+
+document.getElementById('promo').addEventListener('click', () => { location.href = '/sites/h6-aquarium/gift-vouchers'; });
+const quick = document.getElementById('quick');
+const panel = quick.querySelector('.quick-panel');
+quick.addEventListener('mouseenter', () => { panel.hidden = false; });
+quick.addEventListener('mouseleave', () => { panel.hidden = true; });
+
+</script>
+</body>
+</html>

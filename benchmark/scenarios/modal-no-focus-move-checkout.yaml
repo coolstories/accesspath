@@ -1,0 +1,14 @@
+id: modal-no-focus-move-checkout
+title: Checkout with an order confirmation dialog
+workflow: E-commerce checkout
+objective: Place an express-delivery order for synthetic customer Ana Silva (ZIP 02139) and confirm it.
+variants: [broken, fixed]
+steps:
+  - {action: fill, target: Shipping name, value: Ana Silva}
+  - {action: fill, target: ZIP code, value: "02139"}
+  - {action: select, target: Delivery speed, value: Express (2 days)}
+  - {action: activate, target: Place order}
+  - {action: activate, target: Confirm order}
+completion:
+  server_state: {shipping_name: Ana Silva, zip: "02139", speed: Express (2 days)}
+  text_present: Order placed

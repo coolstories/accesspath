@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public telescope night | Halden Ridge Observatory</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #e9e8f2; }
+.site-header.obs { background: #0b1026; }
+.obs .brand { display: flex; align-items: center; gap: 8px; }
+.obs nav a { color: #c9c6ef; }
+main { border: 0; border-top: 5px solid #6d4fc2; }
+h1 { color: #241a52; }
+button, .btn { background: #4b3a9b; border-color: #4b3a9b; border-radius: 0; letter-spacing: .02em; }
+button.secondary, .btn.secondary { background: #fff; color: #4b3a9b; }
+.link-list li { margin: 0 0 8px; }
+
+#session { min-width: 340px; }
+
+</style>
+</head>
+<body>
+<header class="site-header obs">
+  <span class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f5c84c"/><circle cx="15" cy="8" r="8" fill="#0b1026"/></svg> Halden Ridge Observatory</span>
+  <nav aria-label="Site">
+    <a href="/sites/h5-observatory/home">Home</a><a href="/sites/h5-observatory/shows">Planetarium</a><a href="/sites/h5-observatory/observing">Observing</a><a href="/sites/h5-observatory/events">Events</a><a href="/sites/h5-observatory/visit">Visit &amp; hire</a><a href="/sites/h5-observatory/schools">Schools</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Public telescope night</h1>
+<p class="lede">Look through the big telescope with our volunteer astronomers. Sessions start 20:30. $8 per person.</p>
+<form id="f" novalidate>
+  <div class="field relative"><label for="session" id="session-l">Session</label>
+    <input type="text" id="session" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="session-list" autocomplete="off" placeholder="Type a date or a target">
+    <ul id="session-list" role="listbox" aria-labelledby="session-l" class="listbox" hidden></ul></div>
+  <div class="field"><label for="guests">People</label><select id="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+  <div class="field"><label for="tname">Name</label><input type="text" id="tname"></div>
+  <div class="field"><label for="temail">Email</label><input type="email" id="temail"></div>
+  <button type="submit">Save my place</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-observatory/sky-alerts">Sky alerts</a><a href="/sites/h5-observatory/gift-voucher">Gift vouchers</a></p>
+  <p>Halden Ridge Observatory &amp; Planetarium is fictional. Synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const SESSIONS = ["Fri 11 Sep: Saturn and its moons", "Sat 12 Sep: The Andromeda galaxy", "Fri 18 Sep: Craters of the Moon", "Sat 19 Sep: Double stars in colour", "Fri 25 Sep: The Harvest Moon", "Sat 26 Sep: Jupiter's cloud belts"];
+const form = document.getElementById('f');
+const input = document.getElementById('session');
+const list = document.getElementById('session-list');
+let shown = [], active = -1, picked = '';
+function render() {
+  const q = input.value.trim().toLowerCase();
+  shown = SESSIONS.filter((s) => s.toLowerCase().includes(q));
+  list.innerHTML = '';
+  shown.forEach((s, i) => {
+    const li = document.createElement('li'); li.id = 'sess-opt-' + i; li.setAttribute('role', 'option'); li.textContent = s;
+    li.setAttribute('aria-selected', String(i === active)); if (i === active) li.classList.add('active');
+    li.addEventListener('mousedown', (e) => e.preventDefault());
+    li.addEventListener('click', () => accept(s));
+    list.append(li);
+  });
+  const open = shown.length > 0;
+  list.hidden = !open; input.setAttribute('aria-expanded', String(open));
+  if (active >= 0 && shown[active]) input.setAttribute('aria-activedescendant', 'sess-opt-' + active); else input.removeAttribute('aria-activedescendant');
+}
+function closeList() { active = -1; list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); }
+function accept(s) { input.value = s; picked = s; closeList(); }
+input.addEventListener('input', () => { picked = ''; active = -1; render(); });
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) { active = 0; render(); } else { active = Math.min(active + 1, shown.length - 1); render(); } }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); if (!list.hidden) { active = Math.max(active - 1, 0); render(); } }
+  else if (e.key === 'Enter' && !list.hidden && active >= 0) { e.preventDefault(); accept(shown[active]); }
+  else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); closeList(); } else { input.value = ''; picked = ''; } }
+});
+input.addEventListener('blur', () => { closeList(); if (SESSIONS.includes(input.value)) picked = input.value; });
+Bench.wire(form, () => {
+  if (!picked) return 'Choose a session from the list.';
+  const name = Bench.val('tname'), email = Bench.val('temail');
+  if (!name || !email.includes('@')) return 'Enter your name and email.';
+  return { session: picked, people: Bench.val('guests'), name, email };
+}, 'Your place is saved');
+
+</script>
+</body>
+</html>

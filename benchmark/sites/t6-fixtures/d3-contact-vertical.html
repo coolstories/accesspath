@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Update contact preferences</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.rg{display:flex;gap:8px}.rg.v{flex-direction:column;width:14rem}
+.rg [role=radio]{border:2px solid #789;padding:8px 12px;cursor:pointer}.rg [role=radio][aria-checked=true]{border-color:#036;background:#def}</style></head>
+<body><main id="main"><h1>Update contact preferences</h1>
+<form id="f">
+ <p id="cl"><b>How should we contact you?</b></p>
+ <div role="radiogroup" id="rg" aria-labelledby="cl" class="rg v">
+  <div role="radio" tabindex="-1" aria-checked="false">Email</div>
+  <div role="radio" tabindex="0" aria-checked="true">Phone</div>
+  <div role="radio" tabindex="-1" aria-checked="false">Post</div>
+  <div role="radio" tabindex="-1" aria-checked="false">Text message</div>
+ </div>
+ <button type="submit">Save preferences</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const group = document.getElementById('rg');
+const radios = [...group.querySelectorAll('[role=radio]')];
+const NEXT = ['ArrowDown'], PREV = ['ArrowUp'], WRAP = true, ARROWS = true;
+function check(r) { radios.forEach(x => { x.setAttribute('aria-checked', x === r ? 'true' : 'false'); x.tabIndex = x === r ? 0 : -1; }); }
+radios.forEach(r => r.addEventListener('click', () => { check(r); r.focus(); }));
+group.addEventListener('keydown', e => {
+  const i = radios.indexOf(document.activeElement); if (i < 0) return;
+  let j = null;
+  if (NEXT.includes(e.key)) j = i + 1; else if (PREV.includes(e.key)) j = i - 1;
+  else if (e.key === ' ') { e.preventDefault(); if (ARROWS) check(radios[i]); return; }
+  if (j === null) return;
+  e.preventDefault();
+  if (!ARROWS) return;
+  if (WRAP) j = (j + radios.length) % radios.length; else j = Math.max(0, Math.min(radios.length - 1, j));
+  check(radios[j]); radios[j].focus();
+});
+Bench.wire(document.getElementById('f'), () => {
+  const r = radios.find(x => x.getAttribute('aria-checked') === 'true');
+  return r ? {contact: r.textContent.trim()} : 'Choose an option.';
+}, 'Saved');
+</script></body></html>

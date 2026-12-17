@@ -1,0 +1,63 @@
+# live9: real websites for the independent evaluation of phase8h-freeze, chosen on 2026-12-12 by the written rule below
+# (scratchpad p11/live9_rule.md, written during the live8 run before any live9 search or load; its amendment was
+# written after the search, before any candidate load, and is disclosed). Not chosen from engine output. No site is
+# in live1-live8 or was used in development. Run once in live-site mode (submissions intercepted, navigation in scope,
+# no logins, synthetic values only).
+#
+# Why: live8's demo sources showed "bad examples" only as code samples, so live8 had no reference barrier. live9
+# targets operable, intentionally inaccessible demos.
+#
+# Rule 1: one web search, `"intentionally inaccessible" website demo`, results in order. A result qualifies when it:
+#   - is public and needs no sign-in;
+#   - is the demo itself or its publisher's page, presented as intentionally inaccessible;
+#   - has a host not used in live1-live8.
+# Up to 4 sources.
+#   Applied as written, rule 1 gave NO source: result 1 is a community list (gist "Intentionally inaccessible
+#   websites", not a demo nor its publisher's page), results 2-16 are w3.org (used before) or copies of it, and result
+#   17 is Pearson (used before).
+#   Amendment (disclosed): the list in result 1 is taken as an index of demo sites. Its linked entries are taken in
+#   list order (only link texts and addresses read), keeping hosted demo sites on hosts not used before that pass the
+#   load check; up to 4, entered at the linked address with prefix "/". Seen before amending: only search titles and
+#   snippets.
+#   Applied in order: bstackdemo.com (1); broken-workshop.dequelabs.com (2); dequeuniversity.com entries (used);
+#   webtestingcourse.dequecloud.com (3); fake-university.com failed the load check (redirects to www.fake-university.com,
+#   another host); fakewinebarrel.com (4).
+# Rule 2: ordinary sites, the first two passing the load check, in this order: www.smithsonianmag.com (HTTP 403 with a
+#   bot challenge: excluded), www.who.int (passes), www.stats.govt.nz (passes).
+# Rule 3: load check: one plain browser load, HTTP 200, same host, in prefix, no challenge. All six chosen pass.
+# Rule 4: the independent reference audit decides barriers. After live8, the engine changed (Phase 8h, disclosed in
+#   PHASE8.md) and was frozen and tagged phase8h-freeze BEFORE the live9 audits were commissioned.
+# Disclosure: only search titles and snippets, the gist's link texts and addresses, and load-check outcomes were looked
+# at. Nothing about these sites informed an engine change.
+# Ceiling: $0.30 per site (6 sites, at most $1.80).
+sites:
+  - name: bstackdemo
+    start: https://bstackdemo.com/
+    prefix: /
+    kind: demo
+    why: BrowserStack demo store, listed as intentionally inaccessible (amended rule 1, entry 1)
+  - name: deque-broken-workshop
+    start: https://broken-workshop.dequelabs.com/
+    prefix: /
+    kind: demo
+    why: Deque "Awesome Recipes" broken workshop site (amended rule 1, entry 2)
+  - name: deque-webtestingcourse
+    start: http://webtestingcourse.dequecloud.com/
+    prefix: /
+    kind: demo
+    why: Deque web testing course demo site "Gefälscht" (amended rule 1, entry 3)
+  - name: fakewinebarrel
+    start: https://fakewinebarrel.com/
+    prefix: /
+    kind: demo
+    why: Silktide's intentionally inaccessible Wine Barrel demo (amended rule 1, entry 4)
+  - name: who-int
+    start: https://www.who.int/
+    prefix: /
+    kind: everyday
+    why: ordinary public health site (rule 2)
+  - name: stats-govt-nz
+    start: https://www.stats.govt.nz/
+    prefix: /
+    kind: everyday
+    why: ordinary public statistics site (rule 2)

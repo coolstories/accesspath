@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Renew a library card</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.pick{position:relative;display:inline-block;margin-right:12px}.pick .btn{border:1px solid #889;padding:4px 10px;min-width:80px;cursor:pointer}.pick ul{position:absolute;list-style:none;margin:0;padding:0;border:1px solid #889;background:#fff;max-height:160px;overflow:auto;z-index:2}.pick li{padding:3px 10px;cursor:pointer}</style></head>
+<body><main id="main"><h1>Renew a library card</h1>
+<form id="f">
+ <p id="dob-l">Date of birth</p>
+ <div class="pick" id="pk-day"><div class="btn" tabindex="0" id="day-btn" aria-label="Day">Day</div><ul id="day-list" hidden></ul></div>
+ <div class="pick" id="pk-month"><div class="btn" tabindex="0" id="month-btn" aria-label="Month">Month</div><ul id="month-list" hidden></ul></div>
+ <label for="card">Card number</label> <input id="card">
+ <button type="submit">Renew card</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const val={};
+function wire(kind, items){ const btn=document.getElementById(kind+'-btn'), ul=document.getElementById(kind+'-list');
+  ul.innerHTML=items.map(x=>'<li>'+x+'</li>').join('');
+  btn.addEventListener('click',()=>{ ul.hidden=!ul.hidden; });
+  ul.addEventListener('click',e=>{ const li=e.target.closest('li'); if(!li) return; val[kind]=li.textContent; btn.textContent=li.textContent; ul.hidden=true; }); }
+wire('day', Array.from({length:28},(_,i)=>String(i+1)));
+wire('month', MONTHS);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!val.day||!val.month) return;
+  apSubmit('twin-dropdowns',{day:val.day, month:val.month, card:document.getElementById('card').value});});
+</script></body></html>

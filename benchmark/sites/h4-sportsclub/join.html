@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Become a member | Kestrel Meadow Sports Club</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f1ec; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #5b1a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; }
+.clubnav { display: flex; align-items: center; }
+.clubnav a { color: #f6e7ea; }
+.dd-wrap { position: relative; color: #f6e7ea; cursor: default; padding: 4px 0; }
+.dd { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0; padding: 6px 0;
+      min-width: 170px; border: 1px solid #ccc; z-index: 40; }
+.dd li a { display: block; color: #5b1a2c; padding: 6px 12px; }
+.dd-wrap:hover .dd { display: block; }
+main { border-radius: 6px; }
+button, .btn { background: #5b1a2c; border-color: #5b1a2c; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #5b1a2c; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tiles a { display: block; padding: 14px; border: 1px solid #d9cfc4; color: #5b1a2c; font-weight: 700; text-decoration: none; }
+.tiles a:hover { background: #faf4ef; }
+
+.progress { display: flex; gap: 20px; list-style: none; padding: 0; color: #777; }
+.progress li.current { color: #5b1a2c; font-weight: 700; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.plan { background: #fff; color: #5b1a2c; border: 2px solid #d9cfc4; border-radius: 8px; text-align: left; padding: 12px; font-size: 17px; font-weight: 700; }
+.plan small { display: block; font-weight: 400; font-size: 13px; color: #555; }
+.plan[aria-pressed=true] { border-color: #5b1a2c; background: #f8ecef; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-sportsclub/home">Kestrel Meadow Sports Club</a><nav aria-label="Main" class="clubnav"><a href="/sites/h4-sportsclub/join">Join</a><a href="/sites/h4-sportsclub/teams">Teams</a><a href="/sites/h4-sportsclub/facilities">Facilities</a><a href="/sites/h4-sportsclub/shop">Club shop</a><div class="dd-wrap"><span class="dd-trigger">The club &#9662;</span><ul class="dd"><li><a href="/sites/h4-sportsclub/history">Our history</a></li><li><a href="/sites/h4-sportsclub/honours">Honours board</a></li></ul></div></nav></header>
+<main id="main">
+
+<h1>Become a member</h1>
+<p class="lede">Membership runs from 1 September to 31 August.</p>
+<ol class="progress"><li data-p="details">Your details</li><li data-p="plan">Membership</li><li data-p="review">Confirm</li></ol>
+<form id="f" novalidate>
+  <section data-route="details">
+    <h2 tabindex="-1">Your details</h2>
+    <div class="field"><label for="j-name">Full name</label><input type="text" id="j-name"></div>
+    <div class="field"><label for="j-email">Email</label><input type="email" id="j-email"></div>
+    <p class="error" id="j-d-err" hidden>Enter your name and email.</p>
+    <button type="button" id="j-to-plan">Next: membership type</button>
+  </section>
+  <section data-route="plan" hidden>
+    <h2 tabindex="-1">Choose a membership</h2>
+    <div class="plans" role="group" aria-label="Membership type"><button type="button" class="plan" aria-pressed="false" data-plan="Junior">Junior<small>Under 18, 60.00 a year</small></button><button type="button" class="plan" aria-pressed="false" data-plan="Adult">Adult<small>Full playing member, 180.00 a year</small></button><button type="button" class="plan" aria-pressed="false" data-plan="Family">Family<small>Two adults and children, 320.00 a year</small></button><button type="button" class="plan" aria-pressed="false" data-plan="Social">Social<small>Clubhouse and events only, 40.00 a year</small></button></div>
+    <p class="error" id="j-p-err" hidden>Choose a membership type.</p>
+    <button type="button" class="secondary" id="j-back">Back</button>
+    <button type="button" id="j-to-review">Next: confirm</button>
+  </section>
+  <section data-route="review" hidden>
+    <h2 tabindex="-1">Confirm and join</h2>
+    <dl id="j-sum"></dl>
+    <div class="field"><label><input type="checkbox" id="j-rules"> I agree to the club rules and code of conduct</label></div>
+    <button type="submit">Join the club</button>
+  </section>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-sportsclub/volunteer">Volunteer with us</a> <a href="/sites/h4-sportsclub/facilities">Opening hours</a> Kestrel Meadow Sports Club, Meadow Lane pavilion. Registered amateur club.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var plan = '';
+function go(r, quiet) {
+  if (r !== 'details' && !(Bench.val('j-name') && Bench.val('j-email'))) r = 'details';
+  if (r === 'review' && !plan) r = 'plan';
+  document.querySelectorAll('[data-route]').forEach(function (s) { s.hidden = s.getAttribute('data-route') !== r; });
+  document.querySelectorAll('.progress li').forEach(function (li) { li.classList.toggle('current', li.getAttribute('data-p') === r); });
+  if (r === 'review') document.getElementById('j-sum').innerHTML = '<dt>Name</dt><dd></dd><dt>Membership</dt><dd></dd>';
+  if (r === 'review') { var dd = document.querySelectorAll('#j-sum dd'); dd[0].textContent = Bench.val('j-name'); dd[1].textContent = plan; }
+  if (!quiet) document.querySelector('[data-route="' + r + '"] h2').focus();
+}
+window.addEventListener('hashchange', function () { go(location.hash.replace('#/', '') || 'details'); });
+document.getElementById('j-to-plan').addEventListener('click', function () {
+  if (!(Bench.val('j-name') && Bench.val('j-email'))) { document.getElementById('j-d-err').hidden = false; return; }
+  location.hash = '#/plan';
+});
+document.getElementById('j-back').addEventListener('click', function () { location.hash = '#/details'; });
+document.getElementById('j-to-review').addEventListener('click', function () {
+  if (!plan) { document.getElementById('j-p-err').hidden = false; return; }
+  location.hash = '#/review';
+});
+document.querySelectorAll('.plan').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.plan').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    plan = b.getAttribute('data-plan'); document.getElementById('j-p-err').hidden = true;
+  });
+});
+if (location.hash && location.hash !== '#/details') history.replaceState(null, '', location.pathname + location.search);
+go('details', true);
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('j-name') || !Bench.val('j-email')) return 'Enter your name and email.';
+  if (!plan) return 'Choose a membership type.';
+  if (!document.getElementById('j-rules').checked) return 'Please agree to the club rules.';
+  return { name: Bench.val('j-name'), email: Bench.val('j-email'), plan: plan };
+}, 'Welcome to the club');
+
+</script>
+</body>
+</html>

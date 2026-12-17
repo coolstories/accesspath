@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patient portal registration (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Harbor Health Network</span>
+  <nav aria-label="Main"><a href="#find-care">Find care</a><a href="#locations">Locations</a><a href="#billing">Billing</a><a href="#sign-in">Sign in</a></nav>
+</header>
+<main>
+  <h1>Create your patient portal account</h1>
+  <p class="lede">Use a synthetic identity for testing.</p>
+  <form id="reg" novalidate>
+    <div class="field"><label for="fullname">Full name</label><input id="fullname" type="text" autocomplete="off"></div>
+    <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="off"></div>
+    <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="new-password" aria-describedby="pw-hint"><div class="hint" id="pw-hint">At least 10 characters.</div></div>
+    <div class="field"><label for="clinic">Preferred clinic</label>
+      <select id="clinic"><option value="">Select a clinic</option><option>Harbor Street Clinic</option><option>Maple Avenue Clinic</option><option>Westside Family Health</option></select></div>
+    <div class="field"><input id="terms" type="checkbox"> <label for="terms" style="display:inline">I accept the terms of use</label></div>
+    <button type="submit">Create account</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  Bench.wire(document.getElementById('reg'), () => {
+    const f = { full_name: Bench.val('fullname'), email: Bench.val('email'), password_length: String(Bench.val('pw').length),
+                clinic: Bench.val('clinic'), terms: String(document.getElementById('terms').checked) };
+    if (!f.full_name || !f.email || f.password_length < 10 || !f.clinic || f.terms !== 'true') return 'Please complete all fields and accept the terms.';
+    return f;
+  }, 'Account created');
+</script>
+</body>
+</html>

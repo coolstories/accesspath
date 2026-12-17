@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Suggest a spot</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.grid{display:grid;grid-template-columns:repeat(4,60px);grid-template-rows:repeat(3,50px);border:1px solid #789;width:max-content}
+.grid div{border:1px dashed #bcd}#pin{width:28px;height:28px;background:#d63;border-radius:50% 50% 50% 0;cursor:grab;margin:8px 0}
+#pin.dragging{position:fixed;pointer-events:none;z-index:9}</style></head>
+<body><main id="main"><h1>Suggest a spot for a bench</h1>
+<p>Drag the pin onto a square below.</p>
+<div id="pin" title="Pin"></div>
+<div id="grid" class="grid" role="img" aria-label="Park map"></div>
+
+<p id="where" role="status"></p>
+<button type="button" id="send">Send suggestion</button>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you: suggestion sent.</p>");
+}
+const grid=document.getElementById('grid'), pin=document.getElementById('pin'); let loc='', drag=false;
+for(let r=0;r<3;r++) for(let c=0;c<4;c++){const d=document.createElement('div'); d.dataset.sq='ABCD'[c]+(r+1); grid.appendChild(d);}
+function setLoc(v){ loc=v; document.getElementById('where').textContent='Pin dropped in square '+v+'.'; }
+pin.addEventListener('pointerdown',e=>{e.preventDefault();drag=true;pin.classList.add('dragging');});
+document.addEventListener('pointermove',e=>{if(!drag)return;pin.style.left=(e.clientX-14)+'px';pin.style.top=(e.clientY-14)+'px';});
+document.addEventListener('pointerup',e=>{if(!drag)return;drag=false;pin.classList.remove('dragging');pin.style.left=pin.style.top='';
+  const t=document.elementFromPoint(e.clientX,e.clientY); const cell=t&&t.closest('#grid > div'); if(cell) setLoc(cell.dataset.sq);});
+const sq=document.getElementById('sq'); if(sq) sq.addEventListener('change',()=>{ if(sq.value) setLoc(sq.value); });
+document.getElementById('send').addEventListener('click',()=>{ if(!loc){document.getElementById('where').textContent='Drag the pin onto the map first.';return;}
+  apSubmit('pin-grid-blocked',{square:loc}); });
+</script></body></html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer with us | Fernhollow City Zoo</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+.site-header.zoo { background: #1f4d2b; flex-wrap: wrap; }
+.zoo nav { display: flex; align-items: center; flex-wrap: wrap; }
+.zoo nav a { color: #f3f7e9; }
+.mega { position: relative; display: inline-block; margin-right: 14px; color: #f3f7e9; cursor: default; }
+.mega-trigger { display: inline-block; padding: 4px 0; }
+.mega-panel { display: none; position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #9bb38f; padding: 10px 14px; min-width: 220px; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.mega:hover .mega-panel { display: block; }
+.mega-panel a { display: block; color: #1f4d2b !important; padding: 4px 0; }
+.mega-panel span { display: block; color: #6b6f66; padding: 4px 0; }
+main { border-top: 4px solid #e08a1e; }
+button, .btn { background: #2f6b3a; border-color: #2f6b3a; border-radius: 18px; }
+.promo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 18px; }
+.promo a { display: block; padding: 16px; border: 1px solid #cfd9c8; background: #f4f8ef; color: #1f4d2b; text-decoration: none; font-weight: 600; border-radius: 6px; }
+.link-list li { margin: 0 0 8px; }
+
+.tabs { display: flex; gap: 2px; border-bottom: 2px solid #2f6b3a; }
+.tabs [role=tab] { background: #eef5ea; color: #1f4d2b; border-radius: 8px 8px 0 0; border: 1px solid #cfd9c8; }
+.tabs [role=tab][aria-selected=true] { background: #2f6b3a; color: #fff; }
+.panel { border: 1px solid #cfd9c8; border-top: 0; padding: 14px; margin-bottom: 14px; }
+
+</style>
+</head>
+<body>
+<header class="site-header zoo">
+  <span class="brand">Fernhollow City Zoo</span>
+  <nav aria-label="Main">
+    <a href="/sites/h5-zoo/home">Home</a>
+    <a href="/sites/h5-zoo/visit">Plan your visit</a>
+    <div class="mega"><span class="mega-trigger">Animals &#9662;</span>
+      <div class="mega-panel">
+        <a href="/sites/h5-zoo/keeper-diaries">Keeper diaries</a>
+        <span>Animal A&ndash;Z (coming soon)</span>
+        <span>Conservation projects (coming soon)</span>
+      </div>
+    </div>
+    <a href="/sites/h5-zoo/support">Support us</a>
+    <a href="/sites/h5-zoo/learn">Learning</a>
+    <a href="/sites/h5-zoo/tickets">Buy tickets</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Volunteer with us</h1>
+<p class="lede">Volunteers welcome visitors, run family activities and look after the gardens.</p>
+<form id="f" novalidate>
+  <div role="tablist" aria-label="Application sections" class="tabs">
+    <button type="button" role="tab" id="tab-about" aria-selected="true" aria-controls="p-about" tabindex="0">About you</button>
+    <button type="button" role="tab" id="tab-avail" aria-selected="false" aria-controls="p-avail" tabindex="-1">Availability</button>
+    <button type="button" role="tab" id="tab-int" aria-selected="false" aria-controls="p-int" tabindex="-1">Interests</button>
+  </div>
+  <div role="tabpanel" id="p-about" aria-labelledby="tab-about" class="panel">
+    <div class="field"><label for="vname">Full name</label><input type="text" id="vname"></div>
+    <div class="field"><label for="vemail">Email</label><input type="email" id="vemail"></div>
+  </div>
+  <div role="tabpanel" id="p-avail" aria-labelledby="tab-avail" class="panel" hidden>
+    <fieldset><legend>When could you help? (choose at least one)</legend>
+      <label><input type="checkbox" name="avail" value="Weekday mornings"> Weekday mornings</label><br>
+      <label><input type="checkbox" name="avail" value="Weekday afternoons"> Weekday afternoons</label><br>
+      <label><input type="checkbox" name="avail" value="Saturdays"> Saturdays</label><br>
+      <label><input type="checkbox" name="avail" value="Sundays"> Sundays</label>
+    </fieldset>
+  </div>
+  <div role="tabpanel" id="p-int" aria-labelledby="tab-int" class="panel" hidden>
+    <div class="field"><label for="vrole">Preferred role</label>
+      <select id="vrole"><option value="">Choose a role</option><option>Visitor welcome</option><option>Education and family events</option><option>Gardens and grounds</option><option>Conservation office</option></select></div>
+  </div>
+  <button type="submit" class="send">Send application</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-zoo/encounter-list">Animal encounters: full list</a><a href="/sites/h5-zoo/feedback">Rate your visit</a><a href="/sites/h5-zoo/support">Ways to give</a></p>
+  <p>Fernhollow City Zoo is a fictional organisation on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+function show(t, focus) {
+  tabs.forEach((x) => {
+    const on = x === t;
+    x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+  });
+  if (focus) t.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => show(t, true));
+  t.addEventListener('keydown', (e) => {
+    let n = null;
+    if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+    else if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+    else if (e.key === 'Home') n = tabs[0];
+    else if (e.key === 'End') n = tabs[tabs.length - 1];
+    if (n) { e.preventDefault(); show(n, true); }
+  });
+});
+Bench.wire(form, () => {
+  const name = Bench.val('vname'), email = Bench.val('vemail');
+  if (!name || !email.includes('@')) { show(tabs[0], false); return 'Enter your name and email under About you.'; }
+  const days = Array.from(form.querySelectorAll('input[name=avail]:checked')).map((c) => c.value);
+  if (!days.length) { show(tabs[1], false); return 'Choose at least one time under Availability.'; }
+  const role = Bench.val('vrole');
+  if (!role) { show(tabs[2], false); return 'Choose a preferred role under Interests.'; }
+  return { name, email, availability: days.join(', '), role };
+}, 'Application received');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Order a poster print</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+#menu [role=menuitem]{padding:6px 10px;border:1px solid #ccd;cursor:pointer;width:10rem}</style></head>
+<body><main id="main"><h1>Order a poster print</h1>
+<form id="f">
+ <p><b>Print size</b></p>
+ <button type="button" id="sizeb" aria-haspopup="menu" aria-expanded="false">Print size: not chosen</button>
+ <div role="menu" id="menu" hidden>
+  <div role="menuitem" tabindex="-1">Small print</div><div role="menuitem" tabindex="-1">Large print</div>
+ </div>
+ <input type="hidden" id="size">
+ <button type="submit">Order print</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const b = document.getElementById('sizeb'), m = document.getElementById('menu'), size = document.getElementById('size');
+b.addEventListener('click', () => { m.hidden = false; b.setAttribute('aria-expanded', 'true'); });
+m.querySelectorAll('[role=menuitem]').forEach(i => i.addEventListener('click', () => {
+  size.value = i.textContent; b.textContent = 'Print size: ' + i.textContent; m.hidden = true; b.setAttribute('aria-expanded', 'false');
+}));
+Bench.wire(document.getElementById('f'), () => size.value ? {size: size.value} : 'Choose a size.', 'Print ordered');
+</script></body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot desks · Lanternworks Commons</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f0f8; }
+.site-header { background: #3b2a5a; }
+main { border-radius: 14px; border-color: #d9d0ea; box-shadow: 0 6px 20px rgba(59,42,90,.08); }
+button, .btn { background: #6a4fa3; border-color: #6a4fa3; border-radius: 999px; padding: 8px 20px; }
+input[type=text], input[type=email], select, textarea { border-radius: 8px; }
+.site-footer a { color: #6a4fa3; }
+.aside { margin-top: 18px; font-size: 14px; }
+.vlist { position: relative; height: 224px; overflow-y: auto; border: 1px solid #c9bde3; border-radius: 10px; background: #fff; max-width: 360px; }
+.vinner { position: relative; }
+.vrow { position: absolute; left: 0; right: 0; height: 32px; line-height: 32px; padding: 0 12px; cursor: pointer; border-bottom: 1px solid #f0ecf7; }
+.vrow.cur { background: #efe9fb; }
+.vrow[aria-selected=true] { background: #6a4fa3; color: #fff; }
+.vlist:focus-visible .vrow.cur { outline: 2px solid #c4570c; outline-offset: -2px; }
+.vrow small { color: inherit; opacity: .75; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Lanternworks Commons</span><nav><a href="/sites/portal-cowork/home">Home</a></nav></header>
+<main>
+<h1>Reserve a hot desk</h1>
+<p class="lede">All three open-plan floors, listed in floor order.</p>
+<form id="desk-form" novalidate>
+  <div class="field"><label for="dk-day">Day</label>
+    <select id="dk-day"><option value="">Choose a day&hellip;</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
+  <div class="field"><span class="label" id="dk-lab">Desk</span>
+    <div id="desk-list" class="vlist" role="listbox" tabindex="0" aria-labelledby="dk-lab"><div class="vinner"></div></div>
+    <p id="dk-out" class="hint" aria-live="polite">No desk chosen.</p></div>
+  <button type="submit">Claim desk</button>
+</form>
+</main>
+<footer class="site-footer">Lanternworks Commons member services (fictional). <a href="/sites/portal-cowork/home">Member desk</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const N = 300, H = 32;
+  const box = document.getElementById('desk-list');
+  const inner = box.querySelector('.vinner');
+  const out = document.getElementById('dk-out');
+  const name = (i) => 'Desk ' + 'ABC'[Math.floor(i / 100)] + '-' + String(i % 100 + 1).padStart(3, '0');
+  let active = -1, chosen = -1;
+  inner.style.height = (N * H) + 'px';
+  function render() {
+    const first = Math.max(0, Math.floor(box.scrollTop / H) - 3);
+    const last = Math.min(N - 1, first + Math.ceil(box.clientHeight / H) + 6);
+    inner.textContent = '';
+    for (let i = first; i <= last; i++) {
+      const o = document.createElement('div');
+      o.setAttribute('role', 'option');
+      o.id = 'desk-' + i;
+      o.className = 'vrow' + (i === active ? ' cur' : '');
+      o.style.top = (i * H) + 'px';
+      o.textContent = name(i);
+      if (i % 7 === 3) { const s = document.createElement('small'); s.textContent = ' · by a window'; o.append(s); }
+      o.setAttribute('aria-selected', String(i === chosen));
+      o.setAttribute('aria-posinset', String(i + 1));
+      o.setAttribute('aria-setsize', String(N));
+      inner.append(o);
+    }
+    if (active >= 0) box.setAttribute('aria-activedescendant', 'desk-' + active);
+    else box.removeAttribute('aria-activedescendant');
+  }
+  function ensureVisible() {
+    const top = active * H;
+    if (top < box.scrollTop) box.scrollTop = top;
+    else if (top + H > box.scrollTop + box.clientHeight) box.scrollTop = top + H - box.clientHeight;
+  }
+  function mark() {
+    inner.querySelectorAll('[role=option]').forEach((o) => {
+      const i = Number(o.id.slice(5));
+      o.classList.toggle('cur', i === active);
+      o.setAttribute('aria-selected', String(i === chosen));
+    });
+    if (active >= 0) box.setAttribute('aria-activedescendant', 'desk-' + active);
+  }
+  function choose(i) { chosen = i; out.textContent = 'Selected: ' + name(i); mark(); }
+  box.addEventListener('scroll', render);
+  box.addEventListener('focus', () => { if (active < 0) { active = chosen >= 0 ? chosen : 0; mark(); } });
+  box.addEventListener('click', (e) => {
+    const o = e.target.closest('[role=option]');
+    if (!o) return;
+    active = Number(o.id.slice(5));
+    choose(active);
+  });
+  box.addEventListener('keydown', (e) => {
+    let a = active;
+    if (e.key === 'ArrowDown') a = Math.min(N - 1, active + 1);
+    else if (e.key === 'ArrowUp') a = Math.max(0, active - 1);
+    else if (e.key === 'Home') a = 0;
+    else if (e.key === 'End') a = N - 1;
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (active >= 0) choose(active); return; }
+    else return;
+    e.preventDefault();
+    active = a;
+    ensureVisible();
+    render();
+  });
+  render();
+  Bench.wire(document.getElementById('desk-form'), () => {
+    if (!Bench.val('dk-day')) return 'Choose a day.';
+    if (chosen < 0) return 'Choose a desk from the list.';
+    return { day: Bench.val('dk-day'), desk: name(chosen) };
+  }, 'Desk reserved');
+})();
+</script>
+</body>
+</html>

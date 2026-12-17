@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Set the heating</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>#rail{position:relative;width:14px;height:240px;background:#dde;margin:20px 40px;border-radius:7px;cursor:pointer}
+#cap{position:absolute;left:-9px;width:32px;height:16px;margin-bottom:-8px;bottom:0;background:#a33;border-radius:4px}</style></head>
+<body><main id="main"><h1>Room temperature</h1>
+<span id="t-lab">Target temperature</span>
+<div id="rail"><div id="cap" role="slider" tabindex="0" aria-labelledby="t-lab" aria-valuemin="16" aria-valuemax="28" aria-valuetext="Not set"></div></div>
+<p id="t-out">Tap the scale to choose.</p>
+<p><button type="button" id="apply">Apply setting</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+let temp=null; const rail=document.getElementById('rail'), cap=document.getElementById('cap');
+rail.addEventListener('pointerdown',(e)=>{ const r=rail.getBoundingClientRect(); const f=Math.min(1,Math.max(0,(r.bottom-e.clientY)/r.height));
+  temp=16+Math.round(f*12); cap.style.bottom=((temp-16)/12*100)+'%'; cap.setAttribute('aria-valuetext',temp+' degrees');
+  document.getElementById('t-out').textContent='Heating to '+temp+' degrees'; });
+document.getElementById('apply').addEventListener('click',()=>{ if(temp!==null) apSubmit('thermostat-range',{temp:String(temp)}); });
+</script></body></html>

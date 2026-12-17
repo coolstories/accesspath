@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mail handling · Lanternworks Commons</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f0f8; }
+.site-header { background: #3b2a5a; }
+main { border-radius: 14px; border-color: #d9d0ea; box-shadow: 0 6px 20px rgba(59,42,90,.08); }
+button, .btn { background: #6a4fa3; border-color: #6a4fa3; border-radius: 999px; padding: 8px 20px; }
+input[type=text], input[type=email], select, textarea { border-radius: 8px; }
+.site-footer a { color: #6a4fa3; }
+.aside { margin-top: 18px; font-size: 14px; }
+.sw { display: flex; align-items: center; gap: 12px; background: none; color: #2b1f44; border: none; padding: 6px 0; border-radius: 6px; text-align: left; }
+.sw .track { position: relative; width: 42px; height: 24px; border-radius: 12px; background: #c9c3d6; flex: none; transition: background .15s; }
+.sw .track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .15s; }
+.sw[aria-checked=true] .track { background: #6a4fa3; }
+.sw[aria-checked=true] .track::after { left: 21px; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Lanternworks Commons</span><nav><a href="/sites/portal-cowork/home">Home</a></nav></header>
+<main>
+<h1>Mail &amp; parcels</h1>
+<p class="lede">Choose what the front desk does with post that arrives for you.</p>
+<form id="ml" novalidate>
+  <div class="row">
+    <div class="field"><label for="ml-name">Name</label><input type="text" id="ml-name"></div>
+    <div class="field"><label for="ml-unit">Member number</label><input type="text" id="ml-unit"></div>
+  </div>
+  <div class="field"><span class="label">Services</span>
+    <button type="button" class="sw" role="switch" aria-checked="false" id="sw-hold"><span class="track"></span>Hold parcels at the desk</button>
+    <button type="button" class="sw" role="switch" aria-checked="false" id="sw-scan"><span class="track"></span>Scan envelopes and email me</button>
+    <button type="button" class="sw" role="switch" aria-checked="false" id="sw-fwd"><span class="track"></span>Forward letters weekly</button>
+  </div>
+  <div class="field"><label for="ml-email">Email for notifications</label><input type="email" id="ml-email"></div>
+  <button type="submit">Save mail preferences</button>
+</form>
+</main>
+<footer class="site-footer">Lanternworks Commons member services (fictional). <a href="/sites/portal-cowork/home">Member desk</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const sws = Array.from(document.querySelectorAll('[role=switch]'));
+  sws.forEach((s) => s.addEventListener('click', () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'))));
+  Bench.wire(document.getElementById('ml'), () => {
+    const on = sws.filter((s) => s.getAttribute('aria-checked') === 'true').map((s) => s.textContent.trim());
+    if (!Bench.val('ml-name') || !Bench.val('ml-unit')) return 'Add your name and member number.';
+    if (!on.length) return 'Turn on at least one service.';
+    if (!Bench.val('ml-email').includes('@')) return 'Add an email for notifications.';
+    return { name: Bench.val('ml-name'), member: Bench.val('ml-unit'), services: on.join('; '), email: Bench.val('ml-email') };
+  }, 'Mail preferences saved');
+})();
+</script>
+</body>
+</html>

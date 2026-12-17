@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patch test booking</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<style>
+body { background: #fff; margin: 0; padding: 14px 18px; font-family: system-ui, sans-serif; }
+.row-label { font-weight: 600; margin: 6px 0; }
+.pday, .ptime { display: inline-block; padding: 7px 12px; margin: 0 6px 6px 0; border: 1px solid #c9a88f; border-radius: 6px; cursor: pointer; user-select: none; }
+.pday.on, .ptime.on { background: #b4602f; color: #fff; border-color: #b4602f; }
+button { background: #b4602f; border-color: #b4602f; border-radius: 20px; }
+.err { color: #a1260d; font-size: 13px; min-height: 18px; }
+</style>
+</head>
+<body>
+<div class="row-label">Day</div><div id="days"><span class="pday" id="pd-tue" data-v="Tue 19 Jan">Tue 19 Jan</span><span class="pday" id="pd-wed" data-v="Wed 20 Jan">Wed 20 Jan</span><span class="pday" id="pd-thu" data-v="Thu 21 Jan">Thu 21 Jan</span><span class="pday" id="pd-fri" data-v="Fri 22 Jan">Fri 22 Jan</span><span class="pday" id="pd-sat" data-v="Sat 23 Jan">Sat 23 Jan</span></div>
+<div class="row-label">Time</div><div id="times"><span class="ptime" id="pt-0930" data-v="09:30">09:30</span><span class="ptime" id="pt-1100" data-v="11:00">11:00</span><span class="ptime" id="pt-1415" data-v="14:15">14:15</span><span class="ptime" id="pt-1645" data-v="16:45">16:45</span></div>
+<div class="field"><label for="pname">Name</label><input id="pname" type="text"></div>
+<p class="err" id="perr" role="alert"></p>
+<button type="button" id="pbook">Book patch test</button>
+<script>
+let day = '', time = '';
+function wireGroup(id, cls, setter) {
+  document.getElementById(id).addEventListener('mousedown', e => {
+    const s = e.target.closest('.' + cls); if (!s) return;
+    document.querySelectorAll('.' + cls).forEach(x => x.classList.toggle('on', x === s)); setter(s.dataset.v);
+  });
+}
+wireGroup('days', 'pday', v => { day = v; });
+wireGroup('times', 'ptime', v => { time = v; });
+document.getElementById('pbook').addEventListener('click', () => {
+  const name = document.getElementById('pname').value.trim(), err = document.getElementById('perr');
+  if (!day || !time) { err.textContent = 'Choose a day and a time.'; return; }
+  if (!name) { err.textContent = 'Enter your name.'; return; }
+  err.textContent = '';
+  parent.postMessage({ type: 'patch-test-booked', fields: { service: 'Patch test', day, time, name } }, location.origin);
+});
+window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.type === 'patch-test-failed') document.getElementById('perr').textContent = 'Something went wrong. Try again.'; });
+</script>
+</body>
+</html>

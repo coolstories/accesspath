@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group lesson | Glenbrae Mountain Resort</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf2f8; }
+.gl-top { background: #0f3554; color: #fff; display: flex; align-items: center; gap: 30px; padding: 12px 26px; }
+.gl-brand { color: #fff; font-weight: 800; letter-spacing: .04em; text-decoration: none; font-size: 18px; }
+.gl-top nav { display: flex; gap: 20px; align-items: center; }
+.gl-top nav a { color: #d9ecfa; text-decoration: none; }
+.gl-top nav a:hover { text-decoration: underline; }
+.gl-drop { position: relative; color: #d9ecfa; cursor: default; padding: 4px 0; }
+.gl-drop-menu { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0;
+  padding: 6px 0; min-width: 190px; border: 1px solid #9bb7cc; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.gl-drop:hover .gl-drop-menu { display: block; }
+.gl-top nav .gl-drop-menu a { color: #0f3554; display: block; padding: 6px 14px; }
+main { border-top: 4px solid #5aa6d6; border-radius: 0 0 6px 6px; }
+h1 { color: #0f3554; }
+button, .btn { background: #1d6fa5; border-color: #1d6fa5; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #1d6fa5; }
+.gl-hero { background: linear-gradient(160deg, #0f3554, #5aa6d6); color: #fff; padding: 22px; margin: -24px -28px 18px; }
+.gl-hero h1 { color: #fff; }
+.gl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gl-tile { display: block; border: 1px solid #b9cfdf; padding: 12px 14px; text-decoration: none; color: #0f3554; border-radius: 6px; }
+.gl-tile b { display: block; font-size: 16px; }
+.gl-tile span { color: #4a5a66; font-size: 13px; }
+.gl-links li { margin: 8px 0; }
+.site-footer a { color: #0f3554; }
+
+.lvls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lvl { border: 1px solid #8aa9c0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.lvl b, .lvl span { display: block; }
+.lvl span { font-size: 13px; color: #4a5a66; }
+.lvl.on { background: #0f3554; color: #fff; }
+.lvl.on span { color: #d9ecfa; }
+</style>
+</head>
+<body>
+<header class="gl-top">
+  <a class="gl-brand" href="/sites/h6-skiresort/home">GLENBRAE</a>
+  <nav aria-label="Main">
+    <a href="/sites/h6-skiresort/passes">Lift passes</a>
+    <a href="/sites/h6-skiresort/school">Ski school</a>
+    <a href="/sites/h6-skiresort/rentals">Rentals</a>
+    <div class="gl-drop"><span class="gl-drop-face">Mountain info &#9662;</span>
+      <ul class="gl-drop-menu">
+        <li><a href="/sites/h6-skiresort/lift-status">Lift status</a></li>
+        <li><a href="/sites/h6-skiresort/grooming">Grooming report</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main>
+<h1>Join a group lesson</h1>
+<p class="lede">Groups of up to eight, matched by level. Sessions run daily.</p>
+<form id="gl-form" novalidate>
+  <div class="field"><label for="gl-name">Your name</label><input id="gl-name" type="text"></div>
+  <div class="field"><span class="label">Your level</span>
+    <div class="lvls" id="gl-lvls">
+      <div class="lvl" data-level="First timer"><b>First timer</b><span>Never skied before</span></div>
+      <div class="lvl" data-level="Snowplough"><b>Snowplough</b><span>Can stop and turn on green runs</span></div>
+      <div class="lvl" data-level="Parallel"><b>Parallel</b><span>Linked turns on red runs</span></div>
+      <div class="lvl" data-level="Off-piste"><b>Off-piste</b><span>Confident anywhere on the hill</span></div>
+    </div>
+  </div>
+  <fieldset id="gl-sessions"><legend>Session</legend>
+    <p class="hint">Sessions open once you have picked your level.</p>
+    <label><input type="radio" name="gl-session" id="gl-s1" value="Morning 09:30" disabled> Morning, 09:30&ndash;12:00</label><br>
+    <label><input type="radio" name="gl-session" id="gl-s2" value="Afternoon 13:30" disabled> Afternoon, 13:30&ndash;16:00</label>
+  </fieldset>
+  <button type="submit">Join this group</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-skiresort/pass-request">Pass office</a>
+  <a href="/sites/h6-skiresort/snow-alerts">Snow alerts</a>
+  <span>Glenbrae Mountain Resort is a fictional resort on a synthetic test site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  let level = '';
+  const wrap = document.getElementById('gl-lvls');
+  wrap.addEventListener('click', function (e) {
+    const card = e.target.closest('.lvl');
+    if (!card) return;
+    level = card.dataset.level;
+    wrap.querySelectorAll('.lvl').forEach(function (x) { x.classList.toggle('on', x === card); });
+    document.querySelectorAll('input[name=gl-session]').forEach(function (r) { r.disabled = false; });
+  });
+  Bench.wire(document.getElementById('gl-form'), function () {
+    const name = Bench.val('gl-name');
+    const s = document.querySelector('input[name=gl-session]:checked');
+    if (!name) return 'Enter your name.';
+    if (!s) return 'Choose a session.';
+    if (!level) return 'Choose your level.';
+    return { name: name, level: level, session: s.value };
+  }, 'You have joined a group lesson');
+})();
+</script>
+</body>
+</html>

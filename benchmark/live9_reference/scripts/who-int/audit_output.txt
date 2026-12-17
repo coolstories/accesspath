@@ -1,0 +1,450 @@
+run started 2026-12-12T16:15:43.491040+00:00
+chromium 145.0.7632.6 viewport {'width': 1280, 'height': 860}
+
+=== TASK site-search: search the site for 'malaria' from the header search box ===
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&ae=g&auid=1628385959.1797092145&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=2021626800&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+   visible header search inputs: 1
+   [mouse] typed 'malaria' after click; visible autocomplete suggestions: 0
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malaria&q=malaria&wordsMode=AllWords
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=14&frm=0&apvc=1&ae=g&auid=1628385959.1797092145&dt=
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=750691127&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://b.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://b.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://b.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://b.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [mouse] clicked search submit -> URL https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malaria&q=malaria&wordsMode=AllWords
+   [mouse] results page title: 'Search results'; result items with 'alaria' text: 61
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=8&frm=0&apvc=1&ae=g&auid=160932004.1797092157&dt=Wo
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=421202069&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://p.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://p.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://p.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://p.clarity.ms/collect
+   [kbd] Tab x5 -> <INPUT #2f1e70f1-11a0-47fd-8f1e-de680d .form-control site-search__input> 'Search Input'
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malaria&q=malaria&wordsMode=AllWords
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=1&ae=g&auid=160932004.1797092157&dt=S
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1474952507&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+[safety] ABORTED POST (third-party) https://u.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://u.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://u.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://u.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [kbd] typed 'malaria' + Enter -> URL https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malaria&q=malaria&wordsMode=AllWords#gsc.tab=0&gsc.q=malaria&gsc.page=1
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=14&frm=0&apvc=1&ae=g&auid=359702706.1797092167&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1762052758&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://s.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://s.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://s.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://s.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [kbd2] Tab x5 -> <INPUT #2f1e70f1-11a0-47fd-8f1e-de680d .form-control site-search__input> 'Search Input'
+   [kbd2] Tab x1 -> <BUTTON #c48d7b1d-9b43-4e4c-9766-04e5c0 .site-search__submit button-reset> 'Search'
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malaria&q=malaria&wordsMode=AllWords
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=0&frm=0&apvc=1&ae=g&auid=359702706.1797092167&dt=Se
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=184777615&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [kbd2] Enter on submit button -> URL https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malaria&q=malaria&wordsMode=AllWords#gsc.tab=0&gsc.q=malaria&gsc.page=1
+
+=== TASK search-suggestion: pick an autocomplete suggestion from the header search ===
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=0&frm=0&apvc=1&ae=g&auid=2003226282.1797092178&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1442335309&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://g.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://g.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://g.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://g.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [mouse] suggestions visible after typing 'malar': 0
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=1&ae=g&auid=2053922857.1797092186&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=2085285545&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://h.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [kbd] Tab x5 -> <INPUT #2f1e70f1-11a0-47fd-8f1e-de680d .form-control site-search__input> 'Search Input'
+   [kbd] suggestions visible: 0
+   [kbd] ArrowDown -> input value now 'malar'; highlighted items: 0; active=<INPUT #2f1e70f1-11a0-47fd-8f1e-de680d .form-control site-search__input> 'malar'
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malar&q=malar&wordsMode=AllWords
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+   [kbd] Enter -> URL https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malar&q=malar&wordsMode=AllWords
+
+=== TASK mega-menu-open: open the 'Health topics' mega menu in the main navigation ===
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=14&frm=0&apvc=1&ae=g&auid=690103015.1797092197&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=837084240&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://l.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://l.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://l.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://l.clarity.ms/collect
+   panel id: mega-menu-7caae4354b5f40dea9c809892ea02199
+   [mouse] hover only -> aria-expanded=false panel visible=False
+   [mouse] click -> aria-expanded=true panel visible=True
+   [mouse] click again -> aria-expanded=false panel visible=False
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=3&frm=0&apvc=1&ae=g&auid=2057129804.1797092204&dt=W
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za20ozb78478
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1766137710&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+   [kbd] Tab x8 -> <BUTTON #data-toggle-2bdo28f8v . main-navigation-red__toggle button-rese> 'Health topics' aria-expanded=false
+   [kbd] Enter -> aria-expanded=true panel visible=True active=<A> 'All topics' href=/health-topics
+   [kbd] next Tab -> <A> 'Fact sheets' href=/news-room/fact-sheets inside panel=True
+   [kbd] Escape -> aria-expanded=false panel visible=False active=<BUTTON #data-toggle-2bdo28f8v .main-navigation-red__toggle button-reset> 'Health topics' aria-expanded=false
+   [kbd] Space on toggle -> aria-expanded=true panel visible=True
+   [kbd] Space again -> aria-expanded=false panel visible=False
+
+=== TASK mega-menu-link: follow 'Fact sheets' from the Health topics mega menu ===
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=1&frm=0&apvc=1&ae=g&auid=653088045.1797092215&dt=Wo
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=2048587716&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://r.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://r.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://r.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://r.clarity.ms/collect
+   [mouse] link href=/news-room/fact-sheets
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/news-room/fact-sheets
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://heatmaps.monsido.com/
+[safety] ABORTED POST (third-party) https://www.googletagmanager.com/td?id=GTM-REDACTED&v=3&t=t&pid=995560187&gtm=45He6c91v7847
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&ae=g&auid=653088045.1797092215&dt=Fa
+   [mouse] clicked 'Fact sheets' -> URL https://www.who.int/news-room/fact-sheets title='Fact sheets'
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=1&ae=g&auid=1673440869.1797092221&dt=
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za20ozb78478
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1013867217&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://e.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://e.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://e.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://e.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [kbd] Tab x8 -> <BUTTON #data-toggle-himt9ge0r . main-navigation-red__toggle button-rese> 'Health topics' aria-expanded=false
+   [kbd] Tab x1 -> <A> 'Fact sheets' href=/news-room/fact-sheets
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/news-room/fact-sheets
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za20gzb78478
+   [kbd] Enter on 'Fact sheets' -> URL https://www.who.int/news-room/fact-sheets title='Fact sheets'
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+
+=== TASK regions-selector: open the Regions selector and go to the Europe regional site (in scope) ===
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&ae=g&auid=449656603.1797092228&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=875877641&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://z.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://z.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://z.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://z.clarity.ms/collect
+   [mouse] click Regions -> aria-expanded=true panel #region-selector-redesign visible=True
+   [mouse] Europe href=https://www.who.int/europe/home
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/europe/home
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+   [mouse] clicked Europe -> URL https://www.who.int/europe/home
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=9&frm=0&apvc=1&ae=g&auid=1041024413.1797092235&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=2042486783&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://n.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://n.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://n.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://n.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [kbd] Tab x3 -> <BUTTON #data-toggle-342ajwolz .region-block__toggle button-reset> 'Regions' aria-expanded=false
+   [kbd] Enter -> aria-expanded=true panel visible=True active=<A .region-listing__link > 'Africa' href=https://www.afro.who.int/
+   [kbd] Tab x3 -> <A .region-listing__link > 'Europe' href=https://www.who.int/europe/home
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/europe/home
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=3&frm=0&apvc=1&ae=g&auid=1041024413.1797092235&dt=W
+   [kbd] Enter on Europe -> URL https://www.who.int/europe/home
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=1&ae=g&auid=1548653688.1797092242&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1002988021&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://s.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://s.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://s.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://s.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [kbd-esc] Tab x3 -> <BUTTON #data-toggle-fd7rrsiab .region-block__toggle button-reset> 'Regions' aria-expanded=false
+   [kbd-esc] Enter then Escape -> aria-expanded=false active=<BUTTON #data-toggle-fd7rrsiab .region-block__toggle button-reset> 'Regions' aria-expanded=false
+
+=== TASK language-selector: switch the site language to French ===
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=11&frm=0&apvc=1&ae=g&auid=1692707110.1797092248&dt=
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1535679420&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://l.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://l.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://l.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://l.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [mouse] click English -> aria-expanded=true panel visible=True
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/fr/home
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&ae=g&auid=1692707110.1797092248&dt=
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=209006327&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+   [mouse] clicked Français -> URL https://www.who.int/fr/home html lang=fr
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=18&frm=0&apvc=1&ae=g&auid=1882751925.1797092256&dt=
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za20ozb78478
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=140870809&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://o.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://o.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://o.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://o.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [kbd] Tab x4 -> <BUTTON #data-toggle-1mv8jllze .language-selector-red__toggle button-res> 'English' aria-expanded=false
+   [kbd] Enter -> aria-expanded=true panel visible=True active=<BUTTON .language-listing__link button-reset> 'العربية'
+   [kbd] Tab x2 -> <BUTTON .language-listing__link button-reset> 'Français'
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/fr/home
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za20gzb78478
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=7&frm=0&apvc=1&ae=g&auid=1882751925.1797092256&dt=S
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=742703104&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://a.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://a.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://a.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://a.clarity.ms/collect
+   [kbd] Enter on Français -> URL https://www.who.int/fr/home html lang=fr
+
+=== TASK image-credits: expand the hero image 'Credits' panel ===
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=1&frm=0&apvc=1&ae=g&auid=1458275600.1797092265&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=366070041&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://b.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://b.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://b.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://b.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   before: aria-expanded=false content visible=False
+   [mouse] click -> aria-expanded=true content visible=True text='The Global Fund/Vincent Becker\nA mother and her 8-month-old '
+   [mouse] click again -> aria-expanded=false content visible=False
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=8&frm=0&apvc=1&ae=g&auid=2118452797.1797092271&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=870685705&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://r.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://r.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://r.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://r.clarity.ms/collect
+   [kbd] Tab x15 -> <BUTTON .sf-image-credit__label> 'Credits' aria-expanded=false
+   [kbd] Enter -> aria-expanded=true content visible=True
+   [kbd] Enter again -> aria-expanded=false content visible=False
+   [kbd] Space -> aria-expanded=true content visible=True
+
+=== TASK latest-news-card: open the first 'Latest news' article card ===
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=2&frm=0&apvc=1&ae=g&auid=2061296092.1797092280&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za20ozb78478
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=2115883165&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   first news card href=/news/item/11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-income-countries-new-who-report
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/news/item/11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-income-countries-new-who-report
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v896674526za20gzb78478
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=19&frm=0&apvc=1&ae=g&auid=2061296092.1797092280&dt=
+   [mouse] click card -> URL https://www.who.int/news/item/11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-income-countries-new-who-report title='High-income countries spend over 300 times more on health per person than low-income countries – new WHO report'
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=19&frm=0&apvc=1&ae=g&auid=1905093461.1797092286&dt=
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=2040821895&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://t.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://t.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://t.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://t.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [kbd] Tab x17 -> <A .link-container> '11 December 2026 News release High-income countrie' href=/news/item/11-12-2026-high-income-countries-spend-over-300-t
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/news/item/11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-income-countries-new-who-report
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [kbd] Enter -> URL https://www.who.int/news/item/11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-income-countries-new-who-report title='High-income countries spend over 300 times more on health per person than low-income countries – new WHO report'
+
+=== TASK emergencies-card: open the first 'Latest on emergencies' card ===
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=1&ae=g&auid=98536594.1797092293&dt=Wo
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=13&frm=0&apvc=1&ae=g&auid=98536594.1797092293&dt=Wo
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20ozb7847826
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=766413852&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://f.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   first emergencies card href=https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v896674526za20gzb7847826
+   [mouse] click centre of card -> URL https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=17&frm=0&apvc=1&ae=g&auid=499768290.1797092298&dt=W
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v896674526za
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v896674526za20ozb78478
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1822007378&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://n.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://n.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://n.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://n.clarity.ms/collect
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+   [kbd] Tab x22 -> <A .card__link> href=https://www.who.int/emergencies/disease-outbreak-news/item/2
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v896674526za
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v896674526za20gzb78478
+[safety] ABORTED POST (third-party) https://www.google.com/ccm/collect?rcb=6&frm=0&apvc=1&ae=g&auid=499768290.1797092298&dt=Eb
+[safety] ABORTED POST (third-party) https://fndrsp.net/tb
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=381285267&t=pageview&_s=1&dl=http
+   [kbd] Enter -> URL https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632
+
+=== safety log summary ===
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malaria&q=malaria&wordsMode=AllWords
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malaria&q=malaria&wordsMode=AllWords
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malaria&q=malaria&wordsMode=AllWords
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malar&q=malar&wordsMode=AllWords
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/news-room/fact-sheets
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/news-room/fact-sheets
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/europe/home
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/europe/home
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/fr/home
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/fr/home
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/news/item/11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-income-countries-new-who-report
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/news/item/11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-income-countries-new-who-report
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/
+[safety] top-level navigation (GET, in scope) -> https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632
+third-party POSTs aborted: 298
+429s: []
+run finished 2026-12-12T16:18:24.952926+00:00

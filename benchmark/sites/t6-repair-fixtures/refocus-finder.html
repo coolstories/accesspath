@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Product code</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.fd{cursor:pointer;border:1px solid #999;padding:2px 6px}.pop div{cursor:pointer;padding:3px}</style></head>
+<body><main id="main"><h1>Return an item (synthetic)</h1>
+<!-- The code field takes focus back on blur until a code is picked with the click-only finder. -->
+<label for="ref">Order number</label><input id="ref">
+<label for="code">Product code</label><input id="code"> <span class="fd" id="fd" title="Look up a code">Look up a code</span>
+<div class="pop" id="pop" hidden><div data-c="KT-11">KT-11 Kettle</div><div data-c="TS-40">TS-40 Toaster</div></div>
+<p><button type="button" id="send">Start return</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+</script>
+<script>
+const code=document.getElementById('code'), pop=document.getElementById('pop'); let picked=false;
+code.addEventListener('blur',()=>{ if(!picked) setTimeout(()=>code.focus(),0); });
+document.getElementById('fd').addEventListener('mousedown',e=>e.preventDefault());
+pop.addEventListener('mousedown',e=>e.preventDefault());
+document.getElementById('fd').addEventListener('click',()=>{ pop.hidden=!pop.hidden; });
+pop.querySelectorAll('div').forEach(d=>d.addEventListener('click',()=>{ code.value=d.dataset.c; picked=true; pop.hidden=true; }));
+document.getElementById('send').addEventListener('click',()=>{ const ref=document.getElementById('ref').value; if(picked&&ref) apSubmit('refocus-finder',{order:ref,code:code.value}); });
+</script></body></html>

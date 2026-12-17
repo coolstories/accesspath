@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve a picnic shelter | Fernhollow City Zoo</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+.site-header.zoo { background: #1f4d2b; flex-wrap: wrap; }
+.zoo nav { display: flex; align-items: center; flex-wrap: wrap; }
+.zoo nav a { color: #f3f7e9; }
+.mega { position: relative; display: inline-block; margin-right: 14px; color: #f3f7e9; cursor: default; }
+.mega-trigger { display: inline-block; padding: 4px 0; }
+.mega-panel { display: none; position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #9bb38f; padding: 10px 14px; min-width: 220px; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.mega:hover .mega-panel { display: block; }
+.mega-panel a { display: block; color: #1f4d2b !important; padding: 4px 0; }
+.mega-panel span { display: block; color: #6b6f66; padding: 4px 0; }
+main { border-top: 4px solid #e08a1e; }
+button, .btn { background: #2f6b3a; border-color: #2f6b3a; border-radius: 18px; }
+.promo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 18px; }
+.promo a { display: block; padding: 16px; border: 1px solid #cfd9c8; background: #f4f8ef; color: #1f4d2b; text-decoration: none; font-weight: 600; border-radius: 6px; }
+.link-list li { margin: 0 0 8px; }
+
+.parkmap .shelter rect { fill: #fff; stroke: #2f6b3a; stroke-width: 2; cursor: pointer; }
+.parkmap .shelter text { font-size: 12px; fill: #1f4d2b; pointer-events: none; }
+.parkmap .shelter.on rect { fill: #2f6b3a; } .parkmap .shelter.on text { fill: #fff; }
+
+</style>
+</head>
+<body>
+<header class="site-header zoo">
+  <span class="brand">Fernhollow City Zoo</span>
+  <nav aria-label="Main">
+    <a href="/sites/h5-zoo/home">Home</a>
+    <a href="/sites/h5-zoo/visit">Plan your visit</a>
+    <div class="mega"><span class="mega-trigger">Animals &#9662;</span>
+      <div class="mega-panel">
+        <a href="/sites/h5-zoo/keeper-diaries">Keeper diaries</a>
+        <span>Animal A&ndash;Z (coming soon)</span>
+        <span>Conservation projects (coming soon)</span>
+      </div>
+    </div>
+    <a href="/sites/h5-zoo/support">Support us</a>
+    <a href="/sites/h5-zoo/learn">Learning</a>
+    <a href="/sites/h5-zoo/tickets">Buy tickets</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Reserve a picnic shelter</h1>
+<p class="lede">Covered shelters for up to 30 people, bookable for a whole day. $50 per day.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label">Choose a shelter on the map</span>
+  <svg class="parkmap" width="360" height="200" viewBox="0 0 360 200" aria-hidden="true">
+    <rect width="360" height="200" fill="#e4eedb"/><path d="M0 100 Q180 60 360 110" stroke="#c8b48a" stroke-width="10" fill="none"/>
+    <g class="shelter" data-shelter="Lakeside shelter" transform="translate(40,40)"><rect width="100" height="44" rx="6"/><text x="50" y="27" text-anchor="middle">Lakeside</text></g>
+    <g class="shelter" data-shelter="Meerkat Meadow shelter" transform="translate(200,30)"><rect width="100" height="44" rx="6"/><text x="50" y="27" text-anchor="middle">Meerkat</text></g>
+    <g class="shelter" data-shelter="Oak Grove shelter" transform="translate(60,140)"><rect width="100" height="44" rx="6"/><text x="50" y="27" text-anchor="middle">Oak</text></g>
+    <g class="shelter" data-shelter="Savannah View shelter" transform="translate(230,130)"><rect width="100" height="44" rx="6"/><text x="50" y="27" text-anchor="middle">Savannah</text></g>
+  </svg></div>
+  <div class="field"><label for="shelter-list">Or choose from the list</label>
+    <select id="shelter-list"><option value="">Choose a shelter</option><option>Lakeside shelter</option><option>Meerkat Meadow shelter</option><option>Oak Grove shelter</option><option>Savannah View shelter</option></select></div>
+  <div class="field"><label for="pdate">Date</label>
+    <select id="pdate"><option value="">Choose</option><option>Saturday 3 October 2026</option><option>Sunday 4 October 2026</option><option>Saturday 10 October 2026</option></select></div>
+  <div class="field"><label for="psize">Group size</label><input type="text" id="psize" inputmode="numeric"></div>
+  <div class="field"><label for="pname">Organiser's name</label><input type="text" id="pname"></div>
+  <button type="submit">Book the shelter</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-zoo/encounter-list">Animal encounters: full list</a><a href="/sites/h5-zoo/feedback">Rate your visit</a><a href="/sites/h5-zoo/support">Ways to give</a></p>
+  <p>Fernhollow City Zoo is a fictional organisation on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const sel = document.getElementById('shelter-list');
+function mark(name) { document.querySelectorAll('.shelter').forEach((g) => g.classList.toggle('on', g.dataset.shelter === name)); }
+document.querySelectorAll('.shelter').forEach((g) => g.addEventListener('click', () => { sel.value = g.dataset.shelter; mark(g.dataset.shelter); }));
+sel.addEventListener('change', () => mark(sel.value));
+Bench.wire(form, () => {
+  const shelter = sel.value;
+  if (!shelter) return 'Choose a shelter.';
+  const date = Bench.val('pdate');
+  if (!date) return 'Choose a date.';
+  const n = Number(Bench.val('psize'));
+  if (!(n >= 1 && n <= 30)) return 'Enter a group size from 1 to 30.';
+  const name = Bench.val('pname');
+  if (!name) return "Enter the organiser's name.";
+  return { shelter, date, group_size: n, organiser: name };
+}, 'Shelter booked');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday snow camp | Glenbrae Mountain Resort</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf2f8; }
+.gl-top { background: #0f3554; color: #fff; display: flex; align-items: center; gap: 30px; padding: 12px 26px; }
+.gl-brand { color: #fff; font-weight: 800; letter-spacing: .04em; text-decoration: none; font-size: 18px; }
+.gl-top nav { display: flex; gap: 20px; align-items: center; }
+.gl-top nav a { color: #d9ecfa; text-decoration: none; }
+.gl-top nav a:hover { text-decoration: underline; }
+.gl-drop { position: relative; color: #d9ecfa; cursor: default; padding: 4px 0; }
+.gl-drop-menu { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0;
+  padding: 6px 0; min-width: 190px; border: 1px solid #9bb7cc; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.gl-drop:hover .gl-drop-menu { display: block; }
+.gl-top nav .gl-drop-menu a { color: #0f3554; display: block; padding: 6px 14px; }
+main { border-top: 4px solid #5aa6d6; border-radius: 0 0 6px 6px; }
+h1 { color: #0f3554; }
+button, .btn { background: #1d6fa5; border-color: #1d6fa5; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #1d6fa5; }
+.gl-hero { background: linear-gradient(160deg, #0f3554, #5aa6d6); color: #fff; padding: 22px; margin: -24px -28px 18px; }
+.gl-hero h1 { color: #fff; }
+.gl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gl-tile { display: block; border: 1px solid #b9cfdf; padding: 12px 14px; text-decoration: none; color: #0f3554; border-radius: 6px; }
+.gl-tile b { display: block; font-size: 16px; }
+.gl-tile span { color: #4a5a66; font-size: 13px; }
+.gl-links li { margin: 8px 0; }
+.site-footer a { color: #0f3554; }
+
+.kc-acc h3 { margin: 0; }
+.kc-acc h3 button { width: 100%; text-align: left; background: #f3f8fc; color: #0f3554; border: 1px solid #8aa9c0; border-radius: 0; margin-top: 6px; }
+.kc-acc h3 button[aria-expanded=true] { background: #0f3554; color: #fff; }
+.kc-acc [role=region] { border: 1px solid #8aa9c0; border-top: 0; padding: 4px 14px 10px; }
+</style>
+</head>
+<body>
+<header class="gl-top">
+  <a class="gl-brand" href="/sites/h6-skiresort/home">GLENBRAE</a>
+  <nav aria-label="Main">
+    <a href="/sites/h6-skiresort/passes">Lift passes</a>
+    <a href="/sites/h6-skiresort/school">Ski school</a>
+    <a href="/sites/h6-skiresort/rentals">Rentals</a>
+    <div class="gl-drop"><span class="gl-drop-face">Mountain info &#9662;</span>
+      <ul class="gl-drop-menu">
+        <li><a href="/sites/h6-skiresort/lift-status">Lift status</a></li>
+        <li><a href="/sites/h6-skiresort/grooming">Grooming report</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main>
+<h1>Holiday snow camps</h1>
+<p class="lede">Five mornings of lessons and snow games, 09:00 to 12:30, for ages 5 to 12.</p>
+<form id="kc-form" novalidate>
+  <div class="field"><label for="kc-name">Child's name</label><input id="kc-name" type="text"></div>
+  <div class="field"><label for="kc-age">Age</label><select id="kc-age"><option value="">Choose</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+  <div class="field"><span class="label">Camp week</span>
+    <div class="kc-acc">
+      <h3><button type="button" id="kc-h1" aria-expanded="false" aria-controls="kc-p1">February half-term &middot; 16&ndash;20 Feb</button></h3>
+      <div id="kc-p1" role="region" aria-labelledby="kc-h1" hidden><p>Lower Glen nursery slopes. Six places left.</p>
+        <label><input type="radio" name="kc-week" value="February half-term"> Book this week</label></div>
+      <h3><button type="button" id="kc-h2" aria-expanded="false" aria-controls="kc-p2">Easter week one &middot; 30 Mar&ndash;3 Apr</button></h3>
+      <div id="kc-p2" role="region" aria-labelledby="kc-h2" hidden><p>Upper Corrie, with a race on Friday.</p>
+        <label><input type="radio" name="kc-week" value="Easter week one"> Book this week</label></div>
+      <h3><button type="button" id="kc-h3" aria-expanded="false" aria-controls="kc-p3">Easter week two &middot; 6&ndash;10 Apr</button></h3>
+      <div id="kc-p3" role="region" aria-labelledby="kc-h3" hidden><p>Spring snow camp; finishes with a picnic.</p>
+        <label><input type="radio" name="kc-week" value="Easter week two"> Book this week</label></div>
+    </div>
+  </div>
+  <div class="field"><label><input type="checkbox" id="kc-lunch"> Add supervised lunch until 13:30</label></div>
+  <button type="submit">Reserve a camp place</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-skiresort/pass-request">Pass office</a>
+  <a href="/sites/h6-skiresort/snow-alerts">Snow alerts</a>
+  <span>Glenbrae Mountain Resort is a fictional resort on a synthetic test site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  document.querySelectorAll('.kc-acc button[aria-controls]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!open));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+    });
+  });
+  Bench.wire(document.getElementById('kc-form'), function () {
+    const name = Bench.val('kc-name'), age = Bench.val('kc-age');
+    const w = document.querySelector('input[name=kc-week]:checked');
+    if (!name || !age) return "Enter the child's name and age.";
+    if (!w) return 'Choose a camp week.';
+    return { child: name, age: age, week: w.value, lunch: document.getElementById('kc-lunch').checked ? 'yes' : 'no' };
+  }, 'Camp place reserved');
+})();
+</script>
+</body>
+</html>

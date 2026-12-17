@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Query a meter reading</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#vp{height:240px;overflow-y:auto;position:relative;border:1px solid #889}.rd{position:absolute;left:0;right:0;height:40px;display:grid;grid-template-columns:80px 100px 1fr;gap:8px;padding:0 8px;align-items:center;cursor:pointer;border-bottom:1px solid #eee}.rd.sel{background:#dde}</style></head>
+<body><main id="main"><h1>Query a meter reading (synthetic)</h1>
+<!-- A TRUE BARRIER: a long virtual list (300 readings, two rows rendered beyond the visible ones) of click-only rows,
+     redrawn on every scroll and pick. A repair that makes every row a button must keep focus on the same reading when
+     focusing a row scrolls the list and redraws it. -->
+<form id="f">
+<div id="vp" aria-label="Meter readings"><div id="sp"></div></div>
+<p id="out">No reading selected.</p>
+<p><label for="why">Why is it wrong?</label> <select id="why"><option value="">Select</option><option>Estimated, not read</option><option>Too high</option><option>Wrong meter</option></select></p>
+<button type="submit">Send query</button></form></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+</script>
+<script>
+const R=40,N=300; const vp=document.getElementById('vp'); document.getElementById('sp').style.height=(N*R)+'px';
+let pick=null; const id=i=>'M-'+(90000-i*3);
+function draw(){ vp.querySelectorAll('.rd').forEach(r=>r.remove());
+  const a=Math.floor(vp.scrollTop/R), b=Math.min(N-1,a+Math.ceil(240/R)+1);
+  for(let i=a;i<=b;i++){ const r=document.createElement('div'); r.className='rd'+(pick===id(i)?' sel':''); r.dataset.id=id(i); r.style.top=(i*R)+'px';
+    r.innerHTML='<span>'+id(i)+'</span><span>'+(1000+i*17)+' kWh</span><span>'+(i%2?'Estimated':'Read by engineer')+'</span>'; vp.appendChild(r);} }
+vp.addEventListener('scroll',draw);
+vp.addEventListener('click',e=>{ const r=e.target.closest('.rd'); if(!r) return; pick=r.dataset.id; draw(); document.getElementById('out').textContent='Selected '+pick+'.'; });
+draw();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!pick) return; apSubmit('meter-log',{reading:pick, why:document.getElementById('why').value});});
+</script></body></html>

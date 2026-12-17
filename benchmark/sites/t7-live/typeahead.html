@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Encyclopedia (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>[role=option][aria-selected=true]{outline:2px solid #06c}</style></head>
+<body><main><h1>Encyclopedia</h1>
+<p>Test fixture: a search box whose suggestions are links inside options. A keyboard user reaches them with the arrow
+keys (aria-activedescendant) and Enter; Tab never stops on them.</p>
+<label for="s">Search the encyclopedia</label>
+<input id="s" role="combobox" aria-expanded="false" aria-controls="lb" aria-autocomplete="list" autocomplete="off">
+<ul id="lb" role="listbox" aria-label="Search results" hidden></ul>
+<p id="out"></p>
+<a href="#top">Back to top</a>
+</main>
+<script>
+const s = document.getElementById('s'), lb = document.getElementById('lb'), out = document.getElementById('out');
+let items = [], idx = -1;
+function render() {
+  const q = s.value.trim();
+  lb.innerHTML = '';
+  if (!q) { lb.hidden = true; s.setAttribute('aria-expanded', 'false'); return; }
+  items = [[q + ' (art)', 'Article: ' + q], ['Search for pages containing ' + q, 'Full-text results for ' + q]];
+  items.forEach(([label, result], i) => {
+    const li = document.createElement('li'); li.setAttribute('role', 'option'); li.id = 'opt-' + i;
+    const a = document.createElement('a'); a.href = '#'; a.tabIndex = -1; a.textContent = label;
+    a.addEventListener('click', ev => { ev.preventDefault(); out.textContent = result; lb.hidden = true; });
+    li.appendChild(a); lb.appendChild(li); });
+  lb.hidden = false; s.setAttribute('aria-expanded', 'true'); idx = -1; s.removeAttribute('aria-activedescendant');
+}
+s.addEventListener('input', render);
+s.addEventListener('keydown', ev => {
+  if (lb.hidden) return;
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+    ev.preventDefault(); idx = (idx + (ev.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length;
+    [...lb.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === idx)));
+    s.setAttribute('aria-activedescendant', 'opt-' + idx);
+  } else if (ev.key === 'Enter' && idx >= 0) { ev.preventDefault(); lb.children[idx].querySelector('a').click(); }
+});
+</script></body></html>

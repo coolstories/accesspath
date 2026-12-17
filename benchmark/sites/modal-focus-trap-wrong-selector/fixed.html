@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order review (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Juniper Outfitters</span>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#sale">Sale</a><a href="#stores">Stores</a><a href="#cart">Cart</a></nav>
+</header>
+<main>
+  <h1>Review your order</h1>
+  <p>Ship to: <span id="addr-view">48 Harbor Road, Fairhaven</span></p>
+  <button type="button" class="secondary" id="edit">Edit address</button>
+  <form id="review" novalidate style="margin-top:14px">
+    <div class="field"><input type="checkbox" id="gift"> <label for="gift" style="display:inline">This order is a gift</label></div>
+    <button type="submit">Place order</button>
+  </form>
+</main>
+<div class="backdrop" id="addr-backdrop" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="addr-title" id="addr-dlg" tabindex="-1">
+    <h2 id="addr-title">Edit shipping address</h2>
+    <div class="dialog-content">
+      <div class="field"><label for="street">Street address</label><input id="street" type="text" autocomplete="off"></div>
+      <div class="field"><label for="acity">City</label><input id="acity" type="text" autocomplete="off" value="Fairhaven"></div>
+      <div class="actions"><button type="button" class="secondary" id="acancel">Cancel</button><button type="button" id="asave">Save address</button></div>
+    </div>
+  </div>
+</div>
+<main hidden>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const bd = document.getElementById('addr-backdrop');
+  const dlg = document.getElementById('addr-dlg');
+  const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]';
+  let saved = [];
+  function openDlg() {
+    bd.hidden = false;
+    // Make everything outside the dialog body unfocusable while the dialog is open.
+    saved = Array.from(document.querySelectorAll(FOCUSABLE)).filter((el) => el !== dlg && !el.closest('.dialog-content'));
+    saved.forEach((el) => { el.dataset.prevTab = el.getAttribute('tabindex') ?? ''; el.setAttribute('tabindex', '-1'); });
+    const first = dlg.querySelector('.dialog-content input');
+    (first || dlg).focus();
+  }
+  function closeDlg() {
+    bd.hidden = true;
+    saved.forEach((el) => { if (el.dataset.prevTab) el.setAttribute('tabindex', el.dataset.prevTab); else el.removeAttribute('tabindex'); delete el.dataset.prevTab; });
+    document.getElementById('edit').focus();
+  }
+  document.getElementById('edit').addEventListener('click', openDlg);
+  document.getElementById('acancel').addEventListener('click', closeDlg);
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDlg(); });
+  document.getElementById('asave').addEventListener('click', () => {
+    const s = document.getElementById('street').value.trim();
+    if (s) document.getElementById('addr-view').textContent = s + ', ' + document.getElementById('acity').value.trim();
+    closeDlg();
+  });
+  Bench.wire(document.getElementById('review'), () => {
+    return { street: document.getElementById('street').value.trim(), city: document.getElementById('acity').value.trim(),
+             gift: String(document.getElementById('gift').checked) };
+  }, 'Order placed');
+</script>
+</body>
+</html>

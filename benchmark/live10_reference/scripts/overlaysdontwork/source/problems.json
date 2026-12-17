@@ -1,0 +1,16 @@
+{
+ "problems": [
+  "global-problems",
+  "color-conveys-information",
+  "disclosure-controls",
+  "inaccessible-lists",
+  "lang-direction",
+  "layout-table",
+  "link-text",
+  "tables-for-bullets",
+  "unlabelled-form-fields",
+  "images-of-text",
+  "form-submits-without-button",
+  "misidentified-language"
+ ]
+}

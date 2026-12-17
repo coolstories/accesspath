@@ -1,0 +1,56 @@
+site: accessible-breakdown
+audited_at: "2026-12-11T19:29:17Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 via Playwright (backend/.venv python), viewport 1280x860.
+  Start https://practice.accessible.org/keyboard-breakdown (301 to /keyboard-breakdown/, HTTP 200,
+  no bot challenge). Scope = path prefix /keyboard-breakdown. Safety routing (scripts/accessible-breakdown/safety.py,
+  own copy) aborts any non-GET/HEAD/OPTIONS request, any WebSocket and any top-level or popup navigation
+  leaving the prefix. Aborted attempts: one deliberate mouse click on "Back to the practice page"
+  (top-level navigation to /keyboard-practice aborted, done only to confirm the content links leave
+  scope). No POST or WebSocket was seen.
+  Files read: served HTML, rendered DOM and the site stylesheet /_astro/Base.CO4Y74e9.css (saved in
+  scripts/accessible-breakdown/source/). The only script on the page is the inline header nav-toggle
+  script. Script used: scripts/accessible-breakdown/audit.py (output in audit_output.txt). It lists
+  every a/button/input/[tabindex]/[onclick] element, lists JS event listeners through CDP
+  (DOMDebugger.getEventListeners), clicks every visual "control" in the issue preview panels and diffs
+  the DOM, records the full Tab order, tests the skip link, and runs the one task below.
+  TASK SELECTION. This in-scope page is a static explanation page ("Keyboard Breakdown") with almost no
+  in-scope interactive functions. I looked at each candidate and excluded these:
+  (1) every content, header and footer link (/, /checklist, /about, /explore, /keyboard-practice,
+  /keyboard-fixed, /accessible-form, /accessibility, /privacy, /terms, w3.org, accessible.org) leads
+  outside the /keyboard-breakdown prefix, so none is an in-scope navigation;
+  (2) the issue preview panels (Start free trial, Watch demo, Monthly/Yearly, USD menu with three
+  tabindex=-1 buttons, Request invite) are aria-hidden pictures of the practice page's controls with no
+  JS handlers. Mouse clicks on all ten produce no DOM, URL or state change;
+  (3) the mobile menu button .nav-toggle is display:none at 1280px (only shown at 640px or less);
+  (4) the "Skip to content" link sits off-screen (top:-4rem) until it gets keyboard focus, so a mouse
+  user cannot use it. By keyboard it works: Tab then Enter goes to #main, and the next Tab lands on the
+  first link in main.
+  The only in-scope function a mouse user can operate with an observable result is scrolling the one
+  overflowing code block (below). Only a handful of tasks meets the brief's definition here.
+tasks:
+  - id: scroll-overflowing-code-block
+    task: Scroll the overflowing "Fixes it" code block of issue 01 horizontally to reveal its clipped end.
+    page: /keyboard-breakdown/
+    controls: >
+      <pre class="ok"> inside the first .codepair figure (text '<button type="button" class="btn
+      primary">Start free trial</button>'), overflow-x:auto, scrollWidth 595 vs clientWidth 588 at this
+      viewport, so 7px of content is clipped. It has no tabindex, but Chromium makes scrollable regions
+      keyboard-focusable. It is the only scrollable region on the page.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: a vertical wheel brought the block to y=400. A horizontal wheel (dx=300) over it raised
+      scrollLeft from 0 to 7 (the maximum), revealing the clipped end of the line.
+      KEYBOARD: from page load, the 8th Tab press focused PRE.ok (Tab order: skip link, brand, Home,
+      Checklist, About, Explore, Back to the practice page, PRE.ok). :focus-visible matched, with a
+      3px solid rgb(19,100,255) outline. ArrowRight x5 set scrollLeft to 7 (max) with focus still on the
+      PRE. ArrowLeft x2 set it back to 0. End scrolled the window (scrollY 2691), not the block.
+    judgement: "Only 7px (about one character) is clipped, and that depends on font metrics, so this is an incidental overflow rather than a designed widget. I include it because it is the only in-scope, mouse-operable function with an observable result. The keyboard can do it on the same control because Chromium makes the scroller focusable; other browsers may not."
+    notes: >
+      The page describes five barriers on the separate practice page (/keyboard-practice). Those
+      controls are not on this page; here they are static aria-hidden pictures, so they were not judged
+      as tasks. The Tab order follows reading order. I did not check the focus outline of every link.

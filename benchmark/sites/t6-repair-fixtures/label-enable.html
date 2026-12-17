@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Request a refund</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.chk{position:absolute;opacity:0;width:1px;height:1px}.box{display:inline-block;width:16px;height:16px;border:1px solid #333;margin-right:6px;vertical-align:middle}.chk:checked+label .box{background:#357}.chk:focus+label{outline:2px solid #357}</style></head>
+<body><main id="main"><h1>Request a refund</h1>
+<form id="f">
+ <label for="order">Order number</label> <input id="order">
+ <p><input type="checkbox" id="agree" class="chk"><label for="agree" id="agree-l"><span class="box"></span>The item is unused and in its packaging</label></p>
+ <button type="submit" id="go" disabled>Request refund</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const agree=document.getElementById('agree'), go=document.getElementById('go');
+document.getElementById('agree-l').addEventListener('click',()=>{ setTimeout(()=>{ go.disabled=!agree.checked; },0); });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!agree.checked) return; apSubmit('label-enable',{order:document.getElementById('order').value, unused:'yes'});});
+</script></body></html>

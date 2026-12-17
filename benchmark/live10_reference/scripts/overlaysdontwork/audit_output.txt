@@ -1,0 +1,159 @@
+browser chromium 145.0.7632.6 playwright 1.58.0, viewport 1280x900, headless
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20oxf1&_p=1797178253320&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAI&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=8&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadlessChrome%3B145.0.7632.6%7CChromium%3B145.0.7632.6&uam=&uamb=0&uap=macOS&uapv=26.6.2&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737~124896446&sid=1797178254&sct=1&seg=0&dl=https%3A%2F%2Foverlaysdontwork.com%2F&dt=Web%20Accessibility%20Overlays%20Do%20Not%20Work&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=1650 post_data=None
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20oxf1&_p=1797178253320&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAI&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=8&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadlessChrome%3B145.0.7632.6%7CChromium%3B145.0.7632.6&uam=&uamb=0&uap=macOS&uapv=26.6.2&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938469~120213116~120385423~124706729~124706737~124896446&sid=1797178254&sct=1&seg=0&dl=https%3A%2F%2Foverlaysdontwork.com%2F&dt=Web%20Accessibility%20Overlays%20Do%20Not%20Work&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=1650&gaf=1 post_data=None
+problem order this load: ['Itemized list of global problems', 'Ambiguous Link text', 'Unlabelled Form fields', 'Using tables for layout', 'Using color as the only visual means of conveying information', 'Text direction & Language of Parts', 'Misidentified Language', 'Tables for Bulleted Lists', 'Inaccessible lists', 'Image of Text', 'Form submits without button', 'Disclosure Controls']
+CSS rule check: pointer-events of h2.disc while not hovered: auto
+disc h2 tabindex attr: None tabIndex prop: -1 span tabIndex: -1
+forms on page: ['theForm:formInput']
+Register button form owner: None
+layout submit form owner: None
+srInfo link box: {'x': 15, 'y': 227.875, 'width': 60.125, 'height': 139} clip: rect(1px, 1px, 1px, 1px)
+after moving mouse into viewport: html pointer-events = none ; :hover chain = HTML
+Full forward Tab cycle (70 presses):
+  Tab 1: A[href=#srInfo] "some work-arounds for this mess"
+  Tab 2: A[href=http://www.karlgroves.com/2016/01/07/on-overlays-as-a-means-of-resolving-website-accessibility-issues/] ""On overlays as a means of resolving web"
+  Tab 3: A[href=http://www.karlgroves.com/2012/04/19/can-assistive-technology-make-a-website-accessible/] ""Can assistive technology make a website"
+  Tab 4: A[href=http://www.karlgroves.com/2015/11/13/when-the-treatment-is-worse-than-the-disease/] ""When the treatment is worse than the di"
+  Tab 5: A[href=https://groups.google.com/forum/?hl=en#!msg/comp.infosystems.www.authoring.html/vU-Z_LnBX64/VA2ICES_MQkJ] "I'm not the only one with these criticis"
+  Tab 6: A[href=https://www.linkedin.com/groups/1796098/1796098-83364189] "including Jim Thatcher"
+  Tab 7: A[href=http://adrianroselli.com/2016/08/there-is-no-document-outline-algorithm.html] "outline algorithm"
+  Tab 8: A[href=/path/to/story1.html] "Read More..."
+  Tab 9: A[href=/path/to/story2.html] "Read More..."
+  Tab 10: A[href=/path/to/story3.html] "Read More..."
+  Tab 11: A[href=/path/to/story4.html] "Read More..."
+  Tab 12: A[href=/path/to/story5.html] "Read More..."
+  Tab 13: A[href=/path/to/story6.html] "Read More..."
+  Tab 14: A[href=/path/to/story7.html] "Read More..."
+  Tab 15: A[href=/path/to/story8.html] "Read More..."
+  Tab 16: A[href=/path/to/story9.html] "Read More..."
+  Tab 17: A[href=/path/to/story10.html] "Read More..."
+  Tab 18: INPUT#fname[name=fname]
+  Tab 19: INPUT#lname[name=lname]
+  Tab 20: INPUT#addy[name=addy]
+  Tab 21: INPUT#city[name=city]
+  Tab 22: SELECT#tehState[name=tehState] "Select One AK AL AR AZ CA CO CT DC DE FL"
+  Tab 23: BUTTON "Register"
+  Tab 24: INPUT#first_name[name=first_name]
+  Tab 25: INPUT#address[name=address]
+  Tab 26: INPUT#last_name[name=last_name]
+  Tab 27: INPUT#city[name=city]
+  Tab 28: INPUT#phone[name=phone]
+  Tab 29: INPUT#state[name=state]
+  Tab 30: INPUT "submit"
+  Tab 31: INPUT[name=formInput]
+  Tab 32: A[href=#explanation] "explanation"
+  Tab 33: A[href=https://github.com/karlgroves/] "Karl Groves"
+  Tab 34: A[href=https://github.com/karlgroves/overlaysdontwork] "Join in at Github"
+  Tab 35: BODY "Web Accessibility Overlays Do Not Work S"
+  Tab 36: A[href=#srInfo] "some work-arounds for this mess"
+  Tab 37: A[href=http://www.karlgroves.com/2016/01/07/on-overlays-as-a-means-of-resolving-website-accessibility-issues/] ""On overlays as a means of resolving web"
+  Tab 38: A[href=http://www.karlgroves.com/2012/04/19/can-assistive-technology-make-a-website-accessible/] ""Can assistive technology make a website"
+  Tab 39: A[href=http://www.karlgroves.com/2015/11/13/when-the-treatment-is-worse-than-the-disease/] ""When the treatment is worse than the di"
+  Tab 40: A[href=https://groups.google.com/forum/?hl=en#!msg/comp.infosystems.www.authoring.html/vU-Z_LnBX64/VA2ICES_MQkJ] "I'm not the only one with these criticis"
+  Tab 41: A[href=https://www.linkedin.com/groups/1796098/1796098-83364189] "including Jim Thatcher"
+  Tab 42: A[href=http://adrianroselli.com/2016/08/there-is-no-document-outline-algorithm.html] "outline algorithm"
+  Tab 43: A[href=/path/to/story1.html] "Read More..."
+  Tab 44: A[href=/path/to/story2.html] "Read More..."
+  Tab 45: A[href=/path/to/story3.html] "Read More..."
+  Tab 46: A[href=/path/to/story4.html] "Read More..."
+  Tab 47: A[href=/path/to/story5.html] "Read More..."
+  Tab 48: A[href=/path/to/story6.html] "Read More..."
+  Tab 49: A[href=/path/to/story7.html] "Read More..."
+  Tab 50: A[href=/path/to/story8.html] "Read More..."
+  Tab 51: A[href=/path/to/story9.html] "Read More..."
+  Tab 52: A[href=/path/to/story10.html] "Read More..."
+  Tab 53: INPUT#fname[name=fname]
+  Tab 54: INPUT#lname[name=lname]
+  Tab 55: INPUT#addy[name=addy]
+  Tab 56: INPUT#city[name=city]
+  Tab 57: SELECT#tehState[name=tehState] "Select One AK AL AR AZ CA CO CT DC DE FL"
+  Tab 58: BUTTON "Register"
+  Tab 59: INPUT#first_name[name=first_name]
+  Tab 60: INPUT#address[name=address]
+  Tab 61: INPUT#last_name[name=last_name]
+  Tab 62: INPUT#city[name=city]
+  Tab 63: INPUT#phone[name=phone]
+  Tab 64: INPUT#state[name=state]
+  Tab 65: INPUT "submit"
+  Tab 66: INPUT[name=formInput]
+  Tab 67: A[href=#explanation] "explanation"
+  Tab 68: A[href=https://github.com/karlgroves/] "Karl Groves"
+  Tab 69: A[href=https://github.com/karlgroves/overlaysdontwork] "Join in at Github"
+  Tab 70: BODY "Web Accessibility Overlays Do Not Work S"
+
+=== T1 disclosure-expand
+p visible before: False
+MOUSE click on h2: {'x': 213, 'y': 450, 'elementFromPoint': 'HTML', 'html_pointer_events_while_hovered': 'none', 'click_targets': ['HTML']} p visible after: False
+MOUSE second click: {'x': 213, 'y': 450, 'elementFromPoint': 'HTML', 'html_pointer_events_while_hovered': 'none', 'click_targets': ['HTML', 'HTML']} p visible: False
+Playwright actionability click: page.click failed: Locator.click: Timeout 2500ms exceeded. |       - <html lang="en">…</html> intercepts pointer events |       - <html lang="en">…</html> intercepts pointer events
+DIAGNOSTIC (not a user route): synthetic element.click() on .disc h2 ->
+  p visible: True
+  after second synthetic click p visible: False
+KEYBOARD forward Tab x70: h2 focused at any point: False
+KEYBOARD Shift+Tab x70: h2 focused at any point: False
+KEYBOARD after Enter/Space/arrows/Home/End with focus on BODY "Web Accessibility Overlays Do Not Work S" -> p visible: False url: https://overlaysdontwork.com/
+
+=== T3 search-submit
+MOUSE click on Search input: {'x': 271, 'y': 450, 'elementFromPoint': 'HTML', 'html_pointer_events_while_hovered': 'none', 'click_targets': ['HTML']} activeElement: BODY "Web Accessibility Overlays Do Not Work S"
+  typed 'cats' after mouse click -> input value: ''
+MOUSE click on magnifier span: {'x': 640, 'y': 450, 'elementFromPoint': 'HTML', 'html_pointer_events_while_hovered': 'none', 'click_targets': ['HTML', 'HTML']} navigations: []
+Playwright actionability click on input: page.click failed: Locator.click: Timeout 2500ms exceeded. |       - <html lang="en">…</html> intercepts pointer events |       - <html lang="en">…</html> intercepts pointer events
+DIAGNOSTIC (not a user route): value set by keyboard is not possible for mouse; synthetic span.click() with empty field ->
+[safety] ABORTED form-submission navigation (GET) https://overlaysdontwork.com/?formInput=
+  navigations: ['https://overlaysdontwork.com/?formInput=']
+KEYBOARD Tab to Search field: True presses: 30
+  trail: ['A[href=#srInfo] "some work-arounds for this mess"', 'A[href=http://www.karlgroves.com/2016/01/07/on-overlays-as-a-means-of-resolving-website-accessibility-issues/] ""On overlays as a means of resolving web"', 'A[href=http://www.karlgroves.com/2012/04/19/can-assistive-technology-make-a-website-accessible/] ""Can assistive technology make a website"', 'A[href=http://www.karlgroves.com/2015/11/13/when-the-treatment-is-worse-than-the-disease/] ""When the treatment is worse than the di"', 'A[href=https://groups.google.com/forum/?hl=en#!msg/comp.infosystems.www.authoring.html/vU-Z_LnBX64/VA2ICES_MQkJ] "I\'m not the only one with these criticis"', 'A[href=https://www.linkedin.com/groups/1796098/1796098-83364189] "including Jim Thatcher"', 'A[href=/path/to/story1.html] "Read More..."', 'A[href=/path/to/story2.html] "Read More..."', 'A[href=/path/to/story3.html] "Read More..."', 'A[href=/path/to/story4.html] "Read More..."', 'A[href=/path/to/story5.html] "Read More..."', 'A[href=/path/to/story6.html] "Read More..."', 'A[href=/path/to/story7.html] "Read More..."', 'A[href=/path/to/story8.html] "Read More..."', 'A[href=/path/to/story9.html] "Read More..."', 'A[href=/path/to/story10.html] "Read More..."', 'INPUT#first_name[name=first_name]', 'INPUT#address[name=address]', 'INPUT#last_name[name=last_name]', 'INPUT#city[name=city]', 'INPUT#phone[name=phone]', 'INPUT#state[name=state]', 'INPUT "submit"', 'INPUT#fname[name=fname]', 'INPUT#lname[name=lname]', 'INPUT#addy[name=addy]', 'INPUT#city[name=city]', 'SELECT#tehState[name=tehState] "Select One AK AL AR AZ CA CO CT DC DE FL"', 'BUTTON "Register"', 'INPUT[name=formInput]']
+  value: 'cats'
+  next Tab goes to: A[href=http://adrianroselli.com/2016/08/there-is-no-document-outline-algorithm.html] "outline algorithm" (span never focusable)
+  Shift+Tab back to: INPUT[name=formInput] "cats"
+[safety] ABORTED form-submission navigation (GET) https://overlaysdontwork.com/?formInput=cats
+  Enter in field -> navigations: ['https://overlaysdontwork.com/?formInput=cats']
+
+=== T4 read-more-link
+MOUSE click on first 'Read More...': {'x': 477, 'y': 450, 'elementFromPoint': 'HTML', 'html_pointer_events_while_hovered': 'none', 'click_targets': ['HTML']} navigations: [] url: https://overlaysdontwork.com/
+Playwright actionability click: page.click failed: Locator.click: Timeout 2500ms exceeded. |       - <html lang="en">…</html> intercepts pointer events |       - <html lang="en">…</html> intercepts pointer events
+  url after: https://overlaysdontwork.com/
+KEYBOARD Tab to first Read More: True presses: 15
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20oxf1&_p=1797178280033&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAIAAQ&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=5&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadlessChrome%3B145.0.7632.6%7CChromium%3B145.0.7632.6&uam=&uamb=0&uap=macOS&uapv=26.6.2&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938466~115938468~120213116~120385423~124706729~124706737&sid=1797178254&sct=1&seg=1&dl=https%3A%2F%2Foverlaysdontwork.com%2F&dt=Web%20Accessibility%20Overlays%20Do%20Not%20Work&en=page_view&tfd=2306 post_data=None
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20gxf1&_p=1797178280033&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAIAAQ&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=5&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadlessChrome%3B145.0.7632.6%7CChromium%3B145.0.7632.6&uam=&uamb=0&uap=macOS&uapv=26.6.2&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938466~115938468~120213116~120385423~124706729~124706737&sid=1797178254&sct=1&seg=1&dl=https%3A%2F%2Foverlaysdontwork.com%2F&dt=Web%20Accessibility%20Overlays%20Do%20Not%20Work&en=user_engagement&_et=2077&tfd=2307 post_data=None
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20oxf1&_p=1797178280033&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAIAAQ&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=5&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadlessChrome%3B145.0.7632.6%7CChromium%3B145.0.7632.6&uam=&uamb=0&uap=macOS&uapv=26.6.2&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938466~115938468~120213116~120385423~124706729~124706737&sid=1797178254&sct=1&seg=1&dl=https%3A%2F%2Foverlaysdontwork.com%2F&dt=Web%20Accessibility%20Overlays%20Do%20Not%20Work&en=page_view&tfd=2306&gaf=1 post_data=None
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20gxf1&_p=1797178280033&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAIAAQ&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=5&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadlessChrome%3B145.0.7632.6%7CChromium%3B145.0.7632.6&uam=&uamb=0&uap=macOS&uapv=26.6.2&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938466~115938468~120213116~120385423~124706729~124706737&sid=1797178254&sct=1&seg=1&dl=https%3A%2F%2Foverlaysdontwork.com%2F&dt=Web%20Accessibility%20Overlays%20Do%20Not%20Work&en=user_engagement&_et=2077&tfd=2307&gaf=1 post_data=None
+  Enter -> navigations: ['https://overlaysdontwork.com/path/to/story1.html'] url: https://overlaysdontwork.com/path/to/story1.html status: {'https://overlaysdontwork.com/path/to/story1.html': 404} title: Page not found
+
+=== T5 register-fields + T6 state-select
+MOUSE click #fname -> active BODY "Web Accessibility Overlays Do Not Work S"; typed 'Test' -> value ''
+MOUSE click #lname -> active BODY "Web Accessibility Overlays Do Not Work S"; typed 'Test' -> value ''
+MOUSE click #addy -> active BODY "Web Accessibility Overlays Do Not Work S"; typed 'Test' -> value ''
+MOUSE click on select #tehState: {'x': 213, 'y': 694, 'elementFromPoint': 'HTML', 'html_pointer_events_while_hovered': 'none', 'click_targets': ['HTML', 'HTML', 'HTML', 'HTML']} active: BODY "Web Accessibility Overlays Do Not Work S"
+  value after (arrow pressed only if it had opened/focused): 
+MOUSE click on Register: {'x': 213, 'y': 690, 'elementFromPoint': 'HTML', 'html_pointer_events_while_hovered': 'none', 'click_targets': ['HTML', 'HTML', 'HTML', 'HTML', 'HTML']}
+KEYBOARD Tab to #fname: True presses: 18
+  focused: INPUT#fname[name=fname]
+  focused: INPUT#lname[name=lname]
+  focused: INPUT#addy[name=addy]
+  focused: INPUT#city[name=city]
+  after 4 fields focus on: SELECT#tehState[name=tehState] "Select One AK AL AR AZ CA CO CT DC DE FL"
+  values: ['Alex', 'Sample', '1 Main St', 'Springfield']
+  typed 'NY' on select -> value: NY
+  ArrowDown -> value: NY
+  next Tab: BUTTON "Register"
+  Enter on Register -> navigations: [] requests aborted so far: 8
+
+=== T7 layout-table-fields
+MOUSE click #first_name -> active BODY "Web Accessibility Overlays Do Not Work S"; value ''
+MOUSE click #phone -> active BODY "Web Accessibility Overlays Do Not Work S"; value ''
+KEYBOARD Tab to #first_name: True presses: 14
+  focus order through layout table: ['INPUT#first_name[name=first_name]', 'INPUT#address[name=address]', 'INPUT#last_name[name=last_name]', 'INPUT#city[name=city]', 'INPUT#phone[name=phone]', 'INPUT#state[name=state]']
+  then: INPUT "submit"
+  values: ['first_name=Alex', 'address=1 Main St', 'last_name=Sample', 'phone=5550100', 'state=NY', 'layout city=Springfield']
+
+SAFETY LOG:
+   ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20oxf1&_p=1797178253320&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAI&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=8&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadlessC
+   ABORTED POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20oxf1&_p=1797178253320&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAI&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=8&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadlessChrome%3B14
+   ABORTED form-submission navigation (GET) https://overlaysdontwork.com/?formInput=
+   ABORTED form-submission navigation (GET) https://overlaysdontwork.com/?formInput=cats
+   ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20oxf1&_p=1797178280033&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAIAAQ&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=5&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadle
+   ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20gxf1&_p=1797178280033&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAIAAQ&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=5&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadle
+   ABORTED POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20oxf1&_p=1797178280033&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAIAAQ&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=5&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadlessChrome%3
+   ABORTED POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9106993664za20gxf1&_p=1797178280033&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAIAAQ&are=1&cid=1607328098.1797178254&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=5&sr=1280x900&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B99.0.0.0%7CHeadlessChrome%3
+audited_at 2026-12-13T16:11:34.146680Z

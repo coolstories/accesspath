@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Where does it hurt</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>.zone{cursor:pointer}.zone.hit path,.zone.hit rect{stroke:#c00}</style></head>
+<body><main id="main"><h1>Which part of the boat is damaged?</h1>
+<svg id="boat" width="360" height="160" viewBox="0 0 360 160">
+ <g class="zone" data-zone="Hull"><path d="M20 90 L340 90 L300 140 L60 140 Z" fill="#ddd" stroke="#333" stroke-width="3"/></g>
+ <g class="zone" data-zone="Mast"><rect x="176" y="10" width="8" height="80" fill="#aaa" stroke="#333"/></g>
+ <g class="zone" data-zone="Sail"><path d="M186 14 L186 84 L270 84 Z" fill="#fff" stroke="#333" stroke-width="2"/></g>
+ <g class="zone" data-zone="Rudder"><rect x="40" y="100" width="12" height="40" fill="#865" stroke="#333"/></g>
+</svg>
+<p id="z-out">Nothing marked.</p>
+<p><button type="button" id="claim">Start claim</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+let zone=''; const boat=document.getElementById('boat');
+boat.addEventListener('pointerup',(e)=>{ const z=e.target.closest('.zone'); if(!z) return; zone=z.dataset.zone;
+  boat.querySelectorAll('.zone').forEach((x)=>x.classList.toggle('hit',x===z)); document.getElementById('z-out').textContent='Marked: '+zone; });
+document.getElementById('claim').addEventListener('click',()=>{ if(zone) apSubmit('svg-parts',{part:zone}); });
+</script></body></html>

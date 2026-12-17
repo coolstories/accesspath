@@ -1,0 +1,130 @@
+site: deque-mars
+audited_at: 2026-12-10T00:43:19Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900). Every context aborted POST/PUT/PATCH/DELETE and WebSocket
+  connections. After the initial page load, every top-level navigation was also aborted and recorded, so the booking
+  form's GET submit (action /demo/mars/mars2) was captured but never loaded. Keyboard runs used only page.keyboard
+  (Tab, Shift+Tab, Enter, Space, arrow keys, Escape, typing) and read document.activeElement after each key. Mouse runs
+  used page.mouse.click on element centres. The two native <select>s were set by mouse with select_option, because the
+  native popup cannot be clicked in headless Chromium. On macOS headless Chromium, ArrowDown on a closed <select> opens
+  the native popup, which Playwright cannot drive, so keyboard runs set selects by typing while the select had focus
+  (type-ahead). That is standard select keyboard behaviour and only typing was used.
+  Facts that apply to every task: the From/To autocomplete asks /us/shopping/cities_list.htm, which returned HTTP 404,
+  so no suggestion list ever appeared for anyone and free text was accepted. The calendar buttons next to the date
+  fields did not open a calendar for the mouse or the keyboard (#ui-datepicker-div stayed display:none), so every run
+  typed dates in mm/dd/yyyy. Positive tabindex values (from0/to0=1, deptDate0=3, time0=4, deptDate1=13, hotel fields
+  2-6) mean the first Tab lands in the booking form. The rest of the widget (radios, traveler select, Search) is only
+  reached after about 100 more Tabs through the header, nav, promo columns and the Special Offers carousel, which has
+  cloned items and takes about 60 Tabs by itself.
+tasks:
+  - id: search-one-way-trip
+    task: Search for a one-way trip by entering From, To, a departure date and time and a traveler type, then pressing Search.
+    page: /demo/mars/
+    controls: From (#from0), To (#to0), Departure Date (#deptDate0), time select (#time0), Traveler select (#traveler0), Search (#fs-submit)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked From, To and Date and typed "Mars Base Alpha", "Olympus Mons", "12/24/2026". Set the time to 09 am
+      and the traveler to Youth with select_option, then clicked Search. A GET navigation was captured (and aborted) to
+      /demo/mars/mars2?...fn=fsRequest...&from0=Mars+Base+Alpha&to0=Olympus+Mons&deptDate0=12%2F24%2F2026&time0=9...&nY=1.
+      Keyboard: Tab 1 went to #from0 (positive tabindex), where I typed. 1 more Tab went to #to0 and 1 more to #deptDate0,
+      typing in each (no calendar opened on focus). 1 more Tab went to #time0, where typing "09" set value 21 (09 pm).
+      103 more Tabs went through the header, nav, promo links, the offers carousel, the widget-type radio, the route radio,
+      2 calendar buttons and the MarsElite radio to #traveler0, where typing "Y" set Youth (value 1). 1 more Tab went to
+      #fs-submit, and Enter captured a GET to /demo/mars/mars2?...from0=Mars+Base+Alpha&to0=Olympus+Mons&deptDate0=12%2F24%2F2026&time0=21...&nY=1.
+      Keys used: Tab, Enter, typing. 111 keystrokes in total.
+    notes: >
+      Not blocking: the focus order is illogical because of positive tabindex (From/To/Date/Time come first, before the
+      header). The way to the traveler select and Search is very long (about 105 Tabs). The calendar trigger buttons are
+      focusable but have no accessible name (img alt "..." and an empty second button). A hidden 0x0 <select
+      name=countrylist> takes focus. Facebook cross-domain iframes off-screen and the YouTube iframe (7 Tab stops) are in
+      the Tab order. The datepicker does not open for anyone, and the autocomplete is broken for everyone (404), so these
+      are not keyboard-specific.
+  - id: search-round-trip
+    task: Switch the trip type to Round-Trip, enter From/To, a departure and a return date, then press Search.
+    page: /demo/mars/
+    controls: route-type radio group (One-Way / Round-Trip / Multi-Planet), From, To, Departure Date, return date (#deptDate1), Search
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked the "Round-Trip" label (radio checked, a second date row #deptDate1/#time1 appeared), filled From/To/
+      both dates by clicking and typing, then clicked Search. A GET was captured with roundtrip=1&route-type=1&from0=Mars+Base+Alpha
+      &to0=Olympus+Mons&deptDate0=12%2F24%2F2026.
+      Keyboard: 102 Tabs reached #route-type-one-way, and ArrowRight checked #route-type-round-trip (the change handler
+      fired and #deptDate1 became visible, tabindex=13). 64 more Tabs went to #from0, then 1 to #to0 and 1 to #deptDate0,
+      typing each. 2 more Tabs went to #deptDate1, where I typed 12/30/2026. 106 more Tabs reached #fs-submit, and Enter
+      captured a GET with roundtrip=1&route-type=1&from0=Mars+Base+Alpha&to0=Olympus+Mons&deptDate0=12%2F24%2F2026&deptDate1=12%2F30%2F2026.
+      Keys: Tab, ArrowRight, Enter, typing.
+    notes: Not blocking. Same focus-order problems as the one-way search, and Search needs a full cycle of about 100 Tabs after the return date.
+  - id: add-traveler
+    task: Add a second traveler to the booking with the "Add A Traveler" control.
+    page: /demo/mars/
+    controls: Add A Traveler (a.add-traveler, <a> without href, jQuery click handler)
+    mouse: completed
+    keyboard: blocked
+    blocked_at: 'The "Add A Traveler" control (a.add-traveler) is not focusable. It is an <a> with no href and no tabindex attribute, so it is never in the Tab order, and only a mouse click handler operates it.'
+    evidence: >
+      Mouse: one click on "Add A Traveler" raised the number of visible traveler selects from 1 to 2.
+      Keyboard: a full Tab cycle (164 Tabs, back to #from0) never focused a.add-traveler, and nor did 199 Shift+Tabs. In
+      the focus order the element after #traveler0 is #fs-submit (Search). Enter there submitted the form (captured GET,
+      nA=1 only) instead of adding a traveler. No other keyboard path adds a traveler.
+    notes: The control also has no button role.
+  - id: add-another-trip
+    task: Add another leg to the trip with the "Add Another Trip" control under the departure date.
+    page: /demo/mars/
+    controls: Add Another Trip (a.add-leg, <a> without href, jQuery click handler)
+    mouse: completed
+    keyboard: blocked
+    blocked_at: 'The "Add Another Trip" control (a.add-leg) is not focusable. It is an <a> with no href, and only a click handler operates it.'
+    evidence: >
+      Mouse: one click on "Add Another Trip" raised the number of visible city inputs from 2 to 4 (from1/to1/deptDate1/time1 appeared).
+      Keyboard: a full Tab cycle (164 Tabs) and 199 Shift+Tabs never focused a.add-leg.
+    notes: >
+      Partial workaround found: selecting the "Multi-Planet" route-type radio by keyboard (102 Tabs to the One-Way radio,
+      then ArrowRight twice) shows 4 leg rows at once (from0..from3). I reached them by Tab, filled 2 legs and pressed Enter
+      on Search (Tab 184 in that run). A GET was captured with route-type=2&from0=Mars+Base+Alpha&to0=Olympus+Mons&from1=Olympus+Mons&to1=Valles+Marineris.
+      So a keyboard user can plan a multi-leg trip by switching trip type, but cannot use the "Add Another Trip" control
+      to add a leg to a one-way/round trip. I judged the task as stated (using Add Another Trip) blocked. If the task were
+      read as "plan a multi-leg trip" it would be passable through Multi-Planet. In Multi-Planet mode the leg date fields
+      seemed to mirror each other's values (seen in the captured URL). That is a functional bug, not keyboard-specific.
+  - id: switch-to-hotel-search
+    task: Switch the booking widget to "Book a Hotel", fill the hotel search (planet, city, check-in/out dates) and press its Search button.
+    page: /demo/mars/
+    controls: widget-type radio group (Find Fares & Schedules / MarsCommuter Passes / Reservations / Find Activities / Book a Hotel), hotelCountry select, #hotel-city, #check-in-date, #check-out-date, room/adult/child selects, hotel Search (submit, POST form #HotelSearch)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked the "Book a Hotel" label (radio checked, hotel form shown). Set the planet with select_option
+      (mercury), clicked and typed city "Test City" and dates 12/24/2026 and 12/26/2026, then clicked Search. An aborted
+      POST was recorded to /demo/mars/mars2 with formName=HotelSearch&hotelCountry=mercury&hotelCity=Test+City&hotelCheckIn=12%2F24%2F2026&hotelCheckOut=12%2F26%2F2026.
+      Keyboard: 101 Tabs reached #widget-controls-fares. ArrowDown x4 moved the checked radio through passes,
+      reservations and activities to hotels (the change handler fired and the hotel form was shown). Tab reached the
+      hotelCountry select (162 Tabs in that run, because the order runs on through the page), and typing "Me" chose
+      mercury. 61 more Tabs (wrapping to the positive-tabindex fields) reached #hotel-city, where I typed. 1 Tab went to
+      #check-in-date and 1 to #check-out-date, typing in each, then 1 Tab to #num-rooms. 105 more Tabs reached the hotel
+      Search submit, and Enter recorded an aborted POST to /demo/mars/mars2 with hotelCountry=mercury&hotelCity=Test+City&hotelCheckIn=12%2F24%2F2026&hotelCheckOut=12%2F26%2F2026.
+      Keys: Tab, ArrowDown, Enter, typing.
+    notes: >
+      Not blocking: the very long and illogical focus order (positive tabindex 2-6 on the hotel fields, while the planet
+      select and Search are in DOM order). About 440 keystrokes in total. The hotel calendar buttons have no accessible name.
+  - id: change-video
+    task: Watch another video in the "Life was possible on Mars" box by moving to the next video (arrows or dots under the player).
+    page: /demo/mars/
+    controls: previous/next arrows (div.vid-arrows with <i> icons, click handlers), three dot links (a.fader, empty text, href to YouTube embed, target=player)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking the right-arrow icon changed the title to "Why Mars died" and the iframe src to the oC31pqk9sak
+      embed. Clicking the 3rd dot changed it to "The world that never was".
+      Keyboard: the arrow divs/icons have tabIndex -1 and were never focused in 250 Tabs. The dot links are focusable.
+      117 Tabs reached the 2nd dot (a.fader for oC31pqk9sak), and Enter changed the title to "Why Mars died" and the
+      player src to that video (a jQuery click handler with preventDefault, no top-level navigation). Keys: Tab, Enter.
+    notes: >
+      Not blocking, because the dots give the same function. But the prev/next arrows cannot be reached by keyboard, and
+      the dot links have no text or accessible name (focus lands on an unnamed link), so a keyboard and screen-reader user
+      cannot tell which video a dot selects. The YouTube iframe adds 7 Tab stops before the dots.

@@ -1,0 +1,76 @@
+# live8: real websites for the independent evaluation of phase8g-freeze, chosen on 2026-12-12 by the written rule below
+# (written in Phase 8g before any live8 search or load: scratchpad p11/live8_rule.md, copied here in substance).
+# Not chosen from engine output. None is in live1-live7 or was used in development. Run once in live-site mode:
+# submissions are intercepted, never sent; navigation stays on the site and inside `prefix`; no logins; synthetic
+# values only.
+#
+# Rule:
+#   1. Demo sources. One web search, query `accessibility "bad example" keyboard "good example" demo page`, results in
+#      order. A result qualifies when it:
+#      - is public, needs no sign-in, and is a hosted page (not a repository, PDF, video or slides);
+#      - is the demo itself, or its publisher's page, and is presented (title or snippet) as showing inaccessible, bad
+#        or intentionally broken examples;
+#      - has a host not used in live1-live7.
+#      Up to 3 sources. An index contributes up to 2 pages.
+#   2. Ordinary public sites: the first three passing the load check, in this order: www.cdc.gov, www.irs.gov,
+#      www.ons.gov.uk, www.smithsonianmag.com, www.who.int, www.stats.govt.nz. (The rule's draft listed a bbc.co.uk
+#      page; it was struck out before any load because that host was used before.)
+#   3. Load check: one plain browser load answers HTTP 200 and ends on the same host inside the prefix, with no
+#      bot-protection interstitial.
+#   4. Whether any task is blocked is for the independent reference audit to find.
+#
+# Hosts used in live1-live7 (excluded): a11y4developers.uic.edu alphagov.github.io archive.org catalog.data.gov
+#   daesa.wsu.edu dequeuniversity.com docs.acquia.com en.wikipedia.org googlechromelabs.github.io library.loyno.edu
+#   microsoftedge.github.io openlibrary.org pauljadam.com practice.accessible.org projects.accesscomputing.uw.edu
+#   tools.usps.com web.wsu.edu wet-boew.github.io www.abc.net.au www.abs.gov.au www.bbc.co.uk www.bbc.com
+#   www.canada.ca www.census.gov www.gov.uk www.gutenberg.org www.loc.gov www.metoffice.gov.uk www.mozilla.org
+#   www.nasa.gov www.nationalarchives.gov.uk www.nhs.uk www.nps.gov www.nypl.org www.python.org www.recreation.gov
+#   www.rnib.org.uk www.theguardian.com www.ttu.edu www.usa.gov www.w3.org www.weather.gov; also the washington.edu
+#   accessibility pages and the other live7 rule-1 exclusions.
+#
+# Applying rule 1 (search 2026-12-12, 20 results):
+#   1 ttu.edu: used. 2 bati-itao.github.io module10 "Keyboard input" ("Bad example" / "Good example" sections):
+#   QUALIFIES. 3 learn.microsoft.com: guidance on the Edge demo used in live7. 4 smashingmagazine: article.
+#   5, 7, 8, 13 washington.edu: used. 6 IBM, 9 WebAIM, 10 UBS: guidance. 11 cpp.edu: not described as bad examples.
+#   12 accessibility-developer-guide.com/examples (an index of "bad" examples): qualified, but failed rule 3 (redirects
+#   to www.accessibility-developer-guide.com, another host). 14 accessibility.arizona.edu keyboard accessibility (div
+#   vs button marked with a cross and a tick): QUALIFIES. 15 bati-itao module3 navigation: same source, not described
+#   as bad examples. 16 dev-accessibility.arbisoft.com keyboard ("Good vs Bad Examples"): QUALIFIES (third source).
+# Applying rules 2 and 3: cdc.gov 200 (ends on /index.html), irs.gov 200, ons.gov.uk 200, all same host, no challenge.
+#   bati-itao 200, arizona 200, arbisoft 200 (same host). accessibility-developer-guide.com: cross-host redirect,
+#   excluded.
+#
+# Disclosure: only search titles and snippets and the load-check outcome were looked at. No page content was read,
+# and nothing about these sites informed an engine change. The engine is frozen and tagged before the audits.
+# Ceiling: $0.35 per site (6 sites, at most $2.10).
+sites:
+  - name: bati-keyboard-input
+    start: https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    prefix: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    kind: demo
+    why: web accessibility course page with bad and good keyboard examples (rule 1, result 2)
+  - name: arizona-keyboard
+    start: https://accessibility.arizona.edu/web-apps/keyboard-accessibility
+    prefix: /web-apps/keyboard-accessibility
+    kind: demo
+    why: University of Arizona keyboard accessibility page with a bad (div) and good (button) example (rule 1, result 14)
+  - name: arbisoft-keyboard
+    start: https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    prefix: /developers-guidelines/operable/keyboard-accessible/
+    kind: demo
+    why: Arbisoft developer guideline page with good vs bad keyboard examples (rule 1, result 16)
+  - name: cdc-gov
+    start: https://www.cdc.gov/
+    prefix: /
+    kind: everyday
+    why: ordinary public health site (rule 2)
+  - name: irs-gov
+    start: https://www.irs.gov/
+    prefix: /
+    kind: everyday
+    why: ordinary public tax site (rule 2)
+  - name: ons-gov-uk
+    start: https://www.ons.gov.uk/
+    prefix: /
+    kind: everyday
+    why: ordinary public statistics site (rule 2)

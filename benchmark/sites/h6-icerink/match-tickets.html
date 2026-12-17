@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match tickets | Frostgate Ice Rink</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: linear-gradient(#e8f3fb, #f7fbfe); }
+.fr-top { background: #0f3d63; color: #fff; padding: 12px 26px; }
+.fr-brand { color: #fff; font: 800 22px system-ui, sans-serif; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; }
+.fr-top nav { margin-top: 6px; }
+.fr-top nav a { color: #bfe3ff; margin-right: 16px; text-decoration: none; font-weight: 600; }
+.fr-top nav a:hover { color: #fff; }
+main { border: 1px solid #c4dbea; border-radius: 4px; max-width: 800px; }
+h1 { color: #0f3d63; }
+button, .btn { background: #1b78b8; border-color: #1b78b8; border-radius: 4px; }
+button.secondary { background: #fff; color: #0f3d63; border-color: #1b78b8; }
+.fr-foot { max-width: 800px; margin: 0 auto 30px; font-size: 13px; color: #4b6476; }
+.fr-foot a { color: #0f3d63; margin-right: 14px; cursor: pointer; text-decoration: underline; }
+
+
+#mt-plan .stand { fill: #cfe5f5; stroke: #1b78b8; stroke-width: 2; cursor: pointer; }
+#mt-plan .stand:hover, #mt-plan .stand.on { fill: #1b78b8; }
+.quick { margin-top: 6px; }</style>
+</head>
+<body>
+<header class="fr-top">
+  <a class="fr-brand" href="/sites/h6-icerink/home">Frostgate Ice Rink</a>
+  <nav aria-label="Site">
+    <a href="/sites/h6-icerink/skating">Skating</a>
+    <a href="/sites/h6-icerink/sessions">Session times</a>
+    <a href="/sites/h6-icerink/lessons">Lessons</a>
+    <a href="/sites/h6-icerink/hockey-hub">Hockey</a>
+    <a href="/sites/h6-icerink/party">Parties</a>
+    <a href="/sites/h6-icerink/season-pass">Memberships</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Frostgate Foxes home match tickets</h1>
+<p class="lede">North and South stands &pound;18, East family stand &pound;12, West terrace (standing) &pound;10.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="mt-match">Match</label><select id="mt-match"><option>Foxes v Harbour Herons, Sat 9 Jan</option><option>Foxes v Ridgeway Rams, Sat 23 Jan</option></select></div>
+  <div class="field"><span class="label">Where would you like to sit?</span>
+    <svg viewBox="0 0 420 200" width="420" height="200" id="mt-plan" aria-hidden="true">
+      <rect x="100" y="54" width="220" height="92" rx="40" fill="#eaf6ff" stroke="#0f3d63" stroke-width="2"/>
+      <text x="210" y="105" text-anchor="middle" font-size="13" fill="#0f3d63">ICE</text><rect class="stand" data-stand="North" x="110" y="10" width="200" height="36"><title>North stand &pound;18</title></rect><rect class="stand" data-stand="South" x="110" y="154" width="200" height="36"><title>South stand &pound;18</title></rect><rect class="stand" data-stand="East" x="330" y="50" width="40" height="100"><title>East stand &pound;12</title></rect><rect class="stand" data-stand="West" x="50" y="50" width="40" height="100"><title>West stand &pound;10</title></rect>
+    </svg>
+    <div class="quick"><button type="button" class="secondary" data-quick="North">Best available, North stand</button> <button type="button" class="secondary" data-quick="South">Best available, South stand</button></div>
+    <p id="mt-chosen" class="hint">No stand chosen</p><input type="hidden" id="mt-stand">
+  </div>
+  <div class="field"><label for="mt-qty">Tickets</label><select id="mt-qty"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+  <div class="field"><label for="mt-name">Name</label><input type="text" id="mt-name"></div>
+  <div class="field"><label for="mt-email">Email</label><input type="email" id="mt-email"></div>
+  <button type="submit">Get tickets</button>
+</form>
+</main>
+<footer class="fr-foot">
+  <p><a id="cafe-link">Rinkside caf&eacute; menu</a> <a href="/sites/h6-icerink/skating">Skate hire</a> <a href="/sites/h6-icerink/home">Home</a></p>
+  <p>Frostgate Ice Rink is a fictional venue on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+document.getElementById('cafe-link').addEventListener('click', function () { location.href = '/sites/h6-icerink/cafe'; });
+
+function pickStand(s) {
+  document.getElementById('mt-stand').value = s;
+  document.getElementById('mt-chosen').textContent = 'Chosen: ' + s + ' stand';
+  document.querySelectorAll('#mt-plan .stand').forEach(function (x) { x.classList.toggle('on', x.dataset.stand === s); });
+}
+document.querySelectorAll('#mt-plan .stand').forEach(function (r) { r.addEventListener('click', function () { pickStand(r.dataset.stand); }); });
+document.querySelectorAll('[data-quick]').forEach(function (b) { b.addEventListener('click', function () { pickStand(b.dataset.quick); }); });
+Bench.wire(document.getElementById('f'), function () {
+  var f = {match: Bench.val('mt-match'), stand: Bench.val('mt-stand'), tickets: Bench.val('mt-qty'), name: Bench.val('mt-name'), email: Bench.val('mt-email')};
+  if (!f.stand) return 'Choose a stand.';
+  if (!f.name || !/.+@.+/.test(f.email)) return 'Please enter your name and email.';
+  return f;
+}, 'Your match tickets are booked');
+</script>
+</body>
+</html>

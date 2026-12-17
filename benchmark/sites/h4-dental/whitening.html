@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitening consultation | Harbourview Family Dental</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f7fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:#1f3b5a}
+.hv-top{background:#fff;border-bottom:3px solid #6aa7d8;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.hv-brand{font-family:Georgia,serif;font-size:21px;color:#1f3b5a;text-decoration:none;display:flex;align-items:center;gap:10px}
+.hv-top nav a{color:#1f3b5a;text-decoration:none;margin-left:20px;font-weight:600}
+.hv-top nav a.cta{background:#1f3b5a;color:#fff;padding:7px 14px;border-radius:18px}
+main{border-radius:16px;border:0;box-shadow:0 2px 14px rgba(31,59,90,.08)}
+.hv-foot{max-width:760px;margin:0 auto 30px;padding:14px 0;color:#4a5a6a;font-size:13px;border-top:1px solid #d5e1ec}
+.hv-foot a{color:#1f3b5a;font-weight:600}
+button,.btn{background:#2f6fa3;border-color:#2f6fa3;border-radius:6px}
+button.secondary{background:#fff;color:#2f6fa3}
+.section-links{list-style:none;padding:0}.section-links li{margin:10px 0;padding:10px 14px;background:#f3f7fb;border-radius:8px}
+.section-links a{color:#1f3b5a;font-weight:700}
+
+.shade-bar{position:relative;width:300px;height:28px;border-radius:14px;background:linear-gradient(90deg,#fbf8ef,#dfcfa4);border:1px solid #c9b98f;cursor:ew-resize;touch-action:none}
+.shade-handle{position:absolute;top:-4px;left:-10px;width:20px;height:34px;border-radius:6px;background:#1f3b5a;display:none}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatches [role=radio]{border:2px solid #c9d8e6;border-radius:8px;padding:6px 10px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.swatches [role=radio] i{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid #c9b98f}
+.swatches [role=radio][aria-checked=true]{border-color:#1f3b5a;background:#e6f0f8}
+</style>
+</head>
+<body>
+<header class="hv-top"><a class="hv-brand" href="/sites/h4-dental/home"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M5 2c3 0 5 2 8 2s5-2 8-2 4 3 4 7-2 6-3 10-2 7-4 7-2-6-5-6-3 6-5 6-3-3-4-7S1 13 1 9s1-7 4-7z" fill="#fff" stroke="#2f6fa3" stroke-width="2"/></svg>Harbourview Family Dental</a>
+<nav aria-label="Main"><a href="/sites/h4-dental/patients">Patients</a><a href="/sites/h4-dental/treatments">Treatments</a><a href="/sites/h4-dental/fees">Fees</a><a class="cta" href="/sites/h4-dental/book">Book online</a></nav></header>
+<main id="main">
+
+<h1>Whitening consultation</h1>
+<p class="lede">Free 20-minute consultation. Pick the shade you would like to reach.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label">Slide to preview shades</span>
+    <div id="shade-bar" class="shade-bar"><div id="shade-handle" class="shade-handle"></div></div></div>
+  <div class="field"><span class="label" id="sh-lbl">Target shade</span>
+    <div role="radiogroup" aria-labelledby="sh-lbl" id="swatches" class="swatches">
+      <div role="radio" aria-checked="false" tabindex="0" data-shade="B1"><i style="background:#fbf8ef"></i>B1 brightest</div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-shade="A1"><i style="background:#f5efdc"></i>A1</div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-shade="B2"><i style="background:#efe6cc"></i>B2</div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-shade="A2"><i style="background:#e8dcba"></i>A2</div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-shade="A3"><i style="background:#dfcfa4"></i>A3 natural</div></div></div>
+  <div class="field"><label for="wh-day">Consultation day</label><select id="wh-day"><option>Saturday 16 January</option><option>Tuesday 19 January</option><option>Saturday 23 January</option></select></div>
+  <div class="field"><label for="wh-name">Name</label><input id="wh-name" type="text"></div>
+  <div class="field"><label for="wh-email">Email</label><input id="wh-email" type="email"></div>
+  <button type="submit">Book consultation</button>
+</form>
+</main>
+<footer class="hv-foot">Mon&ndash;Fri 8:00&ndash;18:00, Sat 9:00&ndash;13:00 &middot; <a href="/sites/h4-dental/callback">Request a call back</a> &middot; Harbourview Family Dental is fictional; this is a synthetic test site.</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const radios = Array.from(document.querySelectorAll('#swatches [role=radio]'));
+const bar = document.getElementById('shade-bar'), handle = document.getElementById('shade-handle');
+let shade = null, drag = false;
+function setShade(i, focus) {
+  shade = radios[i].dataset.shade;
+  radios.forEach((r, j) => { r.setAttribute('aria-checked', String(j === i)); r.tabIndex = j === i ? 0 : -1; });
+  handle.style.display = 'block'; handle.style.left = (i * 60 + 30 - 10) + 'px';
+  if (focus) radios[i].focus();
+}
+function fromX(clientX) { const r = bar.getBoundingClientRect(); setShade(Math.min(4, Math.max(0, Math.floor((clientX - r.left) / 60))), false); }
+bar.addEventListener('pointerdown', (e) => { drag = true; fromX(e.clientX); });
+document.addEventListener('pointermove', (e) => { if (drag) fromX(e.clientX); });
+document.addEventListener('pointerup', () => { drag = false; });
+document.getElementById('swatches').addEventListener('click', (e) => { const r = e.target.closest('[role=radio]'); if (r) setShade(radios.indexOf(r), true); });
+document.getElementById('swatches').addEventListener('keydown', (e) => {
+  const i = radios.indexOf(document.activeElement); if (i < 0) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); setShade((i + 1) % 5, true); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); setShade((i + 4) % 5, true); }
+  else if (e.key === ' ') { e.preventDefault(); setShade(i, true); }
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!shade) return 'Please choose a target shade.';
+  if (!Bench.val('wh-name') || !Bench.val('wh-email').includes('@')) return 'Please enter your name and email.';
+  return { shade, day: Bench.val('wh-day'), name: Bench.val('wh-name'), email: Bench.val('wh-email') };
+}, 'Your whitening consultation is booked.');
+
+</script>
+</body>
+</html>

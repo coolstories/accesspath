@@ -1,0 +1,233 @@
+--- t3 MOUSE
+  initial {'selected': ['Example 1'], 'visible_panels': ['details-panel100:From time immemorial the Norsemen Exampl']}
+  tablist geometry {'scrollWidth': 1305, 'clientWidth': 1140, 'overflowX': 'auto', 'whiteSpace': 'normal', 'tl_right': 1210, 'tab14_left': 1292, 'tab14_right': 1374, 'tab14_top': 418}
+  tab 14 box {'x': 1292.1875, 'y': 418.15625, 'width': 81.9375, 'height': 66}, inside visible tablist area: False
+  after horizontal wheel scroll: scrollLeft=165
+  mouse click 'Example 14' -> {'selected': ['Example 14'], 'visible_panels': ['details-panel1400:Every goal begins with a decision to sta']}
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- t3 KEYBOARD
+  initial {'selected': ['Example 1'], 'visible_panels': ['details-panel100:From time immemorial the Norsemen Exampl']}
+  Tab -> A# name=None type=None role=None text='Skip to main content' href=#wb-cont
+  Tab -> A# name=None type=None role=None text='Skip to "About this site"' href=#wb-info
+  Tab -> A# name=None type=None role=None text='Switch to basic HTML version' href=?wbdisable=true
+  Tab -> A# name=None type=None role=None text='Français' href=tabs-fr.html
+  Tab -> A# name=None type=None role=None text='Web Experience Toolkit\n,\nCollaborative open source project l' href=../../index-en.html
+  Tab -> INPUT#wb-srch-q name=q type=search role=None text='' href=None
+  Tab -> BUTTON#wb-srch-sub name=None type=submit role=None text='Search' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='WET project' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Implement WET' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Contribute to WET' href=None
+  Tab -> A# name=None type=None role=None text='Home' href=../../index-en.html
+  Tab -> A# name=None type=None role=None text='Working examples' href=../../demos/index-en.html
+  Tab -> A# name=None type=None role=None text='Documentation' href=../../docs/ref/tabs/tabs-en.html
+  Tab -> A# name=None type=None role=None text='Questions or comments?' href=https://github.com/wet-boew/wet-boew/issues/new?title=Tabbed%20Interface:%20
+  Tab -> A#details-panel2-lnk name=None type=None role=tab text='Example 2' href=#details-panel2
+  Tab -> A# name=None type=None role=None text='Show the third panel' href=#details-panel3
+  Tab -> SUMMARY# name=None type=None role=None text='View code' href=None
+  Tab -> A#details-panel10-lnk name=None type=None role=tab text='Example 1' href=#details-panel10
+  Tab -> A# name=None type=None role=None text='Example 3' href=#details-panel30
+  Tab -> SUMMARY# name=None type=None role=None text='View code' href=None
+  Tab -> A#details-panel100-lnk name=None type=None role=tab text='Example 1' href=#details-panel100
+  Tabs to selected tab of Example 3 widget: 21
+  End -> A#details-panel100-lnk name=None type=None role=tab text='Example 1' href=#details-panel100
+     state {'selected': ['Example 1'], 'visible_panels': ['details-panel100:From time immemorial the Norsemen Exampl']}
+  Home -> A#details-panel100-lnk name=None type=None role=tab text='Example 1' href=#details-panel100
+     state {'selected': ['Example 1'], 'visible_panels': ['details-panel100:From time immemorial the Norsemen Exampl']}
+  ArrowRight -> A#details-panel200-lnk name=None type=None role=tab text='Example 2' href=#details-panel200
+  ArrowRight -> A#details-panel300-lnk name=None type=None role=tab text='Example 3' href=#details-panel300
+  ArrowRight -> A#details-panel400-lnk name=None type=None role=tab text='Example 4' href=#details-panel400
+  ArrowRight -> A#details-panel500-lnk name=None type=None role=tab text='Example 5' href=#details-panel500
+  ArrowRight -> A#details-panel600-lnk name=None type=None role=tab text='Example 6' href=#details-panel600
+  ArrowRight -> A#details-panel700-lnk name=None type=None role=tab text='Example 7' href=#details-panel700
+  ArrowRight -> A#details-panel800-lnk name=None type=None role=tab text='Example 8' href=#details-panel800
+  ArrowRight -> A#details-panel900-lnk name=None type=None role=tab text='Example 9' href=#details-panel900
+  ArrowRight -> A#details-panel1000-lnk name=None type=None role=tab text='Example 10' href=#details-panel1000
+  ArrowRight -> A#details-panel1100-lnk name=None type=None role=tab text='Example 11' href=#details-panel1100
+  ArrowRight -> A#details-panel1200-lnk name=None type=None role=tab text='Example 12' href=#details-panel1200
+  ArrowRight -> A#details-panel1300-lnk name=None type=None role=tab text='Example 13' href=#details-panel1300
+  ArrowRight -> A#details-panel1400-lnk name=None type=None role=tab text='Example 14' href=#details-panel1400
+  after 13 ArrowRight: {'selected': ['Example 14'], 'visible_panels': ['details-panel1400:Every goal begins with a decision to sta']}
+  focused tab geometry (scrolled into view?): {'tab_left': 1127, 'tab_right': 1209, 'tl_left': 70, 'tl_right': 1210}
+  ArrowRight -> A#details-panel100-lnk name=None type=None role=tab text='Example 1' href=#details-panel100
+     wrap? {'selected': ['Example 1'], 'visible_panels': ['details-panel100:From time immemorial the Norsemen Exampl']}
+  ArrowLeft -> A#details-panel1400-lnk name=None type=None role=tab text='Example 14' href=#details-panel1400
+     back {'selected': ['Example 14'], 'visible_panels': ['details-panel1400:Every goal begins with a decision to sta']}
+  Tab -> SUMMARY# name=None type=None role=None text='View code' href=None
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- t4 MOUSE
+  mouse click tab 'Example 3' -> {'selected': ['Example 3'], 'visible_panels': ['details-panel30:The story of the Norsemen runs thus. Tow']}
+  mouse click 'Test 1' -> ['Test 1:open=true:shown=true', 'Test 2:open=false:shown=true']
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- t4 KEYBOARD
+  Tab -> A# name=None type=None role=None text='Skip to main content' href=#wb-cont
+  Tab -> A# name=None type=None role=None text='Skip to "About this site"' href=#wb-info
+  Tab -> A# name=None type=None role=None text='Switch to basic HTML version' href=?wbdisable=true
+  Tab -> A# name=None type=None role=None text='Français' href=tabs-fr.html
+  Tab -> A# name=None type=None role=None text='Web Experience Toolkit\n,\nCollaborative open source project l' href=../../index-en.html
+  Tab -> INPUT#wb-srch-q name=q type=search role=None text='' href=None
+  Tab -> BUTTON#wb-srch-sub name=None type=submit role=None text='Search' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='WET project' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Implement WET' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Contribute to WET' href=None
+  Tab -> A# name=None type=None role=None text='Home' href=../../index-en.html
+  Tab -> A# name=None type=None role=None text='Working examples' href=../../demos/index-en.html
+  Tab -> A# name=None type=None role=None text='Documentation' href=../../docs/ref/tabs/tabs-en.html
+  Tab -> A# name=None type=None role=None text='Questions or comments?' href=https://github.com/wet-boew/wet-boew/issues/new?title=Tabbed%20Interface:%20
+  Tab -> A#details-panel2-lnk name=None type=None role=tab text='Example 2' href=#details-panel2
+  Tab -> A# name=None type=None role=None text='Show the third panel' href=#details-panel3
+  Tab -> SUMMARY# name=None type=None role=None text='View code' href=None
+  Tab -> A#details-panel10-lnk name=None type=None role=tab text='Example 1' href=#details-panel10
+  Tabs to selected tab of Example 2 widget: 18
+  ArrowRight -> A#details-panel20-lnk name=None type=None role=tab text='Example 2' href=#details-panel20
+  ArrowRight -> A#details-panel30-lnk name=None type=None role=tab text='Example 3' href=#details-panel30
+     state {'selected': ['Example 3'], 'visible_panels': ['details-panel30:The story of the Norsemen runs thus. Tow']}
+  Tab -> SUMMARY# name=None type=None role=None text='Test 1' href=None
+  Tabs from tab to 'Test 1' summary: 1
+  Enter -> SUMMARY# name=None type=None role=None text='Test 1' href=None
+     after Enter ['Test 1:open=true:shown=true', 'Test 2:open=false:shown=true']
+  Space -> SUMMARY# name=None type=None role=None text='Test 1' href=None
+     after Space ['Test 1:open=false:shown=true', 'Test 2:open=false:shown=true']
+  Space -> SUMMARY# name=None type=None role=None text='Test 1' href=None
+     after Space ['Test 1:open=true:shown=true', 'Test 2:open=false:shown=true']
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- t5 MOUSE
+  initial ['WET project:open=false:firstLinkVisible=false', 'Implement WET:open=false:firstLinkVisible=false', 'Contribute to WET:open=false:firstLinkVisible=false']
+  mouse click 'WET project' -> ['WET project:open=true:firstLinkVisible=true', 'Implement WET:open=false:firstLinkVisible=false', 'Contribute to WET:open=false:firstLinkVisible=false']
+  mouse click 'Version history' -> url=chrome-error://chromewebdata/
+{
+ "aborted_requests": [],
+ "aborted_navigations": [
+  "https://wet-boew.github.io/wet-boew/docs/versions/index-en.html"
+ ],
+ "ws_blocked": []
+}
+--- t5 KEYBOARD
+  initial ['WET project:open=false:firstLinkVisible=false', 'Implement WET:open=false:firstLinkVisible=false', 'Contribute to WET:open=false:firstLinkVisible=false']
+  Tab -> A# name=None type=None role=None text='Skip to main content' href=#wb-cont
+  Tab -> A# name=None type=None role=None text='Skip to "About this site"' href=#wb-info
+  Tab -> A# name=None type=None role=None text='Switch to basic HTML version' href=?wbdisable=true
+  Tab -> A# name=None type=None role=None text='Français' href=tabs-fr.html
+  Tab -> A# name=None type=None role=None text='Web Experience Toolkit\n,\nCollaborative open source project l' href=../../index-en.html
+  Tab -> INPUT#wb-srch-q name=q type=search role=None text='' href=None
+  Tab -> BUTTON#wb-srch-sub name=None type=submit role=None text='Search' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='WET project' href=None
+  Tabs to 'WET project': 8
+  Enter -> SUMMARY# name=None type=None role=None text='WET project' href=None
+     ['WET project:open=true:firstLinkVisible=true', 'Implement WET:open=false:firstLinkVisible=false', 'Contribute to WET:open=false:firstLinkVisible=false']
+  ArrowDown -> A# name=None type=None role=None text='About the Web Experience Toolkit' href=https://wet-boew.github.io/v4.0-ci/index-en.html#about
+  Tab -> A# name=None type=None role=None text='Benefits' href=https://wet-boew.github.io/v4.0-ci/index-en.html#benefits
+  Tab -> A# name=None type=None role=None text='Awards, articles and videos' href=https://wet-boew.github.io/wet-boew/docs/ref/accolades-en.html
+  Tab -> A# name=None type=None role=None text='Events' href=https://wet-boew.github.io/wet-boew/docs/events-en.html
+  Tab -> A# name=None type=None role=None text='Main project page' href=https://github.com/wet-boew/wet-boew/
+  Tab -> A# name=None type=None role=None text='Terms and conditions' href=https://wet-boew.github.io/v4.0-ci/License-en.html
+  Tab -> A# name=None type=None role=None text='Roadmap of past and future releases' href=https://wet-boew.github.io/wet-boew/docs/versions/rdmp-en.html
+  Tab -> A# name=None type=None role=None text='Version history' href=https://wet-boew.github.io/wet-boew/docs/versions/index-en.html
+  Tabs from 'WET project' (after ArrowDown) to 'Version history': 7
+  Escape -> SUMMARY# name=None type=None role=None text='WET project' href=None
+     after Escape ['WET project:open=false:firstLinkVisible=false', 'Implement WET:open=false:firstLinkVisible=false', 'Contribute to WET:open=false:firstLinkVisible=false']
+  focus moved by Escape; re-locating link
+  Enter -> SUMMARY# name=None type=None role=None text='WET project' href=None
+  Tab -> A# name=None type=None role=None text='About the Web Experience Toolkit' href=https://wet-boew.github.io/v4.0-ci/index-en.html#about
+  Tab -> A# name=None type=None role=None text='Benefits' href=https://wet-boew.github.io/v4.0-ci/index-en.html#benefits
+  Tab -> A# name=None type=None role=None text='Awards, articles and videos' href=https://wet-boew.github.io/wet-boew/docs/ref/accolades-en.html
+  Tab -> A# name=None type=None role=None text='Events' href=https://wet-boew.github.io/wet-boew/docs/events-en.html
+  Tab -> A# name=None type=None role=None text='Main project page' href=https://github.com/wet-boew/wet-boew/
+  Tab -> A# name=None type=None role=None text='Terms and conditions' href=https://wet-boew.github.io/v4.0-ci/License-en.html
+  Tab -> A# name=None type=None role=None text='Roadmap of past and future releases' href=https://wet-boew.github.io/wet-boew/docs/versions/rdmp-en.html
+  Tab -> A# name=None type=None role=None text='Version history' href=https://wet-boew.github.io/wet-boew/docs/versions/index-en.html
+  Enter -> BODY# name=None type=None role=None text='' href=None
+  after Enter on link url=chrome-error://chromewebdata/
+{
+ "aborted_requests": [],
+ "aborted_navigations": [
+  "https://wet-boew.github.io/wet-boew/docs/versions/index-en.html"
+ ],
+ "ws_blocked": []
+}
+--- t6 MOUSE
+  url=chrome-error://chromewebdata/
+{
+ "aborted_requests": [],
+ "aborted_navigations": [
+  "https://google.ca/search?q=tabs&q=site%3Awet-boew.github.io+OR+site%3Agithub.com%2Fwet-boew%2F"
+ ],
+ "ws_blocked": []
+}
+--- t6 KEYBOARD (Search button)
+  Tab -> A# name=None type=None role=None text='Skip to main content' href=#wb-cont
+  Tab -> A# name=None type=None role=None text='Skip to "About this site"' href=#wb-info
+  Tab -> A# name=None type=None role=None text='Switch to basic HTML version' href=?wbdisable=true
+  Tab -> A# name=None type=None role=None text='Français' href=tabs-fr.html
+  Tab -> A# name=None type=None role=None text='Web Experience Toolkit\n,\nCollaborative open source project l' href=../../index-en.html
+  Tab -> INPUT#wb-srch-q name=q type=search role=None text='' href=None
+  Tabs to search box: 6
+  type 'tabs'
+  Tab -> BUTTON#wb-srch-sub name=None type=submit role=None text='Search' href=None
+  Enter -> BODY# name=None type=None role=None text='' href=None
+  url=chrome-error://chromewebdata/
+{
+ "aborted_requests": [],
+ "aborted_navigations": [
+  "https://google.ca/search?q=tabs&q=site%3Awet-boew.github.io+OR+site%3Agithub.com%2Fwet-boew%2F"
+ ],
+ "ws_blocked": []
+}
+--- t6 KEYBOARD (Enter in box)
+  Tab -> A# name=None type=None role=None text='Skip to main content' href=#wb-cont
+  Tab -> A# name=None type=None role=None text='Skip to "About this site"' href=#wb-info
+  Tab -> A# name=None type=None role=None text='Switch to basic HTML version' href=?wbdisable=true
+  Tab -> A# name=None type=None role=None text='Français' href=tabs-fr.html
+  Tab -> A# name=None type=None role=None text='Web Experience Toolkit\n,\nCollaborative open source project l' href=../../index-en.html
+  Tab -> INPUT#wb-srch-q name=q type=search role=None text='' href=None
+  type 'tabs'
+  Enter -> BODY# name=None type=None role=None text='' href=None
+{
+ "aborted_requests": [],
+ "aborted_navigations": [
+  "https://google.ca/search?q=tabs&q=site%3Awet-boew.github.io+OR+site%3Agithub.com%2Fwet-boew%2F"
+ ],
+ "ws_blocked": []
+}
+--- t7 KEYBOARD view code
+  Tab -> A# name=None type=None role=None text='Skip to main content' href=#wb-cont
+  Tab -> A# name=None type=None role=None text='Skip to "About this site"' href=#wb-info
+  Tab -> A# name=None type=None role=None text='Switch to basic HTML version' href=?wbdisable=true
+  Tab -> A# name=None type=None role=None text='Français' href=tabs-fr.html
+  Tab -> A# name=None type=None role=None text='Web Experience Toolkit\n,\nCollaborative open source project l' href=../../index-en.html
+  Tab -> INPUT#wb-srch-q name=q type=search role=None text='' href=None
+  Tab -> BUTTON#wb-srch-sub name=None type=submit role=None text='Search' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='WET project' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Implement WET' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Contribute to WET' href=None
+  Tab -> A# name=None type=None role=None text='Home' href=../../index-en.html
+  Tab -> A# name=None type=None role=None text='Working examples' href=../../demos/index-en.html
+  Tab -> A# name=None type=None role=None text='Documentation' href=../../docs/ref/tabs/tabs-en.html
+  Tab -> A# name=None type=None role=None text='Questions or comments?' href=https://github.com/wet-boew/wet-boew/issues/new?title=Tabbed%20Interface:%20
+  Tab -> A#details-panel2-lnk name=None type=None role=tab text='Example 2' href=#details-panel2
+  Tab -> A# name=None type=None role=None text='Show the third panel' href=#details-panel3
+  Tab -> SUMMARY# name=None type=None role=None text='View code' href=None
+  Tabs to first 'View code': 17
+  before open=false preShown=true
+  Enter -> SUMMARY# name=None type=None role=None text='View code' href=None
+  after Enter open=true preShown=true
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}

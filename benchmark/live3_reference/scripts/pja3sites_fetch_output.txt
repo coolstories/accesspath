@@ -1,0 +1,12 @@
+pja-fake-button https://pauljadam.com/demos/fake-button.html
+  saved ('https://pauljadam.com/demos/fake-button.html', 'fake-button.html', 1267)
+  saved ('https://code.jquery.com/jquery.js', 'jquery.js', 282766)
+pja-custom-select https://pauljadam.com/demos/custom-select.html
+  saved ('https://pauljadam.com/demos/custom-select.html', 'custom-select.html', 16156)
+  saved ('https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css', 'jquery.mobile-1.4.5.min.css', 207465)
+  saved ('https://code.jquery.com/jquery.js', 'jquery.js', 282766)
+pja-customcontrols https://pauljadam.com/demos/customcontrols.html
+  saved ('https://pauljadam.com/demos/customcontrols.html', 'customcontrols.html', 4011)
+  saved ('https://code.jquery.com/jquery.js', 'jquery.js', 282766)
+  saved ('https://pauljadam.com/iaccessibility/img/deque.png', 'deque.png', 497)
+  saved ('https://pauljadam.com/iaccessibility/img/deque.png', 'deque.png', 497)

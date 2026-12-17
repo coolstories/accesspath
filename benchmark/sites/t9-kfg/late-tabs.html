@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Perf P4 fixture: tabs that move focus late after an arrow key</title>
+<style>
+  body { font-family: sans-serif; margin: 20px; }
+  [role=tab] { display: inline-block; padding: 6px 12px; border: 1px solid #888; cursor: pointer; }
+  [role=tab][aria-selected=true] { background: #cde; }
+  [role=tabpanel] { border: 1px solid #888; padding: 12px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<h1>Opening hours</h1>
+<p><a href="#top">Skip to the tabs</a></p>
+<!-- A roving tab stop whose arrow keys move focus about 150 ms after the key (as WET's tabs do, about 100 ms): only the
+     selected tab is in the Tab order. The pointer chooses any tab by clicking it. -->
+<div role="tablist" aria-label="Branches">
+  <div role="tab" id="t-north" tabindex="0" aria-selected="true" aria-controls="p-north">North branch</div>
+  <div role="tab" id="t-south" tabindex="-1" aria-selected="false" aria-controls="p-south">South branch</div>
+  <div role="tab" id="t-east" tabindex="-1" aria-selected="false" aria-controls="p-east">East branch</div>
+</div>
+<div role="tabpanel" id="p-north">North branch: open 9 to 5 on weekdays.</div>
+<div role="tabpanel" id="p-south" hidden>South branch: open 10 to 6 every day.</div>
+<div role="tabpanel" id="p-east" hidden>East branch: open 8 to 4, closed on Sundays.</div>
+<p><a href="#top">Back to top</a></p>
+<script>
+  const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+  function select(t) {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => select(t)));
+  document.querySelector('[role=tablist]').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    setTimeout(() => { select(next); next.focus(); }, 150);  // focus arrives late
+  });
+</script>
+</body>
+</html>

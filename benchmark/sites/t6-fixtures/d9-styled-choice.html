@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Order fabric samples</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.tile{display:inline-block;border:2px solid #789;padding:16px;margin:4px;cursor:pointer}.tile.on{border-color:#036;background:#cfe}
+.chip{border:1px solid #789;background:#fff;border-radius:12px;padding:4px 12px}.chip.on{background:#036;color:#fff}</style></head>
+<body><main id="main"><h1>Order fabric samples</h1>
+<form id="f">
+ <p><b>Fabric colour</b></p>
+ <div class="tiles"><div class="tile" data-v="Sage">Sage</div><div class="tile" data-v="Rust">Rust</div></div>
+ <p><b>Extras</b></p>
+ <button type="button" class="chip" data-v="Swatch card">Swatch card</button>
+ <input type="hidden" id="colour"><input type="hidden" id="extra">
+ <button type="submit">Order samples</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const colour = document.getElementById('colour'), extra = document.getElementById('extra');
+document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tile').forEach(x => x.classList.toggle('on', x === t)); colour.value = t.dataset.v;
+}));
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  c.classList.toggle('on'); extra.value = c.classList.contains('on') ? c.dataset.v : '';
+}));
+Bench.wire(document.getElementById('f'), () => colour.value ? {colour: colour.value, extra: extra.value} : 'Choose a colour.',
+  'Samples ordered');
+</script></body></html>

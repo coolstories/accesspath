@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a pitch | Bracken Hollow Holiday Park</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f5efe2; font-family: "Trebuchet MS", system-ui, sans-serif; }
+.c-top { background: #2f4a2a; padding: 10px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
+.c-brand { color: #fff; font-weight: 700; font-size: 19px; display: flex; gap: 8px; align-items: center; }
+.c-brand em { font-weight: 400; color: #d9a441; font-style: normal; }
+.c-top nav a { color: #f5efe2; text-decoration: none; margin-right: 6px; padding: 6px 10px; border-radius: 14px; }
+.c-top nav a:hover { background: #46663f; }
+main { border: 2px solid #d8ccb0; border-radius: 10px; }
+h1 { color: #2f4a2a; }
+main button { background: #c46d2b; border-color: #c46d2b; border-radius: 6px; }
+main button.secondary { background: #fff; color: #2f4a2a; border-color: #2f4a2a; }
+.c-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5b5440; }
+.c-foot a, .c-flink { color: #2f4a2a; margin-right: 14px; text-decoration: underline; cursor: pointer; }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cards3 a { display: block; padding: 14px; border: 1px solid #c9bb98; border-radius: 8px; color: #2f4a2a; text-decoration: none; background: #fffaf0; }
+.cards3 a:hover { border-color: #2f4a2a; }
+
+.pmap .grass { fill: #dbe8c6; } .pmap .lake { fill: #9cc7d8; } .pmap .track { stroke: #c9b48a; stroke-width: 14; fill: none; }
+.pitch rect { fill: #fff; stroke: #2f4a2a; stroke-width: 2; } .pitch { cursor: pointer; }
+.pitch text { font-size: 14px; fill: #2f4a2a; pointer-events: none; }
+.pitch.taken rect { fill: #bbb; stroke: #888; } .pitch.taken { cursor: not-allowed; }
+.pitch.sel rect { fill: #c46d2b; } .pitch.sel text { fill: #fff; }
+
+</style>
+</head>
+<body>
+<header class="c-top">
+  <div class="c-brand"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M2 24 L17 3 L32 24 Z" fill="#d9a441"/><path d="M14 24 L17 15 L20 24 Z" fill="#2f4a2a"/></svg>Bracken Hollow <em>Holiday Park</em></div>
+  <nav aria-label="Primary"><a href="/sites/h5-campsite/home">Home</a><a href="/sites/h5-campsite/stay">Stay with us</a><a href="/sites/h5-campsite/availability">Check availability</a><a href="/sites/h5-campsite/activities">Activities</a><a href="/sites/h5-campsite/my-booking">My booking</a></nav>
+</header>
+<main id="main">
+<h1>Pick your pitch on the map</h1>
+<form id="f" novalidate>
+  <div class="row"><div class="field"><label for="marrive">Arriving</label><input type="date" id="marrive"></div>
+  <div class="field"><label for="mnights">Nights</label><select id="mnights"><option value="">Choose</option><option>1 night</option><option>2 nights</option><option>3 nights</option><option>4 nights</option><option>7 nights</option></select></div></div>
+  <div class="field"><span class="label">Your pitch</span>
+    <svg id="pmap" class="pmap" viewBox="0 0 480 200" width="480" height="200"><rect x="0" y="0" width="480" height="200" class="grass"/><ellipse cx="430" cy="175" rx="70" ry="30" class="lake"/><path d="M0 100 H310" class="track"/><g class="pitch" data-p="A1"><rect x="20" y="30" width="56" height="56" rx="4"/><text x="48" y="63" text-anchor="middle">A1</text></g><g class="pitch taken" data-p="A2"><rect x="90" y="30" width="56" height="56" rx="4"/><text x="118" y="63" text-anchor="middle">A2</text></g><g class="pitch" data-p="A3"><rect x="160" y="30" width="56" height="56" rx="4"/><text x="188" y="63" text-anchor="middle">A3</text></g><g class="pitch" data-p="A4"><rect x="230" y="30" width="56" height="56" rx="4"/><text x="258" y="63" text-anchor="middle">A4</text></g><g class="pitch" data-p="B1"><rect x="20" y="120" width="56" height="56" rx="4"/><text x="48" y="153" text-anchor="middle">B1</text></g><g class="pitch" data-p="B2"><rect x="90" y="120" width="56" height="56" rx="4"/><text x="118" y="153" text-anchor="middle">B2</text></g><g class="pitch taken" data-p="B3"><rect x="160" y="120" width="56" height="56" rx="4"/><text x="188" y="153" text-anchor="middle">B3</text></g><g class="pitch" data-p="B4"><rect x="230" y="120" width="56" height="56" rx="4"/><text x="258" y="153" text-anchor="middle">B4</text></g><g class="pitch" data-p="C1"><rect x="330" y="30" width="56" height="56" rx="4"/><text x="358" y="63" text-anchor="middle">C1</text></g><g class="pitch" data-p="C2"><rect x="330" y="110" width="56" height="56" rx="4"/><text x="358" y="143" text-anchor="middle">C2</text></g><g class="pitch" data-p="C3"><rect x="400" y="70" width="56" height="56" rx="4"/><text x="428" y="103" text-anchor="middle">C3</text></g></svg>
+    <p id="mpicked">No pitch selected. Grey pitches are already booked.</p>
+    <p><a href="/sites/h5-campsite/pitch-list">View the pitches as a list instead</a></p></div>
+  <div class="field"><label for="mname">Lead name</label><input type="text" id="mname"></div>
+  <div class="field"><label for="memail">Email</label><input type="email" id="memail"></div>
+  <button type="submit">Book this pitch</button>
+</form>
+</main>
+<footer class="c-foot"><a href="/sites/h5-campsite/enquire">Make an enquiry</a><a href="/sites/h5-campsite/park-rules">Park rules</a><span class="c-flink" data-go="/sites/h5-campsite/dog-areas">Dog-friendly areas</span>
+<p>Bracken Hollow is a fictional holiday park on a synthetic test site.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+document.querySelectorAll('.c-flink').forEach(function (s) { s.addEventListener('click', function () { location.href = s.dataset.go; }); });
+
+let pitch = '';
+document.getElementById('pmap').addEventListener('click', function (e) {
+  const g = e.target.closest('.pitch'); if (!g || g.classList.contains('taken')) return;
+  document.querySelectorAll('.pitch').forEach(function (x) { x.classList.toggle('sel', x === g); });
+  pitch = g.dataset.p; document.getElementById('mpicked').textContent = 'Selected pitch ' + pitch + '.';
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('marrive') || !Bench.val('mnights')) return 'Choose your arrival date and nights.';
+  if (!pitch) return 'Pick a pitch on the map.';
+  if (!Bench.val('mname') || !Bench.val('memail')) return 'Please give a lead name and email.';
+  return { arrive: Bench.val('marrive'), nights: Bench.val('mnights'), pitch: pitch, name: Bench.val('mname'), email: Bench.val('memail') };
+}, 'Pitch booked');
+})();
+</script>
+</body>
+</html>

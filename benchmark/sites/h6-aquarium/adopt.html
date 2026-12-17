@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adopt an animal | Saltmarsh Point Aquarium</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf4f6; }
+.site-header { background: #0b4f6c; }
+.site-header .brand { color: #fff; text-decoration: none; }
+.site-header nav a { color: #d6f1f7; }
+main { border-color: #b9d9e0; border-radius: 6px; }
+button, .btn { background: #0b4f6c; border-color: #0b4f6c; border-radius: 18px; }
+.hero { background: linear-gradient(135deg, #0b4f6c, #1b8a9e); color: #fff; padding: 18px 20px; margin: -24px -28px 18px; border-radius: 6px 6px 0 0; }
+.hero p { margin: 4px 0 0; color: #e0f6fa; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border: 1px solid #b9d9e0; padding: 12px; border-radius: 6px; background: #f7fcfd; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px solid #e0eef1; }
+.links-list a { font-weight: 600; color: #0b4f6c; }
+.links-list p { margin: 2px 0 0; color: #4a5a60; font-size: 14px; }
+
+.carousel { border: 1px solid #b9d9e0; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.car-controls { display: flex; gap: 8px; justify-content: flex-end; }
+.car-controls button { border-radius: 50%; width: 36px; padding: 4px 0; }
+.slide h3 { margin: 6px 0 2px; }
+#chosen-animal { font-weight: 600; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-aquarium/home">Saltmarsh Point Aquarium</a><nav aria-label="Main"><a href="/sites/h6-aquarium/visit">Visit</a><a href="/sites/h6-aquarium/experiences">Experiences</a><a href="/sites/h6-aquarium/support">Support us</a></nav></header>
+<main>
+
+<h1>Adopt an animal</h1><p class="lede">A symbolic adoption for a year, with quarterly updates from the keepers.</p>
+<form id="f" novalidate>
+<section class="carousel" aria-roledescription="carousel" aria-label="Animals to adopt">
+<div class="car-controls"><button type="button" id="prev" class="secondary" aria-label="Previous animal">&lsaquo;</button>
+<button type="button" id="next" class="secondary" aria-label="Next animal">&rsaquo;</button></div>
+<div class="slides" aria-live="polite"><div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4" >
+<svg width="90" height="60" aria-hidden="true"><ellipse cx="45" cy="30" rx="40" ry="22" fill="#3d8c6e"/></svg>
+<h3>Marlow</h3><p>Marlow is our loggerhead turtle.</p><button type="button" class="adopt-btn" id="adopt-marlow" data-animal="Marlow">Adopt Marlow</button></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4" hidden>
+<svg width="90" height="60" aria-hidden="true"><ellipse cx="45" cy="30" rx="40" ry="22" fill="#7d8c96"/></svg>
+<h3>Skerry</h3><p>Skerry is our grey seal.</p><button type="button" class="adopt-btn" id="adopt-skerry" data-animal="Skerry">Adopt Skerry</button></div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" hidden>
+<svg width="90" height="60" aria-hidden="true"><ellipse cx="45" cy="30" rx="40" ry="22" fill="#c4683f"/></svg>
+<h3>Juniper</h3><p>Juniper is our common octopus.</p><button type="button" class="adopt-btn" id="adopt-juniper" data-animal="Juniper">Adopt Juniper</button></div><div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" hidden>
+<svg width="90" height="60" aria-hidden="true"><ellipse cx="45" cy="30" rx="40" ry="22" fill="#9b8a6a"/></svg>
+<h3>Fennick</h3><p>Fennick is our thornback ray.</p><button type="button" class="adopt-btn" id="adopt-fennick" data-animal="Fennick">Adopt Fennick</button></div></div></section>
+<p id="chosen-animal">No animal chosen yet.</p>
+<fieldset><legend>Adoption pack</legend>
+<label><input type="radio" name="pack" id="pack-digital" value="Digital pack"> Digital pack (&pound;30)</label><br>
+<label><input type="radio" name="pack" id="pack-box" value="Gift box"> Gift box with plush toy (&pound;45)</label></fieldset>
+<div class="field"><label for="ad-name">Name on the certificate</label><input type="text" id="ad-name"></div>
+<div class="field"><label for="ad-email">Email</label><input type="email" id="ad-email"></div>
+<button type="submit">Complete adoption</button>
+</form>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-aquarium/tickets">Day tickets</a><a href="/sites/h6-aquarium/membership">Membership</a><span>Saltmarsh Point Aquarium is a registered charity (synthetic site).</span></footer>
+<script>
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+let cur = 0;
+function show(i) { cur = (i + slides.length) % slides.length; slides.forEach((s, j) => { s.hidden = j !== cur; }); }
+document.getElementById('prev').addEventListener('click', () => show(cur - 1));
+document.getElementById('next').addEventListener('click', () => show(cur + 1));
+let animal = '';
+document.querySelectorAll('.adopt-btn').forEach((b) => b.addEventListener('click', () => {
+  animal = b.dataset.animal;
+  document.getElementById('chosen-animal').textContent = 'You are adopting ' + animal + '.';
+}));
+const form = document.getElementById('f');
+Bench.wire(form, () => {
+  if (!animal) return 'Choose an animal to adopt.';
+  const pack = form.querySelector('input[name=pack]:checked');
+  if (!pack) return 'Choose an adoption pack.';
+  if (!Bench.val('ad-name') || !Bench.val('ad-email').includes('@')) return 'Enter the certificate name and an email.';
+  return { animal, pack: pack.value, name: Bench.val('ad-name'), email: Bench.val('ad-email') };
+}, 'Adoption complete');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[open-mouse] clicked first result 'Electric Vehicle Population Data' at (168, 400) url https://catalog.data.gov/dataset/electric-vehicle-population-data h1: Electric Vehicle Population Data navs []
+[open-mouse] blocked navs: []
+[open-keyboard] initial active: input#search-query "Search Data.gov..."
+[open-keyboard] Tab x3 -> a "Electric Vehicle Population Data" href=/dataset/electric-vehicle-population-data path ['button "Search"', 'select#sort-select "Relevance Title (A-Z) Popularity Last Published Date Distance (select "', 'a "Electric Vehicle Population Data" href=/dataset/electric-vehicle-population-data']
+[open-keyboard] Enter -> url https://catalog.data.gov/dataset/electric-vehicle-population-data h1: Electric Vehicle Population Data navs []
+[open-keyboard] blocked navs: []

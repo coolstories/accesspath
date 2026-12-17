@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en-US"><head>
+<meta charset="UTF-8">
+<title>Positive Tabindex Fail Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+<style>
+*:focus {outline:3px solid #27B;}
+</style>
+</head>
+
+<body>
+<p><a href="http://pauljadam.com/demos">&lt; Back to Demos</a> | <a href="http://pauljadam.com">Learn more at PaulJAdam.com &gt;</a></p>
+<h1>Positive Tabindex Fail Demo</h1>
+<p><a href="http://pauljadam.com/demos/positivetabindexfail.html">http://pauljadam.com/demos/positivetabindexfail.html</a></p>
+<p>This example is to test whether HTML5's autofocus attribute is better to use for accessibility than tabindex=1 if you're trying to start the user at a particular input on the page.</p>
+<p>One reason autofocus is better than tabindex is with tabindex=1 you have to set a numbered tabindex value for every single focusable element on the page if you want it to be logical. So you would have to set tabindex=1 on the buy our product button and tabindex=2 on the try a demo button, however, with autofocus on the first button the 2nd button becomes the next focusable element by default. If you only set tabindex=1 on the first button then the next focusable item would be the back to demos link and not the 2nd button. </p>
+<h2>Two Fake Call to Action Buttons</h2>
+<button tabindex="1">Buy our product!</button><br>
+
+<br>
+<button>Try a demo!</button><br><br>
+<p><a href="http://pauljadam.com/demos/autofocusvstabindex.html">Autofocus vs Tabindex</a></p>
+
+</body></html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Help desk</title>
+<style>.btn{display:inline-block;padding:6px 10px;margin:6px;border:1px solid #444;cursor:pointer}</style></head>
+<body>
+<h1>Help desk</h1>
+<p>Talk to the help desk or say hello.</p>
+<div class="btn" id="chat">Start a chat</div>
+<div class="btn" id="hello">Say hello</div>
+<button type="button" id="hi">Say hi</button>
+<script>
+  document.getElementById('chat').addEventListener('click', function () { window.open('/sites/t8-live/widget-only', 'chat', 'width=200,height=200'); });
+  document.getElementById('hello').addEventListener('click', function () { alert('Hello from the help desk'); });
+  document.getElementById('hi').addEventListener('click', function () { alert('Hi from the help desk'); });
+</script>
+</body>
+</html>

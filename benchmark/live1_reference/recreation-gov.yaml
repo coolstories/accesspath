@@ -1,0 +1,105 @@
+site: recreation-gov
+audited_at: 2026-12-10T01:05:00Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+setup: >-
+  Chromium (Playwright for Python), headless, viewport 1366x900, en-US, user agent of the bundled Chrome 145 (with an
+  older UA string the site shows an "outdated browser" banner with an Ignore button; avoided by sending a current UA).
+  Every POST/PUT/PATCH/DELETE aborted (only Google analytics beacons were attempted; no recreation.gov write was
+  attempted) and WebSockets not connected. No cookie banner appeared. robots.txt for "*" disallows /account/*, /cart*,
+  /api*: no such URL was navigated to; the page's own script does GET /api/search/suggest and /api/search while
+  rendering suggestions and results (subresource requests the site makes for any visitor; not blocked, noted here).
+  Nothing was reserved or added to a cart, no login. One keyboard script accidentally followed a campground link and
+  focused "Sign Up or Log In" (opening the login dialog) - nothing was typed into it; that run was discarded and redone.
+  Scope: the home page hero search box (tabs Explore All, Camping & Lodging, Tickets & Tours, Permits); results pages
+  were only checked for having loaded. Dates used: Dec 30 2026 and Jan 6-8/9 2027 (audit date Dec 9 2026).
+tasks:
+  - id: explore-all-search
+    task: Search everything for a place (Yosemite) from the Explore All search box.
+    page: /
+    controls: Explore All tab (selected by default), "Search Recreation.gov" combobox with suggestion listbox, SEARCH button
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 14 Tabs from load reach the hero combobox (order: chat widget "Open Chat", skip links, "Here's how you
+      know", logo, header search, Help, Sign Up / Log In, menu, photo info button, "Explore All" tab, "Accessible
+      camping" checkbox, hero search). Typing "Yosemite" shows 8 suggestions; ArrowDown moves aria-activedescendant
+      over them ("Yosemite National Park ...", "Yosemite National Park Wilderness Permits ..."); Tab, Tab reaches
+      SEARCH; Enter -> /search?q=Yosemite+National+Park, h1 "Search Results near Yosemite National Park, California",
+      results Yosemite National Park, Mariposa Grove..., Wilderness Permits. Mouse: click field, type, click first
+      suggestion -> navigates to /gateways/2991 "Yosemite National Park".
+    notes: >-
+      The very first Tab lands on the chat widget's "Open Chat" button and the second on <body> before the skip links.
+      After SEARCH, focus is on <body> of the new page (expected for a page change).
+  - id: camping-search-with-dates
+    task: Search campsites near Yosemite for chosen check-in/check-out dates using the Camping & Lodging tab and its date-range picker.
+    page: /
+    controls: Camping & Lodging tab (tablist, arrow keys), location combobox + suggestion listbox, "Check In and Check Out Dates" button, calendar popover (day grid, Apply Dates), SEARCH
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 12 Tabs to the "Explore All" tab; ArrowRight selects "Camping & Lodging" (roving tabindex, automatic
+      activation). Tab, Tab (past "Accessible camping") to "Location or campground name" combobox; type "Yosemite",
+      ArrowDown (active option "Yosemite National Park ..."), Enter fills "Yosemite National Park" and keeps focus.
+      3 Tabs (Clear search, Ways to Stay) to "Check In and Check Out Dates: Add Dates ..."; Enter opens the calendar
+      popover with focus on the "Choose Dates" toggle. 3 Tabs (Type in dates, Next) reach the day grid on "Today,
+      Wednesday, December 9, 2026". ArrowDown x4 -> "Wednesday, January 6, 2027"; Enter selects it as check-in
+      (focus moves on to Jan 7); ArrowRight x2 -> Jan 9; Enter -> "Selected Range: Wednesday, January 6 to Saturday,
+      January 9, 2027". 3 Tabs (Exact dates, Clear Dates) to "Apply Dates"; Enter closes the popover and returns
+      focus to the date button, now "Check In and Check Out Dates: Jan 6 - 9, 2027". 2 Tabs to SEARCH; Enter ->
+      /search?q=Yosemite+National+Park&inventory_type=camping&checkin=01/06/2027&checkout=01/09/2027, h1 "Search
+      Results near Yosemite National Park, California", results Upper Pines, Wawona, ... campgrounds. Mouse: click
+      tab, type + click suggestion, click date button, click Jan 6 and Jan 8, click Apply Dates, click SEARCH ->
+      same URL with checkin 01/06/2027 checkout 01/08/2027 and results.
+    notes: >-
+      After choosing the check-in day with Enter, focus silently advances one day, so arrow counting from the
+      check-in lands one day later than expected (the focused cell's label does announce the date, so it is
+      correctable). The popover is not a focus trap: Tab past "Apply Dates" continues into the page behind (Clear
+      dates, SEARCH, carousel). Day cells are div role=button inside the grid.
+  - id: camping-ways-to-stay-and-accessible
+    task: Narrow a camping search to one way of staying (e.g. lodging or tent) and to accessible camping before searching.
+    page: /
+    controls: '"Accessible camping" checkbox, "Ways to Stay" popup button with radio group and Apply button'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: from the "Camping & Lodging" tab, 1 Tab to "Accessible camping" checkbox; Space checks it (checked
+      = true). Then location as above; 2 Tabs to "Ways to Stay"; Enter opens the popup (aria-expanded=true); Tab to
+      radio "All"; ArrowDown x3 -> "Lodging (Cabins/Yurts/Lookouts)" checked; Tab to "Apply"; Enter closes the popup,
+      focus back on the button, now labelled "Lodging (Cabins/Yurts/Lookouts)". 2 Tabs to SEARCH; Enter ->
+      /search?...&campsite_type=lodging (cabins/yurts/lookouts)&key_characteristics=accessibility, results shown.
+      Mouse: click checkbox label, click Ways to Stay, click "Tent Camping", click Apply, set dates, SEARCH ->
+      ...&campsite_type=tent&key_characteristics=accessibility&checkin=...
+    notes: >-
+      The radio group is one Tab stop (arrow keys move and select), as expected. The popup closes when focus Tabs out
+      of it; Escape with focus inside the popup was not tested.
+  - id: tickets-tours-search-with-date
+    task: Find tickets/tours for a place (Arches) on a chosen date using the Tickets & Tours tab and its single-date picker.
+    page: /
+    controls: Tickets & Tours tab, location combobox + suggestions, "Tickets & Tours date picker" button, calendar popover (day grid, Apply Date), SEARCH
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 12 Tabs to tablist, ArrowRight x2 -> "Tickets & Tours", 1 Tab to the combobox; type "Arches",
+      ArrowDown (active "Arches National Park Tours ..."), Enter fills it; 2 Tabs to "Tickets & Tours date picker:
+      Add Date ..."; Enter opens popover (focus on "Type in date"); 2 Tabs to today's cell; ArrowDown x3 ->
+      "Wednesday, December 30, 2026"; Enter -> "... selected"; 2 Tabs to "Apply Date"; Enter -> button reads
+      "Tickets & Tours date picker: Dec 30"; 2 Tabs to SEARCH; Enter -> /ticket/facility/234668, h1 "Arches National
+      Park Tours" (tour list shown). Mouse: same by clicks -> same page.
+    notes: The chosen date is not in the resulting URL; whether the facility page pre-selects it was not checked.
+  - id: permits-search
+    task: Find a permit (Half Dome) from the Permits tab.
+    page: /
+    controls: Permits tab, permit/location combobox + suggestions, SEARCH
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 12 Tabs to tablist, ArrowRight x3 -> "Permits", 1 Tab to combobox; type "Half Dome" (one suggestion
+      "Half Dome Permits Yosemite National Park ..."); ArrowDown, Enter fills "Half Dome Permits"; 2 Tabs to SEARCH;
+      Enter -> /permits/234652, h1 "Half Dome Permits". Mouse: click tab, type, click suggestion, click SEARCH ->
+      same page.
+    notes: null

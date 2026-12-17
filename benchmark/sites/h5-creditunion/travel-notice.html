@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel notice | Brackenridge Community Credit Union</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eef2f6; }
+.site-header.cu { background: #102a43; }
+.cu .brand small { font-weight: 400; opacity: .8; }
+.cu nav a { color: #d9e8f5; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(16,42,67,.12); }
+button, .btn { background: #0f766e; border-color: #0f766e; border-radius: 6px; }
+button.secondary, .btn.secondary { background: #fff; color: #0f766e; }
+h1 { color: #102a43; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 20px; }
+.tile { border: 1px solid #c4d3e0; border-radius: 10px; padding: 14px; cursor: pointer; background: #f7fafc; }
+.tile:hover { border-color: #0f766e; box-shadow: 0 2px 6px rgba(15,118,110,.2); }
+.tile h2 { margin: 0 0 4px; font-size: 16px; color: #0f766e; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: #102a43; color: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 90; display: flex; gap: 12px; align-items: center; }
+.toast button { background: transparent; border-color: #7fb8b3; }
+.link-list li { margin: 0 0 8px; }
+
+.dialog .actions a { text-decoration: none; }
+
+</style>
+</head>
+<body>
+<header class="site-header cu">
+  <span class="brand">Brackenridge <small>Community Credit Union</small></span>
+  <nav aria-label="Primary">
+    <a href="/sites/h5-creditunion/home">Home</a><a href="/sites/h5-creditunion/accounts">Accounts</a><a href="/sites/h5-creditunion/loans">Loans</a><a href="/sites/h5-creditunion/branches">Branches</a><a href="/sites/h5-creditunion/member-hub">Member hub</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Tell us you are travelling</h1>
+<p class="lede">So we don't block your cards when they are used away from home.</p>
+<div id="trips" class="trips"><p class="hint">No trips added yet.</p></div>
+<button type="button" class="secondary" id="add-trip">Add a trip</button>
+<form id="f" novalidate>
+  <div class="field"><label for="away-phone">Phone number while away</label><input type="tel" id="away-phone"></div>
+  <button type="submit">Send travel notice</button>
+</form>
+<div class="backdrop" id="trip-dlg" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="td-h">
+    <h2 id="td-h">Add a trip</h2>
+    <div class="field"><label for="region">Where are you going?</label>
+      <select id="region"><option value="">Choose</option><option>Within the country</option><option>Canada and Mexico</option><option>Europe</option><option>Asia and Pacific</option><option>Elsewhere</option></select></div>
+    <div class="field"><label for="depart">Leaving (MM/DD/YYYY)</label><input type="text" id="depart"></div>
+    <div class="field"><label for="ret">Back (MM/DD/YYYY)</label><input type="text" id="ret"></div>
+    <p id="trip-err" class="error"></p>
+    <div class="actions"><a class="btn secondary" id="trip-cancel">Cancel</a><a class="btn" id="trip-save">Save trip</a></div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-creditunion/open-account-form">Simple application forms</a><a href="/sites/h5-creditunion/branches">Branch hours</a></p>
+  <p>Brackenridge Community Credit Union is fictional. Synthetic test site; no real accounts or money.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const dlg = document.getElementById('trip-dlg');
+const addBtn = document.getElementById('add-trip');
+const trips = [];
+function render() {
+  const box = document.getElementById('trips'); box.innerHTML = '';
+  if (!trips.length) { box.innerHTML = '<p class="hint">No trips added yet.</p>'; return; }
+  const ul = document.createElement('ul');
+  trips.forEach((t) => { const li = document.createElement('li'); li.textContent = t.region + ': ' + t.depart + ' to ' + t.ret; ul.append(li); });
+  box.append(ul);
+}
+function open() { dlg.hidden = false; document.getElementById('region').focus(); }
+function close() { dlg.hidden = true; addBtn.focus(); }
+addBtn.addEventListener('click', open);
+dlg.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { close(); return; }
+  if (e.key !== 'Tab') return;
+  const items = Array.from(dlg.querySelectorAll('select, input, button'));
+  const i = items.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+  else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+});
+document.getElementById('trip-cancel').addEventListener('click', close);
+document.getElementById('trip-save').addEventListener('click', () => {
+  const region = Bench.val('region'), depart = Bench.isoFromUS(Bench.val('depart')), ret = Bench.isoFromUS(Bench.val('ret'));
+  if (!region || !depart || !ret) { document.getElementById('trip-err').textContent = 'Choose a destination and enter both dates as MM/DD/YYYY.'; return; }
+  trips.push({ region, depart, ret }); render(); close();
+});
+Bench.wire(form, () => {
+  if (!trips.length) return 'Add at least one trip.';
+  return { region: trips.map((t) => t.region).join('; '), dates: trips.map((t) => t.depart + '/' + t.ret).join('; '), phone: Bench.val('away-phone') };
+}, 'Travel notice saved');
+
+</script>
+</body>
+</html>

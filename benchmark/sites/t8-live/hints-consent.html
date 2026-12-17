@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Garden club quiz (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<style>
+  .hint-btn { width: 22px; height: 22px; cursor: pointer; vertical-align: middle; }
+  .hint-box { display: none; border-left: 4px solid #1d70b8; padding: .5rem; margin: .4rem 0; }
+  /* A consent modal over the whole page: clicks anywhere land on it until it is dismissed. */
+  #consent-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 10; }
+  #consent { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; padding: 1rem;
+             z-index: 11; width: 26rem; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Riverside Garden Club</span></header>
+<main>
+  <h1>Garden quiz</h1>
+  <!-- Each "?" is an <img> with tabindex=-1 and only a click listener: it shows its own hint (the same name, a
+       different hint each). -->
+  <h2>Which plant likes shade? <img class="hint-btn" tabindex="-1" alt="question mark icon for hint" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%231d70b8'/%3E%3Ctext x='10' y='15' font-size='13' text-anchor='middle' fill='white'%3E%3F%3C/text%3E%3C/svg%3E"></h2>
+  <div class="hint-box">Ferns grow well under trees</div>
+  <h2>When do tulips flower? <img class="hint-btn" tabindex="-1" alt="question mark icon for hint" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%231d70b8'/%3E%3C/svg%3E"></h2>
+  <div class="hint-box">Tulips bloom in spring months</div>
+  <h2>What feeds roses? <img class="hint-btn" tabindex="-1" alt="question mark icon for hint" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%231d70b8'/%3E%3C/svg%3E"></h2>
+  <div class="hint-box">Compost keeps roses strong</div>
+  <h2>Which herb is perennial? <img class="hint-btn" tabindex="-1" alt="question mark icon for hint" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%231d70b8'/%3E%3C/svg%3E"></h2>
+  <div class="hint-box">Thyme returns every year</div>
+  <h2>How deep to plant bulbs? <img class="hint-btn" tabindex="-1" alt="question mark icon for hint" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%231d70b8'/%3E%3C/svg%3E"></h2>
+  <div class="hint-box">Three times the bulb height</div>
+  <h2>What deters slugs? <img class="hint-btn" tabindex="-1" alt="question mark icon for hint" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%231d70b8'/%3E%3C/svg%3E"></h2>
+  <div class="hint-box">Copper tape around the pots</div>
+</main>
+<div id="consent-backdrop"></div>
+<div id="consent" role="alertdialog" aria-modal="true" aria-labelledby="consent-h">
+  <h2 id="consent-h">Cookie notice</h2>
+  <p>This synthetic site uses no cookies.</p>
+  <button type="button" id="consent-close">Close cookie notice</button>
+</div>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  document.querySelectorAll('.hint-btn').forEach((img) => img.addEventListener('click', () => {
+    const box = img.parentElement.nextElementSibling;
+    box.style.display = box.style.display === 'block' ? 'none' : 'block';
+  }));
+  const closeConsent = () => { document.getElementById('consent').remove(); document.getElementById('consent-backdrop').remove(); };
+  document.getElementById('consent-close').addEventListener('click', closeConsent);
+  document.getElementById('consent-close').focus();
+</script>
+</body>
+</html>

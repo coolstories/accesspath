@@ -1,0 +1,187 @@
+{
+ "tab_stops": [
+  "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+  "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+  "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+  "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+  "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+  "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+  "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+  "Tab -> A \"Good Audio/Video Example without autoplay or loop\" / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+  "Tab -> BODY / AX focus: None"
+ ],
+ "autoplay_allowed": {
+  "load_state_after_3s": {
+   "paused": false,
+   "t": 2.9,
+   "muted": false,
+   "volume": 1,
+   "fullscreen": false
+  },
+  "mouse_play_pause": [
+   [
+    "click play/pause button",
+    {
+     "paused": true,
+     "t": 3.3,
+     "muted": false,
+     "volume": 1,
+     "fullscreen": false
+    }
+   ],
+   [
+    "click play/pause button again (+2.5 s)",
+    {
+     "paused": false,
+     "t": 5.8,
+     "muted": false,
+     "volume": 1,
+     "fullscreen": false
+    }
+   ],
+   [
+    "click play/pause button a third time",
+    {
+     "paused": true,
+     "t": 6.1,
+     "muted": false,
+     "volume": 1,
+     "fullscreen": false
+    }
+   ]
+  ],
+  "mouse_mute": {
+   "paused": false,
+   "t": 3.5,
+   "muted": true,
+   "volume": 1,
+   "fullscreen": false
+  },
+  "mouse_unmute": {
+   "paused": false,
+   "t": 5,
+   "muted": false,
+   "volume": 1,
+   "fullscreen": false
+  },
+  "keyboard_video_element": [
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "   state: {'paused': False, 't': 2.1, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "Space -> VIDEO / state: {'paused': True, 't': 2.1, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "Space -> VIDEO / state: {'paused': False, 't': 3.6, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "Enter -> VIDEO / state: {'paused': True, 't': 3.6, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "k -> VIDEO / state: {'paused': True, 't': 3.6, 'muted': False, 'volume': 1, 'fullscreen': False}"
+  ],
+  "keyboard_inner_play_button": [
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Enter -> AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\" / state: {'paused': True, 't': 2.3, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "Enter -> AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\" / state: {'paused': False, 't': 3.8, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "Space -> AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\" / state: {'paused': True, 't': 3.8, 'muted': False, 'volume': 1, 'fullscreen': False}"
+  ],
+  "keyboard_mute_button": [
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\""
+  ],
+  "keyboard_shortcuts_on_video": [
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "m -> VIDEO / state: {'paused': False, 't': 1.5, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "ArrowDown -> VIDEO / state: {'paused': False, 't': 1.9, 'muted': False, 'volume': 0.95, 'fullscreen': False}",
+   "ArrowDown -> VIDEO / state: {'paused': False, 't': 2.3, 'muted': False, 'volume': 0.9, 'fullscreen': False}"
+  ],
+  "aborted": [],
+  "navs": []
+ },
+ "autoplay_blocked_default": {
+  "load_state_after_3s": {
+   "paused": true,
+   "t": 0,
+   "muted": false,
+   "volume": 1,
+   "fullscreen": false
+  },
+  "mouse_play_pause": [
+   [
+    "click play/pause button",
+    {
+     "paused": false,
+     "t": 1.1,
+     "muted": false,
+     "volume": 1,
+     "fullscreen": false
+    }
+   ],
+   [
+    "click play/pause button again (+2.5 s)",
+    {
+     "paused": true,
+     "t": 1.5,
+     "muted": false,
+     "volume": 1,
+     "fullscreen": false
+    }
+   ],
+   [
+    "click play/pause button a third time",
+    {
+     "paused": false,
+     "t": 2.7,
+     "muted": false,
+     "volume": 1,
+     "fullscreen": false
+    }
+   ]
+  ],
+  "mouse_mute": {
+   "paused": true,
+   "t": 0,
+   "muted": true,
+   "volume": 1,
+   "fullscreen": false
+  },
+  "mouse_unmute": {
+   "paused": true,
+   "t": 0,
+   "muted": false,
+   "volume": 1,
+   "fullscreen": false
+  },
+  "keyboard_video_element": [
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "   state: {'paused': True, 't': 0, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "Space -> VIDEO / state: {'paused': False, 't': 1.4, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "Space -> VIDEO / state: {'paused': True, 't': 1.4, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "Enter -> VIDEO / state: {'paused': False, 't': 2.9, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "k -> VIDEO / state: {'paused': False, 't': 4.4, 'muted': False, 'volume': 1, 'fullscreen': False}"
+  ],
+  "keyboard_inner_play_button": [
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Enter -> AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\" / state: {'paused': False, 't': 1.4, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "Enter -> AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\" / state: {'paused': True, 't': 1.5, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "Space -> AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\" / state: {'paused': False, 't': 3, 'muted': False, 'volume': 1, 'fullscreen': False}"
+  ],
+  "keyboard_mute_button": [
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\""
+  ],
+  "keyboard_shortcuts_on_video": [
+   "Tab -> VIDEO / AX focus: RootWebArea \"Bad Audio/Video Example with autoplay and loop\"",
+   "m -> VIDEO / state: {'paused': True, 't': 0, 'muted': False, 'volume': 1, 'fullscreen': False}",
+   "ArrowDown -> VIDEO / state: {'paused': True, 't': 0, 'muted': False, 'volume': 0.95, 'fullscreen': False}",
+   "ArrowDown -> VIDEO / state: {'paused': True, 't': 0, 'muted': False, 'volume': 0.9, 'fullscreen': False}"
+  ],
+  "aborted": [],
+  "navs": []
+ }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer with us | Saltmarsh Point Aquarium</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf4f6; }
+.site-header { background: #0b4f6c; }
+.site-header .brand { color: #fff; text-decoration: none; }
+.site-header nav a { color: #d6f1f7; }
+main { border-color: #b9d9e0; border-radius: 6px; }
+button, .btn { background: #0b4f6c; border-color: #0b4f6c; border-radius: 18px; }
+.hero { background: linear-gradient(135deg, #0b4f6c, #1b8a9e); color: #fff; padding: 18px 20px; margin: -24px -28px 18px; border-radius: 6px 6px 0 0; }
+.hero p { margin: 4px 0 0; color: #e0f6fa; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border: 1px solid #b9d9e0; padding: 12px; border-radius: 6px; background: #f7fcfd; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px solid #e0eef1; }
+.links-list a { font-weight: 600; color: #0b4f6c; }
+.links-list p { margin: 2px 0 0; color: #4a5a60; font-size: 14px; }
+
+.vtabs { list-style: none; display: flex; gap: 2px; padding: 0; margin: 0 0 14px; border-bottom: 2px solid #0b4f6c; }
+.vtabs li { padding: 8px 16px; cursor: pointer; background: #dcecf0; border-radius: 6px 6px 0 0; }
+.vtabs li.on { background: #0b4f6c; color: #fff; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-aquarium/home">Saltmarsh Point Aquarium</a><nav aria-label="Main"><a href="/sites/h6-aquarium/visit">Visit</a><a href="/sites/h6-aquarium/experiences">Experiences</a><a href="/sites/h6-aquarium/support">Support us</a></nav></header>
+<main>
+
+<h1>Volunteer with us</h1><p class="lede">Gallery guides, beach cleans and rescue support. Training is provided.</p>
+<form id="f" novalidate>
+<ul class="vtabs"><li data-tab="about" class="on">About you</li><li data-tab="avail">Availability</li><li data-tab="skills">Skills</li></ul>
+<section class="vpanel" data-panel="about">
+<div class="field"><label for="vo-name">Full name</label><input type="text" id="vo-name"></div>
+<div class="field"><label for="vo-email">Email</label><input type="email" id="vo-email"></div>
+<div class="field"><label for="vo-role">Role</label><select id="vo-role"><option>Gallery guide</option><option>Beach clean leader</option><option>Rescue support</option></select></div>
+</section>
+<section class="vpanel" data-panel="avail" hidden><fieldset><legend>Which days can you help?</legend><label><input type="checkbox" name="day" value="Monday"> Monday</label><br><label><input type="checkbox" name="day" value="Tuesday"> Tuesday</label><br><label><input type="checkbox" name="day" value="Wednesday"> Wednesday</label><br><label><input type="checkbox" name="day" value="Thursday"> Thursday</label><br><label><input type="checkbox" name="day" value="Friday"> Friday</label><br><label><input type="checkbox" name="day" value="Saturday"> Saturday</label><br><label><input type="checkbox" name="day" value="Sunday"> Sunday</label><br></fieldset></section>
+<section class="vpanel" data-panel="skills" hidden><div class="field"><label for="vo-skills">Skills or experience</label><textarea id="vo-skills"></textarea></div></section>
+<button type="submit">Send application</button>
+</form>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-aquarium/tickets">Day tickets</a><a href="/sites/h6-aquarium/membership">Membership</a><span>Saltmarsh Point Aquarium is a registered charity (synthetic site).</span></footer>
+<script>
+
+const tabs = document.querySelectorAll('.vtabs li');
+tabs.forEach((t) => t.addEventListener('click', () => {
+  tabs.forEach((x) => x.classList.toggle('on', x === t));
+  document.querySelectorAll('.vpanel').forEach((p) => { p.hidden = p.dataset.panel !== t.dataset.tab; });
+}));
+const form = document.getElementById('f');
+Bench.wire(form, () => {
+  if (!Bench.val('vo-name') || !Bench.val('vo-email').includes('@')) return 'Enter your name and email.';
+  const days = Array.from(form.querySelectorAll('input[name=day]:checked')).map((c) => c.value);
+  if (!days.length) return 'Choose at least one day on the Availability tab.';
+  return { name: Bench.val('vo-name'), email: Bench.val('vo-email'), role: Bench.val('vo-role'), days: days.join(', '), skills: Bench.val('vo-skills') };
+}, 'Application received');
+
+</script>
+</body>
+</html>

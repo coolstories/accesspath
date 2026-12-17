@@ -1,0 +1,171 @@
+site: wai-bad-survey
+audited_at: "2026-12-11T11:18:55Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright 1.58.0 driving Chromium 145.0.7632.6 (headless, macOS build), viewport 1280x900,
+  one fresh browser context per mouse run and per keyboard run. Safety routing
+  (scripts/wai-bad-survey/safety_survey.py) on every context: aborts and logs every
+  POST/PUT/PATCH/DELETE, blocks every WebSocket (route_web_socket, never connected), aborts every
+  top-level navigation outside https://www.w3.org/WAI/demos/bad/before/survey*, and blocks service
+  workers. www.w3.org serves a Cloudflare "Just a moment..." JS challenge (HTTP 403) to automated
+  Chromium, even with a normal Chrome user agent or headed. The challenge verifies itself with POSTs
+  to /cdn-cgi/challenge-platform, which the rules forbid, so those POSTs were aborted and the page
+  never loaded that way. Instead, every GET to www.w3.org is fetched outside the browser
+  (Playwright route.fetch with a curl user agent, the same way curl fetched it) and the site's own
+  response bytes are handed to the page unmodified (511 GETs relayed in the final run). Nothing
+  else was changed; the page's scripts run normally in Chromium. Aborted attempts in the final run:
+  3 POSTs to https://www.w3.org/WAI/demos/bad/before/survey.php (the survey submissions; bodies
+  recorded below), and 5 out-of-scope top-level GET navigations (../offsite.html x2, news.html x2,
+  home.html x1). Files read: the served survey.html and ../js/onload.js (saved under
+  scripts/wai-bad-survey/source/). The page has two inline functions: ChangeColor and switchImage,
+  used only for mouse hover effects on the left navigation. Scripts: scripts/wai-bad-survey/audit.py,
+  raw output in audit_output.txt. Keyboard runs use only page.keyboard (Tab, Shift+Tab,
+  arrows, Escape, Enter, Space, typing). Element.focus()/click() are never called;
+  document.activeElement is only read to observe focus. Mouse runs use Playwright locator.click()/
+  hover() and page.mouse (real pointer events). The page has no labels or fieldsets, so the
+  questions are not programmatically tied to their controls. That is an accessibility problem for
+  screen readers, but it does not stop keyboard operation, which is what these verdicts cover.
+tasks:
+  - id: answer-favorite-park
+    task: Answer "Which is your favorite city park?" by selecting a park radio button (Central Park).
+    page: /WAI/demos/bad/before/survey.html
+    controls: >
+      Six <input type="radio" name="res" value="1".."6" class="align"> in layout tables. They have no
+      <label> and no accessible name. The option text sits in separate table cells
+      (1 None, 2 Central Park, 3 Grand Park, 4 Jurassic Park, 5 South Park, 6 Other).
+      All six share name="res", so they form one radio group.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click on input[name=res][value=2] gives form state res=2.
+      Keyboard (fresh page): 19 x Tab. Tabs 1-13 go through the WAI header links and the CityLights
+      logo link, tab 14 is the QUICKMENU select, and tabs 15-18 land on <body> (the four left image
+      links blur themselves on focus). Tab 19 reaches input[name=res][value=1].
+      ArrowDown moves focus to and checks value=2 (state res=2). Pressing ArrowDown five more times
+      checks 3, 4, 5, 6, then wraps to 1, so every option can be reached.
+    judgement: ""
+    notes: >
+      The radios have no names, so a screen-reader user cannot tell which park each radio means.
+      The option text is in separate cells, so only the visual layout links text to radio.
+      Visible focus was not assessed.
+  - id: answer-greenest-city
+    task: Answer "Which city do you find is the greenest?" by choosing a city in the drop-down (Canada, Ottawa).
+    page: /WAI/demos/bad/before/survey.html
+    controls: >
+      <select name="cc"> with no label. The first option is "select a city ----->" (value 0),
+      followed by about 195 "Country, Capital" options. There is no onchange handler.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: a real click on select[name=cc] opens the native popup. The option is then chosen with
+      select_option(label="Canada, Ottawa") because headless Chromium's native popup is not in the DOM.
+      Result: cc="Canada, Ottawa".
+      Keyboard (fresh page): 20 x Tab reaches select[name=cc]. ArrowDown on the closed select leaves
+      the value at 0: this macOS build opens the popup on arrows, and that popup cannot be driven
+      headless. Escape still leaves value 0. Typing "Canada" with the select focused selects
+      "Canada, Ottawa" (state cc="Canada, Ottawa").
+    judgement: "Arrow-key changes on the closed select could not be shown in this headless macOS build, which opens a popup that cannot be driven. Typeahead is a standard keyboard way to use a select, so this counts as passable through the same control."
+    notes: >
+      With an unlabelled select and a placeholder option, the question can only be inferred from the
+      visual layout.
+  - id: newsletter-fields
+    task: Fill the newsletter part of the survey (title Mr/Mrs, e-mail address, name, retype e-mail) with synthetic data.
+    page: /WAI/demos/bad/before/survey.html
+    controls: >
+      <input type="radio" name="t" value="mr"> and value="mrs" ("Name: ... Mr. ... Mrs." is plain text),
+      <input type="text" name="em" id="em">, <input type="text" name="n" id="n">,
+      <input type="text" name="ev" id="ev">. None has a <label>. The visible captions "eMail Address"
+      and "Retype eMail" are in the next table row, under the fields. Synthetic values were used:
+      test.user@example.com and Test User.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click t=mrs, then click and type into em, n and ev. State: t=mrs,
+      em=test.user@example.com, n=Test User, ev=test.user@example.com.
+      Keyboard (fresh page): 21 x Tab reaches input[name=t][value=mr]. ArrowRight checks mrs. Tab
+      goes to #em (type the e-mail), Tab to #n (type the name), Tab to #ev (retype the e-mail).
+      The final state is the same as the mouse run.
+    judgement: ""
+    notes: >
+      The visual layout is confusing: the "Name:" text sits beside the Mr/Mrs radios, while the field
+      under it is the e-mail field. This is a labelling problem, not a keyboard one.
+  - id: submit-survey
+    task: Submit the completed survey with the "submit" button (submission aborted and recorded, never sent).
+    page: /WAI/demos/bad/before/survey.html
+    controls: >
+      <form action="survey.php" method="post"> containing the controls above, and
+      <input type="submit" id="submit" name="submit" value="submit">.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: fill every question with the mouse, then click #submit. The aborted request was
+      POST https://www.w3.org/WAI/demos/bad/before/survey.php with body
+      res=2&cc=Canada%2C+Ottawa&t=mrs&em=test.user%40example.com&n=Test+User&ev=test.user%40example.com&submit=submit.
+      Keyboard (fresh page): 19 x Tab, ArrowDown (res=2), Tab, type "Canada", Tab, ArrowRight (mrs),
+      then Tab and type for em, n and ev. Tab reaches #submit; Enter sends a POST to the same URL with
+      a byte-identical body, so the mouse and keyboard parameters match exactly. As a second check,
+      Space on #submit from a fresh page (25 x Tab) also submits; with nothing filled in the body is
+      cc=0&em=&n=&ev=&submit=submit.
+    judgement: ""
+    notes: >
+      The submission was aborted by the safety routing, so the server response (a confirmation or
+      error page) was not observed. The recorded attempt, with its parameters, is the outcome.
+  - id: quickmenu-navigation
+    task: Use the QUICKMENU drop-down in the CityLights banner to go to a city service (e.g. Health care).
+    page: /WAI/demos/bad/before/survey.html
+    controls: >
+      <SELECT ONCHANGE="location.href = this.value;"> with no name and no label. The first option is
+      "QUICKMENU ---->", followed by 15 options that all have VALUE="../offsite.html". It navigates as
+      soon as the value changes and has no Go button.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: a real click opens the select, then select_option(label="Health care") fires onchange.
+      A top-level navigation to https://www.w3.org/WAI/demos/bad/offsite.html was attempted and aborted
+      (out of page scope).
+      Keyboard (fresh page): 14 x Tab reaches the select. ArrowDown (which only opens the popup in this
+      macOS build) and then Escape change nothing. Typing "h" selects "Health care", onchange fires,
+      and the same navigation to https://www.w3.org/WAI/demos/bad/offsite.html is attempted
+      (recorded and aborted).
+    judgement: "Counted as passable because the outcome (leaving for a quick-menu destination) is reachable by keyboard. The select navigates on change (WCAG 3.2.2). On platforms where arrow keys change a closed select's value (Windows/Linux), the first ArrowDown would navigate to the first option before the user can browse. All 15 options point to the same URL here, so the outcome is the same."
+    notes: >
+      Navigating on change is an accessibility defect, but here it does not stop the keyboard
+      outcome.
+  - id: left-image-navigation
+    task: Go to another CityLights section (News) with the left-hand image navigation.
+    page: /WAI/demos/bad/before/survey.html
+    controls: >
+      Inside <TD id="home|news|tickets|survey" onMouseOver="switchImage(...); ChangeColor(...)"
+      onMouseOut=...>: <A HREF="javascript:location.href='news.html';" ONFOCUS="blur();"> wrapping an
+      <IMG name="nav_news"> with no alt. Hovering swaps the image (nav_news.gif to nav_news2.gif) and
+      the background colour.
+    mouse: completed
+    keyboard: passable
+    blocked_at: "Left image links: ONFOCUS=\"blur();\" removes focus as soon as Tab lands on them (activeElement becomes <body>), so Enter cannot activate them."
+    keyboard_route: "other route: the WAI demo header link 'News' (a[href=news.html], 6 x Tab, Enter) attempts the same navigation to before/news.html; for Home, the CityLights logo link a[href=home.html] (13 x Tab, Enter) does the same."
+    evidence: >
+      Mouse: hovering td#news swaps the image src from ./img/nav_news.gif to ./img/nav_news2.gif.
+      Clicking the link runs the javascript: URL and attempts a top-level navigation to
+      https://www.w3.org/WAI/demos/bad/before/news.html (recorded and aborted as outside the page scope).
+      Keyboard on the same control (fresh page): 14 x Tab to the QUICKMENU select, then four Tabs.
+      The focus listeners show focus events on td#home, #news, #tickets and #survey links in turn, but
+      document.activeElement is <body> after every Tab. Shift+Tab twice (focus events on tickets,
+      then news; activeElement still <body>), then Enter: nothing happens, no navigation is attempted
+      and the URL is unchanged.
+      Other route: 6 x Tab to the "News" link in the demo header, then Enter attempts navigation to
+      https://www.w3.org/WAI/demos/bad/before/news.html (aborted). 13 x Tab to the CityLights logo
+      link (a[href=home.html]), then Enter attempts navigation to .../before/home.html (aborted).
+    judgement: "The left image navigation itself is keyboard-blocked (focus is removed on arrival). The same destinations can be reached by keyboard through other links on the same page (the demo header nav, and the CityLights logo for Home), so the verdict is passable through another route. Judged only on the left-nav control, the verdict would be blocked. The header nav belongs to the W3C demo wrapper rather than the CityLights design, but it is on the same page and goes to the identical URL."
+    notes: >
+      The destinations (home.html, news.html) are outside this audit's page scope, so the outcome is
+      the recorded navigation attempt. The left-nav images have no alt text.

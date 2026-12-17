@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Book a screening</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.arrow{display:inline-block;padding:4px 10px;cursor:pointer;font-size:22px}.t[aria-pressed=true]{background:#def}</style></head>
+<body><main id="main"><h1>Book a screening</h1>
+
+<form id="f">
+ <div class="days"><span class="arrow" id="prev" title="Previous day">&#8249;</span>
+  <strong id="day">Monday 7 June</strong><span class="arrow" id="next" title="Next day">&#8250;</span></div>
+ <div id="times"></div>
+ <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="off"></div>
+ <button type="submit">Book seats</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+const days=['Monday 7 June','Tuesday 8 June','Wednesday 9 June']; const times={0:['14:00','19:30'],1:['13:15','20:00'],2:['16:45','21:10']};
+let d=0, time='';
+function render(){document.getElementById('day').textContent=days[d]; time='';
+  document.getElementById('times').innerHTML=times[d].map(t=>'<button type="button" class="t">'+t+'</button>').join(' ');
+  document.querySelectorAll('.t').forEach(b=>b.addEventListener('click',()=>{time=b.textContent;
+    document.querySelectorAll('.t').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));}
+document.getElementById('next').addEventListener('click',()=>{d=Math.min(days.length-1,d+1);render();});
+document.getElementById('prev').addEventListener('click',()=>{d=Math.max(0,d-1);render();});
+render();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const em=document.getElementById('email').value;
+  if(!time||!em) return; apSubmit('showtimes',{day:days[d],time,email:em});});
+</script></body></html>

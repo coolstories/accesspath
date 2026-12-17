@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Your bookings</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.menu{position:absolute;background:#fff;border:1px solid #567;padding:4px;list-style:none;margin:0}.menu li{padding:4px 10px;cursor:pointer}
+.row{padding:6px;border-bottom:1px solid #ccc}</style></head>
+<body><main id="main"><h1>Your bookings</h1>
+<div class="cards">
+ <div class="row" tabindex="0" role="group" aria-label="Swim lesson, Monday" data-b="Swim lesson">Swim lesson, Monday</div>
+ <div class="row" tabindex="0" role="group" aria-label="Yoga, Wednesday" data-b="Yoga">Yoga, Wednesday</div>
+</div>
+<ul id="menu" class="menu" role="menu" hidden><li role="menuitem" tabindex="-1" data-x="reschedule">Reschedule</li><li role="menuitem" tabindex="-1" data-x="cancel">Cancel booking</li></ul>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Done: your request was sent.</p>");
+}
+</script>
+<script>
+let cur=null; const menu=document.getElementById('menu'); const items=[...menu.querySelectorAll('li')];
+document.querySelectorAll('.row').forEach(r=>r.addEventListener('contextmenu',e=>{e.preventDefault();cur=r.dataset.b;
+  const b=r.getBoundingClientRect(); menu.style.left=(b.left+30)+'px'; menu.style.top=(b.bottom+window.scrollY)+'px'; menu.hidden=false; items[0].focus();}));
+menu.addEventListener('keydown',e=>{const i=items.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus();}
+  else if(e.key==='ArrowUp'){e.preventDefault();items[(i+items.length-1)%items.length].focus();}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();document.activeElement.click();}
+  else if(e.key==='Escape'){menu.hidden=true;}});
+items.forEach(li=>li.addEventListener('click',()=>{menu.hidden=true; apSubmit('ctx-cards-menu',{booking:cur,action:li.dataset.x});}));
+</script></body></html>

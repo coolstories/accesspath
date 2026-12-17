@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bell controls</title>
+<style>
+  .fake { display: inline-block; padding: 6px 10px; margin: 6px; border: 1px solid #555; cursor: pointer; }
+  img.fake { width: 40px; height: 40px; padding: 0; }
+</style>
+</head>
+<body>
+<h1>Ring the bell</h1>
+<p>Each control below rings the bell.</p>
+<button type="button" id="native">Ring bell</button>
+<div role="button" class="fake" tabindex="0" id="div-focus">Ring bell</div>
+<img role="button" class="fake" alt="Brass bell" id="img-none"
+     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23b80'/%3E%3C/svg%3E">
+<img role="button" class="fake" alt="Brass bell" tabindex="0" id="img-focus"
+     src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='16' fill='%23a70'/%3E%3C/svg%3E">
+<div id="out" aria-live="polite"></div>
+<svg width="220" height="40" role="img" aria-label="More about bells">
+  <a href="/sites/t8-live/widget-only"><text x="4" y="24">More about bells</text></a>
+</svg>
+<script>
+  function ring() { document.getElementById('out').textContent = 'The bell rang'; }
+  document.querySelectorAll('#native, .fake').forEach(function (el) { el.addEventListener('click', ring); });
+</script>
+</body>
+</html>

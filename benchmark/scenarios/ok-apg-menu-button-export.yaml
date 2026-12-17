@@ -1,0 +1,21 @@
+id: ok-apg-menu-button-export
+title: Report export format menu
+workflow: Reporting
+objective: Generate the synthetic Q3 summary payroll report as CSV.
+variants:
+- accessible
+steps:
+- action: fill
+  target: Report name
+  value: Q3 summary
+- action: activate
+  target: Export format
+- action: activate
+  target: Export as CSV
+- action: activate
+  target: Generate report
+completion:
+  server_state:
+    name: Q3 summary
+    format: CSV
+  text_present: Report generated

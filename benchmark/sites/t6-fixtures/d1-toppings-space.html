@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Build your pizza</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.opts{list-style:none;padding:0;width:16rem}.opts li{padding:6px 10px;border:1px solid #789;margin:2px 0;cursor:pointer}
+.opts li[aria-selected=true]{background:#036;color:#fff}.opts li:focus{outline:3px solid #f80}</style></head>
+<body><main id="main"><h1>Build your pizza</h1>
+<form id="f">
+ <p id="tl"><b>Extra toppings</b> (choose any)</p>
+ <ul role="listbox" id="lb" aria-labelledby="tl" aria-multiselectable="true" class="opts">
+  <li role="option" tabindex="0" aria-selected="false">Mushrooms</li>
+  <li role="option" tabindex="-1" aria-selected="false">Olives</li>
+  <li role="option" tabindex="-1" aria-selected="false">Peppers</li>
+ </ul>
+ <button type="submit">Add to order</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const SPACE_TOGGLES = true;
+const opts = [...document.querySelectorAll('#lb [role=option]')];
+function toggle(o) { o.setAttribute('aria-selected', o.getAttribute('aria-selected') === 'true' ? 'false' : 'true'); }
+function focusOpt(i) { opts.forEach((o, j) => o.tabIndex = j === i ? 0 : -1); opts[i].focus(); }
+opts.forEach((o, i) => o.addEventListener('click', () => { toggle(o); focusOpt(i); }));
+document.getElementById('lb').addEventListener('keydown', e => {
+  const i = opts.indexOf(document.activeElement); if (i < 0) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); focusOpt(Math.min(i + 1, opts.length - 1)); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); focusOpt(Math.max(i - 1, 0)); }
+  else if (e.key === ' ') { e.preventDefault(); if (SPACE_TOGGLES) toggle(opts[i]); }
+});
+Bench.wire(document.getElementById('f'), () => {
+  const s = opts.filter(o => o.getAttribute('aria-selected') === 'true').map(o => o.textContent);
+  return s.length ? {toppings: s.join(', ')} : 'Choose at least one topping.';
+}, 'Your pizza was added');
+</script></body></html>

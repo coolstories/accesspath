@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return a parcel | Parcelwing</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef2f7;font-family:"Segoe UI",system-ui,sans-serif}
+.site-header{background:#14213d;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:6px;color:#fca311;font-size:20px;letter-spacing:.5px}
+.site-header nav{display:flex;align-items:center;flex-wrap:wrap}
+.site-header nav a{color:#e6ecf5}
+main{max-width:880px;border-radius:10px;border:none;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+button,.btn{background:#fca311;border-color:#e08e00;color:#14213d;font-weight:600;border-radius:6px}
+button.secondary{background:#fff;color:#14213d;border-color:#14213d}
+:focus-visible{outline-color:#1f6feb}
+.biz-menu{position:relative;display:inline-block;margin-left:6px}
+.biz-trigger{color:#e6ecf5;cursor:default;padding:4px 0}
+.biz-panel{display:none;position:absolute;top:100%;left:0;background:#fff;padding:10px 14px;z-index:40;min-width:200px;box-shadow:0 4px 14px rgba(0,0,0,.2);border-radius:6px}
+.biz-menu:hover .biz-panel{display:block}
+.site-header nav .biz-panel a{color:#14213d;display:block;padding:4px 0}
+.site-footer a{color:#14213d}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hub a{display:block;padding:16px;border-radius:8px;background:#f6f8fb;border:1px solid #d5dce6;color:#14213d;text-decoration:none;font-weight:600}
+
+
+.suggest{list-style:none;margin:2px 0 0;padding:4px 0;border:1px solid #8a93a3;background:#fff;position:absolute;z-index:30;min-width:300px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.suggest li{padding:6px 12px;cursor:pointer}.suggest li:hover{background:#fff1d6}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 18 L14 4 L28 2 L20 10 L26 11 L12 20 Z" fill="#fca311"/></svg>Parcelwing</span><nav aria-label="Main"><a href="/sites/h5-courier/home">Home</a><a href="/sites/h5-courier/send">Send a parcel</a><a href="/sites/h5-courier/track">Track</a><a href="/sites/h5-courier/collection">Book a collection</a><a href="/sites/h5-courier/dropoff">Drop-off points</a><a href="/sites/h5-courier/returns" aria-current="page">Returns</a><a href="/sites/h5-courier/help">Help</a><a href="/sites/h5-courier/account">My account</a><div class="biz-menu"><span class="biz-trigger">For business &#9662;</span><div class="biz-panel"><a href="/sites/h5-courier/business">Business accounts</a><a href="/sites/h5-courier/business#rates">Volume rates</a></div></div></nav></header>
+<main>
+<h1>Return something you bought</h1>
+<p class="lede">Many shops pay for your return. We will check when you choose the shop.</p>
+<form id="f" novalidate>
+  <div class="field relative"><label for="retailer">Which shop is it going back to?</label>
+    <input type="text" id="retailer" autocomplete="off" placeholder="Start typing the shop name">
+    <ul class="suggest" id="suggest" hidden></ul></div>
+  <div class="field"><label for="oref">Order reference</label><input type="text" id="oref"></div>
+  <fieldset><legend>How will you send it?</legend>
+    <label><input type="radio" name="method" value="Drop-off point"> Hand it in at a drop-off point</label><br>
+    <label><input type="radio" name="method" value="Doorstep pickup"> Have it picked up from my door</label></fieldset>
+  <button type="submit">Create my return label</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-courier/help">Help centre</a> <a href="/sites/h5-courier/track">Where is my parcel?</a> <a href="/sites/h5-courier/dropoff">Find a drop-off point</a></p><p>&copy; 2027 Parcelwing. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const SHOPS = [['r101', 'Northgate Outfitters'], ['r102', 'Northwind Toys'], ['r103', 'Bramble & Birch Home'],
+                 ['r104', 'Copperleaf Electricals'], ['r105', 'Fernhill Books']];
+  const inp = document.getElementById('retailer'), ul = document.getElementById('suggest');
+  let shopId = '';
+  inp.addEventListener('input', function () {
+    shopId = ''; const q = inp.value.trim().toLowerCase(); ul.innerHTML = '';
+    if (!q) { ul.hidden = true; return; }
+    SHOPS.filter(function (s) { return s[1].toLowerCase().includes(q); }).forEach(function (s) {
+      const li = document.createElement('li'); li.textContent = s[1]; li.dataset.id = s[0];
+      li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      li.addEventListener('click', function () { inp.value = s[1]; shopId = s[0]; ul.hidden = true; });
+      ul.append(li); });
+    ul.hidden = !ul.children.length;
+  });
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+  document.addEventListener('click', function (e) { if (e.target !== inp && !ul.contains(e.target)) ul.hidden = true; });
+  Bench.wire(document.getElementById('f'), function () {
+    if (!shopId) return 'Choose the shop from the suggestions.';
+    if (!Bench.val('oref')) return 'Enter your order reference.';
+    const m = document.querySelector('input[name=method]:checked');
+    if (!m) return 'Choose how you will send it.';
+    return { retailer: inp.value, retailer_id: shopId, order_ref: Bench.val('oref'), method: m.value };
+  }, 'Your return label is ready');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab safety orientation (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Riverbend Unified School District</span>
+  <nav aria-label="Main"><a href="#schools">Schools</a><a href="#calendar">Calendar</a><a href="#transportation">Transportation</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <h1>Lab safety orientation</h1>
+  <p class="lede">Complete the orientation before your first chemistry lab.</p>
+  <form id="orient" novalidate>
+    <div class="field"><label for="sname">Student name</label><input id="sname" type="text" autocomplete="off"></div>
+    <div class="field"><span class="label" id="vid-label">Safety video</span>
+      <div id="player" role="group" aria-labelledby="vid-label" style="border:1px solid #8a8f96;padding:8px;background:#1d1f23;color:#fff">
+        <div style="height:110px;display:flex;align-items:center;justify-content:center">Lab safety (4:12)</div>
+        <button type="button" class="secondary" id="play">Play</button>
+        <button type="button" class="secondary" id="mute">Mute</button>
+        <button type="button" class="secondary" id="cc">Captions</button>
+        <button type="button" class="secondary" id="fs">Fullscreen</button>
+      </div></div>
+    <div class="field"><input type="checkbox" id="watched"> <label for="watched" style="display:inline">I watched the safety video</label></div>
+    <button type="submit">Complete orientation</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const player = document.getElementById('player');
+  const ctrls = Array.from(player.querySelectorAll('button'));
+  document.getElementById('play').addEventListener('click', (e) => { e.target.textContent = e.target.textContent === 'Play' ? 'Pause' : 'Play'; });
+  // Defect: the fullscreen focus trap is always active, so focus cycles inside the player controls.
+  const trapOn = () => true;
+  player.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !trapOn()) return;
+    const i = ctrls.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    ctrls[(i + (e.shiftKey ? ctrls.length - 1 : 1)) % ctrls.length].focus();
+  });
+  Bench.wire(document.getElementById('orient'), () => {
+    const f = { student: Bench.val('sname'), watched: String(document.getElementById('watched').checked) };
+    if (!f.student || f.watched !== 'true') return 'Enter your name and confirm you watched the video.';
+    return f;
+  }, 'Orientation complete');
+</script>
+</body>
+</html>

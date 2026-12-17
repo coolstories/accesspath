@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Service worker probe</title></head>
+<body><main><h1>Service worker probe (test fixture)</h1>
+<p id="state">starting</p></main>
+<script>
+// Registers a worker and asks it to POST (test-only: checks that no request can leave through a service worker).
+const run = new URLSearchParams(location.search).get('run') || '';
+window.swProbe = (async () => {
+  if (!navigator.serviceWorker) return 'unavailable';
+  try {
+    const reg = await navigator.serviceWorker.register('/sites/_shared/t7-sw-worker.js');
+    const w = reg.installing || reg.waiting || reg.active;
+    if (w && w.state !== 'activated') await new Promise(r => w.addEventListener('statechange', () => w.state === 'activated' && r()));
+    (reg.active || w).postMessage({run});
+    await new Promise(r => setTimeout(r, 1500));
+    return 'registered';
+  } catch (e) { return 'refused: ' + e.name; }
+})().then(s => (document.getElementById('state').textContent = s, s));
+</script></body></html>

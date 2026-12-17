@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Accept the tenancy terms</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#pad{border:1px dashed #557;touch-action:none;cursor:crosshair}</style></head>
+<body><main id="main"><h1>Accept the tenancy terms</h1>
+<form id="f">
+ <label for="tname">Tenant name</label> <input id="tname">
+ <p>Sign in the box.</p>
+ <canvas id="pad" width="320" height="120"></canvas>
+ <p id="sig-out">Not signed.</p>
+ <button type="submit">Accept terms</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const pad=document.getElementById('pad'), g=pad.getContext('2d'); let down=false, len=0, last=null;
+pad.addEventListener('pointerdown',e=>{ down=true; pad.setPointerCapture(e.pointerId); last=[e.offsetX,e.offsetY]; });
+pad.addEventListener('pointermove',e=>{ if(!down) return; const p=[e.offsetX,e.offsetY]; g.beginPath(); g.moveTo(...last); g.lineTo(...p); g.stroke();
+  len+=Math.hypot(p[0]-last[0],p[1]-last[1]); last=p; });
+pad.addEventListener('pointerup',()=>{ down=false; if(len>60) document.getElementById('sig-out').textContent='Signed.'; });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(len<=60) return; apSubmit('sign-pad',{tenant:document.getElementById('tname').value, signed:'yes'});});
+</script></body></html>

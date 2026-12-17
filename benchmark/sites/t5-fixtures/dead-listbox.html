@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose volunteering days</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#days li[aria-selected=true]{background:#def}#days li{cursor:pointer;padding:3px}</style></head>
+<body><main id="main"><h1>Choose volunteering days</h1>
+
+<form id="f">
+ <p id="dl">Days you can help</p>
+ <ul role="listbox" id="days" tabindex="0" aria-multiselectable="true" aria-labelledby="dl"><li role="option" id="d-mon" aria-selected="false">Monday</li><li role="option" id="d-tue" aria-selected="false">Tuesday</li><li role="option" id="d-wed" aria-selected="false">Wednesday</li></ul>
+ <button type="submit">Sign up</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+const picked=new Set();
+document.getElementById('days').addEventListener('click',e=>{const li=e.target.closest('li'); if(!li) return;
+  const on=li.getAttribute('aria-selected')!=='true'; li.setAttribute('aria-selected',String(on)); on?picked.add(li.textContent):picked.delete(li.textContent);});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!picked.size) return; apSubmit('dead-listbox',{days:[...picked].join(', ')});});
+</script></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room request · Lanternworks Commons</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f0f8; }
+.site-header { background: #3b2a5a; }
+main { border-radius: 14px; border-color: #d9d0ea; box-shadow: 0 6px 20px rgba(59,42,90,.08); }
+button, .btn { background: #6a4fa3; border-color: #6a4fa3; border-radius: 999px; padding: 8px 20px; }
+input[type=text], input[type=email], select, textarea { border-radius: 8px; }
+.site-footer a { color: #6a4fa3; }
+.aside { margin-top: 18px; font-size: 14px; }
+
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Lanternworks Commons</span><nav><a href="/sites/portal-cowork/home">Home</a></nav></header>
+<main>
+<h1>Ask the front desk for a room</h1>
+<p class="lede">Tell us what you need and the desk team will hold a room for you.</p>
+<form id="rq" novalidate>
+  <div class="field"><label for="rq-name">Your name</label><input type="text" id="rq-name"></div>
+  <div class="field"><label for="rq-room">Preferred room</label>
+    <select id="rq-room"><option value="">Choose&hellip;</option><option>Larch (4 seats)</option><option>Juniper (10 seats)</option></select></div>
+  <div class="field"><label for="rq-day">Day</label>
+    <select id="rq-day"><option value="">Choose&hellip;</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
+  <div class="field"><label for="rq-notes">Anything else?</label><textarea id="rq-notes"></textarea></div>
+  <button type="submit">Send to the front desk</button>
+</form>
+</main>
+<footer class="site-footer">Lanternworks Commons member services (fictional). <a href="/sites/portal-cowork/home">Member desk</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+Bench.wire(document.getElementById('rq'), () => {
+  const f = { name: Bench.val('rq-name'), room: Bench.val('rq-room'), day: Bench.val('rq-day'), notes: Bench.val('rq-notes') };
+  if (!f.name) return 'Add your name.';
+  if (!f.room || !f.day) return 'Choose a room and a day.';
+  return f;
+}, 'Request passed to the front desk');
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact us (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Open Fields Food Bank</span>
+  <nav aria-label="Main"><a href="#get-help">Get help</a><a href="#volunteer">Volunteer</a><a href="#donate">Donate</a><a href="#about">About</a></nav>
+</header>
+<main>
+  <nav id="drawer" aria-label="Site menu" style="position:fixed;top:0;left:0;width:240px;height:100%;background:#fff;transform:translateX(-110%)"><ul><li><a href="#home">Home</a></li><li><a href="#get help">Get help</a></li><li><a href="#food pantries">Food pantries</a></li><li><a href="#volunteer">Volunteer</a></li><li><a href="#events">Events</a></li><li><a href="#donate">Donate</a></li><li><a href="#about us">About us</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  <h1>Contact the food bank</h1>
+  <form id="contact" novalidate>
+    <div class="field"><label for="cname">Your name</label><input id="cname" type="text" autocomplete="off"></div>
+    <div class="field"><label for="cemail">Email address</label><input id="cemail" type="email" autocomplete="off"></div>
+    <div class="field"><label for="ctopic">Topic</label><select id="ctopic"><option value="">Select</option><option>Volunteering</option><option>Food assistance</option><option>Partnerships</option></select></div>
+    <div class="field"><label for="cmsg">Message</label><textarea id="cmsg"></textarea></div>
+    <button type="submit">Send message</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  Bench.wire(document.getElementById('contact'), () => {
+    const f = { name: Bench.val('cname'), email: Bench.val('cemail'), topic: Bench.val('ctopic'), message: Bench.val('cmsg') };
+    if (!f.name || !f.email || !f.topic) return 'Please complete the required fields.';
+    return f;
+  }, 'Message sent');
+</script>
+</body>
+</html>

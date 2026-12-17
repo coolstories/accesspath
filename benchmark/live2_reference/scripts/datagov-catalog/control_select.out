@@ -1,0 +1,8 @@
+headless-shell ['ArrowDown'] focused s value relevance title 
+headless-shell ['Alt+ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter'] focused s value relevance title 
+headless-shell ['Space', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter'] focused s value relevance title 
+headless-shell ['l'] focused s value last_harvested_date title changed:last_harvested_date
+chromium ['ArrowDown'] focused s value relevance title 
+chromium ['Alt+ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter'] focused s value relevance title 
+chromium ['Space', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter'] focused s value relevance title 
+chromium ['l'] focused s value last_harvested_date title changed:last_harvested_date

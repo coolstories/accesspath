@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock or report a card | Brackenridge Community Credit Union</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eef2f6; }
+.site-header.cu { background: #102a43; }
+.cu .brand small { font-weight: 400; opacity: .8; }
+.cu nav a { color: #d9e8f5; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(16,42,67,.12); }
+button, .btn { background: #0f766e; border-color: #0f766e; border-radius: 6px; }
+button.secondary, .btn.secondary { background: #fff; color: #0f766e; }
+h1 { color: #102a43; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 20px; }
+.tile { border: 1px solid #c4d3e0; border-radius: 10px; padding: 14px; cursor: pointer; background: #f7fafc; }
+.tile:hover { border-color: #0f766e; box-shadow: 0 2px 6px rgba(15,118,110,.2); }
+.tile h2 { margin: 0 0 4px; font-size: 16px; color: #0f766e; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: #102a43; color: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 90; display: flex; gap: 12px; align-items: center; }
+.toast button { background: transparent; border-color: #7fb8b3; }
+.link-list li { margin: 0 0 8px; }
+
+.cc { border: 1px solid #c4d3e0; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+.cc-controls { display: flex; gap: 8px; margin-bottom: 10px; }
+.plastic { width: 300px; height: 170px; border-radius: 14px; color: #fff; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+.plastic.p0 { background: linear-gradient(135deg, #0f766e, #134e4a); } .plastic.p1 { background: linear-gradient(135deg, #7c2d12, #b45309); } .plastic.p2 { background: linear-gradient(135deg, #1e3a8a, #6d28d9); }
+.switch { width: 52px; height: 28px; border-radius: 14px; background: #9aa5b1; border: 0; padding: 3px; position: relative; vertical-align: middle; }
+.switch .knob { display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch[aria-checked=true] { background: #0f766e; } .switch[aria-checked=true] .knob { transform: translateX(24px); }
+
+</style>
+</head>
+<body>
+<header class="site-header cu">
+  <span class="brand">Brackenridge <small>Community Credit Union</small></span>
+  <nav aria-label="Primary">
+    <a href="/sites/h5-creditunion/home">Home</a><a href="/sites/h5-creditunion/accounts">Accounts</a><a href="/sites/h5-creditunion/loans">Loans</a><a href="/sites/h5-creditunion/branches">Branches</a><a href="/sites/h5-creditunion/member-hub">Member hub</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Lock or report a card</h1>
+<p class="lede">Locking is instant and you can unlock at any time. A lost or stolen card is cancelled and replaced.</p>
+<form id="f" novalidate>
+  <section class="cc" aria-roledescription="carousel" aria-label="Your cards">
+    <div class="cc-controls"><button type="button" class="secondary" id="prev-card" aria-controls="cc-slides">Previous card</button><button type="button" class="secondary" id="next-card" aria-controls="cc-slides">Next card</button></div>
+    <div id="cc-slides" aria-live="polite">
+      <div class="cc-slide" role="group" aria-roledescription="slide" aria-label="1 of 3" data-card="Everyday debit card ending 4410"><div class="plastic p0"><span>Brackenridge CU</span><b>Everyday debit card</b><span>&bull;&bull;&bull;&bull; 4410</span></div></div>
+      <div class="cc-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" data-card="Rewards credit card ending 7731" hidden><div class="plastic p1"><span>Brackenridge CU</span><b>Rewards credit card</b><span>&bull;&bull;&bull;&bull; 7731</span></div></div>
+      <div class="cc-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" data-card="Holiday club debit card ending 0926" hidden><div class="plastic p2"><span>Brackenridge CU</span><b>Holiday club debit card</b><span>&bull;&bull;&bull;&bull; 0926</span></div></div>
+    </div>
+  </section>
+  <fieldset><legend>What do you need to do?</legend>
+    <label><input type="radio" name="action" value="Lock temporarily"> Lock it temporarily</label><br>
+    <label><input type="radio" name="action" value="Report lost"> Report it lost</label><br>
+    <label><input type="radio" name="action" value="Report stolen"> Report it stolen</label>
+  </fieldset>
+  <div class="field sw"><button type="button" role="switch" aria-checked="false" id="sms" class="switch"><span class="knob" aria-hidden="true"></span></button> <span id="sms-l">Text me when it is done</span></div>
+  <button type="submit">Apply to this card</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-creditunion/open-account-form">Simple application forms</a><a href="/sites/h5-creditunion/branches">Branch hours</a></p>
+  <p>Brackenridge Community Credit Union is fictional. Synthetic test site; no real accounts or money.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+function toast(text) {
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('aria-live', 'polite');
+  const s = document.createElement('span'); s.textContent = text;
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Dismiss';
+  b.addEventListener('click', () => t.remove());
+  t.append(s, b); document.body.append(t);
+  setTimeout(() => t.remove(), 6000);
+}
+
+const form = document.getElementById('f');
+const slides = Array.from(document.querySelectorAll('.cc-slide'));
+let cur = 0;
+function go(i) { cur = (i + slides.length) % slides.length; slides.forEach((s, j) => { s.hidden = j !== cur; }); }
+document.getElementById('prev-card').addEventListener('click', () => go(cur - 1));
+document.getElementById('next-card').addEventListener('click', () => go(cur + 1));
+const sw = document.getElementById('sms');
+sw.setAttribute('aria-labelledby', 'sms-l');
+sw.addEventListener('click', () => sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')));
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const a = form.querySelector('input[name=action]:checked');
+  if (!a) { Bench.showError(form, 'Choose what you need to do.'); return; }
+  const fields = { card: slides[cur].dataset.card, action: a.value, text_confirmation: sw.getAttribute('aria-checked') === 'true' };
+  try {
+    const res = await Bench.submit(fields);
+    Bench.confirmation(form, a.value === 'Lock temporarily' ? 'Card locked' : 'Card cancelled and replacement ordered', res.reference);
+    toast('Card settings updated.');
+  } catch (err) { Bench.showError(form, 'Something went wrong. Please try again.'); }
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+site: pja-contact-before
+audited_at: 2026-12-10T18:46:41Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900). Every context aborted POST/PUT/PATCH/DELETE and WebSocket
+  connections (the form's POST to contact-before.html was aborted and its body recorded, so nothing was sent). After the
+  initial load, every top-level navigation leaving /bootcamp/contact-before was aborted and recorded. Keyboard runs used
+  only page.keyboard and read document.activeElement after each key. Mouse runs used page.mouse.click on element
+  centres. The page's only own script (an inline jQuery submit handler) was read to understand validation. Invented
+  values only ("Test Person", test@example.test). Scripts and raw output: scripts/pja-contact-before/ (tasks.py,
+  tasks_output.txt, explore.py, focus_style.py). The page offers one real task (the contact form); the other two tasks
+  are recovering from its validation errors and moving to the sibling demo pages through the navbar.
+tasks:
+  - id: submit-contact-form
+    task: Fill the "Contact Us" form (name, email, phone, address, city, state, zip, website, how to get back to you, message) and press "Submit Contact Form".
+    page: /bootcamp/contact-before.html
+    controls: >
+      unlabelled text inputs (placeholder only) firstName, lastName, email, phone, street, apt (optional), city (also
+      name="lastName"), zip, website; native <select id="state">; three unlabelled, unnamed checkboxes
+      (emailMe/callMe/mailMe); textarea message; <button type="submit"> "Submit Contact Form"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked each field and typed invented values, chose California in the State select (the native option
+      popup is not in the DOM, so the option was set as the popup would set it after a mouse click on the select),
+      clicked all three checkboxes, typed the message and clicked Submit. The submit handler found no empty field, so
+      the form POSTed to /bootcamp/contact-before.html; the POST was aborted and recorded (body firstName=Test,
+      lastName=Person, email, phone, street, apt, lastName=Testville, state=CA, zip, website, message).
+      Keyboard: Tab 8 reached First Name (Tabs 1-7: URL link, Bootcamp, 5 navbar links). Then 1 Tab per field with
+      typing: Last Name, Email, Phone, Street, Apt, City. Tab 15 reached the State select; typing "Cal" selected CA
+      (ArrowDown/ArrowUp on the closed select did not change the value in headless Chromium on macOS; type-ahead
+      works). 2 Tabs with typing for Zip and Website, then 3 Tabs to the checkboxes, Space on each (all checked=true),
+      1 Tab to the message (typed), 1 Tab (Tab 22 overall) to "Submit Contact Form", Enter. All values confirmed set
+      before Enter; the same POST was captured and aborted. Keys: Tab, typing, Space, Enter.
+    notes: >
+      Not blocking: the Tab order is the visual order and every control has a visible focus indicator (Bootstrap blue
+      glow on inputs/select/button, browser outline on checkboxes and links). Barriers for non-sighted users: no field
+      has a <label> (placeholder text only, which disappears once typed into); the three checkboxes have no labels at
+      all (the words Email/Phone/Mail are loose text) and no name attributes, so the "How should we get back to you?"
+      choice is never sent with the form; the City field is wrongly named "lastName"; required fields are marked only by
+      "*" in placeholders. The handler requires all three checkboxes to be checked (any unchecked box gets "Incorrect
+      Entry"), so a visitor who chooses one contact method cannot submit; this affects mouse and keyboard alike.
+  - id: fix-validation-errors
+    task: After submitting with a field missed (Phone left empty and the Phone contact checkbox unchecked), find the errors, correct them and submit again.
+    page: /bootcamp/contact-before.html
+    controls: same form; inline error text <b class="errorMessage">Incorrect Entry</b> inserted after each failing control, red border
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: filled all but Phone, checked Email and Mail, clicked Submit. The handler prevented submission and inserted
+      2 "Incorrect Entry" messages (after the phone input and after the callMe checkbox). Clicked the phone field, typed
+      555-0100, clicked the Phone checkbox, clicked Submit: the POST was captured and aborted (no errors left).
+      Keyboard: Tab 8 to First Name, filled the form with Tab/typing/Space skipping Phone and the Phone checkbox, Tab to
+      Submit (Tab 22 overall) and Enter. Same 2 errors inserted; focus stayed on the Submit button (not moved to the
+      first error). 11 Shift+Tabs (message, mailMe, callMe, emailMe, website, zip, state, city, apt, street) reached the
+      empty phone field; typed 555-0100. 8 Tabs to the callMe checkbox, Space checked it, 3 Tabs to Submit, Enter: the
+      POST was captured and aborted. Keys: Tab, Shift+Tab, typing, Space, Enter.
+    notes: >
+      Possible by keyboard but poor: after a failed submit focus stays on Submit, nothing is announced (no live region,
+      no aria-invalid set, the error text is not associated with its field), and every error says only "Incorrect
+      Entry", so the user must walk back through the form to find which fields failed. Errors are shown in red text and
+      a red border.
+  - id: open-other-demo-from-navbar
+    task: Use the top navbar to go to the "Contact After WAI-ARIA" version of the demo.
+    page: /bootcamp/contact-before.html
+    controls: Bootstrap navbar links (Bootcamp, Contact, Contact After WAI-ARIA, Contact After HTML5, Collapse, Collapse After)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking "Contact After WAI-ARIA" captured a navigation to http://pauljadam.com/bootcamp/contact-after-aria.html
+      (aborted; outside scope, noted only). Keyboard: Tab 4 focused "Contact After WAI-ARIA" (after the URL link,
+      "Bootcamp" and "Contact"), Enter captured the same navigation. Keys: Tab, Enter.
+    notes: >
+      Plain links, always visible at 1280 px (no collapsed toggle), with a visible focus outline. No skip link, but only
+      7 links precede the form. The navbar is not marked up as <nav>.

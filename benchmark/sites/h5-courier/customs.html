@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customs declaration | Parcelwing</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef2f7;font-family:"Segoe UI",system-ui,sans-serif}
+.site-header{background:#14213d;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:6px;color:#fca311;font-size:20px;letter-spacing:.5px}
+.site-header nav{display:flex;align-items:center;flex-wrap:wrap}
+.site-header nav a{color:#e6ecf5}
+main{max-width:880px;border-radius:10px;border:none;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+button,.btn{background:#fca311;border-color:#e08e00;color:#14213d;font-weight:600;border-radius:6px}
+button.secondary{background:#fff;color:#14213d;border-color:#14213d}
+:focus-visible{outline-color:#1f6feb}
+.biz-menu{position:relative;display:inline-block;margin-left:6px}
+.biz-trigger{color:#e6ecf5;cursor:default;padding:4px 0}
+.biz-panel{display:none;position:absolute;top:100%;left:0;background:#fff;padding:10px 14px;z-index:40;min-width:200px;box-shadow:0 4px 14px rgba(0,0,0,.2);border-radius:6px}
+.biz-menu:hover .biz-panel{display:block}
+.site-header nav .biz-panel a{color:#14213d;display:block;padding:4px 0}
+.site-footer a{color:#14213d}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hub a{display:block;padding:16px;border-radius:8px;background:#f6f8fb;border:1px solid #d5dce6;color:#14213d;text-decoration:none;font-weight:600}
+
+
+.tf{display:inline-flex;align-items:center;gap:4px}.finder{cursor:pointer;padding:4px;border:1px solid #c9d2de;border-radius:4px;background:#f6f8fb}
+.finder-pop{position:absolute;z-index:30;background:#fff;border:1px solid #9aa3b2;box-shadow:0 4px 12px rgba(0,0,0,.18);min-width:320px}
+.finder-pop .code{padding:7px 12px;cursor:pointer}.finder-pop .code:hover{background:#fff1d6}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 18 L14 4 L28 2 L20 10 L26 11 L12 20 Z" fill="#fca311"/></svg>Parcelwing</span><nav aria-label="Main"><a href="/sites/h5-courier/home">Home</a><a href="/sites/h5-courier/send">Send a parcel</a><a href="/sites/h5-courier/track">Track</a><a href="/sites/h5-courier/collection">Book a collection</a><a href="/sites/h5-courier/dropoff">Drop-off points</a><a href="/sites/h5-courier/returns">Returns</a><a href="/sites/h5-courier/help">Help</a><a href="/sites/h5-courier/account">My account</a><div class="biz-menu"><span class="biz-trigger">For business &#9662;</span><div class="biz-panel"><a href="/sites/h5-courier/business">Business accounts</a><a href="/sites/h5-courier/business#rates">Volume rates</a></div></div></nav></header>
+<main>
+<h1>Customs declaration</h1>
+<p class="lede">Parcels leaving the country need a declaration of what is inside.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="desc">What is in the parcel?</label><input type="text" id="desc"></div>
+  <div class="field"><label for="qty">Quantity</label><input type="number" id="qty" min="1"></div>
+  <div class="field"><label for="value">Total value (&pound;)</label><input type="number" id="value" min="1"></div>
+  <div class="field relative"><label for="tariff">Tariff code</label>
+    <span class="tf"><input type="text" id="tariff" autocomplete="off"><span class="finder" id="finder" title="Find a tariff code">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#14213d" stroke-width="2"/><path d="M11 11l5 5" stroke="#14213d" stroke-width="2"/></svg></span></span>
+    <div class="finder-pop" id="finder-pop" hidden><div class="code" data-code="6109.10"><b>6109.10</b> Cotton T-shirts and vests</div><div class="code" data-code="4901.99"><b>4901.99</b> Printed books</div><div class="code" data-code="9503.00"><b>9503.00</b> Toys and puzzles</div><div class="code" data-code="0902.30"><b>0902.30</b> Black tea</div></div>
+    <p class="error" id="tariff-err" aria-live="polite"></p></div>
+  <div class="field"><label for="origin">Country of origin</label>
+    <select id="origin"><option value="">Choose</option><option>Made here</option><option>European Union</option><option>Elsewhere</option></select></div>
+  <button type="submit">Submit declaration</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-courier/help">Help centre</a> <a href="/sites/h5-courier/track">Where is my parcel?</a> <a href="/sites/h5-courier/dropoff">Find a drop-off point</a></p><p>&copy; 2027 Parcelwing. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const t = document.getElementById('tariff'), finder = document.getElementById('finder'), pop = document.getElementById('finder-pop'), err = document.getElementById('tariff-err');
+  let picked = false;
+  t.addEventListener('input', function () { picked = false; });
+  t.addEventListener('blur', function () {
+    if (picked) { err.textContent = ''; return; }
+    err.textContent = 'Use the code finder to pick a valid tariff code.';
+    setTimeout(function () { t.focus(); }, 0);
+  });
+  finder.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  pop.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  finder.addEventListener('click', function () { pop.hidden = !pop.hidden; });
+  pop.querySelectorAll('.code').forEach(function (c) { c.addEventListener('click', function () {
+    t.value = c.dataset.code; picked = true; pop.hidden = true; err.textContent = ''; }); });
+  Bench.wire(document.getElementById('f'), function () {
+    if (!Bench.val('desc')) return 'Describe what is in the parcel.';
+    if (!(parseInt(Bench.val('qty'), 10) >= 1)) return 'Enter the quantity.';
+    if (!(parseFloat(Bench.val('value')) > 0)) return 'Enter the total value.';
+    if (!picked) return 'Pick a tariff code with the code finder.';
+    if (!Bench.val('origin')) return 'Choose the country of origin.';
+    return { description: Bench.val('desc'), quantity: Bench.val('qty'), value: Bench.val('value'), tariff: t.value, origin: Bench.val('origin') };
+  }, 'Your declaration is attached to the parcel');
+})();
+</script>
+</body>
+</html>

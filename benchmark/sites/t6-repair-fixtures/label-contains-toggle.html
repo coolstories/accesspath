@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Newsletter preferences</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sw{display:inline-block;padding:6px;border:1px solid #889}</style></head>
+<body><main id="main"><h1>Newsletter preferences</h1>
+<form id="f">
+ <label class="sw" id="sw"><input type="checkbox" id="news"> Send me the monthly newsletter</label>
+ <p id="news-out">Newsletter: off</p>
+ <button type="submit">Save preferences</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+let on=false;
+document.getElementById('sw').addEventListener('click',e=>{ if(e.target.id!=='news') return; on=!on; document.getElementById('news-out').textContent='Newsletter: '+(on?'on':'off'); });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); apSubmit('label-contains-toggle',{newsletter:on?'on':'off', box:document.getElementById('news').checked?'yes':'no'});});
+</script></body></html>

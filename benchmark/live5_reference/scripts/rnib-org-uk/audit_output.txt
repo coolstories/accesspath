@@ -1,0 +1,377 @@
+Chromium 145.0.7632.6
+Start 2026-12-11T15:33:12Z viewport {'width': 1366, 'height': 900}
+
+======================================================================
+TASK cookie-banner-reject
+======================================================================
+  [mouse] banner visible at load: True
+  [mouse] banner attrs: {"role": "dialog", "modal": "true", "label": null}
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  [mouse] clicked Reject all cookies -> banner visible=False; cookies=['theme', 'SyrenisGtmConsent_e2aaa8d1-6d71-4399-a1a1-fe6bca427f71', 'SyrenisGuid_e2aaa8d1-6d71-4399-a1a1-fe6bca427f71', 'SyrenisCookieFormConsent_e2aaa8d1-6d71-4399-a1a1-fe6bca427f71', 'SyrenisCookiePrivacyLink_e2aaa8d1-6d71-4399-a1a1-fe6bca427f71', 'SyrenisCookieConsentDate_e2aaa8d1-6d71-4399-a1a1-fe6bca427f71']
+  [kb] focus trap check: 8 Tabs from page start
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+    Tab #3: BUTTON text='Manage Cookies'
+    Tab #4: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #5: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+    Tab #6: BUTTON text='Manage Cookies'
+    Tab #7: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #8: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+  [kb] Shift+Tab x2
+    Shift+Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Shift+Tab #2: BUTTON text='Manage Cookies'
+  [kb] Escape -> banner visible=True
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  [kb] Enter on Reject all cookies -> banner visible=False; focus=BODY; cookies=['theme', 'SyrenisGtmConsent_e2aaa8d1-6d71-4399-a1a1-fe6bca427f71', 'SyrenisGuid_e2aaa8d1-6d71-4399-a1a1-fe6bca427f71', 'SyrenisCookieFormConsent_e2aaa8d1-6d71-4399-a1a1-fe6bca427f71', 'SyrenisCookiePrivacyLink_e2aaa8d1-6d71-4399-a1a1-fe6bca427f71', 'SyrenisCookieConsentDate_e2aaa8d1-6d71-4399-a1a1-fe6bca427f71']
+    after dismiss Tab #1: A text='Skip to main content' href='#main-content'
+    after dismiss Tab #2: A label='RNIB Homepage' href='https://www.rnib.org.uk'
+    after dismiss Tab #3: BUTTON text='Switch colour mode' exp='true'
+
+======================================================================
+TASK site-search
+======================================================================
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  [mouse] clicked 'Reject all cookies' -> banner visible=False
+  [mouse] hover Search toggle -> {'dropdownActive': False, 'inputVisible': False}
+  [mouse] click Search toggle -> {'dropdownActive': True, 'inputVisible': True}; focus=INPUT id='search-site-query'
+  [mouse] clicked Submit search -> URL https://www.rnib.org.uk/search/?query=glaucoma#search-results-title
+  [mouse] results page: {"title": "Showing 102 results for glaucoma", "headings": ["RNIB Cookie\u00a0settings", "Search website", "Showing 102 results for glaucoma", "Glaucoma"], "mainLinks": 17}
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+    Tab #1: A text='Skip to main content' href='#main-content'
+    Tab #2: A label='RNIB Homepage' href='https://www.rnib.org.uk'
+    Tab #3: BUTTON text='Switch colour mode' exp='true'
+    Tab #4: A text='Shop RNIB' href='https://shop.rnib.org.uk/'
+    Tab #5: A text='Donate this Christmas' href='/get-involved/donate/'
+    Tab #6: A text='Your eyes' href='#' exp='false'
+    Tab #7: A text='Practical and emotional support' href='#' exp='false'
+    Tab #8: A text='Get involved' href='#' exp='false'
+    Tab #9: A text='Campaign with us' href='#' exp='false'
+    Tab #10: BUTTON label='Search this website' text='Search'
+  [kb] reached Search toggle: True after 10 Tabs
+  [kb] Enter -> {'dropdownActive': True, 'inputVisible': True}; focus=INPUT id='search-site-query'
+  [kb] typed 'glaucoma' + Enter -> URL https://www.rnib.org.uk/search/?query=glaucoma#search-results-title
+  [kb] results page: {"title": "Showing 102 results for glaucoma", "headings": ["RNIB Cookie\u00a0settings", "Search website", "Showing 102 results for glaucoma", "Glaucoma"], "mainLinks": 17}
+  mouse URL == keyboard URL: True
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+  [kb-escape] search open: {'dropdownActive': True, 'inputVisible': True}; focus=INPUT id='search-site-query'
+  [kb-escape] Escape -> {'dropdownActive': False, 'inputVisible': False}; focus=BODY
+
+======================================================================
+TASK menu-your-eyes
+======================================================================
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  [mouse] clicked 'Reject all cookies' -> banner visible=False
+  [mouse] hover 'Your eyes' -> {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+  [mouse] click 'Your eyes' -> {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [mouse] click 'Eye conditions A-Z' -> URL https://www.rnib.org.uk/your-eyes/eye-conditions-az/; h1='Eye conditions A-Z'
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+    Tab #1: A text='Skip to main content' href='#main-content'
+    Tab #2: A label='RNIB Homepage' href='https://www.rnib.org.uk'
+    Tab #3: BUTTON text='Switch colour mode' exp='true'
+    Tab #4: A text='Shop RNIB' href='https://shop.rnib.org.uk/'
+    Tab #5: A text='Donate this Christmas' href='/get-involved/donate/'
+    Tab #6: A text='Your eyes' href='#' exp='false'
+  [kb] reached top item 'Your eyes': True after 6 Tabs; state {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+  [kb] Enter -> {'expanded': 'true', 'liActive': True, 'ddVisible': True}; focus=A text='Your eyes' href='#' exp='true'
+    Tab #1: A text='Your eyes' href='https://www.rnib.org.uk/your-eyes/'
+    Tab #2: A text='Eye conditions A-Z' href='https://www.rnib.org.uk/your-eyes/eye-conditions-az/'
+  [kb] reached 'Eye conditions A-Z' in dropdown: True after 2 Tabs; menu {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [kb] Enter -> URL https://www.rnib.org.uk/your-eyes/eye-conditions-az/; h1='Eye conditions A-Z'
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+  [kb-escape] open + 2 Tabs: focus=A text='Eye conditions A-Z' href='https://www.rnib.org.uk/your-eyes/eye-conditions-az/'; {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [kb-escape] Escape -> focus=A text='Your eyes' href='#' exp='false'; {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+
+======================================================================
+TASK menu-practical-support
+======================================================================
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  [mouse] clicked 'Reject all cookies' -> banner visible=False
+  [mouse] hover 'Practical and emotional support' -> {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+  [mouse] click 'Practical and emotional support' -> {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [mouse] click 'Money and benefits' -> URL https://www.rnib.org.uk/living-with-sight-loss/money-and-benefits/; h1='Money and benefits'
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+    Tab #1: A text='Skip to main content' href='#main-content'
+    Tab #2: A label='RNIB Homepage' href='https://www.rnib.org.uk'
+    Tab #3: BUTTON text='Switch colour mode' exp='true'
+    Tab #4: A text='Shop RNIB' href='https://shop.rnib.org.uk/'
+    Tab #5: A text='Donate this Christmas' href='/get-involved/donate/'
+    Tab #6: A text='Your eyes' href='#' exp='false'
+    Tab #7: A text='Practical and emotional support' href='#' exp='false'
+  [kb] reached top item 'Practical and emotional support': True after 7 Tabs; state {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+  [kb] Enter -> {'expanded': 'true', 'liActive': True, 'ddVisible': True}; focus=A text='Practical and emotional support' href='#' exp='true'
+    Tab #1: A text='Practical and emotional support' href='https://www.rnib.org.uk/living-with-sight-loss/'
+    Tab #2: A text='Assistive aids and technology' href='https://www.rnib.org.uk/living-with-sight-loss/assistive-aids-and-technology/'
+    Tab #3: A text='Smart technology for the home' href='https://www.rnib.org.uk/living-with-sight-loss/assistive-aids-and-technology/technology-in-the-home/'
+    Tab #4: A text='Reading and writing' href='https://www.rnib.org.uk/living-with-sight-loss/assistive-aids-and-technology/reading-and-writing/'
+    Tab #5: A text='Navigation technology' href='https://www.rnib.org.uk/living-with-sight-loss/assistive-aids-and-technology/navigation-and-communication/'
+    Tab #6: A text='Entertainment and Social' href='https://www.rnib.org.uk/living-with-sight-loss/assistive-aids-and-technology/tv-audio-and-gaming/'
+    Tab #7: A text='Phones and tablets' href='https://www.rnib.org.uk/living-with-sight-loss/assistive-aids-and-technology/phones-and-tablets/'
+    Tab #8: A text='Design for every gamer' href='https://www.rnib.org.uk/living-with-sight-loss/assistive-aids-and-technology/tv-audio-and-gaming/design-for-every-gamer/'
+    Tab #9: A text='Money and Benefits' href='https://www.rnib.org.uk/living-with-sight-loss/money-and-benefits/'
+  [kb] reached 'Money and benefits' in dropdown: True after 9 Tabs; menu {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [kb] Enter -> URL https://www.rnib.org.uk/living-with-sight-loss/money-and-benefits/; h1='Money and benefits'
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+  [kb-escape] open + 2 Tabs: focus=A text='Assistive aids and technology' href='https://www.rnib.org.uk/living-with-sight-loss/assistive-aids-and-technology/'; {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [kb-escape] Escape -> focus=A text='Practical and emotional support' href='#' exp='false'; {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+
+======================================================================
+TASK menu-get-involved
+======================================================================
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  [mouse] clicked 'Reject all cookies' -> banner visible=False
+  [mouse] hover 'Get involved' -> {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+  [mouse] click 'Get involved' -> {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [mouse] click 'Volunteer' -> URL https://www.rnib.org.uk/get-involved/volunteer/; h1='Volunteer'
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+    Tab #1: A text='Skip to main content' href='#main-content'
+    Tab #2: A label='RNIB Homepage' href='https://www.rnib.org.uk'
+    Tab #3: BUTTON text='Switch colour mode' exp='true'
+    Tab #4: A text='Shop RNIB' href='https://shop.rnib.org.uk/'
+    Tab #5: A text='Donate this Christmas' href='/get-involved/donate/'
+    Tab #6: A text='Your eyes' href='#' exp='false'
+    Tab #7: A text='Practical and emotional support' href='#' exp='false'
+    Tab #8: A text='Get involved' href='#' exp='false'
+  [kb] reached top item 'Get involved': True after 8 Tabs; state {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+  [kb] Enter -> {'expanded': 'true', 'liActive': True, 'ddVisible': True}; focus=A text='Get involved' href='#' exp='true'
+    Tab #1: A text='Get involved' href='https://www.rnib.org.uk/get-involved/'
+    Tab #2: A text='Donate' href='https://www.rnib.org.uk/get-involved/donate/'
+    Tab #3: A text='Corporate partnerships' href='https://www.rnib.org.uk/get-involved/donate/corporate-partners/'
+    Tab #4: A text='Leave a gift in your Will' href='https://www.rnib.org.uk/get-involved/fundraise/gifts-in-wills/'
+    Tab #5: A text='Remember a loved one' href='https://www.rnib.org.uk/get-involved/donate/remember-a-loved-one/'
+    Tab #6: A text='Philanthropy' href='https://www.rnib.org.uk/get-involved/donate/major-giving/'
+    Tab #7: A text='Sponsor a Talking Book' href='https://www.rnib.org.uk/get-involved/fundraise/do-your-own-fundraising/sponsor-a-talking-book/'
+    Tab #8: A text='Lottery and Raffles' href='https://www.rnib.org.uk/get-involved/fundraise/gaming-hub/'
+    Tab #9: A text='Volunteer' href='https://www.rnib.org.uk/get-involved/volunteer/'
+  [kb] reached 'Volunteer' in dropdown: True after 9 Tabs; menu {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [kb] Enter -> URL https://www.rnib.org.uk/get-involved/volunteer/; h1='Volunteer'
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+  [kb-escape] open + 2 Tabs: focus=A text='Donate' href='https://www.rnib.org.uk/get-involved/donate/'; {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [kb-escape] Escape -> focus=A text='Get involved' href='#' exp='false'; {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+
+======================================================================
+TASK menu-campaign-with-us
+======================================================================
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  [mouse] clicked 'Reject all cookies' -> banner visible=False
+  [mouse] hover 'Campaign with us' -> {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+  [mouse] click 'Campaign with us' -> {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [mouse] click 'Accessible voting' -> URL https://www.rnib.org.uk/campaign-with-us/support-a-campaign/accessible-voting/; h1='Accessible Voting'
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+    Tab #1: A text='Skip to main content' href='#main-content'
+    Tab #2: A label='RNIB Homepage' href='https://www.rnib.org.uk'
+    Tab #3: BUTTON text='Switch colour mode' exp='true'
+    Tab #4: A text='Shop RNIB' href='https://shop.rnib.org.uk/'
+    Tab #5: A text='Donate this Christmas' href='/get-involved/donate/'
+    Tab #6: A text='Your eyes' href='#' exp='false'
+    Tab #7: A text='Practical and emotional support' href='#' exp='false'
+    Tab #8: A text='Get involved' href='#' exp='false'
+    Tab #9: A text='Campaign with us' href='#' exp='false'
+  [kb] reached top item 'Campaign with us': True after 9 Tabs; state {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+  [kb] Enter -> {'expanded': 'true', 'liActive': True, 'ddVisible': True}; focus=A text='Campaign with us' href='#' exp='true'
+    Tab #1: A text='Campaign with us' href='https://www.rnib.org.uk/campaign-with-us/'
+    Tab #2: A text='Our key campaigns' href='https://www.rnib.org.uk/campaign-with-us/'
+    Tab #3: A text='Out of Sight' href='https://www.rnib.org.uk/campaign-with-us/support-a-campaign/out-of-sight/'
+    Tab #4: A text='Accessible Voting' href='https://www.rnib.org.uk/campaign-with-us/support-a-campaign/accessible-voting/'
+  [kb] reached 'Accessible voting' in dropdown: True after 4 Tabs; menu {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [kb] Enter -> URL https://www.rnib.org.uk/campaign-with-us/support-a-campaign/accessible-voting/; h1='Accessible Voting'
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+  [kb-escape] open + 2 Tabs: focus=A text='Our key campaigns' href='https://www.rnib.org.uk/campaign-with-us/'; {'expanded': 'true', 'liActive': True, 'ddVisible': True}
+  [kb-escape] Escape -> focus=A text='Campaign with us' href='#' exp='false'; {'expanded': 'false', 'liActive': False, 'ddVisible': False}
+
+======================================================================
+TASK colour-mode-yellow
+======================================================================
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  [mouse] clicked 'Reject all cookies' -> banner visible=False
+  [mouse] initial: {'toggleExpanded': 'true', 'ddOpen': False, 'ddVisible': False, 'bodyTheme': 'light', 'bodyClass': 'theme-light'}
+  [mouse] hover toggle -> {'toggleExpanded': 'true', 'ddOpen': False, 'ddVisible': False, 'bodyTheme': 'light', 'bodyClass': 'theme-light'}
+  [mouse] click 'Switch colour mode' -> {'toggleExpanded': 'true', 'ddOpen': True, 'ddVisible': True, 'bodyTheme': 'light', 'bodyClass': 'theme-light'}
+  [mouse] click 'Yellow theme' -> {'toggleExpanded': 'true', 'ddOpen': True, 'ddVisible': True, 'bodyTheme': 'yellow', 'bodyClass': 'theme-yellow'}; URL https://www.rnib.org.uk/
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+  [kb] initial: {'toggleExpanded': 'true', 'ddOpen': False, 'ddVisible': False, 'bodyTheme': 'light', 'bodyClass': 'theme-light'}
+    Tab #1: A text='Skip to main content' href='#main-content'
+    Tab #2: A label='RNIB Homepage' href='https://www.rnib.org.uk'
+    Tab #3: BUTTON text='Switch colour mode' exp='true'
+  [kb] reached toggle: True after 3
+  [kb] Enter -> {'toggleExpanded': 'true', 'ddOpen': True, 'ddVisible': True, 'bodyTheme': 'light', 'bodyClass': 'theme-light'}; focus=BUTTON text='Switch colour mode' exp='true'
+    Tab #1: BUTTON label='Light theme' text='Light'
+    Tab #2: BUTTON label='Dark theme' text='Dark'
+    Tab #3: BUTTON label='Yellow theme' text='Yellow'
+  [kb] reached Yellow theme button: True
+  [kb] Enter on Yellow -> {'toggleExpanded': 'true', 'ddOpen': True, 'ddVisible': True, 'bodyTheme': 'yellow', 'bodyClass': 'theme-yellow'}; URL https://www.rnib.org.uk/
+  [kb] Shift+Tab x2 -> focus=BUTTON label='Light theme' text='Light'; {'toggleExpanded': 'true', 'ddOpen': True, 'ddVisible': True, 'bodyTheme': 'yellow', 'bodyClass': 'theme-yellow'}
+  [kb] Escape -> {'toggleExpanded': 'true', 'ddOpen': True, 'ddVisible': True, 'bodyTheme': 'yellow', 'bodyClass': 'theme-yellow'}; focus=BUTTON label='Light theme' text='Light'
+  [kb] Tab #1 -> focus=BUTTON label='Dark theme' text='Dark'; {'toggleExpanded': 'true', 'ddOpen': True, 'ddVisible': True, 'bodyTheme': 'yellow', 'bodyClass': 'theme-yellow'}
+  [kb] Tab #2 -> focus=BUTTON label='Yellow theme' text='Yellow'; {'toggleExpanded': 'true', 'ddOpen': True, 'ddVisible': True, 'bodyTheme': 'yellow', 'bodyClass': 'theme-yellow'}
+  [kb] Tab #3 -> focus=A text='Shop RNIB' href='https://shop.rnib.org.uk/'; {'toggleExpanded': 'false', 'ddOpen': False, 'ddVisible': False, 'bodyTheme': 'yellow', 'bodyClass': 'theme-yellow'}
+  [kb] Tab #4 -> focus=A text='Donate this Christmas' href='/get-involved/donate/'; {'toggleExpanded': 'false', 'ddOpen': False, 'ddVisible': False, 'bodyTheme': 'yellow', 'bodyClass': 'theme-yellow'}
+
+======================================================================
+TASK donate-widget-monthly
+======================================================================
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  [mouse] clicked 'Reject all cookies' -> banner visible=False
+  [mouse] initial: {'toggles': ['Monthly:exp=false', 'One-off:exp=true'], 'panels': ['6185-monthly-panel:hidden', '6185-one-off-panel:shown'], 'pressed': ['£30'], 'submit': 'Donate 30 now', 'summary': ['£30 could send a Letter from Santa in an']}
+  [mouse] click Monthly -> {'toggles': ['Monthly:exp=true', 'One-off:exp=false'], 'panels': ['6185-monthly-panel:shown', '6185-one-off-panel:hidden'], 'pressed': ['£10'], 'submit': 'Donate 10 a month', 'summary': ['£10 a month could bring new books to the']}
+  [mouse] click £20 -> {'toggles': ['Monthly:exp=true', 'One-off:exp=false'], 'panels': ['6185-monthly-panel:shown', '6185-one-off-panel:hidden'], 'pressed': ['£20'], 'submit': 'Donate 20 a month', 'summary': ['£20 a month could help someone attend a ']}
+[SAFETY] ABORTED form-submission navigation (donation widget) https://www.rnib.org.uk/get-involved/making-christmas-magic-for-everyone/monthly/?next=/&donation_widget_id=6185&donation_amount=20&
+  [mouse] click Donate (submission) -> aborted: ['ABORTED form-submission navigation (donation widget) https://www.rnib.org.uk/get-involved/making-christmas-magic-for-everyone/monthly/?next=/&donation_widget_id=6185&donation_amount=20&']; URL still chrome-error://chromewebdata/
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+  [kb] reached Monthly toggle: True after 26 Tabs; focus=BUTTON text='Monthly' id='6185-monthly' exp='false'
+  [kb] Enter on Monthly -> {'toggles': ['Monthly:exp=true', 'One-off:exp=false'], 'panels': ['6185-monthly-panel:shown', '6185-one-off-panel:hidden'], 'pressed': ['£10'], 'submit': 'Donate 10 a month', 'summary': ['£10 a month could bring new books to the']}; focus=BUTTON text='Monthly' id='6185-monthly' exp='true'
+    Tab #1: BUTTON text='One-off' id='6185-one-off' exp='false'
+    Tab #2: BUTTON text='£5' pressed='false'
+    Tab #3: BUTTON text='£10' pressed='true'
+    Tab #4: BUTTON text='£20' pressed='false'
+  [kb] Space on £20 -> {'toggles': ['Monthly:exp=true', 'One-off:exp=false'], 'panels': ['6185-monthly-panel:shown', '6185-one-off-panel:hidden'], 'pressed': ['£20'], 'submit': 'Donate 20 a month', 'summary': ['£20 a month could help someone attend a ']}; focus=BUTTON text='£20' pressed='true'
+    Tab #1: BUTTON text='Other' pressed='false'
+    Tab #2: BUTTON text='Donate 20 a month'
+  [kb] reached Donate submit: True
+[SAFETY] ABORTED form-submission navigation (donation widget) https://www.rnib.org.uk/get-involved/making-christmas-magic-for-everyone/monthly/?next=/&donation_widget_id=6185&donation_amount=20&
+  [kb] Enter on Donate (submission) -> aborted: ['ABORTED form-submission navigation (donation widget) https://www.rnib.org.uk/get-involved/making-christmas-magic-for-everyone/monthly/?next=/&donation_widget_id=6185&donation_amount=20&']; URL still chrome-error://chromewebdata/
+  submitted URL mouse == keyboard: True
+    mouse: https://www.rnib.org.uk/get-involved/making-christmas-magic-for-everyone/monthly/?next=/&donation_widget_id=6185&donation_amount=20&
+    kb:    https://www.rnib.org.uk/get-involved/making-christmas-magic-for-everyone/monthly/?next=/&donation_widget_id=6185&donation_amount=20&
+
+======================================================================
+TASK supplementary-mobile-menu-390px
+======================================================================
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  [mouse] clicked 'Reject all cookies' -> banner visible=False
+  [mouse] initial {'toggleVisible': True, 'toggleExpanded': 'false', 'menuVisible': False, 'yourEyesExpanded': 'false', 'drawerActive': False}
+  [mouse] click Menu -> {'toggleVisible': True, 'toggleExpanded': 'true', 'menuVisible': True, 'yourEyesExpanded': 'false', 'drawerActive': False}
+  [mouse] click 'Your eyes' -> {'toggleVisible': True, 'toggleExpanded': 'true', 'menuVisible': True, 'yourEyesExpanded': 'true', 'drawerActive': True}
+  [mouse] click drawer link 'Your eyes' (parent page) -> URL https://www.rnib.org.uk/your-eyes/
+  [kb] dismiss cookie pre-banner with keys
+    Tab #1: BUTTON text='Accept all cookies' id='cassie_accept_all_pre_banner'
+    Tab #2: BUTTON text='Reject all cookies' id='cassie_reject_all_pre_banner'
+[SAFETY] ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+    Enter on 'Reject all cookies' -> banner visible=False; focus now BODY
+    Tab #1: A text='Skip to main content' href='#main-content'
+    Tab #2: BUTTON text='Switch colour mode' exp='true'
+    Tab #3: A label='RNIB Homepage' href='https://www.rnib.org.uk'
+    Tab #4: BUTTON label='Menu toggle' text='Menu' exp='false'
+  [kb] Enter on Menu toggle -> {'toggleVisible': True, 'toggleExpanded': 'true', 'menuVisible': True, 'yourEyesExpanded': 'false', 'drawerActive': False}; focus=BUTTON label='Menu toggle' text='Menu' exp='true'
+    Tab #1: A text='Donate this Christmas' href='/get-involved/donate/'
+    Tab #2: A text='Your eyes' href='/your-eyes/' exp='false'
+  [kb] Enter on 'Your eyes' -> {'toggleVisible': True, 'toggleExpanded': 'true', 'menuVisible': True, 'yourEyesExpanded': 'true', 'drawerActive': True}; focus=A label="Back to 'home' menu" text='Back' href='#'; URL https://www.rnib.org.uk/
+    Tab #1: A text='Your eyes' href='/your-eyes/'
+  [kb] Enter -> URL https://www.rnib.org.uk/your-eyes/
+
+RESULTS {
+ "cookie-banner-reject": {
+  "mouse": "completed",
+  "keyboard": "passable"
+ },
+ "site-search": {
+  "mouse": "completed",
+  "keyboard": "passable",
+  "params_equal": true
+ },
+ "menu-your-eyes": {
+  "mouse": "completed",
+  "keyboard": "passable"
+ },
+ "menu-practical-support": {
+  "mouse": "completed",
+  "keyboard": "passable"
+ },
+ "menu-get-involved": {
+  "mouse": "completed",
+  "keyboard": "passable"
+ },
+ "menu-campaign-with-us": {
+  "mouse": "completed",
+  "keyboard": "passable"
+ },
+ "colour-mode-yellow": {
+  "mouse": "completed",
+  "keyboard": "passable"
+ },
+ "donate-widget-monthly": {
+  "mouse": "completed",
+  "keyboard": "passable"
+ },
+ "supplementary-mobile-menu-390px": {
+  "mouse": "completed",
+  "keyboard": "passable"
+ }
+}
+
+SAFETY LOG (non-analytics):
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED form-submission navigation (donation widget) https://www.rnib.org.uk/get-involved/making-christmas-magic-for-everyone/monthly/?next=/&donation_widget_id=6185&donation_amount=20&
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED form-submission navigation (donation widget) https://www.rnib.org.uk/get-involved/making-christmas-magic-for-everyone/monthly/?next=/&donation_widget_id=6185&donation_amount=20&
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  ABORTED POST https://cscript-irl.cassiecloud.com/cookiesapi/submit
+  (+ aborted analytics/telemetry POSTs by host: {'api-us.mida.so': 92, 'www.google-analytics.com': 47, 'pagead2.googlesyndication.com': 35, 'www.google.com': 47})

@@ -1,0 +1,25 @@
+[org-mouse] clicked 'Organization' at (1099, 392) expanded: true
+[org-mouse] clicked input at (1099, 590) typed; suggestions: [['U.S. Environmental Protection Agency 6,678', 'keyword-suggestion', None, None, None]]
+[org-mouse] clicked suggestion at (1099, 640) url chrome-error://chromewebdata/
+[org-mouse] blocked navs: ['https://catalog.data.gov/?sort=relevance&q=&org_slug=epa']
+[org-keyboard] initial active: input#search-query "Search Data.gov..."
+[org-keyboard] Tab x117 -> button "Organization A specific publishing organization"
+[org-keyboard] last 6 stops before it: ['a "CSV" href=https://data.transportation.gov/d/az4n-8mr2', 'button "Show more results"', 'button "Return to top"', 'button#filter-toggle-all "Expand all filters"', 'button "Geographic Area"', 'button "Keywords"']
+[org-keyboard] Enter -> expanded: true
+[org-keyboard] Tab x1 -> input#organization-input "Type an organization name..."
+[org-keyboard] typed; suggestions: [['U.S. Environmental Protection Agency 6,678', 'keyword-suggestion', None, None, None]]
+[org-keyboard] ArrowDown -> active input#organization-input "Environmental Protection" suggestions: [['U.S. Environmental Protection Agency 6,678', 'keyword-suggestion keyword-suggestion--focused', None, None, None]] aria-activedescendant: None
+[org-keyboard] Enter -> active body "" url chrome-error://chromewebdata/
+[org-keyboard] blocked navs: ['https://catalog.data.gov/?sort=relevance&q=&org_slug=epa']
+[org-keyboard-enter] typed, Enter (no arrow) -> active input#organization-input "Environmental Protection" url https://catalog.data.gov/
+[org-keyboard-enter] blocked navs: []
+[orgtype-mouse] clicked 'Organization Type' at (1099, 481)
+[orgtype-mouse] clicked 'State Government' label at (1054, 624) url chrome-error://chromewebdata/
+[orgtype-mouse] blocked navs: ['https://catalog.data.gov/?sort=relevance&q=&org_type=State%20Government']
+[orgtype-keyboard] Tab x118 -> button#organization-type-label "Organization Type Federal, state, city, and other org categories"
+[orgtype-keyboard] Enter -> expanded: true
+[orgtype-keyboard] Tab x3 -> input#filter-state "State Government"; path ['input#filter-federal "Federal Government"', 'input#filter-city "City Government"', 'input#filter-state "State Government"']
+[orgtype-keyboard] Space -> url chrome-error://chromewebdata/ active body ""
+[orgtype-keyboard] blocked navs: ['https://catalog.data.gov/?sort=relevance&q=&org_type=State%20Government']
+[verify] verify https://catalog.data.gov/?sort=relevance&q=&org_slug=epa status 429 {'summary': '', 'first': ''}
+[verify] verify https://catalog.data.gov/?sort=relevance&q=&org_type=State%20Government status 429 {'summary': '', 'first': ''}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your inventory | Kestrel &amp; Lane Removals</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#fbf7f2;font-family:"Trebuchet MS",system-ui,sans-serif}
+.site-header{background:#0f5257;border-bottom:4px solid #e0a458}
+.site-header .brand{display:flex;align-items:center;gap:8px}
+.site-header nav a{color:#f1ece4}
+main{border-color:#e6dccf;border-top:4px solid #0f5257}
+button,.btn{background:#0f5257;border-color:#0f5257;border-radius:2px}
+button.secondary{background:#fff;color:#0f5257}
+:focus-visible{outline-color:#d9480f}
+.site-footer a{color:#0f5257}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+.svc li{border:1px solid #e6dccf;padding:12px;background:#fffdf9}
+
+
+.lists{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.lists h2{font-size:15px;margin:0 0 4px}
+.dz{list-style:none;margin:0;padding:6px;min-height:140px;border:2px dashed #c9bba6;background:#fffdf9}.dz.over{background:#fdf3e4}
+.dz li{background:#fff;border:1px solid #d8cbb8;padding:6px;margin-bottom:6px;cursor:grab}
+.moves{display:flex;gap:4px;margin-top:4px}.mini{padding:2px 6px;font-size:12px}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="4" width="20" height="12" fill="#e0a458"/><path d="M21 8h7l4 5v3H21z" fill="#f3d9b1"/><circle cx="8" cy="18" r="3" fill="#222"/><circle cx="26" cy="18" r="3" fill="#222"/></svg>Kestrel &amp; Lane Removals</span><nav aria-label="Main"><a href="/sites/h5-removals/home">Home</a><a href="/sites/h5-removals/quote">Get a quote</a><a href="/sites/h5-removals/services">Services</a><a href="/sites/h5-removals/packing">Packing shop</a><a href="/sites/h5-removals/after-move">After your move</a></nav></header>
+<main>
+<h1>What is coming with you?</h1>
+<p class="lede">Drag each item into a list, or use its buttons.</p>
+<form id="f" novalidate>
+  <div class="lists">
+    <section><h2 id="h-unsorted">Not sorted yet</h2><ul class="dz" id="unsorted" data-list="unsorted" aria-labelledby="h-unsorted"></ul></section>
+    <section><h2 id="h-going">Coming with us</h2><ul class="dz" id="going" data-list="going" aria-labelledby="h-going"></ul></section>
+    <section><h2 id="h-staying">Staying behind</h2><ul class="dz" id="staying" data-list="staying" aria-labelledby="h-staying"></ul></section>
+  </div>
+  <p id="moved" class="sr-only" aria-live="polite"></p>
+  <button type="submit">Save my inventory</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-removals/review">Leave a review</a> <a href="/sites/h5-removals/services">All services</a> <a href="/sites/h5-removals/quote">Free quote</a></p><p>&copy; 2027 Kestrel &amp; Lane Removals. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const ITEMS = ['Sofa', 'Dining table', 'Piano', 'Wardrobe', 'Fridge freezer', 'Garden bench'];
+  const NAMES = { unsorted: 'Not sorted yet', going: 'Coming with us', staying: 'Staying behind' };
+  const SHORT = { unsorted: 'Unsort', going: 'Coming', staying: 'Staying' };
+  const where = {}; ITEMS.forEach(function (i) { where[i] = 'unsorted'; });
+  const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '-');
+  function render() {
+    ['unsorted', 'going', 'staying'].forEach(function (l) { document.getElementById(l).innerHTML = ''; });
+    ITEMS.forEach(function (it) {
+      const li = document.createElement('li'); li.draggable = true; li.dataset.item = it;
+      const name = document.createElement('span'); name.textContent = it; li.append(name);
+      const moves = document.createElement('span'); moves.className = 'moves';
+      ['going', 'staying', 'unsorted'].filter(function (d) { return d !== where[it]; }).forEach(function (d) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'secondary mini'; b.id = 'mv-' + slug(it) + '-' + d;
+        b.textContent = SHORT[d]; b.setAttribute('aria-label', 'Move ' + it + ' to ' + NAMES[d]);
+        b.addEventListener('click', function () { move(it, d, true); }); moves.append(b); });
+      li.append(moves);
+      li.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', it); });
+      document.getElementById(where[it]).append(li);
+    });
+  }
+  function move(it, dest, keyboard) {
+    const src = where[it];
+    const srcItems = ITEMS.filter(function (i) { return where[i] === src; });
+    const idx = srcItems.indexOf(it);
+    where[it] = dest; render();
+    document.getElementById('moved').textContent = it + ' moved to ' + NAMES[dest];
+    if (keyboard) {
+      const left = ITEMS.filter(function (i) { return where[i] === src; });
+      const next = left[Math.min(idx, left.length - 1)] || it;
+      const b = document.querySelector('li[data-item="' + next + '"] button'); if (b) b.focus();
+    }
+  }
+  document.querySelectorAll('.dz').forEach(function (ul) {
+    ul.addEventListener('dragover', function (e) { e.preventDefault(); ul.classList.add('over'); });
+    ul.addEventListener('dragleave', function () { ul.classList.remove('over'); });
+    ul.addEventListener('drop', function (e) { e.preventDefault(); ul.classList.remove('over');
+      const it = e.dataTransfer.getData('text/plain'); if (ITEMS.includes(it)) move(it, ul.dataset.list, false); });
+  });
+  render();
+  Bench.wire(document.getElementById('f'), function () {
+    const left = ITEMS.filter(function (i) { return where[i] === 'unsorted'; });
+    if (left.length) return 'Sort every item first: ' + left.join(', ') + '.';
+    const going = ITEMS.filter(function (i) { return where[i] === 'going'; });
+    if (!going.length) return 'At least one item needs to come with you.';
+    return { going: going.join(', '), staying: ITEMS.filter(function (i) { return where[i] === 'staying'; }).join(', ') };
+  }, 'Your inventory is saved');
+})();
+</script>
+</body>
+</html>

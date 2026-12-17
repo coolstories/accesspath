@@ -1,0 +1,262 @@
+site: uic-keyboard
+audited_at: "2026-12-11T19:36:56Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright Chromium 145.0.7632.6 (headless), viewport 1280x860, fresh browser context and page
+  for every mouse run and every keyboard run. Start/scope: https://a11y4developers.uic.edu/exercises/keyboard-issue-investigation/
+  (prefix /exercises/keyboard-issue-investigation/). Safety router (scripts/uic-keyboard/safety.py)
+  on every context: all non-GET requests aborted and logged (only third-party analytics/telemetry
+  POSTs to google-analytics.com, google.com/g/collect, bam.nr-data.net, csp.withgoogle.com were
+  seen), WebSockets logged (none seen), top-level navigations leaving the prefix aborted and logged
+  (stowiki.net/wiki/Cruiser, /Escort, /Science_Vessel when Enter was pressed on the example nav
+  links), and for form-submission tests every in-scope top-level navigation was aborted and
+  recorded (phone form GET to the same page with "?"). No bot challenge on the page itself.
+  Cookie notice (University of Illinois banner, role=alertdialog, keeps Tab focus inside it until
+  dismissed): choice made on every page = "Close Cookie Notice" (mouse: click; keyboard: Tab x4 +
+  Enter). Files read: served HTML and rendered DOM (source/served.html, source/rendered_dom.html;
+  the inline hint-box, phone-validation and accordion scripts and the inline CSS for the dropdown nav
+  are in the served HTML), same-site JS saved (main.js, quick-escape.js, etc.; none handles the
+  exercise widgets). Scripts: scripts/uic-keyboard/audit.py (+ kit.py, safety.py), raw output in
+  audit_output.txt. Task selection is limited to the exercise content inside the page's article;
+  the site-wide header/footer/sidebar chrome (UIC mega-menu, site search, skip-to menu, cookie
+  banner) is shared template, not part of this demo, and was not taken as tasks (judgement).
+  Non-tasks checked: the empty-text button.click-here-button is not inside any form and does
+  nothing observable when clicked; the empty link to merriam-webster.com and the "spaghetti
+  recipe"/cooking/meatballs links leave scope; the "How to test manually with a keyboard" link has
+  href="" (reloads this page); copy-link buttons carry the hidden attribute.
+tasks:
+  - id: hint-form-element-open
+    task: Open the hint box for "An issue with a form-related element" by clicking its question-mark icon.
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      img.hint-question-button (src hint-question-button.svg, alt "question mark icon for code hint",
+      aria-hidden="true", tabindex="-1") inside the h2; an inline script adds a click listener that
+      toggles style.display of the following div.hint-question-box (initially display:none).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "the hint icon is an <img> with tabindex=-1 and only a click listener; it never receives focus"
+    keyboard_route: "same control: none; no other route reveals the hint box"
+    evidence: >
+      Mouse: real click at icon centre -> hint box display none -> block. Keyboard: cookie banner
+      closed (Tab x4, Enter); 200 Tabs and 200 Shift+Tabs over the whole page: the icon never received
+      focus (focus stops in main: breadcrumbs, "How to test manually with a keyboard", #email,
+      button.click-here-button, empty merriam-webster link, Cruisers, Escorts, Science Vessels,
+      #phoneNumberInput, Submit, cooking, spaghetti recipe, meatballs, #header1, #header2, sidebar links).
+      Enter and Space on #email (the only non-link stop in this section) did nothing; box stayed none.
+    judgement: ""
+    notes: >
+      The hint box content (and its links) stays display:none for keyboard users.
+  - id: hint-empty-link-open
+    task: Open the hint box for "Similar to above, but not in <form> form".
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> second hint box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never
+      focused; no non-link stop in the section; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-nav-menus-open
+    task: Open the hint box for "Nav menus and keyboards".
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> third hint box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never
+      focused; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-error-message-open
+    task: Open the hint box for "Context gives meaning to something".
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> fourth hint box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never
+      focused; Enter and Space on #phoneNumberInput (empty, so Enter did not submit) did not open it; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-focus-indicator-open
+    task: Open the hint box for "This one might require focus".
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> fifth hint box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never
+      focused; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-accordion-open
+    task: Open the hint box for "Buttons and expectations".
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> sixth hint box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never
+      focused; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-close
+    task: Close an open hint box (first hint) by clicking its question-mark icon again.
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      Same img.hint-question-button toggle (tabindex="-1", aria-hidden="true"); a second click sets display back to none.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint cannot be opened or toggled by keyboard; icon never focusable"
+    keyboard_route: "same control: none"
+    evidence: >
+      Mouse: click -> block, click again -> none. Keyboard: the box cannot be opened (see
+      hint-form-element-open); the icon is unreachable so it cannot be toggled closed; Escape has no effect.
+    judgement: "Closing is judged blocked because the same unfocusable toggle is the only close control; a keyboard user never gets the box open in the first place."
+    notes: ""
+  - id: email-input
+    task: Type an email address into the "Email:" text field.
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      label for="email" + input#email name="email" type="text" (not in a form).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click + type "test.user@example.com" -> value set. Keyboard: Tab x23 after the cookie
+      banner reached input#email; typed -> value "test.user@example.com".
+    judgement: ""
+    notes: >
+      The adjacent button.click-here-button has no text (no accessible name) and no effect; it is in
+      the tab order. Not a separate task (nothing observable happens).
+  - id: nav-cruisers-submenu
+    task: Reveal the "Cruisers" submenu of the example navigation menu.
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      nav.dropdown-nav > ul > li > a "Cruisers" (href stowiki.net, out of scope) with ul.submenu;
+      CSS only: .submenu {display:none} and li:hover .submenu {display:block}; no script, no
+      :focus-within rule, no button.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "submenu shown only on :hover; focusing the Cruisers link does not show it; submenu links are display:none and never in the tab order"
+    keyboard_route: "same control: none; Enter follows the top-level link off-site (stowiki.net) instead of opening the submenu"
+    evidence: >
+      Mouse: hover the Cruisers link -> submenu display block with Constitution/Miranda/Malachowski
+      Light Cruiser links visible; pointer moved onto the first item, submenu stays open. Keyboard:
+      Tab x26 reached a "Cruisers"; submenu display none; ArrowDown, ArrowRight, Space: focus stays,
+      submenu none; Tab goes straight to "Escorts"; Shift+Tab back; Enter -> top-level navigation to
+      https://stowiki.net/wiki/Cruiser (out of scope, aborted). In 200 Tabs no submenu link ever focused.
+    judgement: ""
+    notes: ""
+  - id: nav-escorts-submenu
+    task: Reveal the "Escorts" submenu of the example navigation menu.
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      nav.dropdown-nav li a "Escorts" + ul.submenu, CSS li:hover only.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "submenu shown only on :hover; never shown on focus; submenu links not focusable"
+    keyboard_route: "same control: none; Enter navigates off-site"
+    evidence: >
+      Mouse: hover -> submenu block (NX Light Escort, Steamrunner Blockade Runner Escort, Andorian
+      Kumari Light Escort). Keyboard: Tab x27 reached "Escorts"; ArrowDown/ArrowRight/Space no change;
+      Tab -> "Science Vessels"; Enter on Escorts -> navigation to https://stowiki.net/wiki/Escort (aborted).
+    judgement: ""
+    notes: ""
+  - id: nav-science-vessels-submenu
+    task: Reveal the "Science Vessels" submenu of the example navigation menu.
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      nav.dropdown-nav li a "Science Vessels" + ul.submenu, CSS li:hover only.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "submenu shown only on :hover; never shown on focus; submenu links not focusable"
+    keyboard_route: "same control: none; Enter navigates off-site"
+    evidence: >
+      Mouse: hover -> submenu block (Oberth Light Science Vessel, Daedalus Temporal Science Vessel,
+      Nova Science Vessel). Keyboard: Tab x28 reached "Science Vessels"; ArrowDown/ArrowRight/Space
+      no change; Tab -> #phoneNumberInput; Enter -> navigation to https://stowiki.net/wiki/Science_Vessel (aborted).
+    judgement: ""
+    notes: ""
+  - id: phone-validation-message
+    task: Type into the phone number field and see the inline validation message.
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      label.required-format-not-given wrapping span#phoneNumberError (role=alert, aria-live=assertive,
+      display:none) and input#phoneNumberInput type=tel required pattern ^\d{3}-\d{3}-\d{4}$; inline
+      "input" listener shows "Wrong. Try again." while invalid.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click field, type "312" -> error shown (display block, "Wrong. Try again."); continue to
+      "312-555-0100" -> error hidden. Keyboard: Tab x29 to #phoneNumberInput; same typing -> same results.
+    judgement: ""
+    notes: >
+      The message is not meaningful (no format instruction) - the page's intended WCAG 3.3.3 issue, not a keyboard barrier.
+  - id: phone-form-submit
+    task: Submit the phone number form with a valid synthetic number.
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      <form> (no action, GET) containing #phoneNumberInput (no name attribute) and input type=submit value="Submit".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab to Submit + Enter) and also Enter inside the field"
+    evidence: >
+      Mouse: type "312-555-0100", click Submit -> submission GET https://a11y4developers.uic.edu/exercises/keyboard-issue-investigation/?
+      (recorded and aborted). Invalid "312" + click Submit -> no submission, browser message "Please
+      match the requested format.". Keyboard route A: Tab x29 to field, type, Enter -> identical
+      GET .../keyboard-issue-investigation/? ; route B: Tab to Submit, Enter -> identical. Mouse and
+      keyboard submitted parameters identical (none - the input has no name).
+    judgement: ""
+    notes: ""
+  - id: accordion-expand
+    task: Expand the accordion sections ("Accordion section 1" and "Accordion section 2").
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      button.accordion-header #header1 / #header2 (native buttons, CSS outline:none, no aria-expanded);
+      inline click listener toggles the next div.accordion-content display none/block.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click header 1 -> contents [block, none]; click header 2 -> [block, block]. Keyboard:
+      Tab x34 to #header1, Enter -> [block, none]; Tab -> #header2, Space -> [block, block].
+    judgement: ""
+    notes: >
+      No visible focus indicator on the accordion buttons (computed outline-style none, no box-shadow)
+      and no aria-expanded state - visual/semantic issues only; the outcome is achievable by keyboard.
+  - id: accordion-collapse
+    task: Collapse an open accordion section.
+    page: /exercises/keyboard-issue-investigation/
+    controls: >
+      button#header1.accordion-header toggle (same click listener).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click header1 -> [block, none]; click again -> [none, none]. Keyboard: Tab to #header1,
+      Enter -> [block, none]; Enter again -> [none, none].
+    judgement: ""
+    notes: ""

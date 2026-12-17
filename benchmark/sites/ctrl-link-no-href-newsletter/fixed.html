@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>City newsletter (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">City of Fairhaven</span>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#permits">Permits</a><a href="#parking">Parking</a><a href="#news">News</a></nav>
+</header>
+<main>
+  <h1>City newsletter</h1>
+  <p class="lede">Get updates about road work, events and services.</p>
+  <form id="nl" novalidate>
+    <div class="field"><label for="nemail">Email address</label><input id="nemail" type="email" autocomplete="off"></div>
+    <div class="field"><label for="topic">Topic</label><select id="topic"><option value="">Select a topic</option><option>Road work</option><option>Parks and events</option><option>City council</option></select></div>
+    <button type="submit" id="sub">Subscribe</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  Bench.wire(document.getElementById('nl'), () => {
+    const f = { email: Bench.val('nemail'), topic: Bench.val('topic') };
+    if (!f.email || !f.topic) return 'Please enter an email and choose a topic.';
+    return f;
+  }, 'Subscription confirmed');
+</script>
+</body>
+</html>

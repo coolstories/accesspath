@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy a day pass | Glenbrae Mountain Resort</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf2f8; }
+.gl-top { background: #0f3554; color: #fff; display: flex; align-items: center; gap: 30px; padding: 12px 26px; }
+.gl-brand { color: #fff; font-weight: 800; letter-spacing: .04em; text-decoration: none; font-size: 18px; }
+.gl-top nav { display: flex; gap: 20px; align-items: center; }
+.gl-top nav a { color: #d9ecfa; text-decoration: none; }
+.gl-top nav a:hover { text-decoration: underline; }
+.gl-drop { position: relative; color: #d9ecfa; cursor: default; padding: 4px 0; }
+.gl-drop-menu { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0;
+  padding: 6px 0; min-width: 190px; border: 1px solid #9bb7cc; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.gl-drop:hover .gl-drop-menu { display: block; }
+.gl-top nav .gl-drop-menu a { color: #0f3554; display: block; padding: 6px 14px; }
+main { border-top: 4px solid #5aa6d6; border-radius: 0 0 6px 6px; }
+h1 { color: #0f3554; }
+button, .btn { background: #1d6fa5; border-color: #1d6fa5; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #1d6fa5; }
+.gl-hero { background: linear-gradient(160deg, #0f3554, #5aa6d6); color: #fff; padding: 22px; margin: -24px -28px 18px; }
+.gl-hero h1 { color: #fff; }
+.gl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gl-tile { display: block; border: 1px solid #b9cfdf; padding: 12px 14px; text-decoration: none; color: #0f3554; border-radius: 6px; }
+.gl-tile b { display: block; font-size: 16px; }
+.gl-tile span { color: #4a5a66; font-size: 13px; }
+.gl-links li { margin: 8px 0; }
+.site-footer a { color: #0f3554; }
+
+.dp-cards { display: flex; gap: 10px; flex-wrap: wrap; }
+.dp-cards [role=radio] { border: 1px solid #8aa9c0; border-radius: 8px; padding: 10px 14px; cursor: pointer; min-width: 140px; background: #fff; }
+.dp-cards [role=radio] b, .dp-cards [role=radio] small { display: block; }
+.dp-cards [role=radio][aria-checked=true] { border: 2px solid #0f3554; background: #dcecf8; }
+.dp-stepper { display: flex; align-items: center; gap: 8px; }
+.dp-stepper [role=spinbutton] { min-width: 48px; text-align: center; font-size: 18px; font-weight: 700; border: 1px solid #8aa9c0; padding: 4px 0; }
+</style>
+</head>
+<body>
+<header class="gl-top">
+  <a class="gl-brand" href="/sites/h6-skiresort/home">GLENBRAE</a>
+  <nav aria-label="Main">
+    <a href="/sites/h6-skiresort/passes">Lift passes</a>
+    <a href="/sites/h6-skiresort/school">Ski school</a>
+    <a href="/sites/h6-skiresort/rentals">Rentals</a>
+    <div class="gl-drop"><span class="gl-drop-face">Mountain info &#9662;</span>
+      <ul class="gl-drop-menu">
+        <li><a href="/sites/h6-skiresort/lift-status">Lift status</a></li>
+        <li><a href="/sites/h6-skiresort/grooming">Grooming report</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main>
+<h1>Buy a day pass</h1>
+<p class="lede">Passes go straight onto your Glenbrae card. Gates open at 08:45.</p>
+<form id="dp-form" novalidate>
+  <div class="field"><label for="dp-name">Name on card</label><input id="dp-name" type="text" autocomplete="name"></div>
+  <div class="field"><span class="label" id="dp-type-l">Pass type</span>
+    <div role="radiogroup" aria-labelledby="dp-type-l" id="dp-type" class="dp-cards">
+      <div role="radio" aria-checked="false" tabindex="0" data-v="Adult"><b>Adult</b><small>18&ndash;64 &middot; 52.00 a day</small></div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Youth"><b>Youth</b><small>12&ndash;17 &middot; 38.00 a day</small></div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Senior"><b>Senior</b><small>65+ &middot; 40.00 a day</small></div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Child"><b>Child</b><small>5&ndash;11 &middot; 24.00 a day</small></div>
+    </div>
+  </div>
+  <div class="field"><span class="label" id="dp-days-l">Number of days</span>
+    <div class="dp-stepper">
+      <button type="button" class="secondary" id="dp-less" aria-label="One day fewer">&minus;</button>
+      <span role="spinbutton" tabindex="0" id="dp-days" aria-labelledby="dp-days-l" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" aria-valuetext="1 day">1</span>
+      <button type="button" class="secondary" id="dp-more" aria-label="One day more">+</button>
+    </div>
+  </div>
+  <button type="submit">Add pass to card</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-skiresort/pass-request">Pass office</a>
+  <a href="/sites/h6-skiresort/snow-alerts">Snow alerts</a>
+  <span>Glenbrae Mountain Resort is a fictional resort on a synthetic test site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+function radioGroup(group, onChange) {
+  const items = Array.from(group.querySelectorAll('[role=radio]'));
+  function check(r, focus) {
+    items.forEach(function (x) { const on = x === r; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; });
+    if (focus) r.focus();
+    onChange(r.dataset.v);
+  }
+  items.forEach(function (r, i) {
+    r.addEventListener('click', function () { check(r, true); });
+    r.addEventListener('keydown', function (e) {
+      let j = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % items.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + items.length) % items.length;
+      else if (e.key === ' ') { e.preventDefault(); check(r, true); return; }
+      if (j !== null) { e.preventDefault(); check(items[j], true); }
+    });
+  });
+}
+
+(function () {
+  let chosen = '';
+  radioGroup(document.getElementById('dp-type'), function (v) { chosen = v; });
+  const sp = document.getElementById('dp-days');
+  let days = 1;
+  function setDays(n) {
+    days = Math.max(1, Math.min(7, n));
+    sp.textContent = days; sp.setAttribute('aria-valuenow', days);
+    sp.setAttribute('aria-valuetext', days + (days === 1 ? ' day' : ' days'));
+  }
+  sp.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowUp') { e.preventDefault(); setDays(days + 1); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); setDays(days - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); setDays(1); }
+    else if (e.key === 'End') { e.preventDefault(); setDays(7); }
+  });
+  document.getElementById('dp-less').addEventListener('click', function () { setDays(days - 1); });
+  document.getElementById('dp-more').addEventListener('click', function () { setDays(days + 1); });
+  Bench.wire(document.getElementById('dp-form'), function () {
+    const name = Bench.val('dp-name');
+    if (!name) return 'Enter the name to print on the card.';
+    if (!chosen) return 'Choose a pass type.';
+    return { name: name, pass_type: chosen, days: String(days) };
+  }, 'Lift pass added to your card');
+})();
+</script>
+</body>
+</html>

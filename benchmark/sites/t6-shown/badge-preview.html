@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Name badge</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Order a name badge (synthetic)</h1>
+<!-- Not a shown outcome: a live preview echoes the typed name, but the task is recorded only by the order button. -->
+<form id="f"><label for="nm">Name on badge</label> <input id="nm" type="text">
+<p id="pv">Preview: (empty)</p>
+<button type="submit">Order badge</button></form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const nm=document.getElementById('nm'), pv=document.getElementById('pv');
+nm.addEventListener('input',()=>{pv.textContent='Preview: '+(nm.value||'(empty)');});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); apSubmit('badge',{name:nm.value});});
+</script></body></html>

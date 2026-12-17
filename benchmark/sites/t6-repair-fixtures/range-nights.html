@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Book a cabin</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#strip{display:flex;gap:2px;user-select:none;touch-action:none}#strip .night{border:1px solid #889;padding:8px 4px;width:64px;text-align:center}#strip .night.on{background:#cdf}</style></head>
+<body><main id="main"><h1>Book a cabin</h1>
+<form id="f">
+ <p>Drag across the nights you want.</p>
+ <div id="strip"></div>
+ <p id="range">No nights chosen.</p>
+ <button type="submit">Reserve cabin</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const days=['Mon 4','Tue 5','Wed 6','Thu 7','Fri 8','Sat 9','Sun 10']; const strip=document.getElementById('strip');
+strip.innerHTML=days.map(d=>'<div class="night">'+d+'</div>').join(''); const cells=[...strip.children];
+let a=-1,b=-1,down=false;
+function paint(){ const lo=Math.min(a,b),hi=Math.max(a,b); cells.forEach((c,i)=>c.classList.toggle('on',a>=0&&i>=lo&&i<=hi));
+  document.getElementById('range').textContent=a<0?'No nights chosen.':(hi-lo+1)+' nights from '+days[lo]; }
+strip.addEventListener('pointerdown',e=>{ const c=e.target.closest('.night'); if(!c) return; e.preventDefault(); down=true; a=b=cells.indexOf(c); paint(); });
+strip.addEventListener('pointermove',e=>{ if(!down) return; const el=document.elementFromPoint(e.clientX,e.clientY); const c=el&&el.closest('.night'); if(c){b=cells.indexOf(c);paint();} });
+document.addEventListener('pointerup',()=>{down=false;});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(a<0) return; const lo=Math.min(a,b),hi=Math.max(a,b);
+  apSubmit('range-nights',{first:days[lo], nights:String(hi-lo+1)});});
+</script></body></html>

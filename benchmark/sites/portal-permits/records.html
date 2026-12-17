@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Records request · Brackenford Township · Permits Desk</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eceee6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #234d2c; }
+.site-header .brand { letter-spacing: .03em; }
+main { border-top: 5px solid #a67c00; }
+h1 { font-variant: small-caps; letter-spacing: .03em; }
+button, .btn { background: #234d2c; border-color: #234d2c; }
+.site-footer a { color: #234d2c; }
+.aside { margin-top: 18px; font-size: 14px; color: #4a4f47; }
+[role=tablist] { display: flex; gap: 4px; border-bottom: 2px solid #234d2c; margin-bottom: 14px; }
+[role=tab] { background: #f1f2ec; color: #234d2c; border: 1px solid #b8bdb2; border-bottom: none; border-radius: 4px 4px 0 0; }
+[role=tab][aria-selected=true] { background: #234d2c; color: #fff; }
+[role=tabpanel] { padding: 4px 0 10px; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Brackenford Township · Permits Desk</span><nav><a href="/sites/portal-permits/home">Home</a></nav></header>
+<main>
+<h1>Public records request</h1>
+<p class="lede">Requests are answered within ten working days.</p>
+<form id="rec" novalidate>
+  <div role="tablist" aria-label="Request details">
+    <button type="button" role="tab" id="tab-who" aria-selected="true" aria-controls="panel-who" tabindex="0">Requester</button>
+    <button type="button" role="tab" id="tab-what" aria-selected="false" aria-controls="panel-what" tabindex="-1">Records</button>
+    <button type="button" role="tab" id="tab-how" aria-selected="false" aria-controls="panel-how" tabindex="-1">Delivery</button>
+  </div>
+  <div role="tabpanel" id="panel-who" aria-labelledby="tab-who">
+    <div class="field"><label for="r-name">Full name</label><input type="text" id="r-name"></div>
+    <div class="field"><label for="r-email">Email</label><input type="email" id="r-email"></div>
+  </div>
+  <div role="tabpanel" id="panel-what" aria-labelledby="tab-what" hidden>
+    <div class="field"><label for="r-desc">Describe the records</label><textarea id="r-desc"></textarea></div>
+    <div class="field"><label for="r-range">Period</label>
+      <select id="r-range"><option value="">Choose&hellip;</option><option>Last 12 months</option><option>One to five years ago</option><option>Older than five years</option></select></div>
+  </div>
+  <div role="tabpanel" id="panel-how" aria-labelledby="tab-how" hidden>
+    <fieldset><legend>How should we send them?</legend>
+      <label><input type="radio" name="delivery" value="Email copy"> Email copy</label><br>
+      <label><input type="radio" name="delivery" value="Paper copy by post"> Paper copy by post</label><br>
+      <label><input type="radio" name="delivery" value="Inspect at the office"> Inspect at the office</label>
+    </fieldset>
+  </div>
+  <button type="submit">Send request</button>
+</form>
+</main>
+<footer class="site-footer">Brackenford Township Building Department (fictional). <a href="/sites/portal-permits/home">Permits home</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+  function activate(t, focus) {
+    for (const x of tabs) {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    }
+    if (focus) t.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => activate(t, false));
+    t.addEventListener('keydown', (e) => {
+      let j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); activate(tabs[j], true); }
+    });
+  });
+  const form = document.getElementById('rec');
+  Bench.wire(form, () => {
+    const d = form.querySelector('input[name=delivery]:checked');
+    if (!Bench.val('r-name') || !Bench.val('r-email').includes('@')) { activate(tabs[0], false); return 'Add your name and email under Requester.'; }
+    if (!Bench.val('r-desc') || !Bench.val('r-range')) { activate(tabs[1], false); return 'Describe the records and choose a period.'; }
+    if (!d) { activate(tabs[2], false); return 'Choose how the records should be delivered.'; }
+    return { name: Bench.val('r-name'), email: Bench.val('r-email'), records: Bench.val('r-desc'), period: Bench.val('r-range'), delivery: d.value };
+  }, 'Records request logged');
+})();
+</script>
+</body>
+</html>

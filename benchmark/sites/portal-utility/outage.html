@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report an outage (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Lakeside Water</span>
+  <nav aria-label="Main"><a href="/sites/portal-utility/home">Home</a><a href="/sites/portal-utility/help">Help</a></nav>
+</header>
+<main>
+  <h1>Report an outage</h1>
+  <form id="ou" novalidate>
+    <div class="field"><label for="oaddr">Address</label><input id="oaddr" type="text" autocomplete="off"></div>
+    <p id="prob-label"><strong>Problem</strong></p>
+    <div role="radiogroup" aria-labelledby="prob-label" id="prob">
+      <div role="radio" aria-checked="false" tabindex="0" data-v="No water">No water</div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Low pressure">Low pressure</div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Discolored water">Discolored water</div>
+    </div>
+    <button type="submit">Report outage</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const radios = Array.from(document.querySelectorAll('#prob [role=radio]'));
+  function pick(r) {
+    radios.forEach((x) => { x.setAttribute('aria-checked', String(x === r)); x.tabIndex = x === r ? 0 : -1; });
+    r.focus();
+  }
+  radios.forEach((r, i) => {
+    r.addEventListener('click', () => pick(r));
+    r.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); pick(radios[(i + 1) % radios.length]); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); pick(radios[(i - 1 + radios.length) % radios.length]); }
+      else if (e.key === ' ') { e.preventDefault(); pick(r); }
+    });
+  });
+  Bench.wire(document.getElementById('ou'), () => {
+    const c = radios.find((x) => x.getAttribute('aria-checked') === 'true');
+    const f = { address: Bench.val('oaddr'), problem: c ? c.dataset.v : '' };
+    if (!f.address || !f.problem) return 'Enter an address and choose a problem.';
+    return f;
+  }, 'Outage reported');
+</script>
+</body>
+</html>

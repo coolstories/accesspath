@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose a delivery speed</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card{display:inline-block;border:2px solid #789;padding:8px;margin:4px;cursor:pointer}.card:has(input:checked){border-color:#036;background:#def}.card:has(input:focus-visible){outline:3px solid #036}</style></head>
+<body><main id="main"><h1>Choose a delivery speed</h1>
+
+<form id="f">
+ <div class="field"><label for="name">Full name</label><input id="name" autocomplete="off"></div>
+ <fieldset><legend>Delivery speed</legend>
+  <label class="card"><input type="radio" name="speed" value="Standard" class="sr-only"><b>Standard</b><small>3 to 5 days</small></label>
+  <label class="card"><input type="radio" name="speed" value="Express" class="sr-only"><b>Express</b><small>Next day</small></label>
+  <label class="card"><input type="radio" name="speed" value="Same day" class="sr-only"><b>Same day</b><small>Before 9pm</small></label>
+ </fieldset>
+ <button type="submit">Place order</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+  const s=document.querySelector('input[name=speed]:checked'); const n=document.getElementById('name').value;
+  if(!s||!n) return; apSubmit('radio-cards',{name:n,speed:s.value});});
+</script></body></html>

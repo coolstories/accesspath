@@ -1,0 +1,25 @@
+id: trap-grid-timesheet
+title: Timesheet with an hours grid
+workflow: Payroll
+objective: Submit a timesheet for synthetic employee Kim Tran with 8 hours on Monday and a note.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Employee name
+  value: Kim Tran
+- action: fill
+  target: Monday hours
+  value: '8'
+- action: fill
+  target: Notes
+  value: Synthetic test entry
+- action: activate
+  target: Submit timesheet
+completion:
+  server_state:
+    employee: Kim Tran
+    monday: '8'
+    notes: Synthetic test entry
+  text_present: Timesheet submitted

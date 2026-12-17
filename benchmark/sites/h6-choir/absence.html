@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send apologies | Wrenhollow Community Choir</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f6f1f8; }
+.site-header { background: #4a2559; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #ead7f2; }
+main { border-color: #dccbe4; }
+button, .btn { background: #6b3a80; border-color: #4a2559; border-radius: 4px; }
+.links-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.links-list li { border: 1px solid #dccbe4; padding: 10px 12px; background: #fcf9fd; }
+.links-list a { color: #4a2559; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #5b4c61; }
+.about { position: relative; color: #ead7f2; margin-left: auto; cursor: default; }
+.about-panel { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #b89cc5; padding: 6px 0; min-width: 180px; z-index: 40; }
+.about-panel a { display: block; padding: 6px 12px; color: #4a2559; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-choir/home">Wrenhollow Community Choir</a><nav aria-label="Main"><a href="/sites/h6-choir/concerts">Concerts</a><a href="/sites/h6-choir/sing">Sing with us</a><a href="/sites/h6-choir/members">Members</a><a href="/sites/h6-choir/support">Support</a></nav></header>
+<main>
+
+<h1>Send apologies</h1><p class="lede">Your section leader sees this before Tuesday's rehearsal.</p>
+<form id="f" novalidate>
+<div class="field"><label for="ab-name">Your name</label><input type="text" id="ab-name"></div>
+<div class="field"><span class="label" id="rd-l">Which rehearsals will you miss?</span>
+<rehearsal-dates id="rd" role="group" aria-labelledby="rd-l"></rehearsal-dates></div>
+<div class="field"><label for="ab-reason">Reason</label><select id="ab-reason"><option value="">Choose a reason</option><option>Work</option><option>Illness</option><option>Holiday</option><option>Other</option></select></div>
+<button type="submit">Send apologies</button>
+</form>
+
+</main>
+<footer class="site-footer"><span>Wrenhollow Community Choir, rehearsing on Tuesdays (synthetic site).</span></footer>
+<script>
+const REH = [["2026-10-13","Tue 13 Oct"],["2026-10-20","Tue 20 Oct"],["2026-10-27","Tue 27 Oct"],["2026-11-03","Tue 3 Nov"],["2026-11-10","Tue 10 Nov"],["2026-11-17","Tue 17 Nov"]];
+
+class RehearsalDates extends HTMLElement {
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = '<style>.d{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;padding:6px 12px;border:1px solid #6b3a80;background:#fff;color:#4a2559;border-radius:16px;cursor:pointer}button[aria-pressed=true]{background:#6b3a80;color:#fff}button:focus-visible{outline:3px solid #c4570c;outline-offset:2px}</style><div class="d"></div>';
+    const box = root.querySelector('.d');
+    REH.forEach(([iso, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.date = iso; b.textContent = label; b.setAttribute('aria-pressed', 'false');
+      box.append(b);
+    });
+    this.value = [];
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      this.value = Array.from(root.querySelectorAll('button[aria-pressed=true]')).map((x) => x.dataset.date);
+      this.dispatchEvent(new Event('change'));
+    });
+  }
+}
+customElements.define('rehearsal-dates', RehearsalDates);
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('ab-name')) return 'Enter your name.';
+  const dates = document.getElementById('rd').value;
+  if (!dates.length) return 'Choose at least one rehearsal.';
+  if (!Bench.val('ab-reason')) return 'Choose a reason.';
+  return { name: Bench.val('ab-name'), dates: dates.join(', '), reason: Bench.val('ab-reason') };
+}, 'Apologies sent');
+
+</script>
+</body>
+</html>

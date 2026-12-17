@@ -1,0 +1,36 @@
+{
+ "t1": {
+  "paused": true,
+  "currentTime": 0,
+  "readyState": 4,
+  "networkState": 1,
+  "error": null,
+  "currentSrc": "http://content.bitsontherun.com/videos/bkaovAYt-52qL9xLP.mp4",
+  "duration": 33.004785,
+  "muted": false,
+  "volume": 1,
+  "autoplay": true,
+  "loop": true,
+  "controls": true,
+  "w": 480,
+  "h": 270
+ },
+ "t6": {
+  "paused": true,
+  "currentTime": 0,
+  "readyState": 4,
+  "networkState": 1,
+  "error": null,
+  "currentSrc": "http://content.bitsontherun.com/videos/bkaovAYt-52qL9xLP.mp4",
+  "duration": 33.004785,
+  "muted": false,
+  "volume": 1,
+  "autoplay": true,
+  "loop": true,
+  "controls": true,
+  "w": 480,
+  "h": 270
+ },
+ "requests_after_load": [],
+ "aborted": []
+}

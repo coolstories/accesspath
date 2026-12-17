@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visitor berth | Saltmarsh Reach Marina</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eaf1f4; }
+.site-header { background: #0f2a3d; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .02em; }
+.site-header nav a { color: #cfe6f2; }
+main { border-top: 4px solid #2a8c9c; }
+h1 { color: #0f2a3d; }
+button, .btn { background: #155e75; border-color: #155e75; }
+button.secondary { background: #fff; color: #155e75; }
+.m-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+.m-tile, .m-card-link { display: block; border: 1px solid #9bb7c4; padding: 12px 14px; text-decoration: none; color: #0f2a3d; background: #f7fbfc; }
+.m-tile span, .m-card-link span { display: block; color: #4a6572; font-size: 13px; }
+.m-card-link { cursor: pointer; }
+.m-card-link:hover, .m-tile:hover { background: #e2eff3; }
+.links { padding-left: 18px; } .links li { margin: 6px 0; }
+
+
+.berth rect { fill: #f7fbfc; stroke: #155e75; stroke-width: 1.5; cursor: pointer; }
+.berth text { font-size: 13px; fill: #0f2a3d; pointer-events: none; }
+.berth.picked rect { fill: #155e75; } .berth.picked text { fill: #fff; }
+.berth:hover rect { fill: #cde4ec; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-marina/home">Saltmarsh Reach Marina</a><nav aria-label="Main"><a href="/sites/h6-marina/berthing">Berthing</a> <a href="/sites/h6-marina/boatyard">Boatyard</a> <a href="/sites/h6-marina/tides">Tides</a> <a href="/sites/h6-marina/office">Contact</a></nav></header>
+<main id="main">
+
+<h1>Book a visitor berth</h1>
+<p class="lede">Pick a free berth on the pontoon plan, or choose it from the list.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="vname">Vessel name</label><input id="vname" type="text"></div>
+  <div class="field"><label for="vloa">Length overall (m)</label><input id="vloa" type="text" inputmode="decimal"></div>
+  <div class="field"><span class="label">Pontoon plan</span>
+    <svg id="plan" viewBox="0 0 440 140" width="440" height="140" role="img" aria-label="Pontoon plan with free visitor berths">
+      <rect x="0" y="0" width="440" height="140" fill="#d7ebf2"></rect>
+      <rect x="20" y="70" width="410" height="8" fill="#8a7a63"></rect>
+      <rect x="20" y="20" width="210" height="6" fill="#8a7a63"></rect>
+      <g class="berth" data-berth="A3"><rect x="40" y="30" width="80" height="36" rx="3"></rect><text x="80" y="53" text-anchor="middle">A3</text></g><g class="berth" data-berth="A7"><rect x="140" y="30" width="80" height="36" rx="3"></rect><text x="180" y="53" text-anchor="middle">A7</text></g><g class="berth" data-berth="B2"><rect x="40" y="85" width="80" height="36" rx="3"></rect><text x="80" y="108" text-anchor="middle">B2</text></g><g class="berth" data-berth="B9"><rect x="140" y="85" width="80" height="36" rx="3"></rect><text x="180" y="108" text-anchor="middle">B9</text></g><g class="berth" data-berth="C12"><rect x="240" y="85" width="80" height="36" rx="3"></rect><text x="280" y="108" text-anchor="middle">C12</text></g><g class="berth" data-berth="C14"><rect x="340" y="85" width="80" height="36" rx="3"></rect><text x="380" y="108" text-anchor="middle">C14</text></g>
+    </svg></div>
+  <div class="field"><label for="vberth">Berth</label><select id="vberth"><option value="">Choose a berth</option><option value="A3">A3 (up to 8 m)</option><option value="A7">A7 (up to 8 m)</option><option value="B2">B2 (up to 10 m)</option><option value="B9">B9 (up to 10 m)</option><option value="C12">C12 (up to 12 m)</option><option value="C14">C14 (hammerhead, up to 14 m)</option></select>
+    <p class="hint">Choosing on the plan fills this in.</p></div>
+  <div class="field"><label for="vnights">Nights</label><select id="vnights"><option value="">Choose</option><option value="1">1 night</option><option value="2">2 nights</option><option value="3">3 nights</option><option value="4">4 nights</option><option value="5">5 nights</option></select></div>
+  <div class="field"><label for="vemail">Email for the gate code</label><input id="vemail" type="email"></div>
+  <button type="submit" id="vsubmit">Reserve this berth</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-marina/berth-visitor">Visitor berths</a> <a href="/sites/h6-marina/fuel">Fuel dock</a> <a href="/sites/h6-marina/office">Marina office</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+const plan = document.getElementById('plan'), sel = document.getElementById('vberth');
+function mark() { plan.querySelectorAll('.berth').forEach(g => g.classList.toggle('picked', g.dataset.berth === sel.value)); }
+plan.addEventListener('click', e => { const g = e.target.closest('.berth'); if (!g) return; sel.value = g.dataset.berth; mark(); });
+sel.addEventListener('change', mark);
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('vname')) return 'Enter the vessel name.';
+  if (!sel.value) return 'Choose a berth.';
+  if (!Bench.val('vnights')) return 'Choose how many nights.';
+  if (!Bench.val('vemail')) return 'Enter an email address for the gate code.';
+  return { vessel: Bench.val('vname'), loa: Bench.val('vloa'), berth: sel.value, nights: Bench.val('vnights'), email: Bench.val('vemail') };
+}, 'Visitor berth reserved');
+
+</script>
+</body>
+</html>

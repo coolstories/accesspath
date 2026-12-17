@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report fly-tipping | Fernbrook Valley Waste &amp; Recycling</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eef3ee; }
+.site-header { background: #1e4a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
+.site-header nav a { color: #e3f1e6; }
+main { border-top: 4px solid #4f9a3a; }
+button, .btn { background: #1e4a2c; border-color: #1e4a2c; }
+button.secondary { background: #fff; color: #1e4a2c; }
+.linklist { list-style: none; padding: 0; }
+.linklist li { padding: 8px 0; border-bottom: 1px solid #dfe6df; }
+.linklist a { font-weight: 600; color: #1e4a2c; }
+#ft-map { border: 1px solid #9aa79a; cursor: crosshair; display: block; }</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-recycling/home">Fernbrook Valley Waste &amp; Recycling</a><nav aria-label="Main"><a href="/sites/h4-recycling/bins">Bins &amp; collections</a><a href="/sites/h4-recycling/bulky">Bulky waste</a><a href="/sites/h4-recycling/centres">Recycling centres</a><a href="/sites/h4-recycling/report">Report a problem</a></nav></header>
+<main id="main">
+
+<h1>Report fly-tipping</h1>
+<p class="lede">Tell us where rubbish has been dumped. We aim to clear reports within three working days.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label">Where is it?</span>
+    <p class="hint">Click the map to drop a pin where the rubbish is.</p>
+    <canvas id="ft-map" width="480" height="300"></canvas>
+    <p id="ft-where" class="hint">No location chosen yet.</p>
+    <input type="hidden" id="ft-loc"></div>
+  <fieldset><legend>What has been dumped?</legend>
+    <label><input type="checkbox" name="ft-what" value="Household bags"> Household bags</label>
+    <label><input type="checkbox" name="ft-what" value="Furniture"> Furniture</label>
+    <label><input type="checkbox" name="ft-what" value="Building rubble"> Building rubble</label>
+    <label><input type="checkbox" name="ft-what" value="Tyres"> Tyres</label>
+  </fieldset>
+  <div class="field"><label for="ft-size">Roughly how much?</label>
+    <select id="ft-size"><option value="">Select an amount</option><option>Single item or bag</option><option>Car boot load</option><option>Small van load</option><option>Lorry load or more</option></select></div>
+  <button type="submit">Report fly-tipping</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-recycling/a-z">A to Z of services</a> Fernbrook Valley Waste Partnership. Collections Monday to Friday, 6:30 to 16:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var cv = document.getElementById('ft-map'), cx = cv.getContext('2d');
+var STREETS = [['Millbrook Lane', 0, 70], ['Station Road', 0, 160], ['Orchard Close', 0, 250]];
+var pin = null;
+function draw() {
+  cx.fillStyle = '#e8efe4'; cx.fillRect(0, 0, 480, 300);
+  cx.strokeStyle = '#ffffff'; cx.lineWidth = 12;
+  STREETS.forEach(function (s) { cx.beginPath(); cx.moveTo(0, s[2]); cx.lineTo(480, s[2]); cx.stroke(); });
+  cx.beginPath(); cx.moveTo(150, 0); cx.lineTo(150, 300); cx.moveTo(340, 0); cx.lineTo(340, 300); cx.stroke();
+  cx.fillStyle = '#4a5b4a'; cx.font = '12px sans-serif';
+  STREETS.forEach(function (s) { cx.fillText(s[0], 10, s[2] - 10); });
+  cx.fillText('Lay-by', 350, 120); cx.fillText('Recreation ground', 170, 210);
+  if (pin) { cx.fillStyle = '#c0392b'; cx.beginPath(); cx.arc(pin[0], pin[1] - 8, 7, 0, Math.PI * 2); cx.fill();
+    cx.beginPath(); cx.moveTo(pin[0] - 5, pin[1] - 5); cx.lineTo(pin[0], pin[1]); cx.lineTo(pin[0] + 5, pin[1] - 5); cx.fill(); }
+}
+draw();
+cv.addEventListener('click', function (e) {
+  var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  pin = [x, y]; draw();
+  var col = 'ABCDEFGH'[Math.min(7, Math.floor(x / 60))], row = Math.min(5, Math.floor(y / 60) + 1);
+  var near = STREETS.slice().sort(function (a, b) { return Math.abs(a[2] - y) - Math.abs(b[2] - y); })[0][0];
+  var loc = 'Grid ' + col + row + ', near ' + near;
+  document.getElementById('ft-loc').value = loc;
+  document.getElementById('ft-where').textContent = 'Pin dropped: ' + loc;
+});
+Bench.wire(document.getElementById('f'), function () {
+  var what = Array.prototype.slice.call(document.querySelectorAll('input[name=ft-what]:checked')).map(function (c) { return c.value; });
+  if (!Bench.val('ft-loc')) return 'Show us on the map where the rubbish is.';
+  if (!what.length) return 'Tell us what has been dumped.';
+  if (!Bench.val('ft-size')) return 'Tell us roughly how much there is.';
+  return { location: Bench.val('ft-loc'), what: what.join(', '), amount: Bench.val('ft-size') };
+}, 'Fly-tipping report sent');
+
+</script>
+</body>
+</html>

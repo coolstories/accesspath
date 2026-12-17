@@ -1,0 +1,48 @@
+portals:
+  h6-skiresort:
+    split: heldout6
+    start: /sites/h6-skiresort/home
+    levels: 3
+    workflow_pages:
+      /sites/h6-skiresort/day-pass: {blocked: false, outcomes: [pass_type, days], note: "APG radio group of pass cards and a spinbutton"}
+      /sites/h6-skiresort/season-pass: {blocked: true, alternative: /sites/h6-skiresort/pass-request, preserves_outcome: false, outcomes: [area], note: "home area chosen only by clicking SVG map groups; alternative has no area choice"}
+      /sites/h6-skiresort/lesson-private: {blocked: false, outcomes: [time], note: "time picker popup listbox with aria-activedescendant; two routes"}
+      /sites/h6-skiresort/group-lesson: {blocked: true, alternative: null, outcomes: [level, session], note: "session radios stay disabled until a click-only level card is chosen"}
+      /sites/h6-skiresort/kids-camp: {blocked: false, outcomes: [week], note: "APG accordion hides each week's radio; three levels deep"}
+      /sites/h6-skiresort/rental-fit: {blocked: false, outcomes: [length_cm, helmet_colour], note: "drag-only length track with a number field equivalent; swatch radio group"}
+      /sites/h6-skiresort/locker: {blocked: true, alternative: null, outcomes: [locker], note: "locker divs take focus but select on click only"}
+      /sites/h6-skiresort/lift-status: {blocked: false, outcomes: [lift], note: "APG tree view lookup; result shown in a status region"}
+      /sites/h6-skiresort/pass-request: {blocked: false, outcomes: [request_type]}
+      /sites/h6-skiresort/snow-alerts: {blocked: true, alternative: null, outcomes: [frequency], note: "frequency dropdown opens on mouseenter only"}
+    keyboard_unreachable_pages: [/sites/h6-skiresort/grooming]
+  h6-driving:
+    split: heldout6
+    start: /sites/h6-driving/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-driving/book-lesson: {blocked: true, alternative: /sites/h6-driving/lesson-request, preserves_outcome: true, outcomes: [day, time], note: "slot picked by clicking a canvas diary; two routes"}
+      /sites/h6-driving/lesson-request: {blocked: false, outcomes: [day, time, length]}
+      /sites/h6-driving/theory-test: {blocked: false, outcomes: [centre, session], note: "APG list-autocomplete combobox"}
+      /sites/h6-driving/intensive-course: {blocked: true, alternative: null, note: "address result rows and manual-entry link are click-only; address fields readonly"}
+      /sites/h6-driving/pass-plus: {blocked: false, outcomes: [modules], note: "APG multi-select listbox"}
+      /sites/h6-driving/instructor-match: {blocked: false, outcomes: [ranking], note: "drag list with move up/down buttons"}
+      /sites/h6-driving/gift-voucher: {blocked: true, alternative: null, outcomes: [hours], note: "pointer-only slider starting at 0 hours"}
+      /sites/h6-driving/cancel-lesson: {blocked: true, alternative: null, outcomes: [action], note: "row Options button visible on hover only"}
+      /sites/h6-driving/callback: {blocked: false, outcomes: [when]}
+      /sites/h6-driving/mock-test: {blocked: true, alternative: null, outcomes: [route], note: "three of six routes only in a mouseenter list"}
+    keyboard_unreachable_pages: [/sites/h6-driving/price-list]
+  h6-carhire:
+    split: heldout6
+    start: /sites/h6-carhire/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-carhire/quote: {blocked: false, outcomes: [vehicle_class], note: "three-step wizard with state in the URL; APG radio group of vehicles"}
+      /sites/h6-carhire/extras: {blocked: true, alternative: null, outcomes: [cover], note: "cover cards inside a shadow-DOM web component, click only"}
+      /sites/h6-carhire/branch-finder: {blocked: false, outcomes: [branch], note: "live filter over a virtualised listbox; result shown in a status region"}
+      /sites/h6-carhire/damage-report: {blocked: true, alternative: null, outcomes: [panels], note: "SVG panels toggled by pointerup only; contenteditable description"}
+      /sites/h6-carhire/upgrade: {blocked: false, outcomes: [car], note: "swipe carousel with previous/next buttons and a select"}
+      /sites/h6-carhire/return-time: {blocked: true, alternative: /sites/h6-carhire/manage-booking, preserves_outcome: false, outcomes: [return_time], note: "clock dial opens on click only; alternative offers whole hours only"}
+      /sites/h6-carhire/manage-booking: {blocked: false, outcomes: [change, new_time], note: "two routes"}
+      /sites/h6-carhire/saved-quotes: {blocked: false, outcomes: [removed], note: "remove buttons with an undo toast"}
+      /sites/h6-carhire/young-driver: {blocked: true, alternative: /sites/h6-carhire/manage-booking, preserves_outcome: false, note: "role=checkbox span toggles on mouseup only"}
+    keyboard_unreachable_pages: [/sites/h6-carhire/fleet-guide]

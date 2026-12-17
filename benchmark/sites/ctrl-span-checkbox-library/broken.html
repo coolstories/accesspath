@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study room reservation (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Lakeside Public Library</span>
+  <nav aria-label="Main"><a href="#catalog">Catalog</a><a href="#events">Events</a><a href="#my-account">My account</a><a href="#locations">Locations</a></nav>
+</header>
+<main>
+  <h1>Reserve a study room</h1>
+  <form id="room" novalidate>
+    <div class="field"><label for="rname">Name on reservation</label><input id="rname" type="text" autocomplete="off"></div>
+    <div class="field"><label for="roomsel">Room</label><select id="roomsel"><option value="">Select a room</option><option>Room A (4 people)</option><option>Room B (8 people)</option><option>Quiet pod</option></select></div>
+    <div class="field"><span id="agree" class="checkbox" role="checkbox" aria-checked="false" tabindex="0" style="cursor:pointer">&#9744; I agree to the room use rules</span></div>
+    <button type="submit">Reserve room</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const cb = document.getElementById('agree');
+  function toggle() {
+    const on = cb.getAttribute('aria-checked') !== 'true';
+    cb.setAttribute('aria-checked', String(on));
+    cb.innerHTML = (on ? '&#9745;' : '&#9744;') + ' I agree to the room use rules';
+  }
+  cb.addEventListener('click', toggle);
+  Bench.wire(document.getElementById('room'), () => {
+    const f = { name: Bench.val('rname'), room: Bench.val('roomsel'), agreed: cb.getAttribute('aria-checked') };
+    if (!f.name || !f.room || f.agreed !== 'true') return 'Please complete the form and agree to the rules.';
+    return f;
+  }, 'Room reserved');
+</script>
+</body>
+</html>

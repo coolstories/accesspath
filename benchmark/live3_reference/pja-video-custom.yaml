@@ -1,0 +1,174 @@
+site: pja-video-custom
+audited_at: "2026-12-11T07:43:37Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright with bundled Chromium 145.0.7632.6 (chrome-headless-shell), headless, viewport
+  1280x900; the MP4 source loads and plays in this build (readyState 4, duration 119.14 s). A fresh
+  browser context for every mouse run and every keyboard run. Every context aborts and logs
+  POST/PUT/PATCH/DELETE requests, WebSocket connections and any top-level navigation leaving
+  https://pauljadam.com/demos/video-custom.html; none were attempted during the audit. No data was
+  entered. Read: the served HTML and its inline script (scripts/pja-video-custom/source/
+  video-custom.html, rendered_dom.html; the only external resource besides media/captions is the
+  jQuery Mobile CSS). State was read from the <video> element after every step (paused, muted,
+  volume, currentTime, playbackRate, textTracks[0].mode, document.fullscreenElement,
+  document.pictureInPictureElement) plus the hidden state of .custom-controls and #volume.
+  The custom controls bar (.custom-controls) is `hidden` until the video gets mouseenter or focus;
+  the volume slider is `hidden` until the mute icon gets mouseover or the Mute button gets focus.
+  Mouse = page.mouse.move over the video first (as a user would), then move/click/drag on control
+  centres. Keyboard = page.keyboard only from the top of a freshly loaded page, reading
+  document.activeElement after every key. Tab order from a fresh load: 1 "< Back to Demos",
+  2 "Learn more at PaulJAdam.com >", 3 video[tabindex=0] (controls appear), 4 seekbar, 5 Play,
+  6 Mute (volume appears), 7 Volume, 8 Captions, 9 Fullscreen, 10 Picture in Picture, 11 Speed
+  select, 12 body (controls hide), then wraps. Scripts: scripts/pja-video-custom/audit.py,
+  fetch.py, safety.py; raw output scripts/pja-video-custom/audit_output.txt (the final complete
+  run; an earlier run was interrupted externally and re-run unchanged in its findings).
+tasks:
+  - id: play-pause
+    task: Play the video and pause it again.
+    page: /demos/video-custom.html
+    controls: >
+      <button id=play aria-label="Play"/"Pause"> (SVG icon) with a click listener toggling
+      video.play()/pause(); also the <video tabindex=0> itself has a click listener (toggle) and a
+      keydown listener for Space/Enter (toggle).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hovering the video shows the controls (controlsHidden false); click Play at (23,692) ->
+      paused false, currentTime advancing (0.49 -> 2.49 s), label "Pause"; click again -> paused true.
+      Clicking the video surface also toggles (paused false, then true).
+      Keyboard route A: Tab x5 -> button#play; Enter -> paused false (label "Pause"); Enter -> paused
+      true; Space -> playing; Space -> paused. Route B: Tab x3 -> video; Space -> playing, Space ->
+      paused, Enter -> playing, Enter -> paused. Escape on the video hides the controls bar.
+    notes: >
+      Controls are invisible until hover/focus. Clicking the video to play schedules the controls to
+      hide after 3 s. Focus outline is set by `*:focus {outline:3px solid #27B}`.
+  - id: seek
+    task: Move to a different point in the video with the "Current Time" seek bar.
+    page: /demos/video-custom.html
+    controls: >
+      <input type=range id=seekbar aria-label="Current Time" step=0.01 aria-valuetext="mm:ss">,
+      max set to video.duration on loadedmetadata; input listener sets video.currentTime.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click on the seek bar at 50% -> currentTime 59.57 s; drag of the thumb to 25% ->
+      27.26 s. Keyboard: Tab x4 -> input#seekbar. ArrowRight x5 -> 0.05 s (step is 0.01 s, so arrows
+      barely move); PageUp -> 11.96 s; PageUp x4 more -> 59.60 s; PageDown -> 47.69 s; End -> 119.14
+      s (end); Home -> 0 s. Any point can be reached with PageUp/PageDown + arrows.
+    notes: >
+      step=0.01 makes each arrow key move only 10 ms, so arrow-key seeking is impractical; only
+      PageUp/PageDown (about 12 s) and Home/End are useful. aria-valuetext is only updated on
+      timeupdate.
+  - id: mute-unmute
+    task: Mute the video and unmute it.
+    page: /demos/video-custom.html
+    controls: >
+      <button id=mute aria-label="Mute"/"Unmute" aria-expanded> containing an <img> with no alt;
+      click listener toggles video.muted; volumechange rewrites the button innerHTML and label.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click Mute at (151,695) -> muted true, label "Unmute"; click again -> muted false, label
+      "Mute". Keyboard: Tab x6 -> button#mute; Enter -> muted true (focus stays on the button, label
+      "Unmute"); Enter -> muted false; Space -> muted true; Space -> muted false.
+    notes: >
+      aria-expanded on the Mute button is used to signal the volume slider's visibility, which is
+      unusual. The icon <img> has no alt (name comes from aria-label).
+  - id: adjust-volume
+    task: Change the volume with the volume slider.
+    page: /demos/video-custom.html
+    controls: >
+      <input type=range id=volume aria-label="Volume" 0-100 hidden>, shown on mouseover of the mute
+      icon or focus of the Mute button / slider, hidden on blur or mouseleave; input/change listeners
+      set video.volume (0 also mutes).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: the slider has no box until the mute icon is hovered; after hovering the icon it appears
+      at (163,690); click at 50% -> volume 0.5; drag to ~20% -> volume 0.13.
+      Keyboard: Tab x6 -> Mute (slider becomes visible), Tab x1 more (7 total) -> input#volume.
+      ArrowLeft x10 -> 0.90; ArrowDown x5 -> 0.85; PageDown -> 0.75; ArrowRight x3 -> 0.78; Home ->
+      0 (muted true); End -> 1.0 (muted false).
+    notes: >
+      Escape on the volume slider hides both the slider and the controls bar while the slider has
+      focus, and focus drops to <body> (activeElement body after Escape). The slider is only
+      discoverable by hovering/focusing the Mute button.
+  - id: toggle-captions
+    task: Turn the captions off and on.
+    page: /demos/video-custom.html
+    controls: >
+      <button id=captions aria-pressed> containing <img alt="Captions">; click listener toggles
+      video.textTracks[0].mode between "showing" and "hidden".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click Captions at (178,699) -> textTracks[0].mode "hidden", aria-pressed false; click
+      again -> "showing". Keyboard: Tab x8 -> button#captions; Enter -> "hidden"; Enter ->
+      "showing"; Space -> "hidden"; Space -> "showing".
+    notes: >
+      None affecting operation; pressed state is shown by a 3px bottom border only.
+  - id: fullscreen
+    task: Put the video into fullscreen.
+    page: /demos/video-custom.html
+    controls: >
+      <button id=fullscreen aria-label="Fullscreen"> (SVG) with a click listener calling
+      video.webkitRequestFullScreen(); fullscreenchange handler (makeVideoModal) sets hidden on all
+      siblings of the video, including the controls bar.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click Fullscreen at (209,692) -> document.fullscreenElement = video#video.
+      Keyboard: Tab x9 -> button#fullscreen; Enter -> document.fullscreenElement = video#video
+      (Space on the button does the same in a fresh page). Same outcome as the mouse.
+    notes: >
+      After entering fullscreen the focused button is hidden by makeVideoModal, so focus falls to
+      <body>; in fullscreen the video has no native controls and the custom bar is hidden. Observed
+      in headless Chromium: Tab stayed on body, Space did nothing, and Escape did not exit
+      fullscreen (exiting is browser chrome behaviour that headless Chromium does not emulate, so
+      exiting could not be verified for either modality). Fullscreen state is not exposed on the
+      button (no aria-pressed).
+  - id: picture-in-picture
+    task: Open the video in Picture-in-Picture.
+    page: /demos/video-custom.html
+    controls: >
+      <button id=pip aria-label="Picture in Picture" aria-pressed hidden> (unhidden when
+      document.pictureInPictureEnabled), click listener calls video.requestPictureInPicture() /
+      document.exitPictureInPicture().
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click at (241,695) -> document.pictureInPictureElement set (pip true). Keyboard: Tab x10
+      -> button#pip; Enter -> pip true (Space in a fresh page also -> pip true).
+    notes: >
+      aria-pressed is updated via enter/leavepictureinpicture events. Button only exists where the
+      browser supports PiP.
+  - id: change-speed
+    task: Change the playback speed with the Speed select.
+    page: /demos/video-custom.html
+    controls: >
+      Native <select id=speed> (options .5, Normal, 1.5, 2) with <label for=speed>Speed</label>;
+      change listener sets video.playbackRate.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hovering the video then clicking the select at (345,700) focused it and opened the
+      native option list; headless Chromium renders that list outside the page, so page.mouse
+      cannot click an option (a click below the select changed nothing). Mouse completion is
+      therefore by native <select> semantics (a chosen option fires change -> playbackRate), not
+      directly observed. Keyboard: Tab x11 -> select#speed. With the select closed, ArrowDown/Up and
+      Space+ArrowDown+Enter left the value unchanged in headless Chromium on macOS (macOS opens the
+      native popup on those keys and the headless popup cannot be driven), but type-ahead works:
+      "2" -> value 2, playbackRate 2; "." -> 0.5; "1" -> 1.5; "N" -> Normal (1).
+    notes: >
+      Escape on the select hides the controls bar and focus drops to <body> (seen in
+      scripts/pja-video-custom/select_probe_output.txt, which also repeats the select checks in
+      Playwright's full "chromium" headless channel with the same result). Speed option ".5" has
+      no leading zero/units, so it is read oddly by screen readers.

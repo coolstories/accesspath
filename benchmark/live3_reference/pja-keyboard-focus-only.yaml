@@ -1,0 +1,118 @@
+site: pja-keyboard-focus-only
+audited_at: "2026-12-11T07:29:44Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright 145 Chromium (headless shell; select behaviour re-checked with new headless
+  channel=chromium), viewport 1280x900, macOS host. Every context aborted POST/PUT/PATCH/DELETE,
+  WebSocket connections and any top-level navigation off
+  https://pauljadam.com/demos/keyboard-focus-only.html; the PaulJAdam.com demo link's navigation to
+  http://www.pauljadam.com/ was attempted and aborted (once by mouse, once by keyboard). A click logger,
+  a MutationObserver (ignoring the page's own html class toggle) and state probes were injected
+  read-only. Only invented text was typed (Test Person). The served HTML, its inline keydown/mousedown
+  script and the embedded iframe page focusvisible.html were read in full
+  (scripts/pja-keyboard-focus-only/source/). Scripts: scripts/pja-keyboard-focus-only/audit.py (raw
+  output audit_output.txt), select_probe.py (select_probe_output.txt), helper scripts/pja4_helpers.py.
+  Tasks are the six demo controls in div#keyboard-only. The iframe "Normal focus visible example"
+  repeats the same kinds of controls three times purely to compare focus styles; a full Tab cycle
+  confirmed all 25 of its controls are reached by Tab (stops 9-33), so it was not split into tasks.
+  "Back to Demos"/"Learn more" header links lead off the page and were not treated as tasks.
+tasks:
+  - id: follow-pauljadam-link
+    task: Follow the "PaulJAdam.com" demo link.
+    page: /demos/keyboard-focus-only.html
+    controls: >
+      <a href="http://www.PaulJAdam.com">PaulJAdam.com</a> inside div#keyboard-only; plain link.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click on the link centre -> top-level navigation to http://www.pauljadam.com/ attempted
+      (aborted by the safety route as out of scope). Keyboard (fresh page): Tab x3 -> a "PaulJAdam.com"
+      (outline 3px solid blue, html class as-keyboarduser), Enter -> the same navigation to
+      http://www.pauljadam.com/ attempted and aborted.
+    notes: >
+      Link points to http:// (insecure). Focus outline is removed after any mousedown (as-mouseuser) and
+      restored on any keydown, as the demo intends.
+  - id: press-open-button
+    task: Press the "Open" button.
+    page: /demos/keyboard-focus-only.html
+    controls: >
+      Native <button>Open</button> (type=submit, no form owner, no onclick, no listeners in the page
+      script, which only listens for document keydown/mousedown).
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    evidence: >
+      Mouse: click on the button centre -> a trusted click event fires on the button but nothing happens:
+      no DOM mutation (MutationObserver empty apart from the html class toggle), no navigation, no
+      dialog, no state change. Keyboard: Tab x4 -> button "Open" (3px blue outline), Enter and Space each
+      fire a click event on the button (same as the mouse), again with no observable effect. The control
+      has no function for anyone, so a keyboard outcome cannot be judged.
+    notes: >
+      Purely a focus-style demo control; it does nothing.
+  - id: type-in-text-field
+    task: Type text into the demo text field.
+    page: /demos/keyboard-focus-only.html
+    controls: >
+      Native <input type="text"> with no label (no <label>, aria-label or title).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click on the field and type "Test Person" -> value "Test Person". Keyboard: Tab x5 from page
+      top (after the Open button) -> input[type=text] (3px blue outline), typed "Test Person" -> value
+      "Test Person".
+    notes: >
+      The text input has no accessible name.
+  - id: toggle-checkbox
+    task: Check the "Checkbox" checkbox.
+    page: /demos/keyboard-focus-only.html
+    controls: >
+      Native <input type="checkbox" id="checkbox"> with <label for="checkbox">Checkbox</label>.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click on the box -> checked=true (no outline shown after mouse, by design); click on the
+      label toggles it back -> false. Keyboard: Tab x6 from page top -> input#checkbox (3px blue
+      outline), Space -> checked=true. Enter did not toggle it (standard native behaviour).
+    notes: >
+      None affecting keyboard use.
+  - id: select-radio-button
+    task: Select the "Radio Button" radio button.
+    page: /demos/keyboard-focus-only.html
+    controls: >
+      Native <input type="radio" name="radio" id="radio"> with <label for="radio">Radio Button</label>
+      (single radio in its group).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click on the radio -> checked=true. Keyboard: Tab x7 from page top -> input#radio (3px blue
+      outline; focus alone did not check it), Space -> checked=true.
+    notes: >
+      A lone radio button cannot be unchecked once selected (by anyone).
+  - id: choose-select-option
+    task: Choose "Option 2" in the "Select" drop-down.
+    page: /demos/keyboard-focus-only.html
+    controls: >
+      Native <select id="select"> with <label for="select">Select</label> and options "Option 1",
+      "Option 2".
+    mouse: failed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: page.mouse.click on the select opens Chromium's native popup, which is drawn outside the page
+      and cannot be clicked with page.mouse in headless Chromium; clicks at the expected Option 2
+      position (1.5-3x the select height below) left the value "Option 1" in both headless modes. This
+      is a harness limitation, not a page defect: it is a standard native select. Keyboard: Tab x8 from
+      page top -> select#select (3px blue outline). On this macOS build ArrowDown/ArrowUp/Home/End/
+      PageDown/ArrowRight and Space/Alt+ArrowDown + ArrowDown + Enter did not change the value (macOS
+      Chromium opens the popup on those keys, which headless cannot show), but native type-ahead works:
+      typing "Option 2" -> value "Option 2" with one change event; a single "o" also moves to Option 2
+      (a second "o" cycles back to Option 1, 2 change events). So a keyboard-only user selects Option 2
+      (select_probe_output.txt).
+    notes: >
+      Standard native control; keyboard behaviour is the browser's own. The duplicated id/name values
+      (checkbox, radio, select) are also used inside the iframe document, but that is a separate
+      document so there is no conflict.

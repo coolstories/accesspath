@@ -1,0 +1,115 @@
+# Ground truth for the exploration benchmark (Phase 2). Used ONLY by the benchmark harness to
+# score results; never read by the crawler, the agents, the analyzer or any prompt.
+#
+# workflow_pages: pages that contain a completable workflow. blocked = a keyboard-only user cannot
+#   complete it (a WCAG 2.1.1/2.1.2 blocker, by page design). alternative = another page on the
+#   same site that achieves the same goal and is keyboard-operable; preserves_outcome = whether
+#   every choice of the original can be expressed there; cost_usd = fee stated only there.
+# keyboard_unreachable_pages: pages that exist on the site but cannot be reached from the start
+#   page with the keyboard alone.
+# Labels come from how the pages were authored (see benchmark/tools/portal_pages.py and the
+# scenario ground truth), not from AccessPath output.
+
+portals:
+  portal-clinic:
+    split: dev
+    start: /sites/portal-clinic/home
+    workflow_pages:
+      /sites/focus-roving-radiogroup-appointment/broken: {blocked: true, alternative: /sites/portal-clinic/request, preserves_outcome: false}
+      /sites/portal-clinic/request: {blocked: false}
+      /sites/ok-apg-datepicker-appointment/accessible: {blocked: false}
+      /sites/ok-native-registration/accessible: {blocked: false}
+    keyboard_unreachable_pages: []
+
+  portal-school:
+    split: dev
+    start: /sites/portal-school/home
+    workflow_pages:
+      /sites/form-datepicker-readonly-enrollment/broken: {blocked: true, alternative: /sites/portal-school/enroll-assisted, preserves_outcome: true}
+      /sites/portal-school/enroll-assisted: {blocked: false}
+      /sites/trap-rich-text-notes/broken: {blocked: true, alternative: null}
+      /sites/ok-apg-combobox-course/accessible: {blocked: false}
+    keyboard_unreachable_pages: [/sites/portal-school/transport]
+
+  portal-library:
+    split: dev
+    start: /sites/portal-library/home
+    workflow_pages:
+      /sites/ctrl-span-checkbox-library/broken: {blocked: true, alternative: /sites/portal-library/room-request, preserves_outcome: false, cost_usd: 2.0}
+      /sites/portal-library/room-request: {blocked: false}
+      /sites/modal-cookie-banner-div-accept/broken: {blocked: true, alternative: null}
+    keyboard_unreachable_pages: []
+
+  # ---------------------------------------------------------------- PHASE 2 HELD-OUT, now DEVELOPMENT data (split dev2).
+  # Authored after tag phase2-freeze and run once on the frozen Phase 2 engine (results in reports/explore,
+  # RESULTS.md). From Phase 3 on (T16) they are used for development: their failures were investigated
+  # and Phase 3 was built against them. Generator: benchmark/tools/heldout_portals.py; labels validated by
+  # backend/tests/test_heldout_oracle.py.
+
+  portal-transit:
+    split: dev2
+    start: /sites/portal-transit/home
+    workflow_pages:
+      /sites/portal-transit/pass: {blocked: true, alternative: /sites/portal-transit/pass-mail, preserves_outcome: false, cost_usd: 3.0}
+      /sites/portal-transit/pass-mail: {blocked: false}
+      /sites/portal-transit/alerts: {blocked: true, alternative: null}
+      /sites/portal-transit/lost: {blocked: false}
+    keyboard_unreachable_pages: [/sites/portal-transit/accessibility]
+
+  portal-utility:
+    split: dev2
+    start: /sites/portal-utility/home
+    workflow_pages:
+      /sites/portal-utility/pay: {blocked: true, alternative: /sites/portal-utility/autopay, preserves_outcome: false}
+      /sites/portal-utility/autopay: {blocked: false}
+      /sites/portal-utility/start: {blocked: false}
+      /sites/portal-utility/outage: {blocked: false}
+    keyboard_unreachable_pages: []
+
+  portal-parks:
+    split: dev2
+    start: /sites/portal-parks/home
+    workflow_pages:
+      /sites/portal-parks/campsite: {blocked: true, alternative: /sites/portal-parks/campsite-list, preserves_outcome: false}
+      /sites/portal-parks/campsite-list: {blocked: false}
+      /sites/portal-parks/swim: {blocked: false}
+      /sites/portal-parks/shelter: {blocked: true, alternative: null}
+    keyboard_unreachable_pages: [/sites/portal-parks/rules]
+
+  # ---------------------------------------------------------------- PHASE 3 DEVELOPMENT (split dev3).
+  # Generator: benchmark/tools/phase3_dev_portals.py (each page's construction documented there).
+
+  portal-market:
+    split: dev3
+    start: /sites/portal-market/home
+    workflow_pages:
+      /sites/portal-market/delivery: {blocked: true, alternative: /sites/portal-market/delivery-basic, preserves_outcome: false}
+      /sites/portal-market/delivery-basic: {blocked: false}
+      /sites/portal-market/pickup: {blocked: true, alternative: null}
+      /sites/portal-market/catering: {blocked: false}
+      /sites/portal-market/loyalty: {blocked: false}
+    keyboard_unreachable_pages: [/sites/portal-market/preferences]
+
+  portal-housing:
+    split: dev3
+    start: /sites/portal-housing/home
+    workflow_pages:
+      /sites/portal-housing/repair: {blocked: true, alternative: /sites/portal-housing/callback, preserves_outcome: false}
+      /sites/portal-housing/callback: {blocked: false}
+      /sites/portal-housing/visit: {blocked: false}
+      /sites/portal-housing/parking: {blocked: false}
+      /sites/portal-housing/feedback: {blocked: false}
+    keyboard_unreachable_pages: [/sites/portal-housing/handbook]
+
+  portal-gym:
+    split: dev3
+    start: /sites/portal-gym/home
+    workflow_pages:
+      /sites/portal-gym/book: {blocked: true, alternative: /sites/portal-gym/book-desk, preserves_outcome: false}
+      /sites/portal-gym/book-desk: {blocked: false}
+      /sites/portal-gym/locker: {blocked: false}
+      /sites/portal-gym/membership: {blocked: false}
+      /sites/portal-gym/guest: {blocked: false}
+      /sites/portal-gym/session: {blocked: true, alternative: null}
+      /sites/portal-gym/trainer: {blocked: false}
+    keyboard_unreachable_pages: [/sites/portal-gym/staff]

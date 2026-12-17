@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a tennis court | Kestrel Meadow Sports Club</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f1ec; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #5b1a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; }
+.clubnav { display: flex; align-items: center; }
+.clubnav a { color: #f6e7ea; }
+.dd-wrap { position: relative; color: #f6e7ea; cursor: default; padding: 4px 0; }
+.dd { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0; padding: 6px 0;
+      min-width: 170px; border: 1px solid #ccc; z-index: 40; }
+.dd li a { display: block; color: #5b1a2c; padding: 6px 12px; }
+.dd-wrap:hover .dd { display: block; }
+main { border-radius: 6px; }
+button, .btn { background: #5b1a2c; border-color: #5b1a2c; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #5b1a2c; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tiles a { display: block; padding: 14px; border: 1px solid #d9cfc4; color: #5b1a2c; font-weight: 700; text-decoration: none; }
+.tiles a:hover { background: #faf4ef; }
+
+.courtgrid { border-collapse: collapse; margin-bottom: 8px; }
+.courtgrid th, .courtgrid td { border: 1px solid #d9cfc4; padding: 8px 14px; text-align: center; }
+.courtgrid td { cursor: pointer; background: #f3faf1; }
+.courtgrid td.taken { background: #eee; color: #888; cursor: not-allowed; }
+.courtgrid td[aria-selected=true] { background: #5b1a2c; color: #fff; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-sportsclub/home">Kestrel Meadow Sports Club</a><nav aria-label="Main" class="clubnav"><a href="/sites/h4-sportsclub/join">Join</a><a href="/sites/h4-sportsclub/teams">Teams</a><a href="/sites/h4-sportsclub/facilities">Facilities</a><a href="/sites/h4-sportsclub/shop">Club shop</a><div class="dd-wrap"><span class="dd-trigger">The club &#9662;</span><ul class="dd"><li><a href="/sites/h4-sportsclub/history">Our history</a></li><li><a href="/sites/h4-sportsclub/honours">Honours board</a></li></ul></div></nav></header>
+<main id="main">
+
+<h1>Book a tennis court</h1>
+<p class="lede">Members can book one hour at a time, up to seven days ahead.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="cb-member">Membership number</label><input type="text" id="cb-member"></div>
+  <div class="field"><label for="cb-day">Day</label>
+    <select id="cb-day"><option value="">Select a day</option><option>Monday 11 January</option><option>Tuesday 12 January</option><option>Wednesday 13 January</option><option>Thursday 14 January</option></select></div>
+  <p class="label" id="cb-grid-l"><strong>Choose a court and start time</strong></p>
+  <table role="grid" aria-labelledby="cb-grid-l" class="courtgrid" id="cb-grid">
+    <thead><tr><th scope="col">Start</th><th scope="col">Court 1</th><th scope="col">Court 2</th><th scope="col">Court 3</th></tr></thead>
+    <tbody><tr><th scope="row">18:00</th><td role="gridcell" tabindex="0" data-court="Court 1" data-time="18:00" aria-selected="false">Free</td><td role="gridcell" tabindex="-1" data-court="Court 2" data-time="18:00" aria-selected="false" aria-disabled="true" class="taken">Booked</td><td role="gridcell" tabindex="-1" data-court="Court 3" data-time="18:00" aria-selected="false">Free</td></tr><tr><th scope="row">19:00</th><td role="gridcell" tabindex="-1" data-court="Court 1" data-time="19:00" aria-selected="false">Free</td><td role="gridcell" tabindex="-1" data-court="Court 2" data-time="19:00" aria-selected="false">Free</td><td role="gridcell" tabindex="-1" data-court="Court 3" data-time="19:00" aria-selected="false">Free</td></tr><tr><th scope="row">20:00</th><td role="gridcell" tabindex="-1" data-court="Court 1" data-time="20:00" aria-selected="false" aria-disabled="true" class="taken">Booked</td><td role="gridcell" tabindex="-1" data-court="Court 2" data-time="20:00" aria-selected="false">Free</td><td role="gridcell" tabindex="-1" data-court="Court 3" data-time="20:00" aria-selected="false">Free</td></tr></tbody>
+  </table>
+  <p id="cb-choice" aria-live="polite">No court chosen.</p>
+  <button type="submit">Reserve court</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-sportsclub/volunteer">Volunteer with us</a> <a href="/sites/h4-sportsclub/facilities">Opening hours</a> Kestrel Meadow Sports Club, Meadow Lane pavilion. Registered amateur club.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var grid = Array.prototype.slice.call(document.querySelectorAll('#cb-grid tbody tr')).map(function (tr) {
+  return Array.prototype.slice.call(tr.querySelectorAll('[role=gridcell]'));
+});
+var cur = [0, 0], choice = null;
+function focusCell(r, c) {
+  grid[cur[0]][cur[1]].tabIndex = -1; cur = [r, c];
+  var el = grid[r][c]; el.tabIndex = 0; el.focus();
+}
+function select(el) {
+  if (el.getAttribute('aria-disabled') === 'true') return;
+  grid.forEach(function (row) { row.forEach(function (x) { x.setAttribute('aria-selected', String(x === el)); }); });
+  choice = el;
+  document.getElementById('cb-choice').textContent = 'Chosen: ' + el.getAttribute('data-court') + ' at ' + el.getAttribute('data-time');
+}
+grid.forEach(function (row, r) {
+  row.forEach(function (el, c) {
+    el.addEventListener('click', function () { focusCell(r, c); select(el); });
+    el.addEventListener('keydown', function (e) {
+      var nr = r, nc = c;
+      if (e.key === 'ArrowRight') nc = Math.min(c + 1, row.length - 1);
+      else if (e.key === 'ArrowLeft') nc = Math.max(c - 1, 0);
+      else if (e.key === 'ArrowDown') nr = Math.min(r + 1, grid.length - 1);
+      else if (e.key === 'ArrowUp') nr = Math.max(r - 1, 0);
+      else if (e.key === 'Home') nc = 0;
+      else if (e.key === 'End') nc = row.length - 1;
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(el); return; }
+      else return;
+      e.preventDefault(); focusCell(nr, nc);
+    });
+  });
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('cb-member')) return 'Enter your membership number.';
+  if (!Bench.val('cb-day')) return 'Choose a day.';
+  if (!choice) return 'Choose a free court and time.';
+  return { member: Bench.val('cb-member'), day: Bench.val('cb-day'), court: choice.getAttribute('data-court'), time: choice.getAttribute('data-time') };
+}, 'Court reserved');
+
+</script>
+</body>
+</html>

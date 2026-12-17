@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team photos | Lockwell Escape Rooms</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #16131d; color: #1d1a22; }
+.lw-top { background: #0e0c13; color: #f2e7c9; display: flex; align-items: center; gap: 28px; padding: 14px 28px; border-bottom: 3px solid #c9a24a; }
+.lw-brand { color: #f2e7c9; font: 700 20px Georgia, serif; text-decoration: none; letter-spacing: .5px; }
+.lw-brand span { color: #c9a24a; font-weight: 400; }
+.lw-top nav { display: flex; gap: 18px; align-items: center; }
+.lw-top nav a { color: #e9dfc4; text-decoration: none; }
+.lw-top nav a:hover { color: #fff; text-decoration: underline; }
+.lw-more { position: relative; color: #e9dfc4; cursor: default; padding: 4px 0; }
+.lw-more-menu { position: absolute; top: 100%; left: -10px; list-style: none; margin: 0; padding: 6px 0; background: #0e0c13; border: 1px solid #c9a24a; min-width: 170px; z-index: 40; }
+.lw-more-menu a { display: block; padding: 6px 14px; }
+main { border: 0; border-top: 6px solid #c9a24a; max-width: 820px; }
+h1 { font-family: Georgia, serif; font-size: 26px; }
+button, .btn { background: #6b1f2a; border-color: #6b1f2a; }
+button.secondary { color: #6b1f2a; background: #fff; }
+.lw-foot { max-width: 820px; margin: 0 auto 30px; color: #b9b0c6; font-size: 13px; padding: 10px 0; }
+.lw-foot a { color: #e9dfc4; margin-right: 16px; }
+.room-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.room-card { border: 1px solid #d6cfe0; padding: 12px; background: #faf8fc; }
+.room-card h2 { font-size: 17px; margin: 0 0 6px; font-family: Georgia, serif; }
+
+</style>
+</head>
+<body>
+<header class="lw-top">
+  <a class="lw-brand" href="/sites/h6-escape/home">Lockwell <span>Escape Rooms</span></a>
+  <nav aria-label="Main">
+    <a href="/sites/h6-escape/rooms">Our rooms</a>
+    <a href="/sites/h6-escape/book">Book a game</a>
+    <a href="/sites/h6-escape/vouchers">Gift vouchers</a>
+    <a href="/sites/h6-escape/corporate">Team building</a>
+    <div class="lw-more" id="lw-more"><span>More &#9662;</span>
+      <ul class="lw-more-menu" id="lw-more-menu" hidden>
+        <li><a href="/sites/h6-escape/hall-of-fame">Hall of fame</a></li>
+        <li><a href="/sites/h6-escape/photos">Team photos</a></li>
+        <li><a href="/sites/h6-escape/help">Help &amp; FAQs</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Find your team photo</h1>
+<p class="lede">Every team gets a photo at the end of the game. Look it up with your booking code.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="ph-code">Booking code</label><input type="text" id="ph-code" placeholder="LW-0000"></div>
+  <div class="field"><label for="ph-room">Room you played</label><select id="ph-room"><option value="">Choose a room</option><option>Vault</option><option>Lab</option><option>Lighthouse</option></select></div>
+  <button type="submit">Show our photos</button>
+</form>
+<div id="ph-out"></div>
+</main>
+<footer class="lw-foot">
+  <a href="/sites/h6-escape/photos">Find your team photo</a>
+  <a href="/sites/h6-escape/waiver">Sign the player waiver</a>
+  <a href="/sites/h6-escape/reschedule">Move a booking</a>
+  <a href="/sites/h6-escape/help">Help</a>
+  <p>Lockwell Escape Rooms is a fictional venue on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  var more = document.getElementById('lw-more'), menu = document.getElementById('lw-more-menu');
+  more.addEventListener('mouseenter', function () { menu.hidden = false; });
+  more.addEventListener('mouseleave', function () { menu.hidden = true; });
+})();
+
+document.getElementById('f').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var form = e.target, code = Bench.val('ph-code').toUpperCase(), room = Bench.val('ph-room');
+  if (!/^LW-?\d{4}$/.test(code)) { Bench.showError(form, 'Booking codes look like LW-1234.'); return; }
+  if (!room) { Bench.showError(form, 'Choose the room you played.'); return; }
+  var err = form.querySelector('.form-error'); if (err) err.remove();
+  await Bench.submit({code: code, room: room});
+  var n = 2 + (parseInt(code.slice(-1), 10) % 3);
+  var out = document.getElementById('ph-out');
+  out.innerHTML = '<div class="status" role="status" tabindex="-1"><h2></h2><ul></ul></div>';
+  out.querySelector('h2').textContent = n + ' photos found for ' + code + ' in The ' + room;
+  for (var i = 1; i <= n; i++) { var li = document.createElement('li'); li.textContent = 'Photo ' + i + ' of ' + n + ' (exit door, team pose)'; out.querySelector('ul').append(li); }
+  out.firstChild.focus();
+});
+</script>
+</body>
+</html>

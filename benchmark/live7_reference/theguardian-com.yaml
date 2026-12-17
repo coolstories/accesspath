@@ -1,0 +1,198 @@
+site: theguardian-com
+audited_at: "2026-12-12T10:28:40Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58.0 (Python), viewport 1280x860,
+  locale en-GB, start https://www.theguardian.com/international, scope host www.theguardian.com
+  prefix /. Every attempt (mouse and keyboard) ran in a fresh browser context with no cookies.
+  Safety routing (scripts/theguardian-com/safety.py, private to this folder) aborted and logged
+  every POST/PUT/PATCH/DELETE, every WebSocket, and every top-level navigation leaving scope.
+  Aborted in the final run: only analytics/consent/ads/bot-telemetry POSTs (sourcepoint pv-data
+  and choice/usnat, contributions.guardianapis.com header/banner, performance-events, feast-events,
+  bcp.crwdcntrl.net, plotbest.com, px-cloud/px-cdn/pxchk collectors, clarium, googlesyndication)
+  and 2 out-of-scope navigations to www.google.co.uk/search (the site search form submits to
+  Google). No WebSocket attempts were seen. No bot challenge was shown; a PerimeterX collector
+  runs on the page but did not interfere. Consent: a Sourcepoint "Legal Terms and Privacy"
+  dialog (US-style, in an iframe) with a single "Continue" button appeared on every fresh page;
+  the choice made was "Continue" (mouse: click; keyboard: Tab x7 into the iframe to the Continue
+  button, Enter), and the dialog closed both ways even though its choice POST was aborted. The
+  site served a US-geolocated variant of the International front (nav links like /us-news,
+  edition banner "You are viewing the International homepage / View the US homepage").
+  Files read: served HTML (source/international.html, source/international_scrolled.html after
+  scrolling to load islands) and the inline veggie-burger menu script
+  (source/inline_veggie_burger.js: Enter/Space keydown on the label toggles the menu, Escape
+  closes it and returns focus to the burger, opening moves focus to the first menu link).
+  Scripts: scripts/theguardian-com/audit.py (final run output in audit_output.txt);
+  exploratory probes in scripts/theguardian-com/exploration/. Keyboard attempts used only
+  page.keyboard; page.evaluate was used only to read state. Container "Hide" buttons
+  (data-link-name=Hide) exist in the DOM but are display:none at this viewport (class "hidden"),
+  so they are not operable by mouse either and are not tasks.
+tasks:
+  - id: site-search
+    task: Search the site for a word using the header search box (in the expanded menu).
+    page: /international
+    controls: >
+      label#header-veggie-burger (role=button, tabindex=0, for=header-nav-input-checkbox) opens the
+      expanded menu; inside it form[action="https://www.google.co.uk/search"][method=get] with
+      input#gu-search-desktop[name=q][required] (tabindex -1 until menu opens, then 0),
+      button[type=submit][aria-label="Search with Google"], hidden input as_sitesearch=www.theguardian.com.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: clicked burger, menu opened, clicked the search input, typed "climate". A click at
+      the centre of the arrow submit button did NOT submit: on mousedown the input blurs and the
+      button shifts from x=1042 to x=1010, so mouseup/click land on an LI. A second click on the
+      moved (now focused) arrow submitted: aborted out-of-scope navigation
+      https://www.google.co.uk/search?q=climate&as_sitesearch=www.theguardian.com.
+      KEYBOARD: after consent, Tab x20 to LABEL#header-veggie-burger, Enter -> menu open, focus on
+      first menu link "US news"; Tab x61 through the menu links to INPUT#gu-search-desktop; typed
+      "climate", Enter -> identical aborted navigation
+      https://www.google.co.uk/search?q=climate&as_sitesearch=www.theguardian.com.
+      Submitted parameters identical for mouse and keyboard (q=climate, as_sitesearch=www.theguardian.com).
+    judgement: "Search results live on google.co.uk (out of scope); the outcome judged is the submitted GET with identical parameters. The 61 Tabs needed to reach the input is a usability cost, not a block."
+    notes: >
+      The search box is only in the expanded (burger) menu at this viewport. The mouse-only glitch
+      with the arrow button (first click lost to a layout shift) is a pointer issue, not a keyboard one.
+  - id: main-menu-open-close
+    task: Open the expanded main menu ("Show more" burger) and close it again.
+    page: /international
+    controls: >
+      label#header-veggie-burger[role=button][tabindex=0][aria-label="Toggle main menu"] for the
+      visually hidden checkbox input#header-nav-input-checkbox[tabindex=-1]; menu root
+      #header-expanded-menu-root; inline script adds keydown Enter/Space toggling and document Escape closing.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click burger -> checkbox checked, menu links (e.g. Crosswords) visible; second click
+      -> closed. KEYBOARD: Tab x20 to the burger label; Enter -> opened, focus moved to "US news";
+      Escape -> closed, focus returned to the burger; Space -> opened again; Shift+Tab x1 back to
+      the burger, Enter -> closed.
+    judgement: ""
+    notes: >
+      The ad iframe at the top of the page took two Tab stops on some loads (focus path count varied 20-22).
+  - id: main-menu-follow-link
+    task: Follow a link from the expanded main menu (Crosswords).
+    page: /international
+    controls: >
+      a.selectableMenuItem[href="/crosswords"] inside #header-expanded-menu-root (tabindex -1 while
+      closed, 0 when open).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: open burger, click "Crosswords" -> https://www.theguardian.com/crosswords
+      ("Crosswords | Online and free | The Guardian"). KEYBOARD: Tab x20 to burger, Enter, Tab x57
+      to A "Crosswords", Enter -> https://www.theguardian.com/crosswords.
+    judgement: ""
+    notes: >
+      Menu links are removed from the tab order (tabindex -1) while the menu is closed, which is correct.
+  - id: pillar-nav-link
+    task: Follow a primary pillar navigation link (Opinion).
+    page: /international
+    controls: >
+      a[href="/commentisfree"][data-link-name="header : titlepiece : nav : primary : Opinion"] in the header pillar nav.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click "Opinion" -> https://www.theguardian.com/us/commentisfree (edition redirect).
+      KEYBOARD: Tab x16 to A "Opinion", Enter -> https://www.theguardian.com/us/commentisfree.
+    judgement: ""
+    notes: >
+      Server redirected /commentisfree to the US edition section (geolocation); same for both input methods.
+  - id: subnav-link
+    task: Follow a sub-navigation link under the pillars (World).
+    page: /international
+    controls: >
+      a[href="https://www.theguardian.com/world"][data-link-name="header : custom subnav : World"][data-src-focus-disabled=true].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click "World" -> https://www.theguardian.com/world ("Latest news from around the world").
+      KEYBOARD: Tab x21 (via burger) to A "World", Enter -> https://www.theguardian.com/world.
+    judgement: ""
+    notes: >
+      data-src-focus-disabled="true" suggests the focus ring may be suppressed for these links
+      (visual only, not verified as a block).
+  - id: edition-dropdown
+    task: Open the Edition dropdown and choose an edition (UK edition).
+    page: /international
+    controls: >
+      button[aria-expanded][data-testid=dropdown-button][data-link-name="header : titlepiece : edition-picker: toggle"]
+      "Edition"; list of links a[href="/preference/edition/us|uk|au|eur|int"].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click "Edition" -> aria-expanded=true, UK edition link visible; click "UK edition" ->
+      https://www.theguardian.com/uk?INTCMP=CE_UK. KEYBOARD: Tab x13 to BUTTON "Edition"; Enter ->
+      expanded=true; Escape -> expanded=false, focus stays on button; Space -> expanded=true; Tab x2
+      (US edition, UK edition); Enter -> https://www.theguardian.com/uk?INTCMP=CE_UK.
+    judgement: ""
+    notes: >
+      Choosing an edition sets a preference via an in-scope GET (/preference/edition/uk) and redirects to /uk.
+  - id: highlights-carousel-forward
+    task: Move the highlights strip at the top of the page forwards to reveal more stories.
+    page: /international
+    controls: >
+      Horizontal scroll ul of 6 highlight story links; button[aria-label="Move highlight stories forwards"]
+      [data-link-name="highlights container right chevron"] placed in the DOM after the list; a
+      "Move highlight stories backwards" button is inserted once the strip has scrolled.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "other route: Tab through the highlight story links (the strip scrolls to follow focus) or ArrowRight while a highlight link has focus"
+    evidence: >
+      MOUSE: click forwards -> ul.scrollLeft 0 -> 320, backwards button appears.
+      KEYBOARD (same control): Tab one stop at a time: links 1-3 keep scrollLeft 0, link 4 ->
+      scrollLeft 640, link 6 -> scrollLeft 960 (=max) and the forwards button is removed from the
+      DOM; the next Tab stops are BUTTON "Move highlight stories backwards" then BUTTON "Edition".
+      The forwards button was never reached by Tab (it disappears before focus gets to it), nor by
+      Shift+Tab back. KEYBOARD (other route): Tab x6 to the first highlight link, ArrowRight ->
+      scrollLeft 320, 640, 960 (same steps as the button), focus stays on the link. Tabbing through
+      the links also brings every later story into view.
+    judgement: "The forwards button itself is effectively unreachable by keyboard (it sits after the links in DOM order and is removed once focus has scrolled the strip to the end). Judged passable because the outcome — revealing and reaching the later highlight stories — is achieved by keyboard via focus-following scroll and ArrowRight. A stricter reading (the control itself) would call the button unreachable."
+    notes: >
+      The backwards button is keyboard reachable once present.
+  - id: slideshow-next
+    task: Advance a media slideshow card to the next slide.
+    page: /international
+    controls: >
+      div[role=region][aria-roledescription=carousel][aria-label=Slideshow] with li[role=group]
+      [aria-roledescription=slide] items; footer group [aria-label="Slide controls"] with
+      button[aria-label="Previous slide"] (disabled at start) and button[aria-label="Next slide"].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click "Next slide" -> scrollLeft 0 -> 620, visible slide 0 -> 1, aria-hidden moves to
+      slide 1, Previous enabled. KEYBOARD: Tab x80 to BUTTON "Next slide"; Enter -> slide 1
+      (scrollLeft 620); Space -> slide 2 (scrollLeft 1240); focus stays on the button.
+    judgement: ""
+    notes: >
+      A second slideshow of the same kind appears further down the page (not separately tested).
+  - id: close-edition-banner
+    task: Dismiss the "You are viewing the International homepage" edition banner.
+    page: /international
+    controls: >
+      button[aria-label="Close banner"][data-link-name="edition-switcher-banner close-banner"] (18x18 icon button).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click close -> banner removed. KEYBOARD: Tab x36 (after "View the US homepage") to
+      BUTTON "Close banner", Enter -> banner removed; focus falls to BODY.
+    judgement: ""
+    notes: >
+      After dismissal focus is lost to the document body (focus management weakness, not a block).

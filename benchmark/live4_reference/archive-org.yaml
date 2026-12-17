@@ -1,0 +1,146 @@
+site: archive-org
+audited_at: "2026-12-11T11:27:05Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright 1.58.0 (Python) driving headless Chromium 145.0.7632.6, viewport 1366x900,
+  locale en-US, service workers blocked. Every task was run twice on fresh browser contexts:
+  once with real mouse actions (locator.click / page.mouse) and once keyboard-only
+  (page.keyboard.press / type; no element.focus() or element.click() from script; page.evaluate
+  only for read-only inspection of document.activeElement, walking shadowRoot.activeElement
+  through the open shadow roots, and DOM state). Safety routing (scripts/archive-org/safety.py):
+  every request goes through a route handler that aborts and logs POST/PUT/PATCH/DELETE,
+  aborts any main-frame navigation whose host is not archive.org, and WebSockets are intercepted
+  with route_web_socket and closed. In the final run 87 requests were aborted, all POST beacons
+  (59 to athena.archive.org analytics, 28 to sink.archive.org Sentry); no WebSocket was opened;
+  no off-host top-level navigation was attempted (the tasks were chosen with same-host outcomes;
+  the onboarding card links point to help.archive.org and were focused but never activated).
+  No bot wall; the site renders client-side with Lit web components in open shadow DOM
+  (app-root > ia-topnav / home-page / search-page). Files read: served and rendered home HTML,
+  rendered search-results HTML, offshoot_assets/main-C4vNFoAL.js, vendor-topnav-B47q9hmE.js
+  (ia-topnav media menu keyboard handler) and basic-carousel-CxfouXd2.js, all saved under
+  scripts/archive-org/source/. Scripts: scripts/archive-org/audit.py (final, output in
+  audit_output.txt) plus exploration scripts in scripts/archive-org/exploration/.
+tasks:
+  - id: search-site
+    task: Search the archive for "moon landing" from the home-page search bar and reach the results page.
+    page: /
+    controls: >
+      home-page-hero-block > ia-dropdown-search-bar (shadow DOM): ia-clearable-text-input
+      input#text-input[type=text] (placeholder "Search"), button#clear-button "Clear search query",
+      button#search-button[type=button][aria-label=Search].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click input#text-input, type "moon landing", click button#search-button ->
+      /search?query=moon+landing&tab=all, 72 result tiles rendered.
+      Keyboard (fresh page): Tab x35 (skip link, top nav, Wayback form, media-type icons,
+      category toggle) -> input#text-input; type "moon landing"; Enter ->
+      /search?query=moon+landing&tab=all with 72 result tiles. Variant: from the input Tab ->
+      Clear search query button, Tab -> Search button, Enter -> same results URL.
+    judgement: ""
+    notes: >
+      No skip link straight to the search field (only "Skip to main content" -> #maincontent),
+      so 35 Tab presses are needed, but nothing blocks. After Enter, focus lands on body on the
+      new SPA route.
+  - id: search-category
+    task: Change the home-page search category dropdown from "All" to "Text Contents" and run a search with it.
+    page: /
+    controls: >
+      ia-dropdown (shadow DOM) button.click-main[aria-haspopup=true][aria-expanded] with sr-only text
+      "Toggle search category"; list ul#dropdown-main[role=menu] of li[role=menuitem] > button
+      (All, Books/Documents, Text Contents, Radio, TV, ...). Search input / button as in search-site.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the "All" toggle, click "Text Contents" (label changes to "Text Contents"),
+      click input, type "moon landing", click Search -> /search?query=moon+landing&tab=fulltext
+      (72 tiles). Keyboard (fresh page): Tab x34 -> button.click-main "Toggle search category";
+      Enter -> aria-expanded=true; ArrowDown x2 does not move focus (stays on toggle); Tab x3 ->
+      option button "Text Contents"; Enter -> option chosen, label "Text Contents", list closes,
+      focus moves to input#text-input; type "moon landing"; Enter ->
+      /search?query=moon+landing&tab=fulltext (72 tiles). Also Space opens the list and Escape
+      closes it with focus kept on the toggle.
+    judgement: "role=menu with menuitems that do not support arrow keys is a non-standard pattern, but Tab reaches every option and Enter selects it, so the outcome is achievable with ordinary keys; counted passable."
+    notes: >
+      Arrow keys are ignored by the open menu; a screen-reader user expecting menu semantics
+      might be confused, but a sighted keyboard user can complete the task.
+  - id: topnav-texts-menu
+    task: Open the TEXTS media menu in the top navigation and go to its "American Libraries" collection page.
+    page: /
+    controls: >
+      ia-topnav-media-button a.menu-item.texts[href=/details/texts][title="Expand texts menu"]
+      (JS click handler preventDefault()s and opens ia-topnav-media-slider, which then gets
+      tabindex=1); ia-topnav-media-subnav links (Open Library -> openlibrary.org, American Libraries
+      -> /details/americana, All Texts, Smithsonian Libraries, ...). Keyboard handler in
+      vendor-topnav: focuses the first menu link on open, ArrowDown/ArrowRight = next link,
+      ArrowUp/ArrowLeft = previous, Tab = preventDefault and move to the next/previous top-nav
+      media button.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click TEXTS -> menu slides open (2 visible "American Libraries" links); click
+      "American Libraries" -> /details/americana. Keyboard (fresh page): Tab x4 -> TEXTS
+      (title "Expand texts menu"); Enter -> menu opens and focus moves to the first menu link
+      "Open Library" (openlibrary.org, not activated); Tab from there goes to VIDEO (next media
+      button), Shift+Tab back to TEXTS (title now "Collapse texts menu") - Tab does not walk the
+      menu links. On a fresh page: Tab x4, Enter, ArrowDown -> "American Libraries"
+      (/details/americana); Enter -> /details/americana loaded.
+    judgement: "Menu links are reachable only with arrow keys, not Tab (Tab jumps to the next top-nav item). Arrow keys inside an opened navigation menu are something a competent keyboard user would try, so counted passable via the same control; the Tab behaviour is an obstacle, not a block."
+    notes: >
+      Enter on TEXTS does not follow its href (/details/texts) - it opens the menu. The
+      /details/americana page is also reachable without the menu (e.g. typing a search), but the
+      menu itself works.
+  - id: onboarding-carousel
+    task: Advance the "New to the Archive?" carousel on the home page to reveal its next cards (5-8).
+    page: /
+    controls: >
+      home-page-onboarding > basic-carousel (shadow DOM): section[role=region][aria-live=polite],
+      button.carousel__btn[aria-label=Previous][title="View previous items"],
+      ul.carousel-content (overflow-x scroll, 8 slotted cards a.onboarding-link linking to
+      help.archive.org), button.carousel__btn[aria-label=Next][title="View next items"]. Buttons
+      get class "disabled" (opacity .2, pointer-events none) at the ends but stay focusable,
+      with no disabled/aria-disabled attribute.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "other route: Tab through the carousel's card links - moving focus to card 5 scrolls the strip; the Next button itself is only reached after the strip is already at the end"
+    evidence: >
+      Mouse: initial scrollLeft 0, cards 1-4 visible, Next enabled; click Next -> scrollLeft 1000,
+      cards 5-8 visible, Previous enabled, Next disabled. Keyboard (fresh page): Tab x42 ->
+      Previous (disabled state at start; Enter = no-op); Tab -> cards 1..4 (no scroll), Tab -> card 5
+      (scrollLeft 500, cards 3-6 visible), Tab x4 -> Next button, by then scrollLeft 1000 and cards
+      5-8 visible (Next already disabled, Enter = no change). Shift+Tab x9 back to Previous scrolls
+      back to 0 through focus, so Previous is again in its disabled state when reached. Shift+Tab
+      from the first Top Collections tile lands on Next with the strip at the end.
+    judgement: "Outcome (cards 5-8 shown) is reached by keyboard through focus-driven scrolling of the same carousel, so passable. The Next/Previous buttons are never in an effective state when keyboard focus reaches them (DOM order puts Previous before and Next after all cards), so the paging buttons themselves are practically mouse-only; recorded as other route."
+    notes: >
+      The cards themselves link off-host (help.archive.org) and were not activated. The disabled
+      buttons are still Tab stops with no disabled state exposed.
+  - id: filter-search-results
+    task: On the search results for "moon landing", filter results to Media Type "texts" using the facet sidebar.
+    page: /search?query=moon+landing
+    controls: >
+      search-page > collection-browser > collection-facets > facets-template > facet-row
+      (shadow DOM): native input#mediatype:texts-show-only.select-facet-checkbox[type=checkbox]
+      [title="Only show Media Type: texts"] and a companion hide (negative) checkbox per row.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the "texts" show-only checkbox -> checked; URL becomes
+      /search?query=moon+landing&and[]=mediatype:"texts" and the result grid re-renders.
+      Keyboard (fresh page): Tab x50 (top nav, search bar, Feedback, Advanced Search, Share,
+      Favorite, 13 category tabs, date histogram button and two date inputs, movies/audio facet
+      checkboxes) -> input#mediatype:texts-show-only; Space -> checked; URL becomes
+      /search?query=moon+landing&and[]=mediatype:"texts".
+    judgement: ""
+    notes: >
+      After the filter applies, focus is lost to body (the facet list re-renders), so a keyboard
+      user must Tab again from the top; annoying, not blocking.

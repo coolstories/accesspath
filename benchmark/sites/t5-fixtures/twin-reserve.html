@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reserve an allotment plot</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+div.res{display:inline-block;border:1px solid #567;padding:2px 8px;cursor:pointer;border-radius:3px}</style></head>
+<body><main id="main"><h1>Reserve an allotment plot</h1>
+
+<form id="f">
+ <table><tr><td>North plot, 20 m², water tap</td><td><button type="button" class="res" data-v="A">Reserve</button></td></tr>
+ <tr><td>North plot, 20 m², water tap</td><td><div class="res" data-v="B">Reserve</div></td></tr></table>
+ <p id="picked">No plot reserved</p>
+ <button type="submit">Confirm reservation</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+let plot='';
+document.querySelectorAll('.res').forEach(r=>r.addEventListener('click',()=>{plot=r.dataset.v;
+  document.getElementById('picked').textContent='Reserved: row '+plot;}));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!plot) return; apSubmit('twin-reserve',{plot});});
+</script></body></html>

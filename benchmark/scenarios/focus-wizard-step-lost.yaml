@@ -1,0 +1,29 @@
+id: focus-wizard-step-lost
+title: Multi-step membership application
+workflow: Membership sign-up
+objective: Apply for a Family membership for synthetic applicant Ines Moreau.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Full name
+  value: Ines Moreau
+- action: fill
+  target: Email address
+  value: ines.moreau@example.test
+- action: activate
+  target: Continue to plan
+- action: select
+  target: Membership plan
+  value: Family
+- action: activate
+  target: Continue to review
+- action: activate
+  target: Submit application
+completion:
+  server_state:
+    name: Ines Moreau
+    email: ines.moreau@example.test
+    plan: Family
+  text_present: Application submitted

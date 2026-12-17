@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Queue</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Join the queue (synthetic)</h1>
+<!-- Typing in the field starts a busy loop in a requestAnimationFrame callback, so the page never paints again. -->
+<label for="q">Your name</label><input id="q">
+<p><button type="button" id="join">Join</button></p></main>
+<script>
+document.getElementById('q').addEventListener('input', () => { requestAnimationFrame(() => { const t = Date.now(); while (Date.now() - t < 1e9) {} }); });
+</script></body></html>

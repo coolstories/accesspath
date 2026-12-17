@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mark the spot</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>#yard{position:absolute;left:100px;top:140px;border:2px solid #000;cursor:crosshair}#ship{position:absolute;left:100px;top:470px}</style></head>
+<body><main id="main"><h1>Where should we leave the parcel?</h1>
+<canvas id="yard" width="520" height="300" aria-label="Yard plan"></canvas>
+<p id="ship"><span id="spot">No spot.</span> <button type="button" id="go">Save spot</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const yd=document.getElementById('yard'); let spot='';
+yd.addEventListener('click',(e)=>{ const r=yd.getBoundingClientRect(); spot=Math.round((e.clientX-r.left)*yd.width/r.width)+','+Math.round((e.clientY-r.top)*yd.height/r.height);
+  document.getElementById('spot').textContent='Spot '+spot; });
+document.getElementById('go').addEventListener('click',()=>{ if(spot) apSubmit('grid-exact',{spot}); });
+</script></body></html>

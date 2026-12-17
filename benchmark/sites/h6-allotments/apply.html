@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for a plot | Furrowbank Allotment Society</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f0e6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #2f4a1d; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #e9f1df; }
+main { border: 1px solid #c8bfa4; border-radius: 6px; }
+h1 { color: #2f4a1d; font-weight: 600; }
+button, .btn { background: #4d6b2c; border-color: #4d6b2c; border-radius: 16px; }
+.sites-menu { position: relative; display: inline-block; color: #e9f1df; cursor: default; margin-left: 6px; }
+.sites-menu .sites-list { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #6b7f4a; padding: 6px 0; min-width: 210px; z-index: 40; }
+.sites-menu:hover .sites-list { display: block; }
+.site-header .sites-list a { display: block; color: #2f4a1d; padding: 6px 12px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.cards a { display: block; border: 1px solid #b6c29a; border-radius: 6px; padding: 12px; text-decoration: none; color: #2f4a1d; background: #fbfaf4; }
+.cards a span { display: block; color: #5b5f4b; font-size: 13px; }
+
+
+.tree, .tree ul { list-style: none; margin: 0; padding-left: 18px; } .tree { padding-left: 0; border: 1px solid #c8bfa4; padding: 6px; max-width: 360px; }
+.tree .row { display: block; padding: 3px 6px; cursor: pointer; }
+.tree [aria-expanded] > .row::before { content: '\25B8  '; } .tree [aria-expanded=true] > .row::before { content: '\25BE  '; }
+.tree [aria-selected=true] > .row { background: #4d6b2c; color: #fff; }
+.tree [role=treeitem]:focus { outline: none; } .tree [role=treeitem]:focus > .row { outline: 3px solid #c4570c; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-allotments/home">Furrowbank Allotment Society</a><nav aria-label="Main"><a href="/sites/h6-allotments/apply">Apply for a plot</a> <a href="/sites/h6-allotments/members">Members' area</a> <a href="/sites/h6-allotments/shop-order">Society shop</a><span class="sites-menu">Our sites &#9662;<span class="sites-list"><a href="/sites/h6-allotments/site-map">Site maps and gate codes</a></span></span></nav></header>
+<main id="main">
+
+<h1>Apply for a plot</h1>
+<p class="lede">Tell us where you would like to grow. You can change your preference later.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="pname">Full name</label><input id="pname" type="text"></div>
+  <div class="field"><label for="pemail">Email</label><input id="pemail" type="email"></div>
+  <div class="field"><span class="label" id="tree-l">Preferred site, area and plot size</span>
+    <ul role="tree" id="ptree" class="tree" aria-labelledby="tree-l"><li role="treeitem" id="t-fr" tabindex="0" aria-expanded="false"><span class="row">Furrowbank Road site</span><ul role="group" hidden><li role="treeitem" id="t-fr-north" tabindex="-1" aria-expanded="false"><span class="row">North field</span><ul role="group" hidden><li role="treeitem" id="t-fr-north-half" tabindex="-1" aria-selected="false" data-value="Furrowbank Road site / North field / Half plot"><span class="row">Half plot (125 m²)</span></li><li role="treeitem" id="t-fr-north-full" tabindex="-1" aria-selected="false" data-value="Furrowbank Road site / North field / Full plot"><span class="row">Full plot (250 m²)</span></li></ul></li><li role="treeitem" id="t-fr-orchard" tabindex="-1" aria-expanded="false"><span class="row">Orchard end</span><ul role="group" hidden><li role="treeitem" id="t-fr-orchard-half" tabindex="-1" aria-selected="false" data-value="Furrowbank Road site / Orchard end / Half plot"><span class="row">Half plot (125 m²)</span></li><li role="treeitem" id="t-fr-orchard-full" tabindex="-1" aria-selected="false" data-value="Furrowbank Road site / Orchard end / Full plot"><span class="row">Full plot (250 m²)</span></li></ul></li></ul></li><li role="treeitem" id="t-hl" tabindex="-1" aria-expanded="false"><span class="row">Hollins Lane site</span><ul role="group" hidden><li role="treeitem" id="t-hl-brook" tabindex="-1" aria-expanded="false"><span class="row">Brook side</span><ul role="group" hidden><li role="treeitem" id="t-hl-brook-half" tabindex="-1" aria-selected="false" data-value="Hollins Lane site / Brook side / Half plot"><span class="row">Half plot (125 m²)</span></li><li role="treeitem" id="t-hl-brook-full" tabindex="-1" aria-selected="false" data-value="Hollins Lane site / Brook side / Full plot"><span class="row">Full plot (250 m²)</span></li></ul></li><li role="treeitem" id="t-hl-terrace" tabindex="-1" aria-expanded="false"><span class="row">Top terrace</span><ul role="group" hidden><li role="treeitem" id="t-hl-terrace-half" tabindex="-1" aria-selected="false" data-value="Hollins Lane site / Top terrace / Half plot"><span class="row">Half plot (125 m²)</span></li><li role="treeitem" id="t-hl-terrace-full" tabindex="-1" aria-selected="false" data-value="Hollins Lane site / Top terrace / Full plot"><span class="row">Full plot (250 m²)</span></li></ul></li></ul></li></ul>
+    <p class="hint" id="tree-out">Nothing selected yet.</p></div>
+  <button type="submit" id="psubmit">Join the waiting list</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-allotments/waitlist-check">Waiting list position</a> <a href="/sites/h6-allotments/members">Members' area</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+const tree = document.getElementById('ptree'); let pref = '';
+const items = () => [...tree.querySelectorAll('[role=treeitem]')].filter(li => !li.parentElement.closest('[role=group][hidden]'));
+const isParent = li => li.hasAttribute('aria-expanded');
+function focusItem(li) { tree.querySelectorAll('[role=treeitem]').forEach(x => { x.tabIndex = -1; }); li.tabIndex = 0; li.focus(); }
+function setExpanded(li, on) { li.setAttribute('aria-expanded', String(on)); li.querySelector(':scope > [role=group]').hidden = !on; }
+function select(li) {
+  tree.querySelectorAll('[aria-selected]').forEach(x => x.setAttribute('aria-selected', 'false'));
+  li.setAttribute('aria-selected', 'true'); pref = li.dataset.value;
+  document.getElementById('tree-out').textContent = 'Selected: ' + pref;
+}
+tree.addEventListener('keydown', e => {
+  const li = e.target.closest('[role=treeitem]'); if (!li) return;
+  const vis = items(), i = vis.indexOf(li); let handled = true;
+  switch (e.key) {
+    case 'ArrowDown': if (i < vis.length - 1) focusItem(vis[i + 1]); break;
+    case 'ArrowUp': if (i > 0) focusItem(vis[i - 1]); break;
+    case 'ArrowRight':
+      if (isParent(li)) { if (li.getAttribute('aria-expanded') === 'false') setExpanded(li, true); else focusItem(li.querySelector(':scope > [role=group] > [role=treeitem]')); }
+      break;
+    case 'ArrowLeft':
+      if (isParent(li) && li.getAttribute('aria-expanded') === 'true') setExpanded(li, false);
+      else { const p = li.parentElement.closest('[role=treeitem]'); if (p) focusItem(p); }
+      break;
+    case 'Home': focusItem(vis[0]); break;
+    case 'End': focusItem(vis[vis.length - 1]); break;
+    case 'Enter': case ' ':
+      if (isParent(li)) setExpanded(li, li.getAttribute('aria-expanded') === 'false'); else select(li);
+      break;
+    default: handled = false;
+  }
+  if (handled) { e.preventDefault(); e.stopPropagation(); }
+});
+tree.addEventListener('click', e => {
+  const row = e.target.closest('.row'); if (!row) return; const li = row.parentElement;
+  focusItem(li); if (isParent(li)) setExpanded(li, li.getAttribute('aria-expanded') === 'false'); else select(li);
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('pname') || !Bench.val('pemail')) return 'Enter your name and email.';
+  if (!pref) return 'Choose a site, area and plot size.';
+  return { name: Bench.val('pname'), email: Bench.val('pemail'), preference: pref };
+}, 'You are on the waiting list');
+
+</script>
+</body>
+</html>

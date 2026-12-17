@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AccessPath: starting up</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f6f7f9; color: #1b1f24;
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { background: #fff; border: 1px solid #d6dae0; border-radius: 14px; padding: 36px 32px; width: min(440px, 90vw);
+         text-align: center; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p { margin: 0 0 14px; color: #4a525c; }
+  .bar { height: 6px; border-radius: 3px; background: #e5e8ec; overflow: hidden; margin: 22px 0 10px; }
+  .bar > span { display: block; height: 100%; width: 0; background: #1f5fd6; transition: width 1s linear; }
+  #status { font-weight: 600; color: #1b1f24; }
+  a { color: #1f5fd6; font-weight: 600; }
+  a:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; border-radius: 3px; }
+  .hidden { display: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #111418; color: #e8eaed; } main { background: #1a1e24; border-color: #343a42; }
+    p { color: #b0b7c0; } #status { color: #e8eaed; } .bar { background: #2a3038; } a { color: #7aa7ff; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>AccessPath</h1>
+  <p>The demo server sleeps when nobody has used it for 15 minutes. Waking it up takes about a minute.</p>
+  <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  <p id="status" role="status" aria-live="polite">Waking the server up…</p>
+  <p id="fallback" class="hidden">It is taking longer than usual. <a id="direct" href="#">Open AccessPath directly</a></p>
+</main>
+<script>
+  // __APP_HOST__ is replaced with the app's host name when this static site is built (render.yaml).
+  const host = "__APP_HOST__";
+  const app = "https://" + host;
+  const started = Date.now();
+  const status = document.getElementById("status");
+  const bar = document.getElementById("bar");
+  document.getElementById("direct").href = app + "/";
+  let announced = 0;
+
+  async function up() {
+    try {
+      // Only the app itself answers this with JSON and permission for this page to read it; the host's own
+      // "starting" page does not, so it never counts as ready.
+      const r = await fetch(app + "/api/health", { cache: "no-store", mode: "cors" });
+      if (!r.ok) return false;
+      const body = await r.json();
+      return body && body.ok === true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function poll() {
+    const s = Math.round((Date.now() - started) / 1000);
+    bar.style.width = Math.min(95, (s / 75) * 100) + "%";
+    if (await up()) {
+      bar.style.width = "100%";
+      status.textContent = "Ready. Opening AccessPath…";
+      location.replace(app + "/");
+      return;
+    }
+    // Announce progress about every 20 seconds, not on every poll.
+    if (s - announced >= 20) {
+      announced = s;
+      status.textContent = "Still starting… " + s + " seconds so far.";
+    }
+    if (s > 180) document.getElementById("fallback").classList.remove("hidden");
+    setTimeout(poll, 3000);
+  }
+
+  if (host.startsWith("__")) {
+    status.textContent = "This page was not configured with the app's address.";
+  } else {
+    poll();
+  }
+</script>
+</body>
+</html>

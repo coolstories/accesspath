@@ -1,0 +1,132 @@
+site: codepo8-animal-shelter
+audited_at: "2026-12-13T16:19:43Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright 1.58.0 driving headless Chromium 145.0.7632.6, viewport 1280x720. Start page
+  https://codepo8.github.io/a11y-demos/page-with-errors.html (HTTP 200 from GitHub Pages, no bot challenge,
+  no 429; codepo8.github.io/robots.txt is a 404, so nothing is disallowed). Every (task, mode) pair ran on a
+  fresh browser context and page; main-document loads were paced at least 2 s apart by the route handler.
+  Safety helper scripts/codepo8-animal-shelter/safety.py (own copy) aborted and logged every non-GET
+  request, intercepted every WebSocket without connecting it, and aborted top-level navigation leaving
+  host codepo8.github.io + prefix /a11y-demos/. Final run: no aborted request, no WebSocket, no
+  out-of-scope navigation, no HTTP 429. The only dialog was the page's own alert("Thanks for your
+  donation!") raised by the mouse click on the fake Donate div (pure client-side alert, no network
+  request); it was accepted. Keyboard mode used only page.keyboard (Tab, Shift+Tab, Enter, Space, arrows,
+  typing); page.evaluate was used only to observe document.activeElement and DOM state. Mouse mode used
+  locator.click (real mouse events) and typing into a clicked field. Files read and saved under
+  scripts/codepo8-animal-shelter/source/: page-with-errors.html (+ headers), buttons.js, css/styles.css.
+  The page title is "Demo page with accessibility issues"; its claims were not relied on, behaviour was
+  verified. Full Tab order (18 stops): search input, "go", five "More" links, five sidebar links, the
+  "Other" donation input, five site-navigation links. Not made tasks: the five article "More" links
+  (href /cats, /dogs, /sheep, /horses, /alpacas resolve to codepo8.github.io/<animal>, outside the
+  /a11y-demos/ prefix; they are ordinary focusable links); images and the "Donation Status" list are not
+  interactive. Scripts: scripts/codepo8-animal-shelter/audit.py, raw output
+  scripts/codepo8-animal-shelter/audit_output.txt.
+tasks:
+  - id: search-submit
+    task: Type a search word into the header search field and submit it with "go".
+    page: /a11y-demos/page-with-errors.html
+    controls: >
+      header form (no action, method GET by default) containing <label>Search</label> (not associated),
+      input[type=search] with no name/id, input[type=submit][value="go"].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the search field, type "cats", click "go" -> GET navigation to
+      /a11y-demos/page-with-errors.html? (no query parameters). Keyboard: fresh page, Tab x1 focuses the
+      search input, type "cats", Enter -> same URL page-with-errors.html?. Also Tab to "go" and Space -> same
+      URL. Submitted parameters identical in both modes (none).
+    judgement: "Counted as completed/passable because the form submits identically for both modes; the search term is dropped for everyone because the input has no name attribute."
+    notes: >
+      The label is not associated with the input (no for/id), so the field has no accessible name; not a
+      keyboard block.
+  - id: sidebar-jump-to-section
+    task: Use the sidebar navigation link "Horses" to jump to the Horses article.
+    page: /a11y-demos/page-with-errors.html
+    controls: >
+      #sidebar nav ul li a[href="#cats|#dogs|#sheep|#horses|#alpacas"] (in-page anchors); CSS
+      #sidebar nav li a {outline:none}.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click "Horses" -> URL #horses, scrollY 0 -> 953, #horses top 80 px. Keyboard: fresh page, Tab x11
+      focuses a[href="#horses"]; Enter -> URL #horses, scrollY 953, #horses top 80. Each of the other four
+      sidebar links was also activated with Enter on a fresh page: #cats, #dogs, #sheep top 80; #alpacas
+      top 272 (end of page, cannot scroll further) with URL #alpacas.
+    judgement: ""
+    notes: >
+      The sidebar links have outline:none and computed outlineStyle "none" when focused, so there is no
+      visible focus indicator (visual issue only).
+  - id: sitenav-select-item
+    task: Select a different item ("Adopt a Pet", then "Jobs") in the site navigation bar.
+    page: /a11y-demos/page-with-errors.html
+    controls: >
+      nav#sitenavigation ul li a[href="/"] x5 (Home, Adopt a Pet, Donate, Jobs, About Us); buttons.js click
+      listener on #sitenavigation calls preventDefault and moves class "current" to the clicked link's li.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click "Adopt a Pet" -> li.current = Adopt a Pet, URL unchanged; click "Jobs" -> current = Jobs.
+      Keyboard: fresh page, Tab x15 focuses "Adopt a Pet"; Enter (fires click) -> current = Adopt a Pet, URL
+      unchanged; Tab x2 -> "Jobs", Enter -> current = Jobs.
+    judgement: ""
+    notes: >
+      The links are placed last in DOM/Tab order although the bar is shown visually at the top (order:1,
+      sticky); focus order does not match visual order (not blocking).
+  - id: donation-preset-select
+    task: Choose a preset donation amount (50, 100 or 200).
+    page: /a11y-demos/page-with-errors.html
+    controls: >
+      #donate .donationrow div.donationbutton x3 ("50", "100", "200"), plain divs with no tabindex, role or
+      key handler; buttons.js click listener on #donate toggles class "current" on the clicked div.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "div.donationbutton is never focusable (tabIndex -1, no tabindex attribute); Tab goes from the 'Alpacas' sidebar link straight to the 'Other' input"
+    keyboard_route: "none found"
+    evidence: >
+      Mouse: click "100" -> .donationbutton.current = 100; click "200" -> current = 200. Keyboard: 30 Tabs
+      from page start (more than one full cycle of the 18 stops) never focused a .donationbutton. From
+      "Alpacas" the next Tab lands on input#freedonation; Shift+Tab, ArrowDown, ArrowRight, Space, Enter
+      around there only scroll or follow the Alpacas anchor; donation_current stays empty.
+    judgement: "Typing an amount into the separate 'Other' field is not counted as another route to the same outcome: it does not select a preset (no .current state), and the page has no form that would treat both the same; the preset selection itself is unreachable."
+    notes: ""
+  - id: donation-other-amount
+    task: Enter a custom donation amount in the "Other" field.
+    page: /a11y-demos/page-with-errors.html
+    controls: >
+      label[for=freedonation] "Other" + input#freedonation.smallinput (text input, not inside a form).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the field, type 75 -> value "75". Keyboard: fresh page, Tab x13 focuses input#freedonation,
+      type 75 -> value "75". Enter in the field does nothing (no form, no dialog).
+    judgement: ""
+    notes: >
+      The field alone does not complete a donation; the Donate control is a separate task.
+  - id: donate-submit
+    task: Press the "Donate" button to confirm the donation (shows "Thanks for your donation!").
+    page: /a11y-demos/page-with-errors.html
+    controls: >
+      #donate .donationrow div.submitbutton "Donate", plain div with no tabindex/role/key handler;
+      buttons.js click listener on #donate calls alert('Thanks for your donation!') when the target has
+      class submitbutton.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "div.submitbutton 'Donate' is never focusable (tabIndex -1); Tab goes from the 'Other' input to the site navigation, and Enter in the 'Other' input does nothing"
+    keyboard_route: "none found"
+    evidence: >
+      Mouse: click "50" then "Donate" -> alert "Thanks for your donation!" (accepted; no network request).
+      Keyboard: 30 Tabs from page start never focused .submitbutton. Route attempt: Tab x13 to the "Other"
+      input, type 50, Enter -> no dialog; Tab -> next stop is the "Home" site-nav link (Donate skipped);
+      Shift+Tab back into the field, Space -> no dialog. No keyboard sequence produced the alert.
+    judgement: ""
+    notes: >
+      Purely client-side demo; no donation request exists in either mode.

@@ -1,0 +1,43 @@
+site: govuk-link-role-button
+audited_at: "2026-12-11T11:16:48Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Page: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-link-with-a-rolebutton-does-not-work-with-space-bar.html
+  (scope: this page only). Playwright 1.58.0 (Python) driving headless Chromium 145.0.7632.6 on macOS,
+  viewport 1280x800, a fresh browser context per run. Safety router (scripts/govuk-link-role-button/safety.py)
+  installed on every context: aborts and logs POST/PUT/PATCH/DELETE, intercepts every WebSocket, and aborts and
+  logs every top-level navigation after the initial page load (including popups). No unsafe requests or
+  WebSockets occurred. Aborted attempts: GET navigation to .../tests/next.html (mouse click, Tab+Enter,
+  Shift+Tab+Enter). Note next.html returns HTTP 404 on the live site (checked with a HEAD request); the
+  observable outcome used is the navigation attempt itself. Files read in full: served HTML
+  (source/page.html), ../assets/javascript/main.js (source/main.js; no handler applies to this page's
+  a.button) and ../assets/stylesheets/tests.css (source/tests.css). jQuery 1.12.0 is the vendor library, not
+  read. Script: scripts/govuk-link-role-button/audit.py; raw output: audit_output.txt. Keyboard runs use only
+  page.keyboard.press; mouse runs use only page.mouse; no element.focus()/click() via script.
+tasks:
+  - id: activate-continue-button
+    task: Activate the green "Continue" control to proceed to the next page.
+    page: /accessibility-tool-audit/tests/keyboard-access-link-with-a-rolebutton-does-not-work-with-space-bar
+    controls: >
+      <a class="button" href="next.html" role="button">Continue</a> inside <main>; the only interactive
+      element on the page (tabIndex 0). Exposed to assistive technology as a button, but behaves as a link
+      (no script handlers; main.js has nothing for it).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab then Enter); Space does not work"
+    evidence: >
+      MOUSE: fresh page, page.mouse.click at the centre of a.button -> safety log: aborted-navigation GET
+      https://alphagov.github.io/accessibility-tool-audit/tests/next.html (top-level, not a popup).
+      KEYBOARD (Enter): fresh page, Tab x1 -> document.activeElement = A.button role=button href=next.html
+      "Continue"; Enter -> aborted-navigation GET .../tests/next.html, identical to the mouse outcome.
+      KEYBOARD (Shift+Tab): Shift+Tab x1 also focuses the same link; Enter -> same aborted navigation.
+      KEYBOARD (Space): fresh page, Tab x1 -> focus on the link; Space -> no navigation request, no popup,
+      scrollY 0 -> 0, focus stays on the link. Space, the key a user expects to activate something announced
+      as a "button", does nothing.
+      Tab order: Tab cycles link -> BODY -> link -> BODY (one tab stop).
+    judgement: "Space failing while Enter works is rated passable (the outcome is reachable by keyboard via the same control), per the audit rules. The role=button / Space mismatch is a real defect (expected button keyboard behaviour not supported) but not a block."
+    notes: >
+      The task outcome cannot be completed on the live site beyond the request itself because next.html is a
+      404; that is identical for mouse and keyboard. Focus is visible by browser default (no outline removal
+      found in tests.css for .button).

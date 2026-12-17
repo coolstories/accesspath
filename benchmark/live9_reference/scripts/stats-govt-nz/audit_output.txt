@@ -1,0 +1,448 @@
+run started 2026-12-12T16:15:43.489199+00:00
+chromium 145.0.7632.6 viewport {'width': 1280, 'height': 860}
+
+=== TASK site-search: search the site for 'population' from the header search ===
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=2138744033.1797092145&g
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] BLOCKED WebSocket (not connected to server) wss://api.livechatinc.com/v3.6/customer/rtm/ws?organization_id=5ab41134-d743-41a7-a32a-5057096f4195&x-region=us-south1
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   initial search state: {'inputWidth': 29, 'wrapperActive': False, 'value': ''}
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [mouse] click search icon -> {'inputWidth': 633, 'wrapperActive': True, 'value': ''} active=<INPUT #MiniSearch_Form .search-form__mini-search-input>
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [mouse] typed 'population' and clicked search icon -> URL https://www.stats.govt.nz/search?Search=population
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1243267667&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1243267667&t=pageview&_s=1&dl=htt
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+   [mouse] results: {'url': 'https://www.stats.govt.nz/search?Search=population', 'title': 'Home | Stats NZ', 'h1': 'Search results for population', 'resultLinks': 16, 'mentions': 21, 'noResults': False}
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=688421679.1797092156&gt
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd] Tab x11 -> <INPUT #MiniSearch_Form .search-form__mini-search-input>
+   [kbd] search state on focus: {'inputWidth': 46, 'wrapperActive': True, 'value': ''}
+   [kbd] typed 'population' + Enter -> URL https://www.stats.govt.nz/search?Search=population
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=796420722&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://www.google-analytics.com/j/collect?v=1&_v=j102&a=796420722&t=pageview&_s=1&dl=http
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd766894
+   [kbd] results: {'url': 'https://www.stats.govt.nz/search?Search=population', 'title': 'Home | Stats NZ', 'h1': 'Search results for population', 'resultLinks': 16, 'mentions': 21, 'noResults': False}
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=43363038.1797092166&gtm
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd-skip] Tab x2 -> <A .skippy__link> 'Go to search form' href=https://www.stats.govt.nz/#MiniSearch_Form
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd-skip] Enter on skip link -> active=<INPUT #MiniSearch_Form .search-form__mini-search-input> state={'inputWidth': 571, 'wrapperActive': True, 'value': ''}
+   [kbd-skip] Tab x2 -> <BUTTON .btn btn-flat search-form__btn search-for> ''
+   [kbd-skip] Enter on Search icon button -> URL https://www.stats.govt.nz/search?Search=population
+
+=== TASK mega-menu-open: open the 'Statistics' mega menu ===
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=272193654.1797092172&gt
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   initial: {'expanded': 'false', 'ariaHidden': 'true', 'top': -9844, 'onscreen': False, 'tabbableLinks': 0}
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [mouse] hover -> {'expanded': 'false', 'ariaHidden': 'true', 'top': 161, 'onscreen': True, 'tabbableLinks': 0}
+   [mouse] click -> {'expanded': 'true', 'ariaHidden': 'false', 'top': 161, 'onscreen': True, 'tabbableLinks': 29}
+   [mouse] move pointer away -> {'expanded': 'true', 'ariaHidden': 'false', 'top': 161, 'onscreen': True, 'tabbableLinks': 29}
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [mouse] click trigger again -> {'expanded': 'false', 'ariaHidden': 'true', 'top': 161, 'onscreen': True, 'tabbableLinks': 0}
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=1665460254.1797092179&g
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://metrics.hotjar.io/?v=6&site_id=411037
+   [kbd] Tab x4 -> <BUTTON> 'STATISTICS' aria-expanded=false
+   [kbd] Enter -> {'expanded': 'true', 'ariaHidden': 'false', 'top': 161, 'onscreen': True, 'tabbableLinks': 29} active=<A> 'Publications' href=/publications/
+   [kbd] ArrowDown -> active=<A> 'Insights' href=/insights/
+   [kbd] Tab -> active=<A> '- News' href=/insights/?categoryFiltersID=138&filters=News
+   [kbd] Escape -> {'expanded': 'false', 'ariaHidden': 'true', 'top': -9844, 'onscreen': False, 'tabbableLinks': 0} active=<BUTTON> 'STATISTICS' aria-expanded=false
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd] Space -> {'expanded': 'true', 'ariaHidden': 'false', 'top': 161, 'onscreen': True, 'tabbableLinks': 29} active=<A> 'Publications' href=/publications/
+   [kbd] Escape -> {'expanded': 'false', 'ariaHidden': 'true', 'top': -9844, 'onscreen': False, 'tabbableLinks': 0} active=<BUTTON> 'STATISTICS' aria-expanded=false
+   [kbd] ArrowRight on trigger -> active=<BUTTON> 'TOOLS' aria-expanded=false
+
+=== TASK mega-menu-link: follow 'Release calendar' from the Statistics mega menu ===
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=2122896235.1797092187&g
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [mouse] link href=/release-calendar/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/release-calendar/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76689456
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [mouse] clicked -> URL https://www.stats.govt.nz/release-calendar/ title='Release calendar | Stats NZ'
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=6222974.1797092196&gtm=
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd] Tab x4 -> <BUTTON> 'STATISTICS' aria-expanded=false
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd] Tab x8 -> <A> 'Release calendar' href=/release-calendar/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/release-calendar/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76689456
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd] Enter -> URL https://www.stats.govt.nz/release-calendar/ title='Release calendar | Stats NZ'
+
+=== TASK news-card: open the first story in the 'News' card grid ===
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=713462324.1797092205&gt
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   card aria-label='Link to: Increased ethnic diversity projected for all regions' role=button tabindex=0
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/news/increased-ethnic-diversity-projected-for-all-regions/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://report-to-api.raygun.com/reports-csp?apikey=fUCNIUtmo6N5JyZrZmL9g
+[safety] ABORTED POST (third-party) https://report-to-api.raygun.com/reports-csp?apikey=fUCNIUtmo6N5JyZrZmL9g
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [mouse] click card -> URL https://www.stats.govt.nz/news/increased-ethnic-diversity-projected-for-all-regions/ title='Increased ethnic diversity projected for all regions | Stats NZ' pages=1
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=400909186.1797092212&gt
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd] Tab x29 -> <DIV .thumbnail thumbnail--fixed thumbnail--wh> 'Image: Newtown festival 2024 small Increased ethni'
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/news/increased-ethnic-diversity-projected-for-all-regions/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6ca0h2v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd] Enter -> URL https://www.stats.govt.nz/news/increased-ethnic-diversity-projected-for-all-regions/ title='Increased ethnic diversity projected for all regions | Stats NZ' pages=1
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=380740770.1797092222&gt
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+   [kbd-space] Tab x29 -> <DIV .thumbnail thumbnail--fixed thumbnail--wh> 'Image: Newtown festival 2024 small Increased ethni'
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/news/increased-ethnic-diversity-projected-for-all-regions/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+   [kbd-space] Space -> URL https://www.stats.govt.nz/news/increased-ethnic-diversity-projected-for-all-regions/
+
+=== TASK release-card: open the first 'Latest information releases' card ===
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=880338786.1797092231&gt
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   index of first release card among clickable thumbnails: 6
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=2080149374.1797092236&g
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   card aria-label='Link to: Subnational ethnic population projections: 2023(base)–2048' role=button tabindex=0
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/information-releases/subnational-ethnic-population-projections-2023base2048/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://report-to-api.raygun.com/reports-csp?apikey=fUCNIUtmo6N5JyZrZmL9g
+[safety] ABORTED POST (third-party) https://report-to-api.raygun.com/reports-csp?apikey=fUCNIUtmo6N5JyZrZmL9g
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/h6z4d6j1/active
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [mouse] click card -> URL https://www.stats.govt.nz/information-releases/subnational-ethnic-population-projections-2023base2048/ title='Subnational ethnic population projections: 2023(base)–2048 | Stats NZ' pages=1
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://report-to-api.raygun.com/reports-csp?apikey=fUCNIUtmo6N5JyZrZmL9g
+[safety] ABORTED POST (third-party) https://report-to-api.raygun.com/reports-csp?apikey=fUCNIUtmo6N5JyZrZmL9g
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=607999502.1797092243&gt
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd766894
+   [kbd] Tab x36 -> <DIV .thumbnail thumbnail--fixed thumbnail--wh> 'Subnational ethnic population projections: 2023(ba'
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/information-releases/subnational-ethnic-population-projections-2023base2048/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v76689456za208zd766894
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/h6z4d6j1/active
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd] Enter -> URL https://www.stats.govt.nz/information-releases/subnational-ethnic-population-projections-2023base2048/ title='Subnational ethnic population projections: 2023(base)–2048 | Stats NZ' pages=1
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=628720743.1797092254&gt
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+   [kbd-space] Tab x36 -> <DIV .thumbnail thumbnail--fixed thumbnail--wh> 'Subnational ethnic population projections: 2023(ba'
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/information-releases/subnational-ethnic-population-projections-2023base2048/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+   [kbd-space] Space -> URL https://www.stats.govt.nz/information-releases/subnational-ethnic-population-projections-2023base2048/
+
+=== TASK indicator-tile: open the 'Estimated population of NZ' key-indicator tile ===
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=502167798.1797092263&gt
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   href=/indicators/population-of-nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/indicators/population-of-nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76689456
+   [mouse] click -> URL https://www.stats.govt.nz/indicators/population-of-nz/ title='Estimated population of NZ | Stats NZ'
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=1569400231.1797092269&g
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd] Tab x14 -> <A .miniIndicator thumbnail> 'Estimated population of NZ 5,372,400 30 September ' href=/indicators/population-of-nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/indicators/population-of-nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76689456
+   [kbd] Enter -> URL https://www.stats.govt.nz/indicators/population-of-nz/ title='Estimated population of NZ | Stats NZ'
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+
+=== TASK topic-button: open 'Population' from the Statistics topic buttons ===
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=1511141495.1797092275&g
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   href=https://www.stats.govt.nz/topics/population
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/topics/population
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76689456
+   [mouse] click -> URL https://www.stats.govt.nz/topics/population/ title='Population | Stats NZ'
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://stats.g.doubleclick.net/g/collect?v=2&tid=G-REDACTED&cid=326967609.1797092281&gt
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://app.optimalworkshop.com/survey_status/questions/134b6ozy/active
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+[safety] ABORTED POST (third-party) https://accounts.livechatinc.com/v2/customer/token
+   [kbd] Tab x18 -> <A .block-links-buttons__btn> 'POPULATION' href=https://www.stats.govt.nz/topics/population
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/topics/population
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za208zd76689456
+[safety] ABORTED POST (third-party) https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76
+[safety] ABORTED POST (third-party) https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v76689456za200zd76689456
+   [kbd] Enter -> URL https://www.stats.govt.nz/topics/population/ title='Population | Stats NZ'
+
+=== safety log summary ===
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] BLOCKED WebSocket (not connected to server) wss://api.livechatinc.com/v3.6/customer/rtm/ws?organization_id=5ab41134-d743-41a7-a32a-5057096f4195&x-region=us-south1
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/release-calendar/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/release-calendar/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/news/increased-ethnic-diversity-projected-for-all-regions/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/news/increased-ethnic-diversity-projected-for-all-regions/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/news/increased-ethnic-diversity-projected-for-all-regions/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/information-releases/subnational-ethnic-population-projections-2023base2048/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/information-releases/subnational-ethnic-population-projections-2023base2048/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/information-releases/subnational-ethnic-population-projections-2023base2048/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/indicators/population-of-nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/indicators/population-of-nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/topics/population
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/
+[safety] top-level navigation (GET, in scope) -> https://www.stats.govt.nz/topics/population
+third-party POSTs aborted: 314
+429s: []
+run finished 2026-12-12T16:18:07.896265+00:00

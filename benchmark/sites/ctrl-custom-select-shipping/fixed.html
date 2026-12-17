@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout delivery (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Juniper Outfitters</span>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#sale">Sale</a><a href="#stores">Stores</a><a href="#cart">Cart</a></nav>
+</header>
+<main>
+  <h1>Checkout: delivery</h1>
+  <form id="dl" novalidate>
+    <div class="field"><label for="dname">Full name</label><input id="dname" type="text" autocomplete="off"></div>
+    <div class="field relative"><span class="label" id="ship-label">Shipping method</span>
+      <div id="ship" class="input-like" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-controls="ship-list" aria-labelledby="ship-label" style="cursor:pointer">Choose a method</div>
+      <ul id="ship-list" class="listbox" role="listbox" aria-labelledby="ship-label" hidden><li role="option" id="opt-0" aria-selected="false">Standard (5–7 days)</li><li role="option" id="opt-1" aria-selected="false">Express (2 days)</li><li role="option" id="opt-2" aria-selected="false">Overnight</li></ul></div>
+    <button type="submit">Continue</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const box = document.getElementById('ship');
+  const list = document.getElementById('ship-list');
+  const items = Array.from(list.querySelectorAll('li'));
+  let active = -1, chosen = '';
+  function show(on) { list.hidden = !on; box.setAttribute('aria-expanded', String(on)); if (!on) box.removeAttribute('aria-activedescendant'); }
+  function move(i) { active = i; items.forEach((li, j) => li.classList.toggle('active', j === i)); box.setAttribute('aria-activedescendant', items[i].id); }
+  function pick(li) { chosen = li.textContent; box.textContent = chosen; items.forEach((o) => o.setAttribute('aria-selected', String(o === li))); show(false); }
+  box.addEventListener('click', () => show(list.hidden));
+  items.forEach((li) => { li.addEventListener('mousedown', (e) => e.preventDefault()); li.addEventListener('click', () => pick(li)); });
+  box.addEventListener('keydown', (e) => {
+    const open = !list.hidden;
+    if (!open && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key) || (e.altKey && e.key === 'ArrowDown')) {
+      e.preventDefault(); show(true); move(Math.max(active, 0)); return;
+    }
+    if (!open) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(Math.min(active + 1, items.length - 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(Math.max(active - 1, 0)); }
+    else if (e.key === 'Home') { e.preventDefault(); move(0); }
+    else if (e.key === 'End') { e.preventDefault(); move(items.length - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(items[active]); }
+    else if (e.key === 'Escape') { e.preventDefault(); show(false); }
+  });
+  box.addEventListener('blur', () => show(false));
+  Bench.wire(document.getElementById('dl'), () => {
+    const f = { name: Bench.val('dname'), method: chosen };
+    if (!f.name || !f.method) return 'Enter your name and choose a shipping method.';
+    return f;
+  }, 'Delivery details saved');
+</script>
+</body>
+</html>

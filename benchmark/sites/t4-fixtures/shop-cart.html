@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Shopping cart</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>.menu{position:relative;display:inline-block;padding:4px 8px;cursor:default}.menu .panel{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid #888;padding:6px;white-space:nowrap}.menu:hover .panel{display:block}</style></head>
+<body><header><nav><a href="/sites/t4-fixtures/shop-home">Home</a> <a href="/sites/t4-fixtures/shop-search">Search</a> <a href="/sites/t4-fixtures/shop-categories">Categories</a> <span class="menu">Deals &#9662;<span class="panel"><a href="/sites/t4-fixtures/shop-offers">Special offers</a> <a href="/sites/t4-fixtures/shop-gifts">Gift cards</a></span></span></nav></header><main><h1>Shopping cart</h1><p>1 &times; Trail lamp</p><p><a href="/sites/t4-fixtures/shop-checkout">Go to checkout</a></p>
+<button type="button" id="ship">Shipping options</button>
+<div role="dialog" aria-modal="true" aria-labelledby="d1h" id="d1" hidden><h2 id="d1h">Shipping options</h2><p>Standard or express.</p>
+<button type="button" id="help">Help with shipping</button> <button type="button" id="c1">Close</button>
+<div role="dialog" aria-modal="true" aria-labelledby="d2h" id="d2" hidden><h2 id="d2h">Shipping help</h2><p><a href="/sites/t4-fixtures/shop-delivery">Delivery information</a></p><button type="button" id="c2">Close</button></div></div>
+<script>const $=i=>document.getElementById(i);
+$('ship').onclick=()=>{$('d1').hidden=false;$('help').focus();};$('c1').onclick=()=>{$('d1').hidden=true;$('ship').focus();};
+$('help').onclick=()=>{$('d2').hidden=false;$('d2').querySelector('a').focus();};$('c2').onclick=()=>{$('d2').hidden=true;$('help').focus();};
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('d2').hidden){$('d2').hidden=true;$('help').focus();}else if(!$('d1').hidden){$('d1').hidden=true;$('ship').focus();}});</script></main></body></html>

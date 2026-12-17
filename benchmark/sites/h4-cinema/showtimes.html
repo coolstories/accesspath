@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showtimes | The Lantern Picturehouse</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#141210;color:#f1e7d3}
+.lt-top{background:#0b0a09;border-bottom:1px solid #3a3226;padding:14px 30px;display:flex;align-items:center;gap:30px}
+.lt-brand{color:#f0b54a;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:17px}
+.lt-top nav{display:flex;gap:18px;align-items:center}
+.lt-top nav a,.lt-more{color:#e9dcc2;text-decoration:none;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.lt-top nav a:hover{color:#f0b54a}
+.lt-more{position:relative;cursor:default}
+.lt-more-menu{display:none;position:absolute;top:100%;left:0;background:#1f1b16;border:1px solid #3a3226;padding:8px 0;min-width:170px;z-index:40}
+.lt-more:hover .lt-more-menu{display:block}
+.lt-more-menu a{display:block;padding:6px 14px}
+main{background:#1d1a16;border-color:#3a3226;color:#f1e7d3}
+h1,h2{color:#f0b54a}
+.lede,.hint{color:#c9bca3}
+input[type=text],input[type=email],input[type=tel],select,textarea{background:#2a251e;color:#f1e7d3;border-color:#6d604b}
+button,.btn{background:#f0b54a;border-color:#f0b54a;color:#1a140b;font-weight:700;text-decoration:none}
+button.secondary{background:transparent;color:#f0b54a}
+fieldset{border-color:#4a4034}
+.status{background:#203222;border-color:#4b8a58;color:#e8f6ea}
+.error{color:#ff9d84}
+a{color:#f0b54a}
+.lt-foot{max-width:760px;margin:0 auto 30px;font-size:13px;color:#a8997f;display:flex;gap:16px}
+.section-links{list-style:none;padding:0}.section-links li{padding:10px 0;border-bottom:1px solid #3a3226}.section-links a{font-weight:700}
+
+.daybar{display:flex;align-items:center;gap:16px;margin-bottom:10px}.daybar h2{margin:0;min-width:220px;text-align:center}
+.arrow{font-size:30px;line-height:1;color:#f0b54a;cursor:pointer;padding:0 10px;user-select:none}
+.listing .fl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #3a3226}.fl strong{width:160px}
+.time{background:transparent;color:#f0b54a;border:1px solid #f0b54a;padding:4px 10px}.time.on{background:#f0b54a;color:#1a140b}
+</style>
+</head>
+<body>
+<header class="lt-top"><a class="lt-brand" href="/sites/h4-cinema/home">The Lantern</a>
+<nav aria-label="Main"><a href="/sites/h4-cinema/whats-on">What's on</a><a href="/sites/h4-cinema/showtimes">Showtimes</a><a href="/sites/h4-cinema/membership">Membership</a><a href="/sites/h4-cinema/visit">Visit us</a><a href="/sites/h4-cinema/events">Events</a>
+<span class="lt-more">More &#9662;<span class="lt-more-menu"><a href="/sites/h4-cinema/private-hire">Private hire</a><a href="/sites/h4-cinema/gifts">Gift vouchers</a></span></span></nav></header>
+<main id="main">
+
+<h1>Showtimes</h1>
+<form id="f" novalidate>
+  <div class="daybar" id="daybar"><span class="arrow" data-dir="-1" title="Previous day">&#8249;</span><h2 id="day-label"></h2><span class="arrow" data-dir="1" title="Next day">&#8250;</span></div>
+  <div id="listing" class="listing"></div>
+  <p id="show-out" aria-live="polite" class="hint">No showing chosen.</p>
+  <div class="field"><label for="sh-tickets">Tickets</label><select id="sh-tickets"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+  <div class="field"><label for="sh-email">Email</label><input id="sh-email" type="email"></div>
+  <button type="submit">Reserve tickets</button>
+</form>
+</main>
+<footer class="lt-foot"><a href="/sites/h4-cinema/manage">My booking</a><a href="/sites/h4-cinema/gifts">Gift vouchers</a><a href="/sites/h4-cinema/access">Access bookings</a><span>The Lantern Picturehouse is fictional; this is a synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const DAYS = [['Today', 'Fri 8 Jan'], ['Saturday', 'Sat 9 Jan'], ['Sunday', 'Sun 10 Jan'], ['Monday', 'Mon 11 Jan'], ['Tuesday', 'Tue 12 Jan']];
+const PROG = [
+  [['Tidewater', ['14:00', '19:30']], ['Paper Moons', ['17:15', '20:45']]],
+  [['Tidewater', ['13:30', '18:00']], ['The Glass Orchard', ['11:00']], ['Paper Moons', ['20:30']]],
+  [['The Glass Orchard', ['11:00', '15:45']], ['Tidewater', ['18:10']]],
+  [['Paper Moons', ['18:30']], ['Tidewater', ['20:15']]],
+  [['Tidewater', ['14:00']], ['The Glass Orchard', ['18:45']], ['Paper Moons', ['21:00']]]];
+let day = 0, pick = null;
+function render() {
+  document.getElementById('day-label').textContent = DAYS[day][0] + ' \u00b7 ' + DAYS[day][1];
+  const L = document.getElementById('listing'); L.innerHTML = ''; let k = 0;
+  PROG[day].forEach(([film, times]) => {
+    const row = document.createElement('div'); row.className = 'fl'; row.innerHTML = '<strong>' + film + '</strong>';
+    times.forEach((t) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'time'; b.id = 'show-' + day + '-' + (k++);
+      b.textContent = t; b.dataset.film = film; b.dataset.time = t;
+      if (pick && pick.date === DAYS[day][1] && pick.film === film && pick.time === t) b.classList.add('on');
+      row.appendChild(b);
+    });
+    L.appendChild(row);
+  });
+}
+document.getElementById('daybar').addEventListener('click', (e) => {
+  const a = e.target.closest('.arrow'); if (!a) return;
+  day = Math.min(DAYS.length - 1, Math.max(0, day + Number(a.dataset.dir))); render();
+});
+document.getElementById('listing').addEventListener('click', (e) => {
+  const b = e.target.closest('.time'); if (!b) return;
+  pick = { date: DAYS[day][1], film: b.dataset.film, time: b.dataset.time }; render();
+  document.getElementById('show-out').textContent = pick.film + ', ' + pick.date + ' at ' + pick.time + '.';
+});
+render();
+Bench.wire(document.getElementById('f'), () => {
+  if (!pick) return 'Please choose a showing.';
+  if (!Bench.val('sh-email').includes('@')) return 'Please enter your email.';
+  return { date: pick.date, film: pick.film, time: pick.time, tickets: Bench.val('sh-tickets'), email: Bench.val('sh-email') };
+}, 'Your tickets are reserved. Collect them at the box office.');
+
+</script>
+</body>
+</html>

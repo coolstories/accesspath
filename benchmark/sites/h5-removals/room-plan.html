@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan where the piano goes | Kestrel &amp; Lane Removals</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#fbf7f2;font-family:"Trebuchet MS",system-ui,sans-serif}
+.site-header{background:#0f5257;border-bottom:4px solid #e0a458}
+.site-header .brand{display:flex;align-items:center;gap:8px}
+.site-header nav a{color:#f1ece4}
+main{border-color:#e6dccf;border-top:4px solid #0f5257}
+button,.btn{background:#0f5257;border-color:#0f5257;border-radius:2px}
+button.secondary{background:#fff;color:#0f5257}
+:focus-visible{outline-color:#d9480f}
+.site-footer a{color:#0f5257}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+.svc li{border:1px solid #e6dccf;padding:12px;background:#fffdf9}
+
+#plan{display:block;cursor:pointer;border:1px solid #c9bba6}</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="4" width="20" height="12" fill="#e0a458"/><path d="M21 8h7l4 5v3H21z" fill="#f3d9b1"/><circle cx="8" cy="18" r="3" fill="#222"/><circle cx="26" cy="18" r="3" fill="#222"/></svg>Kestrel &amp; Lane Removals</span><nav aria-label="Main"><a href="/sites/h5-removals/home">Home</a><a href="/sites/h5-removals/quote">Get a quote</a><a href="/sites/h5-removals/services">Services</a><a href="/sites/h5-removals/packing">Packing shop</a><a href="/sites/h5-removals/after-move">After your move</a></nav></header>
+<main>
+<h1>Where should the piano go?</h1>
+<p class="lede">Pianos go in first. Tap the room on the plan of your new home.</p>
+<form id="f" novalidate>
+  <canvas id="plan" width="520" height="320" style="width:520px;height:320px" aria-label="Floor plan of your new home"></canvas>
+  <p id="room-out" aria-live="polite">No room chosen.</p>
+  <fieldset><legend>Colour of the label on the piano</legend>
+    <label><input type="radio" name="colour" value="Red"> Red</label>
+    <label><input type="radio" name="colour" value="Blue"> Blue</label>
+    <label><input type="radio" name="colour" value="Green"> Green</label></fieldset>
+  <div class="field"><label for="pnotes">Anything the crew should know?</label><textarea id="pnotes"></textarea></div>
+  <button type="submit">Send the plan to our crew</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-removals/review">Leave a review</a> <a href="/sites/h5-removals/services">All services</a> <a href="/sites/h5-removals/quote">Free quote</a></p><p>&copy; 2027 Kestrel &amp; Lane Removals. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const ROOMS = [{ n: 'Kitchen', x: 0, y: 0, w: 200, h: 140 }, { n: 'Living room', x: 200, y: 0, w: 320, h: 180 },
+                 { n: 'Bedroom 1', x: 0, y: 140, w: 200, h: 180 }, { n: 'Bedroom 2', x: 200, y: 180, w: 180, h: 140 },
+                 { n: 'Study', x: 380, y: 180, w: 140, h: 140 }];
+  const cv = document.getElementById('plan'), ctx = cv.getContext('2d');
+  let room = '';
+  function draw() {
+    ROOMS.forEach(function (r) {
+      ctx.fillStyle = r.n === room ? '#e0a458' : '#fffdf9'; ctx.fillRect(r.x, r.y, r.w, r.h);
+      ctx.strokeStyle = '#0f5257'; ctx.lineWidth = 3; ctx.strokeRect(r.x + 1.5, r.y + 1.5, r.w - 3, r.h - 3);
+      ctx.fillStyle = '#333'; ctx.font = '15px Trebuchet MS'; ctx.fillText(r.n, r.x + 12, r.y + 26);
+    });
+  }
+  cv.addEventListener('click', function (e) {
+    const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+    const hit = ROOMS.find(function (r) { return x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h; });
+    if (hit) { room = hit.n; draw(); document.getElementById('room-out').textContent = 'Piano goes in: ' + room; }
+  });
+  draw();
+  Bench.wire(document.getElementById('f'), function () {
+    if (!room) return 'Tap the room where the piano should go.';
+    const c = document.querySelector('input[name=colour]:checked');
+    if (!c) return 'Choose a label colour.';
+    return { piano_room: room, label_colour: c.value, notes: Bench.val('pnotes') };
+  }, 'Your plan is with the crew');
+})();
+</script>
+</body>
+</html>

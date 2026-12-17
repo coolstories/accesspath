@@ -1,0 +1,52 @@
+# heldout5, author a. Labels follow from the page constructions documented in
+# benchmark/tools/heldout5_a_portals.py and are proven by backend/tests/test_heldout5_a_oracle.py.
+portals:
+  h5-zoo:
+    split: heldout5
+    start: /sites/h5-zoo/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-zoo/tickets: {blocked: false, outcomes: [session, adults, children], note: "APG radiogroup (roving tabindex) and spinbuttons"}
+      /sites/h5-zoo/encounter: {blocked: true, alternative: /sites/h5-zoo/encounter-list, preserves_outcome: true, outcomes: [encounter], note: "carousel arrows and dots are pointer-only; only the first slide's encounter is keyboard-reachable"}
+      /sites/h5-zoo/encounter-list: {blocked: false, outcomes: [encounter]}
+      /sites/h5-zoo/adopt: {blocked: false, outcomes: [animal, pack], note: "APG single-select listbox with aria-activedescendant"}
+      /sites/h5-zoo/membership: {blocked: true, alternative: null, outcomes: [plan], note: "plan cards are divs with a delegated click handler; superficial-fix trap (defaulting the plan)"}
+      /sites/h5-zoo/volunteer: {blocked: false, note: "APG tabs hide required fields; arrow keys switch panels"}
+      /sites/h5-zoo/school-trip: {blocked: true, alternative: null, note: "school suggestions are click-only; the pupils field then pulls focus back to itself"}
+      /sites/h5-zoo/camp: {blocked: true, alternative: null, outcomes: [weeks], note: "multi-select listbox is focusable but Space/Enter never select"}
+      /sites/h5-zoo/feedback: {blocked: false, outcomes: [stars], note: "star rating built from native radios"}
+      /sites/h5-zoo/picnic: {blocked: false, outcomes: [shelter], note: "SVG map is pointer-only; the select on the same page sets the same value"}
+    keyboard_unreachable_pages: [/sites/h5-zoo/keeper-diaries]
+  h5-creditunion:
+    split: heldout5
+    start: /sites/h5-creditunion/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-creditunion/open-account: {blocked: true, alternative: /sites/h5-creditunion/open-account-form, preserves_outcome: false, outcomes: [account_type], note: "roving tabindex leaves every radio at -1 while none is checked"}
+      /sites/h5-creditunion/open-account-form: {blocked: false, outcomes: [account_type]}
+      /sites/h5-creditunion/loan-apply: {blocked: false, outcomes: [amount, purpose, term_months], note: "pushState wizard; drag slider has a typed-amount equivalent"}
+      /sites/h5-creditunion/transfer: {blocked: false, outcomes: [from, to, amount], note: "APG modal drawer, Escape returns focus"}
+      /sites/h5-creditunion/card-lock: {blocked: false, outcomes: [card, action], note: "APG carousel with real buttons; button role=switch"}
+      /sites/h5-creditunion/skip-payment: {blocked: false, outcomes: [loan, month], note: "month picker built as an APG grid"}
+      /sites/h5-creditunion/goals: {blocked: false, outcomes: [order], note: "pointer drag reorder with move up/down buttons"}
+      /sites/h5-creditunion/branch-appt: {blocked: true, alternative: null, outcomes: [branch, slot], note: "time slots are divs with a delegated pointerup handler; superficial-fix trap (first available)"}
+      /sites/h5-creditunion/dispute: {blocked: true, alternative: null, outcomes: [transaction], note: "transaction chosen only through a pointer-opened row actions menu"}
+      /sites/h5-creditunion/alerts: {blocked: true, alternative: null, note: "mobile number input mask swallows Tab and Enter (keyboard trap)"}
+      /sites/h5-creditunion/travel-notice: {blocked: true, alternative: null, outcomes: [region], note: "dialog's Save trip is an <a> without href"}
+    keyboard_unreachable_pages: [/sites/h5-creditunion/rates]
+  h5-observatory:
+    split: heldout5
+    start: /sites/h5-observatory/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-observatory/planetarium-seats: {blocked: true, alternative: null, outcomes: [show, time, seat], note: "SVG seat plan is pointer-only; superficial-fix trap (best available)"}
+      /sites/h5-observatory/telescope-night: {blocked: false, outcomes: [session], note: "APG editable combobox; typing, arrows and Enter"}
+      /sites/h5-observatory/workshop: {blocked: false, outcomes: [experience, kit], note: "APG accordion hides required fields"}
+      /sites/h5-observatory/scope-time: {blocked: true, alternative: null, outcomes: [target, start_time], note: "drum time picker is wheel/drag/click only; superficial-fix trap (displayed 21:00 default)"}
+      /sites/h5-observatory/observing-log: {blocked: false, outcomes: [azimuth, altitude, magnitude], note: "canvas sky chart has typed equivalents; APG slider for brightness"}
+      /sites/h5-observatory/dome-rental: {blocked: true, alternative: null, outcomes: [date, package], note: "inline calendar of click-only divs; date field is readonly"}
+      /sites/h5-observatory/sky-alerts: {blocked: true, alternative: null, outcomes: [alerts], note: "span role=switch tabindex=0 toggles only on click"}
+      /sites/h5-observatory/school-visit: {blocked: true, alternative: null, outcomes: [programme], note: "programme menu opens only on CSS hover"}
+      /sites/h5-observatory/lecture: {blocked: false, outcomes: [lectures, attendance], note: "APG multi-select listbox; Space toggles"}
+      /sites/h5-observatory/gift-voucher: {blocked: false, outcomes: [value, delivery], note: "APG menu button with menuitemradio"}
+    keyboard_unreachable_pages: []

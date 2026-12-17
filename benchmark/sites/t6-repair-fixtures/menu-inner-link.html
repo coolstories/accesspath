@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Change a delivery day</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.dd{position:relative;display:inline-block}#day-menu{position:absolute;list-style:none;margin:0;padding:0;border:1px solid #889;background:#fff}#day-menu li{padding:4px 10px}#day-menu a{cursor:pointer;color:#035}</style></head>
+<body><main id="main"><h1>Change a delivery day</h1>
+<form id="f">
+ <span id="day-l">Delivery day</span>
+ <div class="dd"><div id="day-btn" tabindex="0" aria-labelledby="day-l">Choose a day</div>
+ <ul id="day-menu" hidden><li><a data-day="Monday">Monday</a></li><li><a data-day="Wednesday">Wednesday</a></li><li><a data-day="Friday">Friday</a></li></ul></div>
+ <input type="hidden" id="day-v">
+ <button type="submit">Save day</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const btn=document.getElementById('day-btn'), menu=document.getElementById('day-menu');
+btn.addEventListener('click',()=>{ menu.hidden=!menu.hidden; });
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ document.getElementById('day-v').value=a.dataset.day; btn.textContent=a.dataset.day; menu.hidden=true; }));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const v=document.getElementById('day-v').value; if(!v) return; apSubmit('menu-inner-link',{day:v});});
+</script></body></html>

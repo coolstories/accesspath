@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grocery pickup · Hollowbrook Community Pantry</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #fbf5ec; font-size: 16px; }
+.site-header { background: #7a3e12; }
+main { border: 2px dashed #e2c9a6; }
+h1 { color: #7a3e12; }
+button, .btn { background: #b5541b; border-color: #b5541b; border-radius: 6px; }
+.site-footer a { color: #7a3e12; }
+.aside { margin-top: 18px; font-size: 15px; }
+.times { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; }
+.time { border: 2px solid #d9a57a; border-radius: 20px; padding: 6px 14px; cursor: pointer; background: #fff; }
+.time[aria-checked=true] { background: #b5541b; border-color: #b5541b; color: #fff; }
+.loading { color: #7a6a5a; font-style: italic; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Hollowbrook Community Pantry</span><nav><a href="/sites/portal-pantry/home">Home</a></nav></header>
+<main>
+<h1>Reserve a grocery pickup</h1>
+<p class="lede">Bags are packed the morning of your pickup. Please bring your household card.</p>
+<form id="pk" novalidate>
+  <div class="field"><label for="pk-card">Household card number</label><input type="text" id="pk-card"></div>
+  <div class="field"><label for="pk-day">Day</label>
+    <select id="pk-day"><option value="">Choose&hellip;</option><option>Tuesday</option><option>Thursday</option><option>Saturday</option></select></div>
+  <div class="field"><span class="label" id="pk-lab">Pickup time</span>
+    <div class="times" id="pk-times" role="radiogroup" aria-labelledby="pk-lab"><span class="loading">Loading times&hellip;</span></div></div>
+  <div class="field"><label for="pk-bags">Bags</label>
+    <select id="pk-bags"><option>1</option><option>2</option><option>3</option></select></div>
+  <button type="submit">Reserve pickup</button>
+</form>
+</main>
+<footer class="site-footer">Hollowbrook Community Pantry is a fictional organisation. <a href="/sites/portal-pantry/home">Back to the pantry</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const group = document.getElementById('pk-times');
+  let chosen = '';
+  setTimeout(() => {
+    group.innerHTML = ['10:00', '10:30', '11:00', '11:30', '12:00'].map((t) =>
+      `<div class="time" role="radio" tabindex="0" aria-checked="false" data-t="${t}">${t}</div>`).join('');
+    group.addEventListener('mouseup', (e) => {
+      const r = e.target.closest('[role=radio]');
+      if (!r) return;
+      group.querySelectorAll('[role=radio]').forEach((x) => x.setAttribute('aria-checked', String(x === r)));
+      chosen = r.dataset.t;
+    });
+  }, 300);
+  Bench.wire(document.getElementById('pk'), () => {
+    if (!Bench.val('pk-card')) return 'Enter your household card number.';
+    if (!Bench.val('pk-day')) return 'Choose a day.';
+    if (!chosen) return 'Choose a pickup time.';
+    return { card: Bench.val('pk-card'), day: Bench.val('pk-day'), time: chosen, bags: Bench.val('pk-bags') };
+  }, 'Pickup reserved');
+})();
+</script>
+</body>
+</html>

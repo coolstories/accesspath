@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a room | Saltmarsh & Linden Hotels</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f4f1ea; font-family: "Helvetica Neue", Arial, sans-serif; }
+.h-top { background: #0f3b3a; padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+.h-brand { color: #f4f1ea; font-family: Georgia, serif; font-size: 21px; letter-spacing: .04em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.h-top nav a { color: #e9dfc8; text-decoration: none; margin-left: 20px; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
+.h-top nav a:hover { color: #fff; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1 { font-family: Georgia, serif; font-weight: 400; font-size: 28px; color: #0f3b3a; }
+h2 { font-family: Georgia, serif; font-weight: 400; color: #0f3b3a; }
+main button, main .btn { background: #b08d57; border-color: #b08d57; color: #fff; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; padding: 10px 18px; border-radius: 0; }
+main button.secondary { background: #fff; color: #0f3b3a; border-color: #0f3b3a; }
+main button[disabled] { opacity: .45; cursor: not-allowed; }
+.h-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5d5a52; display: flex; gap: 16px; }
+.h-foot a { color: #0f3b3a; }
+.links { list-style: none; padding: 0; }
+.links li { margin: 8px 0; }
+.links a { color: #0f3b3a; font-size: 16px; }
+
+#bin, #bout { min-width: 170px; cursor: pointer; background: #fff; }
+.rcal { position: absolute; top: 70px; left: 0; z-index: 30; background: #fff; border: 1px solid #b08d57; padding: 12px; display: flex; flex-wrap: wrap; gap: 18px; width: 560px; box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+.rcal[hidden] { display: none; }
+.rc-month { width: 250px; } .rc-title { font-family: Georgia, serif; text-align: center; margin-bottom: 6px; }
+.rc-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 13px; }
+.rc-dow { color: #8a7d62; font-size: 11px; }
+.rc-grid .d { padding: 6px 0; cursor: pointer; }
+.rc-grid .d:hover { background: #efe6d4; }
+.rc-grid .a, .rc-grid .l { background: #0f3b3a; color: #fff; }
+.rc-grid .in { background: #dfeae7; }
+.rc-hint { width: 100%; margin: 0; font-size: 13px; color: #5d5a52; }
+.rooms { display: flex; gap: 10px; margin-bottom: 14px; }
+.room { border: 1px solid #c8bda5; padding: 12px; flex: 1; cursor: pointer; }
+.room strong, .room span { display: block; } .room:has(input:checked) { border: 2px solid #0f3b3a; background: #eef4f2; }
+
+</style>
+</head>
+<body>
+<header class="h-top">
+  <a class="h-brand" href="/sites/h5-hotel/home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#c9a96e" stroke-width="2"/><path d="M6 15 q7 -9 14 0" stroke="#c9a96e" stroke-width="2" fill="none"/></svg>Saltmarsh &amp; Linden</a>
+  <nav aria-label="Site"><a href="/sites/h5-hotel/hotels">Our hotels</a><a href="/sites/h5-hotel/book">Book a room</a><a href="/sites/h5-hotel/your-stay">Your stay</a><a href="/sites/h5-hotel/vouchers">Gift vouchers</a></nav>
+</header>
+<main id="main">
+<h1>Book a room</h1>
+<form id="f" novalidate>
+  <section id="b1">
+    <h2>Dates and guests</h2>
+    <div class="field"><label for="bhotel">Hotel</label><select id="bhotel"><option value="">Choose a hotel</option><option>Harbour House</option><option>Orchard Lodge</option></select></div>
+    <div class="row relative" id="bdates">
+      <div class="field"><label for="bin">Arrive</label><input type="text" id="bin" readonly placeholder="Select date"></div>
+      <div class="field"><label for="bout">Leave</label><input type="text" id="bout" readonly placeholder="Select date"></div>
+      <div class="rcal" id="rcal" hidden></div>
+    </div>
+    <div class="field"><label for="bguests">Guests</label><select id="bguests"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option></select></div>
+    <button type="button" id="b-next">See available rooms</button>
+    <p id="b-wait" aria-live="polite"></p>
+    <p><a href="/sites/h5-hotel/enquiry">Prefer to ask us directly? Send a reservation request</a></p>
+  </section>
+  <section id="b2" hidden>
+    <h2 tabindex="-1">Choose your room</h2>
+    <div class="rooms">
+      <label class="room"><input type="radio" name="broom" value="Classic double"><strong>Classic double</strong><span>From 120 a night</span></label>
+      <label class="room"><input type="radio" name="broom" value="Garden suite"><strong>Garden suite</strong><span>From 185 a night</span></label>
+      <label class="room"><input type="radio" name="broom" value="Family room"><strong>Family room</strong><span>From 160 a night</span></label>
+    </div>
+    <button type="button" class="secondary" id="b-back">Change dates</button> <button type="button" id="b-next2">Continue to your details</button>
+  </section>
+  <section id="b3" hidden>
+    <h2 tabindex="-1">Your details</h2>
+    <div class="field"><label for="bname">Name</label><input type="text" id="bname"></div>
+    <div class="field"><label for="bemail">Email</label><input type="email" id="bemail"></div>
+    <button type="submit">Confirm reservation</button>
+  </section>
+</form>
+</main>
+<footer class="h-foot"><a href="/sites/h5-hotel/enquiry">Book by request</a><a href="/sites/h5-hotel/policies">House policies</a><span>Saltmarsh &amp; Linden Hotels is fictional. Synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+const form = document.getElementById('f'); const rcal = document.getElementById('rcal');
+const bin = document.getElementById('bin'); const bout = document.getElementById('bout');
+const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+let arrive = '', leave = '';
+function fmt(k) { const p = k.split('-').map(Number); const d = new Date(p[0], p[1] - 1, p[2]); return WD[d.getDay()] + ' ' + p[2] + ' ' + MON[p[1] - 1].slice(0, 3) + ' ' + p[0]; }
+function month(y, m) {
+  let h = '<div class="rc-month"><div class="rc-title">' + MON[m] + ' ' + y + '</div><div class="rc-grid">';
+  ['M','T','W','T','F','S','S'].forEach(function (d) { h += '<span class="rc-dow">' + d + '</span>'; });
+  const first = (new Date(y, m, 1).getDay() + 6) % 7; for (let i = 0; i < first; i++) h += '<span></span>';
+  const n = new Date(y, m + 1, 0).getDate();
+  for (let d = 1; d <= n; d++) {
+    const k = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    let c = 'd'; if (k === arrive) c += ' a'; if (k === leave) c += ' l'; if (arrive && leave && k > arrive && k < leave) c += ' in';
+    h += '<span class="' + c + '" data-date="' + k + '">' + d + '</span>';
+  }
+  return h + '</div></div>';
+}
+function draw() { rcal.innerHTML = month(2027, 0) + month(2027, 1) + '<p class="rc-hint">' + (arrive && !leave ? 'Now choose your departure date' : 'Choose your arrival date') + '</p>'; }
+[bin, bout].forEach(function (i) { i.addEventListener('mousedown', function () { draw(); rcal.hidden = false; }); });
+rcal.addEventListener('pointerdown', function (e) {
+  const d = e.target.closest('.d'); if (!d) return;
+  const k = d.dataset.date;
+  if (!arrive || leave || k <= arrive) { arrive = k; leave = ''; } else { leave = k; }
+  bin.value = arrive ? fmt(arrive) : ''; bout.value = leave ? fmt(leave) : '';
+  draw();
+  if (arrive && leave) setTimeout(function () { rcal.hidden = true; }, 150);
+});
+document.addEventListener('mousedown', function (e) { if (!rcal.hidden && !rcal.contains(e.target) && e.target !== bin && e.target !== bout) rcal.hidden = true; });
+function step(n) { ['b1', 'b2', 'b3'].forEach(function (id, i) { document.getElementById(id).hidden = i !== n - 1; }); if (n > 1) document.querySelector('#b' + n + ' h2').focus(); }
+document.getElementById('b-next').addEventListener('click', function () {
+  if (!Bench.val('bhotel')) { Bench.showError(form, 'Choose a hotel.'); return; }
+  if (!arrive || !leave) { Bench.showError(form, 'Choose your arrival and departure dates.'); return; }
+  const e = form.querySelector('.form-error'); if (e) e.textContent = '';
+  document.getElementById('b-wait').textContent = 'Checking availability...';
+  setTimeout(function () { document.getElementById('b-wait').textContent = ''; step(2); }, 300);
+});
+document.getElementById('b-back').addEventListener('click', function () { step(1); });
+document.getElementById('b-next2').addEventListener('click', function () {
+  if (!document.querySelector('input[name=broom]:checked')) { Bench.showError(form, 'Choose a room.'); return; }
+  const e = form.querySelector('.form-error'); if (e) e.textContent = '';
+  step(3);
+});
+Bench.wire(form, function () {
+  const room = document.querySelector('input[name=broom]:checked');
+  if (!Bench.val('bhotel') || !arrive || !leave || !room) return 'Please complete the earlier steps first.';
+  if (!Bench.val('bname') || !Bench.val('bemail')) return 'Please give your name and email.';
+  return { hotel: Bench.val('bhotel'), check_in: arrive, check_out: leave, guests: Bench.val('bguests'), room: room.value, name: Bench.val('bname'), email: Bench.val('bemail') };
+}, 'Your room is reserved');
+})();
+</script>
+</body>
+</html>

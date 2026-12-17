@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Your files</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.menu{position:absolute;background:#fff;border:1px solid #567;padding:4px;list-style:none;margin:0}.menu li{padding:4px 10px;cursor:pointer}
+.row{padding:6px;border-bottom:1px solid #ccc}</style></head>
+<body><main id="main"><h1>Your files</h1>
+<p>Right-click a file (or press Shift+F10 on it) for actions.</p>
+<div role="list">
+ <button class="row" data-f="report.pdf">report.pdf</button>
+ <button class="row" data-f="photo.png">photo.png</button>
+</div>
+<div id="menu" class="menu" hidden><button id="m-arch">Archive</button> <button id="m-del">Move to bin</button></div>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Done: your request was sent.</p>");
+}
+</script>
+<script>
+let cur=null; const menu=document.getElementById('menu');
+document.querySelectorAll('.row').forEach(r=>r.addEventListener('contextmenu',e=>{e.preventDefault();cur=r.dataset.f;
+  const b=r.getBoundingClientRect(); menu.style.left=(b.left+20)+'px'; menu.style.top=(b.bottom+window.scrollY)+'px'; menu.hidden=false; document.getElementById('m-arch').focus();}));
+document.getElementById('m-arch').addEventListener('click',()=>{menu.hidden=true; apSubmit('ctx-rows-focusable',{file:cur,action:'archive'});});
+document.getElementById('m-del').addEventListener('click',()=>{menu.hidden=true; apSubmit('ctx-rows-focusable',{file:cur,action:'bin'});});
+</script></body></html>

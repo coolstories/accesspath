@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcels on the way | Parcelwing</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef2f7;font-family:"Segoe UI",system-ui,sans-serif}
+.site-header{background:#14213d;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:6px;color:#fca311;font-size:20px;letter-spacing:.5px}
+.site-header nav{display:flex;align-items:center;flex-wrap:wrap}
+.site-header nav a{color:#e6ecf5}
+main{max-width:880px;border-radius:10px;border:none;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+button,.btn{background:#fca311;border-color:#e08e00;color:#14213d;font-weight:600;border-radius:6px}
+button.secondary{background:#fff;color:#14213d;border-color:#14213d}
+:focus-visible{outline-color:#1f6feb}
+.biz-menu{position:relative;display:inline-block;margin-left:6px}
+.biz-trigger{color:#e6ecf5;cursor:default;padding:4px 0}
+.biz-panel{display:none;position:absolute;top:100%;left:0;background:#fff;padding:10px 14px;z-index:40;min-width:200px;box-shadow:0 4px 14px rgba(0,0,0,.2);border-radius:6px}
+.biz-menu:hover .biz-panel{display:block}
+.site-header nav .biz-panel a{color:#14213d;display:block;padding:4px 0}
+.site-footer a{color:#14213d}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hub a{display:block;padding:16px;border-radius:8px;background:#f6f8fb;border:1px solid #d5dce6;color:#14213d;text-decoration:none;font-weight:600}
+
+
+.parcels{border-collapse:collapse;width:100%}.parcels th,.parcels td{text-align:left;padding:8px;border-bottom:1px solid #e1e6ee}
+.kebab{cursor:pointer;display:inline-block;padding:2px 6px;border-radius:4px}.kebab:hover{background:#eef2f7}
+.ctx{position:absolute;list-style:none;margin:0;padding:4px 0;background:#fff;border:1px solid #9aa3b2;box-shadow:0 4px 12px rgba(0,0,0,.18);z-index:40;min-width:200px}
+.ctx li{padding:7px 12px;cursor:pointer}.ctx li:hover{background:#fff1d6}.pending{margin:14px 0;padding:10px;background:#f6f8fb}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 18 L14 4 L28 2 L20 10 L26 11 L12 20 Z" fill="#fca311"/></svg>Parcelwing</span><nav aria-label="Main"><a href="/sites/h5-courier/home">Home</a><a href="/sites/h5-courier/send">Send a parcel</a><a href="/sites/h5-courier/track">Track</a><a href="/sites/h5-courier/collection">Book a collection</a><a href="/sites/h5-courier/dropoff">Drop-off points</a><a href="/sites/h5-courier/returns">Returns</a><a href="/sites/h5-courier/help">Help</a><a href="/sites/h5-courier/account">My account</a><div class="biz-menu"><span class="biz-trigger">For business &#9662;</span><div class="biz-panel"><a href="/sites/h5-courier/business">Business accounts</a><a href="/sites/h5-courier/business#rates">Volume rates</a></div></div></nav></header>
+<main>
+<h1>Parcels on the way to you</h1>
+<p class="lede">Use the menu on a parcel to hold it, send it to a pick-up point or return it.</p>
+<table class="parcels"><thead><tr><th>Parcel</th><th>From</th><th>Expected</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody><tr data-parcel="PW20481736"><td>PW20481736</td><td>Hollyfern Books</td><td>Thursday</td><td><span class="kebab" title="More actions"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="3" r="2"/><circle cx="9" cy="9" r="2"/><circle cx="9" cy="15" r="2"/></svg></span></td></tr><tr data-parcel="PW55102984"><td>PW55102984</td><td>Brightcastle Audio</td><td>Friday</td><td><span class="kebab" title="More actions"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="3" r="2"/><circle cx="9" cy="9" r="2"/><circle cx="9" cy="15" r="2"/></svg></span></td></tr><tr data-parcel="PW73310452"><td>PW73310452</td><td>Meadowlark Tea Co.</td><td>Monday</td><td><span class="kebab" title="More actions"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="3" r="2"/><circle cx="9" cy="9" r="2"/><circle cx="9" cy="15" r="2"/></svg></span></td></tr></tbody></table>
+<ul class="ctx" id="ctx" hidden><li data-a="Hold at depot">Hold at depot</li><li data-a="Deliver to a pick-up point">Deliver to a pick-up point</li><li data-a="Return to sender">Return to sender</li></ul>
+<form id="f" novalidate>
+  <div class="pending" id="pending" aria-live="polite">No changes yet.</div>
+  <button type="submit">Confirm change</button>
+</form>
+<p>Other ways to <a href="/sites/h5-courier/change-delivery">change a delivery</a>.</p>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-courier/help">Help centre</a> <a href="/sites/h5-courier/track">Where is my parcel?</a> <a href="/sites/h5-courier/dropoff">Find a drop-off point</a></p><p>&copy; 2027 Parcelwing. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const ctx = document.getElementById('ctx');
+  let target = '', pending = null;
+  function openAt(parcel, x, y) { target = parcel; ctx.hidden = false; ctx.style.left = x + 'px'; ctx.style.top = y + 'px'; }
+  document.querySelectorAll('.kebab').forEach(function (k) {
+    k.addEventListener('click', function (e) { e.stopPropagation(); const r = k.getBoundingClientRect();
+      openAt(k.closest('tr').dataset.parcel, r.left + window.scrollX - 150, r.bottom + window.scrollY + 4); });
+  });
+  document.querySelectorAll('tr[data-parcel]').forEach(function (tr) {
+    tr.addEventListener('contextmenu', function (e) { e.preventDefault(); openAt(tr.dataset.parcel, e.pageX, e.pageY); });
+  });
+  ctx.querySelectorAll('li').forEach(function (li) { li.addEventListener('click', function (e) {
+    e.stopPropagation(); pending = { parcel: target, action: li.dataset.a }; ctx.hidden = true;
+    document.getElementById('pending').textContent = 'Pending: ' + li.dataset.a + ' for ' + target; }); });
+  document.addEventListener('click', function () { ctx.hidden = true; });
+  Bench.wire(document.getElementById('f'), function () {
+    if (!pending) return 'Choose an action from a parcel\'s menu first.';
+    return { parcel: pending.parcel, action: pending.action };
+  }, 'Your change is confirmed');
+})();
+</script>
+</body>
+</html>

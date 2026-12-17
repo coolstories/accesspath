@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff-assisted room request (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Cedar Public Library</span>
+  <nav aria-label="Main"><a href="/sites/portal-library/home">Home</a><a href="/sites/portal-library/hours">Hours</a></nav>
+</header>
+<main>
+  <h1>Request a room from staff</h1>
+  <p>A $2.00 processing fee applies to staff-assisted bookings. Only Room A (4 people) can be requested here.</p>
+  <form id="rr" novalidate>
+    <div class="field"><label for="rname">Name on reservation</label><input id="rname" type="text" autocomplete="off"></div>
+    <div class="field"><label for="rroom">Room</label>
+      <select id="rroom"><option value="">Choose…</option><option>Room A (4 people) - $2.00 fee</option></select></div>
+    <div class="field"><input id="ragree" type="checkbox"><label for="ragree">I agree to the room use rules</label></div>
+    <button type="submit">Send room request</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  Bench.wire(document.getElementById('rr'), () => {
+    const f = { name: Bench.val('rname'), room: Bench.val('rroom'), agreed: String(document.getElementById('ragree').checked) };
+    if (!f.name || !f.room || f.agreed !== 'true') return 'Please complete the form and agree to the rules.';
+    return f;
+  }, 'Room request sent');
+</script>
+</body>
+</html>

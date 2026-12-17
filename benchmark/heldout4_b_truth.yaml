@@ -1,0 +1,51 @@
+# heldout4, author b. Generated pages: benchmark/tools/heldout4_b_portals.py (construction and
+# label reasons are documented there). Oracle: backend/tests/test_heldout4_b_oracle.py.
+portals:
+  h4-bikeshare:
+    split: heldout4
+    start: /sites/h4-bikeshare/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-bikeshare/annual: {blocked: false, outcomes: [plan], note: "APG radiogroup plan cards with roving tabindex; two routes (memberships, account)"}
+      /sites/h4-bikeshare/reserve: {blocked: false, outcomes: [station, bike], note: "click-only SVG map pins plus a keyboard station combobox/listbox that sets the same station; panels replace each other"}
+      /sites/h4-bikeshare/daypass: {blocked: true, alternative: null, outcomes: [pass, date], note: "wizard step 2 start date is a strip of non-focusable div chips with a delegated click handler"}
+      /sites/h4-bikeshare/report: {blocked: true, alternative: null, outcomes: [part], note: "bike part chosen by pointerup on SVG groups only; fix must allow each of 7 parts"}
+      /sites/h4-bikeshare/suggest: {blocked: true, alternative: null, outcomes: [location], note: "station location set only by dragging a pin onto a grid map; fix must allow any of 48 cells"}
+      /sites/h4-bikeshare/dispute: {blocked: true, alternative: null, outcomes: [trip], note: "trip rows in a virtual-scrolled list are non-focusable divs with a delegated click handler"}
+      /sites/h4-bikeshare/notifications: {blocked: false, note: "button role=switch toggles"}
+      /sites/h4-bikeshare/topup: {blocked: true, alternative: null, outcomes: [amount], note: "focusable role=slider with pointer drag only, ignores keys; fix must allow any amount 5-50"}
+      /sites/h4-bikeshare/student: {blocked: false, outcomes: [institution], note: "APG combobox with listbox popup; depth 3"}
+      /sites/h4-bikeshare/contact: {blocked: false, note: "native form; footer and help routes"}
+    keyboard_unreachable_pages: [/sites/h4-bikeshare/business, /sites/h4-bikeshare/business-faq]
+
+  h4-dental:
+    split: heldout4
+    start: /sites/h4-dental/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-dental/register: {blocked: true, alternative: /sites/h4-dental/callback, preserves_outcome: false, note: "date-of-birth dropdowns are tabindex=0 divs that open on click only"}
+      /sites/h4-dental/callback: {blocked: false, note: "native form; footer route on every page"}
+      /sites/h4-dental/book: {blocked: true, alternative: /sites/h4-dental/request, preserves_outcome: false, outcomes: [dentist, day, time], note: "shadow-DOM slot picker: day buttons work, time slots are pointerdown divs"}
+      /sites/h4-dental/request: {blocked: false, note: "native checkboxes and radios"}
+      /sites/h4-dental/emergency: {blocked: true, alternative: /sites/h4-dental/callback, preserves_outcome: false, outcomes: [tooth], note: "canvas tooth chart with pointerdown hit-testing; fix must allow any of 32 teeth"}
+      /sites/h4-dental/history: {blocked: true, alternative: null, note: "accordion headers are click-only divs; required allergy question in a collapsed section"}
+      /sites/h4-dental/consent: {blocked: false, note: "APG tabs: canvas signature pad or a typed-signature field"}
+      /sites/h4-dental/whitening: {blocked: false, outcomes: [shade], note: "drag shade bar plus an APG radiogroup that sets the same shade; depth 3"}
+      /sites/h4-dental/update: {blocked: false, note: "APG tabs with required fields in every tab"}
+    keyboard_unreachable_pages: []
+
+  h4-cinema:
+    split: heldout4
+    start: /sites/h4-cinema/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-cinema/seats: {blocked: true, alternative: /sites/h4-cinema/best-available, preserves_outcome: false, outcomes: [seats], note: "standard seats are buttons; recliner rows and wheelchair spaces are click-only divs"}
+      /sites/h4-cinema/best-available: {blocked: false, outcomes: [area, tickets], note: "APG spinbutton for ticket count, native radios for area"}
+      /sites/h4-cinema/showtimes: {blocked: true, alternative: null, outcomes: [date, film, time], note: "day carousel arrows are click-only spans; only today's showtimes reachable"}
+      /sites/h4-cinema/voucher: {blocked: true, alternative: null, outcomes: [amount, design], note: "same-origin card-designer iframe traps Tab and Shift+Tab"}
+      /sites/h4-cinema/join: {blocked: false, outcomes: [tier, billing], note: "tier cards are aria-pressed buttons; role=switch for billing"}
+      /sites/h4-cinema/rsvp: {blocked: false, outcomes: [screening], note: "APG listbox with aria-activedescendant and type-ahead; depth 3"}
+      /sites/h4-cinema/access: {blocked: false, outcomes: [needs], note: "span role=checkbox with Space handling"}
+      /sites/h4-cinema/manage: {blocked: false, outcomes: [action], note: "booking panel appears after lookup; APG menu button for the action"}
+      /sites/h4-cinema/preorder: {blocked: true, alternative: null, outcomes: [items], note: "quantity steppers are click-only spans; depth 3"}
+    keyboard_unreachable_pages: [/sites/h4-cinema/private-hire]

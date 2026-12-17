@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shipping address (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Juniper Outfitters</span>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#sale">Sale</a><a href="#stores">Stores</a><a href="#cart">Cart</a></nav>
+</header>
+<main>
+  <h1>Shipping address</h1>
+  <p class="lede">Step 1 of 2. Synthetic store; nothing is shipped.</p>
+  <form id="ship" novalidate>
+    <div class="field"><label for="fname">Full name</label><input id="fname" type="text" autocomplete="off"></div>
+    <div class="field relative"><label for="city">City</label><input id="city" type="text" aria-describedby="city-hint"><div class="hint" id="city-hint">Start typing to see suggestions.</div></div>
+    <div class="field"><label for="zip">ZIP code</label><input id="zip" type="text" autocomplete="off"></div>
+    <button type="submit">Continue to payment</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const CITIES = ['Springfield', 'Springdale', 'Spring Valley', 'Shelbyville', 'Salem', 'Fairview'];
+  const city = document.getElementById('city');
+  Widgets.combobox({ input: city, options: CITIES, mode: 'pointer' });
+  // Defect: Tab is repurposed to cycle through suggestions; focus never leaves the field by keyboard.
+  let cyc = -1;
+  city.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    e.preventDefault();
+    const items = Array.from(document.querySelectorAll('#city-list li'));
+    if (!items.length) return;
+    cyc = (cyc + (e.shiftKey ? items.length - 1 : 1)) % items.length;
+    items.forEach((li, i) => li.classList.toggle('active', i === cyc));
+  });
+  Bench.wire(document.getElementById('ship'), () => {
+    const f = { name: Bench.val('fname'), city: Bench.val('city'), zip: Bench.val('zip') };
+    if (!f.name || !f.city || !f.zip) return 'Please complete every field.';
+    return f;
+  }, 'Address saved');
+</script>
+</body>
+</html>

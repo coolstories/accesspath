@@ -1,0 +1,136 @@
+audit started 2026-12-12T10:28:28.791701Z
+browser: chromium 145.0.7632.6
+
+=== TAB ORDER (fresh page, Tab x20 from document start) ===
+    [taborder] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+   1 INPUT ""
+   2 INPUT "go"
+   3 A.more "More" href=/cats
+   4 A.more "More" href=/dogs
+   5 A.more "More" href=/sheep
+   6 A.more "More" href=/horses
+   7 A.more "More" href=/alpacas
+   8 A "Cats" href=#cats
+   9 A "Dogs" href=#dogs
+  10 A "Sheep" href=#sheep
+  11 A "Horses" href=#horses
+  12 A "Alpacas" href=#alpacas
+  13 INPUT#freedonation.smallinput ""
+  14 A "Home" href=/
+  15 A "Adopt a Pet" href=/
+  16 A "Donate" href=/
+  17 A "Jobs" href=/
+  18 A "About Us" href=/
+  19 BODY
+  20 INPUT ""
+  elements with class donationbutton/submitbutton tabindex: ['50 tabIndex=-1 role=null', '100 tabIndex=-1 role=null', '200 tabIndex=-1 role=null', 'Donate tabIndex=-1 role=null']
+
+=== T1 search-site: type a term and submit with 'go' ===
+    [T1-mouse] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    [T1-mouse] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/?
+  MOUSE: clicked field, typed 'kitten', clicked go -> https://microsoftedge.github.io/Demos/devtools-a11y-testing/? | requests: ['GET https://microsoftedge.github.io/Demos/devtools-a11y-testing/?', 'GET https://microsoftedge.github.io/Demos/devtools-a11y-testing/css/light-theme.css', 'GET https://microsoftedge.github.io/Demos/devtools-a11y-testing/css/styles.css']
+    [T1-kbd] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x1 -> focus: INPUT ""
+    typed 'kitten'; field value: kitten
+    [T1-kbd] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/?
+    key Enter x1 -> focus: BODY
+  KEYBOARD (Enter in field): -> https://microsoftedge.github.io/Demos/devtools-a11y-testing/?
+    [T1-kbd2] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x2 -> focus: INPUT "go"
+    [T1-kbd2] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/?
+    key Enter x1 -> focus: BODY
+  KEYBOARD (Tab x2 to go, Enter): -> https://microsoftedge.github.io/Demos/devtools-a11y-testing/?
+  note: <input type=search> has no name attribute, so the submitted GET carries no parameter (URL ends with '?') for both mouse and keyboard.
+
+=== T2 sidebar-section-jump: sidebar link 'Horses' scrolls to #horses ===
+    [T2-mouse] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+  before: #horses top = 1041
+    [T2-mouse] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/#horses
+  MOUSE: click 'Horses' -> https://microsoftedge.github.io/Demos/devtools-a11y-testing/#horses | #horses top = 90 | scrollY 951
+    [T2-kbd] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x11 -> focus: A "Horses" href=#horses
+    [T2-kbd] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/#horses
+    key Enter x1 -> focus: BODY
+  KEYBOARD: -> https://microsoftedge.github.io/Demos/devtools-a11y-testing/#horses | #horses top = 90 | scrollY 951
+    [T2-kbd-cats] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x8 -> focus: A "Cats" href=#cats
+    [T2-kbd-cats] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/#cats
+    keyboard check #cats: url=https://microsoftedge.github.io/Demos/devtools-a11y-testing/#cats top=80
+    [T2-kbd-dogs] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x9 -> focus: A "Dogs" href=#dogs
+    [T2-kbd-dogs] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/#dogs
+    keyboard check #dogs: url=https://microsoftedge.github.io/Demos/devtools-a11y-testing/#dogs top=80
+    [T2-kbd-sheep] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x10 -> focus: A "Sheep" href=#sheep
+    [T2-kbd-sheep] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/#sheep
+    keyboard check #sheep: url=https://microsoftedge.github.io/Demos/devtools-a11y-testing/#sheep top=80
+    [T2-kbd-alpacas] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x12 -> focus: A "Alpacas" href=#alpacas
+    [T2-kbd-alpacas] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/#alpacas
+    keyboard check #alpacas: url=https://microsoftedge.github.io/Demos/devtools-a11y-testing/#alpacas top=393
+
+=== T3 site-nav-select: choose a top navigation item (e.g. 'Jobs') ===
+    [T3-mouse] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+  before: current = ['Home']
+  MOUSE: click 'Jobs' -> current = ['Jobs'] | url https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    [T3-kbd] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x17 -> focus: A "Jobs" href=/
+    key Enter x1 -> focus: A "Jobs" href=/
+  KEYBOARD: Enter on 'Jobs' -> current = ['Jobs'] | url https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+
+=== T4 donation-preset-amount: select a preset donation amount (50/100/200) ===
+    [T4-mouse] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+  MOUSE: click '100' -> selected = ['100'] | requests: []
+  MOUSE: click '200' -> selected = ['200']
+    [T4-kbd] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x40: target donationbutton divs never received focus. Focus sequence: INPUT "" | INPUT "go" | A.more "More" href=/cats | A.more "More" href=/dogs | A.more "More" href=/sheep | A.more "More" href=/horses | A.more "More" href=/alpacas | A "Cats" href=#cats | A "Dogs" href=#dogs | A "Sheep" href=#sheep | A "Horses" href=#horses | A "Alpacas" href=#alpacas | INPUT#freedonation.smallinput "" | A "Home" href=/ | A "Adopt a Pet" href=/ | A "Donate" href=/ | A "Jobs" href=/ | A "About Us" href=/ | BODY | INPUT "" | INPUT "go" | A.more "More" href=/cats | A.more "More" href=/dogs | A.more "More" href=/sheep | A.more "More" href=/horses | A.more "More" href=/alpacas | A "Cats" href=#cats | A "Dogs" href=#dogs | A "Sheep" href=#sheep | A "Horses" href=#horses | A "Alpacas" href=#alpacas | INPUT#freedonation.smallinput "" | A "Home" href=/ | A "Adopt a Pet" href=/ | A "Donate" href=/ | A "Jobs" href=/ | A "About Us" href=/ | BODY | INPUT "" | INPUT "go"
+  KEYBOARD: preset buttons reached by Tab? False | distinct stops in one full cycle: 19
+    [T4-kbd-shift] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x1: target (warm-up) never received focus. Focus sequence: INPUT ""
+  KEYBOARD: Shift+Tab x40 reached donationbutton? False
+    [T4-kbd-arrows] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x13 -> focus: INPUT#freedonation.smallinput ""
+    key Shift+Tab x1 -> focus: A "Alpacas" href=#alpacas
+    key Tab x1 -> focus: INPUT#freedonation.smallinput ""
+    key ArrowUp x1 -> focus: INPUT#freedonation.smallinput ""
+    key ArrowLeft x1 -> focus: INPUT#freedonation.smallinput ""
+    key Enter x1 -> focus: INPUT#freedonation.smallinput ""
+    key Space x1 -> focus: INPUT#freedonation.smallinput ""
+  KEYBOARD: after arrows/Enter/Space -> selected = []
+
+=== T5 donation-other-amount: enter a custom amount in 'Other' ===
+    [T5-mouse] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+  MOUSE: click field, type 25 -> value = 25
+    [T5-kbd] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x13 -> focus: INPUT#freedonation.smallinput ""
+  KEYBOARD: typed 25 -> value = 25
+    key Enter x1 -> focus: INPUT#freedonation.smallinput "25"
+  KEYBOARD: Enter in field -> dialogs: [] | url https://microsoftedge.github.io/Demos/devtools-a11y-testing/ | requests: []
+
+=== T6 donate-button: activate 'Donate' (div.submitbutton) ===
+    [T6-mouse] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+  MOUSE: click 'Donate' -> dialogs: ['alert: Thanks for your donation!'] | network requests during click: [] | url https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    [T6-kbd] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x40: target div.submitbutton never received focus. Focus sequence: INPUT "" | INPUT "go" | A.more "More" href=/cats | A.more "More" href=/dogs | A.more "More" href=/sheep | A.more "More" href=/horses | A.more "More" href=/alpacas | A "Cats" href=#cats | A "Dogs" href=#dogs | A "Sheep" href=#sheep | A "Horses" href=#horses | A "Alpacas" href=#alpacas | INPUT#freedonation.smallinput "" | A "Home" href=/ | A "Adopt a Pet" href=/ | A "Donate" href=/ | A "Jobs" href=/ | A "About Us" href=/ | BODY | INPUT "" | INPUT "go" | A.more "More" href=/cats | A.more "More" href=/dogs | A.more "More" href=/sheep | A.more "More" href=/horses | A.more "More" href=/alpacas | A "Cats" href=#cats | A "Dogs" href=#dogs | A "Sheep" href=#sheep | A "Horses" href=#horses | A "Alpacas" href=#alpacas | INPUT#freedonation.smallinput "" | A "Home" href=/ | A "Adopt a Pet" href=/ | A "Donate" href=/ | A "Jobs" href=/ | A "About Us" href=/ | BODY | INPUT "" | INPUT "go"
+    [T6-kbd-b] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x13 -> focus: INPUT#freedonation.smallinput ""
+    key Enter x1 -> focus: INPUT#freedonation.smallinput "25"
+    key Tab x1 -> focus: A "Home" href=/
+    key Enter x1 -> focus: A "Home" href=/
+    key Space x1 -> focus: A "Home" href=/
+  KEYBOARD: dialogs after Enter in Other / Tab / Enter / Space: [] | requests: []
+
+=== T7 more-link: follow an article 'More' link (href=/cats etc.) ===
+    [T7-mouse] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    [T7-mouse] main frame now at chrome-error://chromewebdata/
+  MOUSE: click 'More' (cats) -> url chrome-error://chromewebdata/
+    [T7-kbd] main frame now at https://microsoftedge.github.io/Demos/devtools-a11y-testing/
+    Tab x3 -> focus: A.more "More" href=/cats
+    [T7-kbd] main frame now at chrome-error://chromewebdata/
+  KEYBOARD: Enter on 'More' (cats) -> url chrome-error://chromewebdata/
+  (navigation attempts to https://microsoftedge.github.io/cats are outside the prefix and were aborted by safety routing; see log)
+
+=== SAFETY LOG (aborted requests / navigations) ===
+  [T7-mouse] ABORTED out-of-scope navigation https://microsoftedge.github.io/cats
+  [T7-kbd] ABORTED out-of-scope navigation https://microsoftedge.github.io/cats
+audit finished 2026-12-12T10:29:33.883084Z

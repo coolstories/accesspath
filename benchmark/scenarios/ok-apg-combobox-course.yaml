@@ -1,0 +1,12 @@
+id: ok-apg-combobox-course
+title: Course registration with an autocomplete combobox
+workflow: Course selection
+objective: Register for Introduction to Statistics in Fall 2026 for credit.
+variants: [accessible]
+steps:
+  - {action: choose, target: Course, value: Introduction to Statistics}
+  - {action: select, target: Term, value: Fall 2026}
+  - {action: activate, target: Register for course}
+completion:
+  server_state: {course: Introduction to Statistics, term: Fall 2026, audit: "false"}
+  text_present: Course added

@@ -1,0 +1,13 @@
+id: ok-apg-datepicker-appointment
+title: Clinic appointment with an APG date picker dialog
+workflow: Appointment scheduling
+objective: Request a follow-up visit for synthetic patient Mina Choi on October 7, 2026.
+variants: [accessible]
+steps:
+  - {action: fill, target: Patient name, value: Mina Choi}
+  - {action: select, target: Visit type, value: Follow-up visit}
+  - {action: set_date, target: Appointment date, value: "2026-10-07"}
+  - {action: activate, target: Request appointment}
+completion:
+  server_state: {patient: Mina Choi, visit_type: Follow-up visit, date: "2026-10-07"}
+  text_present: Appointment requested

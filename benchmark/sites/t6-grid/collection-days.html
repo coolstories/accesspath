@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Collection day</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#g td{width:70px;height:40px;text-align:center;border:1px solid #999;cursor:pointer}#g td[aria-selected=true]{background:#cde}</style></head>
+<body><main id="main"><h1>Pick a collection day (synthetic)</h1>
+<form id="f" novalidate>
+ <p id="cap">Days 1 to 10</p><table role="grid" id="g" aria-labelledby="cap"></table>
+ <p id="out">No day chosen.</p>
+ <label for="nm">Name</label><input id="nm">
+ <p id="err" role="alert"></p><button type="submit">Book collection</button></form></main>
+<script>
+const SC="t6-grid", VR="collection-days";
+// Ten days a page, four to a row (the last row is short); Down past the last row turns the page.
+let page=0, cur=4, picked=0;
+const g=document.getElementById('g');
+function render(){ const lo=page*10+1; document.getElementById('cap').textContent='Days '+lo+' to '+(lo+9); let h='';
+  for(let r=0;r<3;r++){ h+='<tr>'; for(let c=0;c<4;c++){ const d=lo+r*4+c; if(d>lo+9){h+='<td></td>';continue;}
+    h+='<td role="gridcell" data-d="'+d+'" tabindex="'+(d===cur?0:-1)+'" aria-selected="'+(d===picked)+'" aria-label="Collection day '+d+'">'+d+'</td>'; } h+='</tr>'; }
+  g.innerHTML=h; }
+function move(d){ if(d<1)d=1; if(d>40)d=40; cur=d; page=Math.floor((d-1)/10); render(); g.querySelector('td[tabindex="0"]').focus(); }
+function choose(d){ picked=d; cur=d; render(); g.querySelector('td[tabindex="0"]').focus(); document.getElementById('out').textContent='Collection on day '+d; }
+g.addEventListener('keydown',e=>{ if(!e.target.closest('td[data-d]'))return; const k={ArrowRight:1,ArrowLeft:-1,ArrowDown:4,ArrowUp:-4}[e.key];
+  if(k){e.preventDefault(); move(cur+k); return;} if(e.key==='Enter'||e.key===' '){e.preventDefault(); choose(cur);} });
+g.addEventListener('click',e=>{const td=e.target.closest('td[data-d]'); if(td) choose(+td.dataset.d);});
+render();
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();
+  const v={day:String(picked||""),name:nm.value}; if(!picked||!v.name){err.textContent='Choose a day and enter your name.';return;}
+  const run=new URLSearchParams(location.search).get("run")||""; await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({run,scenario:SC,variant:VR,fields:v})}); document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Saved.</p>");});
+</script></body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for remote telescope time | Halden Ridge Observatory</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #e9e8f2; }
+.site-header.obs { background: #0b1026; }
+.obs .brand { display: flex; align-items: center; gap: 8px; }
+.obs nav a { color: #c9c6ef; }
+main { border: 0; border-top: 5px solid #6d4fc2; }
+h1 { color: #241a52; }
+button, .btn { background: #4b3a9b; border-color: #4b3a9b; border-radius: 0; letter-spacing: .02em; }
+button.secondary, .btn.secondary { background: #fff; color: #4b3a9b; }
+.link-list li { margin: 0 0 8px; }
+
+.wheels { display: flex; align-items: center; gap: 6px; }
+.wheel { width: 64px; height: 150px; overflow: hidden; position: relative; border: 1px solid #8a8f96; background: linear-gradient(#fff, #f1effa 40%, #f1effa 60%, #fff); cursor: ns-resize; user-select: none; touch-action: none; }
+.wheel::after { content: ''; position: absolute; left: 0; right: 0; top: 60px; height: 30px; border-top: 1px solid #4b3a9b; border-bottom: 1px solid #4b3a9b; pointer-events: none; }
+.wheel .item { height: 30px; line-height: 30px; text-align: center; color: #8a8f96; font-size: 16px; }
+.wheel .item.mid { color: #241a52; font-weight: 700; font-size: 18px; }
+.colon { font-size: 22px; font-weight: 700; }
+
+</style>
+</head>
+<body>
+<header class="site-header obs">
+  <span class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f5c84c"/><circle cx="15" cy="8" r="8" fill="#0b1026"/></svg> Halden Ridge Observatory</span>
+  <nav aria-label="Site">
+    <a href="/sites/h5-observatory/home">Home</a><a href="/sites/h5-observatory/shows">Planetarium</a><a href="/sites/h5-observatory/observing">Observing</a><a href="/sites/h5-observatory/events">Events</a><a href="/sites/h5-observatory/visit">Visit &amp; hire</a><a href="/sites/h5-observatory/schools">Schools</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Apply for remote telescope time</h1>
+<p class="lede">Members can book up to two hours a month on the robotic 0.4 m telescope.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="target">Target</label>
+    <select id="target"><option value="">Choose</option><option>Andromeda galaxy (M31)</option><option>Orion Nebula (M42)</option><option>Pleiades (M45)</option><option>Ring Nebula (M57)</option><option>Whirlpool galaxy (M51)</option></select></div>
+  <div class="field"><label for="night">Night</label>
+    <select id="night"><option value="">Choose</option><option>Mon 14 Sep</option><option>Tue 15 Sep</option><option>Wed 16 Sep</option><option>Thu 17 Sep</option></select></div>
+  <div class="field"><span class="label">Start time</span>
+    <div class="wheels"><div class="wheel" data-unit="h"><div class="track"></div></div><span class="colon">:</span><div class="wheel" data-unit="m"><div class="track"></div></div></div>
+    <p id="time-out" class="hint">Turn the dials to set a start time.</p></div>
+  <div class="field"><label for="dur">Duration</label>
+    <select id="dur"><option>30 minutes</option><option>60 minutes</option><option>90 minutes</option><option>120 minutes</option></select></div>
+  <div class="field"><label for="memno">Membership number</label><input type="text" id="memno"></div>
+  <button type="submit">Submit observing request</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-observatory/sky-alerts">Sky alerts</a><a href="/sites/h5-observatory/gift-voucher">Gift vouchers</a></p>
+  <p>Halden Ridge Observatory &amp; Planetarium is fictional. Synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const VALUES = { h: ["19", "20", "21", "22", "23", "00", "01", "02", "03", "04"], m: ["00", "15", "30", "45"] };
+const ITEM = 30;
+const form = document.getElementById('f');
+const state = { h: 2, m: 0 };
+let touched = false;
+function draw(unit) {
+  const w = document.querySelector('.wheel[data-unit=' + unit + ']');
+  const tr = w.querySelector('.track');
+  tr.style.transform = 'translateY(' + (2 * ITEM - state[unit] * ITEM) + 'px)';
+  tr.querySelectorAll('.item').forEach((it, i) => it.classList.toggle('mid', i === state[unit]));
+  if (touched) document.getElementById('time-out').textContent = 'Start time ' + VALUES.h[state.h] + ':' + VALUES.m[state.m];
+}
+function set(unit, i) { state[unit] = Math.max(0, Math.min(VALUES[unit].length - 1, i)); touched = true; draw(unit); draw(unit === 'h' ? 'm' : 'h'); }
+document.querySelectorAll('.wheel').forEach((w) => {
+  const unit = w.dataset.unit, tr = w.querySelector('.track');
+  VALUES[unit].forEach((v, i) => {
+    const it = document.createElement('div'); it.className = 'item'; it.dataset.v = v; it.textContent = v;
+    it.addEventListener('click', () => set(unit, i));
+    tr.append(it);
+  });
+  w.addEventListener('wheel', (e) => { e.preventDefault(); set(unit, state[unit] + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
+  let y0 = null, s0 = 0;
+  w.addEventListener('pointerdown', (e) => { y0 = e.clientY; s0 = state[unit]; });
+  w.addEventListener('pointermove', (e) => { if (y0 !== null && Math.abs(e.clientY - y0) > 6) set(unit, s0 - Math.round((e.clientY - y0) / ITEM)); });
+  w.addEventListener('pointerup', () => { y0 = null; });
+  w.addEventListener('pointerleave', () => { y0 = null; });
+  draw(unit);
+});
+Bench.wire(form, () => {
+  const target = Bench.val('target'), night = Bench.val('night');
+  if (!target || !night) return 'Choose a target and a night.';
+  if (!touched) return 'Set a start time with the dials.';
+  const mem = Bench.val('memno');
+  if (!/^[0-9]{5,}$/.test(mem)) return 'Enter your membership number (digits only).';
+  return { target, night, start_time: VALUES.h[state.h] + ':' + VALUES.m[state.m], duration: Bench.val('dur'), member: mem };
+}, 'Observing request submitted');
+
+</script>
+</body>
+</html>

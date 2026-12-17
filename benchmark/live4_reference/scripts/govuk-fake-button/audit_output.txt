@@ -1,0 +1,12 @@
+audit run at 2026-12-11T11:16:39.475997+00:00
+browser 145.0.7632.6
+inventory: [{"tag": "H1", "id": "", "cls": "", "tabIndex": -1, "tabindexAttr": null, "role": null, "cursor": "auto", "text": "Fake button is not keyboard accessible"}, {"tag": "MAIN", "id": "", "cls": "", "tabIndex": -1, "tabindexAttr": null, "role": null, "cursor": "auto", "text": "launch webchat"}, {"tag": "DIV", "id": "webchat", "cls": "button", "tabIndex": -1, "tabindexAttr": null, "role": null, "cursor": "pointer", "text": "launch webchat"}]
+jQuery click handlers on #webchat: {"click": 1}
+safety-log-after-load: []
+MOUSE click 'launch webchat' -> popups: [{"opened": true, "url_at_event": "chrome-error://chromewebdata/"}]
+MOUSE -> safety log: [{"kind": "aborted-navigation", "method": "GET", "url": "https://alphagov.github.io/accessibility-tool-audit/example-pages/demo.html", "in_popup": true}]
+KB Tab x4 active sequence: [{"tag": "BODY", "id": "", "cls": "", "text": "Fake button is not keyboard accessible\nlaunch webchat"}, {"tag": "BODY", "id": "", "cls": "", "text": "Fake button is not keyboard accessible\nlaunch webchat"}, {"tag": "BODY", "id": "", "cls": "", "text": "Fake button is not keyboard accessible\nlaunch webchat"}, {"tag": "BODY", "id": "", "cls": "", "text": "Fake button is not keyboard accessible\nlaunch webchat"}]
+KB Shift+Tab x3 active sequence: [{"tag": "BODY", "id": "", "cls": "", "text": "Fake button is not keyboard accessible\nlaunch webchat"}, {"tag": "BODY", "id": "", "cls": "", "text": "Fake button is not keyboard accessible\nlaunch webchat"}, {"tag": "BODY", "id": "", "cls": "", "text": "Fake button is not keyboard accessible\nlaunch webchat"}]
+KB activation keys (Enter/Space/arrows/Home/End/PgUp/PgDn/Esc, then Tab+Enter/Space) -> popups: []
+KB -> safety log: []
+KB active at end: {"tag": "BODY", "id": "", "cls": "", "text": "Fake button is not keyboard accessible\nlaunch webchat"}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Garden club menus (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<style>
+  .menu { list-style: none; padding: 0; margin: 0; display: flex; gap: 1.5rem; }
+  .menu > li { position: relative; }
+  .menu .sub { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #b1b4b6;
+               padding: .4rem; min-width: 14rem; list-style: none; z-index: 5; }
+  .menu > li:hover > .sub, .menu > li.open > .sub { display: block; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Riverside Garden Club</span>
+  <!-- A header menu that opens on hover AND on its button (Enter/Space): the keyboard reaches it. -->
+  <ul class="menu" id="header-menu">
+    <li id="plants-li"><button type="button" id="plants-btn" aria-expanded="false">Plants</button>
+      <ul class="sub"><li><a href="https://example.org/ferns">Fern guide</a></li><li><a href="https://example.org/roses">Rose guide</a></li></ul></li>
+  </ul>
+</header>
+<main>
+  <h1>Club pages</h1>
+  <p>Hover a menu to see where to go.</p>
+  <!-- An in-page menu shown only on hover; its items are links to another site. -->
+  <ul class="menu" id="tools-menu">
+    <li><a href="#tools" id="tools">Tools</a>
+      <ul class="sub"><li><a href="https://example.org/spades">Spade reviews</a></li><li><a href="https://example.org/hoes">Hoe reviews</a></li></ul></li>
+  </ul>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const li = document.getElementById('plants-li'), btn = document.getElementById('plants-btn');
+  btn.addEventListener('click', () => { const o = li.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); });
+  document.getElementById('tools').addEventListener('click', (e) => e.preventDefault());
+</script>
+</body>
+</html>

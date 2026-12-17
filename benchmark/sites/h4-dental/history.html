@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical history | Harbourview Family Dental</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f7fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:#1f3b5a}
+.hv-top{background:#fff;border-bottom:3px solid #6aa7d8;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.hv-brand{font-family:Georgia,serif;font-size:21px;color:#1f3b5a;text-decoration:none;display:flex;align-items:center;gap:10px}
+.hv-top nav a{color:#1f3b5a;text-decoration:none;margin-left:20px;font-weight:600}
+.hv-top nav a.cta{background:#1f3b5a;color:#fff;padding:7px 14px;border-radius:18px}
+main{border-radius:16px;border:0;box-shadow:0 2px 14px rgba(31,59,90,.08)}
+.hv-foot{max-width:760px;margin:0 auto 30px;padding:14px 0;color:#4a5a6a;font-size:13px;border-top:1px solid #d5e1ec}
+.hv-foot a{color:#1f3b5a;font-weight:600}
+button,.btn{background:#2f6fa3;border-color:#2f6fa3;border-radius:6px}
+button.secondary{background:#fff;color:#2f6fa3}
+.section-links{list-style:none;padding:0}.section-links li{margin:10px 0;padding:10px 14px;background:#f3f7fb;border-radius:8px}
+.section-links a{color:#1f3b5a;font-weight:700}
+
+.acc{border:1px solid #c9d8e6;border-radius:10px;margin-bottom:14px;overflow:hidden}
+.acc-head{padding:12px 16px;background:#f3f7fb;font-weight:700;color:#1f3b5a;cursor:pointer;border-top:1px solid #c9d8e6;display:flex;justify-content:space-between}
+.acc-head:first-child{border-top:0}.acc-head::after{content:'+';font-size:18px}.acc-head.open::after{content:'\2212'}
+.acc-body{padding:12px 16px}
+</style>
+</head>
+<body>
+<header class="hv-top"><a class="hv-brand" href="/sites/h4-dental/home"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M5 2c3 0 5 2 8 2s5-2 8-2 4 3 4 7-2 6-3 10-2 7-4 7-2-6-5-6-3 6-5 6-3-3-4-7S1 13 1 9s1-7 4-7z" fill="#fff" stroke="#2f6fa3" stroke-width="2"/></svg>Harbourview Family Dental</a>
+<nav aria-label="Main"><a href="/sites/h4-dental/patients">Patients</a><a href="/sites/h4-dental/treatments">Treatments</a><a href="/sites/h4-dental/fees">Fees</a><a class="cta" href="/sites/h4-dental/book">Book online</a></nav></header>
+<main id="main">
+
+<h1>Medical history</h1>
+<p class="lede">Please answer every section. Tap a heading to open it.</p>
+<form id="f" novalidate>
+  <div class="acc" id="acc">
+    <div class="acc-head" data-for="sec-1">1. General health</div>
+    <div class="acc-body" id="sec-1">
+      <div class="field"><label for="mh-gp">Your doctor's practice</label><input id="mh-gp" type="text"></div>
+      <fieldset><legend>Do you smoke or vape?</legend><label><input type="radio" name="smoke" value="Yes"> Yes</label> <label><input type="radio" name="smoke" value="No"> No</label></fieldset></div>
+    <div class="acc-head" data-for="sec-2">2. Medicines</div>
+    <div class="acc-body" id="sec-2" hidden>
+      <div class="field"><label for="mh-meds">Medicines you take regularly</label><textarea id="mh-meds"></textarea></div></div>
+    <div class="acc-head" data-for="sec-3">3. Allergies</div>
+    <div class="acc-body" id="sec-3" hidden>
+      <fieldset><legend>Are you allergic to penicillin, latex or local anaesthetic?</legend>
+        <label><input type="radio" name="allergy" value="Yes" id="al-yes"> Yes</label> <label><input type="radio" name="allergy" value="No" id="al-no"> No</label></fieldset>
+      <div class="field"><label for="mh-al-details">If yes, please give details</label><input id="mh-al-details" type="text"></div></div>
+    <div class="acc-head" data-for="sec-4">4. Previous dental care</div>
+    <div class="acc-body" id="sec-4" hidden>
+      <div class="field"><label for="mh-last">Last visit to a dentist</label><select id="mh-last"><option>Within a year</option><option>1 to 3 years ago</option><option>More than 3 years ago</option><option>Never</option></select></div></div>
+  </div>
+  <div class="field"><label for="mh-name">Patient name</label><input id="mh-name" type="text"></div>
+  <button type="submit">Submit medical history</button>
+</form>
+</main>
+<footer class="hv-foot">Mon&ndash;Fri 8:00&ndash;18:00, Sat 9:00&ndash;13:00 &middot; <a href="/sites/h4-dental/callback">Request a call back</a> &middot; Harbourview Family Dental is fictional; this is a synthetic test site.</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const acc = document.getElementById('acc');
+acc.querySelector('.acc-head').classList.add('open');
+acc.addEventListener('click', (e) => {
+  const h = e.target.closest('.acc-head'); if (!h) return;
+  const body = document.getElementById(h.dataset.for);
+  body.hidden = !body.hidden; h.classList.toggle('open', !body.hidden);
+});
+Bench.wire(document.getElementById('f'), () => {
+  const smoke = document.querySelector('input[name=smoke]:checked'), al = document.querySelector('input[name=allergy]:checked');
+  if (!smoke) return 'Please answer the question about smoking (section 1).';
+  if (!al) return 'Please answer the allergy question (section 3).';
+  if (!Bench.val('mh-name')) return 'Please enter the patient name.';
+  return { smoke: smoke.value, allergy: al.value, allergy_details: Bench.val('mh-al-details'), medicines: Bench.val('mh-meds'), last_visit: Bench.val('mh-last'), name: Bench.val('mh-name') };
+}, 'Thank you. Your medical history is on file.');
+
+</script>
+</body>
+</html>

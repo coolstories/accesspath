@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Household registration · Hollowbrook Community Pantry</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #fbf5ec; font-size: 16px; }
+.site-header { background: #7a3e12; }
+main { border: 2px dashed #e2c9a6; }
+h1 { color: #7a3e12; }
+button, .btn { background: #b5541b; border-color: #b5541b; border-radius: 6px; }
+.site-footer a { color: #7a3e12; }
+.aside { margin-top: 18px; font-size: 15px; }
+.acc { border: 1px solid #e2c9a6; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+.acc-head { background: #fff4e6; padding: 10px 14px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; color: #5c2d0c; }
+.acc-body { padding: 12px 14px; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Hollowbrook Community Pantry</span><nav><a href="/sites/portal-pantry/home">Home</a></nav></header>
+<main>
+<h1>Register your household</h1>
+<p class="lede">Registration lets us plan bags for the right number of people.</p>
+<form id="rg" novalidate>
+  <div class="acc">
+    <div class="acc-head" data-panel="sec-house">1. Your household <span class="sign">&minus;</span></div>
+    <div class="acc-body" id="sec-house">
+      <div class="field"><label for="rg-name">Main contact</label><input type="text" id="rg-name"></div>
+      <div class="field"><label for="rg-size">People in the household</label>
+        <select id="rg-size"><option value="">Choose&hellip;</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+    </div>
+  </div>
+  <div class="acc">
+    <div class="acc-head" data-panel="sec-where">2. Where you live <span class="sign">+</span></div>
+    <div class="acc-body" id="sec-where" hidden>
+      <div class="field"><label for="rg-street">Street and number</label><input type="text" id="rg-street"></div>
+      <div class="field"><label for="rg-ward">Ward</label>
+        <select id="rg-ward"><option value="">Choose&hellip;</option><option>North ward</option><option>River ward</option><option>Hill ward</option></select></div>
+    </div>
+  </div>
+  <div class="acc">
+    <div class="acc-head" data-panel="sec-diet">3. Dietary needs <span class="sign">+</span></div>
+    <div class="acc-body" id="sec-diet" hidden>
+      <label><input type="checkbox" name="diet" value="Vegetarian"> Vegetarian</label><br>
+      <label><input type="checkbox" name="diet" value="Halal"> Halal</label><br>
+      <label><input type="checkbox" name="diet" value="Gluten-free"> Gluten-free</label><br>
+      <label><input type="checkbox" name="diet" value="Nut allergy"> Nut allergy</label>
+    </div>
+  </div>
+  <button type="submit">Register household</button>
+</form>
+<p class="aside">In a hurry? <a href="/sites/portal-pantry/register-short">Use the quick registration</a>.</p>
+</main>
+<footer class="site-footer">Hollowbrook Community Pantry is a fictional organisation. <a href="/sites/portal-pantry/home">Back to the pantry</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  document.querySelectorAll('.acc-head').forEach((h) => h.addEventListener('click', () => {
+    const p = document.getElementById(h.dataset.panel);
+    p.hidden = !p.hidden;
+    h.querySelector('.sign').textContent = p.hidden ? '+' : '−';
+  }));
+  const form = document.getElementById('rg');
+  Bench.wire(form, () => {
+    if (!Bench.val('rg-name') || !Bench.val('rg-size')) return 'Tell us the main contact and household size.';
+    if (!Bench.val('rg-street') || !Bench.val('rg-ward')) return 'Tell us where you live (section 2).';
+    const diet = Array.from(form.querySelectorAll('input[name=diet]:checked')).map((c) => c.value);
+    return { contact: Bench.val('rg-name'), size: Bench.val('rg-size'), street: Bench.val('rg-street'), ward: Bench.val('rg-ward'), dietary: diet.join('; ') };
+  }, 'Household registered');
+})();
+</script>
+</body>
+</html>

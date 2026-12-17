@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donations · Hollowbrook Community Pantry</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #fbf5ec; font-size: 16px; }
+.site-header { background: #7a3e12; }
+main { border: 2px dashed #e2c9a6; }
+h1 { color: #7a3e12; }
+button, .btn { background: #b5541b; border-color: #b5541b; border-radius: 6px; }
+.site-footer a { color: #7a3e12; }
+.aside { margin-top: 18px; font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 2px solid #d9a57a; border-radius: 20px; padding: 6px 14px; cursor: pointer; background: #fff; }
+.chip:has(input:checked) { background: #ffe0c2; border-color: #b5541b; }
+.chip:has(input:focus-visible) { outline: 3px solid #c4570c; outline-offset: 2px; }
+button.quiet { background: #d7d3cc; color: #6f6a62; border-color: #bdb7ad; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Hollowbrook Community Pantry</span><nav><a href="/sites/portal-pantry/home">Home</a></nav></header>
+<main>
+<h1>Drop off donations</h1>
+<p class="lede">Let us know what you are bringing so we can make space on the shelves.</p>
+<form id="dg" novalidate>
+  <div class="field"><label for="dg-name">Your name</label><input type="text" id="dg-name"></div>
+  <fieldset><legend>What are you bringing?</legend>
+    <div class="chips">
+      <label class="chip"><input type="checkbox" class="sr-only" name="cat" value="Canned goods">Canned goods</label>
+      <label class="chip"><input type="checkbox" class="sr-only" name="cat" value="Dry pasta and rice">Dry pasta and rice</label>
+      <label class="chip"><input type="checkbox" class="sr-only" name="cat" value="Toiletries">Toiletries</label>
+      <label class="chip"><input type="checkbox" class="sr-only" name="cat" value="Baby supplies">Baby supplies</label>
+    </div>
+  </fieldset>
+  <div class="field"><label for="dg-when">Drop-off day</label>
+    <select id="dg-when"><option value="">Choose&hellip;</option><option>Monday evening</option><option>Wednesday morning</option><option>Saturday morning</option></select></div>
+  <button type="submit" class="quiet">Log my drop-off</button>
+</form>
+</main>
+<footer class="site-footer">Hollowbrook Community Pantry is a fictional organisation. <a href="/sites/portal-pantry/home">Back to the pantry</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('dg');
+  Bench.wire(form, () => {
+    const cats = Array.from(form.querySelectorAll('input[name=cat]:checked')).map((c) => c.value);
+    if (!Bench.val('dg-name')) return 'Add your name.';
+    if (!cats.length) return 'Choose at least one kind of donation.';
+    if (!Bench.val('dg-when')) return 'Choose a drop-off day.';
+    return { name: Bench.val('dg-name'), categories: cats.join('; '), day: Bench.val('dg-when') };
+  }, 'Drop-off logged');
+})();
+</script>
+</body>
+</html>

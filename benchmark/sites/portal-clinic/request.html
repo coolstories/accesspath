@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Request a vaccination (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Harbor Health Network</span>
+  <nav aria-label="Main"><a href="/sites/portal-clinic/home">Home</a><a href="/sites/portal-clinic/about">About us</a></nav>
+</header>
+<main>
+  <h1>Request a vaccination by form</h1>
+  <p>Requests are confirmed by phone within 2 business days. Exact times cannot be chosen on this form.</p>
+  <form id="req" novalidate>
+    <div class="field"><label for="patient">Patient name</label><input id="patient" type="text" autocomplete="off"></div>
+    <div class="field"><label for="tod">Preferred time of day</label>
+      <select id="tod"><option value="">Choose…</option><option>Morning</option><option>Afternoon</option></select></div>
+    <button type="submit">Send request</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  Bench.wire(document.getElementById('req'), () => {
+    const f = { patient: Bench.val('patient'), time_of_day: Bench.val('tod') };
+    if (!f.patient || !f.time_of_day) return 'Please enter a name and a time of day.';
+    return f;
+  }, 'Request sent');
+</script>
+</body>
+</html>

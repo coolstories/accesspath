@@ -1,0 +1,58 @@
+# Render Blueprint: AccessPath on Render's free plan (no paid instance, no card). See deploy/README.md.
+# Secrets are marked sync: false: Render asks for them in the dashboard; they are never stored in this file.
+services:
+  # The app: API + UI. Free web services sleep after 15 idle minutes and wake in about a minute.
+  - type: web
+    name: accesspath-app
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: ACCESSPATH_INVITE_CODES          # comma-separated, each at least 8 characters
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: NOTTE_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY             # the secret (service) key; the bucket stays private
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: accesspath
+      - key: ACCESSPATH_SESSION_SECRET         # signs sign-in cookies; generated once by Render
+        generateValue: true
+      - key: ACCESSPATH_LLM_MODEL
+        value: deepseek/deepseek-v4.1-flash-1017
+      - key: ACCESSPATH_ESCALATION_MODEL       # empty: no stronger, paid fallback model
+        value: ""
+      - key: ACCESSPATH_CLOUD_AUDIT_USD
+        value: "0.50"
+      - key: ACCESSPATH_CLOUD_DAILY_USD
+        value: "5.00"
+      - key: ACCESSPATH_CLOUD_DAILY_AUDITS
+        value: "20"
+      - key: ACCESSPATH_CLOUD_AUDIT_MINUTES
+        value: "20"
+      - key: ACCESSPATH_CLOUD_STORAGE_MB
+        value: "800"
+      - key: NOTTE_REQUEST_ORIGIN
+        value: accesspath
+
+  # The front door: a static page (free, never sleeps) that wakes the app and then opens it.
+  - type: web
+    name: accesspath
+    runtime: static
+    buildCommand: sed -i "s/__APP_HOST__/${APP_HOST}/g" deploy/boot/index.html
+    staticPublishPath: ./deploy/boot
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-store
+    envVars:
+      - key: APP_HOST                          # the app's public host name (check it in the dashboard after creation)
+        value: accesspath-app.onrender.com

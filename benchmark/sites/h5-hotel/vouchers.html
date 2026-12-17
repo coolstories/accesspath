@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift vouchers | Saltmarsh & Linden Hotels</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f4f1ea; font-family: "Helvetica Neue", Arial, sans-serif; }
+.h-top { background: #0f3b3a; padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+.h-brand { color: #f4f1ea; font-family: Georgia, serif; font-size: 21px; letter-spacing: .04em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.h-top nav a { color: #e9dfc8; text-decoration: none; margin-left: 20px; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
+.h-top nav a:hover { color: #fff; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1 { font-family: Georgia, serif; font-weight: 400; font-size: 28px; color: #0f3b3a; }
+h2 { font-family: Georgia, serif; font-weight: 400; color: #0f3b3a; }
+main button, main .btn { background: #b08d57; border-color: #b08d57; color: #fff; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; padding: 10px 18px; border-radius: 0; }
+main button.secondary { background: #fff; color: #0f3b3a; border-color: #0f3b3a; }
+main button[disabled] { opacity: .45; cursor: not-allowed; }
+.h-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5d5a52; display: flex; gap: 16px; }
+.h-foot a { color: #0f3b3a; }
+.links { list-style: none; padding: 0; }
+.links li { margin: 8px 0; }
+.links a { color: #0f3b3a; font-size: 16px; }
+
+.amt { display: flex; gap: 0; border: none; padding: 0; }
+.amt legend { margin-bottom: 6px; }
+.amt label { position: relative; }
+.amt input { position: absolute; opacity: 0; }
+.amt span { display: inline-block; padding: 9px 20px; border: 1px solid #0f3b3a; margin-right: -1px; cursor: pointer; }
+.amt input:checked + span { background: #0f3b3a; color: #fff; }
+.amt input:focus-visible + span { outline: 3px solid #c4570c; outline-offset: 1px; }
+.rte-bar { border: 1px solid #8a8f96; border-bottom: none; padding: 4px 8px; display: flex; gap: 12px; background: #f4f1ea; width: 100%; }
+.rte { border: 1px solid #8a8f96; min-height: 90px; padding: 8px; white-space: pre-wrap; tab-size: 4; background: #fff; }
+
+</style>
+</head>
+<body>
+<header class="h-top">
+  <a class="h-brand" href="/sites/h5-hotel/home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#c9a96e" stroke-width="2"/><path d="M6 15 q7 -9 14 0" stroke="#c9a96e" stroke-width="2" fill="none"/></svg>Saltmarsh &amp; Linden</a>
+  <nav aria-label="Site"><a href="/sites/h5-hotel/hotels">Our hotels</a><a href="/sites/h5-hotel/book">Book a room</a><a href="/sites/h5-hotel/your-stay">Your stay</a><a href="/sites/h5-hotel/vouchers">Gift vouchers</a></nav>
+</header>
+<main id="main">
+<h1>Send a gift voucher</h1>
+<p class="lede">Printed on heavy card and valid for two years at both hotels.</p>
+<form id="f" novalidate>
+  <fieldset class="amt"><legend>Amount</legend>
+    <label><input type="radio" name="vamt" value="50"><span>50</span></label><label><input type="radio" name="vamt" value="100"><span>100</span></label><label><input type="radio" name="vamt" value="150"><span>150</span></label><label><input type="radio" name="vamt" value="250"><span>250</span></label></fieldset>
+  <div class="field"><label for="vname">Recipient's name</label><input type="text" id="vname"></div>
+  <div class="field"><label for="vemail">Recipient's email</label><input type="email" id="vemail"></div>
+  <div class="field"><label for="vdate">Deliver on</label><input type="date" id="vdate"></div>
+  <div class="field"><span class="label" id="vmsg-l">Message for the card</span>
+    <div class="rte-bar" aria-hidden="true"><b>B</b><i>I</i><span>&#8677;</span></div>
+    <div id="vmsg" class="rte" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="vmsg-l"></div></div>
+  <button type="button" id="vsend">Send gift voucher</button>
+</form>
+</main>
+<footer class="h-foot"><a href="/sites/h5-hotel/enquiry">Book by request</a><a href="/sites/h5-hotel/policies">House policies</a><span>Saltmarsh &amp; Linden Hotels is fictional. Synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+const form = document.getElementById('f'); const msg = document.getElementById('vmsg');
+msg.addEventListener('keydown', function (e) {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    if (!e.shiftKey) document.execCommand('insertText', false, '\t');
+  }
+});
+form.addEventListener('submit', function (e) { e.preventDefault(); });
+document.getElementById('vsend').addEventListener('click', async function () {
+  const amt = document.querySelector('input[name=vamt]:checked');
+  if (!amt) { Bench.showError(form, 'Choose an amount.'); return; }
+  if (!Bench.val('vname') || !Bench.val('vemail') || !Bench.val('vdate')) { Bench.showError(form, 'Please fill in the recipient and date.'); return; }
+  if (!msg.textContent.trim()) { Bench.showError(form, 'Write a message for the card.'); return; }
+  try {
+    const res = await Bench.submit({ amount: amt.value, recipient: Bench.val('vname'), email: Bench.val('vemail'), date: Bench.val('vdate'), message: msg.textContent.trim() });
+    Bench.confirmation(form, 'Gift voucher on its way', res.reference);
+  } catch (err) { Bench.showError(form, 'Something went wrong. Please try again.'); }
+});
+})();
+</script>
+</body>
+</html>

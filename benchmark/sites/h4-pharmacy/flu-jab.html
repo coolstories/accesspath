@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a flu vaccination - Corvelle Street Pharmacy</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eef4f1; }
+.ph-top { background: #0f5c4a; color: #fff; display: flex; align-items: center; gap: 28px; padding: 12px 28px; flex-wrap: wrap; }
+.ph-brand { color: #fff; font-weight: 700; font-size: 18px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.ph-nav { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+.ph-nav a, .ph-menulabel { color: #e8fff6; text-decoration: none; cursor: pointer; }
+.ph-nav a:hover { text-decoration: underline; }
+.ph-hasmenu { position: relative; padding-bottom: 6px; margin-bottom: -6px; }
+.ph-drop { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #9bbcae; list-style: none; margin: 0; padding: 6px 0; min-width: 210px; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+.ph-hasmenu:hover .ph-drop { display: block; }
+.ph-drop a { color: #0f5c4a; display: block; padding: 6px 14px; }
+.ph-open { margin: 0 0 0 auto; font-size: 13px; color: #bfeedd; }
+main { border-radius: 10px; border-color: #cfe0d8; }
+button, .btn { background: #0f5c4a; border-color: #0f5c4a; border-radius: 20px; }
+button.secondary { background: #fff; color: #0f5c4a; }
+:focus-visible { outline-color: #d9480f; }
+.ph-foot a { margin-right: 14px; }
+
+.fj-cal { border: 1px solid #cfe0d8; border-radius: 10px; padding: 10px 14px; max-width: 360px; margin-bottom: 14px; }
+.fj-head { display: flex; justify-content: space-between; align-items: center; }
+.fj-head h2 { font-size: 16px; margin: 0; }
+.fj-head button { padding: 2px 12px; }
+#fj-grid { border-collapse: collapse; width: 100%; }
+#fj-grid th { font-size: 12px; color: #4a4f57; }
+#fj-grid abbr { text-decoration: none; }
+.fj-day { text-align: center; padding: 7px 0; cursor: pointer; border-radius: 50%; }
+.fj-day:hover { background: #e3f4ec; }
+.fj-day[aria-disabled=true] { color: #a5aaa8; cursor: default; text-decoration: line-through; }
+.fj-day[aria-selected=true] { background: #0f5c4a; color: #fff; }
+.fj-times { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.fj-time { background: #fff; color: #0f5c4a; }
+.fj-time[aria-pressed=true] { background: #0f5c4a; color: #fff; }
+</style>
+</head>
+<body>
+<header class="ph-top">
+  <a class="ph-brand" href="/sites/h4-pharmacy/home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="9" y="2" width="8" height="22" rx="2" fill="#7fe0b8"/><rect x="2" y="9" width="22" height="8" rx="2" fill="#7fe0b8"/></svg>Corvelle Street Pharmacy</a>
+  <nav aria-label="Main"><ul class="ph-nav">
+    <li><a href="/sites/h4-pharmacy/prescriptions">Prescriptions</a></li>
+    <li><a href="/sites/h4-pharmacy/services">Services</a></li>
+    <li><a href="/sites/h4-pharmacy/shop">Shop</a></li>
+    <li class="ph-hasmenu"><span class="ph-menulabel">Health A to Z &#9662;</span>
+      <ul class="ph-drop">
+        <li><a href="/sites/h4-pharmacy/conditions#colds">Colds and flu</a></li>
+        <li><a href="/sites/h4-pharmacy/conditions#hayfever">Hay fever</a></li>
+        <li><a href="/sites/h4-pharmacy/conditions#sleep">Sleep problems</a></li>
+        <li><a href="/sites/h4-pharmacy/conditions">All conditions</a></li>
+      </ul></li>
+  </ul></nav>
+  <p class="ph-open">Open today 8:30 to 18:30</p>
+</header>
+<main id="main">
+<h1>Book a flu vaccination</h1>
+<p class="lede">Appointments take about ten minutes. Please wear a short-sleeved top.</p>
+<form id="fj-form" novalidate>
+  <div class="field"><label for="fj-name">Patient name</label><input type="text" id="fj-name" autocomplete="name"></div>
+  <div class="field"><label for="fj-phone">Mobile number</label><input type="tel" id="fj-phone" autocomplete="tel"></div>
+  <div class="field"><label for="fj-reason">Why are you having the vaccine?</label>
+    <select id="fj-reason"><option value="">Choose a reason</option><option>Aged 65 or over</option><option>Pregnant</option><option>Long-term health condition</option><option>Carer</option><option>Paying privately</option></select></div>
+  <div class="fj-cal">
+    <div class="fj-head"><button type="button" class="secondary" id="fj-prev" aria-label="Previous month">&#8249;</button><h2 id="fj-month" aria-live="polite">October 2026</h2><button type="button" class="secondary" id="fj-nextm" aria-label="Next month">&#8250;</button></div>
+    <table role="grid" aria-labelledby="fj-month" id="fj-grid"><thead><tr>
+      <th scope="col"><abbr title="Monday">Mo</abbr></th><th scope="col"><abbr title="Tuesday">Tu</abbr></th><th scope="col"><abbr title="Wednesday">We</abbr></th><th scope="col"><abbr title="Thursday">Th</abbr></th><th scope="col"><abbr title="Friday">Fr</abbr></th><th scope="col"><abbr title="Saturday">Sa</abbr></th><th scope="col"><abbr title="Sunday">Su</abbr></th>
+    </tr></thead><tbody></tbody></table>
+    <p class="hint">Use the arrow keys to move between days. We are closed on Sundays.</p>
+  </div>
+  <input type="hidden" id="fj-date">
+  <div id="fj-times" aria-live="polite"></div>
+  <button type="submit" id="fj-submit">Book my vaccination</button>
+</form>
+</main>
+<footer class="site-footer ph-foot"><p>Corvelle Street Pharmacy, 14 Corvelle Street. A fictional pharmacy on a synthetic test site.</p>
+<a href="/sites/h4-pharmacy/home">Home</a><a href="/sites/h4-pharmacy/services">All services</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('fj-form');
+  const grid = document.getElementById('fj-grid');
+  const tbody = grid.querySelector('tbody');
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const first = new Date(2026, 9, 1), last = new Date(2026, 10, 30);
+  let view = new Date(2026, 9, 1), focusDate = new Date(2026, 9, 1), picked = null, time = '';
+  const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const isOpen = (d) => d >= first && d <= last && d.getDay() !== 0;
+  function render(moveFocus) {
+    document.getElementById('fj-month').textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear();
+    tbody.innerHTML = '';
+    const offset = (new Date(view.getFullYear(), view.getMonth(), 1).getDay() + 6) % 7;
+    const count = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    let tr = document.createElement('tr');
+    for (let i = 0; i < offset; i++) tr.appendChild(document.createElement('td'));
+    for (let n = 1; n <= count; n++) {
+      const d = new Date(view.getFullYear(), view.getMonth(), n);
+      const td = document.createElement('td');
+      td.id = 'fj-d-' + iso(d);
+      td.dataset.date = iso(d);
+      td.className = 'fj-day';
+      td.textContent = n;
+      td.tabIndex = -1;
+      td.setAttribute('aria-label', DAYS[d.getDay()] + ' ' + n + ' ' + MONTHS[d.getMonth()]);
+      if (!isOpen(d)) td.setAttribute('aria-disabled', 'true');
+      td.setAttribute('aria-selected', picked && iso(picked) === iso(d) ? 'true' : 'false');
+      tr.appendChild(td);
+      if ((offset + n) % 7 === 0) { tbody.appendChild(tr); tr = document.createElement('tr'); }
+    }
+    if (tr.children.length) { while (tr.children.length < 7) tr.appendChild(document.createElement('td')); tbody.appendChild(tr); }
+    const f = document.getElementById('fj-d-' + iso(focusDate));
+    if (f) { f.tabIndex = 0; if (moveFocus) f.focus(); }
+    document.getElementById('fj-prev').disabled = view.getMonth() === first.getMonth();
+    document.getElementById('fj-nextm').disabled = view.getMonth() === last.getMonth();
+  }
+  function moveTo(d) {
+    if (d < first || d > last) return;
+    focusDate = d;
+    if (d.getMonth() !== view.getMonth()) view = new Date(d.getFullYear(), d.getMonth(), 1);
+    render(true);
+  }
+  function choose(td) {
+    if (td.getAttribute('aria-disabled') === 'true') return;
+    picked = new Date(td.dataset.date + 'T00:00'); focusDate = picked; time = '';
+    render(true);
+    document.getElementById('fj-date').value = iso(picked);
+    const box = document.getElementById('fj-times');
+    box.innerHTML = '<p class="hint">Checking free times…</p>';
+    const day = picked;
+    setTimeout(() => {
+      const times = day.getDay() === 6 ? ['09:20', '10:00', '10:40', '11:20'] : ['09:20', '10:00', '10:40', '11:20', '14:00', '15:40'];
+      box.innerHTML = '<p class="fj-times-h" id="fj-times-h">Free times on ' + DAYS[day.getDay()] + ' ' + day.getDate() + ' ' + MONTHS[day.getMonth()] + '</p><div class="fj-times" role="group" aria-labelledby="fj-times-h"></div>';
+      const g = box.querySelector('.fj-times');
+      times.forEach((t) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'fj-time'; b.textContent = t; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => { time = t; g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); });
+        g.appendChild(b);
+      });
+    }, 350);
+  }
+  grid.addEventListener('keydown', (e) => {
+    const td = e.target.closest('td[data-date]');
+    if (!td) return;
+    const d = new Date(focusDate);
+    const dow = (d.getDay() + 6) % 7;
+    if (e.key === 'ArrowRight') d.setDate(d.getDate() + 1);
+    else if (e.key === 'ArrowLeft') d.setDate(d.getDate() - 1);
+    else if (e.key === 'ArrowDown') d.setDate(d.getDate() + 7);
+    else if (e.key === 'ArrowUp') d.setDate(d.getDate() - 7);
+    else if (e.key === 'Home') d.setDate(d.getDate() - dow);
+    else if (e.key === 'End') d.setDate(d.getDate() + (6 - dow));
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(td); return; }
+    else return;
+    e.preventDefault();
+    moveTo(d);
+  });
+  grid.addEventListener('click', (e) => {
+    const td = e.target.closest('td[data-date]');
+    if (td) { focusDate = new Date(td.dataset.date + 'T00:00'); choose(td); }
+  });
+  document.getElementById('fj-prev').addEventListener('click', () => { view = new Date(2026, 9, 1); focusDate = new Date(2026, 9, 1); render(false); });
+  document.getElementById('fj-nextm').addEventListener('click', () => { view = new Date(2026, 10, 1); focusDate = new Date(2026, 10, 2); render(false); });
+  render(false);
+  Bench.wire(form, () => {
+    if (!Bench.val('fj-name')) return 'Enter the patient name.';
+    if (!Bench.val('fj-phone')) return 'Enter a mobile number so we can send a reminder.';
+    if (!Bench.val('fj-reason')) return 'Tell us why you are having the vaccine.';
+    if (!picked) return 'Choose a day for your appointment.';
+    if (!time) return 'Choose a time for your appointment.';
+    return { name: Bench.val('fj-name'), phone: Bench.val('fj-phone'), reason: Bench.val('fj-reason'), date: iso(picked), time };
+  }, 'Flu vaccination booked');
+})();
+</script>
+</body>
+</html>

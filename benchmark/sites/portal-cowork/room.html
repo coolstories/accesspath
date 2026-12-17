@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting rooms · Lanternworks Commons</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f0f8; }
+.site-header { background: #3b2a5a; }
+main { border-radius: 14px; border-color: #d9d0ea; box-shadow: 0 6px 20px rgba(59,42,90,.08); }
+button, .btn { background: #6a4fa3; border-color: #6a4fa3; border-radius: 999px; padding: 8px 20px; }
+input[type=text], input[type=email], select, textarea { border-radius: 8px; }
+.site-footer a { color: #6a4fa3; }
+.aside { margin-top: 18px; font-size: 14px; }
+
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Lanternworks Commons</span><nav><a href="/sites/portal-cowork/home">Home</a></nav></header>
+<main>
+<h1>Book a meeting room</h1>
+<p class="lede">Rooms can be held for one-hour slots, up to two weeks ahead.</p>
+<form id="rm" novalidate>
+  <div class="field"><span class="label">Room</span><room-picker id="rm-picker"></room-picker>
+    <p id="rm-out" class="hint" aria-live="polite">No room selected.</p></div>
+  <div class="row">
+    <div class="field"><label for="rm-day">Day</label>
+      <select id="rm-day"><option value="">Choose&hellip;</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
+    <div class="field"><label for="rm-slot">Slot</label>
+      <select id="rm-slot"><option value="">Choose&hellip;</option><option>09:00&ndash;10:00</option><option>11:00&ndash;12:00</option><option>14:00&ndash;15:00</option><option>16:00&ndash;17:00</option></select></div>
+  </div>
+  <div class="field"><label for="rm-host">Booked by</label><input type="text" id="rm-host"></div>
+  <button type="submit">Hold this room</button>
+</form>
+<p class="aside">Not sure which room you need? <a href="/sites/portal-cowork/room-request">Ask the front desk instead</a>.</p>
+</main>
+<footer class="site-footer">Lanternworks Commons member services (fictional). <a href="/sites/portal-cowork/home">Member desk</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const ROOMS = [
+    { n: 'Larch', seats: 4, kit: 'screen' },
+    { n: 'Juniper', seats: 10, kit: 'whiteboard wall' },
+    { n: 'Alder', seats: 6, kit: 'video bar' },
+    { n: 'Rowan', seats: 16, kit: 'projector' },
+  ];
+  class RoomPicker extends HTMLElement {
+    constructor() {
+      super();
+      const root = this.attachShadow({ mode: 'open' });
+      root.innerHTML = '<style>.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}' +
+        '.rcard{border:1px solid #c9bde3;border-radius:12px;padding:12px;cursor:pointer;background:#fff;font:14px system-ui}' +
+        '.rcard strong{display:block;font-size:16px;color:#2b1f44}.rcard span{color:#5d5470;font-size:12px}' +
+        '.rcard.on{border:2px solid #6a4fa3;background:#efe9fb}</style><div class="grid">' +
+        ROOMS.map((r) => `<div class="rcard" data-room="${r.n}"><strong>${r.n}</strong><span>${r.seats} seats &middot; ${r.kit}</span></div>`).join('') +
+        '</div>';
+      this.value = '';
+      root.querySelector('.grid').addEventListener('click', (e) => {
+        const c = e.target.closest('.rcard');
+        if (!c) return;
+        root.querySelectorAll('.rcard').forEach((x) => x.classList.toggle('on', x === c));
+        this.value = c.dataset.room;
+        this.dispatchEvent(new CustomEvent('change', { bubbles: true }));
+      });
+    }
+  }
+  customElements.define('room-picker', RoomPicker);
+  const picker = document.getElementById('rm-picker');
+  picker.addEventListener('change', () => { document.getElementById('rm-out').textContent = 'Selected: ' + picker.value; });
+  Bench.wire(document.getElementById('rm'), () => {
+    if (!picker.value) return 'Pick a room.';
+    if (!Bench.val('rm-day') || !Bench.val('rm-slot')) return 'Choose a day and a slot.';
+    if (!Bench.val('rm-host')) return 'Tell us who the booking is for.';
+    return { room: picker.value, day: Bench.val('rm-day'), slot: Bench.val('rm-slot'), host: Bench.val('rm-host') };
+  }, 'Room held');
+})();
+</script>
+</body>
+</html>

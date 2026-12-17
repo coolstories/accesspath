@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Society shop | Furrowbank Allotment Society</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f0e6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #2f4a1d; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #e9f1df; }
+main { border: 1px solid #c8bfa4; border-radius: 6px; }
+h1 { color: #2f4a1d; font-weight: 600; }
+button, .btn { background: #4d6b2c; border-color: #4d6b2c; border-radius: 16px; }
+.sites-menu { position: relative; display: inline-block; color: #e9f1df; cursor: default; margin-left: 6px; }
+.sites-menu .sites-list { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #6b7f4a; padding: 6px 0; min-width: 210px; z-index: 40; }
+.sites-menu:hover .sites-list { display: block; }
+.site-header .sites-list a { display: block; color: #2f4a1d; padding: 6px 12px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.cards a { display: block; border: 1px solid #b6c29a; border-radius: 6px; padding: 12px; text-decoration: none; color: #2f4a1d; background: #fbfaf4; }
+.cards a span { display: block; color: #5b5f4b; font-size: 13px; }
+
+
+.shop-row { display: flex; justify-content: space-between; align-items: center; max-width: 480px; padding: 6px 0; border-bottom: 1px dotted #c8bfa4; }
+.qty { display: flex; align-items: center; gap: 4px; }
+.q { min-width: 40px; text-align: center; border: 1px solid #8a8f96; padding: 4px; background: #fff; }
+.q-btn { padding: 2px 10px; border-radius: 3px; background: #efeadb; color: #2f4a1d; border-color: #b6ad90; }
+.switch { background: #fff; color: #2f4a1d; border: 1px solid #8a8f96; display: inline-flex; align-items: center; gap: 8px; }
+.knob { width: 34px; height: 18px; border-radius: 9px; background: #c9c3ae; position: relative; display: inline-block; }
+.knob::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.switch[aria-checked=true] .knob { background: #4d6b2c; } .switch[aria-checked=true] .knob::after { left: 18px; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-allotments/home">Furrowbank Allotment Society</a><nav aria-label="Main"><a href="/sites/h6-allotments/apply">Apply for a plot</a> <a href="/sites/h6-allotments/members">Members' area</a> <a href="/sites/h6-allotments/shop-order">Society shop</a><span class="sites-menu">Our sites &#9662;<span class="sites-list"><a href="/sites/h6-allotments/site-map">Site maps and gate codes</a></span></span></nav></header>
+<main id="main">
+
+<h1>Society shop order</h1>
+<p class="lede">Collect from the trading hut on Sunday mornings, or have it barrowed to your plot.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="oname">Member name</label><input id="oname" type="text"></div>
+  <div class="field"><div class="shop-row"><span id="q-manure-l">Well-rotted manure, bags (£3)</span><div class="qty"><button type="button" class="q-btn" tabindex="-1" aria-hidden="true" data-for="q-manure" data-d="-1">&minus;</button><div role="spinbutton" id="q-manure" class="q" tabindex="0" aria-labelledby="q-manure-l" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">0</div><button type="button" class="q-btn" tabindex="-1" aria-hidden="true" data-for="q-manure" data-d="1">+</button></div></div><div class="shop-row"><span id="q-compost-l">Peat-free compost, bags (£6)</span><div class="qty"><button type="button" class="q-btn" tabindex="-1" aria-hidden="true" data-for="q-compost" data-d="-1">&minus;</button><div role="spinbutton" id="q-compost" class="q" tabindex="0" aria-labelledby="q-compost-l" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">0</div><button type="button" class="q-btn" tabindex="-1" aria-hidden="true" data-for="q-compost" data-d="1">+</button></div></div><div class="shop-row"><span id="q-potatoes-l">Seed potatoes, kg (£2)</span><div class="qty"><button type="button" class="q-btn" tabindex="-1" aria-hidden="true" data-for="q-potatoes" data-d="-1">&minus;</button><div role="spinbutton" id="q-potatoes" class="q" tabindex="0" aria-labelledby="q-potatoes-l" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">0</div><button type="button" class="q-btn" tabindex="-1" aria-hidden="true" data-for="q-potatoes" data-d="1">+</button></div></div></div>
+  <div class="field"><button type="button" role="switch" id="deliver" aria-checked="false" class="switch"><span class="knob" aria-hidden="true"></span> Deliver to my plot (+£2)</button></div>
+  <div class="field" id="dplot-wrap" hidden><label for="dplot">Plot number</label><input id="dplot" type="text" inputmode="numeric"></div>
+  <button type="submit" id="osubmit">Place shop order</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-allotments/waitlist-check">Waiting list position</a> <a href="/sites/h6-allotments/members">Members' area</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+const qty = {};
+document.querySelectorAll('[role=spinbutton]').forEach(el => {
+  qty[el.id] = 0;
+  const set = v => { v = Math.max(0, Math.min(10, v)); qty[el.id] = v; el.textContent = v; el.setAttribute('aria-valuenow', v); };
+  el.addEventListener('keydown', e => {
+    const m = { ArrowUp: 1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
+    if (m !== undefined) { e.preventDefault(); set(qty[el.id] + m); }
+    else if (e.key === 'Home') { e.preventDefault(); set(0); } else if (e.key === 'End') { e.preventDefault(); set(10); }
+  });
+  el._set = set;
+});
+document.querySelectorAll('.q-btn').forEach(b => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.for); el._set(qty[el.id] + +b.dataset.d); }));
+const sw = document.getElementById('deliver');
+sw.addEventListener('click', () => { const on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', String(on)); document.getElementById('dplot-wrap').hidden = !on; });
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('oname')) return 'Enter your name.';
+  if (!(qty['q-manure'] + qty['q-compost'] + qty['q-potatoes'])) return 'Add at least one item.';
+  const deliver = sw.getAttribute('aria-checked') === 'true';
+  if (deliver && !Bench.val('dplot')) return 'Enter the plot to deliver to.';
+  return { member: Bench.val('oname'), manure: String(qty['q-manure']), compost: String(qty['q-compost']), potatoes: String(qty['q-potatoes']),
+           delivery: deliver ? 'yes' : 'no', plot: deliver ? Bench.val('dplot') : '' };
+}, 'Shop order placed');
+
+</script>
+</body>
+</html>

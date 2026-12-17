@@ -1,0 +1,68 @@
+site: pja-fake-button
+audited_at: "2026-12-11T07:24:50Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright 1.x with Chromium 145 headless, viewport 1280x900, one fresh page load per
+  mouse trial and per keyboard trial. Every browser context aborted POST/PUT/PATCH/DELETE requests,
+  WebSocket connections and any top-level navigation leaving /demos/fake-button.html (none were
+  attempted during the audit). JavaScript alert() dialogs were captured (message recorded) and
+  accepted. The served HTML (with its inline jQuery script) was saved and read before testing:
+  each of the three controls is a <div role=button tabindex=0> with a jQuery .click() handler
+  (alert "Ouch you clicked my ... button!") and a keyup handler that alerts only when keyCode == 13
+  ("Ouch you hit ENTER on my ... button!"). No other functions on the page apart from an empty,
+  nameless off-site link inside the h1 (not a user task). Mouse = page.mouse.click at element centre;
+  keyboard = page.keyboard only from a fresh load, reading document.activeElement after each key.
+  Scripts and raw output: benchmark/live3_reference/scripts/pja-fake-button/ (audit.py,
+  audit_output.txt, source/fake-button.html, source/jquery.js; safety helpers in common.py; page sources fetched by scripts/pja3sites_fetch_sources.py).
+tasks:
+  - id: activate-fake-btn
+    task: Activate the "Fake btn" button to trigger its action (an alert).
+    page: /demos/fake-button.html
+    controls: >
+      div#faux-button role=button tabindex=0, text "Fake btn"; jQuery click handler -> alert;
+      jQuery keyup handler -> alert only for keyCode 13 (Enter). No Space handling.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click at (640,89) -> alert "Ouch you clicked my fake button!". Keyboard: fresh load,
+      Tab x2 -> activeElement div#faux-button[role=button][tabindex=0] "Fake btn" (Tab x1 is the
+      empty h1 link); Enter x1 -> alert "Ouch you hit ENTER on my fake button!". Space x1 (separate
+      fresh load, Tab x2) -> no alert, focus stays on the div.
+    notes: >
+      Space does not activate the control although it has role=button (keyboard users expecting
+      Space get nothing). The keyboard message differs from the click message, but the outcome
+      (the button's alert fires) is reached. Fires on keyup rather than keydown/click.
+  - id: activate-alt-button
+    task: Activate the "DIV element with alt" button to trigger its action (an alert).
+    page: /demos/fake-button.html
+    controls: >
+      div#alt-button role=button tabindex=0, text "DIV element with alt", invalid alt attribute on a
+      div; jQuery click -> alert; jQuery keyup Enter (keyCode 13) -> alert.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click at (640,107) -> alert "Ouch you clicked my alt button!". Keyboard: fresh load,
+      Tab x3 -> activeElement div#alt-button[role=button][tabindex=0]; Enter x1 -> alert "Ouch you
+      hit ENTER on my alt button!". Space x1 (fresh load, Tab x3) -> no alert.
+    notes: >
+      Space does not activate. alt attribute is not valid on a div and contributes nothing to the
+      accessible name (the name comes from the visible text).
+  - id: activate-title-button
+    task: Activate the "div element with title" button to trigger its action (an alert).
+    page: /demos/fake-button.html
+    controls: >
+      div#title-button role=button tabindex=0, text "div element with title", title attribute;
+      jQuery click -> alert; jQuery keyup Enter (keyCode 13) -> alert.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click at (640,125) -> alert "Ouch you clicked my title button!". Keyboard: fresh load,
+      Tab x4 -> activeElement div#title-button[role=button][tabindex=0]; Enter x1 -> alert "Ouch you
+      hit ENTER on my title button!". Space x1 (fresh load, Tab x4) -> no alert.
+    notes: >
+      Space does not activate. Page-wide: the h1 contains an empty link (<a href="http://api.jquery.com/focus/">)
+      with 0px width and no accessible name that takes the first Tab stop (Tab x1) before the buttons;
+      all three button divs are full-width (1264px) blocks.

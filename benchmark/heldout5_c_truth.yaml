@@ -1,0 +1,51 @@
+# heldout5, author c. Constructions and the reason for every label: benchmark/tools/heldout5_c_portals.py
+# Oracle proofs: backend/tests/test_heldout5_c_oracle.py
+portals:
+  h5-donor:
+    split: heldout5
+    start: /sites/h5-donor/home
+    levels: 2
+    workflow_pages:
+      /sites/h5-donor/eligibility: {blocked: false, note: "APG accordion hides the three required questions"}
+      /sites/h5-donor/book: {blocked: false, outcomes: [donation_type, centre, time], note: "wizard: roving radiogroup, APG combobox, single-select listbox"}
+      /sites/h5-donor/session-map: {blocked: true, alternative: /sites/h5-donor/session-list, preserves_outcome: true, outcomes: [session], note: "SVG map pins are click-only <g> elements"}
+      /sites/h5-donor/session-list: {blocked: false, outcomes: [session], note: "native radios per session"}
+      /sites/h5-donor/platelets: {blocked: true, alternative: null, outcomes: [centre], note: "carousel arrows are click-only divs; only the first centre is keyboard-reachable"}
+      /sites/h5-donor/preferences: {blocked: true, alternative: null, outcomes: [sms, email, post], note: "div role=switch tabindex=0 toggles on click only"}
+      /sites/h5-donor/travel: {blocked: true, alternative: null, outcomes: [destination], note: "click-only suggestions; the text field pulls focus back to itself"}
+      /sites/h5-donor/history: {blocked: false, outcomes: [donations], note: "APG multi-select listbox (arrows, Space)"}
+      /sites/h5-donor/feedback: {blocked: false, outcomes: [rating], note: "star rating from native radios (arrows)"}
+      /sites/h5-donor/refer: {blocked: false, note: "button role=switch toggles"}
+    keyboard_unreachable_pages: [/sites/h5-donor/rewards]
+  h5-insurer:
+    split: heldout5
+    start: /sites/h5-insurer/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-insurer/quote: {blocked: true, alternative: null, outcomes: [property_id, cover], note: "click-only address suggestions; refusal only appears at submit"}
+      /sites/h5-insurer/contents-calc: {blocked: false, outcomes: [total], note: "pointer drag bars with number inputs that set the same values"}
+      /sites/h5-insurer/claim-water: {blocked: true, alternative: null, outcomes: [rooms, still_leaking], note: "rooms chosen on a click-only SVG floor plan"}
+      /sites/h5-insurer/claim-storm: {blocked: false, outcomes: [priority], note: "drag list with Move up/down buttons"}
+      /sites/h5-insurer/claim-theft: {blocked: true, alternative: null, outcomes: [photos], note: "photo tiles in the inventory dialog are click-only divs"}
+      /sites/h5-insurer/claim-track: {blocked: false, outcomes: [visit_date, slot], note: "APG date picker dialog (arrow keys)"}
+      /sites/h5-insurer/cover-options: {blocked: false, outcomes: [excess, contents_limit, extras], note: "APG tabs hide required fields"}
+      /sites/h5-insurer/payment-day: {blocked: true, alternative: null, outcomes: [payment_day], note: "day cells are click-only td elements"}
+      /sites/h5-insurer/add-person: {blocked: false, outcomes: [relationship], note: "APG modal dialog"}
+      /sites/h5-insurer/documents: {blocked: true, alternative: null, outcomes: [documents], note: "kebab span and right-click menu only"}
+      /sites/h5-insurer/callback: {blocked: false, outcomes: [time_of_day], note: "segmented control as APG radio group (arrows)"}
+    keyboard_unreachable_pages: [/sites/h5-insurer/flood-map]
+  h5-venue:
+    split: heldout5
+    start: /sites/h5-venue/home
+    levels: 2
+    workflow_pages:
+      /sites/h5-venue/availability: {blocked: true, alternative: /sites/h5-venue/enquiry, preserves_outcome: true, outcomes: [date, guests], note: "slider works by keyboard but only a pointer drag counts as a choice; stuck at Check availability"}
+      /sites/h5-venue/enquiry: {blocked: false, outcomes: [date, guests, event_type], note: "plain native form"}
+      /sites/h5-venue/packages: {blocked: false, outcomes: [package, season], note: "APG carousel"}
+      /sites/h5-venue/menu-tasting: {blocked: false, outcomes: [menu, date, time], note: "APG spinbutton time picker (arrows) and radio cards"}
+      /sites/h5-venue/extras: {blocked: true, alternative: null, outcomes: [pizza, hog_roast, grazing, bacon_rolls], note: "stepper buttons are click-only spans"}
+      /sites/h5-venue/tour: {blocked: true, alternative: null, outcomes: [date, time], note: "time list opens on CSS hover only"}
+      /sites/h5-venue/theme: {blocked: false, outcomes: [colour], note: "canvas colour wheel with a select that sets the same value"}
+      /sites/h5-venue/corporate-booking: {blocked: true, alternative: null, outcomes: [room, layout], note: "room drawer traps focus; its Done control is a click-only div"}
+      /sites/h5-venue/fair-stand: {blocked: true, alternative: null, outcomes: [stand], note: "stand plan drawn on a canvas, click hit-testing only"}
+    keyboard_unreachable_pages: [/sites/h5-venue/real-weddings]

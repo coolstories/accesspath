@@ -1,0 +1,91 @@
+site: uw-au-before
+audited_at: 2026-12-10T00:43:19Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900). Every context aborted POST/PUT/PATCH/DELETE and WebSocket
+  connections. After the initial load, every top-level navigation was aborted and recorded (used to capture where menu
+  links lead without leaving /au/before). Keyboard runs used only page.keyboard and read document.activeElement after
+  each key. Mouse runs used page.mouse.click/move on element centres (the first line box for wrapped links). The page's
+  own scripts (scripts/before-*.js) were read to understand behaviour.
+tasks:
+  - id: open-nav-submenu
+    task: Open the "Admissions" dropdown in the main navigation and follow its "Financial Aid" link.
+    page: /au/before.html
+    controls: top nav links About/Academics/Admissions/Visitors (<a href="#">) with hidden submenus shown on mouseenter or on focus
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hovering "Admissions" showed its submenu (Financial Aid became visible), and clicking "Financial Aid"
+      captured a navigation to /au/somepage.html?ref=Financial%20Aid (aborted; outside scope, noted only).
+      Keyboard: Tab 15 focused "Admissions" (the earlier submenus open on focus, so their items are in the Tab path).
+      Focus showed the submenu (Financial Aid visible). 4 more Tabs (Undergraduate, Graduate, Tuition) reached "Financial
+      Aid", and Enter captured a navigation to /au/somepage.html?ref=Financial%20Aid. Keys: Tab, Enter.
+    notes: >
+      Not blocking: every submenu opens as focus passes, so a keyboard user must Tab through all submenu items (no
+      Escape/arrow support, no button semantics or aria-expanded). Top items are <a href="#">.
+  - id: browse-slideshow
+    task: Move the image slideshow ("A modern shool" carousel) to the next slides with its previous/next arrows or slide dots.
+    page: /au/before.html
+    controls: "#btn-prev / #btn-next (empty <div>s with click handlers), slide indicator dots (<li data-slide> with click handlers)"
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Carousel controls: #btn-prev, #btn-next and the .lentils <li> dots are not focusable (tabIndex -1, no tabindex attribute, no keyboard handlers)."
+    evidence: >
+      Mouse: clicking Next twice changed the caption "A modern shool" -> "rooted in its history" -> "with opportunities to
+      learn". Clicking the 4th dot gave "and grow.", and clicking Prev gave "rooted in its history".
+      Keyboard: a full Tab cycle (48 Tabs, back to the start) never put focus inside #carousel. All 6 controls report
+      tabIndex -1. before-carousel.js binds only click handlers, so no key reaches or operates the slideshow. Slides 2-4
+      cannot be shown by keyboard.
+    notes: Controls have no accessible names or roles either. Auto-advance is disabled in the script.
+  - id: submit-application
+    task: Fill the "Apply Now!" form (name, email, country, a desired major, security-test words) and press Submit.
+    page: /au/before.html
+    controls: unlabelled text inputs name/email/country, major checkboxes, image CAPTCHA text input, Submit (#submit)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked each field and typed "Test Person", "test@example.com", "Testland", clicked the Computer Science
+      checkbox, typed "test words" in the security field and clicked Submit. The page's handler ran: preventDefault, and
+      #error showed "ERROR Your form has errors. Please correct them and resubmit." No request was made (nothing
+      aborted, no navigation).
+      Keyboard: Tab 34 went to the name input, then 1 Tab each to email and country (typing each). 1 Tab went to the CS
+      checkbox, where Space checked it, and 6 Tabs to the captcha input (typed). 1 Tab went to Submit and Enter gave the
+      same result: the handler ran and showed the same #error message. All values were confirmed set before Enter.
+      Keys: Tab, Space, Enter, typing.
+    notes: >
+      By design before-form.js always shows the same vague error on Submit, whatever the input, so neither mouse nor
+      keyboard can get an application accepted. I counted the task as completed/passable because Submit was reached and
+      activated with all values set, and the outcome is the same for both. The security test is an image CAPTCHA with no
+      text alternative (a barrier for screen-reader users, not a keyboard block). Inputs have no programmatic labels.
+      Required fields are shown only by colour.
+  - id: open-close-issues-dialog
+    task: Open the accessibility-issues cheat sheet ("For a cheat sheet ... click here") in its pop-up dialog and close it again.
+    page: /au/before.html
+    controls: "\"click here\" link (href cheatsheet.html, opens modal via click handler), modal close buttons #modalClose (x) and #modalOk (OK)"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking the "click here" cheat-sheet link showed #modalContent, and clicking OK hid it.
+      Keyboard: Tab 26 focused the cheat-sheet link, and Enter showed the modal, but focus stayed on the link behind it.
+      Escape did nothing (modal still visible). 22 more Tabs (through the rest of the page behind the mask: the native
+      video, footer links) reached #modalClose ("x"), and Enter closed the modal. Focus then fell to <body>.
+      Keys: Tab, Enter, Escape.
+    notes: >
+      Not blocking, but poor: focus is not moved into the dialog, there is no focus containment, Escape does not close it,
+      focus is lost to <body> after closing, and the close button's accessible name is "x".
+  - id: play-video
+    task: Start the "AU Video" playing.
+    page: /au/before.html
+    controls: native <video controls> element (browser-provided play button)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked the play button in the native control bar. video.paused became false, with currentTime about 2.3 s
+      after 2.5 s. Keyboard: Tab 27 focused the VIDEO element, and Space started playback (paused false, currentTime
+      about 2.4 s). Keys: Tab, Space.
+    notes: >
+      Not keyboard-related: the video has no captions or audio description (listed by the site as known issues). Keyboard operability comes from the browser's native controls.

@@ -1,0 +1,122 @@
+site: loc-gov
+audited_at: 2026-12-10T18:49:20Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900), start page https://www.loc.gov/, whole site in scope. Every
+  context aborted POST/PUT/PATCH/DELETE and WebSocket connections. After the initial load, top-level navigations to
+  another host were aborted and recorded (none occurred in the task runs). Keyboard runs used only page.keyboard and read
+  document.activeElement after each key. Mouse runs used page.mouse.click/move on element centres, with the keyboard
+  only to type into a field the mouse had focused; picking an option from the native <select> popup (not rendered
+  inside the page in headless Chromium) was stood in for by select_option after the mouse click on the select.
+  Each run used a fresh context. On every load a year-end donation dialog (#campaign-modal, role=dialog, "It's your
+  story. Preserve it. Give now and DOUBLE your impact.") covers the page with focus moved into it and contained
+  (Tab cycles Close <-> Donate). Mouse runs dismissed it by clicking its Close (x) button; keyboard runs pressed Tab
+  once (to Close) and Enter, after which focus fell to <body> and the next Tab reached "Skip to main content". Escape
+  also closes it (checked in recon2). Bot wall: /search/, /collections/ and /resource/ pages answer HTTP 403 with a
+  Cloudflare "Just a moment..." challenge for this headless browser (the challenge needs POSTs, which the rules
+  abort); static pages such as /visit/ load normally. Scripts and logs are in scripts/loc-gov/ (audit.py, common.py,
+  recon*.py, audit_*.log).
+tasks:
+  - id: search-everything
+    task: Search the Library's collections for "Abraham Lincoln" with the format choice left on "Everything" and see the results.
+    page: /
+    controls: header search form (GET /search/) - "Filter search by" <select id=searchFormat>, search box input#search ("Search the Library of Congress"), Search submit button
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked Close on the donation dialog, clicked the search box, typed "Abraham Lincoln" and clicked the Search
+      button. The browser navigated to /search/?in=&q=Abraham+Lincoln&new=true, which returned the Cloudflare challenge
+      page (title "Just a moment...", h1 "www.loc.gov"), not results; its challenge POSTs were aborted.
+      Keyboard: Tab 1 + Enter closed the dialog. Tab 3 reached the format select (left on "Everything"), 1 more Tab the
+      search box; typed "Abraham Lincoln" and pressed Enter. Same navigation to /search/?in=&q=Abraham+Lincoln&new=true and
+      the same "Just a moment..." challenge page. Keys: Tab, Enter, typing.
+    notes: >
+      Could not determine: the results page sits behind a Cloudflare bot challenge for this headless browser, so the
+      outcome (a results list) could not be shown for either user. Everything up to the outcome works by keyboard: the
+      select, search box and button are native, labelled controls in a logical Tab order and Enter submits the form with
+      the right query. The mouse "failed" is the bot wall, not an accessibility problem.
+  - id: search-by-format
+    task: Choose the "Maps" format in the search's format menu, search for "Chesapeake Bay" and see the map results.
+    page: /
+    controls: native <select id=searchFormat> (Everything, Audio Recordings, Books/Printed Material, ... Maps, ...), search box input#search, Search submit button
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    evidence: >
+      Mouse: closed the dialog, clicked the format select and chose "Maps" (value original-format:map), clicked the search
+      box, typed "Chesapeake Bay" and clicked Search. Navigation to /search/?in=original-format%3Amap&q=Chesapeake+Bay&new=true
+      returned the Cloudflare "Just a moment..." challenge page.
+      Keyboard: Tab 1 + Enter closed the dialog; Tab 3 focused the select; typing "Map" (type-ahead on the closed select)
+      set it to "Maps" (original-format:map). 1 Tab to the search box, typed "Chesapeake Bay", Enter. Same navigation with
+      in=original-format:map and the same challenge page. Keys: Tab, typing, Enter.
+    notes: >
+      Could not determine for the same bot wall as search-everything. The format choice itself is fully keyboard
+      operable (native select: type-ahead and arrow keys) and is submitted correctly.
+  - id: browse-featured-carousel
+    task: Move the large "Featured Items" slideshow at the top of the page to the next slides and back with its previous/next arrows.
+    page: /
+    controls: Splide carousel section#rotating-featured-banner (aria-roledescription=carousel, aria-label "Featured Items") with <button> "Pause autoplay", <button> previous ("Go to last slide" on slide 1, "Previous slide" afterwards), <button> "Next slide"; slides are role=group "n of 5"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: after closing the dialog the active slide was "1 of 5 | 2026 National Film Registry". Clicking the right
+      arrow gave "2 of 5 | It's your story. Preserve it." then "3 of 5 | Library of Congress Celebrates America's 250
+      Years"; clicking the left arrow ("Previous slide") went back to "2 of 5".
+      Keyboard: Tab 1 + Enter closed the dialog. Tabs 7, 8, 9 reached "Pause autoplay", "Go to last slide" and "Next
+      slide". Enter on Next gave "2 of 5", Enter again "3 of 5", Space gave "4 of 5 | The Source - Where Curiosity Sparks
+      Discovery" (focus stayed on Next). Shift+Tab reached "Previous slide" and Enter went back to "3 of 5". 2 more Tabs
+      reached the visible slide's link "Library of Congress Celebrates America's 250 Years". Keys: Tab, Shift+Tab, Enter,
+      Space.
+    notes: >
+      Native, named buttons; the pause control is the first in the carousel and keyboard-reachable. ArrowLeft/ArrowRight
+      while focus is on the arrow buttons do not move slides (not needed). Only the visible slide's link is in the Tab
+      order.
+  - id: open-global-menu
+    task: Open the "Global Menu" (hamburger button in the header) and follow its "Visit" link.
+    page: /
+    controls: "<button id=header-dropdown-toggle> \"Global Menu\" (aria-expanded) opening a Bootstrap dropdown ul.header-dropdown-menu of links: Discover, Services, Visit, Education, Connect, About, Ask a Librarian, Help, Contact, ..."
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: closed the dialog, clicked the hamburger at (1235,95): aria-expanded=true and the menu became visible.
+      Clicking "Visit" opened /visit/ (title "Visiting the Library | Library of Congress", h1 "Visiting the Library").
+      Keyboard: Tab 1 + Enter closed the dialog. Tab 6 focused "Global Menu" (aria-expanded=false). Enter opened it
+      (aria-expanded=true, menu visible, focus stays on the button). Escape closed it with focus kept on the button; Space
+      opened it again. ArrowDown x3 moved focus Discover -> Services -> Visit, and Enter opened /visit/ (h1 "Visiting the
+      Library"). A second run reached "Visit" with Tab x3 after Enter instead of the arrows. Keys: Tab, Enter, Escape,
+      Space, ArrowDown.
+    notes: Well behaved - native button with aria-expanded, arrow keys and Tab both move through the items, Escape closes and returns focus.
+  - id: show-more-images
+    task: In the "Free to Use and Reuse" image gallery, show the rest of the images with "Show More Images".
+    page: /
+    controls: "<button> \"Show More Images\" (masonry-gallery-show-more-button) under a 40-item masonry gallery of image links, 12 shown initially"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: before, 12 of 40 gallery items were visible. Clicking "Show More Images" made all 40 visible and the button
+      was hidden; focus went to the 13th item "Snow Plow of the Central Pacific R.R. Company, near Cisco, California...".
+      Keyboard: Tab 1 + Enter closed the dialog. 56 Tabs (through the header, carousel, program links, top searches, the
+      video player's controls, trending links and the 12 visible gallery links) reached "Show More Images". Enter showed
+      all 40 items; focus moved to the first newly shown item ("Snow Plow ..."), and the next Tab went to the next new item
+      ("Niagara in Winter."). Keys: Tab, Enter.
+    notes: Focus is moved sensibly to the first revealed item. Reaching the button takes 56 Tabs (no skip within the page), which is long but not a barrier.
+  - id: play-featured-video
+    task: Play the featured video (The 2026 National Film Registry announcement) on the home page.
+    page: /
+    controls: MediaElement.js player (div#mep_0 role=application) wrapping a native <video>; big overlay "Play" button, control-bar "Play", time slider, captions, mute, fullscreen buttons
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: closed the dialog, clicked the big overlay Play button at (489,450); after 4 s video.paused was false
+      (currentTime 0.9 s, still buffering).
+      Keyboard: Tab 1 + Enter closed the dialog. Tab 24 focused the player container (role=application, "(Resource 1 of
+      0)"), 1 more Tab the "Play" button, and Enter started playback (paused false, currentTime 0.9 s after 4 s). Keys:
+      Tab, Enter.
+    notes: >
+      Two consecutive "Play" buttons are in the Tab order (overlay and control bar), and the container's name "(Resource 1
+      of 0)" is meaningless. Captions control is present. Not a keyboard barrier.

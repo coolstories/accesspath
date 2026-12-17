@@ -1,0 +1,34 @@
+site: pja-positive-tabindex
+audited_at: 2026-12-10T19:02:02Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900). Every context aborted POST/PUT/PATCH/DELETE and WebSocket
+  connections. After the initial load, every top-level navigation leaving /demos/positivetabindexfail was to be
+  aborted and recorded (none occurred). Keyboard runs used only page.keyboard and read document.activeElement after
+  each key. Mouse runs used page.mouse.click on element centres. The page has no scripts (document.scripts.length 0);
+  its HTML was read (scripts/pja-positive-tabindex/source/page.html). It labels the two buttons "Two Fake Call to
+  Action Buttons", so completion was taken as the button receiving its click/activation event (observed with a
+  capturing click listener attached only for that). Scripts and raw output: scripts/pja-positive-tabindex/audit.py,
+  audit_output.txt.
+tasks:
+  - id: press-call-to-action-buttons
+    task: Press the two call-to-action buttons, "Buy our product!" and "Try a demo!".
+    page: /demos/positivetabindexfail.html
+    controls: <button tabindex="1">Buy our product!</button>, <button>Try a demo!</button> (no handlers; placeholders by design)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking "Buy our product!" and then "Try a demo!" each dispatched a click event on the button; nothing
+      else happens (no script), no navigation.
+      Keyboard: Tab 1 from the top of the page went straight to "Buy our product!" (tabindex=1), and Enter fired its
+      click event. Then 4 more Tabs went < Back to Demos, Learn more at PaulJAdam.com >, the page's own URL link, and
+      "Try a demo!", where Space fired its click event. The full Tab cycle is 6 stops: Buy our product! (tabindex=1)
+      -> Back to Demos -> Learn more -> self URL link -> Try a demo! -> Autofocus vs Tabindex, then BODY; Shift+Tab
+      visits them in exact reverse, ending at "Buy our product!". Keys: Tab, Shift+Tab, Enter, Space.
+    notes: >
+      Not blocking, but the focus order does not match the visual/reading order: tabindex=1 puts "Buy our product!"
+      first, ahead of the header links above it, and after it focus jumps back to the top of the page, so the two
+      adjacent buttons are 4 Tab stops apart (WCAG 2.4.3 Focus Order). This is exactly what the page says it
+      demonstrates; verified. The buttons are fake (no action) by the page's own description. A visible focus outline
+      (3px #27B) is styled.

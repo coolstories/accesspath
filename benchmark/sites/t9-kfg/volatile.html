@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Editor with drawn ids (synthetic)</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 24px; }
+  .edit { display: inline-block; padding: 10px 16px; background: #234; color: #fff; cursor: pointer; }
+  #editor { display: none; margin-top: 16px; padding: 16px; border: 1px solid #999; }
+  #editor.open { display: block; }
+  .row { margin: 6px 0; }
+  #promo { margin-top: 40px; padding: 20px; background: #fde; cursor: pointer; }
+</style></head>
+<body>
+<h1>Synthetic recipe editor</h1>
+<p>A pointer-only opener shows an editor. Each ingredient field gets an id with a number drawn at every render, and a
+real button removes its row (the list is drawn again). A banner's click only adds a script element to the head.</p>
+<span class="edit" id="edit" onclick="document.getElementById('editor').classList.add('open'); draw()">Edit recipe</span>
+<div id="editor">
+  <h2>Ingredients</h2>
+  <div id="rows"></div>
+</div>
+<div id="promo" onclick="const s = document.createElement('script'); s.type = 'text/plain'; s.textContent = '/* chunk */'; document.head.appendChild(s)">Offers coming soon</div>
+<script>
+  let items = ['Synthetic flour', 'Synthetic sugar', 'Synthetic salt', 'Synthetic water'];
+  function draw() {
+    const box = document.getElementById('rows');
+    box.textContent = '';
+    items.forEach((name, i) => {
+      const row = document.createElement('div');
+      row.className = 'row';
+      const input = document.createElement('input');
+      input.id = 'x_' + i + '_' + Math.floor(Math.random() * 10000);
+      input.value = name;
+      input.setAttribute('aria-label', 'Ingredient ' + (i + 1));
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.setAttribute('aria-label', 'trash can icon');
+      del.textContent = 'Remove';
+      del.onclick = () => { items.splice(i, 1); draw(); };
+      row.append(input, del);
+      box.append(row);
+    });
+  }
+</script>
+</body></html>

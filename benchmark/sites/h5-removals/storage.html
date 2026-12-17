@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent a storage unit | Kestrel &amp; Lane Removals</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#fbf7f2;font-family:"Trebuchet MS",system-ui,sans-serif}
+.site-header{background:#0f5257;border-bottom:4px solid #e0a458}
+.site-header .brand{display:flex;align-items:center;gap:8px}
+.site-header nav a{color:#f1ece4}
+main{border-color:#e6dccf;border-top:4px solid #0f5257}
+button,.btn{background:#0f5257;border-color:#0f5257;border-radius:2px}
+button.secondary{background:#fff;color:#0f5257}
+:focus-visible{outline-color:#d9480f}
+.site-footer a{color:#0f5257}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+.svc li{border:1px solid #e6dccf;padding:12px;background:#fffdf9}
+
+
+.units [role=row]{display:flex;gap:6px;margin-bottom:6px}
+.units [role=gridcell]{width:78px;height:56px;border:2px solid #0f5257;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:#fff}
+.units [aria-disabled=true]{background:#ddd;border-color:#aaa;color:#777;cursor:not-allowed}
+.units [aria-selected=true]{background:#e0a458}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="4" width="20" height="12" fill="#e0a458"/><path d="M21 8h7l4 5v3H21z" fill="#f3d9b1"/><circle cx="8" cy="18" r="3" fill="#222"/><circle cx="26" cy="18" r="3" fill="#222"/></svg>Kestrel &amp; Lane Removals</span><nav aria-label="Main"><a href="/sites/h5-removals/home">Home</a><a href="/sites/h5-removals/quote">Get a quote</a><a href="/sites/h5-removals/services">Services</a><a href="/sites/h5-removals/packing">Packing shop</a><a href="/sites/h5-removals/after-move">After your move</a></nav></header>
+<main>
+<h1>Rent a storage unit</h1>
+<p class="lede">Ground floor, drive-up access. Row A units are 25 sq ft, row B 50 sq ft, row C 100 sq ft.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label" id="unit-l">Choose a unit</span>
+    <div role="grid" aria-labelledby="unit-l" id="units" class="units"></div>
+    <p id="unit-out" aria-live="polite">No unit chosen. Grey units are taken.</p></div>
+  <div class="field"><label for="months">How long?</label>
+    <select id="months"><option value="">Choose</option><option>1 month</option><option>3 months</option><option>6 months</option><option>12 months</option></select></div>
+  <div class="field"><label for="uemail">Email</label><input type="email" id="uemail"></div>
+  <button type="submit">Reserve this unit</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-removals/review">Leave a review</a> <a href="/sites/h5-removals/services">All services</a> <a href="/sites/h5-removals/quote">Free quote</a></p><p>&copy; 2027 Kestrel &amp; Lane Removals. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const ROWS = ['A', 'B', 'C'], SIZE = { A: 25, B: 50, C: 100 }, TAKEN = ['A2', 'B1', 'C4'];
+  const grid = document.getElementById('units');
+  let r0 = 0, c0 = 0, chosen = '';
+  ROWS.forEach(function (r, ri) {
+    const row = document.createElement('div'); row.setAttribute('role', 'row');
+    for (let c = 1; c <= 5; c++) {
+      const id = r + c, cell = document.createElement('div');
+      cell.setAttribute('role', 'gridcell'); cell.id = 'u-' + id; cell.dataset.unit = id; cell.dataset.r = ri; cell.dataset.c = c - 1;
+      cell.tabIndex = (ri === 0 && c === 1) ? 0 : -1;
+      const taken = TAKEN.includes(id);
+      if (taken) cell.setAttribute('aria-disabled', 'true');
+      cell.setAttribute('aria-selected', 'false');
+      cell.setAttribute('aria-label', 'Unit ' + id + ', ' + SIZE[r] + ' square feet, ' + (taken ? 'taken' : 'available'));
+      cell.innerHTML = '<b>' + id + '</b><small>' + SIZE[r] + ' sq ft</small>';
+      row.append(cell);
+    }
+    grid.append(row);
+  });
+  const cell = (r, c) => document.getElementById('u-' + ROWS[r] + (c + 1));
+  function focusAt(r, c) { cell(r0, c0).tabIndex = -1; r0 = r; c0 = c; const x = cell(r, c); x.tabIndex = 0; x.focus(); }
+  function select(x) {
+    if (x.getAttribute('aria-disabled') === 'true') { document.getElementById('unit-out').textContent = 'Unit ' + x.dataset.unit + ' is taken.'; return; }
+    grid.querySelectorAll('[role=gridcell]').forEach(function (g) { g.setAttribute('aria-selected', String(g === x)); });
+    chosen = x.dataset.unit; document.getElementById('unit-out').textContent = 'Selected unit ' + chosen;
+  }
+  grid.addEventListener('keydown', function (e) {
+    let r = r0, c = c0;
+    switch (e.key) {
+      case 'ArrowRight': c = Math.min(4, c + 1); break; case 'ArrowLeft': c = Math.max(0, c - 1); break;
+      case 'ArrowDown': r = Math.min(2, r + 1); break; case 'ArrowUp': r = Math.max(0, r - 1); break;
+      case 'Home': c = 0; break; case 'End': c = 4; break;
+      case 'Enter': case ' ': e.preventDefault(); select(cell(r0, c0)); return;
+      default: return;
+    }
+    e.preventDefault(); focusAt(r, c);
+  });
+  grid.addEventListener('click', function (e) { const x = e.target.closest('[role=gridcell]'); if (!x) return; focusAt(+x.dataset.r, +x.dataset.c); select(x); });
+  Bench.wire(document.getElementById('f'), function () {
+    if (!chosen) return 'Choose a free unit.';
+    if (!Bench.val('months')) return 'Choose how long you need it.';
+    if (!/^\S+@\S+\.\S+$/.test(Bench.val('uemail'))) return 'Enter your email address.';
+    return { unit: chosen, months: Bench.val('months'), email: Bench.val('uemail') };
+  }, 'Your storage unit is reserved');
+})();
+</script>
+</body>
+</html>

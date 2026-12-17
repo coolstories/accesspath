@@ -1,0 +1,116 @@
+audit start 2026-12-11T11:15:44+00:00
+browser 145.0.7632.6
+
+== inventory
+DT "Understanding user research" tabindex=null tabIndexProp=-1 role=null aria-expanded=null class=""
+DD "How user research improves service desig" tabindex=null tabIndexProp=-1 role=null aria-expanded=null class="hidden"
+DT "Preparing for user research" tabindex=null tabIndexProp=-1 role=null aria-expanded=null class=""
+DD "Plan user research for your service" tabindex=null tabIndexProp=-1 role=null aria-expanded=null class="hidden"
+DT "Analysing and sharing findings" tabindex=null tabIndexProp=-1 role=null aria-expanded=null class=""
+DD "Sharing user research findings" tabindex=null tabIndexProp=-1 role=null aria-expanded=null class="hidden"
+  focusable count (a[href],button,input,select,textarea,[tabindex]): 0
+  initial state:
+      Understanding user research: dt.expanded=false dd.visible=false
+      Preparing for user research: dt.expanded=false dd.visible=false
+      Analysing and sharing findings: dt.expanded=false dd.visible=false
+
+== expand section 1 'Understanding user research' / MOUSE
+  cursor style on hover: pointer
+  after mouse click:
+      Understanding user research: dt.expanded=true dd.visible=true
+      Preparing for user research: dt.expanded=false dd.visible=false
+      Analysing and sharing findings: dt.expanded=false dd.visible=false
+
+== expand section 2 'Preparing for user research' / MOUSE
+  cursor style on hover: pointer
+  after mouse click:
+      Understanding user research: dt.expanded=false dd.visible=false
+      Preparing for user research: dt.expanded=true dd.visible=true
+      Analysing and sharing findings: dt.expanded=false dd.visible=false
+
+== expand section 3 'Analysing and sharing findings' / MOUSE
+  cursor style on hover: pointer
+  after mouse click:
+      Understanding user research: dt.expanded=false dd.visible=false
+      Preparing for user research: dt.expanded=false dd.visible=false
+      Analysing and sharing findings: dt.expanded=true dd.visible=true
+
+== collapse an expanded section / MOUSE
+  after 1st click:
+      Understanding user research: dt.expanded=true dd.visible=true
+      Preparing for user research: dt.expanded=false dd.visible=false
+      Analysing and sharing findings: dt.expanded=false dd.visible=false
+  after 2nd click:
+      Understanding user research: dt.expanded=false dd.visible=false
+      Preparing for user research: dt.expanded=false dd.visible=false
+      Analysing and sharing findings: dt.expanded=false dd.visible=false
+
+== KEYBOARD: Tab cycle from page load (12 presses)
+  initial focus: body
+    key Tab        -> focus: body
+    key Tab        -> focus: body
+    key Tab        -> focus: body
+    key Tab        -> focus: body
+    key Tab        -> focus: body
+    key Tab        -> focus: body
+    key Tab        -> focus: body
+    key Tab        -> focus: body
+    key Tab        -> focus: body
+    key Tab        -> focus: body
+    key Tab        -> focus: body
+    key Tab        -> focus: body
+  Shift+Tab cycle:
+    key Shift+Tab  -> focus: body
+    key Shift+Tab  -> focus: body
+    key Shift+Tab  -> focus: body
+    key Shift+Tab  -> focus: body
+    key Shift+Tab  -> focus: body
+    key Shift+Tab  -> focus: body
+  state after Tab cycles:
+      Understanding user research: dt.expanded=false dd.visible=false
+      Preparing for user research: dt.expanded=false dd.visible=false
+      Analysing and sharing findings: dt.expanded=false dd.visible=false
+
+== KEYBOARD: activation keys / arrows / Home/End / PageDown with whatever has focus
+    key Tab        -> focus: body
+    key Enter      -> focus: body
+    key Space      -> focus: body
+    key ArrowDown  -> focus: body
+    key ArrowDown  -> focus: body
+    key ArrowRight -> focus: body
+    key ArrowUp    -> focus: body
+    key Home       -> focus: body
+    key End        -> focus: body
+    key PageDown   -> focus: body
+    key PageUp     -> focus: body
+    key Escape     -> focus: body
+    key Shift+Tab  -> focus: body
+    key Enter      -> focus: body
+    key Space      -> focus: body
+  state after key presses:
+      Understanding user research: dt.expanded=false dd.visible=false
+      Preparing for user research: dt.expanded=false dd.visible=false
+      Analysing and sharing findings: dt.expanded=false dd.visible=false
+
+== KEYBOARD: type-ahead / find-style typing of a heading's text (no find bar in headless)
+  focus after typing: body
+    key Enter      -> focus: body
+  state after typing + Enter:
+      Understanding user research: dt.expanded=false dd.visible=false
+      Preparing for user research: dt.expanded=false dd.visible=false
+      Analysing and sharing findings: dt.expanded=false dd.visible=false
+
+== KEYBOARD: caret-browsing toggle F7 then arrows + Enter (headless Chromium)
+    key F7         -> focus: body
+    key ArrowDown  -> focus: body
+    key ArrowDown  -> focus: body
+    key Enter      -> focus: body
+    key Space      -> focus: body
+  state after F7 route:
+      Understanding user research: dt.expanded=false dd.visible=false
+      Preparing for user research: dt.expanded=false dd.visible=false
+      Analysing and sharing findings: dt.expanded=false dd.visible=false
+
+== safety log (all)
+   (no aborted requests, websockets, navigations or popups)
+audit end 2026-12-11T11:15:54+00:00

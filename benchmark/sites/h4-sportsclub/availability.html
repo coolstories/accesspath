@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match availability | Kestrel Meadow Sports Club</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f1ec; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #5b1a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; }
+.clubnav { display: flex; align-items: center; }
+.clubnav a { color: #f6e7ea; }
+.dd-wrap { position: relative; color: #f6e7ea; cursor: default; padding: 4px 0; }
+.dd { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0; padding: 6px 0;
+      min-width: 170px; border: 1px solid #ccc; z-index: 40; }
+.dd li a { display: block; color: #5b1a2c; padding: 6px 12px; }
+.dd-wrap:hover .dd { display: block; }
+main { border-radius: 6px; }
+button, .btn { background: #5b1a2c; border-color: #5b1a2c; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #5b1a2c; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tiles a { display: block; padding: 14px; border: 1px solid #d9cfc4; color: #5b1a2c; font-weight: 700; text-decoration: none; }
+.tiles a:hover { background: #faf4ef; }
+
+.paint { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; user-select: none; }
+.pday { border: 1px solid #d9cfc4; padding: 8px; cursor: pointer; background: #fff; }
+.pday small { display: block; font-size: 12px; color: #666; }
+.pday.on { background: #2e7d32; color: #fff; } .pday.on small { color: #e5f5e5; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-sportsclub/home">Kestrel Meadow Sports Club</a><nav aria-label="Main" class="clubnav"><a href="/sites/h4-sportsclub/join">Join</a><a href="/sites/h4-sportsclub/teams">Teams</a><a href="/sites/h4-sportsclub/facilities">Facilities</a><a href="/sites/h4-sportsclub/shop">Club shop</a><div class="dd-wrap"><span class="dd-trigger">The club &#9662;</span><ul class="dd"><li><a href="/sites/h4-sportsclub/history">Our history</a></li><li><a href="/sites/h4-sportsclub/honours">Honours board</a></li></ul></div></nav></header>
+<main id="main">
+
+<h1>Match availability</h1>
+<p class="lede">Help the selectors pick teams. Press on a fixture and drag across the calendar to mark several at once.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="av-name">Your name</label><input type="text" id="av-name"></div>
+  <div class="paint" id="av-paint" aria-hidden="true"><div class="pday" data-d="2027-01-09"><b>Sat 9 Jan</b><small>Ashcombe Wanderers (home)</small></div><div class="pday" data-d="2027-01-16"><b>Sat 16 Jan</b><small>Pellworth Town (away)</small></div><div class="pday" data-d="2027-01-23"><b>Sat 23 Jan</b><small>Linton Vale (home)</small></div><div class="pday" data-d="2027-01-30"><b>Sat 30 Jan</b><small>Brackenfold (away)</small></div><div class="pday" data-d="2027-02-06"><b>Sat 6 Feb</b><small>Ashcombe Wanderers (away)</small></div><div class="pday" data-d="2027-02-13"><b>Sat 13 Feb</b><small>Old Quarrians (home)</small></div><div class="pday" data-d="2027-02-20"><b>Sat 20 Feb</b><small>Pellworth Town (home)</small></div><div class="pday" data-d="2027-02-27"><b>Sat 27 Feb</b><small>Linton Vale (away)</small></div></div>
+  <fieldset><legend>Or tick the fixtures you can play</legend><label><input type="checkbox" id="av-2027-01-09" value="2027-01-09"> Sat 9 Jan, Ashcombe Wanderers (home)</label><br><label><input type="checkbox" id="av-2027-01-16" value="2027-01-16"> Sat 16 Jan, Pellworth Town (away)</label><br><label><input type="checkbox" id="av-2027-01-23" value="2027-01-23"> Sat 23 Jan, Linton Vale (home)</label><br><label><input type="checkbox" id="av-2027-01-30" value="2027-01-30"> Sat 30 Jan, Brackenfold (away)</label><br><label><input type="checkbox" id="av-2027-02-06" value="2027-02-06"> Sat 6 Feb, Ashcombe Wanderers (away)</label><br><label><input type="checkbox" id="av-2027-02-13" value="2027-02-13"> Sat 13 Feb, Old Quarrians (home)</label><br><label><input type="checkbox" id="av-2027-02-20" value="2027-02-20"> Sat 20 Feb, Pellworth Town (home)</label><br><label><input type="checkbox" id="av-2027-02-27" value="2027-02-27"> Sat 27 Feb, Linton Vale (away)</label><br></fieldset>
+  <button type="submit">Send availability</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-sportsclub/volunteer">Volunteer with us</a> <a href="/sites/h4-sportsclub/facilities">Opening hours</a> Kestrel Meadow Sports Club, Meadow Lane pavilion. Registered amateur club.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var painting = false, mode = true;
+function cb(d) { return document.getElementById('av-' + d); }
+function sync() { document.querySelectorAll('.pday').forEach(function (p) { p.classList.toggle('on', cb(p.getAttribute('data-d')).checked); }); }
+var area = document.getElementById('av-paint');
+area.addEventListener('mousedown', function (e) {
+  var p = e.target.closest('.pday'); if (!p) return; e.preventDefault();
+  painting = true; mode = !cb(p.getAttribute('data-d')).checked; cb(p.getAttribute('data-d')).checked = mode; sync();
+});
+area.addEventListener('mouseover', function (e) {
+  if (!painting) return; var p = e.target.closest('.pday'); if (!p) return; cb(p.getAttribute('data-d')).checked = mode; sync();
+});
+document.addEventListener('mouseup', function () { painting = false; });
+document.querySelectorAll('fieldset input[type=checkbox]').forEach(function (c) { c.addEventListener('change', sync); });
+Bench.wire(document.getElementById('f'), function () {
+  var ds = Array.prototype.slice.call(document.querySelectorAll('fieldset input[type=checkbox]:checked')).map(function (c) { return c.value; });
+  if (!Bench.val('av-name')) return 'Enter your name.';
+  if (!ds.length) return 'Mark at least one fixture you can play.';
+  return { name: Bench.val('av-name'), dates: ds.join(',') };
+}, 'Availability sent to the selectors');
+
+</script>
+</body>
+</html>

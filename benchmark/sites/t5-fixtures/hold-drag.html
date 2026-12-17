@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose your first-choice venue</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.venue{display:inline-block;border:1px solid #567;padding:6px 10px;margin:4px;cursor:grab;user-select:none}.venue.lift{opacity:.6}.box{width:220px;height:60px;border:2px dashed #567;margin:10px 0}</style></head>
+<body><main id="main"><h1>Choose your first-choice venue</h1>
+
+<form id="f">
+ <p>Drag your first-choice venue into the box.</p>
+ <div class="venue" data-v="Riverside Hall">Riverside Hall</div>
+ <div class="venue" data-v="Old Library">Old Library</div>
+ <div id="box" class="box"></div>
+ <button type="submit">Save choice</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+let choice='', held=null, timer=null, armed=false;
+document.querySelectorAll('.venue').forEach(v=>v.addEventListener('pointerdown',e=>{held=v; armed=false;
+  clearTimeout(timer); timer=setTimeout(()=>{armed=true; v.classList.add('lift');},250);}));
+document.addEventListener('pointermove',e=>{ if(held && !armed){ clearTimeout(timer); held=null; } });
+document.addEventListener('pointerup',e=>{ clearTimeout(timer);
+  if(held && armed){ const b=document.getElementById('box').getBoundingClientRect();
+    if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom){ choice=held.dataset.v;
+      document.getElementById('box').textContent=choice; } held.classList.remove('lift'); }
+  held=null; armed=false; });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!choice) return; apSubmit('hold-drag',{venue:choice});});
+</script></body></html>

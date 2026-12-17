@@ -1,0 +1,28 @@
+== channel None 145.0.7632.6
+select#speed ".5 Normal 1.5 2"
+  ArrowDown ['1', 1] select#speed ".5 Normal 1.5 2"
+  ArrowDown ['1', 1] select#speed ".5 Normal 1.5 2"
+  Enter ['1', 1] select#speed ".5 Normal 1.5 2"
+  Alt+ArrowDown ['1', 1] select#speed ".5 Normal 1.5 2"
+  ArrowDown ['1', 1] select#speed ".5 Normal 1.5 2"
+  Enter ['1', 1] select#speed ".5 Normal 1.5 2"
+  2 ['2', 2] select#speed ".5 Normal 1.5 2"
+  Home ['2', 2] select#speed ".5 Normal 1.5 2"
+  1 ['2', 2] select#speed ".5 Normal 1.5 2"
+  End ['2', 2] select#speed ".5 Normal 1.5 2"
+  Escape ['2', 2] body "< Back to Demos | Learn more at PaulJAdam.com > Vi"
+ mouse after click ['1', 1]
+== channel chromium 145.0.7632.6
+select#speed ".5 Normal 1.5 2"
+  ArrowDown ['1', 1] select#speed ".5 Normal 1.5 2"
+  ArrowDown ['1', 1] select#speed ".5 Normal 1.5 2"
+  Enter ['1', 1] select#speed ".5 Normal 1.5 2"
+  Alt+ArrowDown ['1', 1] select#speed ".5 Normal 1.5 2"
+  ArrowDown ['1', 1] select#speed ".5 Normal 1.5 2"
+  Enter ['1', 1] select#speed ".5 Normal 1.5 2"
+  2 ['2', 2] select#speed ".5 Normal 1.5 2"
+  Home ['2', 2] select#speed ".5 Normal 1.5 2"
+  1 ['2', 2] select#speed ".5 Normal 1.5 2"
+  End ['2', 2] select#speed ".5 Normal 1.5 2"
+  Escape ['2', 2] body "< Back to Demos | Learn more at PaulJAdam.com > Vi"
+ mouse after click ['1', 1]

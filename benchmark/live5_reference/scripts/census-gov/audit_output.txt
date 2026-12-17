@@ -1,0 +1,170 @@
+audit start 2026-12-11T15:30:21.597144+00:00
+chromium 145.0.7632.6 viewport {'width': 1366, 'height': 900}
+home title: Census.gov | U.S. Census Bureau Homepage status ok; challenge text present: False
+
+=== TASK site-search: header 'Search census.gov' -> search results for 'population' ===
+  MOUSE:
+   search container before: {'container_display': 'none', 'input_visible': False}
+   after click on div: {'container_display': 'flex', 'input_visible': True} focus: {'tag': 'INPUT', 'cls': 'uscb-header-input uscb-flex', 'text': 'Search census.gov', 'href': None, 'y': 87}
+   after clicking Search button: url=https://www.census.gov/search-results.html?q=population&page=1&stateGeo=none&searchtype=web&cssp=SERP&_charset_=UTF-8
+   submitted GET params: {'q': ['population'], 'page': ['1'], 'stateGeo': ['none'], 'searchtype': ['web'], 'cssp': ['SERP'], '_charset_': ['UTF-8']}
+   title='Search Results'
+   MOUSE RESULT: completed
+  KEYBOARD:
+   initial focus after load: {'tag': 'IFRAME', 'cls': '', 'text': '', 'href': None, 'y': 364}
+    [reach search div] Shift+Tab x3 -> focus {'tag': 'DIV', 'cls': 'uscb-header-search-input uscb-hide-xl uscb-layout-row uscb-layout-align-space-between uscb-layout-align-vert-center', 'text': 'Search census.gov', 'href': None, 'y': 86}
+   element: div.uscb-header-search-input tabindex=0, onclick only, no role, no key handler
+   after Enter: search UI {'container_display': 'none', 'input_visible': False} focus {'tag': 'DIV', 'cls': 'uscb-header-search-input uscb-hide-xl uscb-layout-row uscb-layout-align-space-between uscb-layout-align-vert-center', 'text': 'Search census.gov', 'href': None, 'y': 86} scrollY=0
+   after Space: search UI {'container_display': 'none', 'input_visible': False} focus {'tag': 'DIV', 'cls': 'uscb-header-search-input uscb-hide-xl uscb-layout-row uscb-layout-align-space-between uscb-layout-align-vert-center', 'text': 'Search census.gov', 'href': None, 'y': -774} scrollY=860
+   after ArrowDown: search UI {'container_display': 'none', 'input_visible': False} focus {'tag': 'DIV', 'cls': 'uscb-header-search-input uscb-hide-xl uscb-layout-row uscb-layout-align-space-between uscb-layout-align-vert-center', 'text': 'Search census.gov', 'href': None, 'y': -814} scrollY=900
+   typed 'population' while div focused: {'container_display': 'none', 'input_visible': False} input value: 
+   Enter -> url https://www.census.gov/
+   full forward Tab walk from page start looking for a site-search field:
+     (0, 'IFRAME', '', '')
+     (40, 'IFRAME', '', '')
+     (41, 'IFRAME', '', '')
+     (42, 'IFRAME', '', '')
+     (43, 'IFRAME', '', '')
+     (45, 'IFRAME', '', '')
+     (74, 'INPUT', '', 'Enter your email address')
+     (75, 'BUTTON', 'uscb-button-subscription', 'SUBSCRIBE')
+     (80, 'A', '', 'Research Matters')
+     (100, 'BUTTON', 'usa-accordion__button usa-banner__button', 'Here’s how you know')
+     (103, 'A', '', 'Researchers')
+     (116, 'DIV', 'uscb-header-search-input uscb-hide-xl us', 'Search census.gov')
+     (117, 'IFRAME', '', '')
+     (118, 'IFRAME', '', '')
+  SUPPLEMENTARY (not the verdict viewport): 1024x768 viewport, like zooming ~133%
+   search controls visibility at 1024: [['DIV', 'uscb-header-search-input uscb-hide-xl uscb-layout-row uscb-l', 'Search census.gov', False], ['BUTTON', 'uscb-header-search-icon uscb-hide-gt-xl uscb-layout-column u', 'Clear', True], ['BUTTON', 'uscb-header-search-icon uscb-layout-column uscb-layout-align', 'Search', False]]
+    [reach Search button @1024] Shift+Tab x3 -> focus {'tag': 'BUTTON', 'cls': 'uscb-header-search-icon uscb-hide-gt-xl uscb-layout-column uscb-layout-align-vert-center uscb-transparent-button', 'text': 'SEARCH', 'href': None, 'y': 113}
+   Enter on Search button @1024: {'container_display': 'flex', 'input_visible': True} focus {'tag': 'INPUT', 'cls': 'uscb-header-input uscb-flex', 'text': 'Search census.gov', 'href': None, 'y': 87}
+   Enter in input @1024 -> url https://www.census.gov/search-results.html?q=population&page=1&stateGeo=none&searchtype=web&cssp=SERP&_charset_=UTF-8 {'q': ['population'], 'page': ['1'], 'stateGeo': ['none'], 'searchtype': ['web'], 'cssp': ['SERP'], '_charset_': ['UTF-8']}
+
+=== TASK menu-0: 'Topics' mega-menu -> 'Housing' (/topics/housing.html) ===
+  MOUSE:
+   before hover: wrapper-hidden items=[]
+   after hover on tab title: wrapper-shown items=[0]
+   target link visible: True
+   after click: url=https://www.census.gov/topics/housing.html title='Housing'
+   MOUSE RESULT: completed
+  KEYBOARD:
+   initial focus after load: {'tag': 'IFRAME', 'cls': '', 'text': '', 'href': None, 'y': 364}
+    [reach tab] Shift+Tab x7 -> focus {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Topics', 'href': 'https://www.census.gov/topics.html', 'y': 94}
+   overlay state while tab title focused: wrapper-hidden items=[]
+   ArrowDown #1 immediately: {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Topics', 'href': 'https://www.census.gov/topics.html', 'y': 94} wrapper-hidden items=[]
+   ArrowDown #1 +700ms: {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Topics', 'href': 'https://www.census.gov/topics.html', 'y': 94} wrapper-shown items=[0]
+   ArrowDown #2: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'View All Topics and Subtopics', 'href': 'https://www.census.gov/topics.html', 'y': 324} wrapper-shown items=[0]
+    [tab to target] Tab x11 -> focus {'tag': 'A', 'cls': 'uscb-header-overlay-item-link-sub', 'text': 'Housing', 'href': 'https://www.census.gov/topics/housing.html', 'y': 465}
+   overlay while target focused: wrapper-shown items=[0]
+   after Enter: url=https://www.census.gov/topics/housing.html title='Housing'
+   KEYBOARD RESULT (same control, ArrowDown route): passable
+  KEYBOARD diagnostic (Tab only, no ArrowDown):
+    [reach tab] Shift+Tab x7 -> focus {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Topics', 'href': 'https://www.census.gov/topics.html', 'y': 94}
+   Tab from tab title -> {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Data & Maps', 'href': 'https://www.census.gov/data.html', 'y': 94} wrapper-hidden items=[]
+   reopened, focus: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'View All Topics and Subtopics', 'href': 'https://www.census.gov/topics.html', 'y': 324} wrapper-shown items=[0]
+   after Escape: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'View All Topics and Subtopics', 'href': 'https://www.census.gov/topics.html', 'y': 324} wrapper-shown items=[0]
+
+=== TASK menu-1: 'Data & Maps' mega-menu -> 'Tables' (/data/tables.html) ===
+  MOUSE:
+   before hover: wrapper-hidden items=[]
+   after hover on tab title: wrapper-shown items=[1]
+   target link visible: True
+   after click: url=https://www.census.gov/data/tables.html title='Census Data Tables'
+   MOUSE RESULT: completed
+  KEYBOARD:
+   initial focus after load: {'tag': 'IFRAME', 'cls': '', 'text': '', 'href': None, 'y': 364}
+    [reach tab] Shift+Tab x6 -> focus {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Data & Maps', 'href': 'https://www.census.gov/data.html', 'y': 94}
+   overlay state while tab title focused: wrapper-hidden items=[]
+   ArrowDown #1 immediately: {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Data & Maps', 'href': 'https://www.census.gov/data.html', 'y': 94} wrapper-hidden items=[]
+   ArrowDown #1 +700ms: {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Data & Maps', 'href': 'https://www.census.gov/data.html', 'y': 94} wrapper-shown items=[1]
+   ArrowDown #2: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'Explore Data on data.census.gov', 'href': 'https://www.census.gov/data/data-tools/data-cedsci.html', 'y': 396} wrapper-shown items=[1]
+    [tab to target] Tab x13 -> focus {'tag': 'A', 'cls': 'uscb-header-overlay-item-link-sub', 'text': 'Tables', 'href': 'https://www.census.gov/data/tables.html', 'y': 310}
+   overlay while target focused: wrapper-shown items=[1]
+   after Enter: url=https://www.census.gov/data/tables.html title='Census Data Tables'
+   KEYBOARD RESULT (same control, ArrowDown route): passable
+  KEYBOARD diagnostic (Tab only, no ArrowDown):
+    [reach tab] Shift+Tab x6 -> focus {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Data & Maps', 'href': 'https://www.census.gov/data.html', 'y': 94}
+   Tab from tab title -> {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Surveys & Programs', 'href': 'https://www.census.gov/programs-surveys.html', 'y': 94} wrapper-hidden items=[]
+   reopened, focus: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'Explore Data on data.census.gov', 'href': 'https://www.census.gov/data/data-tools/data-cedsci.html', 'y': 396} wrapper-shown items=[1]
+   after Escape: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'Explore Data on data.census.gov', 'href': 'https://www.census.gov/data/data-tools/data-cedsci.html', 'y': 396} wrapper-shown items=[1]
+
+=== TASK menu-2: 'Surveys & Programs' mega-menu -> 'American Community Survey (ACS)' (/programs-surveys/acs.html) ===
+  MOUSE:
+   before hover: wrapper-hidden items=[]
+   after hover on tab title: wrapper-shown items=[2]
+   target link visible: True
+   after click: url=https://www.census.gov/programs-surveys/acs.html title='American Community Survey (ACS)'
+   MOUSE RESULT: completed
+  KEYBOARD:
+   initial focus after load: {'tag': 'IFRAME', 'cls': '', 'text': '', 'href': None, 'y': 364}
+    [reach tab] Shift+Tab x5 -> focus {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Surveys & Programs', 'href': 'https://www.census.gov/programs-surveys.html', 'y': 94}
+   overlay state while tab title focused: wrapper-hidden items=[]
+   ArrowDown #1 immediately: {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Surveys & Programs', 'href': 'https://www.census.gov/programs-surveys.html', 'y': 94} wrapper-hidden items=[]
+   ArrowDown #1 +700ms: {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Surveys & Programs', 'href': 'https://www.census.gov/programs-surveys.html', 'y': 94} wrapper-shown items=[2]
+   ArrowDown #2: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'Survey Help', 'href': 'https://www.census.gov/programs-surveys/surveyhelp.html', 'y': 396} wrapper-shown items=[2]
+    [tab to target] Tab x5 -> focus {'tag': 'A', 'cls': 'uscb-header-overlay-item-link-sub', 'text': 'American Community Survey (ACS)', 'href': 'https://www.census.gov/programs-surveys/acs.html', 'y': 279}
+   overlay while target focused: wrapper-shown items=[2]
+   after Enter: url=https://www.census.gov/programs-surveys/acs.html title='American Community Survey (ACS)'
+   KEYBOARD RESULT (same control, ArrowDown route): passable
+  KEYBOARD diagnostic (Tab only, no ArrowDown):
+    [reach tab] Shift+Tab x5 -> focus {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Surveys & Programs', 'href': 'https://www.census.gov/programs-surveys.html', 'y': 94}
+   Tab from tab title -> {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Resource Library', 'href': 'https://www.census.gov/library.html', 'y': 94} wrapper-hidden items=[]
+   reopened, focus: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'Survey Help', 'href': 'https://www.census.gov/programs-surveys/surveyhelp.html', 'y': 396} wrapper-shown items=[2]
+   after Escape: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'Survey Help', 'href': 'https://www.census.gov/programs-surveys/surveyhelp.html', 'y': 396} wrapper-shown items=[2]
+
+=== TASK menu-3: 'Resource Library' mega-menu -> 'Publications' (/library/publications.html) ===
+  MOUSE:
+   before hover: wrapper-hidden items=[]
+   after hover on tab title: wrapper-shown items=[3]
+   target link visible: True
+   after click: url=https://www.census.gov/library/publications.html title='Census Publications'
+   MOUSE RESULT: completed
+  KEYBOARD:
+   initial focus after load: {'tag': 'IFRAME', 'cls': '', 'text': '', 'href': None, 'y': 364}
+    [reach tab] Shift+Tab x4 -> focus {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Resource Library', 'href': 'https://www.census.gov/library.html', 'y': 94}
+   overlay state while tab title focused: wrapper-hidden items=[]
+   ArrowDown #1 immediately: {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Resource Library', 'href': 'https://www.census.gov/library.html', 'y': 94} wrapper-hidden items=[]
+   ArrowDown #1 +700ms: {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Resource Library', 'href': 'https://www.census.gov/library.html', 'y': 94} wrapper-shown items=[3]
+   ArrowDown #2: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'View All Library Resources', 'href': 'https://www.census.gov/library.html', 'y': 324} wrapper-shown items=[3]
+    [tab to target] Tab x7 -> focus {'tag': 'A', 'cls': 'uscb-header-overlay-item-link-sub', 'text': 'Publications', 'href': 'https://www.census.gov/library/publications.html', 'y': 186}
+   overlay while target focused: wrapper-shown items=[3]
+   after Enter: url=https://www.census.gov/library/publications.html title='Census Publications'
+   KEYBOARD RESULT (same control, ArrowDown route): passable
+  KEYBOARD diagnostic (Tab only, no ArrowDown):
+    [reach tab] Shift+Tab x4 -> focus {'tag': 'A', 'cls': 'uscb-header-mainnav-tab-title', 'text': 'Resource Library', 'href': 'https://www.census.gov/library.html', 'y': 94}
+   Tab from tab title -> {'tag': 'DIV', 'cls': 'uscb-header-search-input uscb-hide-xl uscb-layout-row uscb-layout-align-space-between uscb-layout-align-vert-center', 'text': 'Search census.gov', 'href': None, 'y': 86} wrapper-hidden items=[]
+   reopened, focus: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'View All Library Resources', 'href': 'https://www.census.gov/library.html', 'y': 324} wrapper-shown items=[3]
+   after Escape: {'tag': 'A', 'cls': 'uscb-header-overlay-item-link uscb-link-icon uscb-layout-row uscb-layout-align-vert-center', 'text': 'View All Library Resources', 'href': 'https://www.census.gov/library.html', 'y': 324} wrapper-shown items=[3]
+
+=== TASK month-ahead-calendar: pick a date in 'The Month Ahead' calendar and open one of its events ===
+  MOUSE:
+   enabled dates: [['1', False, False], ['2', False, False], ['3', False, False], ['7', False, False], ['8', False, False], ['9', False, False], ['10', False, False], ['11', True, False], ['16', False, False], ['17', False, False], ['22', False, False], ['23', False, False], ['24', False, False], ['28', False, False]]
+   initial heading/events: ['Friday — December 11, 2026', ['Tip Sheet: Business Formation Statistics', 'Tip Sheet: Biweekly Tip Sheet', 'Data Release: Business Formation Statistics - November 2026']]
+   target date: 16
+   after click date: ['Wednesday — December 16, 2026', ['Economic Indicator: Advance Monthly Sales for Retail and Food Services - November 2026', 'Economic Indicator: Manufacturing and Trade: Inventories and Sales - October 2026']]
+   after click event: url=https://www.census.gov/content/census/en/about/event-detail-template-page.html?selectedDate=12%2F16%2F2026&nodeId=Row68&viewType=detail&calType=month-view&fm=calendar title='Event Detail'
+   MOUSE RESULT: completed
+  KEYBOARD:
+   initial focus: {'tag': 'IFRAME', 'cls': '', 'text': '', 'href': None, 'y': 364}
+    [reach first calendar date] Tab x56 -> focus {'tag': 'A', 'cls': 'ui-state-default', 'text': '1', 'href': '#', 'y': 633}
+    [tab to date 16] Tab x8 -> focus {'tag': 'A', 'cls': 'ui-state-default', 'text': '16', 'href': '#', 'y': 711}
+   after Enter on date: ['Wednesday — December 16, 2026', ['Economic Indicator: Advance Monthly Sales for Retail and Food Services - November 2026', 'Economic Indicator: Manufacturing and Trade: Inventories and Sales - October 2026']] focus: {'tag': 'H3', 'cls': 'uscb-h3 selectedDateHeading', 'text': 'Wednesday — December 16, 2026', 'href': None, 'y': 540}
+    [tab to first event] Tab x1 -> focus {'tag': 'A', 'cls': 'uscb-layout-row uscb-wrap uscb-layout-align-vert-center uscb-color-primary uscb-cal-link-list-item', 'text': 'Economic Indicator Economic Indicator: Advance Mon', 'href': 'javascript:void(0)', 'y': 584}
+   after Enter on event: url=https://www.census.gov/content/census/en/about/event-detail-template-page.html?selectedDate=12%2F16%2F2026&nodeId=Row68&viewType=detail&calType=month-view&fm=calendar title='Event Detail'
+   KEYBOARD RESULT: passable (date selected=True)
+
+=== (supplementary) gov banner 'Here's how you know' disclosure ===
+    [reach banner button] Shift+Tab x19 -> focus {'tag': 'BUTTON', 'cls': 'usa-accordion__button usa-banner__button', 'text': 'Here’s how you know', 'href': None, 'y': 4}
+   after Enter: ['true', True]
+
+--- safety log (aborted requests) ---
+  ABORT_METHOD: 558
+         3 x POST https://data.census.gov/api/typeahead
+        32 x POST https://data.census.gov/cdn-cgi/rum
+         2 x POST https://smetrics.census.gov/b/ss
+         4 x POST https://www.census.gov/bin/faceted
+        64 x POST https://www.census.gov/cdn-cgi/challenge-platform
+       101 x POST https://www.census.gov/cdn-cgi/rum
+       188 x POST https://www.google-analytics.com/g/collect
+       164 x POST https://www.google.com/g/collect
+audit end 2026-12-11T15:33:31.282496+00:00

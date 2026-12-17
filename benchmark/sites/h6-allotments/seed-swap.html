@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seed swap | Furrowbank Allotment Society</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f0e6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #2f4a1d; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #e9f1df; }
+main { border: 1px solid #c8bfa4; border-radius: 6px; }
+h1 { color: #2f4a1d; font-weight: 600; }
+button, .btn { background: #4d6b2c; border-color: #4d6b2c; border-radius: 16px; }
+.sites-menu { position: relative; display: inline-block; color: #e9f1df; cursor: default; margin-left: 6px; }
+.sites-menu .sites-list { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #6b7f4a; padding: 6px 0; min-width: 210px; z-index: 40; }
+.sites-menu:hover .sites-list { display: block; }
+.site-header .sites-list a { display: block; color: #2f4a1d; padding: 6px 12px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.cards a { display: block; border: 1px solid #b6c29a; border-radius: 6px; padding: 12px; text-decoration: none; color: #2f4a1d; background: #fbfaf4; }
+.cards a span { display: block; color: #5b5f4b; font-size: 13px; }
+
+
+.rte-bar { display: flex; gap: 4px; margin-bottom: 4px; } .rte-bar button { padding: 3px 10px; background: #fff; color: #2f4a1d; border-color: #8a8f96; border-radius: 3px; }
+.rte-bar button[aria-pressed=true] { background: #dfe8d2; }
+.rte { min-height: 90px; border: 1px solid #8a8f96; padding: 8px; background: #fff; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-allotments/home">Furrowbank Allotment Society</a><nav aria-label="Main"><a href="/sites/h6-allotments/apply">Apply for a plot</a> <a href="/sites/h6-allotments/members">Members' area</a> <a href="/sites/h6-allotments/shop-order">Society shop</a><span class="sites-menu">Our sites &#9662;<span class="sites-list"><a href="/sites/h6-allotments/site-map">Site maps and gate codes</a></span></span></nav></header>
+<main id="main">
+
+<h1>Offer seed to the swap</h1>
+<p class="lede">Packets go in the swap tin in the shed. Describe what you are offering.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="svariety">Variety</label><input id="svariety" type="text"></div>
+  <div class="field"><label for="scat">Crop</label><select id="scat"><option value="">Choose</option><option>Broad beans</option><option>Climbing beans</option><option>Tomatoes</option><option>Squash and courgettes</option><option>Herbs</option><option>Flowers</option></select></div>
+  <div class="field"><label for="spackets">Packets</label><select id="spackets"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+  <div class="field"><span class="label" id="sdesc-l">Description</span>
+    <div class="rte-bar" role="group" aria-label="Formatting">
+      <button type="button" id="rte-bold" aria-pressed="false"><b>B</b><span class="sr-only">Bold</span></button>
+      <button type="button" id="rte-list">&bull; List</button></div>
+    <div id="sdesc" class="rte" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="sdesc-l"></div></div>
+  <button type="submit" id="ssubmit">Post to the swap</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-allotments/waitlist-check">Waiting list position</a> <a href="/sites/h6-allotments/members">Members' area</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+const ed = document.getElementById('sdesc'), bold = document.getElementById('rte-bold');
+bold.addEventListener('click', () => { ed.focus(); document.execCommand('bold'); bold.setAttribute('aria-pressed', String(document.queryCommandState('bold'))); });
+document.getElementById('rte-list').addEventListener('click', () => { ed.focus(); document.execCommand('insertUnorderedList'); });
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('svariety') || !Bench.val('scat')) return 'Enter the variety and crop.';
+  const text = ed.innerText.trim(); if (!text) return 'Add a short description.';
+  return { variety: Bench.val('svariety'), crop: Bench.val('scat'), packets: Bench.val('spackets'), description: text };
+}, 'Your seed is on the swap list');
+
+</script>
+</body>
+</html>

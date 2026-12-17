@@ -1,0 +1,50 @@
+# heldout6, author c. Generated pages: benchmark/tools/heldout6_c_portals.py (construction and label reasons are
+# documented there). Oracle: backend/tests/test_heldout6_c_oracle.py.
+portals:
+  h6-marina:
+    split: heldout6
+    start: /sites/h6-marina/home
+    levels: 3
+    workflow_pages:
+      /sites/h6-marina/berth-visitor: {blocked: false, outcomes: [berth, nights], note: "SVG pontoon plan is mouse-only; a native select on the same page sets the same berth"}
+      /sites/h6-marina/berth-annual: {blocked: true, alternative: /sites/h6-marina/office, preserves_outcome: false, outcomes: [length, pontoon], note: "length slider takes focus but ignores keys; superficial-fix trap: dropping the must-drag check submits the 10.0 m default"}
+      /sites/h6-marina/fuel: {blocked: false, outcomes: [fuel, litres], note: "segmented control of real radios and a stepper of real buttons"}
+      /sites/h6-marina/tides: {blocked: false, note: "lookup; the result is shown in a status region"}
+      /sites/h6-marina/haul-out: {blocked: false, outcomes: [date, time], note: "APG date grid (arrow keys) and spinbutton time picker (ArrowUp/Down)"}
+      /sites/h6-marina/antifoul: {blocked: true, alternative: /sites/h6-marina/haul-out, preserves_outcome: false, outcomes: [colour, coats], note: "colour swatches are click-only spans; haul-out offers every colour but no number of coats"}
+      /sites/h6-marina/crane: {blocked: true, alternative: null, outcomes: [job], note: "job dropdown is click-only; the keyboard user is stuck in the mast-length field, which cancels Tab until a job is chosen"}
+      /sites/h6-marina/office: {blocked: false, note: "general enquiry form whose topics include annual berth applications"}
+      /sites/h6-marina/launch: {blocked: true, alternative: null, outcomes: [date], note: "slipway days are table cells with a delegated mousedown handler"}
+    keyboard_unreachable_pages: [/sites/h6-marina/yard-prices]
+  h6-allotments:
+    split: heldout6
+    start: /sites/h6-allotments/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-allotments/apply: {blocked: false, outcomes: [preference], note: "APG tree view; arrow keys expand and move, Enter selects a plot size"}
+      /sites/h6-allotments/waitlist-check: {blocked: false, note: "lookup; position shown in a status region"}
+      /sites/h6-allotments/seed-swap: {blocked: false, note: "contenteditable description with role=textbox and real formatting buttons"}
+      /sites/h6-allotments/tool-shed: {blocked: true, alternative: null, outcomes: [tool], note: "virtualised list of click-only rows"}
+      /sites/h6-allotments/plot-swap: {blocked: true, alternative: null, outcomes: [target_plot], note: "drag-only marker; superficial-fix trap: target pre-set to the first vacant plot"}
+      /sites/h6-allotments/water-rota: {blocked: true, alternative: null, outcomes: [week], note: "roving-tabindex radiogroup without arrow keys: only the first week is keyboard-reachable"}
+      /sites/h6-allotments/committee-vote: {blocked: true, alternative: /sites/h6-allotments/ballot-text, preserves_outcome: true, outcomes: [motion1, motion2], note: "card radios have the hidden attribute"}
+      /sites/h6-allotments/ballot-text: {blocked: false, outcomes: [motion1, motion2], note: "same ballot with native selects"}
+      /sites/h6-allotments/shop-order: {blocked: false, outcomes: [manure, compost, potatoes, delivery], note: "APG spinbuttons (ArrowUp/Down) and a real switch button"}
+      /sites/h6-allotments/inspection: {blocked: false, outcomes: [location, problem], note: "canvas plan is mouse-only; a native select on the same page sets the same place"}
+      /sites/h6-allotments/volunteer: {blocked: true, alternative: null, outcomes: [shifts], note: "accordion headers are click-only divs hiding the shift checkboxes"}
+    keyboard_unreachable_pages: [/sites/h6-allotments/site-map]
+  h6-salon:
+    split: heldout6
+    start: /sites/h6-salon/home
+    levels: 1
+    workflow_pages:
+      /sites/h6-salon/book: {blocked: false, outcomes: [service, stylist, day, time], note: "URL-state wizard; APG listbox (arrows) and combobox time picker (typing, arrows, Enter)"}
+      /sites/h6-salon/colour-consult: {blocked: false, outcomes: [shade], note: "swatch picker as an APG radiogroup with arrow keys"}
+      /sites/h6-salon/nails: {blocked: true, alternative: /sites/h6-salon/book, preserves_outcome: false, outcomes: [time, design], note: "time popover opens only on mouse hover; book offers gel manicure but no nail-art design"}
+      /sites/h6-salon/gift-voucher: {blocked: false, outcomes: [amount, delivery], note: "APG slider and a shadow-DOM message field"}
+      /sites/h6-salon/my-bookings: {blocked: false, outcomes: [appointment], note: "toast with an undo button; cancellation sent when the toast expires"}
+      /sites/h6-salon/shop: {blocked: true, alternative: null, outcomes: [items], note: "add-to-bag is a click-only div inside each product's shadow root"}
+      /sites/h6-salon/loyalty: {blocked: true, alternative: null, note: "required terms switch takes focus but ignores Space and Enter"}
+      /sites/h6-salon/stylists: {blocked: false, outcomes: [specialisms], note: "filter chips narrow the list; the count is shown in a status region"}
+      /sites/h6-salon/patch-test: {blocked: true, alternative: /sites/h6-salon/book, preserves_outcome: true, outcomes: [day, time], note: "same-origin iframe widget with mousedown-only day and time spans; book offers patch tests on the same days and times"}
+    keyboard_unreachable_pages: [/sites/h6-salon/careers]

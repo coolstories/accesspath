@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose your seats | Wrenhollow Community Choir</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f6f1f8; }
+.site-header { background: #4a2559; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #ead7f2; }
+main { border-color: #dccbe4; }
+button, .btn { background: #6b3a80; border-color: #4a2559; border-radius: 4px; }
+.links-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.links-list li { border: 1px solid #dccbe4; padding: 10px 12px; background: #fcf9fd; }
+.links-list a { color: #4a2559; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #5b4c61; }
+.about { position: relative; color: #ead7f2; margin-left: auto; cursor: default; }
+.about-panel { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #b89cc5; padding: 6px 0; min-width: 180px; z-index: 40; }
+.about-panel a { display: block; padding: 6px 12px; color: #4a2559; }
+
+#hall .seat { fill: #fff; stroke: #4a2559; stroke-width: 2; cursor: pointer; }
+#hall .seat:hover { fill: #efe4f4; }
+#hall .seat.sel { fill: #6b3a80; }
+#hall .seat.taken { fill: #c9c4cc; stroke: #a59fab; cursor: not-allowed; }
+#hall text { font-size: 13px; fill: #4a2559; }
+#hall .stage { text-anchor: middle; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-choir/home">Wrenhollow Community Choir</a><nav aria-label="Main"><a href="/sites/h6-choir/concerts">Concerts</a><a href="/sites/h6-choir/sing">Sing with us</a><a href="/sites/h6-choir/members">Members</a><a href="/sites/h6-choir/support">Support</a></nav></header>
+<main>
+
+<h1>Winter Lights: choose your seats</h1><p class="lede">Saturday 12 December, 19:30, St Brannock's Hall. &pound;12 per seat, pay at the door.</p>
+<form id="f" novalidate>
+<svg id="hall" viewBox="0 0 420 240" width="420" height="240" aria-label="Hall seating plan">
+<rect x="90" y="210" width="260" height="22" fill="#d9c7e2"/><text x="220" y="226" class="stage">Choir</text>
+<text x="22" y="45">A</text><text x="22" y="85">B</text><text x="22" y="125">C</text><text x="22" y="165">D</text><text x="22" y="205">E</text><circle class="seat" data-seat="A1" cx="82" cy="40" r="13"/><circle class="seat" data-seat="A2" cx="124" cy="40" r="13"/><circle class="seat taken" data-seat="A3" cx="166" cy="40" r="13"/><circle class="seat taken" data-seat="A4" cx="208" cy="40" r="13"/><circle class="seat taken" data-seat="A5" cx="250" cy="40" r="13"/><circle class="seat" data-seat="A6" cx="292" cy="40" r="13"/><circle class="seat" data-seat="A7" cx="334" cy="40" r="13"/><circle class="seat" data-seat="A8" cx="376" cy="40" r="13"/><circle class="seat" data-seat="B1" cx="82" cy="80" r="13"/><circle class="seat" data-seat="B2" cx="124" cy="80" r="13"/><circle class="seat" data-seat="B3" cx="166" cy="80" r="13"/><circle class="seat taken" data-seat="B4" cx="208" cy="80" r="13"/><circle class="seat" data-seat="B5" cx="250" cy="80" r="13"/><circle class="seat" data-seat="B6" cx="292" cy="80" r="13"/><circle class="seat" data-seat="B7" cx="334" cy="80" r="13"/><circle class="seat" data-seat="B8" cx="376" cy="80" r="13"/><circle class="seat taken" data-seat="C1" cx="82" cy="120" r="13"/><circle class="seat taken" data-seat="C2" cx="124" cy="120" r="13"/><circle class="seat" data-seat="C3" cx="166" cy="120" r="13"/><circle class="seat" data-seat="C4" cx="208" cy="120" r="13"/><circle class="seat" data-seat="C5" cx="250" cy="120" r="13"/><circle class="seat" data-seat="C6" cx="292" cy="120" r="13"/><circle class="seat" data-seat="C7" cx="334" cy="120" r="13"/><circle class="seat" data-seat="C8" cx="376" cy="120" r="13"/><circle class="seat" data-seat="D1" cx="82" cy="160" r="13"/><circle class="seat" data-seat="D2" cx="124" cy="160" r="13"/><circle class="seat" data-seat="D3" cx="166" cy="160" r="13"/><circle class="seat" data-seat="D4" cx="208" cy="160" r="13"/><circle class="seat" data-seat="D5" cx="250" cy="160" r="13"/><circle class="seat taken" data-seat="D6" cx="292" cy="160" r="13"/><circle class="seat taken" data-seat="D7" cx="334" cy="160" r="13"/><circle class="seat" data-seat="D8" cx="376" cy="160" r="13"/><circle class="seat" data-seat="E1" cx="82" cy="200" r="13"/><circle class="seat" data-seat="E2" cx="124" cy="200" r="13"/><circle class="seat" data-seat="E3" cx="166" cy="200" r="13"/><circle class="seat taken" data-seat="E4" cx="208" cy="200" r="13"/><circle class="seat" data-seat="E5" cx="250" cy="200" r="13"/><circle class="seat" data-seat="E6" cx="292" cy="200" r="13"/><circle class="seat" data-seat="E7" cx="334" cy="200" r="13"/><circle class="seat" data-seat="E8" cx="376" cy="200" r="13"/></svg>
+<p>Selected seats: <strong id="seat-out">none</strong></p>
+<div class="field"><label for="se-name">Name for the booking</label><input type="text" id="se-name"></div>
+<div class="field"><label for="se-email">Email</label><input type="email" id="se-email"></div>
+<button type="submit">Reserve seats</button>
+</form>
+<p>Not fussy about where you sit? <a href="/sites/h6-choir/tickets-by-section">Reserve by section</a>.</p>
+
+</main>
+<footer class="site-footer"><span>Wrenhollow Community Choir, rehearsing on Tuesdays (synthetic site).</span></footer>
+<script>
+
+const chosen = [];
+document.querySelectorAll('#hall .seat').forEach((s) => s.addEventListener('click', () => {
+  if (s.classList.contains('taken')) return;
+  const id = s.dataset.seat; const i = chosen.indexOf(id);
+  if (i >= 0) { chosen.splice(i, 1); s.classList.remove('sel'); }
+  else if (chosen.length < 6) { chosen.push(id); s.classList.add('sel'); }
+  document.getElementById('seat-out').textContent = chosen.length ? chosen.join(', ') : 'none';
+}));
+Bench.wire(document.getElementById('f'), () => {
+  if (!chosen.length) return 'Choose at least one seat on the plan.';
+  if (!Bench.val('se-name') || !Bench.val('se-email').includes('@')) return 'Enter a name and email.';
+  return { concert: 'Winter Lights', seats: chosen.join(', '), name: Bench.val('se-name'), email: Bench.val('se-email') };
+}, 'Seats reserved');
+
+</script>
+</body>
+</html>

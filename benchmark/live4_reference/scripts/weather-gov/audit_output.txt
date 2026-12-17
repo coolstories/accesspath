@@ -1,0 +1,509 @@
+audit started 2026-12-11T11:25:48.061214+00:00
+chromium 145.0.7632.6, headless, viewport 1280x900
+[MOUSE] forecast-search: click #inputstring (onclick clears), type place, click first suggestion
+    suggestions: ['Denver, CO, USA (City and County of Denver)', 'Denver, CO, USA', 'Denver, PA, USA', 'Denver Coliseum, 4600 N Humboldt St, Denver, CO, 80216, USA', 'Denver College of Nursing, 1155 Dairy Ashford Rd, Houston, TX, 77079, USA', 'Denver College of Nursing, 1401 19th St, Denver, CO, 80202, USA', 'Denver County, CO, USA', 'Denver Community Skatepark, 1000 Steinmetz Rd, Denver, PA, 17517, USA', 'Denver Community, 801 Main St, Denver, PA, 17517, USA', 'Denver Country Club, 1700 E 1St Ave, Denver, CO, 80209, USA']
+    [SAFETY] aborted out-of-scope top-level navigation GET https://forecast.weather.gov/MapClick.php?lat=39.738453&lon=-104.984853
+    [aborted] out-of-scope-navigation GET https://forecast.weather.gov/MapClick.php?lat=39.738453&lon=-104.984853 body='None'
+    [aborted] 4 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/']
+[KEYBOARD] forecast-search
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    key Tab            -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    key Tab            -> focus a[href=https://www.weather.gov/education/] "EDUCATION"
+    key Tab            -> focus a[href=https://www.weather.gov/news] "NEWS"
+    key Tab            -> focus a[href=https://www.weather.gov/search/] "SEARCH"
+    key Tab            -> focus a[href=https://www.weather.gov/about/] "ABOUT"
+    key Tab            -> focus input[id=inputstring][name=inputstring][type=text] value="Enter location ..."
+    (reached target after 13 x Tab)
+    placeholder text is a real value ('Enter location ...') cleared only onclick; select it with keyboard:
+    key ControlOrMeta+a -> focus input[id=inputstring][name=inputstring][type=text] value="Enter location ..."
+    type 'Denver, CO'     -> focus input[id=inputstring][name=inputstring][type=text] value="Denver, CO"
+    suggestion list visible=True: ['Denver, CO, USA (City and County of Denver)', 'Denver, CO, USA', 'Denver, PA, USA', 'Denver Coliseum, 4600 N Humboldt St, Denver, CO, 80216, USA', 'Denver College of Nursing, 1155 Dairy Ashford Rd, Houston, TX, 77079, USA', 'Denver College of Nursing, 1401 19th St, Denver, CO, 80202, USA', 'Denver County, CO, USA', 'Denver Community Skatepark, 1000 Steinmetz Rd, Denver, PA, 17517, USA', 'Denver Community, 801 Main St, Denver, PA, 17517, USA', 'Denver Country Club, 1700 E 1St Ave, Denver, CO, 80209, USA']
+    key ArrowDown      -> focus input[id=inputstring][name=inputstring][type=text] value="Denver, CO, USA (City and County of Denver)"
+    selected suggestion: 'Denver, CO, USA (City and County of Denver)'; input value now 'Denver, CO, USA (City and County of Denver)'
+    [SAFETY] aborted out-of-scope top-level navigation GET https://forecast.weather.gov/MapClick.php?lat=39.738453&lon=-104.984853
+    key Enter          -> focus body
+    [aborted] out-of-scope-navigation GET https://forecast.weather.gov/MapClick.php?lat=39.738453&lon=-104.984853 body='None'
+    [aborted] 8 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/']
+[KEYBOARD] forecast-search variant: type place then Enter (form submit picks first suggestion)
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    key Tab            -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    key Tab            -> focus a[href=https://www.weather.gov/education/] "EDUCATION"
+    key Tab            -> focus a[href=https://www.weather.gov/news] "NEWS"
+    key Tab            -> focus a[href=https://www.weather.gov/search/] "SEARCH"
+    key Tab            -> focus a[href=https://www.weather.gov/about/] "ABOUT"
+    key Tab            -> focus input[id=inputstring][name=inputstring][type=text] value="Enter location ..."
+    (reached target after 13 x Tab)
+    key ControlOrMeta+a -> focus input[id=inputstring][name=inputstring][type=text] value="Enter location ..."
+    type 'Denver, CO'     -> focus input[id=inputstring][name=inputstring][type=text] value="Denver, CO"
+    key Escape         -> focus input[id=inputstring][name=inputstring][type=text] value="Denver, CO"
+    [SAFETY] aborted out-of-scope top-level navigation GET https://forecast.weather.gov/MapClick.php?lat=39.738453&lon=-104.984853
+    key Enter          -> focus body
+    [aborted] out-of-scope-navigation GET https://forecast.weather.gov/MapClick.php?lat=39.738453&lon=-104.984853 body='None'
+    [aborted] 8 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/']
+[MOUSE] myforecast-widget: click input, type place, click 'Get Weather', click first match
+    after Get Weather: {'form': 'none', 'multi': ['Denver, CO, USA (City and County of Denver)', 'Denver, CO, USA', 'Denver, PA, USA', 'Denver Coliseum, 4600 N Humboldt St, Denver, CO, 80216, USA', 'Denver College of Nursing, 1155 Dairy Ashford Rd, Houston, TX, 77079, USA'], 'multiFocusable': [{'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'DIV', 'tabIndex': -1, 'role': None}], 'multiVisible': 'block', 'fcst': ''}
+    after clicking first match: {'form': 'none', 'multi': ['Denver, CO, USA (City and County of Denver)', 'Denver, CO, USA', 'Denver, PA, USA', 'Denver Coliseum, 4600 N Humboldt St, Denver, CO, 80216, USA', 'Denver College of Nursing, 1155 Dairy Ashford Rd, Houston, TX, 77079, USA'], 'multiFocusable': [{'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'DIV', 'tabIndex': -1, 'role': None}], 'multiVisible': 'none', 'fcst': 'MY FORECAST Denver CO Partly Cloudy 40°F 4°CGet Detailed info Today Becoming Sunny High: 60°F Tonight Chance Snow Low: 24°F change location'}
+    [aborted] 4 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/']
+[KEYBOARD] myforecast-widget
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    key Tab            -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    key Tab            -> focus a[href=https://www.weather.gov/education/] "EDUCATION"
+    key Tab            -> focus a[href=https://www.weather.gov/news] "NEWS"
+    key Tab            -> focus a[href=https://www.weather.gov/search/] "SEARCH"
+    key Tab            -> focus a[href=https://www.weather.gov/about/] "ABOUT"
+    key Tab            -> focus input[id=inputstring][name=inputstring][type=text] value="Enter location ..."
+    key Tab            -> focus input[id=btnSearch][name=btnSearch][type=submit]
+    key Tab            -> focus a[href=javascript:void(window.open('https://www.weather.gov/ForecastSearchHel] "Location Help"
+    key Tab            -> focus a[href=http://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdsp] "Read More >"
+    key Tab            -> focus input[id=myfcst-location-input][name=myfcst-location-input][type=text] value=""
+    (reached target after 17 x Tab)
+    type 'Denver, CO'     -> focus input[id=myfcst-location-input][name=myfcst-location-input][type=text] value="Denver, CO"
+    key Tab            -> focus input[id=myfcst-remember][name=myfcst-remember][type=checkbox]
+    key Tab            -> focus input[id=myfcst-submit][type=submit]
+    key Enter          -> focus body
+    after Enter on Get Weather: {'form': 'none', 'multi': ['Denver, CO, USA (City and County of Denver)', 'Denver, CO, USA', 'Denver, PA, USA', 'Denver Coliseum, 4600 N Humboldt St, Denver, CO, 80216, USA', 'Denver College of Nursing, 1155 Dairy Ashford Rd, Houston, TX, 77079, USA'], 'multiFocusable': [{'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'DIV', 'tabIndex': -1, 'role': None}], 'multiVisible': 'block', 'fcst': ''}
+    focus is on <body> (form hidden). Arrow keys / Enter / Space with focus on body:
+    key ArrowDown      -> focus body
+    key Enter          -> focus body
+    key Space          -> focus body
+    state: '' (forecast text)
+    Tab forward 12 times looking for focus inside #myfcst-multi-result:
+    key Tab            -> focus a[href=/alerts] "ACTIVE ALERTS"
+    key Tab            -> focus a[href=/forecastmaps/] "FORECAST MAPS"
+    key Tab            -> focus a[href=https://radar.weather.gov/region/conus/standard] "RADAR"
+    key Tab            -> focus a[href=https://water.noaa.gov/] "RIVERS, LAKES, RAINFALL"
+    key Tab            -> focus a[href=https://airquality.weather.gov] "AIR QUALITY"
+    key Tab            -> focus a[href=/satellite] "SATELLITE"
+    key Tab            -> focus a[href=/current] "CURRENT"
+    key Tab            -> focus area[href=https://www.weather.gov/mfl/][alt=Southern Florida]
+    key Tab            -> focus area[href=https://www.weather.gov/shmrn.php?mz=gmz057&syn=gmz001][alt=NE Gulf N of 26N E of 87W]
+    key Tab            -> focus area[href=https://www.weather.gov/shmrn.php?mz=gmz047&syn=gmz001][alt=E Gulf from 22N to 26N E of 87W Including Straits of Florida]
+    key Tab            -> focus area[href=https://www.weather.gov/shmrn.php?mz=gmz040&syn=gmz001][alt=NW Gulf including Stetson Bank]
+    key Tab            -> focus area[href=https://www.weather.gov/shmrn.php?mz=gmz041&syn=gmz001][alt=SW Louisiana Offshore Waters including Flower Garden Banks Marine Sanc]
+    Shift+Tab back 20 times looking for focus inside #myfcst-multi-result:
+    key Shift+Tab      -> focus area[href=https://www.weather.gov/shmrn.php?mz=gmz040&syn=gmz001][alt=NW Gulf including Stetson Bank]
+    key Shift+Tab      -> focus area[href=https://www.weather.gov/shmrn.php?mz=gmz047&syn=gmz001][alt=E Gulf from 22N to 26N E of 87W Including Straits of Florida]
+    key Shift+Tab      -> focus area[href=https://www.weather.gov/shmrn.php?mz=gmz057&syn=gmz001][alt=NE Gulf N of 26N E of 87W]
+    key Shift+Tab      -> focus area[href=https://www.weather.gov/mfl/][alt=Southern Florida]
+    key Shift+Tab      -> focus a[href=/current] "CURRENT"
+    key Shift+Tab      -> focus a[href=/satellite] "SATELLITE"
+    key Shift+Tab      -> focus a[href=https://airquality.weather.gov] "AIR QUALITY"
+    key Shift+Tab      -> focus a[href=https://water.noaa.gov/] "RIVERS, LAKES, RAINFALL"
+    key Shift+Tab      -> focus a[href=https://radar.weather.gov/region/conus/standard] "RADAR"
+    key Shift+Tab      -> focus a[href=/forecastmaps/] "FORECAST MAPS"
+    key Shift+Tab      -> focus a[href=/alerts] "ACTIVE ALERTS"
+    key Shift+Tab      -> focus a[href=http://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdsp] "Read More >"
+    key Shift+Tab      -> focus a[href=javascript:void(window.open('https://www.weather.gov/ForecastSearchHel] "Location Help"
+    key Shift+Tab      -> focus input[id=btnSearch][name=btnSearch][type=submit]
+    key Shift+Tab      -> focus input[id=inputstring][name=inputstring][type=text] value="Enter location ..."
+    key Shift+Tab      -> focus a[href=https://www.weather.gov/about/] "ABOUT"
+    key Shift+Tab      -> focus a[href=https://www.weather.gov/search/] "SEARCH"
+    key Shift+Tab      -> focus a[href=https://www.weather.gov/news] "NEWS"
+    key Shift+Tab      -> focus a[href=https://www.weather.gov/education/] "EDUCATION"
+    key Shift+Tab      -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    any focus inside the match list: False
+    state now: {'form': 'none', 'multi': ['Denver, CO, USA (City and County of Denver)', 'Denver, CO, USA', 'Denver, PA, USA', 'Denver Coliseum, 4600 N Humboldt St, Denver, CO, 80216, USA', 'Denver College of Nursing, 1155 Dairy Ashford Rd, Houston, TX, 77079, USA'], 'multiFocusable': [{'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'DIV', 'tabIndex': -1, 'role': None}], 'multiVisible': 'block', 'fcst': ''}
+    [aborted] 8 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/']
+[KEYBOARD] myforecast-widget alternative inputs (ZIP / exact match text) to look for a single-match path:
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    key Tab            -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    key Tab            -> focus a[href=https://www.weather.gov/education/] "EDUCATION"
+    key Tab            -> focus a[href=https://www.weather.gov/news] "NEWS"
+    key Tab            -> focus a[href=https://www.weather.gov/search/] "SEARCH"
+    key Tab            -> focus a[href=https://www.weather.gov/about/] "ABOUT"
+    key Tab            -> focus input[id=inputstring][name=inputstring][type=text] value="Enter location ..."
+    key Tab            -> focus input[id=btnSearch][name=btnSearch][type=submit]
+    key Tab            -> focus a[href=javascript:void(window.open('https://www.weather.gov/ForecastSearchHel] "Location Help"
+    key Tab            -> focus a[href=http://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdsp] "Read More >"
+    key Tab            -> focus input[id=myfcst-location-input][name=myfcst-location-input][type=text] value=""
+    (reached target after 17 x Tab)
+    type '80202'          -> focus input[id=myfcst-location-input][name=myfcst-location-input][type=text] value="80202"
+    key Enter          -> focus body
+    query '80202': {'form': 'none', 'multi': ['80202, Denver, CO, USA', '80202, Auraria, Denver, CO, USA', '80202, Civic Center, Denver, CO, USA', '80202, Downtown Denver, Denver, CO, USA', '80202, Five Points, Denver, CO, USA'], 'multiFocusable': [{'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'DIV', 'tabIndex': -1, 'role': None}], 'multiVisible': 'block', 'fcst': ''}
+    [aborted] 8 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/']
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    key Tab            -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    key Tab            -> focus a[href=https://www.weather.gov/education/] "EDUCATION"
+    key Tab            -> focus a[href=https://www.weather.gov/news] "NEWS"
+    key Tab            -> focus a[href=https://www.weather.gov/search/] "SEARCH"
+    key Tab            -> focus a[href=https://www.weather.gov/about/] "ABOUT"
+    key Tab            -> focus input[id=inputstring][name=inputstring][type=text] value="Enter location ..."
+    key Tab            -> focus input[id=btnSearch][name=btnSearch][type=submit]
+    key Tab            -> focus a[href=javascript:void(window.open('https://www.weather.gov/ForecastSearchHel] "Location Help"
+    key Tab            -> focus a[href=http://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdsp] "Read More >"
+    key Tab            -> focus input[id=myfcst-location-input][name=myfcst-location-input][type=text] value=""
+    (reached target after 17 x Tab)
+    type 'Denver, CO, USA' -> focus input[id=myfcst-location-input][name=myfcst-location-input][type=text] value="Denver, CO, USA"
+    key Enter          -> focus body
+    query 'Denver, CO, USA': {'form': 'none', 'multi': ['Denver, CO, USA (City and County of Denver)', 'Denver, CO, USA', 'Denver County, CO, USA', 'City and County of Denver, CO, USA', 'Usat Company, 3442 Ash St, Denver, CO, 80207, USA'], 'multiFocusable': [{'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'SPAN', 'tabIndex': -1, 'role': None}, {'tag': 'DIV', 'tabIndex': -1, 'role': None}], 'multiVisible': 'block', 'fcst': ''}
+    [aborted] 8 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/']
+[MOUSE] forecast-menu-marine: hover FORECAST, wait for dropdown, click 'Marine'
+    dropdown display before hover: none
+    dropdown display after hover: block
+    arrived: https://www.weather.gov/marine/ title='NOAA NWS Marine Weather Services'
+    [aborted] 16 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/', 'https://www.weather.gov/marine/']
+[KEYBOARD] forecast-menu-marine
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    (reached target after 5 x Tab)
+    FORECAST link focused; dropdown display = none
+    key ArrowDown      -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    after ArrowDown: dropdown display = none, url https://www.weather.gov/
+    key Space          -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    after Space: dropdown display = none, url https://www.weather.gov/
+    Tab onward from FORECAST (does focus enter the dropdown?):
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    full keyboard sweep of home page tab stops, looking for a /marine/ link:
+    home: 332 tab stops; stops with /marine/ href: []
+    other route: Enter on FORECAST (-> /forecastmaps/), then sweep that page:
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    (reached target after 5 x Tab)
+    key Enter          -> focus body
+    now at https://www.weather.gov/forecastmaps/ title='National Forecast Maps'
+    /forecastmaps/: 230 tab stops; with /marine/ href: [{'tag': 'a', 'href': 'https://www.weather.gov/marine/radiofax_charts', 'text': 'Ocean Maps', 'visible': True}]
+    other route: Enter on SAFETY, INFORMATION, ABOUT top links and sweep those pages too:
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    (reached target after 7 x Tab)
+    key Enter          -> focus body
+    https://www.weather.gov/safety/: 96 tab stops; with /marine/ href: []
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    key Tab            -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    (reached target after 8 x Tab)
+    key Enter          -> focus body
+    https://www.weather.gov/informationcenter: 63 tab stops; with /marine/ href: []
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    key Tab            -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    key Tab            -> focus a[href=https://www.weather.gov/education/] "EDUCATION"
+    key Tab            -> focus a[href=https://www.weather.gov/news] "NEWS"
+    key Tab            -> focus a[href=https://www.weather.gov/search/] "SEARCH"
+    key Tab            -> focus a[href=https://www.weather.gov/about/] "ABOUT"
+    (reached target after 12 x Tab)
+    key Enter          -> focus body
+    https://www.weather.gov/about/: 49 tab stops; with /marine/ href: []
+    [aborted] 72 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/', 'https://www.weather.gov/', 'https://www.weather.gov/', 'https://www.weather.gov/forecastmaps/', 'https://www.weather.gov/', 'https://www.weather.gov/safety/', 'https://www.weather.gov/', 'https://www.weather.gov/informationcenter', 'https://www.weather.gov/', 'https://www.weather.gov/about/']
+    other route found by the sweeps: FORECAST -> /forecastmaps/ 'Ocean Maps' -> /marine/radiofax_charts -> breadcrumb 'NOAA NWS Marine Weather Services'. Walk it with keys only:
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    (reached target after 5 x Tab)
+    key Enter          -> focus body
+    at https://www.weather.gov/forecastmaps/ title='National Forecast Maps'
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    key Tab            -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    key Tab            -> focus a[href=https://www.weather.gov/education/] "EDUCATION"
+    key Tab            -> focus a[href=https://www.weather.gov/news] "NEWS"
+    ... key Tab -> focus a[href=https://www.weather.gov/marine/radiofax_charts] "Ocean Maps"
+    (reached target after 23 x Tab)
+    key Enter          -> focus <unavailable: Page.evaluate: Execution context was destroyed, most likely >
+    at https://www.weather.gov/marine/radiofax_charts title='Marine Radiofax Charts'
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    key Tab            -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    key Tab            -> focus a[href=https://www.weather.gov/education/] "EDUCATION"
+    key Tab            -> focus a[href=https://www.weather.gov/news] "NEWS"
+    ... key Tab -> focus a[href=https://www.weather.gov/marine] "NOAA NWS Marine Weather Services"
+    (reached target after 14 x Tab)
+    key Enter          -> focus body
+    arrived: https://www.weather.gov/marine title='NOAA NWS Marine Weather Services' (tabs: 23 on /forecastmaps/, 14 on radiofax page)
+    [aborted] 32 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/', 'https://www.weather.gov/forecastmaps/', 'https://www.weather.gov/marine/radiofax_charts', 'https://www.weather.gov/marine']
+[MOUSE] active-alerts: click 'ACTIVE ALERTS' in the sub menu bar
+    [SAFETY] aborted POST https://www.googletagmanager.com/td?id=G-CSLL4ZEK4L&v=3&t=t&pid=1849333632&gtm=45je6c91v9131934939za200zb9127132766zd9127132766xf1&seq=2&exp=115938465~115938469~119404696~120213116~120385423~121049589 body='None'
+    arrived: https://www.weather.gov/alerts h1='Active Alerts'
+    [aborted] write-request POST https://www.googletagmanager.com/td?id=G-CSLL4ZEK4L&v=3&t=t&pid=1849333632&gtm=45je6c91v9131934939za200zb9127132766zd9127132766xf1&seq=2&exp=115938465~115938469~119404696~120213116~120385423~121049589~124706729~124706737 body='None'
+    [aborted] 16 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/', 'https://www.weather.gov/alerts']
+[KEYBOARD] active-alerts
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    key Tab            -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    key Tab            -> focus a[href=https://www.weather.gov/education/] "EDUCATION"
+    key Tab            -> focus a[href=https://www.weather.gov/news] "NEWS"
+    key Tab            -> focus a[href=https://www.weather.gov/search/] "SEARCH"
+    key Tab            -> focus a[href=https://www.weather.gov/about/] "ABOUT"
+    key Tab            -> focus input[id=inputstring][name=inputstring][type=text] value="Enter location ..."
+    key Tab            -> focus input[id=btnSearch][name=btnSearch][type=submit]
+    key Tab            -> focus a[href=javascript:void(window.open('https://www.weather.gov/ForecastSearchHel] "Location Help"
+    key Tab            -> focus a[href=http://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdsp] "Read More >"
+    key Tab            -> focus input[id=myfcst-location-input][name=myfcst-location-input][type=text] value=""
+    key Tab            -> focus input[id=myfcst-remember][name=myfcst-remember][type=checkbox]
+    key Tab            -> focus input[id=myfcst-submit][type=submit]
+    key Tab            -> focus a[href=/privacy.php] "Privacy Policy"
+    key Tab            -> focus a[href=/alerts] "ACTIVE ALERTS"
+    (reached target after 21 x Tab)
+    key Enter          -> focus body
+    arrived: https://www.weather.gov/alerts h1='Active Alerts'
+    [aborted] 16 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/', 'https://www.weather.gov/alerts']
+[MOUSE] hazards-map-region: click the Baltimore/Washington polygon on the US warnings map
+    img#us box={'x': 330, 'y': -183.859375, 'width': 802, 'height': 502} natural=[800, 500]
+    element under pointer: AREA Baltimore/Washington, DC
+    arrived: https://www.weather.gov/lwx/ title='Baltimore/Washington'
+    [aborted] 18 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/', 'https://www.weather.gov/lwx/']
+[KEYBOARD] hazards-map-region
+    key Tab            -> focus a[href=https://www.weather.gov]
+    key Tab            -> focus a[href=http://www.commerce.gov]
+    key Tab            -> focus a[href=http://www.noaa.gov]
+    key Tab            -> focus a[href=#] "HOME"
+    key Tab            -> focus a[href=https://www.weather.gov/forecastmaps/] "FORECAST"
+    key Tab            -> focus a[href=https://www.weather.gov/wrh/climate] "PAST WEATHER"
+    key Tab            -> focus a[href=https://www.weather.gov/safety/] "SAFETY"
+    key Tab            -> focus a[href=https://www.weather.gov/informationcenter] "INFORMATION"
+    key Tab            -> focus a[href=https://www.weather.gov/education/] "EDUCATION"
+    key Tab            -> focus a[href=https://www.weather.gov/news] "NEWS"
+    key Tab            -> focus a[href=https://www.weather.gov/search/] "SEARCH"
+    key Tab            -> focus a[href=https://www.weather.gov/about/] "ABOUT"
+    key Tab            -> focus input[id=inputstring][name=inputstring][type=text] value="Enter location ..."
+    key Tab            -> focus input[id=btnSearch][name=btnSearch][type=submit]
+    key Tab            -> focus a[href=javascript:void(window.open('https://www.weather.gov/ForecastSearchHel] "Location Help"
+    key Tab            -> focus a[href=http://www.wpc.ncep.noaa.gov/discussions/hpcdiscussions.php?disc=pmdsp] "Read More >"
+    key Tab            -> focus input[id=myfcst-location-input][name=myfcst-location-input][type=text] value=""
+    key Tab            -> focus input[id=myfcst-remember][name=myfcst-remember][type=checkbox]
+    key Tab            -> focus input[id=myfcst-submit][type=submit]
+    key Tab            -> focus a[href=/privacy.php] "Privacy Policy"
+    key Tab            -> focus a[href=/alerts] "ACTIVE ALERTS"
+    key Tab            -> focus a[href=/forecastmaps/] "FORECAST MAPS"
+    key Tab            -> focus a[href=https://radar.weather.gov/region/conus/standard] "RADAR"
+    key Tab            -> focus a[href=https://water.noaa.gov/] "RIVERS, LAKES, RAINFALL"
+    key Tab            -> focus a[href=https://airquality.weather.gov] "AIR QUALITY"
+    key Tab            -> focus a[href=/satellite] "SATELLITE"
+    key Tab            -> focus a[href=/current] "CURRENT"
+    key Tab            -> focus area[href=https://www.weather.gov/mfl/][alt=Southern Florida]
+    key Tab            -> focus area[href=https://www.weather.gov/shmrn.php?mz=gmz057&syn=gmz001][alt=NE Gulf N of 26N E of 87W]
+    key Tab            -> focus area[href=https://www.weather.gov/shmrn.php?mz=gmz047&syn=gmz001][alt=E Gulf from 22N to 26N E of 87W Including Straits of Florida]
+    ... key Tab -> focus area[href=https://www.weather.gov/lwx/][alt=Baltimore/Washington, DC]
+    (reached target after 70 x Tab)
+    focused area computed outline: {'outlineStyle': 'auto', 'outlineWidth': '1px'}
+    key Enter          -> focus body
+    arrived: https://www.weather.gov/lwx/ title='Baltimore/Washington'
+    [aborted] 22 analytics POST beacons (google-analytics /g/collect)
+    [allowed in-scope top-level navigations] ['https://www.weather.gov/', 'https://www.weather.gov/lwx/']
+
+SUMMARY {
+ "forecast": {
+  "mouse_nav": [
+   "https://forecast.weather.gov/MapClick.php?lat=39.738453&lon=-104.984853"
+  ],
+  "kb_arrow_enter_nav": [
+   "https://forecast.weather.gov/MapClick.php?lat=39.738453&lon=-104.984853"
+  ],
+  "kb_enter_submit_nav": [
+   "https://forecast.weather.gov/MapClick.php?lat=39.738453&lon=-104.984853"
+  ],
+  "mouse_suggestions": [
+   "Denver, CO, USA (City and County of Denver)",
+   "Denver, CO, USA",
+   "Denver, PA, USA",
+   "Denver Coliseum, 4600 N Humboldt St, Denver, CO, 80216, USA",
+   "Denver College of Nursing, 1155 Dairy Ashford Rd, Houston, TX, 77079, USA",
+   "Denver College of Nursing, 1401 19th St, Denver, CO, 80202, USA",
+   "Denver County, CO, USA",
+   "Denver Community Skatepark, 1000 Steinmetz Rd, Denver, PA, 17517, USA",
+   "Denver Community, 801 Main St, Denver, PA, 17517, USA",
+   "Denver Country Club, 1700 E 1St Ave, Denver, CO, 80209, USA"
+  ],
+  "kb_suggestions": [
+   "Denver, CO, USA (City and County of Denver)",
+   "Denver, CO, USA",
+   "Denver, PA, USA",
+   "Denver Coliseum, 4600 N Humboldt St, Denver, CO, 80216, USA",
+   "Denver College of Nursing, 1155 Dairy Ashford Rd, Houston, TX, 77079, USA",
+   "Denver College of Nursing, 1401 19th St, Denver, CO, 80202, USA",
+   "Denver County, CO, USA",
+   "Denver Community Skatepark, 1000 Steinmetz Rd, Denver, PA, 17517, USA",
+   "Denver Community, 801 Main St, Denver, PA, 17517, USA",
+   "Denver Country Club, 1700 E 1St Ave, Denver, CO, 80209, USA"
+  ]
+ },
+ "widget": {
+  "mouse_after_submit_multi": [
+   "Denver, CO, USA (City and County of Denver)",
+   "Denver, CO, USA",
+   "Denver, PA, USA",
+   "Denver Coliseum, 4600 N Humboldt St, Denver, CO, 80216, USA",
+   "Denver College of Nursing, 1155 Dairy Ashford Rd, Houston, TX, 77079, USA"
+  ],
+  "mouse_after_click_fcst": "MY FORECAST Denver CO Partly Cloudy 40\u00b0F 4\u00b0CGet Detailed info Today Becoming Sunny High: 60\u00b0F Tonight Chance Snow Low: 24\u00b0F change location",
+  "kb_after_submit_multi": [
+   "Denver, CO, USA (City and County of Denver)",
+   "Denver, CO, USA",
+   "Denver, PA, USA",
+   "Denver Coliseum, 4600 N Humboldt St, Denver, CO, 80216, USA",
+   "Denver College of Nursing, 1155 Dairy Ashford Rd, Houston, TX, 77079, USA"
+  ],
+  "match_elements": [
+   {
+    "tag": "SPAN",
+    "tabIndex": -1,
+    "role": null
+   },
+   {
+    "tag": "SPAN",
+    "tabIndex": -1,
+    "role": null
+   },
+   {
+    "tag": "SPAN",
+    "tabIndex": -1,
+    "role": null
+   },
+   {
+    "tag": "SPAN",
+    "tabIndex": -1,
+    "role": null
+   },
+   {
+    "tag": "SPAN",
+    "tabIndex": -1,
+    "role": null
+   },
+   {
+    "tag": "DIV",
+    "tabIndex": -1,
+    "role": null
+   }
+  ],
+  "kb_final_fcst": "",
+  "kb_reached_match": false,
+  "kb_alt_inputs": {
+   "80202": {
+    "multi": [
+     "80202, Denver, CO, USA",
+     "80202, Auraria, Denver, CO, USA",
+     "80202, Civic Center, Denver, CO, USA",
+     "80202, Downtown Denver, Denver, CO, USA",
+     "80202, Five Points, Denver, CO, USA"
+    ],
+    "fcst": ""
+   },
+   "Denver, CO, USA": {
+    "multi": [
+     "Denver, CO, USA (City and County of Denver)",
+     "Denver, CO, USA",
+     "Denver County, CO, USA",
+     "City and County of Denver, CO, USA",
+     "Usat Company, 3442 Ash St, Denver, CO, 80207, USA"
+    ],
+    "fcst": ""
+   }
+  }
+ },
+ "marine": {
+  "mouse_url": "https://www.weather.gov/marine/",
+  "mouse_title": "NOAA NWS Marine Weather Services",
+  "kb_home_marine_stops": [],
+  "kb_forecastmaps_marine_stops": [
+   {
+    "tag": "a",
+    "href": "https://www.weather.gov/marine/radiofax_charts",
+    "text": "Ocean Maps",
+    "visible": true
+   }
+  ],
+  "kb_other_pages": {
+   "https://www.weather.gov/safety/": [],
+   "https://www.weather.gov/informationcenter": [],
+   "https://www.weather.gov/about/": []
+  },
+  "kb_other_route_result": [
+   "https://www.weather.gov/marine",
+   "NOAA NWS Marine Weather Services",
+   23,
+   14
+  ]
+ },
+ "alerts": {
+  "mouse_h1": "Active Alerts",
+  "kb_h1": "Active Alerts"
+ },
+ "map": {
+  "mouse_url": "https://www.weather.gov/lwx/",
+  "kb_tabs": 70,
+  "kb_url": "https://www.weather.gov/lwx/"
+ }
+}
+audit finished 2026-12-11T11:27:44.730810+00:00

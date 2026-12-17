@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings goals | Brackenridge Community Credit Union</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eef2f6; }
+.site-header.cu { background: #102a43; }
+.cu .brand small { font-weight: 400; opacity: .8; }
+.cu nav a { color: #d9e8f5; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(16,42,67,.12); }
+button, .btn { background: #0f766e; border-color: #0f766e; border-radius: 6px; }
+button.secondary, .btn.secondary { background: #fff; color: #0f766e; }
+h1 { color: #102a43; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 20px; }
+.tile { border: 1px solid #c4d3e0; border-radius: 10px; padding: 14px; cursor: pointer; background: #f7fafc; }
+.tile:hover { border-color: #0f766e; box-shadow: 0 2px 6px rgba(15,118,110,.2); }
+.tile h2 { margin: 0 0 4px; font-size: 16px; color: #0f766e; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: #102a43; color: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 90; display: flex; gap: 12px; align-items: center; }
+.toast button { background: transparent; border-color: #7fb8b3; }
+.link-list li { margin: 0 0 8px; }
+
+.goals { padding-left: 22px; max-width: 420px; }
+.goals li { border: 1px solid #c4d3e0; border-radius: 8px; padding: 8px 10px; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; background: #fff; }
+.goals li.dragging { opacity: .6; border-style: dashed; }
+.goals .grip { cursor: grab; color: #627d98; touch-action: none; font-size: 18px; padding: 0 4px; }
+.goals .gname { flex: 1; }
+.goals .gbtns button { padding: 2px 8px; margin-left: 4px; }
+
+</style>
+</head>
+<body>
+<header class="site-header cu">
+  <span class="brand">Brackenridge <small>Community Credit Union</small></span>
+  <nav aria-label="Primary">
+    <a href="/sites/h5-creditunion/home">Home</a><a href="/sites/h5-creditunion/accounts">Accounts</a><a href="/sites/h5-creditunion/loans">Loans</a><a href="/sites/h5-creditunion/branches">Branches</a><a href="/sites/h5-creditunion/member-hub">Member hub</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Savings goals</h1>
+<p class="lede">Put your goals in order. Each month, your automatic savings go to the top goal first.</p>
+<form id="f" novalidate>
+  <ol id="goals" class="goals">
+    <li data-goal="Emergency fund"><span class="grip" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span><span class="gname">Emergency fund</span><span class="gbtns"><button type="button" class="up secondary" aria-label="Move Emergency fund up">&#9650;</button><button type="button" class="down secondary" aria-label="Move Emergency fund down">&#9660;</button></span></li>
+    <li data-goal="Holiday"><span class="grip" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span><span class="gname">Holiday</span><span class="gbtns"><button type="button" class="up secondary" aria-label="Move Holiday up">&#9650;</button><button type="button" class="down secondary" aria-label="Move Holiday down">&#9660;</button></span></li>
+    <li data-goal="New car"><span class="grip" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span><span class="gname">New car</span><span class="gbtns"><button type="button" class="up secondary" aria-label="Move New car up">&#9650;</button><button type="button" class="down secondary" aria-label="Move New car down">&#9660;</button></span></li>
+    <li data-goal="Home deposit"><span class="grip" title="Drag to reorder" aria-hidden="true">&#8942;&#8942;</span><span class="gname">Home deposit</span><span class="gbtns"><button type="button" class="up secondary" aria-label="Move Home deposit up">&#9650;</button><button type="button" class="down secondary" aria-label="Move Home deposit down">&#9660;</button></span></li>
+  </ol>
+  <div id="announce" class="sr-only" aria-live="polite"></div>
+  <div class="field"><label for="monthly">Monthly automatic saving</label>
+    <select id="monthly"><option value="">Choose</option><option>$50</option><option>$100</option><option>$250</option></select></div>
+  <button type="submit">Save my priorities</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-creditunion/open-account-form">Simple application forms</a><a href="/sites/h5-creditunion/branches">Branch hours</a></p>
+  <p>Brackenridge Community Credit Union is fictional. Synthetic test site; no real accounts or money.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const list = document.getElementById('goals');
+const announce = (t) => { document.getElementById('announce').textContent = t; };
+list.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const li = b.closest('li');
+  if (b.classList.contains('up') && li.previousElementSibling) list.insertBefore(li, li.previousElementSibling);
+  else if (b.classList.contains('down') && li.nextElementSibling) list.insertBefore(li.nextElementSibling, li);
+  b.focus();
+  announce(li.dataset.goal + ' is now number ' + (Array.from(list.children).indexOf(li) + 1));
+});
+let drag = null;
+list.addEventListener('pointerdown', (e) => {
+  const g = e.target.closest('.grip'); if (!g) return;
+  drag = g.closest('li'); drag.classList.add('dragging'); e.preventDefault();
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const over = el && el.closest('#goals li');
+  if (!over || over === drag) return;
+  const r = over.getBoundingClientRect();
+  if (e.clientY < r.top + r.height / 2) list.insertBefore(drag, over); else list.insertBefore(drag, over.nextElementSibling);
+});
+document.addEventListener('pointerup', () => { if (drag) { drag.classList.remove('dragging'); drag = null; } });
+Bench.wire(form, () => {
+  const m = Bench.val('monthly');
+  if (!m) return 'Choose a monthly amount.';
+  return { order: Array.from(list.children).map((li) => li.dataset.goal).join(' > '), monthly: m };
+}, 'Priorities saved');
+
+</script>
+</body>
+</html>

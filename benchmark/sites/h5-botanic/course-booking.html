@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a course | Larchmere Botanic Garden</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f1ea;font-family:Georgia,"Times New Roman",serif}
+.site-header{background:#2f4a2a;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:8px;font-size:19px}
+.site-header nav a{color:#eef3e6}
+h1,h2,h3{color:#24381f}
+main{border-radius:6px;border-color:#cfd6c2}
+button,.btn{background:#3d6b34;border-color:#3d6b34;border-radius:18px}
+button.secondary{background:#fff;color:#3d6b34}
+:focus-visible{outline-color:#b5502a}
+.site-footer a{color:#2f4a2a}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px}
+.tile{display:block;border:1px solid #cfd6c2;padding:14px;text-decoration:none;color:inherit;background:#f8faf4;border-radius:6px}
+.tile b{display:block;color:#2f4a2a;font-size:17px}.tile span{color:#555}
+.link-list li{margin:6px 0}
+
+
+.cb-wrap{position:relative}.cb-list{list-style:none;margin:2px 0 0;padding:4px 0;border:1px solid #8a8f96;background:#fff;position:absolute;z-index:30;min-width:320px}
+.cb-list li{padding:6px 10px;cursor:pointer}.cb-list li[aria-selected=true],.cb-list li:hover{background:#e3eedc}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22C4 10 12 4 23 3c0 11-6 19-18 19z" fill="#9cc58a"/><path d="M5 21 17 9" stroke="#2f4a2a" stroke-width="1.6"/></svg>Larchmere Botanic Garden</span><nav aria-label="Main"><a href="/sites/h5-botanic/home">Home</a><a href="/sites/h5-botanic/visit">Visit</a><a href="/sites/h5-botanic/learn">Learn</a><a href="/sites/h5-botanic/membership">Membership</a><a href="/sites/h5-botanic/support">Support us</a><a href="/sites/h5-botanic/plant-enquiry">Ask a botanist</a></nav></header>
+<main>
+<h1>Book a place on a course</h1>
+<p class="lede">Courses start in the week of 7 June. You can change your session up to a week before.</p>
+<form id="f" novalidate>
+  <div class="field cb-wrap"><label for="course">Course</label>
+    <input id="course" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="course-list" autocomplete="off">
+    <ul id="course-list" role="listbox" aria-label="Courses" class="cb-list" hidden></ul>
+    <p class="hint">Start typing, then use the down arrow to pick from the list.</p></div>
+  <fieldset><legend>Session</legend>
+    <label><input type="radio" name="session" value="Saturday mornings"> Saturday mornings, 10:00 to 12:30</label><br>
+    <label><input type="radio" name="session" value="Wednesday evenings"> Wednesday evenings, 18:30 to 21:00</label></fieldset>
+  <div class="field"><label for="cname">Your name</label><input type="text" id="cname"></div>
+  <div class="field"><label for="cemail">Email</label><input type="email" id="cemail"></div>
+  <button type="submit">Book my place</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-botanic/tickets">Buy tickets</a> <a href="/sites/h5-botanic/visit">Opening times</a> <a href="/sites/h5-botanic/support">Ways to give</a></p><p>&copy; 2027 Larchmere Botanic Garden. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const COURSES = ['Botanical drawing for beginners', 'Winter pruning masterclass', 'Propagating houseplants',
+    'Introduction to garden design', 'Growing fruit in small spaces', 'Fungi and the woodland floor'];
+  const input = document.getElementById('course'), list = document.getElementById('course-list');
+  let shown = [], active = -1, chosen = '';
+  function render() {
+    list.innerHTML = '';
+    shown.forEach(function (t, i) {
+      const li = document.createElement('li');
+      li.id = 'course-opt-' + i; li.setAttribute('role', 'option'); li.textContent = t;
+      li.setAttribute('aria-selected', String(i === active));
+      li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      li.addEventListener('click', function () { choose(t); });
+      list.append(li);
+    });
+    list.hidden = shown.length === 0;
+    input.setAttribute('aria-expanded', String(!list.hidden));
+    if (active >= 0) input.setAttribute('aria-activedescendant', 'course-opt-' + active); else input.removeAttribute('aria-activedescendant');
+  }
+  function filter() { const q = input.value.trim().toLowerCase(); shown = COURSES.filter(function (t) { return t.toLowerCase().includes(q); }); }
+  function close() { shown = []; active = -1; render(); }
+  function choose(t) { input.value = t; chosen = t; close(); }
+  input.addEventListener('input', function () { chosen = ''; active = -1; filter(); render(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) { filter(); active = 0; } else active = Math.min(active + 1, shown.length - 1); render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (!list.hidden) { active = Math.max(active - 1, 0); render(); } }
+    else if (e.key === 'Enter' && !list.hidden && active >= 0) { e.preventDefault(); choose(shown[active]); }
+    else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); close(); } else { input.value = ''; chosen = ''; } }
+  });
+  input.addEventListener('blur', close);
+  Bench.wire(document.getElementById('f'), function () {
+    const typed = COURSES.find(function (t) { return t.toLowerCase() === input.value.trim().toLowerCase(); });
+    const course = chosen || typed;
+    if (!course) return 'Choose a course from the list.';
+    const s = document.querySelector('input[name=session]:checked');
+    if (!s) return 'Choose a session.';
+    if (!Bench.val('cname')) return 'Enter your name.';
+    if (!/^\S+@\S+\.\S+$/.test(Bench.val('cemail'))) return 'Enter your email address.';
+    return { course: course, session: s.value, name: Bench.val('cname'), email: Bench.val('cemail') };
+  }, 'Your place is booked');
+})();
+</script>
+</body>
+</html>

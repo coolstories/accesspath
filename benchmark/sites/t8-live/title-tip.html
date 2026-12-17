@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Garden club prize draw (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<style>
+  .tip { position: absolute; background: #0b0c0c; color: #fff; padding: .3rem .5rem; margin-top: .3rem; }
+  .tip[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Riverside Garden Club</span>
+  <nav aria-label="Main"><a href="/sites/t8-live/title-tip" title="Home">Home</a></nav>
+</header>
+<main>
+  <h1>Spring prize draw</h1>
+  <!-- Words only in a native title: the browser shows them on mouse hover, never on keyboard focus. -->
+  <p>Members can <a href="/sites/t8-live/title-tip#draw" title="Closes on the last Friday of April">enter the draw</a> once a season.</p>
+  <!-- A scripted tooltip that copies its title into the page on hover AND on focus: both users see it. -->
+  <p><button type="button" id="rules" title="One entry per household">Draw rules</button>
+     <span id="rules-tip" class="tip" role="tooltip" hidden></span></p>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const b = document.getElementById('rules'), tip = document.getElementById('rules-tip');
+  const show = () => { tip.textContent = b.getAttribute('title'); tip.hidden = false; };
+  const hide = () => { tip.hidden = true; };
+  b.addEventListener('mouseenter', show); b.addEventListener('focus', show);
+  b.addEventListener('mouseleave', hide); b.addEventListener('blur', hide);
+</script>
+</body>
+</html>

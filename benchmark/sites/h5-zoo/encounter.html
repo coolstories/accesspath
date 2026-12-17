@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an animal encounter | Fernhollow City Zoo</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+.site-header.zoo { background: #1f4d2b; flex-wrap: wrap; }
+.zoo nav { display: flex; align-items: center; flex-wrap: wrap; }
+.zoo nav a { color: #f3f7e9; }
+.mega { position: relative; display: inline-block; margin-right: 14px; color: #f3f7e9; cursor: default; }
+.mega-trigger { display: inline-block; padding: 4px 0; }
+.mega-panel { display: none; position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #9bb38f; padding: 10px 14px; min-width: 220px; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.mega:hover .mega-panel { display: block; }
+.mega-panel a { display: block; color: #1f4d2b !important; padding: 4px 0; }
+.mega-panel span { display: block; color: #6b6f66; padding: 4px 0; }
+main { border-top: 4px solid #e08a1e; }
+button, .btn { background: #2f6b3a; border-color: #2f6b3a; border-radius: 18px; }
+.promo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 18px; }
+.promo a { display: block; padding: 16px; border: 1px solid #cfd9c8; background: #f4f8ef; color: #1f4d2b; text-decoration: none; font-weight: 600; border-radius: 6px; }
+.link-list li { margin: 0 0 8px; }
+
+.carousel { position: relative; border: 1px solid #cfd9c8; border-radius: 8px; padding: 14px 52px 30px; margin-bottom: 10px; background: #fbfcf8; }
+.car-slide { display: flex; gap: 16px; align-items: flex-start; }
+.car-slide.picked { outline: 3px solid #e08a1e; outline-offset: 4px; }
+.car-slide h2 { margin: 0 0 4px; font-size: 18px; }
+.car-arrow { position: absolute; top: 44%; width: 36px; height: 36px; border-radius: 50%; background: #2f6b3a; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.car-arrow.prev { left: 8px; } .car-arrow.next { right: 8px; }
+.car-dots { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; }
+.car-dots span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #c3cfbb; margin: 0 4px; cursor: pointer; }
+.car-dots span.on { background: #2f6b3a; }
+
+</style>
+</head>
+<body>
+<header class="site-header zoo">
+  <span class="brand">Fernhollow City Zoo</span>
+  <nav aria-label="Main">
+    <a href="/sites/h5-zoo/home">Home</a>
+    <a href="/sites/h5-zoo/visit">Plan your visit</a>
+    <div class="mega"><span class="mega-trigger">Animals &#9662;</span>
+      <div class="mega-panel">
+        <a href="/sites/h5-zoo/keeper-diaries">Keeper diaries</a>
+        <span>Animal A&ndash;Z (coming soon)</span>
+        <span>Conservation projects (coming soon)</span>
+      </div>
+    </div>
+    <a href="/sites/h5-zoo/support">Support us</a>
+    <a href="/sites/h5-zoo/learn">Learning</a>
+    <a href="/sites/h5-zoo/tickets">Buy tickets</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Book an animal encounter</h1>
+<p class="lede">Browse this season's encounters and choose one to book.</p>
+<form id="f" novalidate>
+  <section class="carousel" aria-label="Encounters">
+    <div class="car-viewport" id="vp">
+    <div class="car-slide" data-i="0">
+      <svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" rx="8" fill="#3a6f8f"/><circle cx="60" cy="40" r="22" fill="#fff" opacity=".35"/></svg>
+      <div><h2>Penguin breakfast</h2><p>Help prepare and serve breakfast to the Rocky Shore colony.</p><p class="hint">45 minutes &middot; $40 per guest</p>
+      <button type="button" class="pick" data-enc="Penguin breakfast">Choose this encounter</button></div>
+    </div>
+    <div class="car-slide" hidden data-i="1">
+      <svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" rx="8" fill="#b37a2b"/><circle cx="60" cy="40" r="22" fill="#fff" opacity=".35"/></svg>
+      <div><h2>Giraffe feeding platform</h2><p>Hand-feed acacia browse to the herd from the high platform.</p><p class="hint">45 minutes &middot; $40 per guest</p>
+      <button type="button" class="pick" data-enc="Giraffe feeding platform">Choose this encounter</button></div>
+    </div>
+    <div class="car-slide" hidden data-i="2">
+      <svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" rx="8" fill="#a7442a"/><circle cx="60" cy="40" r="22" fill="#fff" opacity=".35"/></svg>
+      <div><h2>Red panda meet-and-greet</h2><p>Watch a training session up close in the bamboo enclosure.</p><p class="hint">45 minutes &middot; $40 per guest</p>
+      <button type="button" class="pick" data-enc="Red panda meet-and-greet">Choose this encounter</button></div>
+    </div>
+    <div class="car-slide" hidden data-i="3">
+      <svg width="120" height="80" viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" rx="8" fill="#4f7a3a"/><circle cx="60" cy="40" r="22" fill="#fff" opacity=".35"/></svg>
+      <div><h2>Reptile house keeper talk</h2><p>Behind the scenes with the tortoises and monitor lizards.</p><p class="hint">45 minutes &middot; $40 per guest</p>
+      <button type="button" class="pick" data-enc="Reptile house keeper talk">Choose this encounter</button></div>
+    </div>
+    </div>
+    <div class="car-arrow prev" data-dir="-1" title="Previous"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M14 4 6 11l8 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+    <div class="car-arrow next" data-dir="1" title="Next"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 4l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+    <div class="car-dots"><span data-go="0" class=on></span><span data-go="1"></span><span data-go="2"></span><span data-go="3"></span></div>
+  </section>
+  <p id="chosen" class="hint">No encounter chosen yet.</p>
+  <div class="field"><label for="edate">Preferred date</label>
+    <select id="edate"><option value="">Choose a date</option><option>Saturday 19 September 2026</option><option>Sunday 20 September 2026</option><option>Saturday 26 September 2026</option></select></div>
+  <div class="field"><label for="eparty">Guests</label>
+    <select id="eparty"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+  <div class="field"><label for="ename">Lead guest name</label><input type="text" id="ename" autocomplete="name"></div>
+  <div class="field"><label for="eemail">Email</label><input type="email" id="eemail" autocomplete="email"></div>
+  <button type="submit">Book encounter</button>
+</form>
+<p>Prefer a list? <a href="/sites/h5-zoo/encounter-list">See every encounter on one page</a>.</p>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-zoo/encounter-list">Animal encounters: full list</a><a href="/sites/h5-zoo/feedback">Rate your visit</a><a href="/sites/h5-zoo/support">Ways to give</a></p>
+  <p>Fernhollow City Zoo is a fictional organisation on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const slides = Array.from(document.querySelectorAll('.car-slide'));
+const dots = Array.from(document.querySelectorAll('.car-dots span'));
+let cur = 0, chosen = '';
+function go(i) {
+  cur = (i + slides.length) % slides.length;
+  slides.forEach((s, j) => { s.hidden = j !== cur; });
+  dots.forEach((d, j) => d.classList.toggle('on', j === cur));
+}
+document.querySelectorAll('.car-arrow').forEach((a) => a.addEventListener('click', () => go(cur + Number(a.dataset.dir))));
+dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.go))));
+let sx = null;
+const vp = document.getElementById('vp');
+vp.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+vp.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 40) go(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
+document.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', () => {
+  chosen = b.dataset.enc;
+  document.getElementById('chosen').textContent = 'Chosen: ' + chosen;
+  document.querySelectorAll('.car-slide').forEach((s) => s.classList.toggle('picked', s.contains(b)));
+}));
+Bench.wire(form, () => {
+  if (!chosen) return 'Choose an encounter.';
+  const date = Bench.val('edate');
+  if (!date) return 'Choose a preferred date.';
+  const name = Bench.val('ename'), email = Bench.val('eemail');
+  if (!name || !email.includes('@')) return 'Enter the lead guest name and email.';
+  return { encounter: chosen, date, guests: Bench.val('eparty'), name, email };
+}, 'Encounter booked');
+
+</script>
+</body>
+</html>

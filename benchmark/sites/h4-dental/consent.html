@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treatment consent | Harbourview Family Dental</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f7fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:#1f3b5a}
+.hv-top{background:#fff;border-bottom:3px solid #6aa7d8;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.hv-brand{font-family:Georgia,serif;font-size:21px;color:#1f3b5a;text-decoration:none;display:flex;align-items:center;gap:10px}
+.hv-top nav a{color:#1f3b5a;text-decoration:none;margin-left:20px;font-weight:600}
+.hv-top nav a.cta{background:#1f3b5a;color:#fff;padding:7px 14px;border-radius:18px}
+main{border-radius:16px;border:0;box-shadow:0 2px 14px rgba(31,59,90,.08)}
+.hv-foot{max-width:760px;margin:0 auto 30px;padding:14px 0;color:#4a5a6a;font-size:13px;border-top:1px solid #d5e1ec}
+.hv-foot a{color:#1f3b5a;font-weight:600}
+button,.btn{background:#2f6fa3;border-color:#2f6fa3;border-radius:6px}
+button.secondary{background:#fff;color:#2f6fa3}
+.section-links{list-style:none;padding:0}.section-links li{margin:10px 0;padding:10px 14px;background:#f3f7fb;border-radius:8px}
+.section-links a{color:#1f3b5a;font-weight:700}
+
+.sig-tabs{display:flex;gap:0;border-bottom:2px solid #2f6fa3}
+.sig-tabs [role=tab]{background:#fff;color:#2f6fa3;border-radius:6px 6px 0 0;border-bottom:0}
+.sig-tabs [role=tab][aria-selected=true]{background:#2f6fa3;color:#fff}
+.sig-panel{border:1px solid #c9d8e6;border-top:0;padding:12px}
+#sig-pad{border:1px dashed #6aa7d8;background:#fff;touch-action:none;cursor:crosshair}
+.typed-preview{font-family:"Brush Script MT","Segoe Script",cursive;font-size:28px;color:#1f3b5a;min-height:36px;margin:6px 0 0}
+</style>
+</head>
+<body>
+<header class="hv-top"><a class="hv-brand" href="/sites/h4-dental/home"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M5 2c3 0 5 2 8 2s5-2 8-2 4 3 4 7-2 6-3 10-2 7-4 7-2-6-5-6-3 6-5 6-3-3-4-7S1 13 1 9s1-7 4-7z" fill="#fff" stroke="#2f6fa3" stroke-width="2"/></svg>Harbourview Family Dental</a>
+<nav aria-label="Main"><a href="/sites/h4-dental/patients">Patients</a><a href="/sites/h4-dental/treatments">Treatments</a><a href="/sites/h4-dental/fees">Fees</a><a class="cta" href="/sites/h4-dental/book">Book online</a></nav></header>
+<main id="main">
+
+<h1>Treatment consent form</h1>
+<form id="f" novalidate>
+  <div class="field"><label for="cs-patient">Patient name</label><input id="cs-patient" type="text"></div>
+  <div class="field"><label for="cs-treat">Treatment</label><select id="cs-treat"><option value="">Choose</option><option>Root canal treatment</option><option>Extraction</option><option>Crown preparation</option><option>Implant placement</option></select></div>
+  <div class="field"><label><input type="checkbox" id="cs-ok"> I have read the information leaflet and understand the risks and alternatives</label></div>
+  <div class="field"><span class="label" id="sig-lbl">Your signature</span>
+    <div role="tablist" aria-labelledby="sig-lbl" class="sig-tabs">
+      <button type="button" role="tab" id="tab-draw" aria-selected="true" aria-controls="pn-draw" tabindex="0">Draw</button>
+      <button type="button" role="tab" id="tab-type" aria-selected="false" aria-controls="pn-type" tabindex="-1">Type</button></div>
+    <div role="tabpanel" id="pn-draw" aria-labelledby="tab-draw" class="sig-panel">
+      <canvas id="sig-pad" width="420" height="120"></canvas><br><button type="button" class="secondary" id="sig-clear">Clear</button></div>
+    <div role="tabpanel" id="pn-type" aria-labelledby="tab-type" class="sig-panel" hidden>
+      <label for="sig-typed">Type your full name</label><br><input id="sig-typed" type="text"><p class="typed-preview" id="typed-preview"></p></div></div>
+  <button type="submit">Sign consent form</button>
+</form>
+</main>
+<footer class="hv-foot">Mon&ndash;Fri 8:00&ndash;18:00, Sat 9:00&ndash;13:00 &middot; <a href="/sites/h4-dental/callback">Request a call back</a> &middot; Harbourview Family Dental is fictional; this is a synthetic test site.</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+function select(t) {
+  tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  t.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => select(t));
+  t.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); select(tabs[(i + 1) % tabs.length]); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); select(tabs[(i - 1 + tabs.length) % tabs.length]); }
+    else if (e.key === 'Home') { e.preventDefault(); select(tabs[0]); }
+    else if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1]); }
+  });
+});
+const pad = document.getElementById('sig-pad'), g = pad.getContext('2d');
+let drawing = false, points = 0;
+g.lineWidth = 2.5; g.lineCap = 'round'; g.strokeStyle = '#1f3b5a';
+function pos(e) { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+pad.addEventListener('pointerdown', (e) => { drawing = true; const [x, y] = pos(e); g.beginPath(); g.moveTo(x, y); });
+pad.addEventListener('pointermove', (e) => { if (!drawing) return; const [x, y] = pos(e); g.lineTo(x, y); g.stroke(); points++; });
+document.addEventListener('pointerup', () => { drawing = false; });
+document.getElementById('sig-clear').addEventListener('click', () => { g.clearRect(0, 0, pad.width, pad.height); points = 0; });
+const typed = document.getElementById('sig-typed');
+typed.addEventListener('input', () => { document.getElementById('typed-preview').textContent = typed.value; });
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('cs-patient')) return 'Please enter the patient name.';
+  if (!Bench.val('cs-treat')) return 'Please choose the treatment.';
+  if (!document.getElementById('cs-ok').checked) return 'Please confirm you have read the information.';
+  const method = document.getElementById('tab-type').getAttribute('aria-selected') === 'true' ? 'typed' : 'drawn';
+  if (method === 'typed' && !Bench.val('sig-typed')) return 'Please type your full name to sign.';
+  if (method === 'drawn' && points < 5) return 'Please draw your signature, or choose Type.';
+  return { patient: Bench.val('cs-patient'), treatment: Bench.val('cs-treat'), signature: method, signed_name: method === 'typed' ? Bench.val('sig-typed') : '' };
+}, 'Thank you. Your consent form is signed.');
+
+</script>
+</body>
+</html>

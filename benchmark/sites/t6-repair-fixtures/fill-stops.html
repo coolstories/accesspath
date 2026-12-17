@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rope length</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>#bar{position:relative;width:400px;height:24px;background:#eee;cursor:pointer;touch-action:none}#lev{position:absolute;left:0;top:0;bottom:0;width:10px;background:#79c}</style></head>
+<body><main id="main"><h1>Climbing rope length</h1>
+<div id="bar"><div id="lev"></div></div><p id="len-out">Drag along the bar.</p>
+<p><button type="button" id="buy">Add rope</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const L=['30 m','40 m','50 m','60 m','70 m'], bar=document.getElementById('bar'), lev=document.getElementById('lev'); let len='', dn=false;
+const put=(x)=>{ const r=bar.getBoundingClientRect(), f=Math.max(0,Math.min(1,(x-r.left)/r.width)), i=Math.round(f*4);
+  lev.style.width=(10+i/4*(r.width-10))+'px'; len=L[i]; document.getElementById('len-out').textContent=len+' selected'; };
+bar.addEventListener('pointerdown',(e)=>{ dn=true; try{bar.setPointerCapture(e.pointerId);}catch(_){} put(e.clientX); });
+bar.addEventListener('pointermove',(e)=>{ if(dn) put(e.clientX); });
+bar.addEventListener('pointerup',()=>{ dn=false; });
+document.getElementById('buy').addEventListener('click',()=>{ if(len) apSubmit('fill-stops',{length:len}); });
+</script></body></html>

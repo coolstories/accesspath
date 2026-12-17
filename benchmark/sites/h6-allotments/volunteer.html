@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open day helpers | Furrowbank Allotment Society</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f0e6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #2f4a1d; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #e9f1df; }
+main { border: 1px solid #c8bfa4; border-radius: 6px; }
+h1 { color: #2f4a1d; font-weight: 600; }
+button, .btn { background: #4d6b2c; border-color: #4d6b2c; border-radius: 16px; }
+.sites-menu { position: relative; display: inline-block; color: #e9f1df; cursor: default; margin-left: 6px; }
+.sites-menu .sites-list { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #6b7f4a; padding: 6px 0; min-width: 210px; z-index: 40; }
+.sites-menu:hover .sites-list { display: block; }
+.site-header .sites-list a { display: block; color: #2f4a1d; padding: 6px 12px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.cards a { display: block; border: 1px solid #b6c29a; border-radius: 6px; padding: 12px; text-decoration: none; color: #2f4a1d; background: #fbfaf4; }
+.cards a span { display: block; color: #5b5f4b; font-size: 13px; }
+
+
+.acc { border: 1px solid #c8bfa4; border-radius: 6px; margin-bottom: 14px; max-width: 460px; }
+.acc-head { padding: 10px 12px; cursor: pointer; font-weight: 600; border-top: 1px solid #e2dccb; }
+.acc-item:first-child .acc-head { border-top: 0; }
+.acc-head.open .chev { display: inline-block; transform: rotate(90deg); }
+.acc-panel { padding: 4px 14px 10px; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-allotments/home">Furrowbank Allotment Society</a><nav aria-label="Main"><a href="/sites/h6-allotments/apply">Apply for a plot</a> <a href="/sites/h6-allotments/members">Members' area</a> <a href="/sites/h6-allotments/shop-order">Society shop</a><span class="sites-menu">Our sites &#9662;<span class="sites-list"><a href="/sites/h6-allotments/site-map">Site maps and gate codes</a></span></span></nav></header>
+<main id="main">
+
+<h1>Help at the open day</h1>
+<p class="lede">Saturday 12 June. Open a role to see its shifts and tick as many as you like.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="hname">Name</label><input id="hname" type="text"></div>
+  <div class="field"><label for="hemail">Email</label><input id="hemail" type="email"></div>
+  <div class="acc"><div class="acc-item"><div class="acc-head" data-panel="p-teas">Teas and cakes <span class="chev">&#9656;</span></div><div class="acc-panel" id="p-teas" hidden><label><input type="checkbox" name="shift" id="sh-teas-1" value="Teas and cakes, 10:00 to 12:00"> 10:00 to 12:00</label><br><label><input type="checkbox" name="shift" id="sh-teas-2" value="Teas and cakes, 12:00 to 14:00"> 12:00 to 14:00</label><br><label><input type="checkbox" name="shift" id="sh-teas-3" value="Teas and cakes, 14:00 to 16:00"> 14:00 to 16:00</label><br></div></div><div class="acc-item"><div class="acc-head" data-panel="p-tours">Plot tours <span class="chev">&#9656;</span></div><div class="acc-panel" id="p-tours" hidden><label><input type="checkbox" name="shift" id="sh-tours-1" value="Plot tours, 10:00 to 12:00"> 10:00 to 12:00</label><br><label><input type="checkbox" name="shift" id="sh-tours-2" value="Plot tours, 12:00 to 14:00"> 12:00 to 14:00</label><br><label><input type="checkbox" name="shift" id="sh-tours-3" value="Plot tours, 14:00 to 16:00"> 14:00 to 16:00</label><br></div></div><div class="acc-item"><div class="acc-head" data-panel="p-plants">Plant stall <span class="chev">&#9656;</span></div><div class="acc-panel" id="p-plants" hidden><label><input type="checkbox" name="shift" id="sh-plants-1" value="Plant stall, 10:00 to 12:00"> 10:00 to 12:00</label><br><label><input type="checkbox" name="shift" id="sh-plants-2" value="Plant stall, 12:00 to 14:00"> 12:00 to 14:00</label><br><label><input type="checkbox" name="shift" id="sh-plants-3" value="Plant stall, 14:00 to 16:00"> 14:00 to 16:00</label><br></div></div></div>
+  <button type="submit" id="hsubmit">Sign me up</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-allotments/waitlist-check">Waiting list position</a> <a href="/sites/h6-allotments/members">Members' area</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+document.querySelectorAll('.acc-head').forEach(h => h.addEventListener('click', () => {
+  const p = document.getElementById(h.dataset.panel); p.hidden = !p.hidden; h.classList.toggle('open', !p.hidden);
+}));
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('hname') || !Bench.val('hemail')) return 'Enter your name and email.';
+  const shifts = [...document.querySelectorAll('input[name=shift]:checked')].map(c => c.value);
+  if (!shifts.length) return 'Pick at least one shift.';
+  return { name: Bench.val('hname'), email: Bench.val('hemail'), shifts: shifts.join('; ') };
+}, 'Thank you for volunteering');
+
+</script>
+</body>
+</html>

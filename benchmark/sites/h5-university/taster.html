@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taster lecture | Corrin Fells University</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f1ee; }
+.u-top { background: #3b1f2b; color: #fff; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.u-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; padding: 12px 0; }
+.u-brand small { font-weight: 400; color: #e9c46a; border-left: 1px solid #8a6a76; padding-left: 10px; }
+.u-nav { display: flex; align-items: center; gap: 4px; }
+.u-nav > a, .mega-trigger { color: #fbeff3; text-decoration: none; padding: 18px 10px; display: inline-block; }
+.u-nav > a:hover, .mega:hover .mega-trigger { background: #552f3f; }
+.mega { position: relative; }
+.mega-trigger { cursor: default; }
+.mega-panel { display: none; position: absolute; right: 0; top: 100%; background: #fff; min-width: 220px; border: 1px solid #c9bcc1; box-shadow: 0 6px 18px rgba(0,0,0,.18); z-index: 40; }
+.mega:hover .mega-panel { display: block; }
+.mega-panel a { display: block; padding: 10px 14px; color: #3b1f2b; text-decoration: none; }
+.mega-panel a:hover { background: #f5e9ee; }
+main { border-top: 4px solid #e9c46a; }
+h1 { font-family: Georgia, "Times New Roman", serif; color: #3b1f2b; font-size: 26px; }
+.u-btn, main button[type=submit] { background: #3b1f2b; border-color: #3b1f2b; border-radius: 20px; padding: 9px 22px; }
+.u-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5a4a50; }
+.u-foot a { color: #3b1f2b; margin-right: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0; }
+.tiles a { display: block; border: 1px solid #c9bcc1; padding: 12px 14px; color: #3b1f2b; text-decoration: none; background: #fbf8f9; }
+.tiles a strong { display: block; font-size: 16px; }
+.tiles a:hover { border-color: #3b1f2b; }
+
+.carousel { border: 1px solid #c9bcc1; padding: 12px; margin-bottom: 14px; background: #fbf8f9; }
+.car-ctl { display: flex; justify-content: space-between; align-items: center; }
+.car-ctl button { border-radius: 4px; padding: 4px 12px; }
+.slide { padding: 8px 4px; min-height: 110px; }
+.slide h3 { margin: 6px 0; color: #3b1f2b; }
+.slide .pick { background: #e9c46a; color: #3b1f2b; border-color: #c9a440; border-radius: 4px; }
+#car-picked { font-weight: 700; }
+
+</style>
+</head>
+<body>
+<header class="u-top">
+  <div class="u-brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 L28 9 L15 16 L2 9 Z" fill="#e9c46a"/><path d="M7 12 v8 c4 4 12 4 16 0 v-8" fill="none" stroke="#e9c46a" stroke-width="2"/></svg>
+    <span>Corrin Fells University</span><small>Admissions</small></div>
+  <nav class="u-nav" aria-label="Main">
+    <a href="/sites/h5-university/home">Home</a><a href="/sites/h5-university/courses">Courses</a><a href="/sites/h5-university/visit">Visit us</a><a href="/sites/h5-university/apply">Apply</a><a href="/sites/h5-university/funding">Fees &amp; funding</a>
+    <div class="mega"><span class="mega-trigger">Student life &#9662;</span>
+      <div class="mega-panel"><a href="/sites/h5-university/halls-gallery">Halls photo tour</a><a href="/sites/h5-university/accommodation">Rank your halls</a></div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<h1>Book a free taster lecture</h1>
+<p class="lede">A short online lecture from one of our academics.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="lname">Name</label><input type="text" id="lname"></div>
+  <div class="field"><label for="lemail">Email</label><input type="email" id="lemail"></div>
+  <section class="carousel" aria-roledescription="carousel" aria-label="Taster lectures">
+    <div class="car-ctl"><button type="button" id="car-prev" class="secondary" aria-label="Previous lecture">&#8249; Previous</button><span id="car-pos">1 of 4</span><button type="button" id="car-next" class="secondary" aria-label="Next lecture">Next &#8250;</button></div>
+    <div id="car-slides" aria-live="polite"><div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4" data-l="Rock pools and tides"><h3>Rock pools and tides</h3><p>Marine Ecology, Thursday 5 November, 16:00. Online, about 45 minutes.</p><button type="button" class="pick">Pick this lecture</button></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4" data-l="Reading old maps" hidden><h3>Reading old maps</h3><p>Modern History, Thursday 12 November, 16:00. Online, about 45 minutes.</p><button type="button" class="pick">Pick this lecture</button></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" data-l="How search engines rank" hidden><h3>How search engines rank</h3><p>Computer Science, Thursday 19 November, 16:00. Online, about 45 minutes.</p><button type="button" class="pick">Pick this lecture</button></div>
+<div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" data-l="Caring under pressure" hidden><h3>Caring under pressure</h3><p>Nursing, Thursday 26 November, 16:00. Online, about 45 minutes.</p><button type="button" class="pick">Pick this lecture</button></div></div>
+    <p id="car-picked">No lecture picked yet.</p>
+  </section>
+  <button type="submit">Book taster lecture</button>
+</form>
+</main>
+<footer class="u-foot"><a href="/sites/h5-university/prospectus">Order a prospectus</a><a href="/sites/h5-university/accommodation">Accommodation</a><a href="/sites/h5-university/privacy">Privacy notice</a>
+<p>Corrin Fells University is a fictional institution on a synthetic test site.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+const slides = Array.from(document.querySelectorAll('.slide')); let cur = 0; let lecture = '';
+function go(n) { cur = (n + slides.length) % slides.length; slides.forEach(function (s, i) { s.hidden = i !== cur; }); document.getElementById('car-pos').textContent = (cur + 1) + ' of ' + slides.length; }
+document.getElementById('car-prev').addEventListener('click', function () { go(cur - 1); });
+document.getElementById('car-next').addEventListener('click', function () { go(cur + 1); });
+slides.forEach(function (s) { s.querySelector('.pick').addEventListener('click', function () { lecture = s.dataset.l; document.getElementById('car-picked').textContent = 'You picked: ' + lecture; }); });
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('lname') || !Bench.val('lemail')) return 'Please give your name and email.';
+  if (!lecture) return 'Pick a lecture.';
+  return { name: Bench.val('lname'), email: Bench.val('lemail'), lecture: lecture };
+}, 'Taster lecture booked');
+})();
+</script>
+</body>
+</html>

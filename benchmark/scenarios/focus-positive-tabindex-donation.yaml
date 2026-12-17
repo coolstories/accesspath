@@ -1,0 +1,28 @@
+id: focus-positive-tabindex-donation
+title: Donation form
+workflow: Nonprofit donation
+objective: Make a synthetic monthly donation of 25 dollars for Sam Okafor.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Full name
+  value: Sam Okafor
+- action: fill
+  target: Donation amount (USD)
+  value: '25'
+- action: fill
+  target: Email address
+  value: sam.okafor@example.test
+- action: check
+  target: Make this a monthly donation
+- action: activate
+  target: Donate now
+completion:
+  server_state:
+    name: Sam Okafor
+    amount: '25'
+    email: sam.okafor@example.test
+    monthly: 'true'
+  text_present: Thank you for your donation

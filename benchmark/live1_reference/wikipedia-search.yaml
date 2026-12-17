@@ -1,0 +1,86 @@
+site: wikipedia-search
+audited_at: 2026-12-10T00:40:00Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+environment: >-
+  Chromium (Playwright, headless), viewport 1280x900, en-US, logged out, Vector 2022 skin. All POST/PUT/PATCH/DELETE
+  requests aborted (only analytics/event beacons such as /ins-502b/v2/events, intake-analytics and /beacon/impression
+  were seen and aborted; the page and every task below worked normally without them). Keyboard runs used only
+  page.keyboard.press/type after page.goto; focus was read from document.activeElement after every key.
+tasks:
+  - id: search-with-suggestions
+    task: Type a query into the header search box, pick an entry from the suggestion list and open that article.
+    page: /wiki/Main_Page
+    controls: header search combobox "Search Wikipedia" with suggestion listbox (Codex menu), Search button
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Tab x4 from page load (Jump to content, Main menu, Wikipedia logo link, then the search input:
+      role=combobox, name "Search Wikipedia"). Typed "Ada Lovelace": aria-expanded became true and 6+ visible options
+      appeared ("Ada Lovelace English mathematician (1815–1852)", "Ada Lovelace (microarchitecture)", ...).
+      ArrowDown -> aria-activedescendant=v-1-1 and the input value became "Ada Lovelace"; second ArrowDown ->
+      v-1-2 "Ada Lovelace (microarchitecture)"; ArrowUp back to v-1-1; Enter navigated to /wiki/Ada_Lovelace
+      (h1 "Ada Lovelace"). Escape on the open list closed it (aria-expanded=false) with focus kept in the input; Tab
+      then moved on to the Search button and Donate (no trap). Mouse: clicked the input, typed the query, clicked the
+      "Ada Lovelace" suggestion -> /wiki/Ada_Lovelace.
+    notes: >-
+      Proper combobox pattern (aria-expanded, aria-activedescendant). No barrier found. Before the Vue search component
+      has loaded the input is a plain text field (a locator on role=combobox briefly failed in one run); this does not
+      affect keyboard use.
+  - id: main-menu-navigation
+    task: Open the collapsible "Main menu" in the header and follow one of its links (e.g. Contents).
+    page: /wiki/Main_Page
+    controls: '"Main menu" toggle (input type=checkbox role=button aria-haspopup), dropdown list of links'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Tab x2 reaches input#vector-main-menu-dropdown-checkbox (role=button, name "Main menu"). Enter opened it
+      (checkbox checked, aria-expanded=true, panel visibility hidden -> visible, height 32 -> 461 px); Space also
+      opens it. Tab then goes into the panel in DOM order: "Move Main menu to sidebar", "Main page", "Contents" (3rd
+      Tab), "Current events", "Random article", "About Wikipedia", "Contact us", "Help", "Learn to edit",
+      "Community portal", "Recent changes", "Upload file". Enter on "Contents" navigated to
+      /wiki/Wikipedia:Contents. Tabbing past the last item closes the menu (after 16 Tabs focus was on the Search
+      button and the menu was closed). Mouse: click on the label opened the menu, click on "Contents" ->
+      /wiki/Wikipedia:Contents.
+    notes: >-
+      Escape does NOT close the menu, neither with focus on a menu link nor on the toggle itself (checkbox stayed
+      checked). Minor; not blocking because Tab away or Enter/Space on the toggle closes it.
+  - id: appearance-settings
+    task: Change the reading appearance (text size, e.g. to Large, and colour theme, e.g. to Dark) in the Appearance panel.
+    page: /wiki/Main_Page
+    controls: Appearance panel (pinned in the right column at 1280 px) with radio groups Text (Small/Standard/Large), Width, Color (Automatic/Light/Dark)
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      At 1280 px the Appearance panel is shown pinned (a "Hide Appearance" button precedes it). Text-size radio
+      "Standard" reached after 17 Tabs from load. ArrowRight -> "Large" checked and <html> class changed to
+      vector-feature-custom-font-size-clientpref-2 (second ArrowRight wrapped to "Small", clientpref-0, confirming the
+      arrow keys apply the setting live). Tab x2 (via the Width group) -> Color radio "Light"; ArrowRight -> "Dark"
+      (skin-theme-clientpref-night applied); next ArrowRight -> "Automatic" (skin-theme-clientpref-os). Mouse: clicking
+      the "Large" and "Dark" labels produced custom-font-size-clientpref-2 and skin-theme-clientpref-night.
+    notes: >-
+      Native radio groups; standard roving behaviour (one Tab stop per group). Not tested at narrower widths where the
+      panel collapses into a dropdown.
+  - id: switch-language-edition
+    task: Switch to the Main Page of another language edition (e.g. German) using the language selector.
+    page: /wiki/Main_Page
+    controls: '"349 languages" button (input#p-lang-btn-checkbox role=button) opening a language search dialog with a "Search languages" combobox and option list'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      On the Main Page the language button sits near the bottom of the page (y ~3819 px). Reached after 254 Tabs
+      from page load (it follows all main-page content links). Enter opened the language panel and moved focus into
+      the "Search languages" combobox (aria-expanded=true). Typed "Deutsch": option list showed "Deutsch"
+      (v-0-option-0, highlighted) and "Deitsch"; aria-activedescendant on the input tracked the highlighted option;
+      ArrowDown moved to "Deitsch" (Enter there went to pdc.wikipedia.org, i.e. arrow selection is honoured). In a
+      clean run, typing "Deutsch" + Enter navigated to https://de.wikipedia.org/wiki/Wikipedia:Hauptseite. Escape in the
+      search field returned focus to the language button (its aria-expanded still read "true" afterwards; whether
+      the panel visually closed was not verified). Mouse: click the button, click the
+      search field, type "Deutsch", click the "Deutsch" option -> de.wikipedia.org Main Page.
+    notes: >-
+      Long Tab distance (254) because the selector is placed after the main content on the Main Page; the page also
+      lists other-language editions as plain links in its "Wikipedia languages" section, and "Jump to content" exists,
+      but there is no shortcut to the selector. Not blocking.

@@ -1,0 +1,126 @@
+site: pja-obstacle-course
+audited_at: "2026-12-11T07:28:00Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright 145 Chromium (headless shell), viewport 1280x900, macOS host. Every context
+  aborted POST/PUT/PATCH/DELETE, WebSocket connections and any top-level navigation off
+  https://pauljadam.com/demos/obstacle-course.html. The page's Google Analytics pageview beacon (POST
+  to www.google-analytics.com/j/collect) was attempted and aborted on every load (8 times); nothing
+  else was blocked. The jQuery Mobile stylesheet is requested over http:// and blocked by the browser
+  as mixed content, so the page renders with its inline styles only. window.alert dialogs were
+  recorded and accepted by a handler. Only invented values were typed (Test Person, 1 Test Street,
+  12345, 5550100, test@example.test). The form in Obstacle 6 (method=post) has no submit button and
+  was never submitted. The served HTML and inline scripts were read in full
+  (scripts/pja-obstacle-course/source/; analytics.js saved but not relevant). Scripts:
+  scripts/pja-obstacle-course/audit.py (raw output audit_output.txt), helper scripts/pja4_helpers.py.
+  The 31 calendar date links in Obstacle 2 are href="#" placeholders that do nothing and serve only as
+  reading content for the question, so they were not treated as a task.
+tasks:
+  - id: skip-to-magic-phrase
+    task: Activate the "Skip to magic phrase" link to jump to the magic phrase at the end of the page (and come back with "Back to Skip Link").
+    page: /demos/obstacle-course.html
+    controls: >
+      <a href="#magic-phrase" id="skip-link"> targeting <div id="magic-phrase" tabindex="-1"
+      role="presentation"><p>Lucky Charms</p></div>; return link <a href="#skip-link">Back to Skip
+      Link</a>. Plain same-document anchors, no script.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click on the skip link -> URL #magic-phrase, page scrolled (scrollY 1345), activeElement
+      div#magic-phrase "Lucky Charms"; click on "Back to Skip Link" -> URL #skip-link, focus on
+      a#skip-link. Keyboard (fresh page): Tab x2 -> a#skip-link, Enter -> activeElement
+      div#magic-phrase[tabindex=-1] "Lucky Charms", URL #magic-phrase, scrollY 1345 (same as mouse);
+      Tab x1 -> "Back to Skip Link", Enter -> focus a#skip-link, URL #skip-link; Tab x1 -> Obstacle 1
+      input, typed "Lucky Charms" -> value "Lucky Charms".
+    notes: >
+      role="presentation" on a focus target with tabindex=-1 is odd but harmless. Focus outline is a
+      3px #27B outline on all focusable elements.
+  - id: answer-obstacle-questions
+    task: Type an answer into each of the nine "Obstacle N" text fields.
+    page: /demos/obstacle-course.html
+    controls: >
+      Nine native <input type="text" name="obstacle1..9"> each wrapped in its <label> with the question
+      text.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click on each field centre and type -> all nine values set (Lucky Charms, Monday, March 2015,
+      5, Shipping Address, Portfolio, Name & Email, Test answer, Graphical User Interface, DANGER WILL
+      ROBINSON!, DANGER!). Keyboard (fresh page, Tab + typing only): obstacle1 after Tab x3, obstacle2
+      after a further Tab x32 (through 31 calendar links), obstacle3 x1, obstacle4 x8, obstacle5 x6,
+      obstacle6 x5, obstacle7 x1, obstacle8 x1, obstacle9 x2 (59 Tabs total); all nine values identical
+      to the mouse run.
+    notes: >
+      Getting from Obstacle 1 to Obstacle 2 costs 32 Tabs through 31 placeholder calendar links that do
+      nothing. Obstacle 7/8 are screen-reader questions that cannot be answered from the visual page alone
+      (not a keyboard issue).
+  - id: fill-demo-forms
+    task: Fill in the Shipping Address and Billing Address fieldsets (Obstacle 4) and the Name/Phone/Email/Age form (Obstacle 6).
+    page: /demos/obstacle-course.html
+    controls: >
+      Native labelled inputs: Shipping (text Name, text Address, number Suite, number Zip), Billing (text
+      Name, text Address, number Zip) inside <fieldset>/<legend>; form[name=task-validation] with text
+      Name (required), tel Phone, email Email (required), number Age. CSS colours required fields pink /
+      light green by validity.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click and type into all 11 fields -> all values set, required Name and Email report valid.
+      Keyboard (fresh page): Tab x37 -> Shipping Name, then one Tab per field through the 7 address
+      fields, Tab x8 (past Obstacle 4 field, 5 menu links, Obstacle 5 field) -> Obstacle 6 Name, then one
+      Tab per field; 54 Tabs total; all 11 values identical to the mouse run and Name/Email valid.
+    notes: >
+      Required state is conveyed only by background colour (no required text marker). Suite/Zip are
+      type=number. The form has no submit button; nothing is submitted by design.
+  - id: use-menu-links
+    task: Use the Obstacle 5 navigation menu and activate its third link (Portfolio).
+    page: /demos/obstacle-course.html
+    controls: >
+      div#rwd-menu[role=navigation] with a CSS-only toggle (<input type="checkbox" id="show-menu"> +
+      <label for="show-menu">Menu</label>) that is display:none above 760px; at 1280px the <ul id="menu">
+      of five <a href="#"> links (Home, About, Portfolio, News, Contact) is always shown.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      At 1280x900 the toggle checkbox and label are display:none and #menu is display:block. Mouse: click
+      on "Portfolio" -> URL ...obstacle-course.html#, trusted click logged on a "Portfolio". Keyboard
+      (fresh page): Tab x47 -> a "Portfolio" (green background plus 3px outline), Enter -> URL ...#, click
+      logged on a "Portfolio" (detail=0) - same outcome.
+    notes: >
+      The links are href="#" placeholders. The narrow-screen (<=760px) checkbox toggle was not exercised
+      because the audit viewport is fixed at 1280x900.
+  - id: trigger-aria-alert
+    task: Press "Trigger ARIA Alert Message" to show the live-region error message.
+    page: /demos/obstacle-course.html
+    controls: >
+      <button id="trigger-alert" onClick="return false;"> with a click listener triggerAlert() that writes
+      "DANGER WILL ROBINSON!, DANGER!" into div[role=alert].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click -> role=alert text 'DANGER WILL ROBINSON!, DANGER!'. Keyboard (fresh page): Tab x58 ->
+      button#trigger-alert, Enter -> same alert text; region cleared by the script harness, then Space ->
+      same alert text again.
+    notes: >
+      None affecting keyboard use.
+  - id: check-answers
+    task: Press "Check Your Answers" to see your answers compared with the correct ones.
+    page: /demos/obstacle-course.html
+    controls: >
+      <button id="check-answers"> with a click listener checkAnswers() that opens a window.alert listing
+      each Obstacle value and the expected answer.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click -> one alert dialog "O1 Value: Lucky Charms | O1 Answer: Lucky Charms | ..." with the
+      typed values. Keyboard (fresh page): Tab x61 -> button#check-answers (last stop before body), Enter
+      -> one alert dialog with the same structure (values empty on that fresh page); Space -> another
+      identical dialog.
+    notes: >
+      Results only appear in a blocking browser alert(); acceptable for keyboard users.

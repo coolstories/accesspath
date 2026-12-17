@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<title>Custom Select Accessibility Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://code.jquery.com/jquery.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+<style>
+    *:focus {outline:3px solid #011CAA;}
+    [role=listbox] {margin-top:-1.5em; max-width: 10em; border: 1px solid black; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);border-radius: 5px; background-color: #eee; position: absolute; max-height: 100%; overflow: auto;}
+    [role=option] {display: block; background:none; border:0; padding-left: 1.5em;}
+    button[role=option] {width: 100%; text-align: left;}
+    [role=option][aria-selected=true]::before {content: " ✓ "; alt:" ";}
+    [role=option][aria-selected=true] {padding-left: .5em;}
+    [role=option].active-option {outline:3px solid #011CAA; background-color: #011CAA; color: #eee;}
+    [role=combobox]::after {content: "  ⌄"; alt: " "; position: relative; top: -.2em; font-weight: bold;}
+    [role=combobox]{background:none; border: 1px solid black; background-color: #eee; border-radius: 5px;}
+    .float-container {float: left; padding-right: 1em; max-width: 300px;}
+</style>
+</head>
+
+<body>
+<p><a href="http://pauljadam.com/demos" aria-label="Back to Demos">&lt; Back to Demos</a> | <a href="http://pauljadam.com" aria-label="Learn more at PaulJAdam.com">Learn more at PaulJAdam.com &gt;</a></p>
+<h1>Custom Select Accessibility Demo</h1>
+<div class="float-container">
+    <h2>Native Select</h2>
+    <label for="select">State</label>
+    <br>
+    <select id="select">
+        <option>Choose a State</option>
+        <option value="AL">Alabama</option>
+        <option value="AK">Alaska</option>
+        <option value="AZ">Arizona</option>
+        <option value="AR">Arkansas</option>
+        <option value="CA">California</option>
+        <option value="CO">Colorado</option>
+        <option value="CT">Connecticut</option>
+        <option value="DE">Delaware</option>
+        <option value="DC">District Of Columbia</option>
+        <option value="FL">Florida</option>
+        <option value="GA">Georgia</option>
+        <option value="HI">Hawaii</option>
+        <option value="ID">Idaho</option>
+        <option value="IL">Illinois</option>
+        <option value="IN">Indiana</option>
+        <option value="IA">Iowa</option>
+        <option value="KS">Kansas</option>
+        <option value="KY">Kentucky</option>
+        <option value="LA">Louisiana</option>
+        <option value="ME">Maine</option>
+        <option value="MD">Maryland</option>
+        <option value="MA">Massachusetts</option>
+        <option value="MI">Michigan</option>
+        <option value="MN">Minnesota</option>
+        <option value="MS">Mississippi</option>
+        <option value="MO">Missouri</option>
+        <option value="MT">Montana</option>
+        <option value="NE">Nebraska</option>
+        <option value="NV">Nevada</option>
+        <option value="NH">New Hampshire</option>
+        <option value="NJ">New Jersey</option>
+        <option value="NM">New Mexico</option>
+        <option value="NY">New York</option>
+        <option value="NC">North Carolina</option>
+        <option value="ND">North Dakota</option>
+        <option value="OH">Ohio</option>
+        <option value="OK">Oklahoma</option>
+        <option value="OR">Oregon</option>
+        <option value="PA">Pennsylvania</option>
+        <option value="RI">Rhode Island</option>
+        <option value="SC">South Carolina</option>
+        <option value="SD">South Dakota</option>
+        <option value="TN">Tennessee</option>
+        <option value="TX">Texas</option>
+        <option value="UT">Utah</option>
+        <option value="VT">Vermont</option>
+        <option value="VA">Virginia</option>
+        <option value="WA">Washington</option>
+        <option value="WV">West Virginia</option>
+        <option value="WI">Wisconsin</option>
+        <option value="WY">Wyoming</option>
+    </select>
+    
+</div>
+<div class="float-container">
+    <h2>Custom Select</h2>
+    <span id="select-label">State Custom</span>
+    <br>
+    <button aria-labelledby="select-label" role="combobox" aria-controls="listbox-container" aria-owns="listbox-container" aria-expanded="false" id="custom-select">Choose a State</button>
+    <div id="listbox-container" aria-labelledby="select-label" role="listbox" hidden>
+        <button role="option" id="opt00" aria-selected="true">Choose a State</button>
+        <button role="option" id="opt01" value="AL">Alabama</button>
+        <button role="option" id="opt02" value="AK">Alaska</button>
+        <button role="option" id="opt03" value="AZ">Arizona</button>
+        <button role="option" id="opt04" value="AR">Arkansas</button>
+        <button role="option" id="opt05" value="CA">California</button>
+        <button role="option" id="opt06" value="CO">Colorado</button>
+        <button role="option" id="opt07" value="CT">Connecticut</button>
+        <button role="option" id="opt08" value="DE">Delaware</button>
+        <button role="option" id="opt09" value="DC">District Of Columbia</button>
+        <button role="option" id="opt10" value="FL">Florida</button>
+        <button role="option" id="opt11" value="GA">Georgia</button>
+        <button role="option" id="opt12" value="HI">Hawaii</button>
+        <button role="option" id="opt13" value="ID">Idaho</button>
+        <button role="option" id="opt14" value="IL">Illinois</button>
+        <button role="option" id="opt15" value="IN">Indiana</button>
+        <button role="option" id="opt16" value="IA">Iowa</button>
+        <button role="option" id="opt17" value="KS">Kansas</button>
+        <button role="option" id="opt18" value="KY">Kentucky</button>
+        <button role="option" id="opt19" value="LA">Louisiana</button>
+        <button role="option" id="opt20" value="ME">Maine</button>
+        <button role="option" id="opt21" value="MD">Maryland</button>
+        <button role="option" id="opt22" value="MA">Massachusetts</button>
+        <button role="option" id="opt23" value="MI">Michigan</button>
+        <button role="option" id="opt24" value="MN">Minnesota</button>
+        <button role="option" id="opt25" value="MS">Mississippi</button>
+        <button role="option" id="opt26" value="MO">Missouri</button>
+        <button role="option" id="opt27" value="MT">Montana</button>
+        <button role="option" id="opt28" value="NE">Nebraska</button>
+        <button role="option" id="opt29" value="NV">Nevada</button>
+        <button role="option" id="opt30" value="NH">New Hampshire</button>
+        <button role="option" id="opt31" value="NJ">New Jersey</button>
+        <button role="option" id="opt32" value="NM">New Mexico</button>
+        <button role="option" id="opt33" value="NY">New York</button>
+        <button role="option" id="opt34" value="NC">North Carolina</button>
+        <button role="option" id="opt35" value="ND">North Dakota</button>
+        <button role="option" id="opt36" value="OH">Ohio</button>
+        <button role="option" id="opt37" value="OK">Oklahoma</button>
+        <button role="option" id="opt38" value="OR">Oregon</button>
+        <button role="option" id="opt39" value="PA">Pennsylvania</button>
+        <button role="option" id="opt40" value="RI">Rhode Island</button>
+        <button role="option" id="opt41" value="SC">South Carolina</button>
+        <button role="option" id="opt42" value="SD">South Dakota</button>
+        <button role="option" id="opt43" value="TN">Tennessee</button>
+        <button role="option" id="opt44" value="TX">Texas</button>
+        <button role="option" id="opt45" value="UT">Utah</button>
+        <button role="option" id="opt46" value="VT">Vermont</button>
+        <button role="option" id="opt47" value="VA">Virginia</button>
+        <button role="option" id="opt48" value="WA">Washington</button>
+        <button role="option" id="opt49" value="WV">West Virginia</button>
+        <button role="option" id="opt50" value="WI">Wisconsin</button>
+        <button role="option" id="opt51" value="WY">Wyoming</button>
+    </div>
+    <p>Custom select follows <a href="https://w3c.github.io/aria-practices/#combobox">Combobox Design Pattern - WAI-ARIA Authoring Practices</a> for keyboard operation and ARIA attribute usage and mimics native select keyboard behavior.</p>
+
+</div>
+<script>
+    let customSelect = document.getElementById('custom-select'),
+    listbox = document.getElementById('listbox-container')
+
+    customSelect.addEventListener("click", function(e){
+        expandSelect()
+    })
+    customSelect.addEventListener("keydown", function(e){
+            switch (e.key) {
+                case "Enter":
+                    e.preventDefault()
+                    break;
+                default:
+                    return; 
+            }
+        })
+
+    customSelect.addEventListener("keydown", function(e){
+        if (e.keyCode == "32" || e.keyCode == "38" || e.keyCode == "40") {
+            e.preventDefault()
+            expandSelect()
+        }
+    })
+    function expandSelect() {
+        listbox.hidden = false
+        var selectedOption = document.querySelector('[role=option][aria-selected=true]')
+        if (selectedOption) {
+            customSelect.setAttribute('aria-activedescendant',selectedOption.id)
+            customSelect.setAttribute('aria-expanded','true')
+            selectedOption.classList.add('active-option')
+            setTimeout(function(){ selectedOption.focus() }, 100)
+        }
+        customSelect.style.visibility = "hidden"
+    }
+    function collapseSelect() {
+        listbox.hidden = true
+        customSelect.style.visibility = "visible"
+        customSelect.focus()
+        customSelect.setAttribute('aria-expanded','false')
+        var activeOption = document.querySelector('[role=option].active-option')
+        if (activeOption) {
+            activeOption.classList.remove('active-option')
+        }
+        var selectedOption = document.querySelector('[role=option][aria-selected=true]')
+        if (selectedOption) {
+            customSelect.innerHTML = selectedOption.innerHTML
+        }
+    }
+    listbox.addEventListener('focusout', function(e){
+        setTimeout(function(){ 
+            if (!listbox.contains(document.activeElement)) {
+                collapseSelect()
+            }
+         }, 100)
+        
+        console.log('listbox focusout')
+    })
+    var options = document.querySelectorAll('[role=option]')
+    for (i = 0; i < options.length; i++) {
+        options[i].addEventListener('mouseover', function(e) {
+            var activeOption = document.querySelector('[role=option].active-option')
+            if (activeOption) {
+                activeOption.classList.remove('active-option')
+                this.classList.add('active-option')
+                activeOption = document.querySelector('[role=option].active-option')
+                customSelect.setAttribute('aria-activedescendant',activeOption.id)
+
+            }
+        })
+        options[i].addEventListener('click', function(e) {
+            var selectedOption = document.querySelector('[role=option][aria-selected=true]')
+            if (selectedOption) {
+                selectedOption.removeAttribute('aria-selected')
+                this.setAttribute('aria-selected','true')
+            }
+            collapseSelect()
+        })
+        options[i].addEventListener('mousedown', function(e) {
+            var selectedOption = document.querySelector('[role=option][aria-selected=true]')
+            if (selectedOption) {
+                selectedOption.removeAttribute('aria-selected')
+                this.setAttribute('aria-selected','true')
+            }
+            collapseSelect()
+        })
+        
+
+
+
+        options[i].addEventListener("keydown", function(e){
+            switch (e.key) {
+                case "Down": // IE/Edge specific value
+                case "ArrowDown":
+                    // down arrow change aria-activedescendant
+                    e.preventDefault()
+                    var activeOption = document.querySelector('[role=option].active-option')
+                    if (activeOption.nextElementSibling) {
+                        activeOption.classList.remove('active-option')
+                        activeOption.nextElementSibling.classList.add('active-option')
+                        activeOption = document.querySelector('[role=option].active-option')
+                        activeOption.focus()
+                        customSelect.setAttribute('aria-activedescendant',activeOption.id)
+                    }
+                    break;
+                case "Up": // IE/Edge specific value
+                case "ArrowUp":
+                    // up arrow change aria-activedescendant
+                    e.preventDefault()
+                    var activeOption = document.querySelector('[role=option].active-option')
+                    if (activeOption.previousElementSibling) {
+                        activeOption.classList.remove('active-option')
+                        activeOption.previousElementSibling.classList.add('active-option')
+                        activeOption = document.querySelector('[role=option].active-option')
+                        activeOption.focus()
+                        customSelect.setAttribute('aria-activedescendant',activeOption.id)
+                    }
+                    break;
+                case "Tab":
+                    e.preventDefault()
+                    break;
+                case "Esc": // IE/Edge specific value
+                case "Escape":
+                    collapseSelect()
+                    break;
+                    case "Home":
+                    e.preventDefault()
+                    var activeOption = document.querySelector('[role=option].active-option')
+                    activeOption.classList.remove('active-option')
+                    listbox.firstElementChild.classList.add('active-option')
+                    activeOption = document.querySelector('[role=option].active-option')
+                    activeOption.focus()
+                    customSelect.setAttribute('aria-activedescendant',activeOption.id)
+                    break;
+                case "End":
+                    e.preventDefault()
+                    var activeOption = document.querySelector('[role=option].active-option')
+                    activeOption.classList.remove('active-option')
+                    listbox.lastElementChild.classList.add('active-option')
+                    activeOption = document.querySelector('[role=option].active-option')
+                    activeOption.focus()
+                    customSelect.setAttribute('aria-activedescendant',activeOption.id)
+                    break;
+                default:
+                    return; 
+            }
+        })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+    var timer, chars = '';
+$(customSelect).keypress(function(e) {
+  var key = String.fromCharCode(e.which);
+
+  if (timer) {
+    chars += key;
+  } else {
+    chars = key;
+  }
+  console.log('searc', chars)
+
+  var regex = new RegExp('^' + chars, 'i');
+
+  $('[role=listbox]').find('button').removeAttr('aria-selected').filter(function() {
+    return regex.test($(this).text());
+  }).first().attr('aria-selected','true');
+  var selectedOption = document.querySelector('[role=option][aria-selected=true]')
+    if (selectedOption) {
+        customSelect.innerHTML = selectedOption.innerHTML
+    }
+  timer = setTimeout(function() {
+    chars = '';
+    timer = undefined;
+  }, 500)
+
+});
+
+
+
+
+
+
+var timer, chars = '';
+$(listbox).keypress(function(e) {
+  var key = String.fromCharCode(e.which);
+
+  if (timer) {
+    chars += key;
+  } else {
+    chars = key;
+  }
+  console.log('searc', chars)
+
+  var regex = new RegExp('^' + chars, 'i');
+
+  $('[role=listbox]').find('button').removeClass('active-option').filter(function() {
+    return regex.test($(this).text());
+  }).first().addClass('active-option').focus();
+
+  timer = setTimeout(function() {
+    chars = '';
+    timer = undefined;
+  }, 500)
+
+});
+
+
+
+
+
+
+
+
+
+
+
+</script>
+</body>
+</html>

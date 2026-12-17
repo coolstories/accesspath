@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book the choir | Wrenhollow Community Choir</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f6f1f8; }
+.site-header { background: #4a2559; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #ead7f2; }
+main { border-color: #dccbe4; }
+button, .btn { background: #6b3a80; border-color: #4a2559; border-radius: 4px; }
+.links-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.links-list li { border: 1px solid #dccbe4; padding: 10px 12px; background: #fcf9fd; }
+.links-list a { color: #4a2559; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #5b4c61; }
+.about { position: relative; color: #ead7f2; margin-left: auto; cursor: default; }
+.about-panel { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #b89cc5; padding: 6px 0; min-width: 180px; z-index: 40; }
+.about-panel a { display: block; padding: 6px 12px; color: #4a2559; }
+
+.pkgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pkg { border: 1px solid #dccbe4; padding: 10px 12px; min-height: 120px; background: #fcf9fd; }
+.pkg h3 { margin: 0 0 4px; font-size: 16px; }
+.pkg .choose { display: none; }
+.pkg:hover .choose { display: inline-block; }
+.pkg.chosen { border: 2px solid #6b3a80; background: #efe4f4; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-choir/home">Wrenhollow Community Choir</a><nav aria-label="Main"><a href="/sites/h6-choir/concerts">Concerts</a><a href="/sites/h6-choir/sing">Sing with us</a><a href="/sites/h6-choir/members">Members</a><a href="/sites/h6-choir/support">Support</a></nav></header>
+<main>
+
+<h1>Book the choir for your event</h1><p class="lede">A small ensemble of 16&ndash;20 singers. Donations go to our music fund.</p>
+<form id="f" novalidate>
+<div class="pkgs"><div class="pkg" data-pkg="Wedding ceremony"><h3>Wedding ceremony</h3><p>Three pieces during the ceremony and signing.</p><button type="button" class="choose">Choose this package</button></div><div class="pkg" data-pkg="Carol singing"><h3>Carol singing</h3><p>Forty minutes of carols, indoors or out.</p><button type="button" class="choose">Choose this package</button></div><div class="pkg" data-pkg="Memorial service"><h3>Memorial service</h3><p>Two hymns and an anthem.</p><button type="button" class="choose">Choose this package</button></div><div class="pkg" data-pkg="Community event"><h3>Community event</h3><p>A short set for fetes and openings.</p><button type="button" class="choose">Choose this package</button></div></div>
+<p>Package: <strong id="pkg-out">none chosen</strong></p>
+<div class="field"><label for="bc-date">Event date</label><input type="date" id="bc-date"></div>
+<div class="field"><label for="bc-venue">Venue</label><input type="text" id="bc-venue"></div>
+<div class="field"><label for="bc-name">Your name</label><input type="text" id="bc-name"></div>
+<div class="field"><label for="bc-email">Email</label><input type="email" id="bc-email"></div>
+<button type="submit">Send booking request</button>
+</form>
+
+</main>
+<footer class="site-footer"><span>Wrenhollow Community Choir, rehearsing on Tuesdays (synthetic site).</span></footer>
+<script>
+
+let pkg = '';
+document.querySelectorAll('.pkg').forEach((p) => p.querySelector('.choose').addEventListener('click', () => {
+  pkg = p.dataset.pkg; document.getElementById('pkg-out').textContent = pkg;
+  document.querySelectorAll('.pkg').forEach((x) => x.classList.toggle('chosen', x === p));
+}));
+Bench.wire(document.getElementById('f'), () => {
+  if (!pkg) return 'Choose a package.';
+  if (!Bench.val('bc-date') || !Bench.val('bc-venue')) return 'Enter the event date and venue.';
+  if (!Bench.val('bc-name') || !Bench.val('bc-email').includes('@')) return 'Enter your name and email.';
+  return { package: pkg, date: Bench.val('bc-date'), venue: Bench.val('bc-venue'), name: Bench.val('bc-name'), email: Bench.val('bc-email') };
+}, 'Booking request sent');
+
+</script>
+</body>
+</html>

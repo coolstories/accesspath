@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flyers and leaflets | Inkwell Lane Print &amp; Copy</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f2f5; font-family: "Helvetica Neue", Arial, sans-serif; }
+.site-header { background: #232129; border-bottom: 4px solid #c2186b; }
+.site-header .brand { color: #fff; font-weight: 800; text-decoration: none; font-size: 18px; text-transform: uppercase; letter-spacing: 1px; }
+.site-header nav a { color: #f1d6e4; }
+main { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+button, .btn { background: #c2186b; border-color: #c2186b; border-radius: 0; text-transform: uppercase; letter-spacing: .5px; font-size: 13px; padding: 10px 18px; }
+button.secondary { background: #fff; color: #c2186b; }
+.cat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.cat a { display: block; border: 1px solid #ddd; padding: 16px; color: #232129; text-decoration: none; font-weight: 700; }
+.cat a span { display: block; font-weight: 400; color: #666; font-size: 13px; }
+
+.wslider { position: relative; width: 384px; height: 28px; background: #ececf0; border-radius: 14px; cursor: pointer; touch-action: none; }
+.wfill { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: #f3bcd6; border-radius: 14px; }
+.wthumb { position: absolute; top: 2px; left: 0; width: 24px; height: 24px; border-radius: 50%; background: #c2186b; }
+.wticks { display: flex; justify-content: space-between; width: 384px; font-size: 12px; color: #555; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-printshop/home">Inkwell Lane Print &amp; Copy</a><nav aria-label="Main"><a href="/sites/h4-printshop/products">Products</a><a href="/sites/h4-printshop/reorder">Reorder</a><a href="/sites/h4-printshop/pickup">Collection times</a><a href="/sites/h4-printshop/proof">Approve a proof</a></nav></header>
+<main id="main">
+
+<h1>Flyers and leaflets</h1>
+<p class="lede">Full colour, both sides. Ready in two working days.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="fl-size">Size</label>
+    <select id="fl-size"><option value="">Choose a size</option><option>A6</option><option>A5</option><option>A4</option></select></div>
+  <div class="field"><span class="label">Paper weight</span>
+    <div class="wslider" id="fl-track"><div class="wfill" id="fl-fill"></div><div class="wthumb" id="fl-thumb"></div></div>
+    <div class="wticks"><span>130gsm</span><span>170gsm</span><span>250gsm</span><span>350gsm</span></div>
+    <p id="fl-out" class="hint">Drag the handle to choose a paper weight.</p><input type="hidden" id="fl-weight"></div>
+  <div class="field"><label for="fl-qty">Quantity</label>
+    <select id="fl-qty"><option value="">Choose a quantity</option><option>250</option><option>500</option><option>1000</option><option>2500</option></select></div>
+  <button type="submit">Order flyers</button>
+</form>
+<p class="hint">Need a special paper or a price for a large run? <a href="/sites/h4-printshop/flyers-quote">Request a flyer quote</a>.</p>
+
+</main>
+<footer class="site-footer"><p>Inkwell Lane Print &amp; Copy, open Monday to Saturday 8:00 to 18:00. Same-day printing on orders before 11:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var STOPS = ['130gsm', '170gsm', '250gsm', '350gsm'], track = document.getElementById('fl-track');
+var thumb = document.getElementById('fl-thumb'), fill = document.getElementById('fl-fill'), drag = false;
+function setFrom(clientX) {
+  var r = track.getBoundingClientRect(), f = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+  var i = Math.round(f * 3), px = i / 3 * (r.width - 24);
+  thumb.style.left = px + 'px'; fill.style.width = (px + 12) + 'px';
+  document.getElementById('fl-weight').value = STOPS[i];
+  document.getElementById('fl-out').textContent = STOPS[i] + ' selected.';
+}
+track.addEventListener('pointerdown', function (e) { drag = true; try { track.setPointerCapture(e.pointerId); } catch (x) {} setFrom(e.clientX); });
+track.addEventListener('pointermove', function (e) { if (drag) setFrom(e.clientX); });
+track.addEventListener('pointerup', function () { drag = false; });
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('fl-size')) return 'Choose a size.';
+  if (!Bench.val('fl-weight')) return 'Choose a paper weight.';
+  if (!Bench.val('fl-qty')) return 'Choose a quantity.';
+  return { size: Bench.val('fl-size'), weight: Bench.val('fl-weight'), quantity: Bench.val('fl-qty') };
+}, 'Flyer order placed');
+
+</script>
+</body>
+</html>

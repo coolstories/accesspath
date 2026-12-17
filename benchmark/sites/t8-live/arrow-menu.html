@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Community gardens (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<style>
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; }
+  nav li { position: relative; }
+  nav .sub { display: none; position: absolute; top: 1.6rem; left: 0; background: #fff; border: 1px solid #333; padding: .4rem; flex-direction: column; gap: .3rem; width: 14rem; }
+  nav li:hover .sub, nav li:focus-within .sub { display: flex; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Riverside Gardens</span>
+  <!-- Submenu links are out of the Tab order (tabindex=-1); the page moves focus into them with ArrowDown from the
+       trigger, and between them with ArrowDown/ArrowUp. The trigger itself goes to the section page. -->
+  <nav aria-label="Main"><ul>
+    <li><a class="top" href="/sites/t8-live/title-dest">Growing</a>
+      <ul class="sub">
+        <li><a tabindex="-1" href="/sites/t8-live/title-dest?topic=compost">Compost guide</a></li>
+        <li><a tabindex="-1" href="/sites/t8-live/title-dest?topic=seeds">Seed calendar</a></li>
+      </ul></li>
+    <li><a class="top" href="/sites/t8-live/title-links">Members</a></li>
+  </ul></nav>
+</header>
+<main><h1>Community gardens</h1><p>Everything about our shared plots.</p></main>
+<script>
+  document.querySelectorAll('nav li').forEach((li) => {
+    const top = li.querySelector('a.top');
+    const items = Array.from(li.querySelectorAll('.sub a'));
+    if (!items.length) return;
+    top.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); items[0].focus(); } });
+    items.forEach((a, i) => a.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[Math.min(i + 1, items.length - 1)].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); (i ? items[i - 1] : top).focus(); }
+    }));
+  });
+</script>
+</body>
+</html>

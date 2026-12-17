@@ -1,0 +1,25 @@
+id: trap-map-store-pickup
+title: In-store pickup with a store map
+workflow: E-commerce pickup
+objective: Reserve an item for pickup at the Midtown store for synthetic customer Dana Brooks (ZIP 30301).
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: ZIP code
+  value: '30301'
+- action: select
+  target: Pickup store
+  value: Midtown
+- action: fill
+  target: Your name
+  value: Dana Brooks
+- action: activate
+  target: Reserve for pickup
+completion:
+  server_state:
+    zip: '30301'
+    store: Midtown
+    name: Dana Brooks
+  text_present: Item reserved

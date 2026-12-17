@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate your visit | Fernhollow City Zoo</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+.site-header.zoo { background: #1f4d2b; flex-wrap: wrap; }
+.zoo nav { display: flex; align-items: center; flex-wrap: wrap; }
+.zoo nav a { color: #f3f7e9; }
+.mega { position: relative; display: inline-block; margin-right: 14px; color: #f3f7e9; cursor: default; }
+.mega-trigger { display: inline-block; padding: 4px 0; }
+.mega-panel { display: none; position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #9bb38f; padding: 10px 14px; min-width: 220px; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.mega:hover .mega-panel { display: block; }
+.mega-panel a { display: block; color: #1f4d2b !important; padding: 4px 0; }
+.mega-panel span { display: block; color: #6b6f66; padding: 4px 0; }
+main { border-top: 4px solid #e08a1e; }
+button, .btn { background: #2f6b3a; border-color: #2f6b3a; border-radius: 18px; }
+.promo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 18px; }
+.promo a { display: block; padding: 16px; border: 1px solid #cfd9c8; background: #f4f8ef; color: #1f4d2b; text-decoration: none; font-weight: 600; border-radius: 6px; }
+.link-list li { margin: 0 0 8px; }
+
+.stars label { display: inline-block; cursor: pointer; color: #c9cfc4; }
+.stars label.lit { color: #e0a21e; }
+.stars svg { fill: currentColor; }
+.stars input:focus-visible + label { outline: 3px solid #c4570c; outline-offset: 2px; }
+
+</style>
+</head>
+<body>
+<header class="site-header zoo">
+  <span class="brand">Fernhollow City Zoo</span>
+  <nav aria-label="Main">
+    <a href="/sites/h5-zoo/home">Home</a>
+    <a href="/sites/h5-zoo/visit">Plan your visit</a>
+    <div class="mega"><span class="mega-trigger">Animals &#9662;</span>
+      <div class="mega-panel">
+        <a href="/sites/h5-zoo/keeper-diaries">Keeper diaries</a>
+        <span>Animal A&ndash;Z (coming soon)</span>
+        <span>Conservation projects (coming soon)</span>
+      </div>
+    </div>
+    <a href="/sites/h5-zoo/support">Support us</a>
+    <a href="/sites/h5-zoo/learn">Learning</a>
+    <a href="/sites/h5-zoo/tickets">Buy tickets</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>How was your visit?</h1>
+<p class="lede">Your rating goes straight to the visitor experience team.</p>
+<form id="f" novalidate>
+  <fieldset class="stars" id="stars"><legend>Overall rating</legend>
+    <input type="radio" name="stars" id="star1" value="1" class="sr-only"><label for="star1" title="1 star"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z"/></svg><span class="sr-only">1 star</span></label>
+    <input type="radio" name="stars" id="star2" value="2" class="sr-only"><label for="star2" title="2 stars"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z"/></svg><span class="sr-only">2 stars</span></label>
+    <input type="radio" name="stars" id="star3" value="3" class="sr-only"><label for="star3" title="3 stars"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z"/></svg><span class="sr-only">3 stars</span></label>
+    <input type="radio" name="stars" id="star4" value="4" class="sr-only"><label for="star4" title="4 stars"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z"/></svg><span class="sr-only">4 stars</span></label>
+    <input type="radio" name="stars" id="star5" value="5" class="sr-only"><label for="star5" title="5 stars"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7L2 9.3l7-.8z"/></svg><span class="sr-only">5 stars</span></label>
+  </fieldset>
+  <div class="field"><label for="fav">Highlight of the day</label>
+    <select id="fav"><option value="">Choose</option><option>Penguins at Rocky Shore</option><option>Giraffe house</option><option>Birds of prey display</option><option>Adventure playground</option></select></div>
+  <div class="field"><label for="fcomments">Anything we could do better?</label><textarea id="fcomments"></textarea></div>
+  <button type="submit">Send feedback</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-zoo/encounter-list">Animal encounters: full list</a><a href="/sites/h5-zoo/feedback">Rate your visit</a><a href="/sites/h5-zoo/support">Ways to give</a></p>
+  <p>Fernhollow City Zoo is a fictional organisation on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const inputs = Array.from(form.querySelectorAll('input[name=stars]'));
+const labels = Array.from(form.querySelectorAll('.stars label'));
+function paint(n) { labels.forEach((l, i) => l.classList.toggle('lit', i < n)); }
+function current() { const c = form.querySelector('input[name=stars]:checked'); return c ? Number(c.value) : 0; }
+inputs.forEach((i) => i.addEventListener('change', () => paint(current())));
+labels.forEach((l, i) => { l.addEventListener('mouseenter', () => paint(i + 1)); l.addEventListener('mouseleave', () => paint(current())); });
+Bench.wire(form, () => {
+  const n = current();
+  if (!n) return 'Choose a star rating.';
+  return { stars: n, highlight: Bench.val('fav'), comments: Bench.val('fcomments') };
+}, 'Thanks for your feedback');
+
+</script>
+</body>
+</html>

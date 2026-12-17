@@ -1,0 +1,102 @@
+site: govuk-dropdown-nav
+audited_at: "2026-12-11T11:16:29Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58.0 (Python), viewport 1280x800, a fresh
+  browser context and page for every mouse run and every keyboard run. Safety routing (private
+  helper scripts/govuk-dropdown-nav/safety.py) on every context: POST/PUT/PATCH/DELETE aborted and
+  logged, WebSockets intercepted and closed, top-level navigations whose URL minus fragment differs
+  from the test page URL aborted and logged. Aborted attempts: 2 navigations to
+  https://www.gov.uk/browse/benefits (one mouse click, one keyboard Enter on the 'Benefits' link).
+  No POSTs, no WebSockets. Same-document fragment navigations to '#' (submenu links) were allowed.
+  Files read in full and saved under scripts/govuk-dropdown-nav/source/: served test page HTML,
+  ../assets/javascript/main.js and ../assets/stylesheets/tests.css (stock jquery-1.12.0.min.js not
+  saved). The dropdown is pure CSS: '.dropdown-nav > ul > li > ul {display:none}' and
+  '.dropdown-nav > ul > li:hover > ul {display:block}'; there is no :focus/:focus-within rule and no
+  script touches the nav. Script: scripts/govuk-dropdown-nav/audit.py; raw output:
+  scripts/govuk-dropdown-nav/audit_output.txt. Keyboard runs used only page.keyboard.press.
+tasks:
+  - id: reveal-submenu
+    task: Reveal the Benefits dropdown submenu.
+    page: /accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus
+    controls: >
+      nav.dropdown-nav[role=navigation] > ul > li containing a href="https://www.gov.uk/browse/benefits"
+      'Benefits' and ul.submenu (display:none, shown only by li:hover). No aria-haspopup /
+      aria-expanded, no button, no key handlers.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "'Benefits' link receives focus but focus does not reveal the submenu (CSS shows it only on :hover) and ArrowDown/ArrowRight/ArrowUp/ArrowLeft/Space/Escape/Home/End do nothing; Enter follows the off-site link instead."
+    keyboard_route: ""
+    evidence: >
+      Mouse: pointer moved onto 'Benefits' -> ul.submenu visible = True; pointer moved away -> False.
+      Keyboard: initial focus body; Tab -> a 'Benefits' (submenu visible False); ArrowDown,
+      ArrowRight, Space, Escape, Home, End, ArrowUp, ArrowLeft -> focus stays on 'Benefits', submenu
+      visible False after each. Tab cycle: Benefits -> body -> Benefits ...; Shift+Tab same. Submenu
+      never displayed.
+    judgement: ""
+    notes: >
+      Confirms the page's stated defect (only the top-level item receives focus).
+  - id: follow-benefits-link
+    task: Follow the top-level 'Benefits' navigation link.
+    page: /accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus
+    controls: >
+      a href="https://www.gov.uk/browse/benefits" 'Benefits' (natively focusable).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab, Enter"
+    evidence: >
+      Mouse: click 'Benefits' -> top-level navigation to https://www.gov.uk/browse/benefits
+      attempted (aborted and logged by safety router). Keyboard: Tab -> a 'Benefits', Enter ->
+      identical navigation attempt to https://www.gov.uk/browse/benefits (aborted and logged).
+    judgement: "Outcome measured as the navigation attempt to the off-site target; the target page was not loaded (out of scope, blocked by safety rules)."
+    notes: ""
+  - id: follow-submenu-benefits-entitlement
+    task: Follow the 'Benefits entitlement' submenu link.
+    page: /accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus
+    controls: >
+      ul.submenu > li > a href="#" 'Benefits entitlement' (would be focusable, but the ul is
+      display:none unless the parent li is hovered, so it is removed from the tab order).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "'Benefits entitlement' link is never focusable: its submenu stays display:none for keyboard users, so Tab goes Benefits -> body -> Benefits and never reaches it."
+    keyboard_route: ""
+    evidence: >
+      Mouse: hover 'Benefits', move pointer down into the submenu (submenu stays visible), click
+      'Benefits entitlement' at (93,107) -> URL becomes ...dropdown-navigation-only-the-top-level-items-receive-focus.html#.
+      Keyboard (fresh page): Tab x5 -> Benefits, body, Benefits, body, Benefits; link never focused;
+      Tab, ArrowDown, Tab -> body, body, Benefits; URL unchanged (no '#'), submenu not visible.
+    judgement: "The submenu links are placeholders (href='#'), so the mouse outcome is only a same-page fragment change; I still count following the link as the task because in a real menu it would go to the sub-page. The top-level Benefits link goes to an off-site hub page, which is not an in-scope equivalent route."
+    notes: ""
+  - id: follow-submenu-benefits-for-families
+    task: Follow the 'Benefits for families' submenu link.
+    page: /accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus
+    controls: >
+      ul.submenu > li > a href="#" 'Benefits for families' (inside display:none submenu shown only
+      on hover).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "'Benefits for families' link is never focusable (hidden submenu; Tab cycles Benefits -> body only)."
+    keyboard_route: ""
+    evidence: >
+      Mouse: hover 'Benefits', move into submenu, click 'Benefits for families' at (93,125) -> URL
+      ends with '#'. Keyboard: Tab x5 never focuses it; Tab, ArrowDown, Tab -> no change; URL
+      unchanged, submenu not visible.
+    judgement: "Same placeholder-link judgement as follow-submenu-benefits-entitlement."
+    notes: ""
+  - id: follow-submenu-carers-and-disability-benefits
+    task: Follow the 'Carers and disability benefits' submenu link.
+    page: /accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus
+    controls: >
+      ul.submenu > li > a href="#" 'Carers and disability benefits' (inside display:none submenu
+      shown only on hover).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "'Carers and disability benefits' link is never focusable (hidden submenu; Tab cycles Benefits -> body only)."
+    keyboard_route: ""
+    evidence: >
+      Mouse: hover 'Benefits', move into submenu, click 'Carers and disability benefits' at (93,143)
+      -> URL ends with '#'. Keyboard: Tab x5 never focuses it; Tab, ArrowDown, Tab -> no change; URL
+      unchanged, submenu not visible.
+    judgement: "Same placeholder-link judgement as follow-submenu-benefits-entitlement."
+    notes: ""

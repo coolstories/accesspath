@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pick up a scooter</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pin{fill:#c33;cursor:pointer}.pin.on{fill:#036}text{font-size:11px}</style></head>
+<body><main id="main"><h1>Pick up a scooter</h1>
+
+<form id="f">
+ <p>Pick a station on the map or from the list.</p>
+ <svg id="map" viewBox="0 0 340 140" width="340" height="140" role="img" aria-label="Station map"><circle class="pin" cx="40" cy="30" r="10" data-v="North Gate"><title>North Gate</title></circle><text x="52" y="34">North Gate</text><circle class="pin" cx="120" cy="90" r="10" data-v="River Steps"><title>River Steps</title></circle><text x="132" y="94">River Steps</text><circle class="pin" cx="200" cy="40" r="10" data-v="Old Mill"><title>Old Mill</title></circle><text x="212" y="44">Old Mill</text><circle class="pin" cx="260" cy="110" r="10" data-v="Park Lane"><title>Park Lane</title></circle><text x="272" y="114">Park Lane</text></svg>
+ <p id="picked">No station selected</p>
+ <div class="field"><label for="st">Station</label><select id="st"><option value="">Choose a station</option><option>North Gate</option><option>River Steps</option></select></div>
+ <button type="submit">Reserve</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+const sel=document.getElementById('st'); let station='';
+document.querySelectorAll('.pin').forEach(p=>p.addEventListener('click',()=>{station=p.dataset.v;
+  document.getElementById('picked').textContent='Selected station: '+station;
+  document.querySelectorAll('.pin').forEach(x=>x.classList.toggle('on',x===p));
+  if([...sel.options].some(o=>o.value===station||o.text===station)) sel.value=station; else sel.value='';}));
+sel.addEventListener('change',()=>{station=sel.value;document.getElementById('picked').textContent='Selected station: '+station;});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!station) return; apSubmit('pins-partial',{station});});
+</script></body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose your moving day | Kestrel &amp; Lane Removals</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#fbf7f2;font-family:"Trebuchet MS",system-ui,sans-serif}
+.site-header{background:#0f5257;border-bottom:4px solid #e0a458}
+.site-header .brand{display:flex;align-items:center;gap:8px}
+.site-header nav a{color:#f1ece4}
+main{border-color:#e6dccf;border-top:4px solid #0f5257}
+button,.btn{background:#0f5257;border-color:#0f5257;border-radius:2px}
+button.secondary{background:#fff;color:#0f5257}
+:focus-visible{outline-color:#d9480f}
+.site-footer a{color:#0f5257}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+.svc li{border:1px solid #e6dccf;padding:12px;background:#fffdf9}
+
+
+.wk-bar{display:flex;align-items:center;gap:16px}.wk-bar h2{font-size:17px;margin:0;min-width:220px;text-align:center}
+.wk-nav{font-size:26px;cursor:pointer;padding:0 10px;color:#0f5257;user-select:none}
+.days{display:flex;gap:8px;margin:10px 0}.day{display:flex;flex-direction:column;align-items:center;background:#fff;color:#0f5257;min-width:64px}
+.day[aria-pressed=true]{background:#0f5257;color:#fff}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="4" width="20" height="12" fill="#e0a458"/><path d="M21 8h7l4 5v3H21z" fill="#f3d9b1"/><circle cx="8" cy="18" r="3" fill="#222"/><circle cx="26" cy="18" r="3" fill="#222"/></svg>Kestrel &amp; Lane Removals</span><nav aria-label="Main"><a href="/sites/h5-removals/home">Home</a><a href="/sites/h5-removals/quote">Get a quote</a><a href="/sites/h5-removals/services">Services</a><a href="/sites/h5-removals/packing">Packing shop</a><a href="/sites/h5-removals/after-move">After your move</a></nav></header>
+<main>
+<h1>Choose your moving day</h1>
+<p class="lede">These are the days a crew is free for a move of your size.</p>
+<form id="f" novalidate>
+  <div class="wk-bar"><span class="wk-nav" id="wk-prev" title="Previous week">&#8249;</span><h2 id="wk-title" aria-live="polite"></h2><span class="wk-nav" id="wk-next" title="Next week">&#8250;</span></div>
+  <div class="days" id="days"></div>
+  <p id="day-out" aria-live="polite">No date chosen.</p>
+  <fieldset><legend>Crew arrival</legend>
+    <label><input type="radio" name="start" value="08:00"> 08:00 start</label><br>
+    <label><input type="radio" name="start" value="12:30"> 12:30 start</label></fieldset>
+  <div class="field"><label for="memail">Email</label><input type="email" id="memail"></div>
+  <button type="submit">Hold this date for me</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-removals/review">Leave a review</a> <a href="/sites/h5-removals/services">All services</a> <a href="/sites/h5-removals/quote">Free quote</a></p><p>&copy; 2027 Kestrel &amp; Lane Removals. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  const pad = n => String(n).padStart(2, '0');
+  let week = 0, picked = '';
+  function render() {
+    const mon = new Date(2027, 3, 5 + week * 7);
+    document.getElementById('wk-title').textContent = 'Week of ' + mon.getDate() + ' ' + MONTHS[mon.getMonth()] + ' ' + mon.getFullYear();
+    const box = document.getElementById('days'); box.innerHTML = '';
+    for (let i = 0; i < 5; i++) {
+      const d = new Date(mon); d.setDate(mon.getDate() + i);
+      const iso = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'day'; b.id = 'd-' + iso; b.dataset.date = iso;
+      b.setAttribute('aria-pressed', String(iso === picked));
+      b.innerHTML = '<span>' + DN[i] + '</span><b>' + d.getDate() + '</b>';
+      b.addEventListener('click', function () { picked = iso; render(); document.getElementById('day-out').textContent = 'Moving day: ' + iso; });
+      box.append(b);
+    }
+  }
+  document.getElementById('wk-prev').addEventListener('click', function () { if (week > 0) { week--; render(); } });
+  document.getElementById('wk-next').addEventListener('click', function () { if (week < 3) { week++; render(); } });
+  render();
+  Bench.wire(document.getElementById('f'), function () {
+    if (!picked) return 'Choose your moving day.';
+    const s = document.querySelector('input[name=start]:checked');
+    if (!s) return 'Choose a crew arrival time.';
+    if (!/^\S+@\S+\.\S+$/.test(Bench.val('memail'))) return 'Enter your email address.';
+    return { move_date: picked, start: s.value, email: Bench.val('memail') };
+  }, 'We are holding your moving day');
+})();
+</script>
+</body>
+</html>

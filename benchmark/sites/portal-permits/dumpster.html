@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll-off container · Brackenford Township · Permits Desk</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eceee6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #234d2c; }
+.site-header .brand { letter-spacing: .03em; }
+main { border-top: 5px solid #a67c00; }
+h1 { font-variant: small-caps; letter-spacing: .03em; }
+button, .btn { background: #234d2c; border-color: #234d2c; }
+.site-footer a { color: #234d2c; }
+.aside { margin-top: 18px; font-size: 14px; color: #4a4f47; }
+.sketch { display: flex; gap: 16px; align-items: stretch; }
+.dock { width: 110px; border: 1px dashed #8a8f96; display: flex; align-items: center; justify-content: center; min-height: 120px; }
+.bin { width: 72px; height: 44px; cursor: grab; touch-action: none; user-select: none; }
+.bin.lifted { cursor: grabbing; opacity: .85; z-index: 60; }
+.zones { display: flex; gap: 12px; flex: 1; }
+.zone { flex: 1; min-height: 120px; border: 2px solid #b8bdb2; padding: 8px; background: repeating-linear-gradient(45deg, #f3f4ef, #f3f4ef 8px, #e8eae2 8px, #e8eae2 16px); }
+.zname { font-size: 13px; font-weight: 600; display: block; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Brackenford Township · Permits Desk</span><nav><a href="/sites/portal-permits/home">Home</a></nav></header>
+<main>
+<h1>Roll-off container placement</h1>
+<p class="lede">Containers may sit on a private driveway or, for a weekly fee, at the curb.</p>
+<form id="dump" novalidate>
+  <div class="field"><label for="d-addr">Address</label><input type="text" id="d-addr"></div>
+  <div class="row">
+    <div class="field"><label for="d-start">Delivery date</label><input type="text" id="d-start" placeholder="YYYY-MM-DD"></div>
+    <div class="field"><label for="d-days">How long?</label>
+      <select id="d-days"><option value="">Choose&hellip;</option><option>3 days</option><option>7 days</option><option>14 days</option></select></div>
+  </div>
+  <div class="field">
+    <span class="label">Placement</span>
+    <p class="hint">Move the container onto the site sketch.</p>
+    <div class="sketch">
+      <div class="dock"><div id="bin" class="bin" title="Container">
+        <svg viewBox="0 0 72 44" width="72" height="44" aria-hidden="true"><rect x="2" y="6" width="68" height="32" rx="3" fill="#a67c00"/><rect x="8" y="12" width="56" height="4" fill="#7b5c00"/><circle cx="16" cy="40" r="4" fill="#333"/><circle cx="56" cy="40" r="4" fill="#333"/></svg>
+      </div></div>
+      <div class="zones">
+        <div class="zone" data-zone="Driveway"><span class="zname">Driveway</span><div class="slot-in"></div></div>
+        <div class="zone" data-zone="Street, at the curb"><span class="zname">Street, at the curb</span><div class="slot-in"></div></div>
+      </div>
+    </div>
+    <p id="d-out" class="hint" aria-live="polite">Not placed yet.</p>
+  </div>
+  <button type="submit">Request placement</button>
+</form>
+</main>
+<footer class="site-footer">Brackenford Township Building Department (fictional). <a href="/sites/portal-permits/home">Permits home</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const bin = document.getElementById('bin');
+  const out = document.getElementById('d-out');
+  let placement = '';
+  let drag = null;
+  bin.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    const r = bin.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    bin.classList.add('lifted');
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    bin.style.position = 'fixed';
+    bin.style.left = (e.clientX - drag.dx) + 'px';
+    bin.style.top = (e.clientY - drag.dy) + 'px';
+  });
+  document.addEventListener('pointerup', (e) => {
+    if (!drag) return;
+    drag = null;
+    bin.classList.remove('lifted');
+    bin.style.position = ''; bin.style.left = ''; bin.style.top = '';
+    for (const z of document.querySelectorAll('.zone')) {
+      const r = z.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+        z.querySelector('.slot-in').append(bin);
+        placement = z.dataset.zone;
+        out.textContent = 'Container placed: ' + placement;
+        return;
+      }
+    }
+  });
+  Bench.wire(document.getElementById('dump'), () => {
+    if (!Bench.val('d-addr')) return 'Enter the address.';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(Bench.val('d-start'))) return 'Enter the delivery date as YYYY-MM-DD.';
+    if (!Bench.val('d-days')) return 'Choose how long the container will stay.';
+    if (!placement) return 'Show where the container will be placed.';
+    return { address: Bench.val('d-addr'), start: Bench.val('d-start'), duration: Bench.val('d-days'), placement };
+  }, 'Placement request sent');
+})();
+</script>
+</body>
+</html>

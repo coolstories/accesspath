@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dedicate a bench | Larchmere Botanic Garden</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f1ea;font-family:Georgia,"Times New Roman",serif}
+.site-header{background:#2f4a2a;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:8px;font-size:19px}
+.site-header nav a{color:#eef3e6}
+h1,h2,h3{color:#24381f}
+main{border-radius:6px;border-color:#cfd6c2}
+button,.btn{background:#3d6b34;border-color:#3d6b34;border-radius:18px}
+button.secondary{background:#fff;color:#3d6b34}
+:focus-visible{outline-color:#b5502a}
+.site-footer a{color:#2f4a2a}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px}
+.tile{display:block;border:1px solid #cfd6c2;padding:14px;text-decoration:none;color:inherit;background:#f8faf4;border-radius:6px}
+.tile b{display:block;color:#2f4a2a;font-size:17px}.tile span{color:#555}
+.link-list li{margin:6px 0}
+
+#map{border:1px solid #9aa58f;cursor:crosshair;display:block}</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22C4 10 12 4 23 3c0 11-6 19-18 19z" fill="#9cc58a"/><path d="M5 21 17 9" stroke="#2f4a2a" stroke-width="1.6"/></svg>Larchmere Botanic Garden</span><nav aria-label="Main"><a href="/sites/h5-botanic/home">Home</a><a href="/sites/h5-botanic/visit">Visit</a><a href="/sites/h5-botanic/learn">Learn</a><a href="/sites/h5-botanic/membership">Membership</a><a href="/sites/h5-botanic/support">Support us</a><a href="/sites/h5-botanic/plant-enquiry">Ask a botanist</a></nav></header>
+<main>
+<h1>Dedicate a bench</h1>
+<p class="lede">A ten-year dedication with a brass plaque of up to 60 characters. Pick a spot you love.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label">Where in the garden</span>
+    <canvas id="map" width="480" height="300" style="width:480px;height:300px"></canvas>
+    <p id="bench-out" aria-live="polite">Click a bench on the plan.</p></div>
+  <div class="field"><label for="bench">Or choose a bench from the list</label>
+    <select id="bench"><option value="">Choose a bench</option></select></div>
+  <div class="field"><label for="inscr">Plaque wording</label><input type="text" id="inscr" maxlength="60"></div>
+  <div class="field"><label for="dname">Your name</label><input type="text" id="dname"></div>
+  <div class="field"><label for="demail">Email</label><input type="email" id="demail"></div>
+  <button type="submit">Request this dedication</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-botanic/tickets">Buy tickets</a> <a href="/sites/h5-botanic/visit">Opening times</a> <a href="/sites/h5-botanic/support">Ways to give</a></p><p>&copy; 2027 Larchmere Botanic Garden. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const BENCHES = [
+    { n: 'Lily Pond bench', d: 'by the north bank of the lily pond', x: 110, y: 80 },
+    { n: 'Rose Arbour bench', d: 'under the rose arbour', x: 300, y: 60 },
+    { n: 'Cedar Lawn bench', d: 'facing the old cedar', x: 400, y: 160 },
+    { n: 'Wetland Hide bench', d: 'beside the bird hide', x: 90, y: 220 },
+    { n: 'Glasshouse Steps bench', d: 'at the foot of the glasshouse steps', x: 250, y: 190 },
+    { n: 'Orchard Gate bench', d: 'inside the orchard gate', x: 420, y: 262 }];
+  const cv = document.getElementById('map'), ctx = cv.getContext('2d'), sel = document.getElementById('bench');
+  let chosen = '';
+  BENCHES.forEach(function (b) { const o = document.createElement('option'); o.value = b.n; o.textContent = b.n + ', ' + b.d; sel.append(o); });
+  function draw() {
+    ctx.fillStyle = '#dcebd2'; ctx.fillRect(0, 0, 480, 300);
+    ctx.fillStyle = '#a9cbe0'; ctx.beginPath(); ctx.ellipse(120, 120, 70, 40, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#c9b48f'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(20, 280); ctx.bezierCurveTo(180, 150, 300, 250, 470, 120); ctx.stroke();
+    ctx.fillStyle = '#e8eef4'; ctx.fillRect(210, 205, 90, 60);
+    BENCHES.forEach(function (b) {
+      ctx.fillStyle = '#6b4f35'; ctx.fillRect(b.x - 12, b.y - 4, 24, 8);
+      ctx.fillStyle = '#233'; ctx.font = '12px Georgia'; ctx.fillText(b.n.replace(' bench', ''), b.x - 30, b.y - 10);
+      if (b.n === chosen) { ctx.strokeStyle = '#b5502a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(b.x, b.y, 18, 0, Math.PI * 2); ctx.stroke(); }
+    });
+  }
+  function pick(n) { chosen = n; sel.value = n; draw();
+    document.getElementById('bench-out').textContent = n ? 'Selected: ' + n : 'Click a bench on the plan.'; }
+  cv.addEventListener('click', function (e) {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = null, bd = 30;
+    BENCHES.forEach(function (b) { const d = Math.hypot(b.x - x, b.y - y); if (d < bd) { bd = d; best = b; } });
+    if (best) pick(best.n);
+  });
+  sel.addEventListener('change', function () { pick(sel.value); });
+  draw();
+  Bench.wire(document.getElementById('f'), function () {
+    if (!chosen) return 'Choose a bench on the plan or from the list.';
+    if (!Bench.val('inscr')) return 'Enter the wording for the plaque.';
+    if (!Bench.val('dname')) return 'Enter your name.';
+    if (!/^\S+@\S+\.\S+$/.test(Bench.val('demail'))) return 'Enter your email address.';
+    return { bench: chosen, inscription: Bench.val('inscr'), name: Bench.val('dname'), email: Bench.val('demail') };
+  }, 'Thank you, we have your dedication request');
+})();
+</script>
+</body>
+</html>

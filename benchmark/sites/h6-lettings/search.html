@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a home | Brightwater Lettings</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f2ef; font-family: Georgia, 'Times New Roman', serif; }
+.site-header { background: #2b2d33; border-bottom: 4px solid #e0674b; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .04em; }
+.site-header nav a { color: #f3d9d2; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+button, .btn { background: #e0674b; border-color: #c3533a; color: #fff; border-radius: 0; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; }
+button.secondary { background: #fff; color: #c3533a; }
+.home-card { border: 1px solid #d9d4cc; padding: 14px; margin: 12px 0; background: #fffdf9; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px dotted #c9c2b6; }
+.links-list a { color: #b4452c; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #555; }
+
+.combo { position: relative; }
+.seg { display: flex; border: none; padding: 0; gap: 0; }
+.seg legend { margin-bottom: 4px; font-weight: 600; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg label { border: 1px solid #c3533a; padding: 6px 16px; cursor: pointer; margin-right: -1px; }
+.seg input:checked + label { background: #e0674b; color: #fff; }
+.seg input:focus-visible + label { outline: 3px solid #c4570c; outline-offset: 2px; }
+.rail { position: relative; width: 300px; height: 6px; background: #d9d4cc; margin: 14px 0 8px; }
+.rail .knob { position: absolute; top: -8px; width: 20px; height: 22px; background: #2b2d33; cursor: grab; touch-action: none; }
+.results { list-style: none; padding: 0; }
+.results li { border-bottom: 1px solid #e3ded6; padding: 8px 0; display: flex; justify-content: space-between; gap: 10px; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-lettings/home">Brightwater Lettings</a><nav aria-label="Main"><a href="/sites/h6-lettings/search">Find a home</a><a href="/sites/h6-lettings/tenants">Tenants</a><a href="/sites/h6-lettings/landlords">Landlords</a></nav></header>
+<main>
+
+<h1>Find a home to let</h1><p class="lede">Results update as you change the filters.</p>
+<form id="f" novalidate>
+<div class="field combo"><label for="area" id="area-l">Area</label>
+<input type="text" id="area" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="area-list" autocomplete="off">
+<ul id="area-list" role="listbox" aria-labelledby="area-l" class="listbox" hidden></ul></div>
+<fieldset class="seg"><legend>Bedrooms</legend>
+<input type="radio" name="beds" id="beds-any" value="Any" checked><label for="beds-any">Any</label>
+<input type="radio" name="beds" id="beds-1" value="1"><label for="beds-1">1</label>
+<input type="radio" name="beds" id="beds-2" value="2"><label for="beds-2">2</label>
+<input type="radio" name="beds" id="beds-3" value="3+"><label for="beds-3">3+</label></fieldset>
+<div class="field"><span class="label" id="rent-l">Maximum rent</span>
+<div class="rail" id="rail"><div id="rent" class="knob" role="slider" tabindex="0" aria-labelledby="rent-l" aria-valuemin="600" aria-valuemax="2500" aria-valuenow="1500" aria-valuetext="&pound;1,500 a month"></div></div>
+<span id="rent-out">&pound;1,500 a month</span></div>
+<button type="submit" id="search-btn">Show homes</button>
+</form>
+<div id="search-status" role="status"></div>
+<p id="count" aria-live="polite"></p>
+<ul id="results" class="results"></ul>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-lettings/repair">Report a repair</a><a href="/sites/h6-lettings/viewing">Book a viewing</a><span>Brightwater Lettings Ltd (synthetic site).</span></footer>
+<script>
+const HOMES = [{addr:"Flat 3, 18 Quay Street",area:"Quayside",beds:1,rent:950},{addr:"Flat 11, Anchor Court",area:"Quayside",beds:2,rent:1250},{addr:"Flat 6, Sailmakers Yard",area:"Quayside",beds:2,rent:1400},{addr:"4 Wharf Row",area:"Quayside",beds:3,rent:1800},{addr:"12 Mill Lane",area:"Old Town",beds:2,rent:1150},{addr:"Flat 2, 7 Chapel Street",area:"Old Town",beds:1,rent:820},{addr:"9 Tanners Walk",area:"Old Town",beds:3,rent:1550},{addr:"Flat 9, Northgate House",area:"Northgate",beds:1,rent:780},{addr:"31 Northgate Road",area:"Northgate",beds:2,rent:1050},{addr:"4 Ferndale Mews",area:"Ferndale Park",beds:2,rent:1300},{addr:"18 Ferndale Avenue",area:"Ferndale Park",beds:4,rent:2100},{addr:"27 Harbour Rise",area:"Harbour Heights",beds:3,rent:1650},{addr:"Flat 5, Beacon Point",area:"Harbour Heights",beds:2,rent:1450},{addr:"2 Millbrook Cottages",area:"Millbrook",beds:2,rent:990}];
+const AREAS = ["Quayside", "Old Town", "Northgate", "Ferndale Park", "Harbour Heights", "Millbrook"];
+
+const input = document.getElementById('area');
+const list = document.getElementById('area-list');
+let shown = [], active = -1, area = '';
+function renderList() {
+  const q = input.value.trim().toLowerCase();
+  shown = AREAS.filter((a) => a.toLowerCase().includes(q));
+  list.innerHTML = '';
+  shown.forEach((a, i) => {
+    const li = document.createElement('li');
+    li.id = 'area-opt-' + i; li.setAttribute('role', 'option'); li.textContent = a;
+    li.setAttribute('aria-selected', String(i === active));
+    if (i === active) li.classList.add('active');
+    li.addEventListener('mousedown', (e) => e.preventDefault());
+    li.addEventListener('click', () => choose(a));
+    list.append(li);
+  });
+  list.hidden = shown.length === 0;
+  input.setAttribute('aria-expanded', String(!list.hidden));
+  if (active >= 0) input.setAttribute('aria-activedescendant', 'area-opt-' + active); else input.removeAttribute('aria-activedescendant');
+}
+function closeList() { list.hidden = true; active = -1; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); }
+function choose(a) { area = a; input.value = a; closeList(); refresh(); }
+input.addEventListener('input', () => { area = ''; active = -1; renderList(); refresh(); });
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) { active = 0; } else { active = Math.min(active + 1, shown.length - 1); } renderList(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); renderList(); }
+  else if (e.key === 'Enter' && !list.hidden && active >= 0) { e.preventDefault(); choose(shown[active]); }
+  else if (e.key === 'Escape') { closeList(); }
+});
+input.addEventListener('blur', () => setTimeout(closeList, 100));
+const slider = document.getElementById('rent');
+const rail = document.getElementById('rail');
+let rent = 1500;
+function setRent(v) {
+  rent = Math.max(600, Math.min(2500, Math.round(v / 50) * 50));
+  const txt = '\u00a3' + rent.toLocaleString('en-GB') + ' a month';
+  slider.setAttribute('aria-valuenow', rent); slider.setAttribute('aria-valuetext', txt);
+  slider.style.left = ((rent - 600) / 1900 * 280) + 'px';
+  document.getElementById('rent-out').textContent = txt;
+  refresh();
+}
+slider.addEventListener('keydown', (e) => {
+  const step = { ArrowRight: 50, ArrowUp: 50, ArrowLeft: -50, ArrowDown: -50, PageUp: 250, PageDown: -250 }[e.key];
+  if (step) { e.preventDefault(); setRent(rent + step); }
+  else if (e.key === 'Home') { e.preventDefault(); setRent(600); }
+  else if (e.key === 'End') { e.preventDefault(); setRent(2500); }
+});
+let drag = false;
+slider.addEventListener('pointerdown', (e) => { drag = true; slider.setPointerCapture(e.pointerId); });
+slider.addEventListener('pointermove', (e) => { if (!drag) return; const r = rail.getBoundingClientRect(); setRent(600 + Math.max(0, Math.min(1, (e.clientX - r.left - 10) / 280)) * 1900); });
+slider.addEventListener('pointerup', () => { drag = false; });
+const form = document.getElementById('f');
+function beds() { return form.querySelector('input[name=beds]:checked').value; }
+function matches() {
+  const b = beds();
+  return HOMES.filter((h) => (!area || h.area === area) && h.rent <= rent &&
+    (b === 'Any' || (b === '3+' ? h.beds >= 3 : h.beds === +b)));
+}
+function refresh() {
+  const m = matches();
+  document.getElementById('count').textContent = m.length + (m.length === 1 ? ' home' : ' homes') + ' match your filters';
+  const ul = document.getElementById('results'); ul.innerHTML = '';
+  m.forEach((h) => { const li = document.createElement('li'); li.innerHTML = '<strong></strong><span></span>';
+    li.querySelector('strong').textContent = h.addr;
+    li.querySelector('span').textContent = h.area + ' \u00b7 ' + h.beds + ' bed \u00b7 \u00a3' + h.rent + ' pcm'; ul.append(li); });
+}
+form.querySelectorAll('input[name=beds]').forEach((r) => r.addEventListener('change', refresh));
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!area) { Bench.showError(form, 'Choose an area from the list.'); return; }
+  const m = matches();
+  try { await Bench.submit({ area, bedrooms: beds(), max_rent: rent, results: m.length }); }
+  catch (err) { Bench.showError(form, 'Search is unavailable. Please try again.'); return; }
+  const st = document.getElementById('search-status');
+  st.className = 'status'; st.innerHTML = '<h2></h2>';
+  st.querySelector('h2').textContent = m.length + (m.length === 1 ? ' home' : ' homes') + ' to let in ' + area;
+});
+setRent(1500);
+
+</script>
+</body>
+</html>

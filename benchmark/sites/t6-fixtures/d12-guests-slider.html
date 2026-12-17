@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Check wedding date availability</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.track{position:relative;width:300px;height:28px;background:#dde;border-radius:14px;margin:8px 0 16px}
+.thumb{position:absolute;top:2px;width:24px;height:24px;border-radius:12px;background:#036;cursor:grab;touch-action:none}</style></head>
+<body><main id="main"><h1>Check wedding date availability</h1>
+<form id="f">
+ 
+ <p id="guests-line"><b id="guests-l">Guests</b>: <span id="guests-out">2</span></p>
+ <div class="track" id="guests-track"><div class="thumb" id="guests" role="slider" tabindex="0" aria-labelledby="guests-l"
+   aria-valuemin="1" aria-valuemax="10" aria-valuenow="2"></div></div>
+ <button type="submit">Hold this date</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const MIN = 1, MAX = 10, KEYS_COUNT = false;
+const th = document.getElementById('guests'), tr = document.getElementById('guests-track'), out = document.getElementById('guests-out');
+let shown = 2, counted = null, dragging = false;
+function show(v) { shown = v; th.setAttribute('aria-valuenow', String(v)); out.textContent = String(v); th.style.left = ((v - MIN) / (MAX - MIN) * (tr.clientWidth - th.offsetWidth)) + 'px'; }
+function fromX(x) { const r = tr.getBoundingClientRect(); const f = (x - r.left - th.offsetWidth / 2) / (r.width - th.offsetWidth); return Math.round(MIN + Math.max(0, Math.min(1, f)) * (MAX - MIN)); }
+th.addEventListener('pointerdown', e => { dragging = true; th.setPointerCapture(e.pointerId); e.preventDefault(); });
+th.addEventListener('pointermove', e => { if (dragging) show(fromX(e.clientX)); });
+th.addEventListener('pointerup', () => { if (dragging) { dragging = false; counted = shown; } });
+th.addEventListener('keydown', e => {
+  const d = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if (!d) return;
+  e.preventDefault(); show(Math.max(MIN, Math.min(MAX, shown + d))); if (KEYS_COUNT) counted = shown;
+});
+show(shown);
+Bench.wire(document.getElementById('f'), () => {
+  
+  if (counted === null) return 'Move the guests slider to confirm how many guests.';
+  return Object.assign({guests: String(counted)}, {});
+}, 'Date held');
+</script></body></html>

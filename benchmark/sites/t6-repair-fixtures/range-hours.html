@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hire a meeting room</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#hours{display:grid;grid-template-columns:repeat(8,44px);gap:1px;user-select:none}#hours .h{height:34px;background:#eef;border:1px solid #99a}#hours .h.on{background:#7ad}.tick{display:grid;grid-template-columns:repeat(8,44px);gap:1px;font-size:11px}</style></head>
+<body><main id="main"><h1>Hire a meeting room</h1>
+<form id="f">
+ <div class="tick" aria-hidden="true"><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></div>
+ <div id="hours"></div>
+ <p id="sel">Drag across the hours you need.</p>
+ <button type="submit">Request room</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const hs=document.getElementById('hours'); for(let h=9;h<17;h++){ const d=document.createElement('div'); d.className='h'; d.dataset.h=String(h).padStart(2,'0')+':00'; hs.appendChild(d); }
+const cells=[...hs.children]; let anchor=-1,cur=-1,range=null;
+function paint(x,y){ const lo=Math.min(x,y),hi=Math.max(x,y); cells.forEach((c,i)=>c.classList.toggle('on',i>=lo&&i<=hi)); }
+hs.addEventListener('mousedown',e=>{ const c=e.target.closest('.h'); if(!c) return; e.preventDefault(); anchor=cur=cells.indexOf(c); paint(anchor,cur); });
+hs.addEventListener('mousemove',e=>{ if(anchor<0||!(e.buttons&1)) return; const c=e.target.closest('.h'); if(!c) return; cur=cells.indexOf(c); paint(anchor,cur); });
+document.addEventListener('mouseup',()=>{ if(anchor<0) return; const lo=Math.min(anchor,cur),hi=Math.max(anchor,cur);
+  range={from:cells[lo].dataset.h, to:String(10+hi).padStart(2,'0')+':00'}; document.getElementById('sel').textContent='Selected: '+range.from+' to '+range.to; anchor=-1; });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!range) return; apSubmit('range-hours',range);});
+</script></body></html>

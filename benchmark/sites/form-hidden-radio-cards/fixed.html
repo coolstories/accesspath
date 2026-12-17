@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Join (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Peakline Fitness</span>
+  <nav aria-label="Main"><a href="#classes">Classes</a><a href="#membership">Membership</a><a href="#locations">Locations</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <style>.card:has(input:focus-visible){outline:3px solid #1f4fb5;outline-offset:2px}</style><h1>Join Peakline</h1>
+  <form id="join" novalidate>
+    <fieldset><legend>Membership plan</legend><div class="card-group"><label class="card"><input type="radio" name="plan" value="Basic" class="sr-only"> <strong>Basic</strong><br><span class="hint">Gym floor access</span></label><label class="card"><input type="radio" name="plan" value="Plus" class="sr-only"> <strong>Plus</strong><br><span class="hint">Gym and classes</span></label><label class="card"><input type="radio" name="plan" value="Premium" class="sr-only"> <strong>Premium</strong><br><span class="hint">All clubs and classes</span></label></div></fieldset>
+    <div class="field"><label for="jname">Full name</label><input id="jname" type="text" autocomplete="off"></div>
+    <button type="submit">Start membership</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  Bench.wire(document.getElementById('join'), () => {
+    const p = document.querySelector('input[name=plan]:checked');
+    const f = { plan: p ? p.value : '', name: Bench.val('jname') };
+    if (!f.plan || !f.name) return 'Choose a plan and enter your name.';
+    return f;
+  }, 'Membership started');
+</script>
+</body>
+</html>

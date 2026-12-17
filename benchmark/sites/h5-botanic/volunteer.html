@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer with us | Larchmere Botanic Garden</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f1ea;font-family:Georgia,"Times New Roman",serif}
+.site-header{background:#2f4a2a;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:8px;font-size:19px}
+.site-header nav a{color:#eef3e6}
+h1,h2,h3{color:#24381f}
+main{border-radius:6px;border-color:#cfd6c2}
+button,.btn{background:#3d6b34;border-color:#3d6b34;border-radius:18px}
+button.secondary{background:#fff;color:#3d6b34}
+:focus-visible{outline-color:#b5502a}
+.site-footer a{color:#2f4a2a}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px}
+.tile{display:block;border:1px solid #cfd6c2;padding:14px;text-decoration:none;color:inherit;background:#f8faf4;border-radius:6px}
+.tile b{display:block;color:#2f4a2a;font-size:17px}.tile span{color:#555}
+.link-list li{margin:6px 0}
+
+
+.acc{border:1px solid #cfd6c2;border-radius:6px;margin-bottom:14px}
+.acc-head{display:flex;justify-content:space-between;padding:10px 14px;background:#eef5e8;cursor:pointer;font-weight:600;border-top:1px solid #cfd6c2}
+.acc-head:first-child{border-top:none}.acc-head.open .chev{transform:rotate(180deg)}
+.acc-panel{padding:10px 14px}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22C4 10 12 4 23 3c0 11-6 19-18 19z" fill="#9cc58a"/><path d="M5 21 17 9" stroke="#2f4a2a" stroke-width="1.6"/></svg>Larchmere Botanic Garden</span><nav aria-label="Main"><a href="/sites/h5-botanic/home">Home</a><a href="/sites/h5-botanic/visit">Visit</a><a href="/sites/h5-botanic/learn">Learn</a><a href="/sites/h5-botanic/membership">Membership</a><a href="/sites/h5-botanic/support">Support us</a><a href="/sites/h5-botanic/plant-enquiry">Ask a botanist</a></nav></header>
+<main>
+<h1>Volunteer with us</h1>
+<p class="lede">Around two hundred volunteers help us every week. Training and lunch are provided.</p>
+<form id="f" novalidate>
+  <div class="acc">
+    <div class="acc-head" data-panel="p1"><span>1. About you</span><span class="chev">&#9662;</span></div>
+    <div class="acc-panel" id="p1">
+      <div class="field"><label for="vname">Name</label><input type="text" id="vname"></div>
+      <div class="field"><label for="vemail">Email</label><input type="email" id="vemail"></div></div>
+    <div class="acc-head" data-panel="p2"><span>2. When you can help</span><span class="chev">&#9662;</span></div>
+    <div class="acc-panel" id="p2" hidden><fieldset><legend>Days</legend><label><input type="checkbox" id="day-tue" value="Tuesday"> Tuesday</label> <label><input type="checkbox" id="day-wed" value="Wednesday"> Wednesday</label> <label><input type="checkbox" id="day-thu" value="Thursday"> Thursday</label> <label><input type="checkbox" id="day-fri" value="Friday"> Friday</label> <label><input type="checkbox" id="day-sat" value="Saturday"> Saturday</label> <label><input type="checkbox" id="day-sun" value="Sunday"> Sunday</label> </fieldset></div>
+    <div class="acc-head" data-panel="p3"><span>3. Which team</span><span class="chev">&#9662;</span></div>
+    <div class="acc-panel" id="p3" hidden><fieldset><legend>Team</legend><label><input type="radio" name="team" id="team-0" value="Glasshouse team"> Glasshouse team</label><br><label><input type="radio" name="team" id="team-1" value="Arboretum team"> Arboretum team</label><br><label><input type="radio" name="team" id="team-2" value="Visitor welcome"> Visitor welcome</label><br><label><input type="radio" name="team" id="team-3" value="Seed bank"> Seed bank</label><br></fieldset></div>
+  </div>
+  <button type="submit">Send my application</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-botanic/tickets">Buy tickets</a> <a href="/sites/h5-botanic/visit">Opening times</a> <a href="/sites/h5-botanic/support">Ways to give</a></p><p>&copy; 2027 Larchmere Botanic Garden. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  document.querySelectorAll('.acc-head').forEach(function (h) {
+    h.addEventListener('click', function () { const p = document.getElementById(h.dataset.panel); p.hidden = !p.hidden; h.classList.toggle('open', !p.hidden); });
+  });
+  Bench.wire(document.getElementById('f'), function () {
+    if (!Bench.val('vname')) return 'Enter your name.';
+    if (!/^\S+@\S+\.\S+$/.test(Bench.val('vemail'))) return 'Enter your email address.';
+    const d = Array.from(document.querySelectorAll('#p2 input:checked')).map(function (x) { return x.value; });
+    if (!d.length) return 'Tell us at least one day you can help.';
+    const t = document.querySelector('input[name=team]:checked');
+    if (!t) return 'Choose a team.';
+    return { name: Bench.val('vname'), email: Bench.val('vemail'), days: d.join(', '), team: t.value };
+  }, 'Thank you for applying to volunteer');
+})();
+</script>
+</body>
+</html>

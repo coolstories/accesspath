@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsor a song | Wrenhollow Community Choir</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f6f1f8; }
+.site-header { background: #4a2559; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #ead7f2; }
+main { border-color: #dccbe4; }
+button, .btn { background: #6b3a80; border-color: #4a2559; border-radius: 4px; }
+.links-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.links-list li { border: 1px solid #dccbe4; padding: 10px 12px; background: #fcf9fd; }
+.links-list a { color: #4a2559; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #5b4c61; }
+.about { position: relative; color: #ead7f2; margin-left: auto; cursor: default; }
+.about-panel { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #b89cc5; padding: 6px 0; min-width: 180px; z-index: 40; }
+.about-panel a { display: block; padding: 6px 12px; color: #4a2559; }
+
+.songs { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.songs th, .songs td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e6dcea; }
+.kebab { padding: 2px 10px; }
+.songs .menu { right: 0; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-choir/home">Wrenhollow Community Choir</a><nav aria-label="Main"><a href="/sites/h6-choir/concerts">Concerts</a><a href="/sites/h6-choir/sing">Sing with us</a><a href="/sites/h6-choir/members">Members</a><a href="/sites/h6-choir/support">Support</a></nav></header>
+<main>
+
+<h1>Sponsor a song</h1><p class="lede">Your name goes in the programme next to the song you sponsor at Spring Songbook.</p>
+<table class="songs"><thead><tr><th scope="col">Song</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody><tr><td>Under the Alder</td><td>Available</td><td class="relative">
+<button type="button" class="kebab secondary" id="act-0" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Under the Alder">&middot;&middot;&middot;</button>
+<ul class="menu" role="menu" id="menu-0" data-song="Under the Alder" hidden><li role="menuitem" data-act="sponsor">Sponsor this song</li><li role="menuitem" data-act="listen">Hear a sample</li></ul></td></tr><tr><td>The Lantern Carol</td><td>Sponsored</td><td class="relative">
+<button type="button" class="kebab secondary" id="act-1" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for The Lantern Carol">&middot;&middot;&middot;</button>
+<ul class="menu" role="menu" id="menu-1" data-song="The Lantern Carol" hidden><li role="menuitem" data-act="sponsor">Sponsor this song</li><li role="menuitem" data-act="listen">Hear a sample</li></ul></td></tr><tr><td>Hollow Hill Lullaby</td><td>Available</td><td class="relative">
+<button type="button" class="kebab secondary" id="act-2" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Hollow Hill Lullaby">&middot;&middot;&middot;</button>
+<ul class="menu" role="menu" id="menu-2" data-song="Hollow Hill Lullaby" hidden><li role="menuitem" data-act="sponsor">Sponsor this song</li><li role="menuitem" data-act="listen">Hear a sample</li></ul></td></tr><tr><td>Riverstones</td><td>Available</td><td class="relative">
+<button type="button" class="kebab secondary" id="act-3" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for Riverstones">&middot;&middot;&middot;</button>
+<ul class="menu" role="menu" id="menu-3" data-song="Riverstones" hidden><li role="menuitem" data-act="sponsor">Sponsor this song</li><li role="menuitem" data-act="listen">Hear a sample</li></ul></td></tr><tr><td>A Song for Late Light</td><td>Available</td><td class="relative">
+<button type="button" class="kebab secondary" id="act-4" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for A Song for Late Light">&middot;&middot;&middot;</button>
+<ul class="menu" role="menu" id="menu-4" data-song="A Song for Late Light" hidden><li role="menuitem" data-act="sponsor">Sponsor this song</li><li role="menuitem" data-act="listen">Hear a sample</li></ul></td></tr></tbody></table>
+<form id="f" novalidate>
+<p>Song: <strong id="song-out">none chosen</strong></p>
+<div class="field"><label for="fr-amt">Sponsorship</label><select id="fr-amt"><option value="">Choose an amount</option><option>&pound;25</option><option>&pound;50</option><option>&pound;100</option></select></div>
+<div class="field"><label for="fr-name">Name for the programme</label><input type="text" id="fr-name"></div>
+<div class="field"><label for="fr-email">Email</label><input type="email" id="fr-email"></div>
+<button type="submit">Pledge sponsorship</button>
+</form>
+
+</main>
+<footer class="site-footer"><span>Wrenhollow Community Choir, rehearsing on Tuesdays (synthetic site).</span></footer>
+<script>
+
+let song = '';
+function closeAll() { document.querySelectorAll('.songs .menu').forEach((m) => { m.hidden = true; }); document.querySelectorAll('.kebab').forEach((b) => b.setAttribute('aria-expanded', 'false')); }
+document.querySelectorAll('.kebab').forEach((b, i) => b.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const m = document.getElementById('menu-' + i); const open = m.hidden;
+  closeAll(); m.hidden = !open; b.setAttribute('aria-expanded', String(open));
+}));
+document.querySelectorAll('.songs .menu li').forEach((li) => li.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const m = li.closest('.menu');
+  if (li.dataset.act === 'sponsor') { song = m.dataset.song; document.getElementById('song-out').textContent = song; }
+  closeAll();
+}));
+document.addEventListener('click', closeAll);
+Bench.wire(document.getElementById('f'), () => {
+  if (!song) return 'Choose a song to sponsor from the song list.';
+  if (!Bench.val('fr-amt')) return 'Choose an amount.';
+  if (!Bench.val('fr-name') || !Bench.val('fr-email').includes('@')) return 'Enter a name and email.';
+  return { song, amount: Bench.val('fr-amt'), name: Bench.val('fr-name'), email: Bench.val('fr-email') };
+}, 'Thank you for sponsoring a song');
+
+</script>
+</body>
+</html>

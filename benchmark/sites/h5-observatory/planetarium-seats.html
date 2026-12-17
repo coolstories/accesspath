@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose your seats | Halden Ridge Observatory</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #e9e8f2; }
+.site-header.obs { background: #0b1026; }
+.obs .brand { display: flex; align-items: center; gap: 8px; }
+.obs nav a { color: #c9c6ef; }
+main { border: 0; border-top: 5px solid #6d4fc2; }
+h1 { color: #241a52; }
+button, .btn { background: #4b3a9b; border-color: #4b3a9b; border-radius: 0; letter-spacing: .02em; }
+button.secondary, .btn.secondary { background: #fff; color: #4b3a9b; }
+.link-list li { margin: 0 0 8px; }
+
+.plan { background: #0b1026; border-radius: 6px; }
+.plan .seat { fill: #3a3f6b; stroke: #9d92e8; stroke-width: 1.5; cursor: pointer; }
+.plan .seat:hover { fill: #6d4fc2; }
+.plan .seat.taken { fill: #22243a; stroke: #444; cursor: not-allowed; }
+.plan .seat.mine { fill: #f5c84c; }
+.plan text { fill: #fff; font-size: 9px; pointer-events: none; }
+.plan .screen { fill: #9d92e8; font-size: 10px; }
+
+</style>
+</head>
+<body>
+<header class="site-header obs">
+  <span class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f5c84c"/><circle cx="15" cy="8" r="8" fill="#0b1026"/></svg> Halden Ridge Observatory</span>
+  <nav aria-label="Site">
+    <a href="/sites/h5-observatory/home">Home</a><a href="/sites/h5-observatory/shows">Planetarium</a><a href="/sites/h5-observatory/observing">Observing</a><a href="/sites/h5-observatory/events">Events</a><a href="/sites/h5-observatory/visit">Visit &amp; hire</a><a href="/sites/h5-observatory/schools">Schools</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Choose your seat</h1>
+<p class="lede">Every seat reclines. Row A is closest to the horizon edge of the dome.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="show">Show</label>
+    <select id="show"><option value="">Choose a show</option><option>Cosmic Dawn</option><option>Northern Lights</option><option>Life of a Star</option></select></div>
+  <fieldset><legend>Showtime, Saturday 19 September</legend>
+    <label><input type="radio" name="time" value="11:00"> 11:00</label> <label><input type="radio" name="time" value="13:30"> 13:30</label> <label><input type="radio" name="time" value="15:00"> 15:00</label> <label><input type="radio" name="time" value="19:00"> 19:00</label>
+  </fieldset>
+  <div class="field"><span class="label">Seat</span>
+    <svg id="plan" class="plan" width="380" height="230" viewBox="0 0 380 230" role="img" aria-label="Dome seating plan">
+      <path d="M20 20 Q190 -10 360 20" stroke="#6d4fc2" stroke-width="4" fill="none"/><text x="190" y="14" text-anchor="middle" class="screen">dome edge</text>
+      <circle class="seat" data-seat="A1" cx="40" cy="50" r="13"/><text x="40" y="54" text-anchor="middle">A1</text><circle class="seat" data-seat="A2" cx="82" cy="50" r="13"/><text x="82" y="54" text-anchor="middle">A2</text><circle class="seat taken" data-seat="A3" cx="124" cy="50" r="13"/><text x="124" y="54" text-anchor="middle">A3</text><circle class="seat taken" data-seat="A4" cx="166" cy="50" r="13"/><text x="166" y="54" text-anchor="middle">A4</text><circle class="seat" data-seat="A5" cx="208" cy="50" r="13"/><text x="208" y="54" text-anchor="middle">A5</text><circle class="seat" data-seat="A6" cx="250" cy="50" r="13"/><text x="250" y="54" text-anchor="middle">A6</text><circle class="seat" data-seat="A7" cx="292" cy="50" r="13"/><text x="292" y="54" text-anchor="middle">A7</text><circle class="seat" data-seat="A8" cx="334" cy="50" r="13"/><text x="334" y="54" text-anchor="middle">A8</text><circle class="seat" data-seat="B1" cx="40" cy="84" r="13"/><text x="40" y="88" text-anchor="middle">B1</text><circle class="seat" data-seat="B2" cx="82" cy="84" r="13"/><text x="82" y="88" text-anchor="middle">B2</text><circle class="seat" data-seat="B3" cx="124" cy="84" r="13"/><text x="124" y="88" text-anchor="middle">B3</text><circle class="seat" data-seat="B4" cx="166" cy="84" r="13"/><text x="166" y="88" text-anchor="middle">B4</text><circle class="seat" data-seat="B5" cx="208" cy="84" r="13"/><text x="208" y="88" text-anchor="middle">B5</text><circle class="seat taken" data-seat="B6" cx="250" cy="84" r="13"/><text x="250" y="88" text-anchor="middle">B6</text><circle class="seat" data-seat="B7" cx="292" cy="84" r="13"/><text x="292" y="88" text-anchor="middle">B7</text><circle class="seat" data-seat="B8" cx="334" cy="84" r="13"/><text x="334" y="88" text-anchor="middle">B8</text><circle class="seat taken" data-seat="C1" cx="40" cy="118" r="13"/><text x="40" y="122" text-anchor="middle">C1</text><circle class="seat taken" data-seat="C2" cx="82" cy="118" r="13"/><text x="82" y="122" text-anchor="middle">C2</text><circle class="seat" data-seat="C3" cx="124" cy="118" r="13"/><text x="124" y="122" text-anchor="middle">C3</text><circle class="seat" data-seat="C4" cx="166" cy="118" r="13"/><text x="166" y="122" text-anchor="middle">C4</text><circle class="seat" data-seat="C5" cx="208" cy="118" r="13"/><text x="208" y="122" text-anchor="middle">C5</text><circle class="seat" data-seat="C6" cx="250" cy="118" r="13"/><text x="250" y="122" text-anchor="middle">C6</text><circle class="seat" data-seat="C7" cx="292" cy="118" r="13"/><text x="292" y="122" text-anchor="middle">C7</text><circle class="seat" data-seat="C8" cx="334" cy="118" r="13"/><text x="334" y="122" text-anchor="middle">C8</text><circle class="seat" data-seat="D1" cx="40" cy="152" r="13"/><text x="40" y="156" text-anchor="middle">D1</text><circle class="seat" data-seat="D2" cx="82" cy="152" r="13"/><text x="82" y="156" text-anchor="middle">D2</text><circle class="seat" data-seat="D3" cx="124" cy="152" r="13"/><text x="124" y="156" text-anchor="middle">D3</text><circle class="seat" data-seat="D4" cx="166" cy="152" r="13"/><text x="166" y="156" text-anchor="middle">D4</text><circle class="seat taken" data-seat="D5" cx="208" cy="152" r="13"/><text x="208" y="156" text-anchor="middle">D5</text><circle class="seat" data-seat="D6" cx="250" cy="152" r="13"/><text x="250" y="156" text-anchor="middle">D6</text><circle class="seat" data-seat="D7" cx="292" cy="152" r="13"/><text x="292" y="156" text-anchor="middle">D7</text><circle class="seat" data-seat="D8" cx="334" cy="152" r="13"/><text x="334" y="156" text-anchor="middle">D8</text><circle class="seat" data-seat="E1" cx="40" cy="186" r="13"/><text x="40" y="190" text-anchor="middle">E1</text><circle class="seat" data-seat="E2" cx="82" cy="186" r="13"/><text x="82" y="190" text-anchor="middle">E2</text><circle class="seat" data-seat="E3" cx="124" cy="186" r="13"/><text x="124" y="190" text-anchor="middle">E3</text><circle class="seat" data-seat="E4" cx="166" cy="186" r="13"/><text x="166" y="190" text-anchor="middle">E4</text><circle class="seat" data-seat="E5" cx="208" cy="186" r="13"/><text x="208" y="190" text-anchor="middle">E5</text><circle class="seat" data-seat="E6" cx="250" cy="186" r="13"/><text x="250" y="190" text-anchor="middle">E6</text><circle class="seat taken" data-seat="E7" cx="292" cy="186" r="13"/><text x="292" y="190" text-anchor="middle">E7</text><circle class="seat taken" data-seat="E8" cx="334" cy="186" r="13"/><text x="334" y="190" text-anchor="middle">E8</text>
+    </svg>
+    <p id="seat-out" class="hint" aria-live="polite">No seat chosen.</p></div>
+  <div class="field"><label for="ticket">Ticket</label>
+    <select id="ticket"><option>Adult $12</option><option>Concession $9</option><option>Child $7</option></select></div>
+  <div class="field"><label for="semail">Email for your e-ticket</label><input type="email" id="semail"></div>
+  <button type="submit">Book my seat</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-observatory/sky-alerts">Sky alerts</a><a href="/sites/h5-observatory/gift-voucher">Gift vouchers</a></p>
+  <p>Halden Ridge Observatory &amp; Planetarium is fictional. Synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+let seat = '';
+document.getElementById('plan').addEventListener('click', (e) => {
+  const c = e.target.closest('circle.seat');
+  if (!c || c.classList.contains('taken')) return;
+  seat = c.dataset.seat;
+  document.querySelectorAll('circle.seat').forEach((s) => s.classList.toggle('mine', s === c));
+  document.getElementById('seat-out').textContent = 'Seat ' + seat;
+});
+Bench.wire(form, () => {
+  const show = Bench.val('show');
+  if (!show) return 'Choose a show.';
+  const t = form.querySelector('input[name=time]:checked');
+  if (!t) return 'Choose a showtime.';
+  if (!seat) return 'Choose a seat on the plan.';
+  const email = Bench.val('semail');
+  if (!email.includes('@')) return 'Enter an email for the e-ticket.';
+  return { show, time: t.value, seat, ticket: Bench.val('ticket'), email };
+}, 'Seat booked');
+
+</script>
+</body>
+</html>

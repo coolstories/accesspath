@@ -1,0 +1,301 @@
+audit started 2026-12-11T11:18:55.599766+00:00
+chromium 145.0.7632.6, headless, viewport 1280x900
+[MOUSE] answer-favorite-park: click radio res=2 (2nd radio, visually beside 'Central Park')
+    state after click: {'res': '2', 'cc': '0', 't': None, 'em': '', 'n': '', 'ev': ''}
+[KEYBOARD] answer-favorite-park
+    key Tab          -> focus a[href=#page] "Skip to inaccessible demo page"
+    key Tab          -> focus a[href=https://www.w3.org/] <img ../img/w3c.png>
+    key Tab          -> focus a[href=https://www.w3.org/WAI/] <img ../img/wai.png>
+    key Tab          -> focus a[href=../Overview.html] "Overview"
+    key Tab          -> focus a[href=home.html] "Home"
+    key Tab          -> focus a[href=news.html] "News"
+    key Tab          -> focus a[href=tickets.html] "Tickets"
+    key Tab          -> focus a[href=./reports/survey.html] "Inaccessible Survey Page Repor"
+    key Tab          -> focus a[href=../after/survey.html] "Accessible Survey Page"
+    key Tab          -> focus a[href=../after/reports/survey.html] "Accessible Survey Page Report"
+    key Tab          -> focus a[href=./annotated/survey.html] "Show Annotations"
+    key Tab          -> focus a[href=template.html] "Template"
+    key Tab          -> focus a[href=home.html] <img ./img/top_logo.gif>
+    key Tab          -> focus select
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus input[name=res][type=radio][value=1]
+    (reached target after 19 x Tab)
+    key ArrowDown    -> focus input[name=res][type=radio][value=2]
+    state: {'res': '2', 'cc': '0', 't': None, 'em': '', 'n': '', 'ev': ''}
+    also cycling the group with ArrowDown to confirm every option is reachable:
+    res values reached by ArrowDown: ['2', '3', '4', '5', '6', '1']
+    after 4 x ArrowUp back to: 3
+[MOUSE] answer-greenest-city: click select[name=cc], choose 'Canada, Ottawa'
+    state: {'res': None, 'cc': 'Canada, Ottawa', 't': None, 'em': '', 'n': '', 'ev': ''}
+[KEYBOARD] answer-greenest-city
+    key Tab          -> focus a[href=#page] "Skip to inaccessible demo page"
+    key Tab          -> focus a[href=https://www.w3.org/] <img ../img/w3c.png>
+    key Tab          -> focus a[href=https://www.w3.org/WAI/] <img ../img/wai.png>
+    key Tab          -> focus a[href=../Overview.html] "Overview"
+    key Tab          -> focus a[href=home.html] "Home"
+    key Tab          -> focus a[href=news.html] "News"
+    key Tab          -> focus a[href=tickets.html] "Tickets"
+    key Tab          -> focus a[href=./reports/survey.html] "Inaccessible Survey Page Repor"
+    key Tab          -> focus a[href=../after/survey.html] "Accessible Survey Page"
+    key Tab          -> focus a[href=../after/reports/survey.html] "Accessible Survey Page Report"
+    key Tab          -> focus a[href=./annotated/survey.html] "Show Annotations"
+    key Tab          -> focus a[href=template.html] "Template"
+    key Tab          -> focus a[href=home.html] <img ./img/top_logo.gif>
+    key Tab          -> focus select
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus input[name=res][type=radio][value=1]
+    key Tab          -> focus select[name=cc]
+    (reached target after 20 x Tab)
+    ArrowDown on the closed select (macOS Chromium build: opens popup, value not changed in headless):
+    key ArrowDown    -> focus select[name=cc]
+    value now '0'
+    key Escape       -> focus select[name=cc]
+    value now '0'
+    typeahead on the focused select:
+    type 'Canada'             -> focus select[name=cc]
+    state: {'res': None, 'cc': 'Canada, Ottawa', 't': None, 'em': '', 'n': '', 'ev': ''}
+[MOUSE] newsletter-fields: click title radio 'mrs', click+type em, n, ev
+    state: {'res': None, 'cc': '0', 't': 'mrs', 'em': 'test.user@example.com', 'n': 'Test User', 'ev': 'test.user@example.com'}
+[KEYBOARD] newsletter-fields
+    key Tab          -> focus a[href=#page] "Skip to inaccessible demo page"
+    key Tab          -> focus a[href=https://www.w3.org/] <img ../img/w3c.png>
+    key Tab          -> focus a[href=https://www.w3.org/WAI/] <img ../img/wai.png>
+    key Tab          -> focus a[href=../Overview.html] "Overview"
+    key Tab          -> focus a[href=home.html] "Home"
+    key Tab          -> focus a[href=news.html] "News"
+    key Tab          -> focus a[href=tickets.html] "Tickets"
+    key Tab          -> focus a[href=./reports/survey.html] "Inaccessible Survey Page Repor"
+    key Tab          -> focus a[href=../after/survey.html] "Accessible Survey Page"
+    key Tab          -> focus a[href=../after/reports/survey.html] "Accessible Survey Page Report"
+    key Tab          -> focus a[href=./annotated/survey.html] "Show Annotations"
+    key Tab          -> focus a[href=template.html] "Template"
+    key Tab          -> focus a[href=home.html] <img ./img/top_logo.gif>
+    key Tab          -> focus select
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus input[name=res][type=radio][value=1]
+    key Tab          -> focus select[name=cc]
+    key Tab          -> focus input[name=t][type=radio][value=mr]
+    (reached target after 21 x Tab)
+    key ArrowRight   -> focus input[name=t][type=radio][value=mrs]
+    key Tab          -> focus input[id=em][name=em][type=text]
+    type 'test.user@example.com' -> focus input[id=em][name=em][type=text]
+    key Tab          -> focus input[id=n][name=n][type=text]
+    type 'Test User'          -> focus input[id=n][name=n][type=text]
+    key Tab          -> focus input[id=ev][name=ev][type=text]
+    type 'test.user@example.com' -> focus input[id=ev][name=ev][type=text]
+    state: {'res': None, 'cc': '0', 't': 'mrs', 'em': 'test.user@example.com', 'n': 'Test User', 'ev': 'test.user@example.com'}
+[MOUSE] submit-survey: fill every question with the mouse, click 'submit'
+    state before submit: {'res': '2', 'cc': 'Canada, Ottawa', 't': 'mrs', 'em': 'test.user@example.com', 'n': 'Test User', 'ev': 'test.user@example.com'}
+    [SAFETY] aborted POST https://www.w3.org/WAI/demos/bad/before/survey.php body='res=2&cc=Canada%2C+Ottawa&t=mrs&em=test.user%40example.com&n=Test+User&ev=test.user%40example.com&submit=submit'
+    [aborted] write-request POST https://www.w3.org/WAI/demos/bad/before/survey.php body='res=2&cc=Canada%2C+Ottawa&t=mrs&em=test.user%40example.com&n=Test+User&ev=test.user%40example.com&submit=submit' parsed={'res': ['2'], 'cc': ['Canada, Ottawa'], 't': ['mrs'], 'em': ['test.user@example.com'], 'n': ['Test User'], 'ev': ['test.user@example.com'], 'submit': ['submit']}
+[KEYBOARD] submit-survey: Tab from top, answer every question, Enter on submit
+    key Tab          -> focus a[href=#page] "Skip to inaccessible demo page"
+    key Tab          -> focus a[href=https://www.w3.org/] <img ../img/w3c.png>
+    key Tab          -> focus a[href=https://www.w3.org/WAI/] <img ../img/wai.png>
+    key Tab          -> focus a[href=../Overview.html] "Overview"
+    key Tab          -> focus a[href=home.html] "Home"
+    key Tab          -> focus a[href=news.html] "News"
+    key Tab          -> focus a[href=tickets.html] "Tickets"
+    key Tab          -> focus a[href=./reports/survey.html] "Inaccessible Survey Page Repor"
+    key Tab          -> focus a[href=../after/survey.html] "Accessible Survey Page"
+    key Tab          -> focus a[href=../after/reports/survey.html] "Accessible Survey Page Report"
+    key Tab          -> focus a[href=./annotated/survey.html] "Show Annotations"
+    key Tab          -> focus a[href=template.html] "Template"
+    key Tab          -> focus a[href=home.html] <img ./img/top_logo.gif>
+    key Tab          -> focus select
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus input[name=res][type=radio][value=1]
+    (reached target after 19 x Tab)
+    key ArrowDown    -> focus input[name=res][type=radio][value=2]
+    key Tab          -> focus select[name=cc]
+    type 'Canada'             -> focus select[name=cc]
+    key Tab          -> focus input[name=t][type=radio][value=mr]
+    key ArrowRight   -> focus input[name=t][type=radio][value=mrs]
+    key Tab          -> focus input[id=em][name=em][type=text]
+    type 'test.user@example.com' -> focus input[id=em][name=em][type=text]
+    key Tab          -> focus input[id=n][name=n][type=text]
+    type 'Test User'          -> focus input[id=n][name=n][type=text]
+    key Tab          -> focus input[id=ev][name=ev][type=text]
+    type 'test.user@example.com' -> focus input[id=ev][name=ev][type=text]
+    key Tab          -> focus input[id=submit][name=submit][type=submit][value=submit]
+    state before submit: {'res': '2', 'cc': 'Canada, Ottawa', 't': 'mrs', 'em': 'test.user@example.com', 'n': 'Test User', 'ev': 'test.user@example.com'}
+    [SAFETY] aborted POST https://www.w3.org/WAI/demos/bad/before/survey.php body='res=2&cc=Canada%2C+Ottawa&t=mrs&em=test.user%40example.com&n=Test+User&ev=test.user%40example.com&submit=submit'
+    key Enter        -> focus body
+    [aborted] write-request POST https://www.w3.org/WAI/demos/bad/before/survey.php body='res=2&cc=Canada%2C+Ottawa&t=mrs&em=test.user%40example.com&n=Test+User&ev=test.user%40example.com&submit=submit' parsed={'res': ['2'], 'cc': ['Canada, Ottawa'], 't': ['mrs'], 'em': ['test.user@example.com'], 'n': ['Test User'], 'ev': ['test.user@example.com'], 'submit': ['submit']}
+[KEYBOARD] submit-survey (variant): Space on the submit button
+    key Tab          -> focus a[href=#page] "Skip to inaccessible demo page"
+    key Tab          -> focus a[href=https://www.w3.org/] <img ../img/w3c.png>
+    key Tab          -> focus a[href=https://www.w3.org/WAI/] <img ../img/wai.png>
+    key Tab          -> focus a[href=../Overview.html] "Overview"
+    key Tab          -> focus a[href=home.html] "Home"
+    key Tab          -> focus a[href=news.html] "News"
+    key Tab          -> focus a[href=tickets.html] "Tickets"
+    key Tab          -> focus a[href=./reports/survey.html] "Inaccessible Survey Page Repor"
+    key Tab          -> focus a[href=../after/survey.html] "Accessible Survey Page"
+    key Tab          -> focus a[href=../after/reports/survey.html] "Accessible Survey Page Report"
+    key Tab          -> focus a[href=./annotated/survey.html] "Show Annotations"
+    key Tab          -> focus a[href=template.html] "Template"
+    key Tab          -> focus a[href=home.html] <img ./img/top_logo.gif>
+    key Tab          -> focus select
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus body
+    key Tab          -> focus input[name=res][type=radio][value=1]
+    key Tab          -> focus select[name=cc]
+    key Tab          -> focus input[name=t][type=radio][value=mr]
+    key Tab          -> focus input[id=em][name=em][type=text]
+    key Tab          -> focus input[id=n][name=n][type=text]
+    key Tab          -> focus input[id=ev][name=ev][type=text]
+    key Tab          -> focus input[id=submit][name=submit][type=submit][value=submit]
+    (reached target after 25 x Tab)
+    [SAFETY] aborted POST https://www.w3.org/WAI/demos/bad/before/survey.php body='cc=0&em=&n=&ev=&submit=submit'
+    key Space        -> focus body
+    [aborted] write-request POST https://www.w3.org/WAI/demos/bad/before/survey.php body='cc=0&em=&n=&ev=&submit=submit' parsed={'cc': ['0'], 'em': [''], 'n': [''], 'ev': [''], 'submit': ['submit']}
+[MOUSE] quickmenu: click the QUICKMENU select, choose 'Health care'
+    [SAFETY] aborted out-of-scope top-level navigation GET https://www.w3.org/WAI/demos/bad/offsite.html
+    page url now: chrome-error://chromewebdata/
+    [aborted] out-of-scope-navigation GET https://www.w3.org/WAI/demos/bad/offsite.html body=None parsed=None
+[KEYBOARD] quickmenu
+    key Tab          -> focus a[href=#page] "Skip to inaccessible demo page"
+    key Tab          -> focus a[href=https://www.w3.org/] <img ../img/w3c.png>
+    key Tab          -> focus a[href=https://www.w3.org/WAI/] <img ../img/wai.png>
+    key Tab          -> focus a[href=../Overview.html] "Overview"
+    key Tab          -> focus a[href=home.html] "Home"
+    key Tab          -> focus a[href=news.html] "News"
+    key Tab          -> focus a[href=tickets.html] "Tickets"
+    key Tab          -> focus a[href=./reports/survey.html] "Inaccessible Survey Page Repor"
+    key Tab          -> focus a[href=../after/survey.html] "Accessible Survey Page"
+    key Tab          -> focus a[href=../after/reports/survey.html] "Accessible Survey Page Report"
+    key Tab          -> focus a[href=./annotated/survey.html] "Show Annotations"
+    key Tab          -> focus a[href=template.html] "Template"
+    key Tab          -> focus a[href=home.html] <img ./img/top_logo.gif>
+    key Tab          -> focus select
+    (reached target after 14 x Tab)
+    ArrowDown / Space+ArrowDown+Enter on closed select (macOS build opens a popup; headless popup not keyboard-drivable):
+    key ArrowDown    -> focus select
+    key Escape       -> focus select
+    value now 'QUICKMENU ---->'; aborted so far: 0
+    typeahead 'h' (Health care):
+    [SAFETY] aborted out-of-scope top-level navigation GET https://www.w3.org/WAI/demos/bad/offsite.html
+    page url now: chrome-error://chromewebdata/
+    [aborted] out-of-scope-navigation GET https://www.w3.org/WAI/demos/bad/offsite.html body=None parsed=None
+[MOUSE] left-image-nav: hover td#news (image swaps), click the News image link
+    nav_news src before hover ./img/nav_news.gif -> on hover ./img/nav_news2.gif
+    [SAFETY] aborted out-of-scope top-level navigation GET https://www.w3.org/WAI/demos/bad/before/news.html
+    page url now: chrome-error://chromewebdata/
+    [aborted] out-of-scope-navigation GET https://www.w3.org/WAI/demos/bad/before/news.html body=None parsed=None
+[KEYBOARD] left-image-nav: Tab into the left image links (onFocus='blur()')
+    key Tab          -> focus a[href=#page] "Skip to inaccessible demo page"
+    key Tab          -> focus a[href=https://www.w3.org/] <img ../img/w3c.png>
+    key Tab          -> focus a[href=https://www.w3.org/WAI/] <img ../img/wai.png>
+    key Tab          -> focus a[href=../Overview.html] "Overview"
+    key Tab          -> focus a[href=home.html] "Home"
+    key Tab          -> focus a[href=news.html] "News"
+    key Tab          -> focus a[href=tickets.html] "Tickets"
+    key Tab          -> focus a[href=./reports/survey.html] "Inaccessible Survey Page Repor"
+    key Tab          -> focus a[href=../after/survey.html] "Accessible Survey Page"
+    key Tab          -> focus a[href=../after/reports/survey.html] "Accessible Survey Page Report"
+    key Tab          -> focus a[href=./annotated/survey.html] "Show Annotations"
+    key Tab          -> focus a[href=template.html] "Template"
+    key Tab          -> focus a[href=home.html] <img ./img/top_logo.gif>
+    key Tab          -> focus select
+    (reached target after 14 x Tab)
+    next Tabs should land on the four left image links (td#home, #news, #tickets, #survey):
+    key Tab          -> focus body
+      focus events seen so far on left-nav links: ['home']
+    key Tab          -> focus body
+      focus events seen so far on left-nav links: ['home', 'news']
+    key Tab          -> focus body
+      focus events seen so far on left-nav links: ['home', 'news', 'tickets']
+    key Tab          -> focus body
+      focus events seen so far on left-nav links: ['home', 'news', 'tickets', 'survey']
+    Shift+Tab back twice, then Enter (focus should be on the News link if it were not blurred):
+    key Shift+Tab    -> focus body
+    key Shift+Tab    -> focus body
+    key Enter        -> focus body
+    focus events: ['home', 'news', 'tickets', 'survey', 'tickets', 'news']; url https://www.w3.org/WAI/demos/bad/before/survey.html
+    navigation attempts from left nav by keyboard: []
+[KEYBOARD] left-image-nav other route: WAI demo header 'News' link (same page) -> Enter
+    key Tab          -> focus a[href=#page] "Skip to inaccessible demo page"
+    key Tab          -> focus a[href=https://www.w3.org/] <img ../img/w3c.png>
+    key Tab          -> focus a[href=https://www.w3.org/WAI/] <img ../img/wai.png>
+    key Tab          -> focus a[href=../Overview.html] "Overview"
+    key Tab          -> focus a[href=home.html] "Home"
+    key Tab          -> focus a[href=news.html] "News"
+    (reached target after 6 x Tab)
+    [SAFETY] aborted out-of-scope top-level navigation GET https://www.w3.org/WAI/demos/bad/before/news.html
+    key Enter        -> focus body
+    page url now: chrome-error://chromewebdata/
+    [aborted] out-of-scope-navigation GET https://www.w3.org/WAI/demos/bad/before/news.html body=None parsed=None
+[KEYBOARD] left-image-nav other route (Home): CityLights logo link inside the demo -> Enter
+    key Tab          -> focus a[href=#page] "Skip to inaccessible demo page"
+    key Tab          -> focus a[href=https://www.w3.org/] <img ../img/w3c.png>
+    key Tab          -> focus a[href=https://www.w3.org/WAI/] <img ../img/wai.png>
+    key Tab          -> focus a[href=../Overview.html] "Overview"
+    key Tab          -> focus a[href=home.html] "Home"
+    key Tab          -> focus a[href=news.html] "News"
+    key Tab          -> focus a[href=tickets.html] "Tickets"
+    key Tab          -> focus a[href=./reports/survey.html] "Inaccessible Survey Page Repor"
+    key Tab          -> focus a[href=../after/survey.html] "Accessible Survey Page"
+    key Tab          -> focus a[href=../after/reports/survey.html] "Accessible Survey Page Report"
+    key Tab          -> focus a[href=./annotated/survey.html] "Show Annotations"
+    key Tab          -> focus a[href=template.html] "Template"
+    key Tab          -> focus a[href=home.html] <img ./img/top_logo.gif>
+    (reached target after 13 x Tab)
+    [SAFETY] aborted out-of-scope top-level navigation GET https://www.w3.org/WAI/demos/bad/before/home.html
+    key Enter        -> focus body
+    [aborted] out-of-scope-navigation GET https://www.w3.org/WAI/demos/bad/before/home.html body=None parsed=None
+
+SUMMARY {
+ "park_mouse": true,
+ "park_kb": [
+  true,
+  [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "1"
+  ]
+ ],
+ "city_mouse": true,
+ "city_kb": true,
+ "news_mouse": true,
+ "news_kb": true,
+ "submit_mouse_body": "res=2&cc=Canada%2C+Ottawa&t=mrs&em=test.user%40example.com&n=Test+User&ev=test.user%40example.com&submit=submit",
+ "submit_kb_body": "res=2&cc=Canada%2C+Ottawa&t=mrs&em=test.user%40example.com&n=Test+User&ev=test.user%40example.com&submit=submit",
+ "submit_kb_space_body": "cc=0&em=&n=&ev=&submit=submit",
+ "submit_bodies_equal": true,
+ "quick_mouse_nav": [
+  "https://www.w3.org/WAI/demos/bad/offsite.html"
+ ],
+ "quick_kb_nav": [
+  "https://www.w3.org/WAI/demos/bad/offsite.html"
+ ],
+ "leftnav_mouse_nav": [
+  "https://www.w3.org/WAI/demos/bad/before/news.html"
+ ],
+ "leftnav_kb_same_control_nav": [],
+ "leftnav_kb_other_route_news": [
+  "https://www.w3.org/WAI/demos/bad/before/news.html"
+ ],
+ "leftnav_kb_other_route_home_logo": [
+  "https://www.w3.org/WAI/demos/bad/before/home.html"
+ ],
+ "relayed_get_count": 511
+}
+audit finished 2026-12-11T11:19:34.920478+00:00

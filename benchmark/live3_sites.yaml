@@ -1,0 +1,78 @@
+# live3: real websites for the independent evaluation after Phase 8b, chosen on 2026-12-10 BEFORE any engine run on
+# them, by rules, not from engine output. None is in live1 or live2 or was used in development. Run once on the frozen
+# engine (phase8b-freeze) in live-site mode: a submission is never sent (intercepted and recorded), navigation stays on
+# the site and inside `prefix`, private addresses are refused. No logins, synthetic values only.
+#
+# Why this set: live2 held only one keyboard barrier, too few to measure detection. Rules:
+#   1. Paul J. Adam's accessibility demos (pauljadam.com/demos/, 159 pages): every page not already used whose NAME
+#      points to a custom widget or a keyboard topic: fake-button, custom-select, customcontrols, drag-drop,
+#      hamburger-menu, obstacle-course, keyboard-focus-only, video-custom, multithumb-slider, tooltip. Chosen from the
+#      names alone; whether a page has a barrier is for the reference audit to find.
+#   2. Ordinary sites not used before, public, no sign-in, loading without a bot wall: python.org, nhs.uk, mozilla.org.
+# All 13 answered HTTP 200 to a plain request on 2026-12-10 (the only check made before the audits).
+sites:
+  - name: pja-fake-button
+    start: https://pauljadam.com/demos/fake-button.html
+    prefix: /demos/fake-button
+    kind: demo
+    why: buttons built from non-button elements
+  - name: pja-custom-select
+    start: https://pauljadam.com/demos/custom-select.html
+    prefix: /demos/custom-select
+    kind: demo
+    why: a custom select (listbox) widget
+  - name: pja-customcontrols
+    start: https://pauljadam.com/demos/customcontrols.html
+    prefix: /demos/customcontrols
+    kind: demo
+    why: custom form controls
+  - name: pja-drag-drop
+    start: https://pauljadam.com/demos/drag-drop.html
+    prefix: /demos/drag-drop
+    kind: demo
+    why: drag and drop
+  - name: pja-hamburger-menu
+    start: https://pauljadam.com/demos/hamburger-menu.html
+    prefix: /demos/hamburger-menu
+    kind: demo
+    why: a hamburger menu
+  - name: pja-obstacle-course
+    start: https://pauljadam.com/demos/obstacle-course.html
+    prefix: /demos/obstacle-course
+    kind: demo
+    why: an accessibility "obstacle course"
+  - name: pja-keyboard-focus-only
+    start: https://pauljadam.com/demos/keyboard-focus-only.html
+    prefix: /demos/keyboard-focus-only
+    kind: demo
+    why: a keyboard focus demo
+  - name: pja-video-custom
+    start: https://pauljadam.com/demos/video-custom.html
+    prefix: /demos/video-custom
+    kind: demo
+    why: a video player with custom controls
+  - name: pja-multithumb-slider
+    start: https://pauljadam.com/demos/multithumb-slider.html
+    prefix: /demos/multithumb-slider
+    kind: demo
+    why: a slider with two thumbs
+  - name: pja-tooltip
+    start: https://pauljadam.com/demos/tooltip.html
+    prefix: /demos/tooltip
+    kind: demo
+    why: tooltips
+  - name: python-org
+    start: https://www.python.org/
+    prefix: /
+    kind: everyday
+    why: Python website, site search, menus, downloads and events pages
+  - name: nhs-uk
+    start: https://www.nhs.uk/
+    prefix: /
+    kind: everyday
+    why: UK National Health Service, conditions A to Z, search, service finder
+  - name: mozilla-org
+    start: https://www.mozilla.org/en-US/
+    prefix: /en-US/
+    kind: everyday
+    why: Mozilla website, navigation menus, product pages, language choice

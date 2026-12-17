@@ -1,0 +1,130 @@
+site: datagov-catalog
+audited_at: 2026-12-10T19:03:06Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900, locale en-US). Every context aborted POST/PUT/PATCH/DELETE
+  (only analytics beacons to google-analytics.com and nr-data.net were attempted and aborted) and WebSocket
+  connections. Scope: start https://catalog.data.gov/dataset, prefix /dataset. The start URL itself redirects (on the
+  initial, unrestricted load) to https://catalog.data.gov/, the page that holds the search box, sort, facet filters
+  and result list. The search form (action "/"), the sort select and every facet filter apply by a top-level
+  navigation to "/?..." which is outside /dataset, so those navigations were aborted and recorded; completion for
+  those tasks is the captured URL. To record what that outcome shows, each captured URL was then loaded once as a
+  fresh first page load in a new context (scripts/datagov-catalog/verify_captured.py and the verify step of
+  task_search.py); that check is not part of any mouse or keyboard run. "Show more results" (htmx XHR, history
+  pushState) and opening a dataset (/dataset/<name>) stay in scope. No cookie banner was shown. The search input has
+  autofocus, so every keyboard run starts with focus in it; Tab counts are from there. The site answered HTTP 429 to
+  bursts of page loads, so later scripts pause 20-45 s between runs; no run was judged on a 429 page. Keyboard runs
+  used only page.keyboard and read document.activeElement after each key; mouse runs used page.mouse on element
+  centres. Scripts and printed output: scripts/datagov-catalog/ (task_*.py, *.out).
+tasks:
+  - id: search-datasets
+    task: Search the catalogue for "water quality".
+    page: /dataset (redirects to /)
+    controls: "text input #search-query (autofocus, aria-labelledby the heading), submit button \"Search\" in form #main-search-form (GET /)"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked the search box (415,224), typed "water quality", clicked "Search" (866,223): navigation captured to
+      https://catalog.data.gov/?q=water%20quality&sort=relevance (aborted, outside /dataset).
+      Keyboard: focus starts in the search box (autofocus). Typed "water quality", Enter: the same navigation was
+      captured. Second path: Tab 1 from the box to button "Search", Enter: same navigation. Keys: typing, Enter, Tab.
+      Outcome check (fresh load of the captured URL): "Found over 10000 datasets matching "water quality".", first
+      result "Austin Water - Drinking Water Quality Reports".
+    notes: No keyboard problem found. The input has no visible label of its own (labelled by the "Search datasets" heading).
+  - id: filter-organization
+    task: Filter the datasets to the organization "U.S. Environmental Protection Agency" using the Organization filter's type-ahead.
+    page: /dataset (redirects to /)
+    controls: "accordion button \"Organization\" (aria-expanded, aria-controls=filter-organization-autocomplete), input #organization-input (aria-autocomplete=list, aria-expanded), suggestion container #organization-suggestions role=listbox with non-focusable <div class=keyword-suggestion> items (no role=option), plus a list of popular-organization buttons"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked "Organization" (1099,392), aria-expanded became true; clicked the input (1099,590) and typed
+      "Environmental Protection"; one suggestion "U.S. Environmental Protection Agency 6,678" appeared; clicking it
+      (1099,640) captured a navigation to https://catalog.data.gov/?sort=relevance&q=&org_slug=epa.
+      Keyboard: Tab 117 from the search box (Search, sort select, all 20 results' title/organization/format links,
+      "Show more results", "Return to top", "Expand all filters", "Geographic Area", "Keywords") reached the
+      "Organization" button; Enter expanded it (aria-expanded true). Tab 1 to #organization-input, typed
+      "Environmental Protection": same single suggestion. ArrowDown kept focus in the input and gave the suggestion the
+      class keyword-suggestion--focused (no aria-activedescendant); Enter captured the same navigation (org_slug=epa).
+      Enter without ArrowDown did nothing (stayed in the input, no navigation). Keys: Tab, Enter, typing, ArrowDown.
+      Outcome check (fresh load): "Found 6678 datasets matching filters.", first result's organization "U.S.
+      Environmental Protection Agency".
+    notes: >
+      Not blocking. Problems: the filter sidebar comes after the whole result list in the DOM/Tab order although it is
+      shown at the top right, so 117 Tabs are needed; suggestion items have no option role and the highlighted one is
+      not exposed (no aria-activedescendant), so screen-reader users are not told what ArrowDown selected; Enter does
+      nothing until a suggestion is highlighted.
+  - id: filter-org-type
+    task: Filter the datasets to Organization Type "State Government".
+    page: /dataset (redirects to /)
+    controls: "accordion button \"Organization Type\" (#organization-type-label, aria-expanded), USWDS checkboxes (visually hidden input + styled label) in a fieldset; a change applies the filter at once"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked "Organization Type" (1099,481), then the "State Government" label (1054,624): navigation captured
+      to https://catalog.data.gov/?sort=relevance&q=&org_type=State%20Government.
+      Keyboard: Tab 118 from the search box reached the "Organization Type" button; Enter expanded it; 3 Tabs (Federal
+      Government, City Government, State Government checkboxes) and Space captured the same navigation.
+      Keys: Tab, Enter, Space. Outcome check (fresh load): "Found over 10000 datasets matching filters.", first result
+      "Electric Vehicle Population Data", organization "State of Washington".
+    notes: >
+      Not blocking. Each checkbox applies the filter by reloading the page immediately, so a keyboard user cannot tick
+      several boxes before applying and loses their place (the sidebar's "Filter selections are applied on each click"
+      text warns of this). Same long Tab path as above.
+  - id: sort-results
+    task: Sort the dataset list by "Last Published Date".
+    page: /dataset (redirects to /)
+    controls: "native <select id=sort-select name=sort form=filter-form> labelled \"Sort by\"; a change submits the filter form immediately"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked the select (814,304) (focus moved to it); the option "Last Published Date" was then chosen with
+      Playwright's select_option, because page.mouse cannot click inside the native option popup in headless Chromium
+      (one selection, one change event, as when picking from the popup): navigation captured to
+      https://catalog.data.gov/?sort=last_harvested_date&q=.
+      Keyboard: Tab 2 (Search button, select) focused the select. ArrowDown on the closed select, Alt+ArrowDown then 3
+      ArrowDown and Enter, and Space then 3 ArrowDown and Enter all left the value at "relevance" with no navigation.
+      A control page with a plain local <select> (scripts/datagov-catalog/control_select.py) behaved the same in this
+      headless macOS Chromium (both headless-shell and full chromium), so this is a harness/browser artefact (macOS
+      selects open a native popup on arrows), not a site problem. Type-ahead works: with the select focused, typing "l"
+      selected "Last Published Date" and captured the same navigation (sort=last_harvested_date). Keys: Tab, typing.
+      Outcome check (fresh load): first result "East Canyon Reservoir and Dam Daily Lake/Reservoir Release - ...",
+      "Dataset Last Updated: December 07, 2026 at 02:01 PM".
+    notes: >
+      Native select, so operable by keyboard. Change-on-select: any change reloads the page at once. Not observed here
+      (because of the artefact above) but expected from the code: on Windows/Linux Chromium, ArrowDown on the closed
+      select changes the value and would reload with "Title (A-Z)" on the first key press, so a keyboard user would need
+      type-ahead or Alt+ArrowDown to reach "Last Published Date" in one step. The results heading still reads "...
+      These are the most popular:" after sorting by date.
+  - id: show-more-results
+    task: Load the next 20 results below the list with "Show more results" (the list's paging control).
+    page: /dataset (redirects to /)
+    controls: "button \"Show more results\" (htmx hx-get /api/v1/search..., swaps itself for the next results, pushes URL /?q=&sort=relevance&results=40)"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Before: 20 distinct dataset links, last rank "#20". Mouse: clicked "Show more results" (121,451): 40 distinct
+      dataset links, last rank "#40", URL /?q=&sort=relevance&results=40 (pushState, no navigation).
+      Keyboard: Tab 112 from the search box reached "Show more results"; Enter loaded the same 20 more results (40, last
+      "#40"). The button is replaced, and focus fell to <body>; the next 3 Tabs went to "Expand all filters",
+      "Geographic Area", "Keywords" (past the new results). Keys: Tab, Enter.
+    notes: >
+      Not blocking, but focus is lost to <body> after loading and the next Tab continues into the filter sidebar, so a
+      keyboard user must Shift+Tab back to reach the new results #21-#40; nothing announces that results were added.
+  - id: open-dataset
+    task: Open the first listed dataset ("Electric Vehicle Population Data") to see its page.
+    page: /dataset (redirects to /) then /dataset/electric-vehicle-population-data
+    controls: result title links (<a href="/dataset/...">)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked "Electric Vehicle Population Data" (168,400): /dataset/electric-vehicle-population-data loaded
+      (in scope), h1 "Electric Vehicle Population Data". Keyboard: Tab 3 (Search, sort select, the title link), Enter
+      loaded the same page with the same h1. Keys: Tab, Enter.
+    notes: No keyboard problem found. The first listed dataset depends on popularity and may change over time.

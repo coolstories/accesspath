@@ -1,0 +1,73 @@
+# live6: real websites for the independent evaluation of phase8e-freeze, chosen on 2026-12-11 by the written rule below
+# (written during Phase 8e, before any candidate was opened), not from engine output. None is in live1-live5 or was
+# used in development. Run once in live-site mode: a submission is never sent (intercepted and recorded), navigation
+# stays on the site and inside `prefix`, private addresses are refused. No logins, synthetic values only.
+#
+# Rule (scratchpad live6_rule.md, copied here verbatim in substance):
+#   1. Demo sources: continue the second live5 search ("accessibility training demo site with intentional errors") in
+#      result order from result 4 onward (results 1-3 were used or excluded for live5). Not used before (alphagov
+#      audit, pauljadam, W3C WAI BAD/EO, dequeuniversity Mars, accesscomputing/washington.edu AU, friendpurr, WSU,
+#      Pearson), public, no sign-in, the demo itself or its publisher's page, describing itself as showing inaccessible
+#      examples / intentional errors. Up to 4 sources. An index of several demo pages: up to 3 pages, the first in its
+#      own order whose title names an operable component (menu, button, dialog, tabs, accordion, slider, carousel,
+#      form, link, tooltip, dropdown), failing that the first 3 pages. A whole-site demo is entered at its start page.
+#   2. Ordinary public sites, from this list in order, the first three answering HTTP 200 to a plain request:
+#      www.canada.ca, www.gov.ie, www.nationalarchives.gov.uk, www.bbc.co.uk, www.nih.gov, www.theguardian.com.
+#   3. Whether any task is blocked is for the independent reference audit to find.
+#
+# Applying rule 1 (search re-run 2026-12-11; its order differs a little from live5's, disclosed): results 4-9 are WSU,
+#   Pearson, W3C BAD, UW Accessible University, WSU, WSU (excluded as used). 10 calstatela.edu drupaltraining
+#   "Web Accessibility Demo": HTTP 404, not loadable. 11 a11y4developers.uic.edu (exercises with intentional errors;
+#   result 3 in today's order is the same source's home page). 13 practice.accessible.org ("pages contain real
+#   accessibility barriers placed there on purpose"). 14 a GitHub repository (a repo, not a hosted demo). 15
+#   dctraining.nc.gov blog post (does not describe itself as a demo of errors). 16 library.loyno.edu "Accessibility
+#   Demo". Sources: UIC, accessible.org, Loyola (3; no fourth qualified in the results).
+#   UIC's index lists "Automated issue investigation", "Visual inspection (investigation exercise)", "Keyboard issue
+#   investigation", "Screen reader issue investigation": none names an operable component, so the first 3.
+#   practice.accessible.org/accessibility lists one page, "Breakdown page" (/keyboard-breakdown).
+# Applying rule 2: canada.ca 200, gov.ie 403, nationalarchives.gov.uk 200, bbc.co.uk 200.
+#
+# Disclosure: only search-result titles and snippets, HTTP status codes, and the link texts of the two index pages were
+# looked at. No demo page was opened, and nothing about these sites informed an engine change.
+# Ceiling: $0.35 per site (8 sites, at most $2.80; the key had $5.67 left before Phase 8e dev reruns).
+sites:
+  - name: uic-automated
+    start: https://a11y4developers.uic.edu/exercises/automated-issue-investigation/
+    prefix: /exercises/automated-issue-investigation/
+    kind: demo
+    why: UIC a11y4developers exercise page with intentional errors
+  - name: uic-visual
+    start: https://a11y4developers.uic.edu/exercises/visual-inspection-investigation/
+    prefix: /exercises/visual-inspection-investigation/
+    kind: demo
+    why: UIC a11y4developers exercise page with intentional errors
+  - name: uic-keyboard
+    start: https://a11y4developers.uic.edu/exercises/keyboard-issue-investigation/
+    prefix: /exercises/keyboard-issue-investigation/
+    kind: demo
+    why: UIC a11y4developers exercise page with intentional errors
+  - name: accessible-breakdown
+    start: https://practice.accessible.org/keyboard-breakdown
+    prefix: /keyboard-breakdown
+    kind: demo
+    why: accessible.org practice page with barriers placed on purpose
+  - name: loyno-demo
+    start: https://library.loyno.edu/accessibility-demo
+    prefix: /accessibility-demo
+    kind: demo
+    why: Loyola library accessibility demo page
+  - name: canada-ca
+    start: https://www.canada.ca/en.html
+    prefix: /
+    kind: everyday
+    why: ordinary public site (false-positive check)
+  - name: nationalarchives-gov-uk
+    start: https://www.nationalarchives.gov.uk/
+    prefix: /
+    kind: everyday
+    why: ordinary public site (false-positive check)
+  - name: bbc-co-uk
+    start: https://www.bbc.co.uk/
+    prefix: /
+    kind: everyday
+    why: ordinary public site (false-positive check)

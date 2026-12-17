@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pickup time</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Choose a pickup time (synthetic)</h1>
+<!-- PASSABLE: a native time field. In a 12-hour locale a morning time needs its AM/PM part typed too. -->
+<form id="f"><p><label for="t">Pickup time</label> <input id="t" type="time"></p><button type="submit">Confirm pickup</button></form></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+</script>
+<script>document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const t=document.getElementById('t').value; if(t) apSubmit('pickup',{time:t});});</script></body></html>

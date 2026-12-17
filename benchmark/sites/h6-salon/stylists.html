@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our stylists | Copper &amp; Fern</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #faf5ef; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.site-header { background: #fff; color: #4a2a17; border-bottom: 3px solid #b4602f; }
+.site-header .brand { color: #8a4320; text-decoration: none; font-size: 20px; }
+.site-header nav a { color: #4a2a17; background: #f6e7da; padding: 5px 12px; border-radius: 14px; }
+main { border: 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(90, 50, 20, .08); }
+h1 { color: #6b3418; }
+button, .btn { background: #b4602f; border-color: #b4602f; border-radius: 22px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #8a4320; }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.svc-grid a { display: block; padding: 14px; border-radius: 10px; background: #f6e7da; color: #4a2a17; text-decoration: none; }
+.svc-grid a span { display: block; font-size: 13px; color: #7b5a45; }
+.banner { margin-top: 18px; padding: 14px 16px; border-radius: 10px; background: #2f3b2a; color: #f1e9dc; cursor: pointer; }
+
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: #fff; color: #6b3418; border: 1px solid #c9a88f; border-radius: 16px; padding: 5px 14px; }
+.chip[aria-pressed=true] { background: #6b3418; color: #fff; }
+.stylist-list { padding-left: 18px; } .stylist-list li { margin: 6px 0; } .stylist-list span { color: #7b5a45; font-size: 13px; }
+#match-status h2 { font-size: 17px; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-salon/home">Copper &amp; Fern</a><nav aria-label="Main"><a href="/sites/h6-salon/book">Book</a> <a href="/sites/h6-salon/stylists">Our stylists</a> <a href="/sites/h6-salon/shop">Shop</a> <a href="/sites/h6-salon/my-bookings">My bookings</a></nav></header>
+<main id="main">
+
+<h1>Find a stylist</h1>
+<p class="lede">Choose what you need and we will show who can do it.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label" id="chips-l">Specialisms</span><div class="chips" role="group" aria-labelledby="chips-l"><button type="button" class="chip" id="chip-curly" aria-pressed="false" data-v="Curly hair">Curly hair</button><button type="button" class="chip" id="chip-colour" aria-pressed="false" data-v="Colour correction">Colour correction</button><button type="button" class="chip" id="chip-bridal" aria-pressed="false" data-v="Bridal">Bridal</button><button type="button" class="chip" id="chip-barber" aria-pressed="false" data-v="Barbering">Barbering</button><button type="button" class="chip" id="chip-ext" aria-pressed="false" data-v="Extensions">Extensions</button></div></div>
+  <div class="field"><label for="fday">Day</label><select id="fday"><option value="">Any day</option><option value="Tue">Tuesday</option><option value="Wed">Wednesday</option><option value="Thu">Thursday</option><option value="Fri">Friday</option><option value="Sat">Saturday</option></select></div>
+  <button type="submit" id="fshow">Show matching stylists</button>
+</form>
+<div id="match-status" role="status" aria-live="polite"></div>
+<ul class="stylist-list" id="slist"></ul>
+</main>
+<footer class="site-footer"><a href="/sites/h6-salon/gift-voucher">Gift vouchers</a> <a href="/sites/h6-salon/loyalty">Fern Points</a> <a href="/sites/h6-salon/book">Book online</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+const people = [{"name": "Rowan", "spec": ["Curly hair", "Bridal"], "days": ["Tue", "Thu", "Sat"]}, {"name": "Tamsin", "spec": ["Colour correction", "Extensions"], "days": ["Wed", "Fri", "Sat"]}, {"name": "Idris", "spec": ["Barbering", "Curly hair"], "days": ["Tue", "Wed", "Sat"]}, {"name": "Mirela", "spec": ["Bridal", "Colour correction"], "days": ["Thu", "Fri"]}, {"name": "Jonah", "spec": ["Barbering", "Extensions"], "days": ["Tue", "Fri", "Sat"]}];
+const chips = [...document.querySelectorAll('.chip')], form = document.getElementById('f');
+function selected() { return chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => c.dataset.v); }
+function matches() { const s = selected(), d = Bench.val('fday'); return people.filter(p => s.every(x => p.spec.includes(x)) && (!d || p.days.includes(d))); }
+function renderList() {
+  const ul = document.getElementById('slist'); ul.textContent = '';
+  matches().forEach(p => { const li = document.createElement('li'); li.innerHTML = '<strong></strong> <span></span>'; li.querySelector('strong').textContent = p.name; li.querySelector('span').textContent = p.spec.join(', ') + ' · ' + p.days.join(', '); ul.appendChild(li); });
+}
+chips.forEach(c => c.addEventListener('click', () => { c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); renderList(); }));
+document.getElementById('fday').addEventListener('change', renderList);
+renderList();
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const s = selected(); if (!s.length) { Bench.showError(form, 'Choose at least one specialism.'); return; }
+  const m = matches();
+  try { await Bench.submit({ specialisms: s.join(', '), day: Bench.val('fday') || 'Any', matches: m.map(p => p.name).join(', ') }); }
+  catch (x) { Bench.showError(form, 'Search failed. Try again.'); return; }
+  const out = document.getElementById('match-status'); out.innerHTML = '<h2></h2>';
+  out.querySelector('h2').textContent = m.length === 1 ? '1 stylist matches' : m.length + ' stylists match';
+  renderList();
+});
+
+</script>
+</body>
+</html>

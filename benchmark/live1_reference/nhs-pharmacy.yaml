@@ -1,0 +1,58 @@
+site: nhs-pharmacy
+audited_at: 2026-12-10T00:40:19Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright, headless, 1280x900). Every POST/PUT/PATCH/DELETE request was aborted and WebSockets were
+  not connected. The find-a-pharmacy form (#service-search-form) uses method="post", so the results page cannot be
+  loaded under the safety rules; "completed" means the Search / Use your location control was activated and the
+  intercepted request carried the right values. /search/ is disallowed by robots.txt for "*", so header-search
+  results were aborted, not loaded. The geolocation permission was granted with synthetic coordinates
+  (53.7997, -1.5492, central Leeds) for the "Use your location" task.
+tasks:
+  - id: find-pharmacy-by-town
+    task: 'Enter a town, city or postcode and press Search to find pharmacies nearby.'
+    page: /service-search/pharmacy/find-a-pharmacy
+    controls: 'cookie banner (Reject analytics cookies), Location text input (#Location), Search submit button'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard: Tab x2 reached "Reject analytics cookies" (banner first in tab order); Enter -> confirmation message
+      got focus. Tab x14 (cookie settings link, Skip to main content, NHS homepage, My account, 5 header nav links,
+      4 breadcrumb links) landed on input#Location; typed "Leeds" (no suggestion list appears); Tab x1 to "Search";
+      Enter -> intercepted POST /service-search/pharmacy/find-a-pharmacy with Location=Leeds. Mouse: clicked Reject
+      analytics cookies, clicked the input, typed Leeds, clicked Search -> same POST with Location=Leeds.
+    notes: >
+      Results page not viewed (POST lookup, safety rule), so the results list, any "did you mean" disambiguation for
+      ambiguous places and the error message for an empty field were not checked (an empty submit also just POSTs;
+      validation is server-side).
+  - id: find-pharmacy-by-current-location
+    task: 'Press "Use your location" to search for pharmacies near the device''s location.'
+    page: /service-search/pharmacy/find-a-pharmacy
+    controls: '"Use your location" button (#use-your-location-button), browser geolocation'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard (cookies already chosen): Tab x15 to "Use your location"; Enter -> page read the (granted, synthetic)
+      geolocation and submitted: intercepted POST with UsersLatitude=53.7997&UsersLongitude=-1.5492. Mouse: click on
+      the button produced the same POST.
+    notes: 'Depends on the user granting browser geolocation; with permission denied this path was not tested.'
+  - id: header-site-search
+    task: 'From the pharmacy services index page, search the NHS website with the header search box.'
+    page: /service-search/pharmacy/
+    controls: 'header search input (#search-field), icon-only submit button (SVG with aria-label "Search")'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard: Tab x2 + Enter rejected analytics cookies, then Tab x4 (cookie settings link, Skip to main content,
+      NHS homepage) to input#search-field; typed "pharmacy" (no autocomplete suggestions appeared; input has no
+      combobox role); Enter -> GET https://www.nhs.uk/search/?q=pharmacy requested (aborted: robots.txt disallows
+      /search/). Tab from the field also reaches the submit button, Enter on it submits. Mouse: clicked the field,
+      typed, clicked submit -> GET /search/?q=pharmacy.
+    notes: >
+      Results not loaded (robots.txt and outside scope); completed = query submitted. Pressing Escape in the field
+      clears the typed text (native type=search behaviour), so a user who presses Escape then Tab+Enter submits an
+      empty query; not a barrier. The header search is not present on /find-a-pharmacy itself, only on the
+      /service-search/pharmacy/ index page.

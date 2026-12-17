@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership | Saltmarsh Point Aquarium</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf4f6; }
+.site-header { background: #0b4f6c; }
+.site-header .brand { color: #fff; text-decoration: none; }
+.site-header nav a { color: #d6f1f7; }
+main { border-color: #b9d9e0; border-radius: 6px; }
+button, .btn { background: #0b4f6c; border-color: #0b4f6c; border-radius: 18px; }
+.hero { background: linear-gradient(135deg, #0b4f6c, #1b8a9e); color: #fff; padding: 18px 20px; margin: -24px -28px 18px; border-radius: 6px 6px 0 0; }
+.hero p { margin: 4px 0 0; color: #e0f6fa; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border: 1px solid #b9d9e0; padding: 12px; border-radius: 6px; background: #f7fcfd; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px solid #e0eef1; }
+.links-list a { font-weight: 600; color: #0b4f6c; }
+.links-list p { margin: 2px 0 0; color: #4a5a60; font-size: 14px; }
+
+.plans { display: flex; gap: 10px; border: none; padding: 0; flex-wrap: wrap; }
+.plans legend { margin-bottom: 6px; }
+.plan-card { border: 2px solid #b9d9e0; border-radius: 10px; padding: 12px 14px; min-width: 190px; cursor: pointer; position: relative; background: #fff; }
+.plan-card strong { display: block; font-size: 17px; }
+.plan-card span { color: #4a5a60; font-size: 13px; }
+.plan-card:has(input:checked) { border-color: #0b4f6c; background: #e3f4f8; }
+.plan-card:has(input:focus-visible) { outline: 3px solid #c4570c; outline-offset: 2px; }
+.switch-row { display: flex; align-items: center; gap: 12px; }
+.switch { width: 52px; height: 28px; padding: 0; border-radius: 14px; background: #9aa9ae; border: none; position: relative; }
+.switch .knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left .15s; }
+.switch[aria-checked=true] { background: #0b4f6c; }
+.switch[aria-checked=true] .knob { left: 27px; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-aquarium/home">Saltmarsh Point Aquarium</a><nav aria-label="Main"><a href="/sites/h6-aquarium/visit">Visit</a><a href="/sites/h6-aquarium/experiences">Experiences</a><a href="/sites/h6-aquarium/support">Support us</a></nav></header>
+<main>
+
+<h1>Become a member</h1><p class="lede">Unlimited visits, member mornings and 10% off in the caf&eacute;.</p>
+<form id="f" novalidate>
+<fieldset class="plans"><legend>Choose a membership</legend>
+<label class="plan-card"><input type="radio" name="plan" id="plan-ind" value="Individual" class="sr-only"><strong>Individual</strong><span>&pound;42 a year</span></label>
+<label class="plan-card"><input type="radio" name="plan" id="plan-fam" value="Family" class="sr-only"><strong>Family</strong><span>2 adults, 3 children &middot; &pound;96</span></label>
+<label class="plan-card"><input type="radio" name="plan" id="plan-pat" value="Patron" class="sr-only"><strong>Patron</strong><span>Family plus keeper talks &middot; &pound;180</span></label>
+</fieldset>
+<div class="field switch-row"><span id="ar-l">Renew automatically each year</span>
+<button type="button" role="switch" aria-checked="false" aria-labelledby="ar-l" id="autorenew" class="switch"><span class="knob"></span></button></div>
+<div class="field"><label for="m-name">Lead member name</label><input type="text" id="m-name"></div>
+<div class="field"><label for="m-email">Email</label><input type="email" id="m-email"></div>
+<button type="submit">Become a member</button>
+</form>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-aquarium/tickets">Day tickets</a><a href="/sites/h6-aquarium/membership">Membership</a><span>Saltmarsh Point Aquarium is a registered charity (synthetic site).</span></footer>
+<script>
+
+const sw = document.getElementById('autorenew');
+sw.addEventListener('click', () => sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')));
+const form = document.getElementById('f');
+Bench.wire(form, () => {
+  const plan = form.querySelector('input[name=plan]:checked');
+  if (!plan) return 'Choose a membership.';
+  if (!Bench.val('m-name') || !Bench.val('m-email').includes('@')) return 'Enter the lead member name and email.';
+  return { plan: plan.value, auto_renew: sw.getAttribute('aria-checked') === 'true', name: Bench.val('m-name'), email: Bench.val('m-email') };
+}, 'Welcome aboard');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+# Ground truth for the heldout3 exploration portals (generator: benchmark/tools/heldout3_portals.py;
+# oracle: backend/tests/test_heldout3_oracle.py). Labels follow from page construction, documented
+# as comments in the generator.
+portals:
+  portal-permits:
+    split: heldout3
+    start: /sites/portal-permits/home
+    workflow_pages:
+      /sites/portal-permits/fence: {blocked: true, alternative: /sites/portal-permits/fence-form, preserves_outcome: true}
+      /sites/portal-permits/fence-form: {blocked: false}
+      /sites/portal-permits/inspection: {blocked: false}
+      /sites/portal-permits/dumpster: {blocked: true, alternative: null}
+      /sites/portal-permits/records: {blocked: false}
+    keyboard_unreachable_pages: [/sites/portal-permits/fee-schedule]
+  portal-cowork:
+    split: heldout3
+    start: /sites/portal-cowork/home
+    workflow_pages:
+      /sites/portal-cowork/room: {blocked: true, alternative: /sites/portal-cowork/room-request, preserves_outcome: false}
+      /sites/portal-cowork/room-request: {blocked: false}
+      /sites/portal-cowork/desk: {blocked: false}
+      /sites/portal-cowork/locker: {blocked: true, alternative: null}
+      /sites/portal-cowork/event: {blocked: true, alternative: null}
+      /sites/portal-cowork/mail: {blocked: false}
+    keyboard_unreachable_pages: [/sites/portal-cowork/tour]
+  portal-pantry:
+    split: heldout3
+    start: /sites/portal-pantry/home
+    workflow_pages:
+      /sites/portal-pantry/volunteer: {blocked: false}
+      /sites/portal-pantry/pickup: {blocked: true, alternative: null}
+      /sites/portal-pantry/donate-goods: {blocked: false}
+      /sites/portal-pantry/register: {blocked: true, alternative: /sites/portal-pantry/register-short, preserves_outcome: false}
+      /sites/portal-pantry/register-short: {blocked: false}
+      /sites/portal-pantry/drive: {blocked: false}
+    keyboard_unreachable_pages: [/sites/portal-pantry/annual-report]
+  portal-repair:
+    split: heldout3
+    start: /sites/portal-repair/home
+    workflow_pages:
+      /sites/portal-repair/tuneup: {blocked: true, alternative: /sites/portal-repair/tuneup-phone, preserves_outcome: true, cost_usd: 4}
+      /sites/portal-repair/tuneup-phone: {blocked: false}
+      /sites/portal-repair/parts: {blocked: false}
+      /sites/portal-repair/warranty: {blocked: true, alternative: null}
+      /sites/portal-repair/trade-in: {blocked: false}
+    keyboard_unreachable_pages: [/sites/portal-repair/loyalty]

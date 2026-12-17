@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Service alerts (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Riverbend Transit</span>
+  <nav aria-label="Main"><a href="/sites/portal-transit/home">Home</a><a href="/sites/portal-transit/routes">Routes</a></nav>
+</header>
+<main>
+  <h1>Subscribe to service alerts</h1>
+  <form id="al" novalidate>
+    <p id="lines-label"><strong>Lines</strong> (press Space to select)</p>
+    <ul id="lines" role="listbox" aria-labelledby="lines-label" aria-multiselectable="true" style="list-style:none;padding:0">
+      <li role="option" tabindex="0" aria-selected="false" data-line="Line 1">Line 1</li>
+      <li role="option" tabindex="-1" aria-selected="false" data-line="Line 4">Line 4</li>
+      <li role="option" tabindex="-1" aria-selected="false" data-line="Line 9">Line 9</li>
+    </ul>
+    <div class="field"><label for="aemail">Email address</label><input id="aemail" type="email" autocomplete="off"></div>
+    <button type="submit">Subscribe</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const opts = Array.from(document.querySelectorAll('#lines [role=option]'));
+  const toggle = (o) => o.setAttribute('aria-selected', String(o.getAttribute('aria-selected') !== 'true'));
+  opts.forEach((o, i) => {
+    o.addEventListener('click', () => toggle(o));
+    o.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(o); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Tab') {
+        e.preventDefault();
+        const n = (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey)) ? (i - 1 + opts.length) % opts.length : (i + 1) % opts.length;
+        opts.forEach((x) => { x.tabIndex = -1; });
+        opts[n].tabIndex = 0; opts[n].focus();
+      }
+    });
+  });
+  Bench.wire(document.getElementById('al'), () => {
+    const lines = opts.filter((o) => o.getAttribute('aria-selected') === 'true').map((o) => o.dataset.line);
+    const f = { lines: lines.join(','), email: Bench.val('aemail') };
+    if (!f.lines || !f.email) return 'Choose at least one line and give an email.';
+    return f;
+  }, 'Subscribed to alerts');
+</script>
+</body>
+</html>

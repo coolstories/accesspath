@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Update your mobile number</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+</style></head>
+<body><main id="main"><h1>Update your mobile number</h1>
+<form id="f">
+ <div class="field"><label for="nm">Full name</label><input id="nm" autocomplete="off"></div>
+ <div class="field"><label for="mob">Mobile number</label><input id="mob" inputmode="tel" autocomplete="off" placeholder="555-000-0000"></div>
+ <button type="submit">Save contact</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const mob = document.getElementById('mob');
+mob.addEventListener('input', () => {
+  const d = mob.value.replace(/\D/g, '').slice(0, 10);
+  mob.value = [d.slice(0, 3), d.slice(3, 6), d.slice(6)].filter(Boolean).join('-');
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('nm')) return 'Enter your name.';
+  if (!/^\d{3}-\d{3}-\d{4}$/.test(mob.value)) return 'Enter a 10 digit mobile number.';
+  return {name: Bench.val('nm'), mobile: mob.value};
+}, 'Your number was saved');
+</script></body></html>

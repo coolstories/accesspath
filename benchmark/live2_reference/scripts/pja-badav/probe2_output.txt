@@ -1,0 +1,15 @@
+video box {'x': 8, 'y': 79.875, 'width': 480, 'height': 270}
+[
+ "Tab -> VIDEO",
+ "Tab -> VIDEO",
+ "Tab -> VIDEO",
+ "Tab -> VIDEO",
+ "Tab -> VIDEO",
+ "Tab -> VIDEO",
+ "Tab -> VIDEO",
+ "Tab -> A \"Good Audio/Video Example without autoplay or loop\"",
+ "Tab -> BODY",
+ "Tab -> VIDEO",
+ "Tab -> VIDEO",
+ "Tab -> VIDEO"
+]

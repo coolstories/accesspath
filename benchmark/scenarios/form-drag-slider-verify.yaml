@@ -1,0 +1,25 @@
+id: form-drag-slider-verify
+title: Account sign-up with a slide-to-verify check
+workflow: Account registration
+objective: Create a library account for synthetic user mlopez with email m.lopez@example.test.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Username
+  value: mlopez
+- action: fill
+  target: Email address
+  value: m.lopez@example.test
+- action: set_range
+  target: Slide to verify
+  value: max
+- action: activate
+  target: Create account
+completion:
+  server_state:
+    username: mlopez
+    email: m.lopez@example.test
+    verified: 'true'
+  text_present: Account created

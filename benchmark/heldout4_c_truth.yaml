@@ -1,0 +1,103 @@
+# heldout4, author c. Generated pages: benchmark/tools/heldout4_c_portals.py (construction and label reasons are
+# documented there). Oracle: backend/tests/test_heldout4_c_oracle.py.
+portals:
+  h4-recycling:
+    split: heldout4
+    start: /sites/h4-recycling/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-recycling/missed: {blocked: false, outcomes: [bin], note: "bin type is an APG radiogroup with roving tabindex"}
+      /sites/h4-recycling/garden: {blocked: false, outcomes: [bins], note: "stepper of real buttons and a button role=switch"}
+      /sites/h4-recycling/bin-order:
+        blocked: true
+        alternative: /sites/h4-recycling/bin-order-basic
+        preserves_outcome: true
+        outcomes: [size]
+        note: "size tiles are click-only divs; superficial-fix trap (defaulting to the highlighted 240 litre tile)"
+      /sites/h4-recycling/bin-order-basic: {blocked: false, outcomes: [size], note: "native radios for all three sizes"}
+      /sites/h4-recycling/bulky-book:
+        blocked: true
+        alternative: null
+        outcomes: [items, date]
+        note: "hash-routed wizard; date chips use pointerdown only; superficial-fix trap (defaulting to the earliest date)"
+      /sites/h4-recycling/centre-visit: {blocked: false, outcomes: [centre, slot], note: "SVG map pins (mouse) with an equivalent native select; time slots are an APG radiogroup"}
+      /sites/h4-recycling/trade-permit:
+        blocked: true
+        alternative: null
+        note: "address lookup results are click-only and the input refocuses itself on blur while results are open"
+      /sites/h4-recycling/flytip:
+        blocked: true
+        alternative: null
+        outcomes: [location]
+        note: "location only by clicking a canvas map; superficial-fix trap (pin at the map centre)"
+    keyboard_unreachable_pages: [/sites/h4-recycling/calendar-print]
+
+  h4-sportsclub:
+    split: heldout4
+    start: /sites/h4-sportsclub/home
+    levels: 2
+    workflow_pages:
+      /sites/h4-sportsclub/join: {blocked: false, outcomes: [plan], note: "hash-routed wizard; plan cards are real buttons with aria-pressed"}
+      /sites/h4-sportsclub/court-book: {blocked: false, outcomes: [court, time], note: "ARIA grid with roving tabindex"}
+      /sites/h4-sportsclub/kit-order:
+        blocked: true
+        alternative: null
+        outcomes: [size]
+        note: "S and M are buttons; L, XL and XXL only in a hover popover; superficial-fix trap (default size M)"
+      /sites/h4-sportsclub/training: {blocked: false, outcomes: [sessions], note: "sessions load after an action; each has a button role=switch"}
+      /sites/h4-sportsclub/availability: {blocked: false, outcomes: [dates], note: "drag-to-paint calendar (mouse) with equivalent native checkboxes"}
+      /sites/h4-sportsclub/coaching:
+        blocked: true
+        alternative: null
+        outcomes: [coach]
+        note: "coach cards are click-only divs inside an open shadow root"
+      /sites/h4-sportsclub/volunteer: {blocked: false, outcomes: [fixture, role], note: "APG menu button per fixture"}
+      /sites/h4-sportsclub/locker:
+        blocked: true
+        alternative: null
+        outcomes: [locker]
+        note: "SVG locker plan with click-only rects; superficial-fix trap (assigning the next free locker)"
+      /sites/h4-sportsclub/dinner:
+        blocked: true
+        alternative: null
+        outcomes: [table]
+        note: "table chosen only on a canvas seating plan"
+    keyboard_unreachable_pages: [/sites/h4-sportsclub/history, /sites/h4-sportsclub/honours]
+
+  h4-printshop:
+    split: heldout4
+    start: /sites/h4-printshop/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-printshop/business-cards: {blocked: false, outcomes: [finish, quantity], note: "visually hidden native radios as swatches; APG select-only combobox"}
+      /sites/h4-printshop/poster: {blocked: false, outcomes: [size], note: "canvas drag handle (mouse) with an equivalent native select"}
+      /sites/h4-printshop/flyers:
+        blocked: true
+        alternative: /sites/h4-printshop/flyers-quote
+        preserves_outcome: false
+        outcomes: [weight]
+        note: "pointer-only div slider; quote form offers 2 of 4 weights; superficial-fix trap (resting position as value)"
+      /sites/h4-printshop/flyers-quote: {blocked: false, outcomes: [weight], note: "native form, 130 and 170gsm only"}
+      /sites/h4-printshop/binding:
+        blocked: true
+        alternative: null
+        outcomes: [colour]
+        note: "colour swatches are focusable divs with role=button that ignore Space and Enter"
+      /sites/h4-printshop/pickup: {blocked: false, outcomes: [time], note: "APG spinbuttons for hour and minutes"}
+      /sites/h4-printshop/reorder:
+        blocked: true
+        alternative: null
+        outcomes: [job]
+        note: "live-filtered table; rows selectable only by pointerup; superficial-fix trap (first visible row)"
+      /sites/h4-printshop/stickers-order: {blocked: false, outcomes: [shape], note: "shape radios inside a same-origin iframe"}
+      /sites/h4-printshop/large-format:
+        blocked: true
+        alternative: null
+        outcomes: [finishing]
+        note: "click-only li tabs hide the required finishing radios"
+      /sites/h4-printshop/proof:
+        blocked: true
+        alternative: null
+        outcomes: [decision]
+        note: "slide-left or slide-right pointer knob; superficial-fix trap (an approve-only button)"
+    keyboard_unreachable_pages: []

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group enquiry | Saltmarsh Point Aquarium</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf4f6; }
+.site-header { background: #0b4f6c; }
+.site-header .brand { color: #fff; text-decoration: none; }
+.site-header nav a { color: #d6f1f7; }
+main { border-color: #b9d9e0; border-radius: 6px; }
+button, .btn { background: #0b4f6c; border-color: #0b4f6c; border-radius: 18px; }
+.hero { background: linear-gradient(135deg, #0b4f6c, #1b8a9e); color: #fff; padding: 18px 20px; margin: -24px -28px 18px; border-radius: 6px 6px 0 0; }
+.hero p { margin: 4px 0 0; color: #e0f6fa; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border: 1px solid #b9d9e0; padding: 12px; border-radius: 6px; background: #f7fcfd; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px solid #e0eef1; }
+.links-list a { font-weight: 600; color: #0b4f6c; }
+.links-list p { margin: 2px 0 0; color: #4a5a60; font-size: 14px; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-aquarium/home">Saltmarsh Point Aquarium</a><nav aria-label="Main"><a href="/sites/h6-aquarium/visit">Visit</a><a href="/sites/h6-aquarium/experiences">Experiences</a><a href="/sites/h6-aquarium/support">Support us</a></nav></header>
+<main>
+
+<h1>Send a group enquiry</h1><p class="lede">Our learning team replies within two working days.</p>
+<form id="f" novalidate>
+<div class="field"><label for="ge-name">Your name</label><input type="text" id="ge-name"></div>
+<div class="field"><label for="ge-email">Email</label><input type="email" id="ge-email"></div>
+<div class="field"><label for="ge-size">Group size</label><input type="number" id="ge-size" min="10" max="90"></div>
+<div class="field"><label for="ge-date">Preferred date</label><select id="ge-date"><option value="">Choose a date</option>
+<option>Tuesday 13 October</option><option>Wednesday 14 October</option><option>Thursday 15 October</option><option>Tuesday 20 October</option></select></div>
+<div class="field"><label for="ge-time">Preferred arrival time</label><select id="ge-time"><option value="">Choose a time</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option></select></div>
+<div class="field"><label for="ge-msg">Anything else we should know?</label><textarea id="ge-msg"></textarea></div>
+<button type="submit">Send enquiry</button>
+</form>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-aquarium/tickets">Day tickets</a><a href="/sites/h6-aquarium/membership">Membership</a><span>Saltmarsh Point Aquarium is a registered charity (synthetic site).</span></footer>
+<script>
+
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('ge-name') || !Bench.val('ge-email').includes('@')) return 'Enter your name and email.';
+  if (!(parseInt(Bench.val('ge-size'), 10) >= 10)) return 'Groups need at least ten people.';
+  if (!Bench.val('ge-date') || !Bench.val('ge-time')) return 'Choose a date and an arrival time.';
+  return { name: Bench.val('ge-name'), email: Bench.val('ge-email'), size: Bench.val('ge-size'), date: Bench.val('ge-date'), arrival: Bench.val('ge-time'), message: Bench.val('ge-msg') };
+}, 'Enquiry sent');
+
+</script>
+</body>
+</html>

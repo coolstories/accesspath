@@ -1,0 +1,7 @@
+  response 200 text/html https://pauljadam.com/demos/video-custom.html
+  response 200 text/css https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css
+  response 206 video/mp4 https://pauljadam.com/demos/VoiceOverPracticeFeatureDemoiniOS7.mp4
+  response 200 image/svg+xml https://upload.wikimedia.org/wikipedia/commons/0/09/Closed_captioning_symbol.svg
+  response 200  https://pauljadam.com/demos/captions.vtt
+  saved ('https://pauljadam.com/demos/video-custom.html', 'video-custom.html', 20823)
+  saved ('https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css', 'jquery.mobile-1.4.5.min.css', 207465)

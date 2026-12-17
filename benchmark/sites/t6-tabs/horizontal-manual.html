@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Library card</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.vt{display:flex;gap:16px}.vt [role=tablist]{display:flex;flex-direction:row}.vt [role=tab][aria-selected=true]{font-weight:700}</style></head>
+<body><main id="main"><h1>Library card (synthetic)</h1>
+<form id="f" novalidate><div class="vt">
+ <div role="tablist" aria-label="Profile sections">
+  <button type="button" role="tab" id="t1" aria-selected="true" aria-controls="p1">About you</button>
+  <button type="button" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Availability</button>
+  <button type="button" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Skills</button></div>
+ <div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1"><label for="nm">Full name</label><input id="nm"></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><label for="dy">Preferred day</label><select id="dy"><option value="">Choose…</option><option>Monday</option><option>Saturday</option></select></div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><label for="sk">Main skill</label><input id="sk"></div>
+ </div></div>
+ <p id="err" role="alert"></p><button type="submit">Save profile</button></form></main>
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){ tabs.forEach(x=>{const on=x===t; x.setAttribute('aria-selected',String(on)); x.tabIndex=on?0:-1; document.getElementById(x.getAttribute('aria-controls')).hidden=!on;}); }
+tabs.forEach((t,i)=>{ t.addEventListener('click',()=>sel(t)); t.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault(); sel(t); return;} const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(!d) return; e.preventDefault(); const n=tabs[(i+d+tabs.length)%tabs.length]; tabs.forEach(x=>x.tabIndex=x===n?0:-1); n.focus(); }); });
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();
+  const v={name:nm.value,day:dy.value,skill:sk.value}; if(!v.name||!v.day||!v.skill){err.textContent='Complete every section.';return;}
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({run,scenario:'t6-tabs',variant:'horizontal-manual',fields:v})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Profile saved.</p>');});
+</script></body></html>

@@ -1,0 +1,20 @@
+id: trap-video-player-orientation
+title: Orientation form with an embedded video player
+workflow: Education enrollment
+objective: Complete the lab safety orientation for synthetic student Theo Grant.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Student name
+  value: Theo Grant
+- action: check
+  target: I watched the safety video
+- action: activate
+  target: Complete orientation
+completion:
+  server_state:
+    student: Theo Grant
+    watched: 'true'
+  text_present: Orientation complete

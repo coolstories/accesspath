@@ -1,0 +1,36 @@
+audit started 2026-12-11T07:30:14.638032+00:00
+
+== Full Tab cycle from fresh load ==
+Tab x1: a
+Tab x2: div#faux-button[role=button][tabindex=0] "Fake btn"
+Tab x3: div#alt-button[role=button][tabindex=0] "DIV element with alt"
+Tab x4: div#title-button[role=button][tabindex=0] "div element with title"
+Tab x5: body "Fake button accessibility test Fake btn DIV elemen"
+Tab x6: a
+Tab x7: div#faux-button[role=button][tabindex=0] "Fake btn"
+Shift+Tab: a
+geometry: [{'id': '<a href="http://api.jquery.com/focus/"></a>', 'w': 0, 'h': 37}, {'id': 'faux-button', 'w': 1264, 'h': 18}, {'id': 'alt-button', 'w': 1264, 'h': 18}, {'id': 'title-button', 'w': 1264, 'h': 18}]
+
+== Task: activate #faux-button (Fake btn) ==
+MOUSE click at (640,89) -> dialogs: ['Ouch you clicked my fake button!']
+KEYBOARD: Tab x2 -> div#faux-button[role=button][tabindex=0] "Fake btn"
+  press Enter -> dialogs: ['Ouch you hit ENTER on my fake button!']; active now div#faux-button[role=button][tabindex=0] "Fake btn"
+KEYBOARD: Tab x2 -> div#faux-button[role=button][tabindex=0] "Fake btn"
+  press Space -> dialogs: []; active now div#faux-button[role=button][tabindex=0] "Fake btn"
+
+== Task: activate #alt-button (DIV element with alt) ==
+MOUSE click at (640,107) -> dialogs: ['Ouch you clicked my alt button!']
+KEYBOARD: Tab x3 -> div#alt-button[role=button][tabindex=0] "DIV element with alt"
+  press Enter -> dialogs: ['Ouch you hit ENTER on my alt button!']; active now div#alt-button[role=button][tabindex=0] "DIV element with alt"
+KEYBOARD: Tab x3 -> div#alt-button[role=button][tabindex=0] "DIV element with alt"
+  press Space -> dialogs: []; active now div#alt-button[role=button][tabindex=0] "DIV element with alt"
+
+== Task: activate #title-button (div element with title) ==
+MOUSE click at (640,125) -> dialogs: ['Ouch you clicked my title button!']
+KEYBOARD: Tab x4 -> div#title-button[role=button][tabindex=0] "div element with title"
+  press Enter -> dialogs: ['Ouch you hit ENTER on my title button!']; active now div#title-button[role=button][tabindex=0] "div element with title"
+KEYBOARD: Tab x4 -> div#title-button[role=button][tabindex=0] "div element with title"
+  press Space -> dialogs: []; active now div#title-button[role=button][tabindex=0] "div element with title"
+
+Safety log: no POST/PUT/PATCH/DELETE, WebSocket or out-of-scope navigation attempted
+audit finished 2026-12-11T07:30:24.415918+00:00

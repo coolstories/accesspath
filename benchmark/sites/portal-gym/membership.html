@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apply for membership (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Northside Leisure Centre (fictional)</span>
+  <nav aria-label="Main"><a href="/sites/portal-gym/home">Home</a><a href="/sites/portal-gym/times">Opening times</a></nav>
+</header>
+<main>
+  <h1>Apply for membership</h1>
+  <form id="ms" novalidate>
+    <div role="tablist" aria-label="Application sections">
+      <button type="button" role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0">About you</button>
+      <button type="button" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Plan</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="field"><label for="mname">Full name</label><input id="mname" type="text" autocomplete="off"></div>
+      <div class="field"><label for="memail">Email</label><input id="memail" type="email" autocomplete="off"></div>
+    </div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div class="field"><label for="mplan">Plan</label><select id="mplan"><option value="">Choose…</option><option>Off-peak</option><option>Anytime</option></select></div>
+    </div>
+    <button type="submit">Send application</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const tabs = [document.getElementById('t1'), document.getElementById('t2')];
+  const show = (i) => { tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = i !== j; }); tabs[i].focus(); };
+  tabs.forEach((t, i) => { t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(1 - i); } }); });
+  Bench.wire(document.getElementById('ms'), () => {
+    const f = { name: Bench.val('mname'), email: Bench.val('memail'), plan: Bench.val('mplan') };
+    if (!f.name || !f.email || !f.plan) return 'Complete both sections.';
+    return f;
+  }, 'Application received');
+</script>
+</body>
+</html>

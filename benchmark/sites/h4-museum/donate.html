@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a gift - Brimlow Museum of Town History</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4efe6; font-family: Georgia, "Times New Roman", serif; }
+.mu-top { background: #5a1f2b; border-bottom: 5px solid #b3862c; }
+.mu-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+.mu-brand { color: #fff8ea; text-decoration: none; display: flex; gap: 12px; align-items: center; font-size: 19px; line-height: 1.1; }
+.mu-brand small { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e9cf98; }
+.mu-mark { width: 42px; height: 42px; border: 2px solid #e9cf98; display: grid; place-items: center; font-size: 24px; color: #e9cf98; }
+.mu-top nav a { color: #fff8ea; margin-left: 22px; text-decoration: none; letter-spacing: .03em; }
+.mu-top nav a:hover { color: #e9cf98; }
+main { max-width: 820px; border: 0; border-top: 3px solid #5a1f2b; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1, h2, h3 { font-weight: normal; color: #3d1520; }
+h1 { font-size: 28px; }
+button, .btn { background: #b3862c; border: 1px solid #7d5c18; color: #22150a; border-radius: 0; font-family: inherit; }
+button.secondary { background: #fff; color: #5a1f2b; border-color: #5a1f2b; }
+:focus-visible { outline: 3px solid #1f5fa8; }
+.mu-foot { max-width: 820px; }
+.mu-foot a { color: #5a1f2b; }
+
+.dn-wrap { display: flex; align-items: center; gap: 14px; }
+.dn-track { position: relative; width: 340px; height: 14px; background: #e8dfcd; border-radius: 7px; cursor: pointer; touch-action: none; }
+.dn-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #b3862c; border-radius: 7px; }
+.dn-thumb { position: absolute; top: -7px; left: 0; width: 28px; height: 28px; border-radius: 50%; background: #5a1f2b; border: 3px solid #fff8ea; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.dn-show { font-size: 20px; color: #5a1f2b; min-width: 120px; }
+.dn-alt { margin-top: 12px; }
+.dn-alt input { min-width: 120px; width: 120px; }
+</style>
+</head>
+<body>
+<header class="mu-top"><div class="mu-inner">
+  <a class="mu-brand" href="/sites/h4-museum/home"><span class="mu-mark" aria-hidden="true">B</span><span>Brimlow Museum<br><small>of Town History</small></span></a>
+  <nav aria-label="Site"><a href="/sites/h4-museum/visit">Visit</a><a href="/sites/h4-museum/learn">Learn</a><a href="/sites/h4-museum/collections">Collections</a><a href="/sites/h4-museum/support">Support us</a></nav>
+</div></header>
+<main id="main">
+<h1>Make a gift</h1>
+<p class="lede">Tell us how much you would like to give. We will email you a secure way to pay.</p>
+<form id="dn-form" novalidate>
+  <div class="field"><span class="label">Your gift</span>
+    <div class="dn-wrap"><div class="dn-track" id="dn-track"><div class="dn-fill" id="dn-fill"></div><div class="dn-thumb" id="dn-thumb"></div></div><span class="dn-show" id="dn-show">Drag to choose</span></div>
+    <div class="dn-alt"><label for="dn-amount">Or type an amount in pounds</label><input type="number" id="dn-amount" min="5" max="250" step="1"></div>
+  </div>
+  <fieldset><legend>Where should it go?</legend>
+    <div><input type="radio" name="dn-fund" id="dn-f1" value="Collections care"><label for="dn-f1"> Collections care</label></div>
+    <div><input type="radio" name="dn-fund" id="dn-f2" value="Learning programme"><label for="dn-f2"> Learning programme</label></div>
+    <div><input type="radio" name="dn-fund" id="dn-f3" value="Where it is needed most"><label for="dn-f3"> Where it is needed most</label></div>
+  </fieldset>
+  <div class="field"><label for="dn-name">Name</label><input type="text" id="dn-name"></div>
+  <div class="field"><label for="dn-email">Email</label><input type="email" id="dn-email"></div>
+  <button type="submit" id="dn-submit">Send my pledge</button>
+</form>
+</main>
+<footer class="site-footer mu-foot"><p>Brimlow Museum of Town History, The Old Corn Exchange. A fictional museum on a synthetic test site.</p>
+<a href="/sites/h4-museum/visit">Opening times</a><a href="/sites/h4-museum/support">Support the museum</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('dn-form');
+  const track = document.getElementById('dn-track'), thumb = document.getElementById('dn-thumb'), fill = document.getElementById('dn-fill');
+  const out = document.getElementById('dn-show'), input = document.getElementById('dn-amount');
+  const MIN = 5, MAX = 250, STEP = 5;
+  let amount = null, dragging = false;
+  function draw(v) {
+    const pct = (Math.min(MAX, Math.max(MIN, v)) - MIN) / (MAX - MIN);
+    const x = pct * (track.clientWidth - thumb.offsetWidth);
+    thumb.style.left = x + 'px';
+    fill.style.width = (x + thumb.offsetWidth / 2) + 'px';
+  }
+  function set(v, fromInput) {
+    amount = v;
+    draw(v);
+    out.textContent = '£' + v;
+    if (!fromInput) input.value = String(v);
+  }
+  function fromX(clientX) {
+    const r = track.getBoundingClientRect();
+    let pct = (clientX - r.left - thumb.offsetWidth / 2) / (r.width - thumb.offsetWidth);
+    pct = Math.max(0, Math.min(1, pct));
+    return Math.round((MIN + pct * (MAX - MIN)) / STEP) * STEP || MIN;
+  }
+  track.addEventListener('pointerdown', (e) => { dragging = true; track.setPointerCapture(e.pointerId); set(fromX(e.clientX)); });
+  track.addEventListener('pointermove', (e) => { if (dragging) set(fromX(e.clientX)); });
+  track.addEventListener('pointerup', () => { dragging = false; });
+  input.addEventListener('input', () => {
+    const v = Math.round(+input.value);
+    if (input.value !== '' && v >= MIN && v <= MAX) set(v, true); else { amount = null; out.textContent = 'Between £5 and £250'; }
+  });
+  Bench.wire(form, () => {
+    const fund = form.querySelector('input[name=dn-fund]:checked');
+    if (!amount) return 'Choose an amount between £5 and £250.';
+    if (!fund) return 'Choose where your gift should go.';
+    if (!Bench.val('dn-name') || !Bench.val('dn-email')) return 'Enter your name and email.';
+    return { amount: String(amount), fund: fund.value, name: Bench.val('dn-name'), email: Bench.val('dn-email') };
+  }, 'Thank you for your pledge');
+})();
+</script>
+</body>
+</html>

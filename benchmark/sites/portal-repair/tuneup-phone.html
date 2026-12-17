@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tune-up call-back · SPOKESHAVE CYCLE WORKS</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #e9eef0; }
+.site-header { background: #0f4c5c; }
+.site-header .brand { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; }
+main { border-left: 6px solid #e36414; }
+h1 { font-family: ui-monospace, Menlo, Consolas, monospace; }
+button, .btn { background: #0f4c5c; border-color: #0f4c5c; text-transform: uppercase; letter-spacing: .05em; font-size: 13px; }
+.site-footer a { color: #0f4c5c; }
+.aside { margin-top: 18px; font-size: 14px; }
+
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">SPOKESHAVE CYCLE WORKS</span><nav><a href="/sites/portal-repair/home">Home</a></nav></header>
+<main>
+<h1>Tune-up by call-back</h1>
+<p class="lede">A mechanic calls you, talks through the bike, and books it in. Phone bookings carry a $4 booking fee, payable at the counter.</p>
+<form id="tp" novalidate>
+  <div class="row">
+    <div class="field"><label for="tp-name">Name</label><input type="text" id="tp-name"></div>
+    <div class="field"><label for="tp-phone">Phone</label><input type="tel" id="tp-phone"></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="tp-bike">Bike type</label>
+      <select id="tp-bike"><option value="">Choose&hellip;</option><option>Road</option><option>Mountain</option><option>Hybrid</option><option>Cargo</option><option>Kids'</option></select></div>
+    <div class="field"><label for="tp-depth">Service depth</label>
+      <select id="tp-depth"><option value="">Choose&hellip;</option><option>Basic</option><option>Standard</option><option>Complete</option></select></div>
+  </div>
+  <div class="field"><label for="tp-when">Best time to call</label>
+    <select id="tp-when"><option value="">Choose&hellip;</option><option>Morning</option><option>Lunchtime</option><option>After 17:00</option></select></div>
+  <div class="field"><label><input type="checkbox" id="tp-fee"> I accept the $4 phone booking fee</label></div>
+  <button type="submit">Request call-back</button>
+</form>
+</main>
+<footer class="site-footer">Spokeshave Cycle Works (fictional shop). <a href="/sites/portal-repair/home">Workshop home</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+Bench.wire(document.getElementById('tp'), () => {
+  const f = { name: Bench.val('tp-name'), phone: Bench.val('tp-phone'), bike: Bench.val('tp-bike'), depth: Bench.val('tp-depth'), when: Bench.val('tp-when') };
+  if (!f.name || !f.phone) return 'Add your name and phone number.';
+  if (!f.bike || !f.depth) return 'Choose the bike type and service depth.';
+  if (!f.when) return 'Choose when we should call.';
+  if (!document.getElementById('tp-fee').checked) return 'Please accept the booking fee.';
+  f.fee = '4';
+  return f;
+}, 'Call-back requested');
+</script>
+</body>
+</html>

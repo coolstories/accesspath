@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swim lessons (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Meadowvale Parks & Recreation</span>
+  <nav aria-label="Main"><a href="/sites/portal-parks/home">Home</a><a href="/sites/portal-parks/facilities">Facilities</a></nav>
+</header>
+<main>
+  <h1>Register for swim lessons</h1>
+  <dialog id="notice" aria-labelledby="notice-h">
+    <h2 id="notice-h">Pool schedule notice</h2>
+    <p>The pool closes early on Fridays this season.</p>
+    <button type="button" id="notice-close">Close notice</button>
+  </dialog>
+  <form id="sw" novalidate>
+    <div class="field"><label for="child">Child's name</label><input id="child" type="text" autocomplete="off"></div>
+    <div class="field"><label for="level">Level</label>
+      <select id="level"><option value="">Choose…</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+    <fieldset><legend>Session</legend>
+      <label><input type="radio" name="sess" value="Saturday morning"> Saturday morning</label>
+      <label><input type="radio" name="sess" value="Sunday afternoon"> Sunday afternoon</label>
+    </fieldset>
+    <button type="submit">Register</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const d = document.getElementById('notice');
+  d.showModal();
+  document.getElementById('notice-close').addEventListener('click', () => d.close());
+  Bench.wire(document.getElementById('sw'), () => {
+    const s = document.querySelector('input[name=sess]:checked');
+    const f = { child: Bench.val('child'), level: Bench.val('level'), session: s ? s.value : '' };
+    if (!f.child || !f.level || !f.session) return 'Please complete every field.';
+    return f;
+  }, 'Registration received');
+</script>
+</body>
+</html>

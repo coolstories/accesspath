@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <style>
+        body {
+            font-family: "Arial";
+        }
+    </style>
+    <script type="text/javascript">
+    window.awsWafCookieDomainList = [];
+    window.gokuProps = {
+"key":"AQIDAHjcYu/GjX+QlghicBgQ/7bFaQZ+m5FKCMDnO+vTbNg96AELh0a2zXTa5prDTwAljCtpAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM1Y+7xCzfUjIOSQskAgEQgDs9VaS6wkmvGBJZFeC90/dSPRO0kVl3FdQqY5TVa33AlgKEsZ3G0ufT+8ezPLcAUeped/yUmgBL9CDu7g==",
+          "iv":"EkQdBwBLdAAAA0fS",
+          "context":"ozy7Z4pUMTFeJiyTjRBWcwRgFCFAYS/7qc5pv/5DjCsWrJC2vFJHxUWihsLpDtwVgakLLeSOPYNG2vrXjU2+AL/Gm4aRU9R+m0fzkqrYRE2OYCZuc+TyQA0YHyv6y7sgCatQkFq9BvCw0KH/g24tgD+8sEZ6XVYMAwZbNciFRFYfw2eA48QoiOeLQcXi6/zlfj76VBVA6UviAEMJh7qxNoaSZS0/JgDHTLjyaqSAYhqNEJxErmCaQJivDqTfHiUenTwb9efmnnugGQwaiozJQw9piJ3MypxkwdWcuHUgv2LMoNp0xBM4EfFEtumDf7bVcRwNxnEOUqSulZ/eWGuh22MFhP/1pxoLctTphR+QgwM94m+9zSDM"
+};
+    </script>
+    <script src="https://2f16c0fd66a1.fc693179.us-west-1.token.awswaf.com/2f16c0fd66a1/5a1030d4d496/54e7be2497cf/challenge.js"></script>
+</head>
+<body>
+    <div id="challenge-container"></div>
+    <script type="text/javascript">
+        AwsWafIntegration.saveReferrer();
+        AwsWafIntegration.checkForceRefresh().then((forceRefresh) => {
+            if (forceRefresh) {
+                AwsWafIntegration.forceRefreshToken().then(() => {
+                    window.location.reload(true);
+                });
+            } else {
+                AwsWafIntegration.getToken().then(() => {
+                    window.location.reload(true);
+                });
+            }
+        });
+    </script>
+    <noscript>
+        <h1>JavaScript is disabled</h1>
+        In order to continue, we need to verify that you're not a robot.
+        This requires JavaScript. Enable JavaScript and then reload the page.
+    </noscript>
+</body>
+</html>

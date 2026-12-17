@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Book the studio</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+.marks, .band { display: grid; grid-template-columns: repeat(12, 1fr); width: 100%; max-width: 600px; }
+.band { border: 2px solid #222; height: 36px; user-select: none; }
+.band .q { border-right: 1px dotted #999; }
+.band .q.on { background: #3a6ea5; }
+.marks span { font-size: 11px; }
+</style></head>
+<body><main id="main"><h1>Book the studio</h1>
+<form id="f" novalidate>
+ <div class="field"><span class="label">Hours</span>
+  <div class="marks" aria-hidden="true"><span>10</span><span></span><span>11</span><span></span><span>12</span><span></span><span>13</span><span></span><span>14</span><span></span><span>15</span><span></span></div>
+  <div class="band" id="band"></div>
+  <p id="said" aria-live="polite">No hours chosen.</p></div>
+ <button type="submit">Book studio</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, the studio is booked.</p>');
+}
+</script>
+<script>
+const band=document.getElementById('band');
+for(let i=0;i<12;i++){ const d=document.createElement('div'); d.className='q'; const m=10*60+30*i; d.dataset.t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); band.appendChild(d); }
+const qs=[...band.children]; let a=-1,b=-1,span=null;
+function paint(){ const lo=Math.min(a,b),hi=Math.max(a,b); qs.forEach((q,i)=>q.classList.toggle('on',i>=lo&&i<=hi)); }
+band.addEventListener('mousedown',e=>{ const q=e.target.closest('.q'); if(!q) return; e.preventDefault(); a=b=qs.indexOf(q); paint(); });
+band.addEventListener('mousemove',e=>{ if(a<0||!(e.buttons&1)) return; const q=e.target.closest('.q'); if(!q) return; b=qs.indexOf(q); paint(); });
+document.addEventListener('mouseup',()=>{ if(a<0) return; const lo=Math.min(a,b),hi=Math.max(a,b); const m=10*60+30*(hi+1);
+  span={start:qs[lo].dataset.t, end:String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+  document.getElementById('said').textContent='Chosen: '+span.start+' to '+span.end; a=-1; });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!span) return; apSubmit('span-hours',span);});
+</script></body></html>

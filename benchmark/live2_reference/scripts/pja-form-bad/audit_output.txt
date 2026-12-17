@@ -1,0 +1,178 @@
+{
+ "mouse": {
+  "empty_submit": {
+   "aborted": [],
+   "navs": [],
+   "url_after": "https://pauljadam.com/csunmobile/form-bad.html",
+   "submit_events": 1,
+   "defaultPrevented": true,
+   "state": {
+    "inputs": [
+     "First Name *=",
+     "Last Name *=",
+     "Email Address *=",
+     "Phone # *=",
+     "Street Address *=",
+     "Apt, Suite or Floor (Optional)=",
+     "City *=",
+     "Zip Code *=",
+     "Website *="
+    ],
+    "checkboxes": [
+     "emailMe:false",
+     "callMe:false",
+     "mailMe:false"
+    ],
+    "state": "State *",
+    "message": "",
+    "errors": 12
+   }
+  },
+  "before_submit": {
+   "inputs": [
+    "First Name *=Test",
+    "Last Name *=Person",
+    "Email Address *=test@example.test",
+    "Phone # *=5550100",
+    "Street Address *=1 Test Street",
+    "Apt, Suite or Floor (Optional)=Apt 1",
+    "City *=Testville",
+    "Zip Code *=00000",
+    "Website *=https://example.test"
+   ],
+   "checkboxes": [
+    "emailMe:true",
+    "callMe:true",
+    "mailMe:true"
+   ],
+   "state": "CA",
+   "message": "Test message",
+   "errors": 12
+  },
+  "full_submit": {
+   "aborted": [
+    [
+     "POST",
+     "https://pauljadam.com/csunmobile/form-bad.html"
+    ]
+   ],
+   "navs": [],
+   "url_after": "chrome-error://chromewebdata/",
+   "document_replaced": "Page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')"
+  }
+ },
+ "keyboard": {
+  "tabs_to_first_field": 7,
+  "empty_submit_via_enter": {
+   "aborted": [],
+   "navs": [],
+   "url_after": "https://pauljadam.com/csunmobile/form-bad.html",
+   "submit_events": 1,
+   "defaultPrevented": true,
+   "state": {
+    "inputs": [
+     "First Name *=",
+     "Last Name *=",
+     "Email Address *=",
+     "Phone # *=",
+     "Street Address *=",
+     "Apt, Suite or Floor (Optional)=",
+     "City *=",
+     "Zip Code *=",
+     "Website *="
+    ],
+    "checkboxes": [
+     "emailMe:false",
+     "callMe:false",
+     "mailMe:false"
+    ],
+    "state": "State *",
+    "message": "",
+    "errors": 12
+   }
+  },
+  "before_submit": {
+   "inputs": [
+    "First Name *=Test",
+    "Last Name *=Person",
+    "Email Address *=test@example.test",
+    "Phone # *=5550100",
+    "Street Address *=1 Test Street",
+    "Apt, Suite or Floor (Optional)=Apt 1",
+    "City *=Testville",
+    "Zip Code *=00000",
+    "Website *=https://example.test"
+   ],
+   "checkboxes": [
+    "emailMe:true",
+    "callMe:true",
+    "mailMe:true"
+   ],
+   "state": "CA",
+   "message": "Test message",
+   "errors": 12
+  },
+  "full_submit": {
+   "aborted": [
+    [
+     "POST",
+     "https://pauljadam.com/csunmobile/form-bad.html"
+    ]
+   ],
+   "navs": [],
+   "url_after": "chrome-error://chromewebdata/",
+   "document_replaced": "Page.evaluate: TypeError: Cannot read properties of null (reading 'querySelectorAll')"
+  },
+  "log": [
+   "Tab -> A \"Workshop\"",
+   "Tab -> A \"Form Bad\"",
+   "Tab -> A \"Form ARIA\"",
+   "Tab -> A \"Form HTML5\"",
+   "Tab -> A \"Accordion Bad\"",
+   "Tab -> A \"Accordion ARIA\"",
+   "Tab -> INPUT \"firstName\"",
+   "Enter -> INPUT \"firstName\"",
+   "(field placeholder: First Name *)",
+   "type 'Test'",
+   "Tab -> INPUT \"lastName\"",
+   "(field placeholder: Last Name *)",
+   "type 'Person'",
+   "Tab -> INPUT \"email\"",
+   "(field placeholder: Email Address *)",
+   "type 'test@example.test'",
+   "Tab -> INPUT \"phone\"",
+   "(field placeholder: Phone # *)",
+   "type '5550100'",
+   "Tab -> INPUT \"street\"",
+   "(field placeholder: Street Address *)",
+   "type '1 Test Street'",
+   "Tab -> INPUT#apt \"apt\"",
+   "(field placeholder: Apt, Suite or Floor (Optional))",
+   "type 'Apt 1'",
+   "Tab -> INPUT \"lastName\"",
+   "(field placeholder: City *)",
+   "type 'Testville'",
+   "Tab -> SELECT#state \"State * Alabama Alaska Arizona Arkansas California\"",
+   "select value before: State *",
+   "ArrowDown -> SELECT#state \"State * Alabama Alaska Arizona Arkansas California\"",
+   "select value after ArrowDown: State *",
+   "Escape -> SELECT#state \"State * Alabama Alaska Arizona Arkansas California\"",
+   "type 'Cal'",
+   "select value: CA",
+   "Tab -> INPUT \"zip\"",
+   "type '00000'",
+   "Tab -> INPUT \"website\"",
+   "type 'https://example.test'",
+   "Tab -> INPUT \"emailMe\"",
+   "Space -> INPUT \"emailMe\"",
+   "Tab -> INPUT \"callMe\"",
+   "Space -> INPUT \"callMe\"",
+   "Tab -> INPUT \"mailMe\"",
+   "Space -> INPUT \"mailMe\"",
+   "Tab -> TEXTAREA \"message\"",
+   "type 'Test message'",
+   "Tab -> BUTTON \"Submit Contact Form\"",
+   "Enter -> BODY"
+  ]
+ }
+}

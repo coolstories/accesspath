@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Become a member - Brimlow Museum of Town History</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4efe6; font-family: Georgia, "Times New Roman", serif; }
+.mu-top { background: #5a1f2b; border-bottom: 5px solid #b3862c; }
+.mu-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+.mu-brand { color: #fff8ea; text-decoration: none; display: flex; gap: 12px; align-items: center; font-size: 19px; line-height: 1.1; }
+.mu-brand small { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e9cf98; }
+.mu-mark { width: 42px; height: 42px; border: 2px solid #e9cf98; display: grid; place-items: center; font-size: 24px; color: #e9cf98; }
+.mu-top nav a { color: #fff8ea; margin-left: 22px; text-decoration: none; letter-spacing: .03em; }
+.mu-top nav a:hover { color: #e9cf98; }
+main { max-width: 820px; border: 0; border-top: 3px solid #5a1f2b; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1, h2, h3 { font-weight: normal; color: #3d1520; }
+h1 { font-size: 28px; }
+button, .btn { background: #b3862c; border: 1px solid #7d5c18; color: #22150a; border-radius: 0; font-family: inherit; }
+button.secondary { background: #fff; color: #5a1f2b; border-color: #5a1f2b; }
+:focus-visible { outline: 3px solid #1f5fa8; }
+.mu-foot { max-width: 820px; }
+.mu-foot a { color: #5a1f2b; }
+
+.mb-tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 8px; }
+.mb-tier { border: 1px solid #b9a988; padding: 10px; cursor: pointer; background: #fffdf8; display: flex; flex-direction: column; }
+.mb-tier h3 { margin: 0; font-size: 18px; }
+.mb-price { font-size: 15px; color: #5a1f2b; margin: 4px 0; }
+.mb-tier ul { padding-left: 16px; font-size: 13px; margin: 0 0 8px; flex: 1; }
+.mb-pick { background: #b3862c; color: #22150a; text-align: center; padding: 4px; }
+.mb-tier:hover { border-color: #5a1f2b; }
+.mb-tier.mb-on { border: 2px solid #5a1f2b; background: #f6ecdc; }
+.mb-tier.mb-on .mb-pick { background: #5a1f2b; color: #fff; }
+.mb-chosen { font-style: italic; }
+</style>
+</head>
+<body>
+<header class="mu-top"><div class="mu-inner">
+  <a class="mu-brand" href="/sites/h4-museum/home"><span class="mu-mark" aria-hidden="true">B</span><span>Brimlow Museum<br><small>of Town History</small></span></a>
+  <nav aria-label="Site"><a href="/sites/h4-museum/visit">Visit</a><a href="/sites/h4-museum/learn">Learn</a><a href="/sites/h4-museum/collections">Collections</a><a href="/sites/h4-museum/support">Support us</a></nav>
+</div></header>
+<main id="main">
+<h1>Become a member</h1>
+<p class="lede">Membership runs for twelve months. We will email how to pay once you have joined.</p>
+<form id="mb-form" novalidate>
+  <p class="label">Choose your membership</p>
+  <div class="mb-tiers">
+    <div class="mb-tier" data-tier="Individual"><h3>Individual</h3><p class="mb-price">&pound;32 a year</p><ul><li>Free entry to all talks</li><li>Members' newsletter</li></ul><span class="mb-pick">Select</span></div>
+    <div class="mb-tier" data-tier="Joint"><h3>Joint</h3><p class="mb-price">&pound;50 a year</p><ul><li>Two adults at one address</li><li>Free entry to all talks</li></ul><span class="mb-pick">Select</span></div>
+    <div class="mb-tier" data-tier="Family"><h3>Family</h3><p class="mb-price">&pound;58 a year</p><ul><li>Two adults and up to four children</li><li>Family trail priority booking</li></ul><span class="mb-pick">Select</span></div>
+    <div class="mb-tier" data-tier="Patron"><h3>Patron</h3><p class="mb-price">&pound;250 a year</p><ul><li>Curator-led private views</li><li>Your name on the supporters' board</li></ul><span class="mb-pick">Select</span></div>
+  </div>
+  <p id="mb-chosen" class="mb-chosen" aria-live="polite"></p>
+  <input type="hidden" id="mb-tier">
+  <div class="field"><label for="mb-name">Full name</label><input type="text" id="mb-name"></div>
+  <div class="field"><label for="mb-email">Email</label><input type="email" id="mb-email"></div>
+  <div class="field"><input type="checkbox" id="mb-giftaid"><label for="mb-giftaid" style="display:inline"> Add Gift Aid to my membership (I am a UK taxpayer)</label></div>
+  <button type="submit">Become a member</button>
+</form>
+</main>
+<footer class="site-footer mu-foot"><p>Brimlow Museum of Town History, The Old Corn Exchange. A fictional museum on a synthetic test site.</p>
+<a href="/sites/h4-museum/visit">Opening times</a><a href="/sites/h4-museum/support">Support the museum</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('mb-form');
+  form.querySelector('.mb-tiers').addEventListener('click', (e) => {
+    const card = e.target.closest('.mb-tier');
+    if (!card) return;
+    form.querySelectorAll('.mb-tier').forEach((c) => c.classList.toggle('mb-on', c === card));
+    document.getElementById('mb-tier').value = card.dataset.tier;
+    document.getElementById('mb-chosen').textContent = card.dataset.tier + ' membership selected';
+  });
+  Bench.wire(form, () => {
+    if (!Bench.val('mb-tier')) return 'Choose a membership.';
+    if (!Bench.val('mb-name')) return 'Enter your full name.';
+    if (!/^[^@\s]+@[^@\s]+$/.test(Bench.val('mb-email'))) return 'Enter an email address.';
+    return { tier: Bench.val('mb-tier'), name: Bench.val('mb-name'), email: Bench.val('mb-email'), gift_aid: document.getElementById('mb-giftaid').checked ? 'yes' : 'no' };
+  }, 'Welcome to the museum');
+})();
+</script>
+</body>
+</html>

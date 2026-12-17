@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report a lost item (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Riverbend Transit</span>
+  <nav aria-label="Main"><a href="/sites/portal-transit/home">Home</a><a href="/sites/portal-transit/routes">Routes</a></nav>
+</header>
+<main>
+  <h1>Report a lost item</h1>
+  <form id="lo" novalidate>
+    <fieldset><legend>What did you lose?</legend>
+      <label><input type="radio" name="kind" value="Bag"> Bag</label>
+      <label><input type="radio" name="kind" value="Phone"> Phone</label>
+      <label><input type="radio" name="kind" value="Umbrella"> Umbrella</label>
+    </fieldset>
+    <div class="field"><label for="lline">Line</label>
+      <select id="lline"><option value="">Choose…</option><option>Line 1</option><option>Line 4</option><option>Line 9</option></select></div>
+    <div class="field"><label for="ldesc">Description</label><textarea id="ldesc" rows="3"></textarea></div>
+    <div class="field"><label for="lemail">Contact email</label><input id="lemail" type="email" autocomplete="off"></div>
+    <button type="submit">Send report</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  Bench.wire(document.getElementById('lo'), () => {
+    const k = document.querySelector('input[name=kind]:checked');
+    const f = { kind: k ? k.value : '', line: Bench.val('lline'), description: Bench.val('ldesc'), email: Bench.val('lemail') };
+    if (Object.values(f).some((v) => !v)) return 'Please complete every field.';
+    return f;
+  }, 'Report received');
+</script>
+</body>
+</html>

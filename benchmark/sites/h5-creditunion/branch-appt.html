@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a branch appointment | Brackenridge Community Credit Union</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eef2f6; }
+.site-header.cu { background: #102a43; }
+.cu .brand small { font-weight: 400; opacity: .8; }
+.cu nav a { color: #d9e8f5; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(16,42,67,.12); }
+button, .btn { background: #0f766e; border-color: #0f766e; border-radius: 6px; }
+button.secondary, .btn.secondary { background: #fff; color: #0f766e; }
+h1 { color: #102a43; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 20px; }
+.tile { border: 1px solid #c4d3e0; border-radius: 10px; padding: 14px; cursor: pointer; background: #f7fafc; }
+.tile:hover { border-color: #0f766e; box-shadow: 0 2px 6px rgba(15,118,110,.2); }
+.tile h2 { margin: 0 0 4px; font-size: 16px; color: #0f766e; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: #102a43; color: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 90; display: flex; gap: 12px; align-items: center; }
+.toast button { background: transparent; border-color: #7fb8b3; }
+.link-list li { margin: 0 0 8px; }
+
+.blist { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.blist button[aria-pressed=true] { background: #0f766e; color: #fff; }
+.times { display: flex; gap: 14px; min-height: 40px; }
+.times .day { display: flex; flex-direction: column; gap: 6px; }
+.times .dayname { font-weight: 600; font-size: 13px; }
+
+</style>
+</head>
+<body>
+<header class="site-header cu">
+  <span class="brand">Brackenridge <small>Community Credit Union</small></span>
+  <nav aria-label="Primary">
+    <a href="/sites/h5-creditunion/home">Home</a><a href="/sites/h5-creditunion/accounts">Accounts</a><a href="/sites/h5-creditunion/loans">Loans</a><a href="/sites/h5-creditunion/branches">Branches</a><a href="/sites/h5-creditunion/member-hub">Member hub</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Book a branch appointment</h1>
+<p class="lede">Meet a member advisor about loans, mortgages or opening accounts. Appointments last 30 minutes.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="bq">Find a branch</label><input type="text" id="bq" placeholder="Town or street" autocomplete="off"></div>
+  <ul id="branch-list" class="blist"></ul>
+  <p id="branch-out" class="hint" aria-live="polite">No branch selected.</p>
+  <div class="field"><label for="breason">What would you like to talk about?</label>
+    <select id="breason"><option value="">Choose</option><option>Mortgage</option><option>Car loan</option><option>Opening an account</option><option>Something else</option></select></div>
+  <div class="field"><span class="label">Appointment time</span><div id="times" class="times"><p class="hint">Choose a branch to see times.</p></div>
+    <p id="time-out" class="hint" aria-live="polite"></p></div>
+  <div class="field"><label for="bname">Your name</label><input type="text" id="bname"></div>
+  <div class="field"><label for="bemail">Email</label><input type="email" id="bemail"></div>
+  <button type="submit">Confirm appointment</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-creditunion/open-account-form">Simple application forms</a><a href="/sites/h5-creditunion/branches">Branch hours</a></p>
+  <p>Brackenridge Community Credit Union is fictional. Synthetic test site; no real accounts or money.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const BRANCHES = ['Millbrook Road', 'Harbour Street', 'Eastfield Mall', 'Kingsley Square', 'Riverside Park', 'Old Mill Lane'];
+const DAYS = ['Tue 15 Sep', 'Wed 16 Sep', 'Thu 17 Sep'];
+const TIMES = ['9:30', '11:00', '13:30', '15:00'];
+const form = document.getElementById('f');
+const ul = document.getElementById('branch-list');
+const times = document.getElementById('times');
+let branch = '', slot = '';
+function renderBranches() {
+  const q = document.getElementById('bq').value.trim().toLowerCase();
+  ul.innerHTML = '';
+  BRANCHES.filter((b) => b.toLowerCase().includes(q)).forEach((b) => {
+    const li = document.createElement('li'); const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'secondary branch-btn'; btn.textContent = b;
+    btn.setAttribute('aria-pressed', String(b === branch));
+    btn.addEventListener('click', () => choose(b));
+    li.append(btn); ul.append(li);
+  });
+}
+function choose(b) {
+  branch = b; slot = '';
+  document.getElementById('branch-out').textContent = 'Branch: ' + b;
+  document.getElementById('time-out').textContent = '';
+  renderBranches();
+  times.innerHTML = '<p class="hint">Loading available times...</p>';
+  setTimeout(() => {
+    times.innerHTML = '';
+    DAYS.forEach((d, di) => {
+      const col = document.createElement('div'); col.className = 'day';
+      const h = document.createElement('div'); h.className = 'dayname'; h.textContent = d; col.append(h);
+      TIMES.forEach((t, ti) => {
+        if ((di + ti + b.length) % 5 === 0) return;
+        const s = document.createElement('div'); s.className = 'slot'; s.dataset.slot = d + ' ' + t; s.textContent = t; col.append(s);
+      });
+      times.append(col);
+    });
+  }, 400);
+}
+times.addEventListener('pointerup', (e) => {
+  const s = e.target.closest('.slot'); if (!s) return;
+  slot = s.dataset.slot;
+  times.querySelectorAll('.slot').forEach((x) => x.classList.toggle('selected', x === s));
+  document.getElementById('time-out').textContent = 'Time: ' + slot;
+});
+document.getElementById('bq').addEventListener('input', renderBranches);
+renderBranches();
+Bench.wire(form, () => {
+  if (!branch) return 'Choose a branch.';
+  const reason = Bench.val('breason');
+  if (!reason) return 'Choose what you would like to talk about.';
+  if (!slot) return 'Choose an appointment time.';
+  const name = Bench.val('bname'), email = Bench.val('bemail');
+  if (!name || !email.includes('@')) return 'Enter your name and email.';
+  return { branch, reason, slot, name, email };
+}, 'Appointment booked');
+
+</script>
+</body>
+</html>

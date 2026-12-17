@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account alerts | Brackenridge Community Credit Union</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eef2f6; }
+.site-header.cu { background: #102a43; }
+.cu .brand small { font-weight: 400; opacity: .8; }
+.cu nav a { color: #d9e8f5; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(16,42,67,.12); }
+button, .btn { background: #0f766e; border-color: #0f766e; border-radius: 6px; }
+button.secondary, .btn.secondary { background: #fff; color: #0f766e; }
+h1 { color: #102a43; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 20px; }
+.tile { border: 1px solid #c4d3e0; border-radius: 10px; padding: 14px; cursor: pointer; background: #f7fafc; }
+.tile:hover { border-color: #0f766e; box-shadow: 0 2px 6px rgba(15,118,110,.2); }
+.tile h2 { margin: 0 0 4px; font-size: 16px; color: #0f766e; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: #102a43; color: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 90; display: flex; gap: 12px; align-items: center; }
+.toast button { background: transparent; border-color: #7fb8b3; }
+.link-list li { margin: 0 0 8px; }
+
+.sw-row { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.switch { width: 52px; height: 28px; border-radius: 14px; background: #9aa5b1; border: 0; padding: 3px; }
+.switch .knob { display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch[aria-checked=true] { background: #0f766e; } .switch[aria-checked=true] .knob { transform: translateX(24px); }
+
+</style>
+</head>
+<body>
+<header class="site-header cu">
+  <span class="brand">Brackenridge <small>Community Credit Union</small></span>
+  <nav aria-label="Primary">
+    <a href="/sites/h5-creditunion/home">Home</a><a href="/sites/h5-creditunion/accounts">Accounts</a><a href="/sites/h5-creditunion/loans">Loans</a><a href="/sites/h5-creditunion/branches">Branches</a><a href="/sites/h5-creditunion/member-hub">Member hub</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Account alerts</h1>
+<p class="lede">Get a message when something happens on your accounts.</p>
+<form id="f" novalidate>
+  <div class="sw-row"><button type="button" role="switch" aria-checked="true" class="switch" id="sw-low" aria-labelledby="l-low"><span class="knob" aria-hidden="true"></span></button><span id="l-low">Low balance</span></div>
+  <div class="sw-row"><button type="button" role="switch" aria-checked="false" class="switch" id="sw-big" aria-labelledby="l-big"><span class="knob" aria-hidden="true"></span></button><span id="l-big">Withdrawals over $500</span></div>
+  <div class="sw-row"><button type="button" role="switch" aria-checked="false" class="switch" id="sw-dep" aria-labelledby="l-dep"><span class="knob" aria-hidden="true"></span></button><span id="l-dep">Deposits received</span></div>
+  <div class="field"><label for="threshold">Low balance threshold (USD)</label><input type="text" id="threshold" value="100" inputmode="numeric"></div>
+  <div class="field"><label for="mobile">Mobile number</label><input type="tel" id="mobile" placeholder="555-010-0000">
+    <p class="hint">We text a code to this number to confirm changes.</p></div>
+  <fieldset><legend>Send alerts by</legend>
+    <label><input type="radio" name="via" value="Text"> Text message</label>
+    <label><input type="radio" name="via" value="Email"> Email</label>
+    <label><input type="radio" name="via" value="Both"> Both</label>
+  </fieldset>
+  <button type="submit">Save alert settings</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-creditunion/open-account-form">Simple application forms</a><a href="/sites/h5-creditunion/branches">Branch hours</a></p>
+  <p>Brackenridge Community Credit Union is fictional. Synthetic test site; no real accounts or money.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+document.querySelectorAll('[role=switch]').forEach((s) => s.addEventListener('click', () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'))));
+const mobile = document.getElementById('mobile');
+mobile.addEventListener('keydown', (e) => {
+  const ok = /^[0-9]$/.test(e.key) || ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight'].includes(e.key);
+  if (!ok) e.preventDefault();
+});
+mobile.addEventListener('input', () => {
+  const d = mobile.value.replace(/[^0-9]/g, '').slice(0, 10);
+  mobile.value = d.length > 6 ? d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;
+});
+Bench.wire(form, () => {
+  const on = Array.from(document.querySelectorAll('[role=switch]')).filter((s) => s.getAttribute('aria-checked') === 'true').map((s) => document.getElementById(s.getAttribute('aria-labelledby')).textContent);
+  if (!on.length) return 'Turn on at least one alert.';
+  const digits = mobile.value.replace(/[^0-9]/g, '');
+  if (digits.length !== 10) return 'Enter a 10-digit mobile number.';
+  const via = form.querySelector('input[name=via]:checked');
+  if (!via) return 'Choose how to receive alerts.';
+  return { alerts: on.join(', '), threshold: Bench.val('threshold'), mobile: digits, via: via.value };
+}, 'Alert settings saved');
+
+</script>
+</body>
+</html>

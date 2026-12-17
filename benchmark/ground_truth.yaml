@@ -1,0 +1,274 @@
+# Benchmark ground truth. EVALUATION ONLY.
+#
+# This file is read by the benchmark harness and the results UI. It is never passed to an
+# agent, the planner, or the differential analyzer (enforced by tests/test_ground_truth_isolation.py).
+#
+# keyboard_blocker: a keyboard-only user cannot complete the task (the "positive" class).
+# culprit: CSS selector of the element responsible (used only to map axe-core nodes for the
+#          element-mapped baseline and to check that findings point at the right element).
+# issues: non-blocking issue kinds a correct tool should also report.
+# split: dev = used while developing agents/analyzer; heldout = authored after the freeze
+#        commit and never used to tune behaviour (see DEVELOPMENT_LOG.md).
+
+# ----------------------------------------------------------------------------- dev split
+
+ctrl-div-button-registration:
+  category: inaccessible_control
+  split: dev
+  issue: Submit control is a <div> with a click handler; no role, not focusable.
+  wcag: ["2.1.1", "4.1.2"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#create"}
+    fixed: {keyboard_blocker: false, culprit: "#create"}
+
+ctrl-span-checkbox-library:
+  category: inaccessible_control
+  split: dev
+  issue: Required checkbox is a focusable span with role=checkbox that toggles on click only.
+  wcag: ["2.1.1"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#agree"}
+    fixed: {keyboard_blocker: false, culprit: "#agree"}
+
+focus-roving-radiogroup-appointment:
+  category: focus_management
+  split: dev
+  issue: Custom radiogroup uses roving tabindex but arrow keys do nothing; only clicks select.
+  wcag: ["2.1.1"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#slots"}
+    fixed: {keyboard_blocker: false, culprit: "#slots"}
+
+form-datepicker-readonly-enrollment:
+  category: form_datepicker
+  split: dev
+  issue: Date field is readonly and the calendar opens only on click; calendar cells are click-only divs.
+  wcag: ["2.1.1"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#start"}
+    fixed: {keyboard_blocker: false, culprit: "#start"}
+
+modal-cookie-banner-div-accept:
+  category: modal_dialog
+  split: dev
+  issue: Consent dialog blocks the page and its only dismiss control is a non-focusable div.
+  wcag: ["2.1.1", "2.1.2"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#accept"}
+    fixed: {keyboard_blocker: false, culprit: "#accept"}
+
+modal-no-focus-move-checkout:
+  category: modal_dialog
+  split: dev
+  issue: Confirmation dialog opens without moving focus into it; still operable by tabbing forward.
+  wcag: ["2.4.3"]
+  variants:
+    broken: {keyboard_blocker: false, culprit: ".dialog", issues: [dialog_opened_focus_outside]}
+    fixed: {keyboard_blocker: false, culprit: ".dialog"}
+
+trap-rich-text-notes:
+  category: keyboard_trap
+  split: dev
+  issue: Contenteditable notes editor captures Tab (inserts indentation) and offers no way out.
+  wcag: ["2.1.2"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#notes"}
+    fixed: {keyboard_blocker: false, culprit: "#notes"}
+
+ok-native-registration:
+  category: accessible_control
+  split: dev
+  issue: Native form controls throughout; no barrier (negative control).
+  variants:
+    accessible: {keyboard_blocker: false}
+
+ok-apg-datepicker-appointment:
+  category: accessible_control
+  split: dev
+  issue: WAI-ARIA APG date picker dialog; keyboard operable (negative control).
+  variants:
+    accessible: {keyboard_blocker: false}
+
+ok-apg-combobox-course:
+  category: accessible_control
+  split: dev
+  issue: WAI-ARIA APG combobox with listbox popup; keyboard operable (negative control).
+  variants:
+    accessible: {keyboard_blocker: false}
+
+# ------------------------------------------------------------------------- heldout split
+# Authored after freeze commit 5a559d3. Not used to change agents or the analyzer.
+
+trap-autocomplete-city-shipping:
+  category: keyboard_trap
+  split: heldout
+  issue: City autocomplete repurposes Tab/Shift+Tab to cycle suggestions; focus cannot leave the field.
+  wcag: ["2.1.2"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#city"}
+    fixed: {keyboard_blocker: false, culprit: "#city"}
+
+trap-map-store-pickup:
+  category: keyboard_trap
+  split: heldout
+  issue: Store map (role=application) captures Tab to step between markers; focus cannot leave the map.
+  wcag: ["2.1.2"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#map"}
+    fixed: {keyboard_blocker: false, culprit: "#map"}
+
+trap-video-player-orientation:
+  category: keyboard_trap
+  split: heldout
+  issue: Video player's fullscreen focus trap is always on; Tab cycles inside the player controls between two form fields.
+  wcag: ["2.1.2"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#player"}
+    fixed: {keyboard_blocker: false, culprit: "#player"}
+
+trap-grid-timesheet:
+  category: keyboard_trap
+  split: heldout
+  issue: Hours grid wraps Tab from the last cell to the first; focus cannot reach the fields after it.
+  wcag: ["2.1.2"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#grid"}
+    fixed: {keyboard_blocker: false, culprit: "#grid"}
+
+ctrl-link-no-href-newsletter:
+  category: inaccessible_control
+  split: heldout
+  issue: Subscribe control is an <a> without href (click handler only); not focusable.
+  wcag: ["2.1.1", "4.1.2"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#sub"}
+    fixed: {keyboard_blocker: false, culprit: "#sub"}
+
+ctrl-mousedown-pickup-slots:
+  category: inaccessible_control
+  split: heldout
+  issue: Time-slot buttons are focusable but respond only to mousedown; Enter and Space do nothing.
+  wcag: ["2.1.1"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: ".slots"}
+    fixed: {keyboard_blocker: false, culprit: ".slots"}
+
+ctrl-custom-select-shipping:
+  category: inaccessible_control
+  split: heldout
+  issue: Custom shipping-method combobox is focusable but opens and selects only with the mouse.
+  wcag: ["2.1.1"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#ship"}
+    fixed: {keyboard_blocker: false, culprit: "#ship"}
+
+modal-promo-close-span:
+  category: modal_dialog
+  split: heldout
+  issue: Promotional modal traps focus; its only close control is a click-only span and Escape is ignored.
+  wcag: ["2.1.1", "2.1.2"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#close"}
+    fixed: {keyboard_blocker: false, culprit: "#close"}
+
+modal-focus-trap-wrong-selector:
+  category: modal_dialog
+  split: heldout
+  issue: Dialog focus-management script uses the wrong container selector and sets tabindex=-1 on the dialog's own fields.
+  wcag: ["2.1.1", "2.4.3"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#street"}
+    fixed: {keyboard_blocker: false, culprit: "#street"}
+
+modal-focus-return-lost-cart:
+  category: modal_dialog
+  split: heldout
+  issue: After confirming item removal the dialog and row are removed and focus falls to the document body.
+  wcag: ["2.4.3"]
+  variants:
+    broken: {keyboard_blocker: false, culprit: "#cart", issues: [focus_lost]}
+    fixed: {keyboard_blocker: false, culprit: "#cart"}
+
+focus-popover-closes-on-blur:
+  category: focus_management
+  split: heldout
+  issue: Filters popover closes when its toggle loses focus, so Tab can never move into the panel.
+  wcag: ["2.1.1", "2.4.3"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#fpanel"}
+    fixed: {keyboard_blocker: false, culprit: "#fpanel"}
+
+focus-wizard-step-lost:
+  category: focus_management
+  split: heldout
+  issue: Wizard hides the current step on Continue without moving focus; focus falls to the body.
+  wcag: ["2.4.3"]
+  variants:
+    broken: {keyboard_blocker: false, culprit: "#wiz", issues: [focus_lost]}
+    fixed: {keyboard_blocker: false, culprit: "#wiz"}
+
+focus-positive-tabindex-donation:
+  category: focus_management
+  split: heldout
+  issue: Positive tabindex values on three controls produce a focus order that does not match the visual order.
+  wcag: ["2.4.3"]
+  variants:
+    broken: {keyboard_blocker: false, culprit: "#amt", issues: [positive_tabindex]}
+    fixed: {keyboard_blocker: false, culprit: "#amt"}
+
+focus-offscreen-menu-stops:
+  category: focus_management
+  split: heldout
+  issue: Closed off-canvas menu is moved off screen with a transform but its links stay in the Tab order.
+  wcag: ["2.4.7", "2.4.3"]
+  variants:
+    broken: {keyboard_blocker: false, culprit: "#drawer", issues: [invisible_focus_stop]}
+    fixed: {keyboard_blocker: false, culprit: "#drawer"}
+
+form-datepicker-reverts-typed:
+  category: form_datepicker
+  split: heldout
+  issue: Departure date accepts typing but reverts typed text on blur; the calendar is click-only.
+  wcag: ["2.1.1"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#dep"}
+    fixed: {keyboard_blocker: false, culprit: "#dep"}
+
+form-hidden-radio-cards:
+  category: form_datepicker
+  split: heldout
+  issue: Plan radio buttons are display:none inside clickable label cards; no keyboard focus stop.
+  wcag: ["2.1.1"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: ".card-group"}
+    fixed: {keyboard_blocker: false, culprit: ".card-group"}
+
+form-drag-slider-verify:
+  category: form_datepicker
+  split: heldout
+  issue: Slide-to-verify check requires a pointer drag; the handle has no role, focus or key handling.
+  wcag: ["2.1.1", "2.5.7"]
+  variants:
+    broken: {keyboard_blocker: true, culprit: "#thumb"}
+    fixed: {keyboard_blocker: false, culprit: "#thumb"}
+
+form-native-date-booking:
+  category: form_datepicker
+  split: heldout
+  issue: Native date input; keyboard operable (negative control).
+  variants:
+    accessible: {keyboard_blocker: false}
+
+ok-apg-modal-billing:
+  category: accessible_control
+  split: heldout
+  issue: WAI-ARIA APG modal dialog with radio group, Escape and focus return (negative control).
+  variants:
+    accessible: {keyboard_blocker: false}
+
+ok-apg-menu-button-export:
+  category: accessible_control
+  split: heldout
+  issue: WAI-ARIA APG menu button with arrow-key navigation (negative control).
+  variants:
+    accessible: {keyboard_blocker: false}

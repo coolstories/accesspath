@@ -1,0 +1,240 @@
+www.nasa.gov keyboard reference audit, started 2026-12-11T11:28:24.546633+00:00
+chromium 145.0.7632.6 viewport 1366x900, headless
+
+=== T1 search-site: search NASA.gov from the header search field ===
+ (a) MOUSE
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=104504
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&dma=0&are=
+   visible submit buttons in header search form: ['usa-button display-none visible=false']
+   no visible submit button; mouse user submits with Enter after typing
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988505415&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988510537&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988510537&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988510537&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988510537&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988510537&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988510537&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+   outcome: url=https://www.nasa.gov/?search=moon title='23392 Search Results for "moon"' h1='Search Results for: moon' 20 result links
+ (b) KEYBOARD
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20ozb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20ozb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+   Tab x2 -> input#search-field-en-small--desktop.hds-search-input.hds-search-input-dark [type=search] [name=search]
+   typed 'moon'
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20gzb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20gzb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AE
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988514135&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+   key Enter       -> <err Page.evaluate: Execution context was destroyed, most likely because of a navigation> 
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988518904&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988518904&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988518904&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988518904&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988518904&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988518904&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+   outcome: url=https://www.nasa.gov/?search=moon title='23392 Search Results for "moon"' h1='Search Results for: moon' 20 result links
+
+=== T2 explore-menu: open the 'Explore' menu, open 'Humans in Space', go to 'Astronauts' ===
+ (a) MOUSE
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6ca0h2v9208077663za20ozb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6ca0h2v9208077663za20ozb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dma=0&are=
+   Explore aria-expanded: true
+   after clicking primary 'Humans in Space': url= https://www.nasa.gov/ (primary item is a disclosure: JS preventDefault opens 2nd/3rd columns)
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6ca0h2v9208077663za20gzb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6ca0h2v9208077663za20gzb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988522579&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+   outcome: url=https://www.nasa.gov/humans-in-space/astronauts/ title='Astronauts - NASA' h1='Astronauts'
+ (b) KEYBOARD
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=747558
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&are=
+   Tab x1 -> button#global-navigation-trigger.usa-accordion__button.usa-nav__link [aria-expanded=false] "Explore"
+   key Enter       -> button#global-navigation-trigger.usa-accordion__button.usa-nav__link [aria-expanded=true] "Explore" (open Explore)
+   Explore aria-expanded: true
+   Tab x6 -> a [href=https://www.nasa.gov/humans-in-space/] "Humans in Space"
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+   key Enter       -> a [href=https://www.nasa.gov/humans-in-space/] "Humans in Space" (open Humans in Space column)
+   url still: https://www.nasa.gov/
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+   Tab x3 -> a [href=https://www.nasa.gov/humans-in-space/astronauts/] "Astronauts"
+[SAFETY] ABORTED POST https://www.googletagmanager.com/td?id=G-CSLL4ZEK4L&v=3&t=t&pid=1699769733&gtm=45je6c91v9131934939za200zd9131934939xf1&seq=2&exp=115616985~115938466~115938468~1
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988532230&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+   key Enter       -> null (follow)
+   outcome: url=https://www.nasa.gov/humans-in-space/astronauts/ title='Astronauts - NASA' h1='Astronauts'
+ (b2) KEYBOARD: Escape closes the open Explore menu? (fresh page)
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za208zd9131934939xf1&_p=1796988542329&gcd=13l3l3l3l1l1&npa=0&dma=0&are=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za208zd9131934939xf1&_p=1796988542329&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=9926
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6ca0h2v9208077663za208zb9131934939zd9131934939xf1&_p=1796988542329&gcd=13l3l3l3l1l1&npa=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6ca0h2v9208077663za208zb9131934939zd9131934939xf1&_p=1796988542329&gcd=13l3l3l3l1l1&npa=0&dma=0&ar
+   Tab x1 -> button#global-navigation-trigger.usa-accordion__button.usa-nav__link [aria-expanded=false] "Explore"
+   key Space       -> button#global-navigation-trigger.usa-accordion__button.usa-nav__link [aria-expanded=true] "Explore" (open with Space)
+   aria-expanded: true
+   key Tab         -> a [href=https://www.nasa.gov/] "Home" 
+   key Escape      -> a [href=https://www.nasa.gov/] "Home" 
+   aria-expanded after Escape: true
+
+=== T3 news-events-menu: open 'News & Events' in the header and go to 'News Releases' ===
+ (a) MOUSE
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=190519
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&dma=0&are=
+   aria-expanded: true
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988547626&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+   outcome: url=https://www.nasa.gov/2026-news-releases/ title='2026 News Releases - NASA' h1=''
+ (b) KEYBOARD
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6ca0h2v9208077663za20ozb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6ca0h2v9208077663za20ozb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&dma=0&are=
+   Tab x4 -> button.usa-nav__link.heading-16 [aria-expanded=false] "News & Events"
+   key Enter       -> button.usa-nav__link.heading-16 [aria-expanded=true] "News & Events" (open)
+   aria-expanded: true
+   Tab x2 -> a [href=https://www.nasa.gov/2026-news-releases/] "News Releases"
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6ca0h2v9208077663za20gzb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6ca0h2v9208077663za20gzb831201591zd831201591xf1&_p=1796988556079&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+   key Enter       -> null (follow)
+   outcome: url=https://www.nasa.gov/2026-news-releases/ title='2026 News Releases - NASA' h1=''
+ (b2) KEYBOARD: Escape / Tab-out behaviour (fresh page)
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb831201591zd831201591xf1&_p=1796988565022&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zb831201591zd831201591xf1&_p=1796988565022&gcd=13l3l3l3l1l1&npa=0&dma=0&are=
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20ozb831201591zd831201591xf1&_p=1796988565022&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20ozb831201591zd831201591xf1&_p=1796988565022&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+   Tab x4 -> button.usa-nav__link.heading-16 [aria-expanded=false] "News & Events"
+   key Enter       -> button.usa-nav__link.heading-16 [aria-expanded=true] "News & Events" (open)
+   key Escape      -> button.usa-nav__link.heading-16 [aria-expanded=true] "News & Events" 
+   aria-expanded after Escape: true
+
+=== T4 open-featured-news: open the first www.nasa.gov story in the home-page 'Featured News' block ===
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb831201591zd831201591xf1&_p=1796988570362&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb831201591zd831201591xf1&_p=1796988570362&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20ozb831201591zd831201591xf1&_p=1796988570362&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20ozb831201591zd831201591xf1&_p=1796988570362&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+   target: https://www.nasa.gov/blogs/spacestation/2026/12/09/space-health-cancer-treatments-lunar-construction-top-research-schedule/
+ (a) MOUSE
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988570362&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20gzb831201591zd831201591xf1&_p=1796988570362&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988570362&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988570362&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20gzb831201591zd831201591xf1&_p=1796988570362&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988570362&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+   outcome: url=https://www.nasa.gov/blogs/spacestation/2026/12/09/space-health-cancer-treatments-lunar-construction-top-research-schedule/ title='Space Health, Cancer Treatments, Lunar Construction Top Research Schedule - NASA' h1='Space Health, Cancer Treatments, Lunar Construction Top Research Schedule'
+ (b) KEYBOARD
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za208zb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za208zb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&dma=0&are=
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20ozb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20ozb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+   Tab x16 -> a.tablet:grid-col.latest-news-item [href=https://www.nasa.gov/blogs/spacestation/2026/12/09/space-health-cancer] "BLOG 3 MIN READ Space Health, Cancer Treatments, L"
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20gzb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20gzb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za200zb831201591zd831201591xf1&_p=1796988577590&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+   key Enter       -> null (follow)
+   outcome: url=https://www.nasa.gov/blogs/spacestation/2026/12/09/space-health-cancer-treatments-lunar-construction-top-research-schedule/ title='Space Health, Cancer Treatments, Lunar Construction Top Research Schedule - NASA' h1='Space Health, Cancer Treatments, Lunar Construction Top Research Schedule'
+
+=== T5 filter-search: on search results for 'moon', filter by Content Type 'Press Release' ===
+ (a) MOUSE
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20ozb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20ozb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20gzb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20gzb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AE
+   before: {'url': 'https://www.nasa.gov/?search=moon', 'n_results': 20, 'first3': ['www.nasa.gov/mission/apollo-11/', 'science.nasa.gov/resource/phases-of-the-moon-2/', 'science.nasa.gov/gallery/moon-images/'], 'checked': [], 'heading': ''}
+   checkbox checked: True
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663z8831201591za20gzb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20gzb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dm
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663z8831201591za20gzb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&d
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za20gzb831201591zd831201591xf1&_p=1796988587125&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988591678&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+   after Apply Filters: {'url': 'https://www.nasa.gov/?search=moon&content_type=press-release', 'n_results': 20, 'first3': ['www.nasa.gov/news-release/nasa-unveils-initiatives-to-achieve-americas-national-space-policy/', 'www.nasa.gov/news-release/nasa-science-continues-after-fireflys-first-moon-mission-concludes/', 'www.nasa.gov/news-release/liftoff-nasa-launches-astronauts-on-historic-artemis-moon-mission/'], 'checked': ['Press Release'], 'heading': ''}
+ (b) KEYBOARD
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=970661
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za208zb9131934939zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&are=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+   before: {'url': 'https://www.nasa.gov/?search=moon', 'n_results': 20, 'first3': ['www.nasa.gov/mission/apollo-11/', 'science.nasa.gov/resource/phases-of-the-moon-2/', 'science.nasa.gov/gallery/moon-images/'], 'checked': [], 'heading': ''}
+   Tab x9 -> input#content_typepress-release [type=checkbox] [name=content-type] "Press Release"
+   key Space       -> input#content_typepress-release [type=checkbox] [name=content-type] "Press Release" (check)
+   checkbox checked: True
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663z8831201591za200zb9131934939zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663z8831201591za200zb9131934939zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0
+   Tab x14 -> button.usa-button.hds-button "Apply Filters"
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-82GWVTTXCZ&gtm=45je6c91v9208077663za200zb9131934939zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988597107&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+   key Enter       -> null (apply)
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988604800&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+   after Apply Filters: {'url': 'https://www.nasa.gov/?search=moon&content_type=press-release', 'n_results': 20, 'first3': ['www.nasa.gov/news-release/nasa-unveils-initiatives-to-achieve-americas-national-space-policy/', 'www.nasa.gov/news-release/nasa-science-continues-after-fireflys-first-moon-mission-concludes/', 'www.nasa.gov/news-release/liftoff-nasa-launches-astronauts-on-historic-artemis-moon-mission/'], 'checked': ['Press Release'], 'heading': ''}
+[SAFETY] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1796988604800&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AA
+[SAFETY] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1796988604800&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=
+   focus after apply: body.blog.wp-theme-nasa "Explore Search News & Events Multimedia NASA+ Home"
+
+SAFETY LOG entries: 159
+off-host navigation attempts: none
+finished 2026-12-11T11:30:09.989731+00:00

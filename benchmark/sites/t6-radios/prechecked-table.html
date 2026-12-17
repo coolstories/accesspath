@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Delivery speed</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Delivery speed (synthetic)</h1>
+<form id="f" novalidate>
+ <label for="nm">Name</label><input id="nm">
+ <table><tbody>
+  <tr><td><input type="radio" name="sp" id="s1" value="Economy"></td><td><label for="s1">Economy, five days</label></td></tr>
+  <tr><td><input type="radio" name="sp" id="s2" value="Standard" checked></td><td><label for="s2">Standard, three days</label></td></tr>
+  <tr><td><input type="radio" name="sp" id="s3" value="Express"></td><td><label for="s3">Express, next day</label></td></tr>
+ </tbody></table>
+ <p id="err" role="alert"></p><button type="submit">Save speed</button></form></main>
+<script>
+const SC="t6-radios", VR="prechecked-table";
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();
+  const c=document.querySelector('input[name=sp]:checked'); const v={level:c?c.value:"",name:nm.value};
+  if(!v.level||!v.name){err.textContent='Choose a speed and enter your name.';return;}
+  const run=new URLSearchParams(location.search).get("run")||""; await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({run,scenario:SC,variant:VR,fields:v})}); document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Saved.</p>");});
+</script></body></html>

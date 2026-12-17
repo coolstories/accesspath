@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fern Points | Copper &amp; Fern</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #faf5ef; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.site-header { background: #fff; color: #4a2a17; border-bottom: 3px solid #b4602f; }
+.site-header .brand { color: #8a4320; text-decoration: none; font-size: 20px; }
+.site-header nav a { color: #4a2a17; background: #f6e7da; padding: 5px 12px; border-radius: 14px; }
+main { border: 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(90, 50, 20, .08); }
+h1 { color: #6b3418; }
+button, .btn { background: #b4602f; border-color: #b4602f; border-radius: 22px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #8a4320; }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.svc-grid a { display: block; padding: 14px; border-radius: 10px; background: #f6e7da; color: #4a2a17; text-decoration: none; }
+.svc-grid a span { display: block; font-size: 13px; color: #7b5a45; }
+.banner { margin-top: 18px; padding: 14px 16px; border-radius: 10px; background: #2f3b2a; color: #f1e9dc; cursor: pointer; }
+
+
+.sw-row { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.sw { width: 44px; height: 24px; border-radius: 12px; background: #d6c7ba; position: relative; cursor: pointer; flex: none; }
+.sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .15s; }
+.sw[aria-checked=true] { background: #b4602f; } .sw[aria-checked=true]::after { left: 23px; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-salon/home">Copper &amp; Fern</a><nav aria-label="Main"><a href="/sites/h6-salon/book">Book</a> <a href="/sites/h6-salon/stylists">Our stylists</a> <a href="/sites/h6-salon/shop">Shop</a> <a href="/sites/h6-salon/my-bookings">My bookings</a></nav></header>
+<main id="main">
+
+<h1>Join Fern Points</h1>
+<p class="lede">One point per pound, and a free blow-dry at 200 points.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="lname">Name</label><input id="lname" type="text"></div>
+  <div class="field"><label for="lemail">Email</label><input id="lemail" type="email"></div>
+  <div class="field"><label for="lmonth">Birthday month (for a birthday treat)</label><select id="lmonth"><option value="">Prefer not to say</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+  <div class="sw-row"><span role="switch" id="sw-offers" class="sw" tabindex="0" aria-checked="false" aria-labelledby="sw-offers-l"></span><span id="sw-offers-l">Email me offers and last-minute slots</span></div><div class="sw-row"><span role="switch" id="sw-terms" class="sw" tabindex="0" aria-checked="false" aria-labelledby="sw-terms-l"></span><span id="sw-terms-l">I agree to the Fern Points terms</span></div>
+  <button type="submit" id="lsubmit">Join Fern Points</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-salon/gift-voucher">Gift vouchers</a> <a href="/sites/h6-salon/loyalty">Fern Points</a> <a href="/sites/h6-salon/book">Book online</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+document.querySelectorAll('[role=switch]').forEach(s => s.addEventListener('click', () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'))));
+const on = id => document.getElementById(id).getAttribute('aria-checked') === 'true';
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('lname') || !Bench.val('lemail')) return 'Enter your name and email.';
+  if (!on('sw-terms')) return 'Please agree to the Fern Points terms.';
+  return { name: Bench.val('lname'), email: Bench.val('lemail'), birthday_month: Bench.val('lmonth'), offers: on('sw-offers') ? 'yes' : 'no' };
+}, 'Welcome to Fern Points');
+
+</script>
+</body>
+</html>

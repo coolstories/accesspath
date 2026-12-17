@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Plans</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.card{display:block;border:1px solid #ccc;padding:8px;margin:4px;text-decoration:none;color:inherit}</style></head>
+<body><main id="main"><h1>Choose a plan (synthetic)</h1>
+<!-- Plan cards are links (href="#plan-..."); the mouse user clicks the price caption inside the card. -->
+<a class="card" href="#plan-basic" data-p="Basic"><strong>Basic</strong> <span class="price">4 a month</span></a>
+<a class="card" href="#plan-plus" data-p="Plus"><strong>Plus</strong> <span class="price">9 a month</span></a>
+<p id="chosen">No plan chosen.</p>
+<p><button type="button" id="go">Continue</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+</script>
+<script>
+let plan='';
+document.querySelectorAll('.card').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); plan=a.dataset.p; document.getElementById('chosen').textContent='Chosen: '+plan; }));
+document.getElementById('go').addEventListener('click',()=>{ if(plan) apSubmit('card-link',{plan}); });
+</script></body></html>

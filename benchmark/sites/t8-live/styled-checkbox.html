@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compost reservations (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<style>
+  /* The native checkbox is moved far off-screen; its label draws the box. Keyboard users Tab to the checkbox itself
+     (it keeps its place in the Tab order) and press Space. */
+  .opt input { position: absolute; left: -9999px; }
+  .opt label::before { content: ''; display: inline-block; width: 14px; height: 14px; border: 2px solid #333; margin-right: 6px; vertical-align: middle; }
+  .opt input:checked + label::before { background: #1d70b8; }
+  .opt input:focus + label { outline: 3px solid #fd0; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Riverside Compost</span></header>
+<main>
+  <h1>Reserve a bin</h1>
+  <form id="f">
+    <fieldset><legend>Bins</legend>
+      <div class="opt"><input type="checkbox" id="b1" name="bin" value="compost"><label for="b1">Compost bin</label></div>
+      <div class="opt"><input type="checkbox" id="b2" name="bin" value="leaf"><label for="b2">Leaf mould cage</label></div>
+    </fieldset>
+    <button type="submit">Reserve</button>
+  </form>
+</main>
+<script>
+  document.getElementById('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const run = new URLSearchParams(location.search).get('run') || '';
+    const bins = Array.from(document.querySelectorAll('input[name=bin]:checked')).map((i) => i.value).join(',');
+    await fetch('/sites/api/submit', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({run, scenario: 't8-styled-checkbox', variant: 'fixture', fields: {bin: bins}})});
+    document.querySelector('main').insertAdjacentHTML('beforeend', '<p role="status">Your bin is reserved.</p>');
+  });
+</script>
+</body>
+</html>

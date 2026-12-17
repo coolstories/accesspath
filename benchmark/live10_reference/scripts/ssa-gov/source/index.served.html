@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8" /><script type="text/javascript">(window.NREUM||(NREUM={})).init={"ajax":{"deny_list":["bam.nr-data.net"]},"feature_flags":["rum_v2"]};(window.NREUM||(NREUM={})).loader_config={"licenseKey":"NRJS-REDACTED","applicationID":"1222707131","browserID":"1222759830"};;/*! For license information please see nr-loader-rum-1.324.1.min.js.LICENSE.txt */
+(()=>{var e={8122(e,t,r){"use strict";r.d(t,{a:()=>i});var n=r(944);function i(e,t){try{if(!e||"object"!=typeof e)return(0,n.R)(3);if(!t||"object"!=typeof t)return(0,n.R)(4);const r=Object.create(Object.getPrototypeOf(t),Object.getOwnPropertyDescriptors(t)),a=0===Object.keys(r).length?e:r;for(let s in a)if(void 0!==e[s])try{if(null===e[s]){r[s]=null;continue}Array.isArray(e[s])&&Array.isArray(t[s])?r[s]=Array.from(new Set([...e[s],...t[s]])):e[s]instanceof Map||e[s]instanceof Set||e[s]instanceof Date||e[s]instanceof RegExp?r[s]=e[s]:"object"==typeof e[s]&&null!==t[s]&&"object"==typeof t[s]?r[s]=i(e[s],t[s]):r[s]=e[s]}catch(e){r[s]||(0,n.R)(1,e)}return r}catch(e){(0,n.R)(2,e)}}},2555(e,t,r){"use strict";r.d(t,{f:()=>s});var n=r(384),i=r(8122);const a={beacon:n.NT.beacon,errorBeacon:n.NT.errorBeacon,licenseKey:void 0,applicationID:void 0,sa:void 0,queueTime:void 0,applicationTime:void 0,ttGuid:void 0,user:void 0,account:void 0,product:void 0,extra:void 0,jsAttributes:{},userAttributes:void 0,atts:void 0,transactionName:void 0,tNamePlain:void 0};function s(e){try{return!!e.licenseKey&&!!e.errorBeacon&&!!e.applicationID}catch(e){return!1}}r.d(t,["D",0,e=>(0,i.a)(e,a)])},7699(e,t,r){"use strict";var n=r(860);const i=1e6,a={[n.K7.logging]:!0,[n.K7.genericEvents]:!0,[n.K7.jserrors]:!0,[n.K7.ajax]:!0};r.d(t,["It",0,i,"KC",0,a,"qh",0,"SESSION_ERROR","zd",0,5e5])},9324(e,t,r){"use strict";r.d(t,["xv",0,"1.324.1"])},981(e,t,r){"use strict";r.d(t,["R",0,{AJAX:"AjaxRequest",PA:"PageAction",UA:"UserAction",BP:"BrowserPerformance",WS:"WebSocket",SPV:"SecurityPolicyViolation",JSE:"JavaScriptError",LOG:"Log",PVE:"PageView",PVT:"PageViewTiming",SR:"SessionReplay",ST:"SessionTrace",BI:"BrowserInteraction"}])},6154(e,t,r){"use strict";var n=r(1863);const i="undefined"!=typeof window&&!!window.document,a="undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self.navigator instanceof WorkerNavigator||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis.navigator instanceof WorkerNavigator),s=i?window:"undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis),o=Boolean("hidden"===s?.document?.visibilityState),c=""+s?.location,u=/iPad|iPhone|iPod/.test(s.navigator?.userAgent),d=u&&"undefined"==typeof SharedWorker,l=((()=>{const e=s.navigator?.userAgent?.match(/Firefox[/\s](\d+\.\d+)/);Array.isArray(e)&&e.length>=2&&e[1]})(),Date.now()-(0,n.t)());r.d(t,["OF",0,u,"RI",0,i,"WN",0,l,"bv",0,a,"gm",0,s,"m",0,c,"mw",0,o,"sb",0,d,"zk",0,()=>{const e=s?.performance?.getEntriesByType?.("navigation")?.[0];if(e&&e.responseStart>0&&e.responseStart<s.performance.now())return e}])},3241(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(6154);function i(e={}){try{n.gm.dispatchEvent(new CustomEvent("newrelic",{detail:e}))}catch(e){}}},1687(e,t,r){"use strict";r.d(t,{Ak:()=>o,Ze:()=>u,x3:()=>c});var n=r(3241),i=r(3606),a=r(860),s=r(2646);function o(e,t){if(!e)return;const r={staged:!1,priority:a.P3[t]||0};e.runtime.drainRegistry.get(t)||e.runtime.drainRegistry.set(t,r)}function c(e,t){if(!e)return;const r=e.runtime.drainRegistry;r&&(r.get(t)&&r.delete(t),l(e,t,!1),r.size&&d(e))}function u(e,t="feature",r=!1){if(e){if(!e.runtime.drainRegistry.get(t)||r)return l(e,t);e.runtime.drainRegistry.get(t).staged=!0,d(e)}}function d(e){if(!e)return;const t=Array.from(e.runtime.drainRegistry);t.every(([e,t])=>t.staged)&&(t.sort((e,t)=>e[1].priority-t[1].priority),t.forEach(([t])=>{e.runtime.drainRegistry.delete(t),l(e,t)}))}function l(e,t,r=!0){if(!e)return;const a=e.ee,o=i.i.handlers;if(a&&!a.aborted&&a.backlog&&o){if((0,n.W)({type:"lifecycle",name:"drain",feature:t}),r){const e=a.backlog[t],r=o[t];if(r){for(let t=0;e&&t<e.length;++t)f(e[t],r);Object.entries(r).forEach(([e,t])=>{Object.values(t||{}).forEach(t=>{t[0]?.on&&t[0].context()instanceof s.y&&!t[0].listeners(e).includes(t[1])&&t[0].on(e,t[1])})})}}a.isolatedBacklog||delete o[t],a.backlog[t]=null,a.emit("drain-"+t,[])}}function f(e,t){var r=e[1];Object.values(t[r]||{}).forEach(t=>{var r=e[0];if(t[0]===r){var n=t[1],i=e[3],a=e[2];n.apply(i,a)}})}},7836(e,t,r){"use strict";var n=r(384),i=r(8990),a=r(2646),s=r(5607);const o="nr@context:".concat(s.W),c=function e(t,r){var n={},s={},d={},l=!1;try{l=16===r.length&&u.initializedAgents?.[r]?.runtime.isolatedBacklog}catch(e){}var f={on:p,addEventListener:p,removeEventListener:function(e,t){var r=n[e];if(!r)return;for(var i=0;i<r.length;i++)r[i]===t&&r.splice(i,1)},emit:function(e,r,n,i,a){!1!==a&&(a=!0);if(c.aborted&&!i)return;t&&a&&t.emit(e,r,n);var o=g(n);m(e).forEach(e=>{e.apply(o,r)});var u=v()[s[e]];u&&u.push([f,e,r,o]);return o},get:h,listeners:m,context:g,buffer:function(e,t){const r=v();if(t=t||"feature",f.aborted)return;Object.entries(e||{}).forEach(([e,n])=>{s[n]=t,t in r||(r[t]=[])})},abort:function(){f._aborted=!0,Object.keys(f.backlog).forEach(e=>{delete f.backlog[e]})},isBuffering:function(e){return!!v()[s[e]]},debugId:r,backlog:l?{}:t&&"object"==typeof t.backlog?t.backlog:{},isolatedBacklog:l};return Object.defineProperty(f,"aborted",{get:()=>{let e=f._aborted||!1;return e||(t&&(e=t.aborted),e)}}),f;function g(e){return e&&e instanceof a.y?e:e?(0,i.I)(e,o,()=>new a.y(o)):new a.y(o)}function p(e,t){n[e]=m(e).concat(t)}function m(e){return n[e]||[]}function h(t){return d[t]=d[t]||e(f,t)}function v(){return f.backlog}}(void 0,"globalEE"),u=(0,n.Zm)();u.ee||(u.ee=c),r.d(t,["P",0,o,"ee",0,c])},2646(e,t,r){"use strict";r.d(t,{y:()=>n});class n{constructor(e){this.contextId=e}}},9908(e,t,r){"use strict";r.d(t,{d:()=>n,p:()=>i});var n=r(7836).ee.get("handle");function i(e,t,r,i,a){a?(a.buffer([e],i),a.emit(e,t,r)):(n.buffer([e],i),n.emit(e,t,r))}},3606(e,t,r){"use strict";r.d(t,{i:()=>a});var n=r(9908);a.on=s;var i=a.handlers={};function a(e,t,r,a){s(a||n.d,i,e,t,r)}function s(e,t,r,i,a){a||(a="feature"),e||(e=n.d);var s=t[a]=t[a]||{};(s[r]=s[r]||[]).push([e,i])}},3878(e,t,r){"use strict";function n(e,t){return{capture:e,passive:!1,signal:t}}function i(e,t,r=!1,i){window.addEventListener(e,t,n(r,i))}function a(e,t,r=!1,i){document.addEventListener(e,t,n(r,i))}r.d(t,{DD:()=>a,jT:()=>n,sp:()=>i})},5607(e,t,r){"use strict";const n=(0,r(9566).bz)();r.d(t,["W",0,n])},9566(e,t,r){"use strict";r.d(t,{LA:()=>s,bz:()=>a});var n=r(6154);function i(e,t){return e?15&e[t]:16*Math.random()|0}function a(){const e=n.gm?.crypto||n.gm?.msCrypto;let t,r=0;return e&&e.getRandomValues&&(t=e.getRandomValues(new Uint8Array(30))),"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".split("").map(e=>"x"===e?i(t,r++).toString(16):"y"===e?(3&i()|8).toString(16):e).join("")}function s(e){const t=n.gm?.crypto||n.gm?.msCrypto;let r,a=0;t&&t.getRandomValues&&(r=t.getRandomValues(new Uint8Array(e)));const s=[];for(var o=0;o<e;o++)s.push(i(r,a++).toString(16));return s.join("")}},2614(e,t,r){"use strict";r.d(t,["BB",0,18e5,"Wt",0,"NRBA_SESSION::","iL",0,{SAME_TAB:"same-tab",CROSS_TAB:"cross-tab"},"tS",0,{STARTED:"session-started",PAUSE:"session-pause",RESET:"session-reset",RESUME:"session-resume",UPDATE:"session-update"},"wk",0,144e5])},1863(e,t,r){"use strict";function n(){return Math.floor(performance.now())}r.d(t,{t:()=>n})},944(e,t,r){"use strict";r.d(t,{R:()=>i});var n=r(3241);function i(e,t){"function"==typeof console.debug&&(console.debug("New Relic Warning: https://github.com/newrelic/newrelic-browser-agent/blob/main/docs/warning-codes.md#".concat(e),t),(0,n.W)({drained:null,type:"data",name:"warn",feature:"warn",data:{code:e,secondary:t}}))}},8990(e,t,r){"use strict";r.d(t,{I:()=>i});var n=Object.prototype.hasOwnProperty;function i(e,t,r){if(n.call(e,t))return e[t];var i=r();if(Object.defineProperty&&Object.keys)try{return Object.defineProperty(e,t,{value:i,writable:!0,enumerable:!1}),i}catch(e){}return e[t]=i,i}},6389(e,t,r){"use strict";function n(e,t=500,r={}){const n=r?.leading||!1;let i;return(...r)=>{n&&void 0===i&&(e.apply(this,r),i=setTimeout(()=>{i=clearTimeout(i)},t)),n||(clearTimeout(i),i=setTimeout(()=>{e.apply(this,r)},t))}}function i(e){let t=!1;return(...r)=>{t||(t=!0,e.apply(this,r))}}r.d(t,{J:()=>i,s:()=>n})},1910(e,t,r){"use strict";r.d(t,{i:()=>a});var n=r(944);const i=new Map;function a(...e){return e.every(e=>{if(i.has(e))return i.get(e);const t="function"==typeof e?e.toString():"",r=t.includes("[native code]"),a=t.includes("nrWrapper");return r||a||(0,n.R)(64,e?.name||t),i.set(e,r),r})}},5289(e,t,r){"use strict";r.d(t,{GG:()=>s,Qr:()=>c,sB:()=>o});var n=r(3878),i=r(6389);function a(){return"undefined"==typeof document||"complete"===document.readyState}function s(e,t){if(a())return e();const r=(0,i.J)(e),s=setInterval(()=>{a()&&(clearInterval(s),r())},500);(0,n.sp)("load",r,t)}function o(e){if(a())return e();(0,n.DD)("DOMContentLoaded",e)}function c(e){if(a())return e();(0,n.sp)("popstate",e)}},384(e,t,r){"use strict";r.d(t,{Zm:()=>c,bQ:()=>d,dV:()=>u,pV:()=>l});var n=r(6154),i=r(1863),a=r(944),s=r(1910);const o={beacon:"bam.nr-data.net",errorBeacon:"bam.nr-data.net"};function c(){return n.gm.NREUM||(n.gm.NREUM={}),void 0===n.gm.newrelic&&(n.gm.newrelic=n.gm.NREUM),n.gm.NREUM}function u(){let e=c();return e.o||(e.o={ST:n.gm.setTimeout,SI:n.gm.setImmediate||n.gm.setInterval,CT:n.gm.clearTimeout,XHR:n.gm.XMLHttpRequest,REQ:n.gm.Request,EV:n.gm.Event,PR:n.gm.Promise,MO:n.gm.MutationObserver,FETCH:n.gm.fetch,WS:n.gm.WebSocket},(0,s.i)(...Object.values(e.o))),e}function d(e,t){let r=c();r.initializedAgents??={},t.initializedAt={ms:(0,i.t)(),date:new Date},r.initializedAgents[e]=t,2===Object.keys(r.initializedAgents).length&&(0,a.R)(69)}function l(){return function(){let e=c();const t=e.info||{};e.info={beacon:o.beacon,errorBeacon:o.errorBeacon,...t}}(),function(){let e=c();const t=e.init||{};e.init={...t}}(),u(),function(){let e=c();const t=e.loader_config||{};e.loader_config={...t}}(),c()}r.d(t,["NT",0,o])},2843(e,t,r){"use strict";r.d(t,{G:()=>a,u:()=>i});var n=r(3878);function i(e,t=!1,r,i){(0,n.DD)("visibilitychange",function(){if(t)return void("hidden"===document.visibilityState&&e());e(document.visibilityState)},r,i)}function a(e,t,r){(0,n.sp)("pagehide",e,t,r)}},9300(e,t,r){"use strict";r(860).K7.ajax;r.d(t,["mo",0,{NONE:"none",FAILURES:"failures",ALL:"all"}])},3969(e,t,r){"use strict";const n=r(860).K7.metrics;r.d(t,["TZ",0,n,"XG",0,"storeEventMetrics","xV",0,"storeSupportabilityMetrics"])},6630(e,t,r){"use strict";const n=r(860).K7.pageViewEvent;r.d(t,["T",0,n])},782(e,t,r){"use strict";const n=r(860).K7.pageViewTiming;r.d(t,["T",0,n])},4234(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(1687);class i{constructor(e,t){this.agentRef=e,this.ee=e?.ee,this.featureName=t,this.blocked=!1}deregisterDrain(){(0,n.x3)(this.agentRef,this.featureName)}}},7767(e,t,r){"use strict";var n=r(6154);r.d(t,["V",0,e=>n.RI&&!0===e?.privacy.cookies_enabled])},8362(e,t,r){"use strict";r.d(t,{d:()=>a});var n=r(9566),i=r(1741);class a extends i.W{agentIdentifier=(0,n.LA)(16)}},1741(e,t,r){"use strict";r.d(t,{W:()=>a});var n=r(944),i=r(4261);class a{#e(e,...t){if(this[e]!==a.prototype[e])return this[e](...t);(0,n.R)(35,e)}addPageAction(e,t){return this.#e(i.hG,e,t)}register(e){return this.#e(i.eY,e)}recordCustomEvent(e,t){return this.#e(i.fF,e,t)}setPageViewName(e,t){return this.#e(i.Fw,e,t)}setCustomAttribute(e,t,r){return this.#e(i.cD,e,t,r)}noticeError(e,t){return this.#e(i.o5,e,t)}setUserId(e,t=!1){return this.#e(i.Dl,e,t)}setApplicationVersion(e){return this.#e(i.nb,e)}setErrorHandler(e){return this.#e(i.bt,e)}addRelease(e,t){return this.#e(i.k6,e,t)}log(e,t){return this.#e("log",e,t)}start(){return this.#e("start")}finished(e){return this.#e(i.BL,e)}recordReplay(){return this.#e(i.CH)}pauseReplay(){return this.#e(i.Tb)}addToTrace(e){return this.#e(i.U2,e)}setCurrentRouteName(e){return this.#e(i.PA,e)}interaction(e){return this.#e(i.dT,e)}wrapLogger(e,t,r){return this.#e(i.Wb,e,t,r)}measure(e,t){return this.#e(i.V1,e,t)}consent(e){return this.#e(i.Pv,e)}}},4261(e,t,r){"use strict";r.d(t,["BL",0,"finished","CH",0,"recordReplay","Dl",0,"setUserId","Fw",0,"setPageViewName","PA",0,"setCurrentRouteName","Pv",0,"consent","Tb",0,"pauseReplay","U2",0,"addToTrace","V1",0,"measure","Wb",0,"wrapLogger","bt",0,"setErrorHandler","cD",0,"setCustomAttribute","dT",0,"interaction","eY",0,"register","fF",0,"recordCustomEvent","hG",0,"addPageAction","k6",0,"addRelease","nb",0,"setApplicationVersion","o5",0,"noticeError"])},1738(e,t,r){"use strict";r.d(t,{U:()=>l,Y:()=>d});var n=r(3241),i=r(9908),a=r(1863),s=r(944),o=r(3969),c=r(8362),u=r(860);function d(e,t,r,a){const d=a||r;!d||d[e]&&d[e]!==c.d.prototype[e]||(d[e]=function(){(0,i.p)(o.xV,["API/"+e+"/called"],void 0,u.K7.metrics,r.ee),(0,n.W)({drained:!!r.runtime?.activatedFeatures,type:"data",name:"api",feature:"api-"+e,data:{}});try{return t.apply(this,arguments)}catch(e){(0,s.R)(23,e)}})}function l(e,t,r,n,s){const o=e.info;null===r?delete o.jsAttributes[t]:o.jsAttributes[t]=r,(s||null===r)&&(0,i.p)("api-"+n,[(0,a.t)(),t,r],void 0,"session",e.ee)}},8374(e,t,r){r.nc=(()=>{try{return document?.currentScript?.nonce}catch(e){}return""})()},860(e,t,r){"use strict";const n="events",i="jserrors",a="browser/blobs",s="browser/logs",o={ajax:"ajax",genericEvents:"generic_events",jserrors:i,logging:"logging",metrics:"metrics",pageAction:"page_action",pageViewEvent:"page_view_event",pageViewTiming:"page_view_timing",sessionReplay:"session_replay",sessionTrace:"session_trace",softNav:"soft_navigations"},c={[o.pageViewEvent]:1,[o.pageViewTiming]:2,[o.metrics]:3,[o.jserrors]:4,[o.softNav]:5,[o.ajax]:6,[o.sessionTrace]:7,[o.sessionReplay]:8,[o.logging]:9,[o.genericEvents]:10},u={[o.pageViewEvent]:"rum",[o.pageViewTiming]:n,[o.ajax]:n,[o.softNav]:n,[o.metrics]:i,[o.jserrors]:i,[o.sessionTrace]:a,[o.sessionReplay]:a,[o.logging]:s,[o.genericEvents]:"ins"};r.d(t,["$J",0,u,"K7",0,o,"P3",0,c,"XX",0,i,"Yy",0,s,"df",0,a,"hg",0,"connect"])}};const t={};function r(n){const i=t[n];if(void 0!==i)return i.exports;const a=t[n]={exports:{}};return e[n](a,a.exports,r),a.exports}r.m=e,r.d=(e,t)=>{if(Array.isArray(t))for(var n=0;n<t.length;){var i=t[n++],a=t[n++];r.o(e,i)?0===a&&n++:0===a?Object.defineProperty(e,i,{enumerable:!0,value:t[n++]}):Object.defineProperty(e,i,{enumerable:!0,get:a})}else for(var i in t)r.o(t,i)&&!r.o(e,i)&&Object.defineProperty(e,i,{enumerable:!0,get:t[i]})},r.f={},r.e=e=>Promise.all(Object.keys(r.f).reduce((t,n)=>(r.f[n](e,t),t),[])),r.u=e=>"nr-rum-1.324.1.min.js",r.o=(e,t)=>Object.prototype.hasOwnProperty.call(e,t),(()=>{const e={},t="NRBA-1.324.1.PROD:";r.l=(n,i,a,s)=>{if(e[n])return void e[n].push(i);let o,c;if(void 0!==a){const e=document.getElementsByTagName("script");for(var u=0;u<e.length;u++){const r=e[u];if(r.getAttribute("src")==n||r.getAttribute("data-webpack")==t+a){o=r;break}}}if(!o){c=!0;var d={296:"sha512-zuv39xzZ8AH/HwpVrtkixvcBuOFo2ydcFzMtXjx+3Iwr5g++inX+6YDH7J/8fOCAtBetz8aDyaYCRkGy2nnG/w=="};o=document.createElement("script"),o.charset="utf-8",r.nc&&o.setAttribute("nonce",r.nc),o.setAttribute("data-webpack",t+a),o.src=n,0!==o.src.indexOf(window.location.origin+"/")&&(o.crossOrigin="anonymous"),d[s]&&(o.integrity=d[s])}e[n]=[i];const l=(t,r)=>{o.onerror=o.onload=null,clearTimeout(f);const i=e[n];if(delete e[n],o.parentNode?.removeChild(o),i?.forEach(e=>e(r)),t)return t(r)},f=setTimeout(l.bind(null,void 0,{type:"timeout",target:o}),12e4);o.onerror=l.bind(null,o.onerror),o.onload=l.bind(null,o.onload),c&&document.head.appendChild(o)}})(),r.r=e=>{Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},r.p="https://js-agent.newrelic.com/",(()=>{const e={374:0,840:0};r.f.j=(t,n)=>{let i=r.o(e,t)?e[t]:void 0;if(0!==i)if(i)n.push(i[2]);else{const a=new Promise((r,n)=>i=e[t]=[r,n]);n.push(i[2]=a);const s=r.p+r.u(t),o=new Error,c=n=>{if(r.o(e,t)&&(i=e[t],0!==i&&(e[t]=void 0),i)){const e=n&&("load"===n.type?"missing":n.type),r=n&&n.target&&n.target.src;o.message="Loading chunk "+t+" failed: ("+e+": "+r+")",o.name="ChunkLoadError",o.type=e,o.request=r,i[1](o)}};r.l(s,c,"chunk-"+t,t)}};const t=(t,n)=>{let[i,a,s]=n;var o,c,u=0;if(i.some(t=>0!==e[t])){for(o in a)r.o(a,o)&&(r.m[o]=a[o]);if(s)s(r)}for(t&&t(n);u<i.length;u++)c=i[u],r.o(e,c)&&e[c]&&e[c][0](),e[c]=0},n=self["webpackChunk:NRBA-1.324.1.PROD"]=self["webpackChunk:NRBA-1.324.1.PROD"]||[];n.forEach(t.bind(null,0)),n.push=t.bind(null,n.push.bind(n))})(),(()=>{"use strict";r(8374);var e=r(8362),t=r(860);const n=Object.values(t.K7);var i=r(384),a=r(1741);var s=r(2555),o=r(981);t.K7.genericEvents,o.R.PA,o.R.UA,o.R.BP;const c={RESOURCES:"experimental.resources",REGISTER:"register"};var u=r(9300);const d=e=>{if(!e||"string"!=typeof e)return!1;try{document.createDocumentFragment().querySelector(e)}catch{return!1}return!0};var l=r(2614),f=r(944),g=r(8122);const p="[data-nr-mask]",m=e=>(0,g.a)(e,(()=>{const e={feature_flags:[],experimental:{register:!1,resources:!1,iframe_bridge:!1,iframe_domains:[]},mask_selector:"*",block_selector:"[data-nr-block]",mask_input_options:{color:!1,date:!1,"datetime-local":!1,email:!1,month:!1,number:!1,range:!1,search:!1,tel:!1,text:!1,time:!1,url:!1,week:!1,textarea:!1,select:!1,password:!0}};return{ajax:{deny_list:void 0,block_internal:!0,enabled:!0,autoStart:!0,capture_payloads:u.mo.NONE},api:{register:{get enabled(){return e.feature_flags.includes(c.REGISTER)||e.experimental.register},set enabled(t){e.experimental.register=t},duplicate_data_to_container:!1,get allow_iframe_bridge(){return e.feature_flags.includes(c.IFRAME_BRIDGE)||e.experimental.iframe_bridge},set allow_iframe_bridge(t){e.experimental.iframe_bridge=t},get iframe_domains(){return e.experimental.iframe_domains},set iframe_domains(t){Array.isArray(t)?e.experimental.iframe_domains=t:(0,f.R)(1,t)}}},browser_consent_mode:{enabled:!1},distributed_tracing:{enabled:void 0,exclude_newrelic_header:void 0,cors_use_newrelic_header:void 0,cors_use_tracecontext_headers:void 0,allowed_origins:void 0},get feature_flags(){return e.feature_flags},set feature_flags(t){e.feature_flags=t},generic_events:{enabled:!0,autoStart:!0},harvest:{interval:30},jserrors:{enabled:!0,autoStart:!0},logging:{enabled:!0,autoStart:!0},metrics:{enabled:!0,autoStart:!0},obfuscate:void 0,page_action:{enabled:!0},page_view_event:{enabled:!0,autoStart:!0},page_view_timing:{enabled:!0,autoStart:!0},performance:{capture_marks:!1,capture_measures:!1,capture_detail:!0,resources:{get enabled(){return e.feature_flags.includes(c.RESOURCES)||e.experimental.resources},set enabled(t){e.experimental.resources=t},asset_types:[],first_party_domains:[],ignore_newrelic:!0}},privacy:{cookies_enabled:!0},proxy:{assets:void 0,beacon:void 0},session:{expiresMs:l.wk,inactiveMs:l.BB},session_replay:{autoStart:!0,enabled:!1,preload:!1,collect_fonts:!1,inline_images:!1,fix_stylesheets:!0,mask_all_inputs:!0,get mask_text_selector(){return e.mask_selector},set mask_text_selector(t){d(t)?e.mask_selector="".concat(t,",").concat(p):""===t||null===t?e.mask_selector=p:(0,f.R)(5,t)},get block_class(){return"nr-block"},get ignore_class(){return"nr-ignore"},get mask_text_class(){return"nr-mask"},get block_selector(){return e.block_selector},set block_selector(t){d(t)?e.block_selector+=",".concat(t):""!==t&&(0,f.R)(6,t)},get mask_input_options(){return e.mask_input_options},set mask_input_options(t){t&&"object"==typeof t?e.mask_input_options={...t,password:!0}:(0,f.R)(7,t)}},session_trace:{enabled:!0,autoStart:!0},soft_navigations:{enabled:!0,autoStart:!0},ssl:void 0,user_actions:{enabled:!0,elementAttributes:["id","className","tagName","type"]},web_sockets:{enabled:!1}}})());var h=r(6154),v=r(9324);let b=0;const y={buildEnv:"PROD",distMethod:"CDN",version:v.xv,originTime:h.WN},_={consented:!1},w={activatedFeatures:void 0,appMetadata:{},configured:!1,get consented(){return this.session?.state?.consent||_.consented},set consented(e){_.consented=e},customTransaction:void 0,denyList:[],disabled:!1,drainRegistry:new Map,connector:void 0,harvester:void 0,v2Target:void 0,isolatedBacklog:!1,isRecording:!1,loaderType:void 0,maxBytes:3e4,obfuscator:void 0,onerror:void 0,ptid:void 0,releaseIds:{},session:void 0,timeKeeper:void 0,registeredEntities:[],jsAttributesMetadata:{bytes:0},get harvestCount(){return++b},listeningForIframeMessages:!1},R="BA";var A=r(7836),x=r(3241);const E={accountID:void 0,trustKey:void 0,agentID:void 0,licenseKey:void 0,applicationID:void 0,xpid:void 0};var S=r(9908);const k="newrelic-iframe-";function T(e,t={},n,o){let{init:c,info:u,loader_config:d,runtime:l={},exposed:f=!0}=t;if(!u){const e=(0,i.pV)();c=e.init,u=e.info,d=e.loader_config}var p;e.init=m(c||{}),e.loader_config=(p=d||{},(0,g.a)(p,E)),u.jsAttributes??={},h.bv&&(u.jsAttributes.isWorker=!0),e.info=(0,s.D)(u);const v=e.init;e.runtime??=(e=>{const t=(0,g.a)(e,w),r=Object.keys(y).reduce((e,t)=>(e[t]={value:y[t],writable:!1,configurable:!0,enumerable:!0},e),{});return Object.defineProperties(t,r)})(l),e.runtime.v2Target??={type:R,instance:e.agentIdentifier,get id(){return e.runtime.appMetadata?.agents?.[0]?.entityGuid},get attributes(){return{"entity.guid":this.id,appId:e.info.applicationID}}},v.proxy.assets&&(e=>{const t=e.startsWith("http");e+="/",r.p=t?e:"https://"+e})(v.proxy.assets),e.runtime.configured||(Object.defineProperty(e,"beacons",{get:()=>[e.info.beacon,e.info.errorBeacon,e.init.proxy.assets,e.init.proxy.beacon].filter(Boolean)}),Object.defineProperty(e.runtime,"denyList",{get:()=>[...e.init.ajax.deny_list||[],...e.init.ajax.block_internal?e.beacons:[]]}),e.runtime.ptid=e.agentIdentifier,function(e){const t=(0,i.pV)();Object.getOwnPropertyNames(a.W.prototype).forEach(r=>{const n=a.W.prototype[r];if("function"!=typeof n||"constructor"===n)return;let i=t[r];e[r]&&!1!==e.exposed&&"micro-agent"!==e.runtime?.loaderType&&(t[r]=(...t)=>{const n=e[r](...t);return i?i(...t):n})})}(e),e.runtime.loaderType=n,e.ee=A.ee.get(e.agentIdentifier),e.exposed=f,(0,x.W)({drained:!!e.runtime.activatedFeatures,type:"lifecycle",name:"initialize",feature:void 0,data:e.config}),e.init.api.register.allow_iframe_bridge&&h.gm.addEventListener("message",t=>{"string"==typeof t.data?.type&&t.data.type.startsWith(k)&&(0,S.p)("iframe-message",[t],void 0,"IFRAME",e.ee)}),e.runtime.configured=!0)}var j=r(1863),P=r(4261),N=r(1738);var O=r(1687),M=r(4234),I=r(5289),D=r(7767);function V(e){return!!(0,i.dV)().o.MO&&(0,D.V)(e)&&!0===e?.session_trace.enabled}var W=r(6389),B=r(7699);const C=new WeakSet,K=new WeakMap;class U extends M.W{constructor(e,t){super(e,t),this.abortHandler=void 0,this.featAggregate=void 0,this.loadedSuccessfully=void 0,this.onAggregateImported=new Promise(e=>{this.loadedSuccessfully=e}),this.deferred=Promise.resolve(),!1===e.init[this.featureName].autoStart?this.deferred=new Promise((t,r)=>{this.ee.on("manual-start-all",(0,W.J)(()=>{(0,O.Ak)(e,this.featureName),t()}))}):(0,O.Ak)(e,t)}importAggregator(e,t,n={}){if(this.featAggregate)return;const i=async()=>{if(await this.deferred,this.#t(e),!(0,s.f)(e.info))return(0,f.R)(43),e.ee.abort(),void this.loadedSuccessfully(!1);try{await async function(e,t,n){if(K.has(e))return K.get(e);const i=(async()=>{if((0,D.V)(e.init))try{const{setupAgentSession:t}=await r.e(296).then(r.bind(r,1768));t(e)}catch(e){(0,f.R)(20,e),t.emit("internal-error",[e]),(0,S.p)(B.qh,[e],void 0,n,t)}if(e.init.api.register.allow_iframe_bridge)try{const{setupIframeMFEMessageListener:t}=await Promise.resolve().then(function(){const e=new Error("Cannot find module '../../loaders/configure/iframe-message-handler'");throw e.code="MODULE_NOT_FOUND",e});t(e)}catch(e){(0,f.R)(23,e)}const[{Connector:i},{Harvester:a}]=await Promise.all([r.e(296).then(r.bind(r,6589)),r.e(296).then(r.bind(r,5237))]);e.runtime.connector=new i(e),e.runtime.harvester=new a(e);const s=Object.values(e.features).filter(t=>e.runtime.drainRegistry.has(t.featureName));Promise.all(s.map(e=>e.onAggregateImported)).then(()=>e.runtime.harvester.startTimer())})();K.set(e,i),await i}(e,this.ee,this.featureName)}catch(e){return(0,f.R)(79,e),this.ee.abort(),void this.loadedSuccessfully(!1)}try{if(!this.#r(this.featureName,e.runtime.session,e.init))return this.abortHandler?.(),(0,O.Ze)(this.agentRef,this.featureName),void this.loadedSuccessfully(!1);const{Aggregate:r}=await t();this.featAggregate=new r(e,n),e.runtime.harvester.initializedAggregates.push(this.featAggregate),this.loadedSuccessfully(!0)}catch(e){(0,f.R)(34,e),this.abortHandler?.(),(0,O.Ze)(this.agentRef,this.featureName,!0),this.loadedSuccessfully(!1)}};h.RI?(0,I.GG)(()=>i(),!0):i()}#r(e,r,n){if(this.blocked)return!1;switch(e){case t.K7.sessionReplay:return V(n)&&!!r;case t.K7.sessionTrace:return!!r;default:return!0}}#t(e){if(!C.has(e)&&(C.add(e),!(0,s.f)(e.info))){const t=(0,i.pV)();let r={...t.info?.jsAttributes};try{r={...r,...e.info?.jsAttributes}}catch(e){}T(e,{...t,info:{...t.info,jsAttributes:r},runtime:e.runtime},e.runtime.loaderType)}}}var L=r(6630);class F extends U{static featureName=L.T;constructor(e){var t;super(e,L.T),this.setupInspectionEvents(),t=e,(0,N.Y)(P.Fw,function(e,r){"string"==typeof e&&("/"!==e.charAt(0)&&(e="/"+e),t.runtime.customTransaction=(r||"http://custom.transaction")+e,(0,S.p)("api-"+P.Fw,[(0,j.t)()],void 0,void 0,t.ee))},t),this.importAggregator(e,()=>e.init.feature_flags.includes("rum_v2")?r.e(296).then(r.bind(r,908)):r.e(296).then(r.bind(r,7927)))}setupInspectionEvents(){const e=(e,t)=>{e&&(0,x.W)({timeStamp:e.timeStamp,loaded:"complete"===e.target.readyState,type:"window",name:t,data:e.target.location+""})};(0,I.sB)(t=>{e(t,"DOMContentLoaded")}),(0,I.GG)(t=>{e(t,"load")}),(0,I.Qr)(t=>{e(t,"navigate")}),this.ee.on(l.tS.UPDATE,(e,t)=>{(0,x.W)({type:"lifecycle",name:"session",data:t})})}}class G extends e.d{constructor(e){var t;(super(),h.gm)?(this.features={},(0,i.bQ)(this.agentIdentifier,this),this.desiredFeatures=new Set(e.features||[]),this.desiredFeatures.add(F),T(this,e,e.loaderType||"agent"),t=this,(0,N.Y)(P.cD,function(e,r,n=!1){if("string"==typeof e){if(["string","number","boolean"].includes(typeof r)||null===r)return(0,N.U)(t,e,r,P.cD,n);(0,f.R)(40,typeof r)}else(0,f.R)(39,typeof e)},t),function(e){(0,N.Y)(P.Dl,function(t,r=!1){if("string"!=typeof t&&null!==t)return void(0,f.R)(41,typeof t);const n=e.info.jsAttributes["enduser.id"];r&&null!=n&&n!==t?(0,S.p)("api-setUserIdAndResetSession",[t],void 0,"session",e.ee):(0,N.U)(e,"enduser.id",t,P.Dl,!0)},e)}(this),function(e){(0,N.Y)(P.nb,function(t){if("string"==typeof t||null===t)return(0,N.U)(e,"application.version",t,P.nb,!1);(0,f.R)(42,typeof t)},e)}(this),function(e){(0,N.Y)("start",function(){e.ee.emit("manual-start-all")},e)}(this),function(e){(0,N.Y)(P.Pv,function(t=!0){if("boolean"==typeof t){if((0,S.p)("api-"+P.Pv,[t],void 0,"session",e.ee),e.runtime.consented=t,t){const t=e.features.page_view_event;t.onAggregateImported.then(e=>{const r=t.featAggregate;e&&!r.sentRum&&r.sendRum?.()})}}else(0,f.R)(65,typeof t)},e)}(this),this.run()):(0,f.R)(21)}get config(){return{info:this.info,init:this.init,loader_config:this.loader_config,runtime:this.runtime}}get api(){return this}run(){try{const e=function(e){const t={};return n.forEach(r=>{t[r]=!!e[r]?.enabled}),t}(this.init),r=[...this.desiredFeatures],i=this.init.feature_flags.includes("rum_v2");r.sort((e,r)=>t.P3[e.featureName]-t.P3[r.featureName]),r.forEach(r=>{if(!e[r.featureName]&&(i||r.featureName!==t.K7.pageViewEvent))return;const n=function(e){switch(e){case t.K7.ajax:return[t.K7.jserrors];case t.K7.sessionTrace:return[t.K7.ajax,t.K7.pageViewEvent];case t.K7.sessionReplay:return[t.K7.sessionTrace];case t.K7.pageViewTiming:return[t.K7.pageViewEvent];default:return[]}}(r.featureName).filter(e=>!(e in this.features));n.length>0&&(0,f.R)(36,{targetFeature:r.featureName,missingDependencies:n}),this.features[r.featureName]=new r(this)})}catch(e){(0,f.R)(22,e);for(const e in this.features)this.features[e].abortHandler?.();const t=(0,i.Zm)();delete t.initializedAgents[this.agentIdentifier]?.features,delete this.sharedAggregator;return t.ee.get(this.agentIdentifier).abort(),!1}}}var H=r(2843),z=r(782);class Y extends U{static featureName=z.T;constructor(e){super(e,z.T),h.RI&&((0,H.u)(()=>(0,S.p)("docHidden",[(0,j.t)()],void 0,z.T,this.ee),!0),(0,H.G)(()=>(0,S.p)("winPagehide",[(0,j.t)()],void 0,z.T,this.ee)),this.importAggregator(e,()=>r.e(296).then(r.bind(r,9981))))}}var Z=r(3969);class q extends U{static featureName=Z.TZ;constructor(e){super(e,Z.TZ),this.importAggregator(e,()=>r.e(296).then(r.bind(r,9623)))}}new G({features:[F,Y,q],loaderType:"lite"})})()})();</script>
+<meta name="description" content="Official website of the U.S. Social Security Administration." />
+<link rel="shortlink" href="https://www.ssa.gov/" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://www.ssa.gov/" />
+<link rel="apple-touch-icon" href="/themes/custom/ssa_core/apple-touch-icon.png" />
+<link rel="apple-touch-icon-precomposed" href="/themes/custom/ssa_core/apple-touch-icon.png" />
+<meta property="og:site_name" content="Social Security" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.ssa.gov/" />
+<meta property="og:title" content="The United States Social Security Administration" />
+<meta property="og:description" content="Official website of the U.S. Social Security Administration." />
+<meta property="og:image:url" content="https://www.ssa.gov/themes/custom/ssa_core/logo.svg" />
+<meta property="og:image:secure_url" content="https://www.ssa.gov/themes/custom/ssa_core/logo.svg" />
+<meta property="og:image:alt" content="U.S. Social Security Administration" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="article:published_time" content="Thu, 09/18/2025 - 13:08" />
+<meta property="article:modified_time" content="Fri, 09/25/2026 - 12:01" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/ssa_core/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://www.ssa.gov/" />
+<link rel="alternate" hreflang="es" href="https://www.ssa.gov/es" />
+
+  <title>The United States Social Security Administration</title>
+  <link rel="stylesheet" media="all" href="/sites/default/files/css/css_9uy9-r2BqXZXw63VI4r2jG0dSeIfJix0iSc71z0WMXc.css?delta=0&amp;language=en&amp;theme=ssa_core&amp;include=eJxljWsOgzAMgy9UtUdCoc0gWvpQ3W5jpx9DIMT2x4o_O_Ko9F6cZgqSJsOvppLuLtReSO1uTaFKU6Uy40hOYnsqfVTBzMFAxd_dptYDFx9Jkg18o67tErSZIxtkL6RD5CA0fFfh_tHRBQ0-V3YEcMPpfY4lJ047i-uUrI9TJ3W_YGuAfV__ztNgQePoRgKbh_ATblMbc-jKHy8jdrM" />
+<link rel="stylesheet" media="all" href="/modules/custom/ssa_multilingual/src/css/multilingual-modal-styles.css?tpvz39" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_6_0bOBvk8Uvvb3AMm_a6IppAfFZHDU2qrniR37mp3HU.css?delta=2&amp;language=en&amp;theme=ssa_core&amp;include=eJxljWsOgzAMgy9UtUdCoc0gWvpQ3W5jpx9DIMT2x4o_O_Ko9F6cZgqSJsOvppLuLtReSO1uTaFKU6Uy40hOYnsqfVTBzMFAxd_dptYDFx9Jkg18o67tErSZIxtkL6RD5CA0fFfh_tHRBQ0-V3YEcMPpfY4lJ047i-uUrI9TJ3W_YGuAfV__ztNgQePoRgKbh_ATblMbc-jKHy8jdrM" />
+
+  <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/861","currentPathIsAdmin":false,"isFront":true,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"ajaxPageState":{"libraries":"eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdwKGfM6YWOfLxIk4j-djwb_X_yM9e97KN7w3RIthJk2Y2_kDHmqzd45vUoO_NYEJr8VNCOPsZ3dCfWDirZ7rNtLS0UIFgxqxFnuPqUWeBH6RuubK4L0LBD4VJyhLqAU66Fr3iAX_DxTAaxQAaXYZn53u3BDDUudWw7NKMV7MPS1n3a0SV755qt7wqiDWAuaouDYX7CAXwcLE5QqTwVyowBBSfjgXRA60H32Vj9S921--4piEBr8Yb1z-ZF_yjNyHgo574QRiQ-kMxYDvhxKg-OfUENhLlsXGiWfTPgKpD6SmwKRshmVo90Z03t3T7Tnd0uozZzv0GkkFm2l-xzexSCVy4YVPtXUFS-WdY9VVOGgLeUL-Lq8cZqi8P2SPAPe8P5Fw","theme":"ssa_core","theme_token":null},"ajaxTrustedUrl":{"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true},"gtag":{"tagId":"","consentMode":false,"otherIds":[],"events":[],"additionalConfigInfo":[]},"gtm":{"tagId":null,"settings":{"data_layer":"dataLayer","include_classes":false,"allowlist_classes":"google\nnonGooglePixels\nnonGoogleScripts\nnonGoogleIframes","blocklist_classes":"customScripts\ncustomPixels","include_environment":false,"environment_id":"","environment_token":""},"tagIds":["GTM-REDACTED"]},"component":{"plugins":[]},"dataLayer":{"defaultLang":"en","languages":{"en":{"id":"en","name":"English","direction":"ltr","weight":0},"es":{"id":"es","name":"Spanish","direction":"ltr","weight":1}}},"simple_datalayer_trigger":{"triggers":[{"selector":".js-account-home","aux_selectors":{"parents":"","find":""},"category":"click","action":"goto_account_home","label":"@text","value":"@href"},{"selector":"li.js-task-link--auth a","aux_selectors":{"parents":"","find":""},"category":"click","action":"@text","label":"@text","value":"@href"},{"selector":"li.usa-button-group__item--secondary.js-task-link--anon a","aux_selectors":{"parents":"","find":""},"category":"click","action":"begin_sign_up","label":"@text","value":"@href"},{"selector":"a[href*=\u0022\/\/secure.ssa.gov\/ICON\/main.jsp\u0022].usa-button","aux_selectors":{"parents":"","find":""},"category":"click","action":"cta","label":"@text","value":"@href"},{"selector":"article[about=\u0027\/retirement\u0027] .ssa-task__inline-action--primary a","aux_selectors":{"parents":"","find":""},"category":"click","action":"learn_to_apply_retirement","label":"@text","value":"@href"},{"selector":".usa-mobile-header-button.js-sign-in","aux_selectors":{"parents":"","find":""},"category":"click","action":"begin_login_header","label":"@text","value":"@href"},{"selector":"li:not(.usa-button-group__item--secondary).js-task-link--anon a","aux_selectors":{"parents":"","find":""},"category":"click","action":"begin_login_primary","label":"@text","value":"@href"},{"selector":".js-sign-out","aux_selectors":{"parents":"","find":""},"category":"click","action":"logout","label":"@text","value":"@href"},{"selector":".ssa-button-group__questionable a","aux_selectors":{"parents":"","find":""},"category":"benefits_quest","action":"begin_benefits_quest","label":"@text","value":"@href"}],"settings":{"event":"click","category_name":"event_category","action_name":"event_name","label_name":"event_label","value_name":"event_value"}},"ssa_appointment_screener":{"active":true,"screener_cookie":{"name":"ssa-as-screener","domain":"ssa.gov","lifetime":1800,"secure":true,"http_only":false,"same_site":"Lax"},"appointment_url":"https:\/\/secure.ssa.gov\/as\/questionnaire","eligibility_url":"https:\/\/secure.ssa.gov\/as\/questionnaire\/eligibility","apply_url":"\/apply","apply_results_url":"\/apply\/how-to-apply","appointment_to_replace":"\/manage-benefits\/make-an-appointment\/appointment-questionnaire","eligibility_to_replace":"\/prepare\/check-eligibility-for-benefits\/questionnaire"},"ssa_multilingual":{"content":[{"id":"ar","url":"https:\/\/www.ssa.gov\/multilanguage\/arabic.html","body":"\\n\u003Cp\u003E\u0627\u0642\u0631\u0623 \u0627\u0644\u062a\u0631\u062c\u0645\u0627\u062a \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a  Social Security(\u0627\u0644\u0636\u0645\u0627\u0646 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a) \u0627\u0644\u0634\u0627\u0626\u0639\u0629\u060c \u0645\u062b\u0644:\u003C\/p\u003E\\n\u003Cul\u003E\\n\u003Cli\u003E\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c \u0648\u0627\u0644\u0627\u0633\u062a\u062d\u0642\u0627\u0642\u0627\u062a\u003C\/li\u003E\\n\u003Cli\u003E\u062e\u062f\u0645\u0627\u062a \u0627\u0644\u062a\u0631\u062c\u0645\u0629 \u0627\u0644\u0645\u062c\u0627\u0646\u064a\u0629\u003C\/li\u003E\\n\u003Cli\u003E\u0646\u0645\u0648\u0630\u062c \u0645\u0646 \u0628\u064a\u0627\u0646 \u0648\u0635\u062d\u0627\u0626\u0641 \u0648\u0642\u0627\u0626\u0639  Social Security(\u0627\u0644\u0636\u0645\u0627\u0646 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a)\u003C\/li\u003E\\n\u003Cli\u003E\u0627\u0644\u0645\u0646\u0634\u0648\u0631\u0627\u062a\u003C\/li\u003E\\n\u003Cli\u003E\u0645\u0633\u0631\u062f \u0645\u0635\u0637\u0644\u062d\u0627\u062a (\u0627\u0644\u0636\u0645\u0627\u0646 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a)Social Security\u003C\/li\u003E\\n\u003C\/ul\u003E\\n","title":"\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0639\u0627\u0645\u0629 \u0628\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629","primaryCta":"\u0639\u0631\u0636 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0628\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629","secondaryCta":"\u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629 \u0628\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629"},{"id":"hy","url":"https:\/\/www.ssa.gov\/multilanguage\/armenian.html","body":"\\n\u003Cp\u003E\u053f\u0561\u0580\u0564\u0561\u0581\u0565\u0584 \u0576\u0561\u056d\u0568\u0576\u057f\u0580\u0565\u056c\u056b \u056c\u0565\u0566\u0578\u0582 \u0568\u0576\u0564\u0570\u0561\u0576\u0578\u0582\u0580 \u057f\u0565\u0572\u0565\u056f\u0561\u057f\u057e\u0578\u0582\u0569\u0575\u0561\u0576 Social Security (\u054d\u0578\u0581\u056b\u0561\u056c\u0561\u056f\u0561\u0576 \u0561\u057a\u0561\u0570\u0578\u057e\u0578\u0582\u0569\u0575\u0561\u0576) \u0569\u0561\u0580\u0563\u0574\u0561\u0576\u0578\u0582\u0569\u0575\u0578\u0582\u0576\u0576\u0565\u0580\u0568, \u056b\u0576\u0579\u057a\u0565\u057d \u0585\u0580\u056b\u0576\u0561\u056f\u055d\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003E\u053e\u0580\u0561\u0563\u0580\u056b \u0587 \u0576\u057a\u0561\u057d\u057f\u0576\u0565\u0580\u056b \u0574\u0561\u057d\u056b\u0576 \u057f\u0565\u0572\u0565\u056f\u0561\u057f\u057e\u0578\u0582\u0569\u0575\u0578\u0582\u0576\u003C\/li\u003E\\n    \u003Cli\u003E\u0531\u0576\u057e\u0573\u0561\u0580 \u0569\u0561\u0580\u0563\u0574\u0561\u0576\u0579\u0561\u056f\u0561\u0576 \u056e\u0561\u057c\u0561\u0575\u0578\u0582\u0569\u0575\u0578\u0582\u0576\u0576\u0565\u0580\u003C\/li\u003E\\n    \u003Cli\u003E\u0540\u0561\u0575\u057f\u0561\u0580\u0578\u0582\u0569\u0575\u0561\u0576 \u0587 \u057f\u0565\u0572\u0565\u056f\u0561\u057f\u057e\u0561\u056f\u0561\u0576 \u0569\u0565\u0580\u0569\u056b\u056f\u056b Social Security (\u054d\u0578\u0581\u056b\u0561\u056c\u0561\u056f\u0561\u0576 \u0561\u057a\u0561\u0570\u0578\u057e\u0578\u0582\u0569\u0575\u0561\u0576) \u0585\u0580\u056b\u0576\u0561\u056f\u003C\/li\u003E\\n    \u003Cli\u003E\u0540\u0580\u0561\u057f\u0561\u0580\u0561\u056f\u0578\u0582\u0569\u0575\u0578\u0582\u0576\u0576\u0565\u0580\u003C\/li\u003E\\n\u003Cli\u003E\u054f\u0565\u0580\u0574\u056b\u0576\u0576\u0565\u0580\u056b Social Security (\u054d\u0578\u0581\u056b\u0561\u056c\u0561\u056f\u0561\u0576 \u0561\u057a\u0561\u0570\u0578\u057e\u0578\u0582\u0569\u0575\u0561\u0576) \u0562\u0561\u057c\u0561\u0580\u0561\u0576\u003C\/li\u003E\\n\u003C\/ul\u003E\\n","title":"\u0538\u0576\u0564\u0570\u0561\u0576\u0578\u0582\u0580 \u057f\u0565\u0572\u0565\u056f\u0561\u057f\u057e\u0578\u0582\u0569\u0575\u0578\u0582\u0576 \u0576\u0561\u056d\u0568\u0576\u057f\u0580\u0565\u056c\u056b \u056c\u0565\u0566\u057e\u0578\u057e","primaryCta":"\u0534\u056b\u057f\u0565\u0584 \u057f\u0565\u0572\u0565\u056f\u0561\u057f\u057e\u0578\u0582\u0569\u0575\u0578\u0582\u0576\u0568 \u0576\u0561\u056d\u0568\u0576\u057f\u0580\u0565\u056c\u056b \u056c\u0565\u0566\u057e\u0578\u057e","secondaryCta":"\u0547\u0561\u0580\u0578\u0582\u0576\u0561\u056f\u0565\u056c \u0561\u0576\u0563\u056c\u0565\u0580\u0565\u0576\u0578\u057e"},{"id":"zh-t","url":"https:\/\/www.ssa.gov\/multilanguage\/chinese.html","body":"\\n\u003Cp\u003E\u95b1\u8b80\u4e00\u822c Social Security\uff08\u793e\u6703\u5b89\u5168\uff09\u8cc7\u8a0a\u7684 \u7e41\u9ad4\u4e2d\u6587 \u7ffb\u8b6f\u7248\u672c\uff0c\u4f8b\u5982\uff1a\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003E\u8a08\u756b\u548c\u798f\u5229\u8cc7\u8a0a\u003C\/li\u003E\\n    \u003Cli\u003E\u514d\u8cbb\u53e3\u8b6f\u670d\u52d9\u003C\/li\u003E\\n    \u003Cli\u003ESocial Security\uff08\u793e\u6703\u5b89\u5168\uff09\u660e\u7d30\u8868\u6a23\u672c\u548c\u8cc7\u8a0a\u767c\u4f48\u6587\u4ef6\u003C\/li\u003E\\n    \u003Cli\u003E\u51fa\u7248\u7269\u003C\/li\u003E\\n   \u003Cli\u003ESocial Security\uff08\u793e\u6703\u5b89\u5168\uff09\u8a5e\u5f59\u8868\u003C\/li\u003E\\n\u003C\/ul\u003E\\n","title":"\u4ee5 \u7e41\u9ad4\u4e2d\u6587 \u986f\u793a\u4e00\u822c\u8cc7\u8a0a","primaryCta":"\u4ee5 \u7e41\u9ad4\u4e2d\u6587 \u6aa2\u8996\u8cc7\u8a0a","secondaryCta":"\u7e7c\u7e8c\u4ee5\u82f1\u6587\u6aa2\u8996"},{"id":"zh-s","url":"https:\/\/www.ssa.gov\/multilanguage\/chinese-simplified.html","body":"\\n\u003Cp\u003E\u9605\u8bfb\u5e38\u89c1 Social Security\uff08\u793e\u4f1a\u4fdd\u969c\uff09\u4fe1\u606f\u7684 \u7b80\u4f53\u4e2d\u6587 \u7ffb\u8bd1\uff0c\u5982\uff1a\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003E\u8ba1\u5212\u548c\u798f\u5229\u4fe1\u606f\u003C\/li\u003E\\n    \u003Cli\u003E\u514d\u8d39\u53e3\u8bd1\u670d\u52a1\u003C\/li\u003E\\n    \u003Cli\u003ESocial Security\uff08\u793e\u4f1a\u4fdd\u969c\uff09\u6536\u5165\u660e\u7ec6\u8868\u6837\u672c\u548c\u60c5\u51b5\u8bf4\u660e\u6587\u4ef6\u003C\/li\u003E\\n    \u003Cli\u003E\u51fa\u7248\u520a\u7269\u003C\/li\u003E\\n   \u003Cli\u003ESocial Security\uff08\u793e\u4f1a\u4fdd\u969c\uff09\u672f\u8bed\u8868\u003C\/li\u003E\\n\u003C\/ul\u003E\\n","title":"\u4ee5 \u7b80\u4f53\u4e2d\u6587 \u63d0\u4f9b\u7684\u4e00\u822c\u4fe1\u606f","primaryCta":"\u67e5\u770b\u4ee5 \u7b80\u4f53\u4e2d\u6587 \u63d0\u4f9b\u7684\u4fe1\u606f","secondaryCta":"\u7ee7\u7eed\u4f7f\u7528\u82f1\u8bed"},{"id":"fa","url":"https:\/\/www.ssa.gov\/multilanguage\/farsi.html","body":"\\n\u003Cp\u003E\u062a\u0631\u062c\u0645\u0647\u200c\u0647\u0627\u06cc  \u0641\u0627\u0631\u0633\u06cc \u0627\u0637\u0644\u0627\u0639\u0627\u062a \u0639\u0645\u0648\u0645\u06cc Social Security (\u062a\u0623\u0645\u06cc\u0646 \u0627\u062c\u062a\u0645\u0627\u0639\u06cc) \u0631\u0627 \u0628\u062e\u0648\u0627\u0646\u06cc\u062f\u060c \u0627\u0632 \u062c\u0645\u0644\u0647:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003E\u0627\u0637\u0644\u0627\u0639\u0627\u062a \u0645\u0632\u0627\u06cc\u0627 \u0648 \u0628\u0631\u0646\u0627\u0645\u0647\u003C\/li\u003E\\n    \u003Cli\u003E\u062e\u062f\u0645\u0627\u062a \u0645\u062a\u0631\u062c\u0645 \u0631\u0627\u06cc\u06af\u0627\u0646\u003C\/li\u003E\\n    \u003Cli\u003E\u0646\u0645\u0648\u0646\u0647 \u0628\u0631\u06af\u0647\u00ad\u0647\u0627\u06cc \u0627\u0637\u0644\u0627\u0639\u0627\u062a \u0648 \u0628\u06cc\u0627\u0646\u06cc\u0647 Social Security (\u062a\u0623\u0645\u06cc\u0646 \u0627\u062c\u062a\u0645\u0627\u0639\u06cc)\u003C\/li\u003E\\n    \u003Cli\u003E\u0627\u0635\u0637\u0644\u0627\u062d\u0627\u062a \u0648\u0627\u0698\u0647\u00ad\u0646\u0627\u0645\u0647 Social Security (\u062a\u0623\u0645\u06cc\u0646 \u0627\u062c\u062a\u0645\u0627\u0639\u06cc)\u003C\/li\u003E\\n    \u003C\/ul\u003E\\n","title":"\u0627\u0637\u0644\u0627\u0639\u0627\u062a \u06a9\u0644\u06cc \u0628\u0647 \u0632\u0628\u0627\u0646 \u0641\u0627\u0631\u0633\u06cc","primaryCta":"\u0627\u0637\u0644\u0627\u0639\u0627\u062a \u0631\u0627 \u0628\u0647 \u0641\u0627\u0631\u0633\u06cc \u0645\u0634\u0627\u0647\u062f\u0647 \u06a9\u0646\u06cc\u062f","secondaryCta":"\u0628\u0647 \u0627\u0646\u06af\u0644\u06cc\u0633\u06cc \u0627\u062f\u0627\u0645\u0647 \u062f\u0647\u06cc\u062f"},{"id":"fr","url":"https:\/\/www.ssa.gov\/multilanguage\/french.html","body":"\\n\u003Cp\u003ELisez les traductions en fran\u00e7ais des informations courantes sur la Social Security (S\u00e9curit\u00e9 sociale), telles que:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003EInformations sur les programmes et les prestations\u003C\/li\u003E\\n    \u003Cli\u003EServices d\u2019interpr\u00e9tation gratuits\u003C\/li\u003E\\n    \u003Cli\u003EExemple de Social Security Statement (Relev\u00e9 de S\u00e9curit\u00e9 sociale) et fiches d\u2019informations\u003C\/li\u003E\\n    \u003Cli\u003EPublications\u003C\/li\u003E\\n    \u003Cli\u003EGlossaire terminologique de la Social Security (S\u00e9curit\u00e9 sociale)\u003C\/li\u003E\\n    \u003C\/ul\u003E\\n","title":"Informations g\u00e9n\u00e9rales en fran\u00e7ais","primaryCta":"Afficher les informations en fran\u00e7ais","secondaryCta":"Continuer en anglais"},{"id":"el","url":"https:\/\/www.ssa.gov\/multilanguage\/greek.html","body":"\\n\u003Cp\u003E\u0394\u03b9\u03b1\u03b2\u03ac\u03c3\u03c4\u03b5 \u03b5\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ad\u03c2 \u03bc\u03b5\u03c4\u03b1\u03c6\u03c1\u03ac\u03c3\u03b5\u03b9\u03c2 \u03ba\u03bf\u03b9\u03bd\u03ce\u03bd \u03c0\u03bb\u03b7\u03c1\u03bf\u03c6\u03bf\u03c1\u03b9\u03ce\u03bd Social Security (\u039a\u03bf\u03b9\u03bd\u03c9\u03bd\u03b9\u03ba\u03ae\u03c2 \u0391\u03c3\u03c6\u03ac\u03bb\u03b9\u03c3\u03b7\u03c2), \u03cc\u03c0\u03c9\u03c2:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003E\u03a0\u03bb\u03b7\u03c1\u03bf\u03c6\u03bf\u03c1\u03af\u03b5\u03c2 \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 \u03ba\u03b1\u03b9 \u03c0\u03b1\u03c1\u03bf\u03c7\u03ce\u03bd\u003C\/li\u003E\\n    \u003Cli\u003E\u0394\u03c9\u03c1\u03b5\u03ac\u03bd \u03c5\u03c0\u03b7\u03c1\u03b5\u03c3\u03af\u03b5\u03c2 \u03b4\u03b9\u03b5\u03c1\u03bc\u03b7\u03bd\u03b5\u03af\u03b1\u03c2\u003C\/li\u003E\\n    \u003Cli\u003E\u0394\u03b5\u03af\u03b3\u03bc\u03b1 \u0394\u03ae\u03bb\u03c9\u03c3\u03b7\u03c2\u00a0Social Security (\u039a\u03bf\u03b9\u03bd\u03c9\u03bd\u03b9\u03ba\u03ae\u03c2 \u0391\u03c3\u03c6\u03ac\u03bb\u03b9\u03c3\u03b7\u03c2) \u03ba\u03b1\u03b9 \u03b5\u03bd\u03b7\u03bc\u03b5\u03c1\u03c9\u03c4\u03b9\u03ba\u03ac \u03b4\u03b5\u03bb\u03c4\u03af\u03b1\u003C\/li\u003E\\n    \u003Cli\u003E\u0395\u03ba\u03b4\u03cc\u03c3\u03b5\u03b9\u03c2\u003C\/li\u003E\\n    \u003Cli\u003E\u0393\u03bb\u03c9\u03c3\u03c3\u03ac\u03c1\u03b9 \u03cc\u03c1\u03c9\u03bd Social Security (\u039a\u03bf\u03b9\u03bd\u03c9\u03bd\u03b9\u03ba\u03ae\u03c2 \u0391\u03c3\u03c6\u03ac\u03bb\u03b9\u03c3\u03b7\u03c2) \u003C\/li\u003E\\n\u003C\/ul\u003E\\n","title":"\u0393\u03b5\u03bd\u03b9\u03ba\u03ad\u03c2 \u03c0\u03bb\u03b7\u03c1\u03bf\u03c6\u03bf\u03c1\u03af\u03b5\u03c2 \u03c3\u03c4\u03b1 \u03b5\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac","primaryCta":"\u03a0\u03c1\u03bf\u03b2\u03bf\u03bb\u03ae \u03c0\u03bb\u03b7\u03c1\u03bf\u03c6\u03bf\u03c1\u03b9\u03ce\u03bd \u03c3\u03c4\u03b1 \u03b5\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac","secondaryCta":"\u03a3\u03c5\u03bd\u03ad\u03c7\u03b5\u03b9\u03b1 \u03c3\u03c4\u03b1 \u03b1\u03b3\u03b3\u03bb\u03b9\u03ba\u03ac"},{"id":"ht","url":"https:\/\/www.ssa.gov\/multilanguage\/haitian-creole.html","body":"\\n\u003Cp\u003ELi Krey\u00f2l ayisyen tradiksyon enf\u00f2masyon komen Social Security (Sekirite Sosyal), tankou:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003EEnf\u00f2masyon ak benefis pwogram yo\u003C\/li\u003E\\n    \u003Cli\u003ES\u00e8vis ent\u00e8pr\u00e8t gratis\u003C\/li\u003E\\n    \u003Cli\u003EEgzanp Deklarasyon Social Security (Sekirite Sosyal) ak f\u00e8y enf\u00f2masyon\u003C\/li\u003E\\n    \u003Cli\u003EPiblikasyon\u003C\/li\u003E\\n    \u003Cli\u003EGlos\u00e8 t\u00e8m Social Security (Sekirite Sosyal)\u003C\/li\u003E\\n    \u003C\/ul\u003E\\n","title":"Enf\u00f2masyon jeneral an Krey\u00f2l ayisyen","primaryCta":"Gade enf\u00f2masyon an Krey\u00f2l ayisyen","secondaryCta":"Kontinye an Angle"},{"id":"it","url":"https:\/\/www.ssa.gov\/multilanguage\/italian.html","body":"\\n\u003Cp\u003EPotete accedere alle traduzioni in italiano delle informazioni di maggior rilevanza di Social Security (Previdenza Sociale), come ad esempio:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003EInformazioni relative ai programmi e alle prestazioni previdenziali\u003C\/li\u003E\\n    \u003Cli\u003EServizio gratuito di Interprete\u003C\/li\u003E\\n    \u003Cli\u003EEsempio dell\u2019estratto conto di\u00a0Social Security\u00a0(Previdenza Sociale) e schede informative \u003C\/li\u003E\\n    \u003Cli\u003EPubblicazioni\u003C\/li\u003E\\n    \u003Cli\u003EGlossario dei termini di Social Security (Previdenza Sociale)\u003C\/li\u003E\\n    \u003C\/ul\u003E\\n","title":"Informazioni generali in italiano","primaryCta":"Consultare le informazioni in italiano","secondaryCta":"Continuare in inglese"},{"id":"ko","url":"https:\/\/www.ssa.gov\/multilanguage\/korean.html","body":"\\n\u003Cp\u003ESocial Security(\uc0ac\ud68c\ubcf4\uc7a5) \uad00\ub828 \uc77c\ubc18 \uc815\ubcf4 \ud55c\uad6d\uc5b4 \ubc88\uc5ed\ubcf8\uc5d0\ub294 \ub2e4\uc74c\uacfc \uac19\uc740 \ub0b4\uc6a9\uc774 \ub2f4\uaca8 \uc788\uc73c\ub2c8 \ucc38\uace0\ud558\uc2dc\uae30 \ubc14\ub78d\ub2c8\ub2e4. \u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003E\ud504\ub85c\uadf8\ub7a8 \ubc0f \uc5f0\uae08 \uc815\ubcf4\u003C\/li\u003E\\n    \u003Cli\u003E\ubb34\ub8cc \ud1b5\uc5ed \uc11c\ube44\uc2a4\u003C\/li\u003E\\n    \u003Cli\u003ESocial Security(\uc0ac\ud68c\ubcf4\uc7a5) \uba85\uc138\uc11c \uc0d8\ud50c \ubc0f \uc548\ub0b4 \uc790\ub8cc\u003C\/li\u003E\\n    \u003Cli\u003E\uac04\ud589\ubb3c\u003C\/li\u003E\\n    \u003Cli\u003ESocial Security(\uc0ac\ud68c\ubcf4\uc7a5) \uad00\ub828 \uc6a9\uc5b4 \uc124\uba85\u003C\/li\u003E\\n    \u003C\/ul\u003E\\n","title":"\ud55c\uad6d\uc5b4 \uc77c\ubc18 \uc815\ubcf4","primaryCta":"\ud55c\uad6d\uc5b4 \ub85c \uc815\ubcf4 \ubcf4\uae30","secondaryCta":"\uc601\uc5b4\ub85c \uacc4\uc18d\ud558\uae30"},{"id":"pl","url":"https:\/\/www.ssa.gov\/multilanguage\/polish.html","body":"\\n\u003Cp\u003EPrzeczytaj t\u0142umaczenia na j\u0119zyk polski typowych informacji dotycz\u0105cych Social Security (ubezpieczenia spo\u0142ecznego), takich jak:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003EInformacje o programie i \u015bwiadczeniach\u003C\/li\u003E\\n    \u003Cli\u003EBezp\u0142atne us\u0142ugi t\u0142umacza ustnego\u003C\/li\u003E\\n    \u003Cli\u003EPrzyk\u0142adowe zestawienie Social Security (ubezpieczenia spo\u0142ecznego) i arkusze informacyjne\u003C\/li\u003E\\n    \u003Cli\u003EPublikacje\u003C\/li\u003E\\n    \u003Cli\u003EGlosariusz termin\u00f3w Social Security (ubezpieczenia spo\u0142ecznego)\u003C\/li\u003E\\n    \u003C\/ul\u003E\\n","title":"Informacje og\u00f3lne w j\u0119zyku polskim","primaryCta":"Zapoznaj si\u0119 z informacjami w j\u0119zyku polskim","secondaryCta":"Kontynuuj w j\u0119zyku angielskim"},{"id":"pt","url":"https:\/\/www.ssa.gov\/multilanguage\/portuguese.html","body":"\\n\u003Cp\u003ELeia tradu\u00e7\u00f5es em portugu\u00eas de informa\u00e7\u00f5es comuns do Social Security (Seguro Social), como:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003EInforma\u00e7\u00f5es sobre programas e benef\u00edcios\u003C\/li\u003E\\n    \u003Cli\u003EServi\u00e7os gratuitos de int\u00e9rprete\u003C\/li\u003E\\n    \u003Cli\u003EExemplo de Extratos do Social Security (Seguro Social) e folhetos informativos\u003C\/li\u003E\\n    \u003Cli\u003EPublica\u00e7\u00f5es\u003C\/li\u003E\\n    \u003Cli\u003EGloss\u00e1rio de termos do Social Security (Seguro Social) \u003C\/li\u003E\\n    \u003C\/ul\u003E\\n","title":"Informa\u00e7\u00f5es gerais em portugu\u00eas","primaryCta":"Exibir informa\u00e7\u00f5es em portugu\u00eas","secondaryCta":"Continuar em ingl\u00eas"},{"id":"ru","url":"https:\/\/www.ssa.gov\/multilanguage\/russian.html","body":"\\n\u003Cp\u003E\u041e\u0437\u043d\u0430\u043a\u043e\u043c\u044c\u0442\u0435\u0441\u044c \u0441 \u043f\u0435\u0440\u0435\u0432\u0435\u0434\u0435\u043d\u043d\u043e\u0439 \u043d\u0430 \u0440\u0443\u0441\u0441\u043a\u0438\u0439 \u044f\u0437\u044b\u043a \u043e\u0431\u0449\u0435\u0439 \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u0435\u0439 Social Security (C\u043e\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043e\u0431\u0435\u0441\u043f\u0435\u0447\u0435\u043d\u0438\u044f), \u0442\u0430\u043a\u043e\u0439 \u043a\u0430\u043a:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003E\u0418\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f \u043e \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0430\u0445 \u0438 \u043b\u044c\u0433\u043e\u0442\u0430\u0445\u003C\/li\u003E\\n    \u003Cli\u003E\u0421\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u044b\u0445 \u0443\u0441\u043b\u0443\u0433\u0430\u0445 \u0443\u0441\u0442\u043d\u043e\u0433\u043e \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u0430\u003C\/li\u003E\\n    \u003Cli\u003E\u041e\u0431\u0440\u0430\u0437\u0435\u0446 \u0434\u0435\u043a\u043b\u0430\u0440\u0430\u0446\u0438\u0438 Social Security (C\u043e\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043e\u0431\u0435\u0441\u043f\u0435\u0447\u0435\u043d\u0438\u044f) \u0438 \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u043e\u043d\u043d\u044b\u0435 \u0431\u044e\u043b\u043b\u0435\u0442\u0435\u043d\u0438\u003C\/li\u003E\\n    \u003Cli\u003E\u041f\u0443\u0431\u043b\u0438\u043a\u0430\u0446\u0438\u0438\u003C\/li\u003E\\n    \u003Cli\u003E\u0422\u0435\u0440\u043c\u0438\u043d\u044b, \u0443\u043f\u043e\u0442\u0440\u0435\u0431\u043b\u044f\u0435\u043c\u044b\u0435 \u0432 \u0441\u0438\u0441\u0442\u0435\u043c\u0435 Social Security (C\u043e\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043e\u0431\u0435\u0441\u043f\u0435\u0447\u0435\u043d\u0438\u044f)\u003C\/li\u003E\\n    \u003C\/ul\u003E\\n","title":"\u041e\u0431\u0449\u0430\u044f \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044f \u043d\u0430 \u0440\u0443\u0441\u0441\u043a\u043e\u043c \u044f\u0437\u044b\u043a\u0435","primaryCta":"\u041f\u0440\u043e\u0441\u043c\u043e\u0442\u0440\u0435\u0442\u044c \u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u044e \u043d\u0430 \u0440\u0443\u0441\u0441\u043a\u043e\u043c \u044f\u0437\u044b\u043a\u0435","secondaryCta":"\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c \u043d\u0430 \u0430\u043d\u0433\u043b\u0438\u0439\u0441\u043a\u043e\u043c \u044f\u0437\u044b\u043a\u0435"},{"id":"so","url":"https:\/\/www.ssa.gov\/multilanguage\/somali.html","body":"\\n\u003Cp\u003EKu akhri turjumaad Soomaal ah macluumaadka caamka ah ee Social Security (Sooshaal Sekuuritiga), sida:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003EMacluumaadka gunada iyo barnaamijka\u003C\/li\u003E\\n   \u003Cli\u003EAdeegyo turjubaad oo bilaash ah\u003C\/li\u003E\\n   \u003Cli\u003EMuunada bayaanka\u00a0Social Security (Sooshaal Sekuuritiga) iyo xaashida xogta\u003C\/li\u003E\\n   \u003Cli\u003EMaqaalada\u003C\/li\u003E\\n   \u003Cli\u003EKaydka weedhaha Social Security (Sooshaal Sekuuritiga)\u003C\/li\u003E\\n   \u003C\/ul\u003E\\n","title":"Macluumaad guud oo ku qoran Soomaali","primaryCta":"Ku Eeg Macluumaadka Soomaali","secondaryCta":"Kusii Wad Ingiriisi"},{"id":"fil","url":"https:\/\/www.ssa.gov\/multilanguage\/tagalog.html","body":"\\n\u003Cp\u003EBasahin ang mga pagsasalin sa Tagalog ng karaniwang impormasyon sa Social Security (Social Security), gaya ng:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003EImpormasyon sa programa at benepisyo\u003C\/li\u003E\\n     \u003Cli\u003EMga libreng serbisyo sa interpreter\u003C\/li\u003E\\n     \u003Cli\u003ESample ng Social Security (Social Security) Statement at fact sheet\u003C\/li\u003E\\n     \u003Cli\u003EMga publikasyon\u003C\/li\u003E\\n     \u003Cli\u003EGlossary ng mga termino ng Social Security (Social Security)\u003C\/li\u003E\\n    \u003C\/ul\u003E\\n","title":"Pangkalahatang impormasyon sa Tagalog","primaryCta":"Tingnan ang Impormasyon sa Tagalog","secondaryCta":"Magpatuloy sa English"},{"id":"uk","url":"https:\/\/www.ssa.gov\/multilanguage\/ukrainian.html","body":"\\n\u003Cp\u003E\u041f\u0440\u043e\u0447\u0438\u0442\u0430\u0439\u0442\u0435 \u043f\u0435\u0440\u0435\u043a\u043b\u0430\u0434 \u0443\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u043e\u044e \u0437\u0430\u0433\u0430\u043b\u044c\u043d\u043e\u0457 \u0456\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0456\u0457 Social Security (\u0441\u043e\u0446\u0456\u0430\u043b\u044c\u043d\u0438\u0439 \u0437\u0430\u0445\u0438\u0441\u0442), \u044f\u043a-\u043e\u0442:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003E\u0406\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0456\u044f \u043f\u0440\u043e \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u0438 \u0442\u0430 \u043f\u0456\u043b\u044c\u0433\u0438\u003C\/li\u003E\\n    \u003Cli\u003E\u0411\u0435\u0437\u043a\u043e\u0448\u0442\u043e\u0432\u043d\u0456 \u043f\u043e\u0441\u043b\u0443\u0433\u0438 \u043f\u0435\u0440\u0435\u043a\u043b\u0430\u0434\u0430\u0447\u0430\u003C\/li\u003E\\n    \u003Cli\u003E\u0417\u0440\u0430\u0437\u043e\u043a\u00a0\u0437\u0430\u044f\u0432\u0438 Social Security (\u0441\u043e\u0446\u0456\u0430\u043b\u044c\u043d\u0438\u0439 \u0437\u0430\u0445\u0438\u0441\u0442) \u0439 \u0456\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0456\u0439\u043d\u0438\u0445 \u0431\u044e\u043b\u0435\u0442\u0435\u043d\u0456\u0432\u003C\/li\u003E\\n    \u003Cli\u003E\u041f\u0443\u0431\u043b\u0456\u043a\u0430\u0446\u0456\u0457\u003C\/li\u003E\\n    \u003Cli\u003E\u0413\u043b\u043e\u0441\u0430\u0440\u0456\u0439 \u0442\u0435\u0440\u043c\u0456\u043d\u0456\u0432 Social Security (\u0441\u043e\u0446\u0456\u0430\u043b\u044c\u043d\u0438\u0439 \u0437\u0430\u0445\u0438\u0441\u0442)\u003C\/li\u003E\\n    \u003C\/ul\u003E\\n","title":"\u0417\u0430\u0433\u0430\u043b\u044c\u043d\u0430 \u0456\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0456\u044f \u0443\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u043e\u044e","primaryCta":"\u041f\u0435\u0440\u0435\u0433\u043b\u044f\u043d\u0443\u0442\u0438 \u0456\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0456\u044e \u0443\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u043e\u044e","secondaryCta":"\u041f\u0440\u043e\u0434\u043e\u0432\u0436\u0438\u0442\u0438 \u0430\u043d\u0433\u043b\u0456\u0439\u0441\u044c\u043a\u043e\u044e"},{"id":"vi","url":"https:\/\/www.ssa.gov\/multilanguage\/vietnamese.html","body":"\\n\u003Cp\u003EQu\u00fd v\u1ecb c\u00f3 th\u1ec3 \u0111\u1ecdc b\u1ea3n d\u1ecbch sang ti\u1ebfng Vi\u1ec7t c\u1ee7a c\u00e1c th\u00f4ng tin Social Security (An Sinh X\u00e3 H\u1ed9i) ph\u1ed5 bi\u1ebfn, ch\u1eb3ng h\u1ea1n nh\u01b0:\u003C\/p\u003E\\n\u003Cul\u003E\\n    \u003Cli\u003ETh\u00f4ng tin v\u1ec1 ch\u01b0\u01a1ng tr\u00ecnh v\u00e0 ph\u00fac l\u1ee3i\u003C\/li\u003E\\n    \u003Cli\u003ED\u1ecbch v\u1ee5 th\u00f4ng d\u1ecbch vi\u00ean mi\u1ec5n ph\u00ed\u003C\/li\u003E\\n    \u003Cli\u003EM\u1eabu B\u1ea3ng K\u00ea\u00a0Social Security (An Sinh X\u00e3 H\u1ed9i) v\u00e0 t\u1edd th\u00f4ng tin\u003C\/li\u003E\\n    \u003Cli\u003EC\u00e1c \u1ea5n ph\u1ea9m\u003C\/li\u003E\\n    \u003Cli\u003EB\u1ea3ng thu\u1eadt ng\u1eef Social Security (An Sinh X\u00e3 H\u1ed9i)\u003C\/li\u003E\\n    \u003C\/ul\u003E\\n","title":"Th\u00f4ng tin chung b\u1eb1ng ti\u1ebfng Vi\u1ec7t","primaryCta":"Xem th\u00f4ng tin b\u1eb1ng ti\u1ebfng Vi\u1ec7t","secondaryCta":"Ti\u1ebfp t\u1ee5c b\u1eb1ng Ti\u1ebfng Anh"}]},"ssa_secure":{"cookie":{"name":"prtl_ini","handling":{"status":true,"interval":"0"}}},"ssaServiceChannel":{"essBaseUrl":"https:\/\/secure.ssa.gov\/ess\/customer-ui\/schedule","essTargetLink":"\/manage-benefits\/make-an-appointment\/appointment-questionnaire","redirectMapping":{"appointment-part-d":{"type":"PE","subType":"MEDI","subTypeDetail":"PRTD"},"appointment-cancel-part-a-or-b":{"type":"PE","subType":"MEDI","subTypeDetail":"MEDI"},"appointment-direct-deposit":{"type":"PE","subType":"OTHR","subTypeDetail":"DD"},"appointment-change-address":{"type":"PE","subType":"T16","subTypeDetail":"16LA"},"appointment-replace-card":{"type":"ENUM","subType":"RSSC","subTypeDetail":null},"appointment-request-lower-irmaa":{"type":"PE","subType":"MEDI","subTypeDetail":"MEDI"},"appointment-overpayment-waiver":{"type":"PE","subType":"CONC","subTypeDetail":"OPMT"},"appointment-update-contact-information":{"type":"PE","subType":"T16","subTypeDetail":"LA16"},"appointment-representative-payee":{"type":"PE","subType":"OTHR","subTypeDetail":"RP"}}},"data":{"extlink":{"extTarget":true,"extTargetAppendNewWindowDisplay":false,"extTargetAppendNewWindowLabel":"(opens in a new window)","extTargetNoOverride":false,"extNofollow":false,"extTitleNoOverride":false,"extNoreferrer":false,"extFollowNoOverride":false,"extClass":"0","extLabel":"(link is external)","extImgClass":false,"extSubdomains":false,"extExclude":"https:\/\/ssa.gov\/representation","extInclude":"","extCssExclude":".usa-identifier__identity-disclaimer","extCssInclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","extHideIcons":false,"mailtoClass":"0","telClass":"0","mailtoLabel":"(link sends email)","telLabel":"","extUseFontAwesome":false,"extIconPlacement":"after","extPreventOrphan":false,"extFaLinkClasses":"fa fa-external-link","extFaMailtoClasses":"fa fa-envelope-o","extAdditionalLinkClasses":"","extAdditionalMailtoClasses":"","extAdditionalTelClasses":"","extFaTelClasses":"fa fa-phone","allowedDomains":[],"extExcludeNoreferrer":""}},"blazy":{"loadInvisible":false,"offset":100,"saveViewportOffsetDelay":50,"validateDelay":25,"container":"","loader":true,"unblazy":false,"visibleClass":false},"blazyIo":{"disconnect":false,"rootMargin":"0px","threshold":[0,0.25,0.5,0.75,1]},"slick":{"accessibility":true,"adaptiveHeight":false,"autoplay":false,"pauseOnHover":true,"pauseOnDotsHover":false,"pauseOnFocus":true,"autoplaySpeed":3000,"arrows":true,"downArrow":false,"downArrowTarget":"","downArrowOffset":0,"centerMode":false,"centerPadding":"50px","dots":false,"dotsClass":"slick-dots","draggable":true,"fade":false,"focusOnSelect":false,"infinite":true,"initialSlide":0,"lazyLoad":"ondemand","mouseWheel":false,"randomize":false,"rtl":false,"rows":1,"slidesPerRow":1,"slide":"","slidesToShow":1,"slidesToScroll":1,"speed":500,"swipe":true,"swipeToSlide":false,"edgeFriction":0.34999999999999998,"touchMove":true,"touchThreshold":5,"useCSS":true,"cssEase":"ease","cssEaseBezier":"","cssEaseOverride":"","useTransform":true,"easing":"linear","variableWidth":false,"vertical":false,"verticalSwiping":false,"waitForAnimate":true},"ssa_search":{"site_handle":"ssa"},"ajax":[],"user":{"uid":0,"permissionsHash":"098e0fcafe133e7937f01be69491fcdd4c87f229e3dba3cf9dd21eafa14b5ca9"}}</script>
+<script src="/sites/default/files/js/js_Y43JQxHcbH4FrOx0YgX-H1xhHsh9qyklUjuksNipk7w.js?scope=header&amp;delta=0&amp;language=en&amp;theme=ssa_core&amp;include=eJx1j2FuwyAMhS_Ewhkm7R7IEJd4dUJkO13T048i1qWV-ufpfc8Y60WG2-7jXV1TnxhUmdQ6c4Gx27XwfiLmP5Qyk2IngVN3PxhXN4IBw47iI05woSLq8GpMy9mPsq3AQ0eXS8mMwSD7XOWVB_iG63M4O6V5rfi4Ekwo53rt3cDVTunsmw6tkyqEVAQ9LMC7UdLwVbfCp9WVeBgLQWCIyHoIVdEOrGQYgFGsZfPGRrVc3oD9a9BeKIKkyf_bnqbt_tvD9lQulDCkCZYF2aPqh-BIgsl-Abfvr6U"></script>
+<script src="/modules/contrib/google_tag/js/gtag.js?tpvz39"></script>
+<script src="/modules/contrib/google_tag/js/gtm.js?tpvz39"></script>
+
+
+<script>(window.BOOMR_mq=window.BOOMR_mq||[]).push(["addVar",{"rua.upush":"true","rua.cpush":"false","rua.upre":"true","rua.cpre":"false","rua.uprl":"false","rua.cprl":"false","rua.cprf":"false","rua.trans":"SJ-c9e00bbe-0514-47d9-9cd7-96fede6b56d0","rua.cook":"true","rua.ims":"false","rua.ufprl":"true","rua.cfprl":"false","rua.isuxp":"false","rua.texp":"norulematch","rua.ceh":"false","rua.ueh":"false","rua.ieh.st":"0"}]);</script>
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="LERZW-HECFS-R8H4E-23UQ7-ERMQB",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"LERZW-HECFS-R8H4E-23UQ7-ERMQB";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n="true"=="true"?1:0,t="cookiepresent",a="jtree4yxf3mm62y6ylpa-f-ecc03a3b1-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1367776","ak.ai":parseInt("728289",10),"ak.ol":"0","ak.cr":81,"ak.ipv":4,"ak.proto":"h2","ak.rid":"90d71f5a","ak.r":48361,"ak.a2":n,"ak.m":"dsca","ak.n":"essl","ak.cport":59081,"ak.gh":"23.208.96.79","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1797178078","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==sCBEbMcvJO4KFskJUk+TktRHZhy/sOVs7lLPkpWzGD+EMQlnY//aiwvGkQe/K3242fJBKOV2jr/URPpV4dc1aUOY9MeUOUZLuZQ39Iq40+e62PGtdmagodIDS6zDwGLnXnZ0hO5mTcg203T/xaQYZWBO9n4ah06ByxaalB+mHMF6/MId7OD+yNczhVtSpvgRJyoyAZu0as/9+Qkfd+NFau8wsXhmo2dv0QnLSLfnDrJtJlUVw+CPq8z6IxRXmIJl9DRgyirMGqbGdiXS6iwODCbIojDJnibkDlV7A3xeZ6LKPnSsgM1Enptm0/mOH0ILr7flagQCVSPUw1uCpZBGw2DxsgwHisRtat7d8mJtjpdsA1Q1Y9MsoyJHFjzUsuhX8gDc2zgwj5feiMG8YTRqameBWb9f9zfZJTJElcD5iKg=","ak.pv":"155","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+<a href="#main-content" class="usa-sr-only focusable">
+  Skip to main content
+</a>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-REDACTED"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas aria-hidden="false">
+        
+  <section class="usa-banner">
+    <div class="usa-banner">
+  <div class="usa-accordion">
+    <header class="usa-banner__header">
+      <div class="usa-banner__inner">
+        <div class="grid-col-auto">
+          <img class="usa-banner__header-flag" src="/themes/custom/ssa_core/package/dist/img/us_flag_small.png" alt="U.S. flag">
+        </div>
+        <div class="grid-col-fill tablet:grid-col-auto">
+          <p class="usa-banner__header-text">An official website of the United States government</p>
+          <p class="usa-banner__header-action" aria-hidden="true">Here's how you know</p>
+        </div>
+        <button class="usa-accordion__button usa-banner__button" aria-expanded="false" aria-controls="gov-banner-default">
+          <span class="usa-banner__button-text">Here's how you know</span>
+        </button>
+      </div>
+    </header>
+    <div class="usa-banner__content usa-accordion__content" id="gov-banner-default" hidden="">
+      <div class="grid-row grid-gap-lg">
+        <div class="usa-banner__guidance tablet:grid-col-6">
+          <img
+            class="usa-banner__icon usa-media-block__img"
+            src="/themes/custom/ssa_core/package/dist/img/icon-dot-gov.svg"
+            role="img"
+            alt=""
+            aria-hidden="true"
+          />
+          <div class="usa-media-block__body">
+            <p>
+              <strong> Official websites use .gov </strong>
+              <br />
+              A <strong>.gov</strong> website belongs to an official government organization in the United States.
+            </p>
+          </div>
+        </div>
+        <div class="usa-banner__guidance tablet:grid-col-6">
+          <img
+            class="usa-banner__icon usa-media-block__img"
+            src="/themes/custom/ssa_core/package/dist/img/icon-https.svg"
+            role="img"
+            alt=""
+            aria-hidden="true"
+          />
+          <div class="usa-media-block__body">
+            <p>
+              <strong>Secure .gov websites use HTTPS </strong>
+              <br />A <strong>lock</strong> ( <span class="icon-lock"><svg xmlns="http://www.w3.org/2000/svg" width="52"
+    height="64" viewBox="0 0 52 64" class="usa-banner__lock-image" role="img"
+    aria-labelledby="banner-lock-title-default banner-lock-description-default"
+    focusable="false">
+    <title id="banner-lock-title-default">Lock</title>
+    <desc id="banner-lock-description-default">A locked padlock</desc>
+    <path fill="#000000" fill-rule="evenodd"
+      d="M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-10.843 4.77-10.996 10.712L15 19v9h22v-9c0-6.075-4.925-11-11-11z" />
+</svg></span>
+ ) or <strong>https://</strong> means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </section>
+
+<header class="usa-header usa-header--basic" id="header" role="banner" tabindex="-1">
+  <div class="usa-overlay"></div>
+      <div class="usa-banner-inner">
+        <div>
+    <div id="block-views-block-site-alerts-all" data-block-plugin-id="views_block:site_alerts-all" class="block block-views block-views-blocksite-alerts-all">
+  
+    
+      <div class="views-element-container"><div class="js-view-dom-id-5eb611e531a92f7f73b3e5033c3f167d8b24c0519b3162a3e44aadcd5f9881d0">
+  
+  
+  
+
+  
+  
+  
+
+      <div class="views-row"><div class="views-field views-field-field-site-alert"><div class="field-content">
+
+
+      <div class="paragraph paragraph--type--site-alert paragraph--view-mode--default">
+                        <section class="usa-site-alert usa-site-alert--info ssa-site-alert usa-site-alert--slim" data-site-alert-id="site-alert-3706" aria-label="Site alert,,,,,,">
+        <div class="usa-alert">
+          <div class="usa-alert__body">
+            <p class="usa-alert__text">
+              
+
+            <div class="field field--name-field-action-link field--type-link field--label-hidden field__item"><a href="https://www.ssa.gov/wins/">Social Security&#039;s digital-first strategy delivers best performance in agency history. Click here to learn more.</a></div>
+      
+                          </p>
+          </div>
+        </div>
+      </section>
+          </div>
+  </div></div></div>
+
+    
+
+  
+  
+
+  
+  
+</div>
+</div>
+
+  </div>
+
+  </div>
+
+    </div>
+  
+    <div class="usa-nav-container">
+    
+    <div class="region region-header usa-navbar">
+    <div class="usa-logo site-logo" id="logo">
+
+  <a class="usa-logo__text ssa-logo__text" href="/" accesskey="1" title="Social Security Administration" aria-label="Home">
+      <span class="ssa-logo__image">
+      <img src="/themes/custom/ssa_core/logo.svg" alt="Social Security Administration" />
+    </span>
+  
+        <span class="ssa-logo__link">
+        Social Security
+      </span>
+    </a>
+  
+</div>
+
+<div class="usa-nav__sign-in">
+<div data-block-plugin-id="language_block:language_content" class="block block-language block-language-blocklanguage-content">
+  
+    
+      <ul class="links usa-nav__primary usa-accordion"><li data-drupal-language="es" data-drupal-link-system-path="&lt;front&gt;" class="usa-nav__primary-item"><a href="/es" class="language-link" hreflang="es" data-drupal-link-system-path="&lt;front&gt;">Español</a></li></ul>
+  </div>
+
+  <ul class="usa-nav__primary usa-nav_primary--account">
+    <noscript>
+      <li class="users-block">
+        <a href="https://secure.ssa.gov/myssa/myhub" class="usa-mobile-header-button" data-cta="button" data-location="header" target="_blank">
+          Account
+        </a>
+      </li>
+    </noscript>
+    <li class="js-sign-in loading users-block">
+      <a href="https://secure.ssa.gov/RIL/SiView.action" class="usa-mobile-header-button" data-cta="button" data-location="header">Sign in</a>
+    </li>
+
+    <li class="js-task-link--auth users-block">
+      <a href="https://secure.ssa.gov/myssa/myhub" class="js-task-link--auth usa-mobile-header-button datalayer-event-click" data-attribute-datalayer-event-category="click" data-attribute-datalayer-event-action="goto_account_home" data-attribute-datalayer-event-label="account_home" data-attribute-datalayer-event-value="https://secure.ssa.gov/myssa/myhub" data-cta="button" data-location="header" target="_blank">
+        <span>Account</span>
+      </a>
+    </li>
+
+  </ul>
+</div>
+<button class="usa-menu-btn">Menu</button>
+<noscript>
+  <style>.usa-menu-btn:not(.no-script) {display:none}</style>
+  <a href="/menu" class="usa-menu-btn no-script">Menu</a>
+</noscript>
+
+</div>
+
+    <nav class="usa-nav">
+      
+        <button class="usa-nav__close">
+          <img src="/themes/custom/ssa_core/package/dist/img/close.svg" alt="close"/>
+        </button>
+
+        
+        
+                      
+  
+        
+            <noscript>
+        <style type="text/css">
+          ul.usa-nav__primary.usa-accordion:not(.links) {
+            display: none;
+          }
+        </style>
+        <ul class="links usa-nav__primary usa-accordion">
+                  <li class="usa-nav__primary-item">
+            <a href="/menu#benefits" class="usa-nav__link">Benefits</a>
+          </li>
+                  <li class="usa-nav__primary-item">
+            <a href="/menu#medicare" class="usa-nav__link">Medicare</a>
+          </li>
+                  <li class="usa-nav__primary-item">
+            <a href="/menu#card-record" class="usa-nav__link">Card &amp; record</a>
+          </li>
+                </ul>
+      </noscript>
+      <ul class="usa-nav__primary usa-accordion">
+    
+                        
+                      <li class="usa-nav__primary-item">
+      
+              <button class="usa-accordion__button usa-nav__link " aria-expanded="false" aria-controls="basic-nav-section-1">
+          <span>Benefits</span>
+        </button>
+      
+                
+        
+            <ul id="basic-nav-section-1" class="usa-nav__submenu" hidden="">
+
+      
+              <div class="grid-row grid-gap-2">
+          
+                        
+                        <div  class="usa-col desktop:grid-col-6">
+                <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <h5 class="usa-nav__submenu-header"><span>By Phase</span></h5>
+            
+        
+            <ul id="basic-nav-section-column-1" class="usa-nav__submenu-list">
+
+      
+          
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/prepare"  >
+            <span>Prepare</span>
+          </a>
+                        
+              </li>
+              
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/apply"  >
+            <span>Apply</span>
+          </a>
+                        
+              </li>
+              
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/manage-benefits"  >
+            <span>Manage benefits</span>
+          </a>
+                        
+              </li>
+              
+    
+          </ul>
+      
+
+              
+              </li>
+                  </div>
+              
+                        
+                        <div  class="usa-col desktop:grid-col-6">
+                <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <h5 class="usa-nav__submenu-header"><span>By Type</span></h5>
+            
+        
+            <ul id="basic-nav-section-column-2" class="usa-nav__submenu-list">
+
+      
+          
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/retirement"  >
+            <span>Retirement</span>
+          </a>
+                        
+              </li>
+              
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/disability"  >
+            <span>Disability</span>
+          </a>
+                        
+              </li>
+              
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/survivor"  >
+            <span>Survivor</span>
+          </a>
+                        
+              </li>
+              
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/family"  >
+            <span>Family</span>
+          </a>
+                        
+              </li>
+              
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/ssi"  >
+            <span>Supplemental Security Income (SSI)</span>
+          </a>
+                        
+              </li>
+              
+    
+          </ul>
+      
+
+              
+              </li>
+                  </div>
+              
+                        
+                        <div  class="usa-col grid-col-12 padding-top-1 desktop:padding-top-2 desktop:margin-top-2 border-primary-dark desktop:border-top">
+                <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/benefits"  >
+            <span>Benefits overview</span>
+          </a>
+                        
+              </li>
+                  </div>
+              
+    
+          </ul>
+      
+
+      
+              </li>
+              
+                        
+                      <li class="usa-nav__primary-item">
+      
+              <button class="usa-accordion__button usa-nav__link " aria-expanded="false" aria-controls="basic-nav-section-2">
+          <span>Medicare</span>
+        </button>
+      
+                
+        
+            <ul id="basic-nav-section-2" class="usa-nav__submenu" hidden="">
+
+      
+          
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/medicare"  >
+            <span>Plan for Medicare</span>
+          </a>
+                        
+              </li>
+              
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/medicare/sign-up"  >
+            <span>Sign up for Medicare</span>
+          </a>
+                        
+              </li>
+              
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/medicare/lower-irmaa"  >
+            <span>Request to lower IRMAA</span>
+          </a>
+                        
+              </li>
+              
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/medicare/part-d-extra-help"  >
+            <span>Apply for Part D Extra Help</span>
+          </a>
+                        
+              </li>
+              
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/medicare/manage"  >
+            <span>Manage Medicare benefits</span>
+          </a>
+                        
+              </li>
+              
+    
+          </ul>
+      
+
+      
+              </li>
+              
+                        
+                      <li class="usa-nav__primary-item">
+      
+              <button class="usa-accordion__button usa-nav__link " aria-expanded="false" aria-controls="basic-nav-section-3">
+          <span>Card &amp; record</span>
+        </button>
+      
+                
+        
+            <ul id="basic-nav-section-3" class="usa-nav__submenu" hidden="">
+
+      
+          
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/number-card"  >
+            <span>Number &amp; card</span>
+          </a>
+                        
+              </li>
+              
+                        
+                      <li class="usa-nav__submenu-item">
+      
+      
+              
+                          <a href="/personal-record"  >
+            <span>Personal record</span>
+          </a>
+                        
+              </li>
+              
+    
+          </ul>
+      
+
+      
+              </li>
+              
+    
+          </ul>
+      
+
+
+
+<div id="block-ssasearchblock" data-block-plugin-id="search_block" class="block block-ssa-search block-search-block">
+  
+    
+      <form class="ssa-search-block-form usa-search usa-form" role="search" data-drupal-selector="ssa-search-block-form" action="/" method="post" id="ssa-search-block-form" accept-charset="UTF-8" target="_blank">
+  <div class="form-item js-form-item form-type-search js-form-type-search form-item-query js-form-item-query form-no-label">
+      <label for="edit-query" class="usa-label control-label usa-sr-only">Search</label>
+          
+
+  <input autocomplete="off" data-drupal-selector="edit-query" type="search" id="edit-query" name="query" value="" size="128" maxlength="128" class="form-search usa-input" />
+
+
+
+
+
+        
+  
+  </div>
+
+
+  <input autocomplete="off" data-drupal-selector="form-zof6p9hmhb9vwhipfqhpyzts-pkc-ol9x1nwyrg3fh0" type="hidden" name="form_build_id" value="form-Zof6p9hmHB9vWhIPfQhPYZts_pKC_oL9x1NWyRg3fH0" class="usa-input" />
+
+
+
+
+
+
+  <input data-drupal-selector="edit-ssa-search-block-form" type="hidden" name="form_id" value="ssa_search_block_form" class="usa-input" />
+
+
+
+
+<div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper" id="edit-actions"><input data-drupal-selector="edit-submit" type="submit" id="edit-submit" value="Search" class="button js-form-submit form-submit usa-button" data-cta="button" data-location="header" /></div>
+
+</form>
+
+  </div>
+<div class="language-switcher-language-url block block-language block-language-blocklanguage-content" id="block-languageswitchercontent" data-block-plugin-id="language_block:language_content">
+  
+    
+      <ul class="links usa-nav__primary usa-accordion"><li data-drupal-language="es" data-drupal-link-system-path="&lt;front&gt;" class="usa-nav__primary-item"><a href="/es" class="language-link" hreflang="es" data-drupal-link-system-path="&lt;front&gt;">Español</a></li></ul>
+  </div>
+
+
+          
+          
+                    
+        
+            <noscript>
+      <ul class="usa-nav__primary usa-nav__primary--account usa-accordion links">
+        <li class="usa-nav__primary-item">
+        <a href="https://secure.ssa.gov/myssa/myhub" class="usa-mobile-header-button usa-nav__link datalayer-event-click" data-attribute-datalayer-event-category="click" data-attribute-datalayer-event-action="begin_login" data-attribute-datalayer-event-label="sign_in" data-attribute-datalayer-event-value="https://secure.ssa.gov/myssa/myhub" target="_blank">
+            <span></span>
+          </a>
+        </li>
+      </noscript>
+      <ul class="usa-nav__primary usa-nav__primary--account usa-accordion">
+    
+                        
+                              <li  class="js-sign-in loading usa-nav__primary-item">
+      
+      
+              
+        
+        
+                      <a href="https://secure.ssa.gov/RIL/SiView.action"  class="usa-mobile-header-button js-sign-in loading usa-nav__link" >
+              <span>Sign in</span>
+            </a>
+          
+                        
+              </li>
+              
+                        
+                              <li  class="js-my-account disabled loading usa-nav__primary-item">
+      
+              <button class="usa-accordion__button usa-nav__link " aria-expanded="false" aria-controls="user-nav-section-2">
+          <span>My account</span>
+        </button>
+      
+                
+        
+            <ul id="user-nav-section-2" class="usa-nav__submenu" hidden="">
+
+      
+          
+                        
+                              <li  class="usa-nav__submenu-item">
+      
+      
+              
+        
+        
+                      <a href="https://secure.ssa.gov/myssa/myhub"  class="js-account-home" >
+              <span>Account home</span>
+            </a>
+          
+                        
+              </li>
+              
+                        
+                              <li  class="usa-nav__submenu-item">
+      
+      
+              
+        
+        
+                      <a href="https://secure.ssa.gov/RIL/logout"  class="js-sign-out" >
+              <span>Sign out</span>
+            </a>
+          
+                        
+              </li>
+              
+    
+          </ul>
+      
+
+      
+              </li>
+              
+    
+          </ul>
+      
+
+
+
+            </nav>
+
+      </div>
+  
+</header>
+
+
+<main class="main-content usa-layout-docs " id="main-content" role="main" tabindex="-1">
+
+  <div class="grid-container">
+
+          <div class="grid-row">
+          <div>
+    
+  </div>
+
+      </div>
+
+      <div class="">
+        <div data-drupal-messages-fallback class="hidden"></div>
+
+
+      </div>
+
+                  </div>
+
+          <div id="block-ssa-core-content" data-block-plugin-id="system_main_block" class="block block-system block-system-main-block">
+  
+    
+      <article data-component-id="ssa_core:modular-page">
+  
+                                                                                      
+  <section class="homepage-hero">
+  <div class="homepage-hero__background">
+    <div class="homepage-hero__background-inner grid-container">
+      <div class="homepage-hero__media"><div>
+  
+  
+
+            <div class="field field--name-field-media-image field--type-image field--label-hidden field__item">  <img loading="lazy" src="/sites/default/files/images/hero-image-graphic_0.webp" width="451" height="696" alt="" />
+
+</div>
+      
+</div>
+</div>
+    </div>
+  </div>
+  <div class="homepage-hero__content">
+    <div class="homepage-hero__content-inner grid-container">
+      <div class="homepage-hero__header">
+        <h2 class="homepage-hero__title">Your most-needed services, online</h2>
+        <div class="homepage-hero__subtitle"><p>With a secure <em>my </em>Social Security account, you can get services and manage your benefits—anywhere, anytime.</p>
+</div>
+        <ul class="homepage-hero__cta-button-group usa-button-group">
+          <li class="homepage-hero__cta-button usa-button-group__item">
+            <a href="https://www.ssa.gov/myaccount/" class="usa-button">Sign in or create an account</a>
+          </li>
+                  </ul>
+      </div>
+      <div class="homepage-hero__cta-cards">
+        <div class="homepage-hero__cta-cards-desktop">
+          <div class="homepage-hero__cta-cards-body">
+            
+            <ul class="basic-card-list usa-card-group">
+                                <li class="basic-card usa-card basic-card--parent-clickable">
+  <div class="basic-card__container usa-card__container">
+    <div class="basic-card__header usa-card__header">
+      <h4 class="basic-card__heading usa-card__heading">
+        <a href="/prepare/get-benefits-estimate" class="basic-card__link">Get a benefits estimate</a>
+      </h4>
+    </div>
+    <div class="basic-card__body usa-card__body">
+      Sign in to calculate your benefits estimate.
+    </div>
+  </div>
+</li>
+
+                              <li class="basic-card usa-card basic-card--parent-clickable">
+  <div class="basic-card__container usa-card__container">
+    <div class="basic-card__header usa-card__header">
+      <h4 class="basic-card__heading usa-card__heading">
+        <a href="/prepare/check-eligibility-for-benefits" class="basic-card__link">Check eligibility</a>
+      </h4>
+    </div>
+    <div class="basic-card__body usa-card__body">
+      See what benefits you may qualify for. Then, we&#039;ll tell you how to apply.
+    </div>
+  </div>
+</li>
+
+                              <li class="basic-card usa-card basic-card--parent-clickable">
+  <div class="basic-card__container usa-card__container">
+    <div class="basic-card__header usa-card__header">
+      <h4 class="basic-card__heading usa-card__heading">
+        <a href="/apply/check-application-or-appeal-status" class="basic-card__link">Check your status</a>
+      </h4>
+    </div>
+    <div class="basic-card__body usa-card__body">
+      See where you are in your application or appeal process.
+    </div>
+  </div>
+</li>
+
+                              <li class="basic-card usa-card basic-card--parent-clickable">
+  <div class="basic-card__container usa-card__container">
+    <div class="basic-card__header usa-card__header">
+      <h4 class="basic-card__heading usa-card__heading">
+        <a href="/number-card/replace-card" class="basic-card__link">Replace your card</a>
+      </h4>
+    </div>
+    <div class="basic-card__body usa-card__body">
+      Find the best way to replace your card.
+    </div>
+  </div>
+</li>
+
+                          
+</ul>
+
+          </div>
+        </div>
+        <div class="homepage-hero__cta-cards-mobile">
+          
+          <div class="cta-button-list homepage-hero__cta-button-list">
+    <ul class="cta-button-list__list usa-card-group">
+                              <li class="cta-button">
+  <a class="cta-button__link usa-button" href="/prepare/get-benefits-estimate">
+    <span class="cta-button__label">Get a benefits estimate</span>
+    <span class="cta-button__icon" aria-hidden="true"></span>
+  </a>
+</li>
+
+                          <li class="cta-button">
+  <a class="cta-button__link usa-button" href="/prepare/check-eligibility-for-benefits">
+    <span class="cta-button__label">Check eligibility</span>
+    <span class="cta-button__icon" aria-hidden="true"></span>
+  </a>
+</li>
+
+                          <li class="cta-button">
+  <a class="cta-button__link usa-button" href="/apply/check-application-or-appeal-status">
+    <span class="cta-button__label">Check your status</span>
+    <span class="cta-button__icon" aria-hidden="true"></span>
+  </a>
+</li>
+
+                          <li class="cta-button">
+  <a class="cta-button__link usa-button" href="/number-card/replace-card">
+    <span class="cta-button__label">Replace your card</span>
+    <span class="cta-button__icon" aria-hidden="true"></span>
+  </a>
+</li>
+
+                      
+  </ul>
+</div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+      <div class="homepage ssa-page-components">
+              <div class="ssa-page-components__item">
+
+
+<section class="listing-section listing-section--style-angled listing-section--color-dark-blue-gradient">
+  <div class="listing-section__inner grid-container">
+    <h2 class="listing-section__heading">Life events</h2>
+    <div class="listing-section__listings">      
+<ul class="link-collection-card-list usa-card-group">
+                            
+<li class="link-collection-card usa-card">
+  <div class="link-collection-card__container usa-card__container">
+    <div class="link-collection-card__header usa-card__header">
+      <h4 class="link-collection-card__heading usa-card__heading">Age milestones</h4>
+    </div>
+          <div class="link-collection-card__media usa-card__media">
+        <div class="link-collection-card__img usa-card__img">
+            <img loading="lazy" src="/sites/default/files/styles/card_image/public/images/age.jpg?itok=m27s0he9" width="720" height="540" alt="" />
+
+
+
+
+        </div>
+      </div>
+        <div class="link-collection-card__body usa-card__body">
+      <ul class="link-collection-card__links usa-list usa-list--unstyled">
+                  <li><a href="/medicare/plan/when-to-sign-up">Approaching age 65 (Medicare eligibility)</a></li>
+                  <li><a href="/retirement/plan-for-retirement">Approaching Retirement</a></li>
+                  <li><a href="/life-events/becoming-adult">Becoming an adult</a></li>
+              </ul>
+    </div>
+  </div>
+</li>
+
+
+                          
+<li class="link-collection-card usa-card">
+  <div class="link-collection-card__container usa-card__container">
+    <div class="link-collection-card__header usa-card__header">
+      <h4 class="link-collection-card__heading usa-card__heading">Health changes</h4>
+    </div>
+          <div class="link-collection-card__media usa-card__media">
+        <div class="link-collection-card__img usa-card__img">
+            <img loading="lazy" src="/sites/default/files/styles/card_image/public/images/health_0.jpg?itok=zqwvrQsy" width="1079" height="809" alt="" />
+
+
+
+
+        </div>
+      </div>
+        <div class="link-collection-card__body usa-card__body">
+      <ul class="link-collection-card__links usa-list usa-list--unstyled">
+                  <li><a href="/disability">Disability, injury, or illness</a></li>
+                  <li><a href="/life-events/staying-medical-facility">Staying at a medical facility</a></li>
+                  <li><a href="/life-events/need-help-managing-money">Need help managing money</a></li>
+              </ul>
+    </div>
+  </div>
+</li>
+
+
+                    
+<li class="link-collection-card usa-card">
+  <div class="link-collection-card__container usa-card__container">
+    <div class="link-collection-card__header usa-card__header">
+      <h4 class="link-collection-card__heading usa-card__heading">Legal status changes</h4>
+    </div>
+          <div class="link-collection-card__media usa-card__media">
+        <div class="link-collection-card__img usa-card__img">
+            <img loading="lazy" src="/sites/default/files/styles/card_image/public/images/legal.jpg?itok=FfuaOFNA" width="1333" height="1000" alt="" />
+
+
+
+
+        </div>
+      </div>
+        <div class="link-collection-card__body usa-card__body">
+      <ul class="link-collection-card__links usa-list usa-list--unstyled">
+                  <li><a href="/personal-record/update-citizenship-or-immigration-status">Immigration</a></li>
+                  <li><a href="/life-events/incarceration">Incarceration</a></li>
+              </ul>
+    </div>
+  </div>
+</li>
+
+
+                          
+<li class="link-collection-card usa-card">
+  <div class="link-collection-card__container usa-card__container">
+    <div class="link-collection-card__header usa-card__header">
+      <h4 class="link-collection-card__heading usa-card__heading">Personal information changes</h4>
+    </div>
+          <div class="link-collection-card__media usa-card__media">
+        <div class="link-collection-card__img usa-card__img">
+            <img loading="lazy" src="/sites/default/files/styles/card_image/public/images/personal.jpg?itok=k4vh4pjj" width="1251" height="938" alt="" />
+
+
+
+
+        </div>
+      </div>
+        <div class="link-collection-card__body usa-card__body">
+      <ul class="link-collection-card__links usa-list usa-list--unstyled">
+                  <li><a href="/life-events/change-name">Name change</a></li>
+                  <li><a href="/life-events/update-contact-information">Contact information change</a></li>
+                  <li><a href="/personal-record/communication-preferences">Communication preferences</a></li>
+              </ul>
+    </div>
+  </div>
+</li>
+
+
+  
+</ul>
+
+
+  </div>
+  </div>
+</section>
+
+</div>
+              <div class="ssa-page-components__item">
+
+
+<section class="listing-section listing-section--style-angled listing-section--color-white">
+  <div class="listing-section__inner grid-container">
+    <h2 class="listing-section__heading">Services</h2>
+    <div class="listing-section__listings">      <div class="cta-button-list">
+            <h2 class="cta-button-list__heading">Popular tasks</h2>
+        <ul class="cta-button-list__list usa-card-group">
+      <li class="cta-button">
+  <a class="cta-button__link usa-button" href="/apply">
+    <span class="cta-button__label">Apply for benefits</span>
+    <span class="cta-button__icon" aria-hidden="true"></span>
+  </a>
+</li>
+
+  <li class="cta-button">
+  <a class="cta-button__link usa-button" href="/manage-benefits/make-an-appointment">
+    <span class="cta-button__label">Make an appointment</span>
+    <span class="cta-button__icon" aria-hidden="true"></span>
+  </a>
+</li>
+
+  <li class="cta-button">
+  <a class="cta-button__link usa-button" href="/locator">
+    <span class="cta-button__label">Find an office</span>
+    <span class="cta-button__icon" aria-hidden="true"></span>
+  </a>
+</li>
+
+  <li class="cta-button">
+  <a class="cta-button__link usa-button" href="/apply/return-saved-application">
+    <span class="cta-button__label">Continue an application</span>
+    <span class="cta-button__icon" aria-hidden="true"></span>
+  </a>
+</li>
+
+  <li class="cta-button">
+  <a class="cta-button__link usa-button" href="/apply/appeal-decision-we-made">
+    <span class="cta-button__label">Appeal a decision</span>
+    <span class="cta-button__icon" aria-hidden="true"></span>
+  </a>
+</li>
+
+  <li class="cta-button">
+  <a class="cta-button__link usa-button" href="/scam">
+    <span class="cta-button__label">Protect yourself from scams</span>
+    <span class="cta-button__icon" aria-hidden="true"></span>
+  </a>
+</li>
+
+
+  </ul>
+</div>
+
+
+      
+<ul class="link-collection-card-list usa-card-group">
+                            
+<li class="link-collection-card usa-card">
+  <div class="link-collection-card__container usa-card__container">
+    <div class="link-collection-card__header usa-card__header">
+      <h4 class="link-collection-card__heading usa-card__heading">Documents</h4>
+    </div>
+        <div class="link-collection-card__body usa-card__body">
+      <ul class="link-collection-card__links usa-list usa-list--unstyled">
+                  <li><a href="/manage-benefits/get-benefit-letter">Get benefit verification letter</a></li>
+                  <li><a href="/manage-benefits/get-tax-form-10991042s">Get tax form (1099/1042S)</a></li>
+                  <li><a href="/manage-benefits/submit-forms-upload-documents">Submit forms &amp; upload documents</a></li>
+              </ul>
+    </div>
+  </div>
+</li>
+
+
+                                
+<li class="link-collection-card usa-card">
+  <div class="link-collection-card__container usa-card__container">
+    <div class="link-collection-card__header usa-card__header">
+      <h4 class="link-collection-card__heading usa-card__heading">Payment</h4>
+    </div>
+        <div class="link-collection-card__body usa-card__body">
+      <ul class="link-collection-card__links usa-list usa-list--unstyled">
+                  <li><a href="/manage-benefits/update-direct-deposit">Update direct deposit</a></li>
+                  <li><a href="/manage-benefits/resolve-overpayment">Resolve an overpayment</a></li>
+                  <li><a href="/manage-benefits/request-withhold-taxes">Request to withhold taxes</a></li>
+                  <li><a href="/manage-benefits/view-benefit-payment-schedule">View benefit payment schedule</a></li>
+              </ul>
+    </div>
+  </div>
+</li>
+
+
+                          
+<li class="link-collection-card usa-card">
+  <div class="link-collection-card__container usa-card__container">
+    <div class="link-collection-card__header usa-card__header">
+      <h4 class="link-collection-card__heading usa-card__heading">Number &amp; card</h4>
+    </div>
+        <div class="link-collection-card__body usa-card__body">
+      <ul class="link-collection-card__links usa-list usa-list--unstyled">
+                  <li><a href="/number-card/replace-card">Replace card</a></li>
+                  <li><a href="/number-card/request-number-first-time">Request a number for the first time</a></li>
+                  <li><a href="/number-card/report-stolen-number">Report a stolen number</a></li>
+              </ul>
+    </div>
+  </div>
+</li>
+
+
+                                
+<li class="link-collection-card usa-card">
+  <div class="link-collection-card__container usa-card__container">
+    <div class="link-collection-card__header usa-card__header">
+      <h4 class="link-collection-card__heading usa-card__heading">Record</h4>
+    </div>
+        <div class="link-collection-card__body usa-card__body">
+      <ul class="link-collection-card__links usa-list usa-list--unstyled">
+                  <li><a href="/life-events/change-name">Change name</a></li>
+                  <li><a href="/life-events/update-contact-information">Update contact information</a></li>
+                  <li><a href="/personal-record/update-citizenship-or-immigration-status">Update citizenship or immigration status</a></li>
+                  <li><a href="/personal-record/when-someone-dies">Report a death</a></li>
+              </ul>
+    </div>
+  </div>
+</li>
+
+
+  
+</ul>
+
+
+  </div>
+  </div>
+</section>
+
+</div>
+              <div class="ssa-page-components__item">
+
+
+<section class="listing-section listing-section--style-straight listing-section--color-light-blue">
+  <div class="listing-section__inner grid-container">
+    <h2 class="listing-section__heading">Other services</h2>
+    <div class="listing-section__listings">      <ul class="service-card-list usa-card-group">
+    <li class="service-card usa-card service-card--parent-clickable">
+  <div class="service-card__container usa-card__container">
+    <div class="service-card__header usa-card__header">
+      <h4 class="service-card__heading usa-card__heading">
+        <a class="service-card__link usa-link" href="/employer">Businesses and employers</a>
+      </h4>
+    </div>
+    <div class="service-card__media usa-card__media">
+      <div class="service-card__img usa-card__img">
+          <img loading="lazy" src="/sites/default/files/styles/card_image/public/images/businesses-landscape.jpg?itok=_kLvuqRJ" width="1000" height="750" alt="" />
+
+
+
+
+      </div>
+    </div>
+    <div class="service-card__body usa-card__body">
+      <ul>
+<li>Report wages</li>
+<li>View submission status</li>
+<li>Resubmission</li>
+<li>Verify Social Security numbers</li>
+<li>Wage garnishment</li>
+</ul>
+
+    </div>
+  </div>
+</li>
+
+
+  <li class="service-card usa-card service-card--parent-clickable">
+  <div class="service-card__container usa-card__container">
+    <div class="service-card__header usa-card__header">
+      <h4 class="service-card__heading usa-card__heading">
+        <a class="service-card__link usa-link" href="/payee">Representative payees</a>
+      </h4>
+    </div>
+    <div class="service-card__media usa-card__media">
+      <div class="service-card__img usa-card__img">
+          <img loading="lazy" src="/sites/default/files/styles/card_image/public/images/rep-payees-landscape.jpg?itok=kOJJro9N" width="1284" height="963" alt="" />
+
+
+
+
+      </div>
+    </div>
+    <div class="service-card__body usa-card__body">
+      <ul>
+<li>File Representative Payee Report</li>
+<li>Information about being a payee</li>
+<li>Designate a representative payee in advance</li>
+</ul>
+
+    </div>
+  </div>
+</li>
+
+
+  <li class="service-card usa-card service-card--parent-clickable">
+  <div class="service-card__container usa-card__container">
+    <div class="service-card__header usa-card__header">
+      <h4 class="service-card__heading usa-card__heading">
+        <a class="service-card__link usa-link" href="/representation">Appointed representatives</a>
+      </h4>
+    </div>
+    <div class="service-card__media usa-card__media">
+      <div class="service-card__img usa-card__img">
+          <img loading="lazy" src="/sites/default/files/styles/card_image/public/images/appointed-reps-landscape.jpg?itok=H47M177y" width="800" height="600" alt="" />
+
+
+
+
+      </div>
+    </div>
+    <div class="service-card__body usa-card__body">
+      <ul>
+<li>Register to be a representative</li>
+<li>EDPNA qualification</li>
+<li>Start or manage claim or appeal</li>
+<li>Manage fee payments</li>
+</ul>
+
+    </div>
+  </div>
+</li>
+
+
+  <li class="service-card usa-card service-card--parent-clickable">
+  <div class="service-card__container usa-card__container">
+    <div class="service-card__header usa-card__header">
+      <h4 class="service-card__heading usa-card__heading">
+        <a class="service-card__link usa-link" href="/government-services">Government services</a>
+      </h4>
+    </div>
+    <div class="service-card__media usa-card__media">
+      <div class="service-card__img usa-card__img">
+          <img loading="lazy" src="/sites/default/files/styles/card_image/public/images/gov-services-landscape.jpg?itok=pu3v5kYF" width="720" height="540" alt="" />
+
+
+
+
+      </div>
+    </div>
+    <div class="service-card__body usa-card__body">
+      <ul>
+<li>Birth and death reporting</li>
+<li>Prison and fugitive felon reporting</li>
+<li>Pension benefits reporting</li>
+</ul>
+
+    </div>
+  </div>
+</li>
+
+
+
+</ul>
+
+
+  </div>
+  </div>
+</section>
+
+</div>
+              <div class="ssa-page-components__item">
+<div class="teaser-banner">
+  <div class="teaser-banner__inner">
+    <div class="teaser-banner__icon">
+              
+
+            <div class="field field--name-field-icon field--type-entity-reference field--label-hidden field__item"><div>
+  
+  
+
+            <div class="field field--name-field-media-image-1 field--type-image field--label-hidden field__item"><svg xmlns="http://www.w3.org/2000/svg" id="chart-icon-final" version="1.1" viewBox="0 0 48 48">
+  <defs>
+    <style>
+      .st0 {
+        fill: #112f4e;
+      }
+
+      .st1 {
+        fill: #2491ff;
+      }
+    </style>
+  </defs>
+  <g id="chart-group-icon">
+    <path id="chart-xy-frame" class="st0" d="M46.1,41.7c-.2-.2-.5-.3-.7-.3H4.6c0,0-.2,0-.3,0,0,0,0,0-.2,0,0,0,0-.1,0-.2V5.6c0-.3,0-.6-.3-.7-.4-.4-1-.4-1.4,0-.2,0-.3.3-.4.5v35.4c0,.3.1.7.2,1s.3.6.6.9c.3.2.5.4.9.6.3,0,.7.2,1,.2h40.7c.3,0,.5,0,.7-.3s.3-.4.3-.7,0-.6-.2-.8Z"></path>
+    <path id="chart-bar-5" class="st1" d="M8.7,27.9h1.2c.7,0,1.2.5,1.2,1.2v8.7c0,.7-.5,1.2-1.2,1.2h-1.2c-.7,0-1.2-.5-1.2-1.2v-8.7c0-.7.5-1.2,1.2-1.2Z"></path>
+    <path id="chart-bar-4" class="st1" d="M15.9,22.8h1.2c.7,0,1.2.5,1.2,1.2v13.8c0,.7-.5,1.2-1.2,1.2h-1.2c-.7,0-1.2-.5-1.2-1.2v-13.8c0-.7.5-1.2,1.2-1.2Z"></path>
+    <path id="chart-bar-3" class="st1" d="M23.7,21h1.2c.7,0,1.2.5,1.2,1.2v15.6c0,.7-.5,1.2-1.2,1.2h-1.2c-.7,0-1.2-.5-1.2-1.2v-15.6c0-.7.5-1.2,1.2-1.2Z"></path>
+    <path id="chart-bar-2" class="st1" d="M31.2,14.4h1.2c.7,0,1.2.5,1.2,1.2v22.2c0,.7-.5,1.2-1.2,1.2h-1.2c-.7,0-1.2-.5-1.2-1.2V15.6c0-.7.6-1.2,1.2-1.2Z"></path>
+    <path id="chart-bar-1" class="st1" d="M38.7,12.9h1.2c.7,0,1.2.5,1.2,1.2v23.7c0,.7-.5,1.2-1.2,1.2h-1.2c-.7,0-1.2-.5-1.2-1.2V14.1c0-.7.6-1.2,1.2-1.2Z"></path>
+    <path id="chart-line-with-dots" class="st0" d="M39.2,4.8c-.8,0-1.4.6-1.6,1.3l-4.6.9c-.3-.4-.8-.7-1.3-.7-.9,0-1.6.7-1.6,1.6s.1.5.1.7l-5.3,5.1c-.2-.1-.5-.2-.7-.2-.8,0-1.5.6-1.6,1.5l-4.6,1c-.3-.4-.8-.7-1.3-.7-.9,0-1.6.7-1.6,1.6s0,.3.1.4l-5.2,3.7c-.2-.1-.5-.2-.8-.2-.9,0-1.6.7-1.6,1.6s.7,1.6,1.6,1.6,1.6-.7,1.6-1.6,0-.3-.1-.4l5.1-3.6c.2.1.5.2.8.2.8,0,1.5-.6,1.6-1.3l4.7-1c.3.4.7.6,1.2.6.9,0,1.6-.7,1.6-1.6s0-.4-.1-.5l5.4-5.2c.2.1.4.1.6.1.8,0,1.4-.6,1.6-1.3l4.6-.9c.3.2.8.5,1.4.5.9,0,1.6-.7,1.6-1.6s-.7-1.6-1.6-1.6Z"></path>
+  </g>
+</svg></div>
+      
+</div>
+</div>
+      
+          </div>
+    <h4 class="teaser-banner__heading">Social Security performance</h4>
+    <div class="teaser-banner__summary">
+              
+
+            <div class="field field--name-field-promo-banner-summary field--type-text-long field--label-hidden field__item"><p>Improving performance to serve our customers</p>
+</div>
+      
+          </div>
+    <div class="teaser-banner__footer">
+      <a class="teaser-banner__button usa-button" href="/ssa-performance">See how we&#039;re doing</a>
+    </div>
+  </div>
+</div>
+
+</div>
+              <div class="ssa-page-components__item">      
+<div class="teaser-card-slider">
+  <div class="teaser-card-slider__inner">
+    
+
+            <div class="field field--name-field-microcontent field--type-entity-reference-revisions field--label-hidden field__item"><div>
+  
+  
+
+      <div class="field field--name-field-promo-card field--type-entity-reference-revisions field--label-hidden field__items">
+              <div class="field__item"><div class="slick blazy slick--field slick--field-promo-card slick--field-promo-card--default slick--skin--default slick--optionset--homepage-cards slick--multiple-view" data-blazy=""><div id="slick-aed7781a640" data-slick="{&quot;count&quot;:5,&quot;total&quot;:5,&quot;accessibility&quot;:false,&quot;dots&quot;:true,&quot;appendDots&quot;:&quot;.ssa-slick-dots&quot;,&quot;draggable&quot;:false,&quot;lazyLoad&quot;:&quot;blazy&quot;,&quot;rows&quot;:0,&quot;slidesPerRow&quot;:2,&quot;slidesToShow&quot;:2,&quot;responsive&quot;:[{&quot;breakpoint&quot;:1089,&quot;settings&quot;:{&quot;dots&quot;:true,&quot;draggable&quot;:false,&quot;rows&quot;:0,&quot;variableWidth&quot;:true,&quot;waitForAnimate&quot;:false}},{&quot;breakpoint&quot;:639,&quot;settings&quot;:{&quot;dots&quot;:true,&quot;draggable&quot;:false,&quot;variableWidth&quot;:true,&quot;waitForAnimate&quot;:false}}]}" class="slick__slider">  <div class="slick__slide slide slide--0">
+
+<div class="teaser-card usa-card">
+  <div class="teaser-card__container usa-card__container">
+    <div class="teaser-card__header usa-card__header">
+      <h4 class="teaser-card__heading usa-card__heading"> Cost-of-Living Adjustment (COLA) for 2027</h4>
+    </div>
+    <div class="teaser-card__media usa-card__media">
+      <div class="teaser-card__img usa-card__img">
+        
+
+            <div class="field field--name-field-card-image field--type-entity-reference field--label-hidden field__item"><div>
+  
+  
+
+            <div class="blazy blazy--field blazy--field-media-image blazy--field-media-image--slick field field--name-field-media-image field--type-image field--label-hidden field__item" data-blazy="">    <div data-b-token="b-cf641fc7c54" class="media media--blazy media--image is-b-loading"><img alt="" decoding="async" class="media__element b-lazy" loading="lazy" data-src="/sites/default/files/styles/promo_card_4_3/public/images/vip-41212-promocard.jpg?itok=HYD2tuJk" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D&#039;http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg&#039;%20viewBox%3D&#039;0%200%201%201&#039;%2F%3E" width="640" height="480" />
+<noscript><img alt="" decoding="async" class="media__element" loading="lazy" data-b-noscript src="/sites/default/files/styles/promo_card_4_3/public/images/vip-41212-promocard.jpg?itok=HYD2tuJk" width="640" height="480" />
+</noscript>        </div>
+  </div>
+      
+</div>
+</div>
+      
+      </div>
+    </div>
+    <div class="teaser-card__body usa-card__body">
+              
+
+            <div class="field field--name-field-card-summary field--type-string-long field--label-hidden field__item">Social Security announces 3.6 percent increase in benefits for the year 2027. </div>
+      
+          </div>
+    <div class="teaser-card__footer usa-card__footer">
+      <a class="teaser-card__link usa-link" href="https://www.ssa.gov/news/en/cola/">Learn more</a>
+    </div>
+  </div>
+</div>
+
+</div>
+  <div class="slick__slide slide slide--1">
+
+<div class="teaser-card usa-card">
+  <div class="teaser-card__container usa-card__container">
+    <div class="teaser-card__header usa-card__header">
+      <h4 class="teaser-card__heading usa-card__heading">Save time with SSA’s electronic submission service!</h4>
+    </div>
+    <div class="teaser-card__media usa-card__media">
+      <div class="teaser-card__img usa-card__img">
+        
+
+            <div class="field field--name-field-card-image field--type-entity-reference field--label-hidden field__item"><div>
+  
+  
+
+            <div class="blazy blazy--field blazy--field-media-image blazy--field-media-image--slick field field--name-field-media-image field--type-image field--label-hidden field__item" data-blazy="">    <div data-b-token="b-548e0b18fab" class="media media--blazy media--image is-b-loading"><img alt="" decoding="async" class="media__element b-lazy" loading="lazy" data-src="/sites/default/files/styles/promo_card_4_3/public/images/uploaddocuments.jpg?itok=MuQuq-s6" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D&#039;http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg&#039;%20viewBox%3D&#039;0%200%201%201&#039;%2F%3E" width="480" height="360" />
+<noscript><img alt="" decoding="async" class="media__element" loading="lazy" data-b-noscript src="/sites/default/files/styles/promo_card_4_3/public/images/uploaddocuments.jpg?itok=MuQuq-s6" width="480" height="360" />
+</noscript>        </div>
+  </div>
+      
+</div>
+</div>
+      
+      </div>
+    </div>
+    <div class="teaser-card__body usa-card__body">
+              
+
+            <div class="field field--name-field-card-summary field--type-string-long field--label-hidden field__item">Sign in or create a Social Security account to securely submit certain forms and documents online.</div>
+      
+          </div>
+    <div class="teaser-card__footer usa-card__footer">
+      <a class="teaser-card__link usa-link" href="https://www.ssa.gov/manage-benefits/upload-documents">Learn more</a>
+    </div>
+  </div>
+</div>
+
+</div>
+  <div class="slick__slide slide slide--2">
+
+<div class="teaser-card usa-card">
+  <div class="teaser-card__container usa-card__container">
+    <div class="teaser-card__header usa-card__header">
+      <h4 class="teaser-card__heading usa-card__heading">Social Security Fairness Act</h4>
+    </div>
+    <div class="teaser-card__media usa-card__media">
+      <div class="teaser-card__img usa-card__img">
+        
+
+            <div class="field field--name-field-card-image field--type-entity-reference field--label-hidden field__item"><div>
+  
+  
+
+            <div class="blazy blazy--field blazy--field-media-image blazy--field-media-image--slick field field--name-field-media-image field--type-image field--label-hidden field__item" data-blazy="">    <div data-b-token="b-c32adc3560a" class="media media--blazy media--image is-b-loading"><img alt="" decoding="async" class="media__element b-lazy" loading="lazy" data-src="/sites/default/files/styles/promo_card_4_3/public/images/news5.jpeg?itok=4HNSa3dy" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D&#039;http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg&#039;%20viewBox%3D&#039;0%200%201%201&#039;%2F%3E" width="400" height="300" />
+<noscript><img alt="" decoding="async" class="media__element" loading="lazy" data-b-noscript src="/sites/default/files/styles/promo_card_4_3/public/images/news5.jpeg?itok=4HNSa3dy" width="400" height="300" />
+</noscript>        </div>
+  </div>
+      
+</div>
+</div>
+      
+      </div>
+    </div>
+    <div class="teaser-card__body usa-card__body">
+              
+
+            <div class="field field--name-field-card-summary field--type-string-long field--label-hidden field__item">Social Security Fairness Act: Windfall Elimination Provision (WEP) and Government Pension Offset (GPO) update.</div>
+      
+          </div>
+    <div class="teaser-card__footer usa-card__footer">
+      <a class="teaser-card__link usa-link" href="https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html">Learn more</a>
+    </div>
+  </div>
+</div>
+
+</div>
+  <div class="slick__slide slide slide--3">
+
+<div class="teaser-card usa-card">
+  <div class="teaser-card__container usa-card__container">
+    <div class="teaser-card__header usa-card__header">
+      <h4 class="teaser-card__heading usa-card__heading">Important changes to your online account</h4>
+    </div>
+    <div class="teaser-card__media usa-card__media">
+      <div class="teaser-card__img usa-card__img">
+        
+
+            <div class="field field--name-field-card-image field--type-entity-reference field--label-hidden field__item"><div>
+  
+  
+
+            <div class="blazy blazy--field blazy--field-media-image blazy--field-media-image--slick field field--name-field-media-image field--type-image field--label-hidden field__item" data-blazy="">    <div data-b-token="b-2976ac393df" class="media media--blazy media--image is-b-loading"><img alt="" decoding="async" class="media__element b-lazy" loading="lazy" data-src="/sites/default/files/styles/promo_card_4_3/public/images/login_0.jpg?itok=TkigCcM4" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D&#039;http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg&#039;%20viewBox%3D&#039;0%200%201%201&#039;%2F%3E" width="480" height="360" />
+<noscript><img alt="" decoding="async" class="media__element" loading="lazy" data-b-noscript src="/sites/default/files/styles/promo_card_4_3/public/images/login_0.jpg?itok=TkigCcM4" width="480" height="360" />
+</noscript>        </div>
+  </div>
+      
+</div>
+</div>
+      
+      </div>
+    </div>
+    <div class="teaser-card__body usa-card__body">
+              
+
+            <div class="field field--name-field-card-summary field--type-string-long field--label-hidden field__item">You need to sign in to your account with Login.gov or IDMe.</div>
+      
+          </div>
+    <div class="teaser-card__footer usa-card__footer">
+      <a class="teaser-card__link usa-link" href="https://www.ssa.gov/myaccount/account-faqs-and-help.html">Learn more</a>
+    </div>
+  </div>
+</div>
+
+</div>
+  <div class="slick__slide slide slide--4">
+
+<div class="teaser-card usa-card">
+  <div class="teaser-card__container usa-card__container">
+    <div class="teaser-card__header usa-card__header">
+      <h4 class="teaser-card__heading usa-card__heading">Frequently Asked Questions</h4>
+    </div>
+    <div class="teaser-card__media usa-card__media">
+      <div class="teaser-card__img usa-card__img">
+        
+
+            <div class="field field--name-field-card-image field--type-entity-reference field--label-hidden field__item"><div>
+  
+  
+
+            <div class="blazy blazy--field blazy--field-media-image blazy--field-media-image--slick field field--name-field-media-image field--type-image field--label-hidden field__item" data-blazy="">    <div data-b-token="b-6340e00d27a" class="media media--blazy media--image is-b-loading"><img alt="" decoding="async" class="media__element b-lazy" loading="lazy" data-src="/sites/default/files/styles/promo_card_4_3/public/images/faqs.jpg?itok=7t--hdzN" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D&#039;http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg&#039;%20viewBox%3D&#039;0%200%201%201&#039;%2F%3E" width="451" height="338" />
+<noscript><img alt="" decoding="async" class="media__element" loading="lazy" data-b-noscript src="/sites/default/files/styles/promo_card_4_3/public/images/faqs.jpg?itok=7t--hdzN" width="451" height="338" />
+</noscript>        </div>
+  </div>
+      
+</div>
+</div>
+      
+      </div>
+    </div>
+    <div class="teaser-card__body usa-card__body">
+              
+
+            <div class="field field--name-field-card-summary field--type-string-long field--label-hidden field__item">We have answers for your frequently asked questions.</div>
+      
+          </div>
+    <div class="teaser-card__footer usa-card__footer">
+      <a class="teaser-card__link usa-link" href="https://www.ssa.gov/faqs/en/">Visit our FAQs</a>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+          <nav role="navigation" class="slick__arrow">
+        <button type="button" data-role="none" class="slick-prev" aria-label="Previous" tabindex="0">Previous</button>
+        <div class="ssa-slick-dots"></div>
+                <button type="button" data-role="none" class="slick-next" aria-label="Next" tabindex="0">Next</button>
+      </nav>
+    </div>
+</div>
+          </div>
+  
+</div>
+</div>
+      
+  </div>
+</div>
+
+    </div>
+              <div class="ssa-page-components__item">
+<section class=featured-section>
+  <div class="featured-section__inner">
+    <h3 class="featured-section__heading">Latest news</h3>
+    <ul class="featured-section__collection usa-collection">
+          
+<li class="teaser usa-collection__item teaser--dark">
+  <div class="teaser__body usa-collection__body">
+    <ul class="teaser__meta usa-collection__meta" aria-label="More information">
+      <li class="teaser__meta-item usa-collection__meta-item">
+        
+
+            <div class="field field--name-field-news-item-type field--type-entity-reference field--label-hidden field__item">Press release</div>
+      
+      </li>
+    </ul>
+    <h4 class="teaser__heading usa-collection__heading">
+      
+
+            <div class="field field--name-field-news-item-heading field--type-link field--label-hidden field__item"><a href="https://www.ssa.gov/news/en/press/releases/2026-12-08.html">Social Security Launches Enhanced Digital Forms to Improve Online Services</a></div>
+      
+    </h4>
+    <div class="teaser__summary usa-collection__description">
+      
+
+            <div class="field field--name-field-news-item-summary field--type-text-long field--label-hidden field__item"><p>The Social Security Administration (SSA) today announced new enhancements to its online forms library, making it easier for customers to complete and submit common forms. SSA introduced a more user-friendly, conversational format for many frequently used forms, simplifying the customer experience...</p>
+</div>
+      
+    </div>
+  </div>
+</li>
+
+
+  
+<li class="teaser usa-collection__item teaser--dark">
+  <div class="teaser__body usa-collection__body">
+    <ul class="teaser__meta usa-collection__meta" aria-label="More information">
+      <li class="teaser__meta-item usa-collection__meta-item">
+        
+      </li>
+    </ul>
+    <h4 class="teaser__heading usa-collection__heading">
+      
+
+            <div class="field field--name-field-news-item-heading field--type-link field--label-hidden field__item"><a href="https://www.ssa.gov/news/en/">Visit our Communications Corner</a></div>
+      
+    </h4>
+    <div class="teaser__summary usa-collection__description">
+      
+
+            <div class="field field--name-field-news-item-summary field--type-text-long field--label-hidden field__item"><p>Stay on top of the latest Social Security news for the media, advocate community, and the public. </p>
+</div>
+      
+    </div>
+  </div>
+</li>
+
+
+
+
+
+    </ul>
+    <div class="featured-section__links">
+      
+    </div>
+    <div class="featured-section__social">
+      <p class="featured-section__social-label">Follow us on</p>
+      <div class="featured-section__social-links">
+        
+
+<ul class="social-media-links--platforms platforms inline horizontal">
+      <li>
+      <a class="social-media-link-icon--facebook" href="https://www.facebook.com/socialsecurity"  target="_blank" aria-label="Social Security on Facebook" title="Social Security on Facebook" >
+        <img src="/themes/custom/ssa_core/package/dist/img/ssa/facebook-brands.svg" alt="" />
+
+      </a>
+
+          </li>
+      <li>
+      <a class="social-media-link-icon--twitter" href="https://x.com/socialsecurity"  target="_blank" aria-label="Social Security on Twitter" title="Social Security on Twitter" >
+        <img src="/themes/custom/ssa_core/package/dist/img/ssa/x-twitter-brands.svg" alt="" />
+
+      </a>
+
+          </li>
+      <li>
+      <a class="social-media-link-icon--youtube" href="https://www.youtube.com/user/socialsecurityonline"  target="_blank" aria-label="Social Security on Youtube" title="Social Security on Youtube" >
+        <img src="/themes/custom/ssa_core/package/dist/img/ssa/youtube-brands.svg" alt="" />
+
+      </a>
+
+          </li>
+      <li>
+      <a class="social-media-link-icon--instagram" href="https://www.instagram.com/socialsecurity"  target="_blank" aria-label="Social Security on Instagram" title="Social Security on Instagram" >
+        <img src="/themes/custom/ssa_core/package/dist/img/ssa/instagram-brands.svg" alt="" />
+
+      </a>
+
+          </li>
+      <li>
+      <a class="social-media-link-icon--linkedin" href="https://www.linkedin.com/company/ssa"  target="_blank" aria-label="Social Security on LinkedIn" title="Social Security on LinkedIn" >
+        <img src="/themes/custom/ssa_core/package/dist/img/ssa/linkedin-brands.svg" alt="" />
+
+      </a>
+
+          </li>
+  </ul>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+          </div>
+  
+</article>
+
+
+  </div>
+
+
+  
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", (event) => {
+  setTimeout(() => {
+    let anchor = window.location.hash;
+    if(anchor === "#recommended") {
+      button = document.getElementById("recommended");
+      button.click();
+      button.scrollIntoView();
+    }
+  }, 2000);
+});
+</script>
+
+<footer class="usa-footer usa-footer--big" id="footer" role="contentinfo" tabindex="-1">
+  
+        <div class="usa-footer__primary-section">
+
+      <div class="usa-footer__primary-content">
+                <div class="grid-container">
+          <div class="grid-row grid-gap">
+            
+                        
+                      </div>
+        </div>
+        
+                  <div class="grid-container">
+            <div class="grid-row grid-gap-4">
+              <div class="desktop:grid-col-12">
+                  <div>
+        
+          <div class="tablet:grid-col-12">
+                      <nav class="usa-footer__nav">
+    
+                  <div class="grid-row grid-gap-6">
+    
+    
+                  <div class="grid-col-12 mobile-lg:grid-col-6 tablet:grid-col-6 desktop:grid-col-auto">
+          <section class="usa-footer__primary-content usa-footer__primary-content--collapsible">
+                          <h4 class="usa-footer__primary-link">Support</h4>
+                                      <ul class="usa-list usa-list--unstyled">
+                                              
+        
+    
+    
+                                  <li class="usa-footer__secondary-link">
+          <a  href="https://www.ssa.gov/agency/contact/"
+          >Contact us</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="https://www.ssa.gov/faqs/en/"
+           title="Frequently Asked Questions" >FAQs</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="https://www.ssa.gov/locator/"
+          >Find an office</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="https://www.ssa.gov/forms/"
+          >Forms</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="https://www.ssa.gov/pubs/"
+          >Publications</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="https://secure.ssa.gov/oig/fraud/"
+          >Report fraud</a>
+        </li>
+          
+        
+    
+    
+  
+                          </ul>
+          </section>
+        </div>
+                        <div class="grid-col-12 mobile-lg:grid-col-6 tablet:grid-col-6 desktop:grid-col-auto">
+          <section class="usa-footer__primary-content usa-footer__primary-content--collapsible">
+                          <h4 class="usa-footer__primary-link">Languages</h4>
+                                      <ul class="usa-list usa-list--unstyled">
+                                              
+        
+    
+    
+                                  <li class="usa-footer__secondary-link">
+          <a  href="/es"
+          >Español</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="https://www.ssa.gov/multilanguage/"
+          >Other languages</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="https://www.ssa.gov/agency/plain-language"
+          >Plain language</a>
+        </li>
+          
+        
+    
+    
+  
+                          </ul>
+          </section>
+        </div>
+                        <div class="grid-col-12 mobile-lg:grid-col-6 tablet:grid-col-6 desktop:grid-col-auto">
+          <section class="usa-footer__primary-content usa-footer__primary-content--collapsible">
+                          <h4 class="usa-footer__primary-link">Services for</h4>
+                                      <ul class="usa-list usa-list--unstyled">
+                                              
+        
+    
+    
+                                  <li class="usa-footer__secondary-link">
+          <a  href="https://www.ssa.gov/employer/"
+          >Employers &amp; businesses</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="/about-ssa/agency-resources#government-agencies"
+          >Government agencies</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="/about-ssa/agency-resources#other-groups"
+          >Other groups</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="/about-ssa/agency-resources#representatives"
+          >Representatives</a>
+        </li>
+          
+        
+    
+    
+  
+                          </ul>
+          </section>
+        </div>
+                        <div class="grid-col-12 mobile-lg:grid-col-6 tablet:grid-col-6 desktop:grid-col-auto">
+          <section class="usa-footer__primary-content usa-footer__primary-content--collapsible">
+                          <h4 class="usa-footer__primary-link">Resources</h4>
+                                      <ul class="usa-list usa-list--unstyled">
+                                              
+        
+    
+    
+                                  <li class="usa-footer__secondary-link">
+          <a  href="https://www.ssa.gov/careers/"
+          >Careers</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="https://www.ssa.gov/OACT/"
+          >Chief actuary data</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="/about-ssa/agency-resources#communications"
+          >Communications</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="https://www.ssa.gov/finance/"
+          >Financial reports</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="/about-ssa/agency-resources#initiatives"
+          >Initiatives</a>
+        </li>
+                                        <li class="usa-footer__secondary-link">
+          <a  href="/about-ssa/agency-resources#research-policy"
+          >Research &amp; policy</a>
+        </li>
+          
+        
+    
+    
+  
+                          </ul>
+          </section>
+        </div>
+          
+          </div>
+              </nav>
+    
+          </div>
+    
+    
+  
+
+
+
+  </div>
+
+              </div>
+              
+            </div>
+          </div>
+              </div>
+
+    </div>
+  
+      <div class="usa-social-links">
+      <section class="usa-social-links__section usa-identifier__section--masthead" aria-label="Footer social links">
+        <div class="usa-social-links__container">
+            <div class="usa-social-links-label">
+                <p>Social Security Administration</p>
+              </div>
+          <div id="block-socialmedialinks" data-block-plugin-id="social_media_links_block" class="block-social-media-links block block-social-media-links-block">
+  
+    
+      
+
+<ul class="social-media-links--platforms platforms inline horizontal">
+      <li>
+      <a class="social-media-link-icon--facebook" href="https://www.facebook.com/socialsecurity"  target="_blank" aria-label="Social Security on Facebook" title="Social Security on Facebook" >
+        <img src="/themes/custom/ssa_core/package/dist/img/ssa/facebook-brands.svg" alt="" />
+
+      </a>
+
+          </li>
+      <li>
+      <a class="social-media-link-icon--twitter" href="https://x.com/socialsecurity"  target="_blank" aria-label="Social Security on Twitter" title="Social Security on Twitter" >
+        <img src="/themes/custom/ssa_core/package/dist/img/ssa/x-twitter-brands.svg" alt="" />
+
+      </a>
+
+          </li>
+      <li>
+      <a class="social-media-link-icon--youtube" href="https://www.youtube.com/user/socialsecurityonline"  target="_blank" aria-label="Social Security on Youtube" title="Social Security on Youtube" >
+        <img src="/themes/custom/ssa_core/package/dist/img/ssa/youtube-brands.svg" alt="" />
+
+      </a>
+
+          </li>
+      <li>
+      <a class="social-media-link-icon--instagram" href="https://www.instagram.com/socialsecurity"  target="_blank" aria-label="Social Security on Instagram" title="Social Security on Instagram" >
+        <img src="/themes/custom/ssa_core/package/dist/img/ssa/instagram-brands.svg" alt="" />
+
+      </a>
+
+          </li>
+      <li>
+      <a class="social-media-link-icon--linkedin" href="https://www.linkedin.com/company/ssa"  target="_blank" aria-label="Social Security on LinkedIn" title="Social Security on LinkedIn" >
+        <img src="/themes/custom/ssa_core/package/dist/img/ssa/linkedin-brands.svg" alt="" />
+
+      </a>
+
+          </li>
+  </ul>
+
+  </div>
+
+        </div>
+      </section>
+    </div>
+    <div class="usa-identifier">
+      <section class="usa-identifier__section usa-identifier__section--masthead" aria-label="Agency identifier">
+        <div class="usa-identifier__container">
+                      <div class="usa-identifier__logos">
+                                                <a class="usa-identifier__logo" href="https://ssa.gov" title="Social Security Administration">
+                                  <img class="usa-identifier__logo-img"
+                       src="/themes/custom/ssa_core/logo.svg"
+                       alt="Social Security Administration">
+                                  </a>
+                                          </div>
+                          <div class="usa-identifier__identity" aria-label="Agency description">
+                <p class="usa-identifier__identity-domain">SSA.gov</p>
+                <div class="usa-identifier__identity-disclaimer">
+                  <p>
+                    <strong>An official website of the
+                                    <a href="https://www.ssa.gov">Social Security Administration</a></strong>
+                  </p>
+                </div>
+              </div>
+                      </div>
+          <hr />
+                      <div class="usa-footer__contact-links desktop:grid-col-6">
+                            <address class="usa-footer__address">
+                <div class="usa-footer__contact-info grid-row grid-gap">
+                  
+                                  </div>
+              </address>
+            </div>
+          
+          
+                        <div>
+    <nav role="navigation" aria-labelledby="block-secondaryfooter-menu" id="block-secondaryfooter" data-block-plugin-id="system_menu_block:secondary-footer">
+            
+  <h2 class="usa-sr-only" id="block-secondaryfooter-menu">Secondary Footer</h2>
+  
+
+        
+
+<nav class="usa-identifier__section usa-identifier__section--required-links" aria-label="Important links">
+  <div class="usa-identifier__container">
+          <ul class="menu menu--secondary-footer nav usa-identifier__required-links-list">
+                              <li class="first usa-identifier__required-links-item">
+                                                                      <a href="/about-ssa" class="usa-identifier__required-link" data-drupal-link-system-path="node/281"><span>About SSA</span></a>
+                  </li>
+                              <li class="usa-identifier__required-links-item">
+                                                                      <a href="https://www.ssa.gov/eeo" class="usa-identifier__required-link"><span>Civil rights and compliance</span></a>
+                  </li>
+                              <li class="usa-identifier__required-links-item">
+                                                                      <a href="https://www.ssa.gov/agency/privacy.html" class="usa-identifier__required-link"><span>Privacy policy</span></a>
+                  </li>
+                              <li class="usa-identifier__required-links-item">
+                                                                      <a href="https://oig.ssa.gov/" class="usa-identifier__required-link"><span>Office of the Inspector General</span></a>
+                  </li>
+                              <li class="usa-identifier__required-links-item">
+                                                                      <a href="https://www.ssa.gov/accessibility/" class="usa-identifier__required-link"><span>Accessibility statement</span></a>
+                  </li>
+                              <li class="usa-identifier__required-links-item">
+                                                                      <a href="https://www.ssa.gov/foia/" class="usa-identifier__required-link"><span>FOIA requests</span></a>
+                  </li>
+                              <li class="usa-identifier__required-links-item">
+                                                                      <a href="https://ssa.gov/agency/performance/" class="usa-identifier__required-link"><span>Performance reports</span></a>
+                  </li>
+                              <li class="last usa-identifier__required-links-item">
+                                                                      <a href="https://status.ssa.gov" class="usa-identifier__required-link"><span>System status</span></a>
+                  </li>
+          </ul>
+  
+  </div>
+</nav>
+
+  </nav>
+
+  </div>
+
+            <div class="usa-identifier__container footer_information">
+            <p>
+              Looking for U.S. government information and services?
+                <a href="https://usa.gov" class="usa-identifier__required-link"><strong>Visit USA.gov</strong></a>              <img class="usa-identifier-icon" src="/themes/custom/ssa_core/package/dist/img/ssa/external-link-icon.svg" alt="">
+            </p>
+            </div>
+                  </div>
+      </section>
+    </div>
+  
+</footer>
+
+    </div>
+
+<script>window.dataLayer = window.dataLayer || []; window.dataLayer.push({"drupalLanguage":"en","drupalCountry":null,"siteName":"Social Security","contentType":"node","contentBundle":"landing_page","contentId":"861","contentTitle":"Homepage (New)","primaryCategory":"homepage","contentCreated":"1758215337","contentLangcode":"en"});</script>
+
+
+<script src="/sites/default/files/js/js_u7zQNnWqQmYC_UroObXs1FVIpecuCj-tdZt-RbDO2CA.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=ssa_core&amp;include=eJx1kGFuwzAIhS-U1WeYtHtYLw51WYkdAemanX5u5LVdpf15et8DjPAo-N7CeNNh15AEZsLmnaVi6napsh1Z5Be1zmzUSXHs7ovGZZjgEGykYaQTLlzVBrq6cDmHSdcFcug45FqzUHTkkJu88gGfuP4N58F4Xhret0RXzrlt-68wtJvSOex62G8yQ0xVKaBANudk8aNNxXdvI-NTWRlRMJLYU2hG_sQzuMTS7sxwriUiOV8omsPp0WXsFCGkvmfzKs7tC_IKCa_B3mEETafwsD1N6-21u-2pXjhRTCeUQhLI7E1pYqXkPwOWvt4"></script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_-ozIUNVT-ZwAxev2wwLXCWFlfZDhKdgXMaxJApGtdiQ.js?scope=footer&amp;delta=2&amp;language=en&amp;theme=ssa_core&amp;include=eJx1kGFuwzAIhS-U1WeYtHtYLw51WYkdAemanX5u5LVdpf15et8DjPAo-N7CeNNh15AEZsLmnaVi6napsh1Z5Be1zmzUSXHs7ovGZZjgEGykYaQTLlzVBrq6cDmHSdcFcug45FqzUHTkkJu88gGfuP4N58F4Xhret0RXzrlt-68wtJvSOex62G8yQ0xVKaBANudk8aNNxXdvI-NTWRlRMJLYU2hG_sQzuMTS7sxwriUiOV8omsPp0WXsFCGkvmfzKs7tC_IKCa_B3mEETafwsD1N6-21u-2pXjhRTCeUQhLI7E1pYqXkPwOWvt4"></script>
+<script src="/modules/custom/ssa_multilingual/src/js/dist_multilingual/multilingual-modal.js?tpvz39"></script>
+<script src="/sites/default/files/js/js_UT9gXtYgHcLpF-pRs9_ZJDenBO4cy8tK_4ab3hWYIjc.js?scope=footer&amp;delta=4&amp;language=en&amp;theme=ssa_core&amp;include=eJx1kGFuwzAIhS-U1WeYtHtYLw51WYkdAemanX5u5LVdpf15et8DjPAo-N7CeNNh15AEZsLmnaVi6napsh1Z5Be1zmzUSXHs7ovGZZjgEGykYaQTLlzVBrq6cDmHSdcFcug45FqzUHTkkJu88gGfuP4N58F4Xhret0RXzrlt-68wtJvSOex62G8yQ0xVKaBANudk8aNNxXdvI-NTWRlRMJLYU2hG_sQzuMTS7sxwriUiOV8omsPp0WXsFCGkvmfzKs7tC_IKCa_B3mEETafwsD1N6-21u-2pXjhRTCeUQhLI7E1pYqXkPwOWvt4"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+<script src="/sites/default/files/js/js_50ZA1cLXs_EqU0-YB3bBGIe6nyICuPsK8NE1qUDwS-g.js?scope=footer&amp;delta=6&amp;language=en&amp;theme=ssa_core&amp;include=eJx1kGFuwzAIhS-U1WeYtHtYLw51WYkdAemanX5u5LVdpf15et8DjPAo-N7CeNNh15AEZsLmnaVi6napsh1Z5Be1zmzUSXHs7ovGZZjgEGykYaQTLlzVBrq6cDmHSdcFcug45FqzUHTkkJu88gGfuP4N58F4Xhret0RXzrlt-68wtJvSOex62G8yQ0xVKaBANudk8aNNxXdvI-NTWRlRMJLYU2hG_sQzuMTS7sxwriUiOV8omsPp0WXsFCGkvmfzKs7tC_IKCa_B3mEETafwsD1N6-21u-2pXjhRTCeUQhLI7E1pYqXkPwOWvt4"></script>
+<script type="text/javascript">window.NREUM||(NREUM={});NREUM.info={"beacon":"bam.nr-data.net","licenseKey":"NRJS-REDACTED","applicationID":"1222707131","transactionName":"YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ=","queueTime":35,"applicationTime":43,"atts":"TRQQQ1gaRE1BUBFZSEtL","errorBeacon":"bam.nr-data.net","agent":""}</script></body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose a depot from a list</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Choose a collection depot from a list (synthetic)</h1>
+<!-- The accessible alternative to depot-map: same outcome field, native controls. -->
+<p><label for="d">Depot</label> <select id="d"><option value="">Choose…</option><option>North depot</option><option>Harbour depot</option><option>East depot</option></select></p>
+<p><button type="button" id="send">Collect from this depot</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+function go(path){ location.assign(path + location.search); }
+</script>
+<script>document.getElementById('send').addEventListener('click',()=>{ const depot=document.getElementById('d').value; if(depot) apSubmit('depot',{depot}); });</script></body></html>

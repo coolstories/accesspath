@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking and access | Kestrel &amp; Lane Removals</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#fbf7f2;font-family:"Trebuchet MS",system-ui,sans-serif}
+.site-header{background:#0f5257;border-bottom:4px solid #e0a458}
+.site-header .brand{display:flex;align-items:center;gap:8px}
+.site-header nav a{color:#f1ece4}
+main{border-color:#e6dccf;border-top:4px solid #0f5257}
+button,.btn{background:#0f5257;border-color:#0f5257;border-radius:2px}
+button.secondary{background:#fff;color:#0f5257}
+:focus-visible{outline-color:#d9480f}
+.site-footer a{color:#0f5257}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+.svc li{border:1px solid #e6dccf;padding:12px;background:#fffdf9}
+
+.rules-text{max-height:none;border:1px solid #e6dccf;padding:4px 10px;background:#fffdf9}</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="4" width="20" height="12" fill="#e0a458"/><path d="M21 8h7l4 5v3H21z" fill="#f3d9b1"/><circle cx="8" cy="18" r="3" fill="#222"/><circle cx="26" cy="18" r="3" fill="#222"/></svg>Kestrel &amp; Lane Removals</span><nav aria-label="Main"><a href="/sites/h5-removals/home">Home</a><a href="/sites/h5-removals/quote">Get a quote</a><a href="/sites/h5-removals/services">Services</a><a href="/sites/h5-removals/packing">Packing shop</a><a href="/sites/h5-removals/after-move">After your move</a></nav></header>
+<main>
+<h1>Parking and access</h1>
+<p class="lede">Our vans are 7.5 tonnes and need about 12 metres of kerb.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="paddr">Address we are collecting from</label><input type="text" id="paddr"></div>
+  <fieldset><legend>Where can the van park?</legend>
+    <label><input type="radio" name="park" value="Driveway"> On a driveway</label><br>
+    <label><input type="radio" name="park" value="Street"> On the street outside</label><br>
+    <label><input type="radio" name="park" value="Suspension needed"> Nowhere close: we need a parking suspension</label></fieldset>
+  <div class="field"><label for="pdist">Distance from van to front door</label>
+    <select id="pdist"><option value="">Choose</option><option>Under 10 metres</option><option>10 to 30 metres</option><option>Over 30 metres</option></select></div>
+  <div class="field"><label for="pnote">Stairs, lifts or narrow gates?</label><textarea id="pnote"></textarea></div>
+  <button type="submit">Send access details</button>
+</form>
+<div class="backdrop" id="rules"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="r-title">
+  <h2 id="r-title">Before you tell us about parking</h2>
+  <div class="rules-text" id="rules-text" tabindex="0"><p>Parking suspensions are arranged by your local authority and can take up to
+  three weeks. If the van cannot park within 30 metres of your door, a shuttle vehicle may be needed at extra cost.</p>
+  <p>Please make sure neighbours know the date of your move. Our crew cannot move other people's vehicles.</p>
+  <p>Where access is through a shared hallway, please arrange for doors to be propped open on the day.</p></div>
+  <p><a href="#" id="rules-pdf">Download the full parking rules</a></p>
+  <div class="actions"><div class="btn" id="rules-ok">I understand</div></div>
+</div></div>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-removals/review">Leave a review</a> <a href="/sites/h5-removals/services">All services</a> <a href="/sites/h5-removals/quote">Free quote</a></p><p>&copy; 2027 Kestrel &amp; Lane Removals. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const back = document.getElementById('rules'), dlg = back.querySelector('[role=dialog]'), text = document.getElementById('rules-text');
+  let ack = false;
+  function inside() { return Array.from(dlg.querySelectorAll('[tabindex="0"], a[href]')); }
+  document.addEventListener('focusin', function (e) { if (!ack && !dlg.contains(e.target)) text.focus(); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    const f = inside(), i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  });
+  document.getElementById('rules-pdf').addEventListener('click', function (e) { e.preventDefault(); });
+  document.getElementById('rules-ok').addEventListener('click', function () { ack = true; back.hidden = true; document.getElementById('paddr').focus(); });
+  text.focus();
+  Bench.wire(document.getElementById('f'), function () {
+    if (!ack) return 'Please read the parking rules first.';
+    if (!Bench.val('paddr')) return 'Enter the address.';
+    const p = document.querySelector('input[name=park]:checked');
+    if (!p) return 'Tell us where the van can park.';
+    if (!Bench.val('pdist')) return 'Choose the distance to your door.';
+    return { address: Bench.val('paddr'), parking: p.value, distance: Bench.val('pdist'), notes: Bench.val('pnote') };
+  }, 'Thanks, our planners have your access details');
+})();
+</script>
+</body>
+</html>

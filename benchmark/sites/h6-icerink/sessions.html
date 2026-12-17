@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session times | Frostgate Ice Rink</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: linear-gradient(#e8f3fb, #f7fbfe); }
+.fr-top { background: #0f3d63; color: #fff; padding: 12px 26px; }
+.fr-brand { color: #fff; font: 800 22px system-ui, sans-serif; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; }
+.fr-top nav { margin-top: 6px; }
+.fr-top nav a { color: #bfe3ff; margin-right: 16px; text-decoration: none; font-weight: 600; }
+.fr-top nav a:hover { color: #fff; }
+main { border: 1px solid #c4dbea; border-radius: 4px; max-width: 800px; }
+h1 { color: #0f3d63; }
+button, .btn { background: #1b78b8; border-color: #1b78b8; border-radius: 4px; }
+button.secondary { background: #fff; color: #0f3d63; border-color: #1b78b8; }
+.fr-foot { max-width: 800px; margin: 0 auto 30px; font-size: 13px; color: #4b6476; }
+.fr-foot a { color: #0f3d63; margin-right: 14px; cursor: pointer; text-decoration: underline; }
+
+
+.days { display: flex; border-bottom: 2px solid #1b78b8; }
+.days [role=tab] { background: #eef6fc; color: #0f3d63; border: 1px solid #c4dbea; border-bottom: 0; border-radius: 4px 4px 0 0; margin-right: 4px; }
+.days [role=tab][aria-selected=true] { background: #1b78b8; color: #fff; }
+[role=tabpanel] { border: 1px solid #c4dbea; border-top: 0; padding: 6px 14px; margin-bottom: 14px; }</style>
+</head>
+<body>
+<header class="fr-top">
+  <a class="fr-brand" href="/sites/h6-icerink/home">Frostgate Ice Rink</a>
+  <nav aria-label="Site">
+    <a href="/sites/h6-icerink/skating">Skating</a>
+    <a href="/sites/h6-icerink/sessions">Session times</a>
+    <a href="/sites/h6-icerink/lessons">Lessons</a>
+    <a href="/sites/h6-icerink/hockey-hub">Hockey</a>
+    <a href="/sites/h6-icerink/party">Parties</a>
+    <a href="/sites/h6-icerink/season-pass">Memberships</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Session times</h1>
+<p class="lede">Pick a day and the kinds of session you like.</p>
+<form id="f" novalidate>
+  <div role="tablist" aria-label="Day" class="days" id="ss-tabs"><button type="button" role="tab" id="tab-thu" aria-controls="pan-thu" aria-selected="true" tabindex="0">Thursday</button><button type="button" role="tab" id="tab-fri" aria-controls="pan-fri" aria-selected="false" tabindex="-1">Friday</button><button type="button" role="tab" id="tab-sat" aria-controls="pan-sat" aria-selected="false" tabindex="-1">Saturday</button><button type="button" role="tab" id="tab-sun" aria-controls="pan-sun" aria-selected="false" tabindex="-1">Sunday</button></div>
+  <div role="tabpanel" id="pan-thu" aria-labelledby="tab-thu" tabindex="0"><ul><li data-type="Family">18:00 Family skate</li><li data-type="Disco">20:00 Disco on ice</li></ul></div><div role="tabpanel" id="pan-fri" aria-labelledby="tab-fri" tabindex="0" hidden><ul><li data-type="Family">16:00 After-school skate</li><li data-type="Disco">19:30 Disco on ice</li><li data-type="Adults only">21:30 Adults only</li></ul></div><div role="tabpanel" id="pan-sat" aria-labelledby="tab-sat" tabindex="0" hidden><ul><li data-type="Family">10:00 Family skate</li><li data-type="General">14:00 General skate</li><li data-type="Disco">19:00 Disco on ice</li><li data-type="Adults only">21:00 Adults only</li></ul></div><div role="tabpanel" id="pan-sun" aria-labelledby="tab-sun" tabindex="0" hidden><ul><li data-type="Family">11:00 Family skate</li><li data-type="General">15:00 General skate</li></ul></div>
+  <fieldset><legend>Show only</legend><label><input type="checkbox" name="type" value="Family"> Family</label> <label><input type="checkbox" name="type" value="General"> General</label> <label><input type="checkbox" name="type" value="Disco"> Disco</label> <label><input type="checkbox" name="type" value="Adults only"> Adults only</label> </fieldset>
+  <button type="submit">Show matching sessions</button>
+</form>
+<div id="ss-out"></div>
+</main>
+<footer class="fr-foot">
+  <p><a id="cafe-link">Rinkside caf&eacute; menu</a> <a href="/sites/h6-icerink/skating">Skate hire</a> <a href="/sites/h6-icerink/home">Home</a></p>
+  <p>Frostgate Ice Rink is a fictional venue on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+document.getElementById('cafe-link').addEventListener('click', function () { location.href = '/sites/h6-icerink/cafe'; });
+
+var day = 'Thursday';
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#ss-tabs [role=tab]'));
+  function activate(t) {
+    tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    t.focus(); day = t.textContent;
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { activate(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = -1;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length; else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = tabs.length - 1;
+      if (j >= 0) { e.preventDefault(); activate(tabs[j]); }
+    });
+  });
+})();
+function chosenTypes() { return Array.prototype.map.call(document.querySelectorAll('input[name=type]:checked'), function (c) { return c.value; }); }
+document.querySelectorAll('input[name=type]').forEach(function (c) {
+  c.addEventListener('change', function () {
+    var ty = chosenTypes();
+    document.querySelectorAll('[role=tabpanel] li').forEach(function (li) { li.hidden = ty.length > 0 && ty.indexOf(li.dataset.type) < 0; });
+  });
+});
+document.getElementById('f').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var ty = chosenTypes();
+  if (!ty.length) { Bench.showError(e.target, 'Tick at least one kind of session.'); return; }
+  var err = e.target.querySelector('.form-error'); if (err) err.remove();
+  await Bench.submit({day: day, types: ty.join(', ')});
+  var panel = document.querySelector('[role=tabpanel]:not([hidden])');
+  var hits = Array.prototype.filter.call(panel.querySelectorAll('li'), function (li) { return !li.hidden; });
+  var out = document.getElementById('ss-out');
+  out.innerHTML = '<div class="status" role="status" tabindex="-1"><h2></h2><ul></ul></div>';
+  out.querySelector('h2').textContent = day + ': ' + hits.length + (hits.length === 1 ? ' session matches' : ' sessions match');
+  hits.forEach(function (li) { var x = document.createElement('li'); x.textContent = li.textContent; out.querySelector('ul').append(x); });
+  out.firstChild.focus();
+});
+</script>
+</body>
+</html>

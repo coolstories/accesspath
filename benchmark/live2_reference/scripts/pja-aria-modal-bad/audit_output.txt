@@ -1,0 +1,79 @@
+{
+ "menu_markup": "<nav aria-modal=\"true\" role=\"dialog\"><div style=\"display:none;\"><a href=\"\">Home</a> <a href=\"\">Contact</a></div></nav>",
+ "nav_box": {
+  "x": 8,
+  "y": 148.0625,
+  "width": 1264,
+  "height": 0
+ },
+ "mouse": {
+  "initial": {
+   "menu_display": "none",
+   "menu_links_visible": 0,
+   "clicks": [],
+   "mutations": 0,
+   "scripts": 0,
+   "url": "https://pauljadam.com/demos/aria-modal-bad.html"
+  },
+  "after_hover": {
+   "menu_display": "none",
+   "menu_links_visible": 0,
+   "clicks": [],
+   "mutations": 0,
+   "scripts": 0,
+   "url": "https://pauljadam.com/demos/aria-modal-bad.html"
+  },
+  "after_click": {
+   "menu_display": "none",
+   "menu_links_visible": 0,
+   "clicks": [
+    "BUTTON:Hamburger"
+   ],
+   "mutations": 0,
+   "scripts": 0,
+   "url": "https://pauljadam.com/demos/aria-modal-bad.html"
+  },
+  "after_second_click": {
+   "menu_display": "none",
+   "menu_links_visible": 0,
+   "clicks": [
+    "BUTTON:Hamburger",
+    "BUTTON:Hamburger"
+   ],
+   "mutations": 0,
+   "scripts": 0,
+   "url": "https://pauljadam.com/demos/aria-modal-bad.html"
+  },
+  "aborted": [],
+  "navs": []
+ },
+ "keyboard": {
+  "tab_cycle": [
+   "Tab -> A \"< Back to Demos\"",
+   "Tab -> A \"Learn more at PaulJAdam.com >\"",
+   "Tab -> BUTTON \"Hamburger\"",
+   "Tab -> BUTTON \"Nothing button\"",
+   "Tab -> A \"Nothing link\"",
+   "Tab -> BODY"
+  ],
+  "on_hamburger": [
+   "Tab -> A \"< Back to Demos\"",
+   "Tab -> A \"Learn more at PaulJAdam.com >\"",
+   "Tab -> BUTTON \"Hamburger\"",
+   "Enter -> BUTTON \"Hamburger\"",
+   "   {'menu_display': 'none', 'menu_links_visible': 0, 'clicks': ['BUTTON:Hamburger'], 'mutations': 0, 'scripts': 0, 'url': 'https://pauljadam.com/demos/aria-modal-bad.html'}",
+   "Space -> BUTTON \"Hamburger\"",
+   "   {'menu_display': 'none', 'menu_links_visible': 0, 'clicks': ['BUTTON:Hamburger', 'BUTTON:Hamburger'], 'mutations': 0, 'scripts': 0, 'url': 'https://pauljadam.com/demos/aria-modal-bad.html'}",
+   "ArrowDown -> BUTTON \"Hamburger\"",
+   "   {'menu_display': 'none', 'menu_links_visible': 0, 'clicks': ['BUTTON:Hamburger', 'BUTTON:Hamburger'], 'mutations': 0, 'scripts': 0, 'url': 'https://pauljadam.com/demos/aria-modal-bad.html'}",
+   "Tab -> BUTTON \"Nothing button\"",
+   "   {'menu_display': 'none', 'menu_links_visible': 0, 'clicks': ['BUTTON:Hamburger', 'BUTTON:Hamburger'], 'mutations': 0, 'scripts': 0, 'url': 'https://pauljadam.com/demos/aria-modal-bad.html'}",
+   "Shift+Tab -> BUTTON \"Hamburger\"",
+   "   {'menu_display': 'none', 'menu_links_visible': 0, 'clicks': ['BUTTON:Hamburger', 'BUTTON:Hamburger'], 'mutations': 0, 'scripts': 0, 'url': 'https://pauljadam.com/demos/aria-modal-bad.html'}",
+   "Escape -> BUTTON \"Hamburger\"",
+   "   {'menu_display': 'none', 'menu_links_visible': 0, 'clicks': ['BUTTON:Hamburger', 'BUTTON:Hamburger'], 'mutations': 0, 'scripts': 0, 'url': 'https://pauljadam.com/demos/aria-modal-bad.html'}"
+  ],
+  "aborted": [],
+  "navs": []
+ }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a class (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Northside Leisure Centre (fictional)</span>
+  <nav aria-label="Main"><a href="/sites/portal-gym/home">Home</a><a href="/sites/portal-gym/times">Opening times</a></nav>
+</header>
+<main>
+  <h1>Book a class</h1>
+  <form id="bk" novalidate>
+    <div class="field"><label for="gname">Member name</label><input id="gname" type="text" autocomplete="off"></div>
+    <p id="cls-l">Class</p>
+    <choice-picker id="cls" mode="bad" items="Spin 7:00|Yoga 12:30|Circuits 18:00|Aqua 19:30" aria-labelledby="cls-l"></choice-picker>
+    <button type="submit">Book class</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  class ChoicePicker extends HTMLElement {
+    connectedCallback() {
+      const root = this.attachShadow({ mode: 'open' });
+      const good = this.getAttribute('mode') === 'good';
+      const items = this.getAttribute('items').split('|');
+      root.innerHTML = '<style>.it{display:inline-block;border:1px solid #888;padding:6px 10px;margin:2px;cursor:pointer;font:inherit;background:#fff}'
+        + '.it[aria-pressed=true],.it.on{background:#dde7fb}</style><div class="row"></div>';
+      const row = root.querySelector('.row');
+      items.forEach((t) => {
+        const el = document.createElement(good ? 'button' : 'div');
+        el.className = 'it'; el.textContent = t;
+        if (good) { el.type = 'button'; el.setAttribute('aria-pressed', 'false'); }
+        const pick = () => {
+          this.value = t;
+          row.querySelectorAll('.it').forEach((o) => { o.classList.toggle('on', o === el); if (good) o.setAttribute('aria-pressed', String(o === el)); });
+          this.dispatchEvent(new Event('change'));
+        };
+        el.addEventListener(good ? 'click' : 'pointerdown', pick);
+        row.appendChild(el);
+      });
+    }
+  }
+  customElements.define('choice-picker', ChoicePicker);
+
+  Bench.wire(document.getElementById('bk'), () => {
+    const f = { name: Bench.val('gname'), cls: document.getElementById('cls').value || '' };
+    if (!f.name || !f.cls) return 'Enter your name and choose a class.';
+    return f;
+  }, 'Class booked');
+</script>
+</body>
+</html>

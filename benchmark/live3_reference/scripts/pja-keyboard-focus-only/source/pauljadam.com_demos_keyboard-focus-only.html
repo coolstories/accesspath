@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<title>Keyboard Focus Only</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+<style>
+:focus {outline:3px solid blue; outline-offset: 2px;}
+html.as-mouseuser :focus:not(input):not(textarea):not(select), html.as-mouseuser input[type=checkbox]:focus, html.as-mouseuser input[type=radio]:focus {
+    outline: none
+}
+</style>
+</head>
+
+<body>
+<p><a href="http://pauljadam.com/demos">&lt; Back to Demos</a> | <a href="http://pauljadam.com">Learn more at PaulJAdam.com &gt;</a></p>
+<main>
+    <h1>Keyboard Focus Only</h1>
+    <p>This demo uses JavaScript to check for keydown events and only show CSS keyboard focus outlines to keyboard users. This solves for a problem in Chrome where when you've set :focus outlines to all elements on the page and the user clicks on a checkbox, radio button, button, or link and then the keyboard focus outline displays.</p>
+    <p>Demo best viewed in Chrome to see the issues. When you click the checkbox, link, radio button, or button the focus outline will not display but when you tab to those controls there will be an outline.</p> 
+    <p>The iframe demo at the bottom of the page will show you the problem in Chrome.</p>
+    <p>The css focus outline still remains visible in the text inputs and select controls. This idea was copied from Apple's website.</p>
+    <div id="keyboard-only">
+        <p><a href="http://www.PaulJAdam.com">PaulJAdam.com</a></p>
+        <p><button>Open</button></p>
+        <p>
+          <input type="text">
+        </p>
+        <p>
+          <input type="checkbox" name="checkbox" id="checkbox">
+          <label for="checkbox">Checkbox</label>
+        </p>
+        <p>
+          <input type="radio" name="radio" id="radio" value="radio">
+          <label for="radio">Radio Button</label>
+        </p>
+        <p>
+          <label for="select">Select</label>
+          <select name="select" id="select">
+                <option>Option 1</option>
+                <option>Option 2</option>
+            </select>
+        </p>
+        </div>
+        <h2>Normal Focus Visible Example in an Iframe</h2>
+        <iframe onload="this.width=screen.width;this.height=screen.height;" src="focusvisible.html" title="Normal focus visible example"></iframe>
+</main>
+<script>
+    document.addEventListener("keydown", function(){
+        document.documentElement.classList.remove('as-mouseuser');
+        document.documentElement.classList.add('as-keyboarduser');
+    });
+    document.addEventListener("mousedown", function(){
+        document.documentElement.classList.remove('as-keyboarduser');
+        document.documentElement.classList.add('as-mouseuser');
+    });
+</script>
+    
+</body>
+</html>

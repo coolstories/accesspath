@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a recycling centre visit | Fernbrook Valley Waste &amp; Recycling</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eef3ee; }
+.site-header { background: #1e4a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
+.site-header nav a { color: #e3f1e6; }
+main { border-top: 4px solid #4f9a3a; }
+button, .btn { background: #1e4a2c; border-color: #1e4a2c; }
+button.secondary { background: #fff; color: #1e4a2c; }
+.linklist { list-style: none; padding: 0; }
+.linklist li { padding: 8px 0; border-bottom: 1px solid #dfe6df; }
+.linklist a { font-weight: 600; color: #1e4a2c; }
+
+#cv-map { display: block; margin-bottom: 8px; border: 1px solid #b9cdb9; }
+.pin { cursor: pointer; } .pin circle { fill: #1e4a2c; } .pin text { font-size: 12px; fill: #1e4a2c; }
+.pin.on circle { fill: #d9822b; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-recycling/home">Fernbrook Valley Waste &amp; Recycling</a><nav aria-label="Main"><a href="/sites/h4-recycling/bins">Bins &amp; collections</a><a href="/sites/h4-recycling/bulky">Bulky waste</a><a href="/sites/h4-recycling/centres">Recycling centres</a><a href="/sites/h4-recycling/report">Report a problem</a></nav></header>
+<main id="main">
+
+<h1>Book a recycling centre visit</h1>
+<p class="lede">Show your booking reference at the gate. Bookings open 7 days ahead.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label">Choose a centre</span>
+    <svg id="cv-map" width="420" height="200" viewBox="0 0 420 200" aria-hidden="true">
+      <rect width="420" height="200" fill="#e8efe4"/>
+      <path d="M0 120 C 100 100, 200 150, 420 90" stroke="#9fc0e0" stroke-width="14" fill="none"/>
+      <path d="M60 0 L 140 200 M 0 40 L 420 60 M 300 0 L 260 200" stroke="#fff" stroke-width="6" fill="none"/>
+      <g class="pin" data-centre="Millbrook Lane"><circle cx="90" cy="50" r="11"/><text x="106" y="46">Millbrook Lane</text></g>
+      <g class="pin" data-centre="Quarry Road"><circle cx="290" cy="40" r="11"/><text x="306" y="36">Quarry Road</text></g>
+      <g class="pin" data-centre="Riverside Depot"><circle cx="210" cy="140" r="11"/><text x="226" y="136">Riverside Depot</text></g>
+    </svg>
+    <div><label for="cv-centre">Centre</label>
+    <select id="cv-centre"><option value="">Select a centre</option><option>Millbrook Lane</option><option>Quarry Road</option><option>Riverside Depot</option></select></div></div>
+  <div class="field"><span class="label" id="cv-slot-l">Arrival time</span>
+    <div role="radiogroup" aria-labelledby="cv-slot-l" class="slots" id="cv-slots"><button type="button" role="radio" aria-checked="false" tabindex="0" class="slot" data-t="09:00">09:00</button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="slot" data-t="10:30">10:30</button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="slot" data-t="12:00">12:00</button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="slot" data-t="13:30">13:30</button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="slot" data-t="15:00">15:00</button></div></div>
+  <div class="field"><label for="cv-vehicle">Vehicle</label>
+    <select id="cv-vehicle"><option value="">Select a vehicle</option><option>Car</option><option>Car with small trailer</option><option>Estate car with roof box</option></select></div>
+  <button type="submit">Book my visit</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-recycling/a-z">A to Z of services</a> Fernbrook Valley Waste Partnership. Collections Monday to Friday, 6:30 to 16:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var sel = document.getElementById('cv-centre');
+function mark() { document.querySelectorAll('.pin').forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-centre') === sel.value); }); }
+document.getElementById('cv-map').addEventListener('click', function (e) {
+  var p = e.target.closest('.pin'); if (!p) return; sel.value = p.getAttribute('data-centre'); mark();
+});
+sel.addEventListener('change', mark);
+var slots = Array.prototype.slice.call(document.querySelectorAll('#cv-slots [role=radio]'));
+var slot = '';
+function pickSlot(b) {
+  slots.forEach(function (x) { var on = x === b; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; });
+  slot = b.getAttribute('data-t'); b.focus();
+}
+slots.forEach(function (b, i) {
+  b.addEventListener('click', function () { pickSlot(b); });
+  b.addEventListener('keydown', function (e) {
+    var j = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % slots.length;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + slots.length) % slots.length;
+    if (j !== null) { e.preventDefault(); pickSlot(slots[j]); }
+  });
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!sel.value) return 'Choose a recycling centre.';
+  if (!slot) return 'Choose an arrival time.';
+  if (!Bench.val('cv-vehicle')) return 'Tell us what vehicle you will use.';
+  return { centre: sel.value, slot: slot, vehicle: Bench.val('cv-vehicle') };
+}, 'Recycling centre visit booked');
+
+</script>
+</body>
+</html>

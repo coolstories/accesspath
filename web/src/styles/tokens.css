@@ -1,0 +1,97 @@
+/* AccessPath design tokens: semantic, light and dark. Components use only these names. */
+:root,
+[data-theme='light'] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --surface-3: #ececee;
+  --text: #18181b;
+  --text-2: #5f5f68; /* 6.4:1 on white; the brief's #71717A is used for --text-3 meta at larger weights */
+  --text-3: #71717a;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-text: #ffffff;
+  --accent-soft: #eef2ff;
+  --accent-line: #c7d2fe;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --success-line: #bbf7d0;
+  --danger: #dc2626;
+  --danger-text: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-line: #fecaca;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --warning-line: #fde68a;
+  --neutral: #a1a1aa;
+  --neutral-soft: #f4f4f5;
+  --focus: #4f46e5;
+  --dot: #e4e4e7;
+  --overlay: rgba(24, 24, 27, 0.32);
+  --shadow-pop: 0 1px 2px rgba(24, 24, 27, 0.06), 0 12px 32px -8px rgba(24, 24, 27, 0.18);
+  --code-add: #e6ffec;
+  --code-del: #ffebe9;
+  --code-add-num: #ccffd8;
+  --code-del-num: #ffd7d5;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0b0b0c;
+  --surface: #131315;
+  --surface-2: #1b1b1e;
+  --surface-3: #232327;
+  --text: #ededef;
+  --text-2: #a8a8b0;
+  --text-3: #8b8b93;
+  --border: #27272a;
+  --border-strong: #3a3a3f;
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-text: #0b0b0c;
+  --accent-soft: #1d1f3a;
+  --accent-line: #3b3f7a;
+  --success: #4ade80;
+  --success-soft: #0f2418;
+  --success-line: #1d4a30;
+  --danger: #f87171;
+  --danger-text: #fca5a5;
+  --danger-soft: #2a1213;
+  --danger-line: #5c2224;
+  --warning: #fbbf24;
+  --warning-soft: #2a1f0b;
+  --warning-line: #5a4316;
+  --neutral: #63636b;
+  --neutral-soft: #1b1b1e;
+  --focus: #a5b4fc;
+  --dot: #222226;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.5), 0 16px 40px -8px rgba(0, 0, 0, 0.7);
+  --code-add: #12261a;
+  --code-del: #2b1416;
+  --code-add-num: #183823;
+  --code-del-num: #3d1b1e;
+  color-scheme: dark;
+}
+
+:root {
+  --font: 'Geist Variable', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --r-sm: 6px;
+  --r: 8px;
+  --t-fast: 120ms;
+  --t: 160ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sidebar: 220px;
+  --sidebar-rail: 56px;
+  --topbar: 48px;
+}

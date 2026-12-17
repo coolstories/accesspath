@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annual membership | Riverline Bikes</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef4f1}
+.rl-top{background:#0f5a4a;color:#fff;display:flex;align-items:center;gap:28px;padding:12px 28px}
+.rl-brand{color:#fff;font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.rl-top nav a{color:#d9f2ea;text-decoration:none;margin-right:18px;font-weight:600}
+.rl-top nav a:hover{color:#fff;text-decoration:underline}
+main{border-radius:12px;border-color:#cfe1da}
+.rl-foot{max-width:760px;margin:0 auto 30px;font-size:13px;color:#4b5d57;display:flex;gap:16px;flex-wrap:wrap}
+.rl-foot a{color:#0f5a4a}
+button,.btn{background:#0f5a4a;border-color:#0f5a4a;border-radius:20px;text-decoration:none}
+button.secondary{background:#fff;color:#0f5a4a}
+.hero{background:linear-gradient(120deg,#d7efe6,#f4faf7);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{display:block;border:1px solid #cfe1da;border-radius:8px;padding:14px;text-decoration:none;color:inherit;background:#f8fbfa;cursor:pointer}
+.tile:hover{border-color:#0f5a4a}
+.tile strong{display:block;color:#0f5a4a;font-size:16px;margin-bottom:4px}
+.section-links{padding-left:18px}.section-links li{margin:8px 0}.section-links a{color:#0f5a4a;font-weight:600}
+
+.plan-cards{display:flex;gap:12px}
+.plan-cards [role=radio]{border:2px solid #cfe1da;border-radius:10px;padding:12px;min-width:150px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.plan-cards [role=radio][aria-checked=true]{border-color:#0f5a4a;background:#e3f4ee}
+.plan-cards small{color:#4b5d57}
+</style>
+</head>
+<body>
+<header class="rl-top"><a class="rl-brand" href="/sites/h4-bikeshare/home"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><circle cx="5" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><circle cx="21" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><path d="M5 12 10 4h7l4 8M10 4l3 8" fill="none" stroke="#fff" stroke-width="2"/></svg>Riverline Bikes</a>
+<nav aria-label="Main"><a href="/sites/h4-bikeshare/ride">Ride</a><a href="/sites/h4-bikeshare/plans">Plans &amp; pricing</a><a href="/sites/h4-bikeshare/account">My account</a><a href="/sites/h4-bikeshare/help">Help</a></nav></header>
+<main id="main">
+
+<h1>Annual membership</h1>
+<p class="lede">Unlimited 45-minute rides for a year. Cancel any time before renewal.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="an-name">Full name</label><input id="an-name" type="text" autocomplete="name"></div>
+  <div class="field"><label for="an-email">Email</label><input id="an-email" type="email" autocomplete="email"></div>
+  <div class="field"><span class="label" id="plan-lbl">Choose a plan</span>
+    <div role="radiogroup" aria-labelledby="plan-lbl" id="plans" class="plan-cards">
+      <div role="radio" aria-checked="false" tabindex="0" data-plan="Standard"><strong>Standard</strong><span>$90 a year</span><small>Classic bikes</small></div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-plan="Plus"><strong>Plus</strong><span>$140 a year</span><small>Includes 60 e-bike minutes a month</small></div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-plan="Off-peak"><strong>Off-peak</strong><span>$60 a year</span><small>Rides 10:00&ndash;16:00 and after 19:00</small></div>
+    </div></div>
+  <div class="field"><label for="an-start">Start month</label>
+    <select id="an-start"><option>January 2027</option><option>February 2027</option><option>March 2027</option></select></div>
+  <button type="submit">Start membership</button>
+</form>
+</main>
+<footer class="rl-foot"><a href="/sites/h4-bikeshare/contact">Contact us</a><a href="/sites/h4-bikeshare/help">Help centre</a><span>Riverline Bikes is a fictional service on a synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const group = document.getElementById('plans');
+const radios = Array.from(group.querySelectorAll('[role=radio]'));
+function check(r) {
+  radios.forEach((x) => { const on = x === r; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; });
+  r.focus();
+}
+group.addEventListener('click', (e) => { const r = e.target.closest('[role=radio]'); if (r) check(r); });
+group.addEventListener('keydown', (e) => {
+  const i = radios.indexOf(document.activeElement);
+  if (i < 0) return;
+  let n = null;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = radios[(i + 1) % radios.length];
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = radios[(i - 1 + radios.length) % radios.length];
+  else if (e.key === ' ') n = radios[i];
+  if (n) { e.preventDefault(); check(n); }
+});
+Bench.wire(document.getElementById('f'), () => {
+  const plan = group.querySelector('[aria-checked=true]');
+  if (!Bench.val('an-name')) return 'Please enter your full name.';
+  if (!Bench.val('an-email').includes('@')) return 'Please enter your email address.';
+  if (!plan) return 'Please choose a plan.';
+  return { name: Bench.val('an-name'), email: Bench.val('an-email'), plan: plan.dataset.plan, start: Bench.val('an-start') };
+}, 'Welcome aboard. Your annual membership is set up.');
+
+</script>
+</body>
+</html>

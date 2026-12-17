@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Months</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><script src="/sites/_shared/bench.js"></script></head>
+<body><main><h1>Test fixture: months</h1>
+<form id="f"><p>Months: <span class="dec" style="cursor:pointer">−</span> <output id="n">0</output> <span class="inc" style="cursor:pointer">+</span></p>
+<button type="submit">Rent locker</button></form></main>
+<script>
+let n=0;const o=document.getElementById('n');
+document.querySelector('.inc').addEventListener('pointerdown',()=>{n=Math.min(12,n+1);o.textContent=n;});
+document.querySelector('.dec').addEventListener('pointerdown',()=>{n=Math.max(0,n-1);o.textContent=n;});
+Bench.wire(document.getElementById('f'),()=>n>0?{months:n}:'Choose at least one month.','Locker rented');
+</script></body></html>

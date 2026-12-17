@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make a payment (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Lakeside Water</span>
+  <nav aria-label="Main"><a href="/sites/portal-utility/home">Home</a><a href="/sites/portal-utility/help">Help</a></nav>
+</header>
+<main>
+  <h1>Make a payment</h1>
+  <form id="py" novalidate>
+    <div class="field"><label for="acct">Account number</label><input id="acct" type="text" autocomplete="off"></div>
+    <div class="field"><label for="amt">Amount (USD)</label><input id="amt" type="text" inputmode="decimal" autocomplete="off"></div>
+    <button type="button" id="review">Review payment</button>
+  </form>
+  <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-h" hidden style="border:2px solid #333;padding:10px;margin-top:10px;background:#fff">
+    <h2 id="dlg-h" tabindex="-1">Confirm your payment</h2>
+    <p id="dlg-sum"></p>
+    <div id="confirm" style="cursor:pointer;display:inline-block;padding:4px 10px;border:1px solid #1f4fb5;color:#1f4fb5">Confirm payment</div>
+    <button type="button" id="cancel">Cancel</button>
+  </div>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const dlg = document.getElementById('dlg');
+  document.getElementById('review').addEventListener('click', () => {
+    document.getElementById('dlg-sum').textContent = `Pay $${Bench.val('amt')} on account ${Bench.val('acct')}.`;
+    dlg.hidden = false;
+    document.getElementById('dlg-h').focus();
+  });
+  document.getElementById('cancel').addEventListener('click', () => { dlg.hidden = true; document.getElementById('review').focus(); });
+  document.getElementById('confirm').addEventListener('click', async () => {
+    const f = { account: Bench.val('acct'), amount: Bench.val('amt') };
+    const form = document.getElementById('py');
+    if (!f.account || !f.amount) { dlg.hidden = true; Bench.showError(form, 'Enter an account number and an amount.'); return; }
+    const res = await Bench.submit(f);
+    dlg.hidden = true;
+    Bench.confirmation(form, 'Payment scheduled', res && res.reference);
+  });
+</script>
+</body>
+</html>

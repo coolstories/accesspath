@@ -1,0 +1,228 @@
+site: cdc-gov
+audited_at: "2026-12-12T13:31:34Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 (Playwright 1.58.0), viewport 1280x860, start
+  https://www.cdc.gov/ (301 -> /index.html, HTTP 200, no bot challenge, no 429 in the
+  browser). Every attempt used a fresh browser context with the route handler in
+  scripts/cdc-gov/safety.py: POST/PUT/PATCH/DELETE, WebSockets and top-level navigations
+  off host www.cdc.gov are aborted and logged. Final run aborted: ~100 analytics POSTs
+  (google-analytics.com / google.com/g/collect) and the out-of-scope navigations
+  produced by search, which are how search submissions were recorded
+  (https://search.cdc.gov/search/?query=...). The search autocomplete makes a cross-host
+  GET fetch to search.cdc.gov/srch/internet_autocomplete (allowed: GET, not a navigation).
+  Page loads to www.cdc.gov spaced >= 2.5 s apart, counted from the end of each attempt.
+  A plain curl GET of the page and of same-site JS returned Akamai "Access Denied"
+  (kept as source/curl_get_access_denied.html); this was not worked around. Instead the
+  served HTML and same-site scripts were saved from the audit browser's own responses
+  (save_sources.py -> source/served_index.html, source/js_*). Files read: rendered and
+  served HTML, homepage/hp2024.js, TemplatePackage/5.0/js/homepage/cdc-hp-2024.min.js
+  (carousel, pause toggle, desktop search toggle, dropdown manager),
+  TemplatePackage/5.0/js/app.min.js (CDCSearch / CDCSearchField autocomplete), Bootstrap 5
+  bundle (dropdown, collapse, carousel). Scripts: recon.py, probe.py, probe2.py
+  (investigation), audit.py (final; output in audit_output.txt). No cookie/consent banner
+  appeared; the hidden "Customer Satisfaction Survey" modal (#redcap-survey-modal) never
+  became visible in any attempt. Keyboard attempts used only page.keyboard; state was
+  observed with read-only evaluate calls. The three header dropdowns (Health Topics,
+  Outbreaks, About CDC) are the same Bootstrap dropdown kind, so Health Topics was audited.
+tasks:
+  - id: gov-banner-expand
+    task: Expand the "Here's how you know" official-website banner.
+    page: /index.html
+    controls: >
+      <a data-bs-toggle="collapse" href="#gov-notice" role="button" aria-expanded
+      aria-controls="gov-notice"> controlling div#gov-notice.collapse (Bootstrap collapse).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> #gov-notice gets class "show", display flex, height 90. Keyboard:
+      Tab x4 (after skip links with tabindex 1,2 and the pause button with tabindex 3) ->
+      "Here's how you know"; Space -> nothing; Enter -> expanded (class show, height 90);
+      Enter again -> collapsed.
+    judgement: "Enter (the native activation key of a link) works; Space not working on a role=button link is noted but not blocking."
+    notes: >
+      aria-expanded is "true" on page load while the panel is collapsed, and stays "true"
+      after the first expand (state is reported wrongly until the first collapse).
+  - id: site-search-submit
+    task: Open the header search and submit a query ("measles").
+    page: /index.html
+    controls: >
+      a#cdc-desktop-search-toggle[href="#"] "SEARCH" (click handler on its li shows
+      form#cdc-desktop-search-form and focuses the input); input[type=search][name=query]
+      [aria-label=Search]; button[type=submit]; GET action https://search.cdc.gov/search/.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click SEARCH (form shown, input focused), type "measles", click the
+      magnifier submit button -> navigation to
+      https://search.cdc.gov/search/?query=measles (aborted, out of scope). Keyboard: Tab
+      x10 -> SEARCH link, Enter -> form shown and focus in the input, type "measles",
+      Enter -> same aborted navigation with identical parameters (query=measles).
+    judgement: ""
+    notes: >
+      A "Skip to search" skip link (tabindex 2) also exists. While the autocomplete list
+      is open, Tab from the input goes into the suggestions, not to the submit button (see
+      next task); Enter in the input submits regardless.
+  - id: site-search-suggestion
+    task: Pick an autocomplete suggestion ("measles symptoms") from the header search.
+    page: /index.html
+    controls: >
+      div.cdc-search-complete.show with five a.cdc-search-complete__result links
+      (href https://search.cdc.gov/search/?query=...); keydown handler on input/list:
+      ArrowDown/ArrowUp/Tab move focus between results, Escape closes.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: SEARCH, type "measles" (5 suggestions), click "measles symptoms" ->
+      navigation to https://search.cdc.gov/search/?query=measles%20symptoms (aborted).
+      Keyboard: Tab x10, Enter, type "measles", ArrowDown -> "measles", ArrowDown ->
+      "measles symptoms", Enter -> same aborted navigation, same query.
+    judgement: "Tab cycling inside the open list is escapable with Escape, so not treated as a keyboard trap."
+    notes: >
+      Focus-management defects observed on a separate reload: with the list open, Tab
+      from the input and every further Tab cycle through the five suggestions and wrap
+      around; Shift+Tab also moves forward. Escape closes the whole search box, clears the
+      query and drops focus to <body>; the next Tab lands on SEARCH again.
+  - id: nav-health-topics-open
+    task: Open the "Health Topics" mega-menu in the main navigation.
+    page: /index.html
+    controls: >
+      a#healthTopicsDropdown[href="#"][role=button][data-bs-toggle=dropdown][aria-expanded]
+      with a following div.dropdown-menu (links without .dropdown-item class).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click HEALTH TOPICS -> aria-expanded=true, menu .show, display block.
+      Keyboard: Tab x7 -> HEALTH TOPICS; Space -> nothing; Enter -> menu open
+      (aria-expanded=true); Tab -> first menu link "Health Topics", menu stays open.
+    judgement: ""
+    notes: >
+      Space does not open it (anchor with role=button). Outbreaks and About CDC use the
+      same mechanism and were not audited separately.
+  - id: nav-health-topics-follow-link
+    task: Follow a link from the Health Topics menu (Measles).
+    page: /index.html
+    controls: >
+      Health Topics dropdown; a[href="/measles/about/index.html"] "Measles" inside it.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: open menu, click "Measles" -> /measles/about/index.html, title "About
+      Measles | Measles (Rubeola) | CDC". Keyboard: Tab x7, Enter (open), Tab x13 ->
+      "Measles" (menu still open), Enter -> same URL and title.
+    judgement: ""
+    notes: >
+      Arrow keys do not move through the menu links (they lack .dropdown-item); Tab does.
+  - id: nav-health-topics-close
+    task: Close the open Health Topics menu.
+    page: /index.html
+    controls: >
+      Same Bootstrap dropdown (toggle click, outside click, Escape).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click toggle again -> closed; reopen, click outside at (20,8) -> closed.
+      Keyboard: Tab x7, Enter (open), Escape -> closed, focus stays on toggle; reopen, Tab
+      x2 into the menu ("Adult Vaccinations"), Escape -> closed and focus returned to the
+      HEALTH TOPICS toggle.
+    judgement: ""
+    notes: ""
+  - id: carousel-pause
+    task: Pause the auto-rotating hero carousel.
+    page: /index.html
+    controls: >
+      button#animation-toggle[aria-pressed] (sr-only "Pause carousel", tabindex="3")
+      in the carousel indicators bar; toggles disable-animations and stops homePageCarousel.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Baseline: slides 0 and 1 seen within 4 s (rotating). Mouse: click pause button ->
+      aria-pressed=true, body.disable-animations; pointer moved off the carousel; only
+      slide 2 seen over the next 8 s. Keyboard: Tab x3 -> pause button, Enter ->
+      aria-pressed=true; Tab away (focus out of carousel); only slide 2 seen over 8 s.
+      Shift+Tab, Space -> aria-pressed=false and rotation resumes (slides 0, 2 seen).
+    judgement: ""
+    notes: >
+      The button has a positive tabindex (3), so it is the third Tab stop, before the
+      gov banner and header. The carousel also stops by itself after one full cycle
+      (code deactivates it when wrapping from the last slide and sets aria-pressed=true);
+      pressing the button after that resumes rotation. Rotation also pauses on hover and
+      on focus inside the carousel.
+  - id: carousel-select-slide
+    task: Show a specific hero slide using the slide indicators.
+    page: /index.html
+    controls: >
+      Three span[data-bs-target="#hero-carousel"][data-bs-slide-to][tabindex=0][aria-label]
+      indicators, each containing a.indicator-text (href to the slide's page; on desktop
+      its click handler preventDefault()s) and a hidden mobile "Next Slide" button;
+      Bootstrap carousel keyboard option (ArrowLeft/ArrowRight).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Enter on the indicator's inner text link, or ArrowLeft/ArrowRight with focus in the indicators"
+    evidence: >
+      Mouse: click the indicator text of slide 1 -> slide 1 shown (no navigation); click
+      the indicator box edge of slide 2 -> slide 2 shown, aria-pressed=true (rotation
+      stopped). Keyboard: Tab x13 -> indicator span "Ebola Situation Summary" (target slide
+      0, active 1); Enter -> nothing; Space -> nothing; Tab -> inner link "Ebola Situation
+      Summary", Enter -> slide 0 shown, URL unchanged; ArrowRight -> slide 1, ArrowLeft ->
+      slide 0.
+    judgement: "The focusable indicator span ignores Enter/Space (a defect), but the link inside the same indicator and the arrow keys both select slides, so the outcome is reachable."
+    notes: >
+      Each indicator costs two Tab stops (span with tabindex=0 that does nothing, plus the
+      inner link). The inner link's href points to the slide's page but activating it on
+      desktop only changes the slide.
+  - id: carousel-open-slide-page
+    task: Open the page of the current hero slide via its "Learn More" button.
+    page: /index.html
+    controls: >
+      a.btn.btn-outline-light "Learn More" in each .carousel-item; tabindex=0 only on the
+      active slide, -1 on others; slides also navigate on click anywhere (hp2024.js).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: active slide "Ebola Situation Summary", click Learn More ->
+      /ebola/situation-summary/index.html ("Ebola Outbreak: Current Situation | Ebola |
+      CDC"). Keyboard: Tab x11 -> active slide's "Learn More" (same slide), Enter -> same
+      URL and title.
+    judgement: ""
+    notes: >
+      Which slide's page is reached depends on rotation timing; focus entering the
+      carousel pauses rotation, so the focused Learn More stays the active one.
+  - id: footer-contact-us-expand
+    task: Expand the "Contact Us" section of the footer accordion.
+    page: /index.html
+    controls: >
+      a#contactUs-btn[data-bs-toggle=collapse][href="#contactUs"][role=button]
+      [aria-expanded][aria-controls=contactUs] controlling div#contactUs.cdc-footer__subnav
+      (data-bs-parent="#cdc-footer-nav"; hidden by visibility:hidden/opacity 0 when
+      collapsed).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click "Contact Us" -> class show, visibility visible, opacity 1,
+      aria-expanded=true. Keyboard: Tab x35 -> Contact Us, Enter -> expanded (visible,
+      aria-expanded=true); Tab -> first link inside ("Contact Us" heading link); Shift+Tab,
+      Enter -> collapsed again.
+    judgement: ""
+    notes: >
+      Other footer sections (About CDC, Policies, Languages, Archive) use the same
+      mechanism and were not audited separately.

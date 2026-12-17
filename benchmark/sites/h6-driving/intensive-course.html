@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intensive course | Steadyhand Driving School</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f6ef; font-family: Georgia, "Times New Roman", serif; }
+.sh-top { background: #1f5f3a; color: #fff; padding: 0 24px; display: flex; align-items: stretch; gap: 26px; border-bottom: 6px solid #f2c230; }
+.sh-brand { color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; padding: 14px 0; }
+.sh-brand span { background: #fff; color: #c8102e; border: 2px solid #c8102e; padding: 0 5px; margin-right: 8px; font-family: system-ui, sans-serif; }
+.sh-top nav { display: flex; }
+.sh-top nav a { color: #f6f8f1; text-decoration: none; padding: 16px 12px; }
+.sh-top nav a:hover { background: #2a7a4b; }
+main { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+h1 { font-weight: 400; font-size: 26px; color: #1f5f3a; }
+button, .btn { background: #f2c230; color: #1d1f23; border: 1px solid #b38d14; font-family: system-ui, sans-serif; font-weight: 600; border-radius: 0; }
+button.secondary { background: #fff; }
+.promo-card { border: 2px solid #1f5f3a; padding: 14px; margin: 14px 0; cursor: pointer; background: #fbfcf8; }
+.promo-card:hover { background: #eef4ea; }
+.sh-list { list-style: none; padding: 0; }
+.sh-list li { border-left: 4px solid #f2c230; padding: 6px 12px; margin: 8px 0; background: #fafbf6; }
+
+.ic-hits { margin-top: 6px; }
+.ic-hit { padding: 6px 10px; border: 1px solid #c9ccc4; border-top: 0; cursor: pointer; font-family: system-ui, sans-serif; }
+.ic-hit:first-child { border-top: 1px solid #c9ccc4; }
+.ic-hit:hover, .ic-hit.on { background: #eef4ea; }
+.ic-manual { color: #1f5f3a; text-decoration: underline; cursor: pointer; }
+input[readonly] { background: #f3f3ef; }
+</style>
+</head>
+<body>
+<header class="sh-top">
+  <a class="sh-brand" href="/sites/h6-driving/home"><span>L</span>Steadyhand</a>
+  <nav aria-label="Site">
+    <a href="/sites/h6-driving/lessons">Lessons</a>
+    <a href="/sites/h6-driving/courses">Courses</a>
+    <a href="/sites/h6-driving/theory-test">Theory practice</a>
+    <a href="/sites/h6-driving/callback">Call me back</a>
+  </nav>
+</header>
+<main>
+<h1>Apply for an intensive course</h1>
+<p class="lede">Daily lessons for one or two weeks, ending with your practical test.</p>
+<form id="ic-form" novalidate>
+  <div class="field"><label for="ic-name">Full name</label><input id="ic-name" type="text"></div>
+  <div class="field"><label for="ic-course">Course</label>
+    <select id="ic-course"><option value="">Choose a course</option><option>One week, 30 hours</option><option>Two weeks, 40 hours</option></select></div>
+  <div class="field"><label for="ic-pc">Postcode for pick-ups</label>
+    <input id="ic-pc" type="text" style="min-width:140px"> <button type="button" class="secondary" id="ic-find">Find address</button>
+    <div id="ic-hits" class="ic-hits"></div>
+    <p><a class="ic-manual" id="ic-manual">Enter address manually</a></p></div>
+  <div class="field"><label for="ic-a1">Address line 1</label><input id="ic-a1" type="text" readonly></div>
+  <div class="field"><label for="ic-town">Town</label><input id="ic-town" type="text" readonly></div>
+  <button type="submit">Apply for course</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p>Steadyhand Driving School is a fictional business on a synthetic test site. Instructors named here are invented.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const hits = document.getElementById('ic-hits');
+  const a1 = document.getElementById('ic-a1'), town = document.getElementById('ic-town');
+  document.getElementById('ic-find').addEventListener('click', function () {
+    const pc = Bench.val('ic-pc').toUpperCase();
+    hits.innerHTML = '';
+    if (!pc) { hits.textContent = 'Enter a postcode first.'; return; }
+    ['12 Larch Row', '14 Larch Row', '3 Mill Close'].forEach(function (line) {
+      const d = document.createElement('div');
+      d.className = 'ic-hit'; d.textContent = line + ', Eastmoor ' + pc;
+      d.addEventListener('click', function () {
+        a1.value = line; town.value = 'Eastmoor';
+        hits.querySelectorAll('.ic-hit').forEach(function (x) { x.classList.toggle('on', x === d); });
+      });
+      hits.append(d);
+    });
+  });
+  document.getElementById('ic-manual').addEventListener('click', function () {
+    a1.readOnly = false; town.readOnly = false; a1.focus();
+  });
+  Bench.wire(document.getElementById('ic-form'), function () {
+    const name = Bench.val('ic-name'), course = Bench.val('ic-course');
+    if (!name) return 'Enter your full name.';
+    if (!course) return 'Choose a course.';
+    if (!Bench.val('ic-a1') || !Bench.val('ic-town')) return 'Choose your pick-up address.';
+    return { name: name, course: course, address: Bench.val('ic-a1'), town: Bench.val('ic-town'), postcode: Bench.val('ic-pc') };
+  }, 'Course application received');
+})();
+</script>
+</body>
+</html>

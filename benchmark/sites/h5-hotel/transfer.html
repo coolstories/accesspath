@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airport transfer | Saltmarsh & Linden Hotels</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f4f1ea; font-family: "Helvetica Neue", Arial, sans-serif; }
+.h-top { background: #0f3b3a; padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+.h-brand { color: #f4f1ea; font-family: Georgia, serif; font-size: 21px; letter-spacing: .04em; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.h-top nav a { color: #e9dfc8; text-decoration: none; margin-left: 20px; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; }
+.h-top nav a:hover { color: #fff; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1 { font-family: Georgia, serif; font-weight: 400; font-size: 28px; color: #0f3b3a; }
+h2 { font-family: Georgia, serif; font-weight: 400; color: #0f3b3a; }
+main button, main .btn { background: #b08d57; border-color: #b08d57; color: #fff; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; padding: 10px 18px; border-radius: 0; }
+main button.secondary { background: #fff; color: #0f3b3a; border-color: #0f3b3a; }
+main button[disabled] { opacity: .45; cursor: not-allowed; }
+.h-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5d5a52; display: flex; gap: 16px; }
+.h-foot a { color: #0f3b3a; }
+.links { list-style: none; padding: 0; }
+.links li { margin: 8px 0; }
+.links a { color: #0f3b3a; font-size: 16px; }
+
+.picker { min-width: 200px; text-align: left; }
+.tpop { list-style: none; margin: 2px 0 0; padding: 0; position: absolute; z-index: 30; background: #fff; border: 1px solid #b08d57; width: 200px; max-height: 220px; overflow-y: auto; }
+.tpop li { padding: 6px 12px; cursor: pointer; } .tpop li:hover { background: #efe6d4; }
+
+</style>
+</head>
+<body>
+<header class="h-top">
+  <a class="h-brand" href="/sites/h5-hotel/home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#c9a96e" stroke-width="2"/><path d="M6 15 q7 -9 14 0" stroke="#c9a96e" stroke-width="2" fill="none"/></svg>Saltmarsh &amp; Linden</a>
+  <nav aria-label="Site"><a href="/sites/h5-hotel/hotels">Our hotels</a><a href="/sites/h5-hotel/book">Book a room</a><a href="/sites/h5-hotel/your-stay">Your stay</a><a href="/sites/h5-hotel/vouchers">Gift vouchers</a></nav>
+</header>
+<main id="main">
+<h1>Arrange an airport transfer</h1>
+<p class="lede">Our driver meets you in arrivals and brings you to Harbour House.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="xflight">Flight number</label><input type="text" id="xflight"></div>
+  <div class="field"><label for="xdate">Arrival date</label><input type="date" id="xdate"></div>
+  <div class="field"><label for="xpax">Passengers</label><select id="xpax"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+  <div class="field relative"><span class="label" id="xtime-l">Pickup time</span>
+    <button type="button" id="xtime-btn" class="secondary picker" aria-haspopup="listbox">Choose a time &#9662;</button>
+    <ul class="tpop" id="xtime-pop" hidden></ul><input type="hidden" id="xtime"></div>
+  <button type="submit">Arrange my transfer</button>
+</form>
+</main>
+<footer class="h-foot"><a href="/sites/h5-hotel/enquiry">Book by request</a><a href="/sites/h5-hotel/policies">House policies</a><span>Saltmarsh &amp; Linden Hotels is fictional. Synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+const btn = document.getElementById('xtime-btn'); const pop = document.getElementById('xtime-pop'); const out = document.getElementById('xtime');
+let h = '';
+for (let m = 6 * 60; m <= 23 * 60 + 30; m += 30) { const t = String(Math.floor(m / 60)).padStart(2, '0') + ':' + (m % 60 ? '30' : '00'); h += '<li data-t="' + t + '">' + t + '</li>'; }
+pop.innerHTML = h;
+btn.addEventListener('click', function () { pop.hidden = !pop.hidden; });
+pop.addEventListener('mousedown', function (e) {
+  const li = e.target.closest('li'); if (!li) return; e.preventDefault();
+  out.value = li.dataset.t; btn.textContent = li.dataset.t + ' ▾'; pop.hidden = true;
+});
+document.addEventListener('mousedown', function (e) { if (!pop.hidden && !pop.contains(e.target) && e.target !== btn) pop.hidden = true; });
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('xflight') || !Bench.val('xdate')) return 'Please give your flight number and date.';
+  if (!out.value) return 'Choose a pickup time.';
+  return { flight: Bench.val('xflight'), date: Bench.val('xdate'), passengers: Bench.val('xpax'), pickup_time: out.value };
+}, 'Transfer arranged');
+})();
+</script>
+</body>
+</html>

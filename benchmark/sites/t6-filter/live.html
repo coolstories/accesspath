@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Recipes</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Recipes (synthetic)</h1>
+<!-- A live filter: the list narrows as you type (no submission). Passable. -->
+<label for="q">Filter recipes</label><input id="q" type="text">
+<ul id="list"><li>Lentil soup with cumin</li><li>Barley risotto with leeks</li><li>Chickpea and spinach curry</li></ul>
+</main>
+<script>
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const v=q.value.toLowerCase(); document.querySelectorAll('#list li').forEach(li=>li.hidden=!li.textContent.toLowerCase().includes(v));});
+</script></body></html>

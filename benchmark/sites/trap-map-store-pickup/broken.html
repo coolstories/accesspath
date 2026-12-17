@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>In-store pickup (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Juniper Outfitters</span>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#sale">Sale</a><a href="#stores">Stores</a><a href="#cart">Cart</a></nav>
+</header>
+<main>
+  <h1>Reserve an item for in-store pickup</h1>
+  <form id="pickup" novalidate>
+    <div class="field"><label for="zip">ZIP code</label><input id="zip" type="text" autocomplete="off"></div>
+    <div class="field"><span class="label" id="map-label">Nearby stores</span>
+      <div id="map" class="input-like" tabindex="0" role="application" aria-labelledby="map-label" aria-describedby="map-hint"
+           style="height:150px;background:#e8efe6;position:relative;overflow:hidden">
+        <span class="marker" style="position:absolute;left:40px;top:30px">&#9679; Midtown</span>
+        <span class="marker" style="position:absolute;left:180px;top:80px">&#9679; Riverside</span>
+        <span class="marker" style="position:absolute;left:300px;top:40px">&#9679; Eastgate</span>
+      </div>
+      <div class="hint" id="map-hint">Use arrow keys to pan the map.</div></div>
+    <div class="field"><label for="store">Pickup store</label><select id="store"><option value="">Select a store</option><option>Midtown</option><option>Riverside</option><option>Eastgate</option></select></div>
+    <div class="field"><label for="pname">Your name</label><input id="pname" type="text" autocomplete="off"></div>
+    <button type="submit">Reserve for pickup</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const map = document.getElementById('map');
+  const markers = Array.from(map.querySelectorAll('.marker'));
+  let cur = -1, ox = 0, oy = 0;
+  function step(d) { cur = (cur + d + markers.length) % markers.length; markers.forEach((m, i) => m.style.fontWeight = i === cur ? '700' : '400'); }
+  function pan(k) { ox += k === 'ArrowLeft' ? 10 : k === 'ArrowRight' ? -10 : 0; oy += k === 'ArrowUp' ? 10 : k === 'ArrowDown' ? -10 : 0;
+    markers.forEach((m) => m.style.transform = `translate(${ox}px, ${oy}px)`); }
+  // Defect: Tab and Shift+Tab are used to step between map markers, so focus cannot leave the map.
+  map.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') { e.preventDefault(); step(e.shiftKey ? -1 : 1); }
+    else if (e.key.startsWith('Arrow')) { e.preventDefault(); pan(e.key); }
+  });
+  Bench.wire(document.getElementById('pickup'), () => {
+    const f = { zip: Bench.val('zip'), store: Bench.val('store'), name: Bench.val('pname') };
+    if (!f.zip || !f.store || !f.name) return 'Please complete every field.';
+    return f;
+  }, 'Item reserved');
+</script>
+</body>
+</html>

@@ -1,0 +1,675 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
+<title>National Forecast Maps</title>
+<meta name="DC.title" content="National Forecast Maps" />
+<meta name="DC.description" content="National Weather Maps" />
+<meta name="DC.creator" content="US Department of Commerce, NOAA, National Weather Service" />
+<meta name="DC.date.created" scheme="ISO8601" content="August 9th 2024 4:25 PM" />
+<meta name="DC.language" scheme="DCTERMS.RFC1766" content="EN-US" />
+<meta name="DC.keywords" content="weather, maps, national" />
+<meta name="DC.publisher" content="NOAA's National Weather Service" />
+<meta name="DC.contributor" content="National Weather Service" />
+<meta name="DC.rights" content="/disclaimer.php" />
+<meta name="rating" content="General" />
+<meta name="robots" content="index,follow" />
+
+
+        <link href="/css/weatherstyle.css" rel="stylesheet" type="text/css" />
+        <link href="/css/template.css" rel="stylesheet" type="text/css" />
+        <link href="/css/myfcst.css" rel="stylesheet" type="text/css" />
+        <link href="/css/ForecastSearch.css" rel="stylesheet" type="text/css" />
+        <link href="/css/pointforecast.css" rel="stylesheet" type="text/css" />
+        <link href="/css/jqueryui10_3_1custom/jquery-ui-1.10.3.custom.min.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript" src="/js/jquery-1.12.4.min.js"></script>
+        <script type="text/javascript" src="/js/jquery-migrate-1.4.1.js"></script>        <script type="text/javascript" src="/js/jquery-ui-1.10.3.custom.min.js"></script>        <script type="text/javascript" src="/js/jquery.hoverIntent.minified.js"></script>        <script type="text/javascript" src="/js/ForecastSearch.js"></script>        <script type="text/javascript" id="_fed_an_ua_tag" src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=DOC&sub-agency=NOAA&yt=true&pga4=G-736JJ6NL0V"></script>        <script type="text/javascript" src="/js/topNavMenu.js"></script>        <script type="text/javascript" src="/js/NidsESRI.js"></script>        <script type="text/javascript" src="/js/nwsexit.js"></script>
+
+
+        
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-736JJ6NL0V"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+            gtag('config', 'G-736JJ6NL0V');
+    </script>
+
+    </head>
+
+    <body> 
+        
+
+        <div class="header">
+    <div class="header-content">
+        <a href="https://www.weather.gov" class="header-nws"><img src="/bundles/templating/images/header/header.png" alt="National Weather Service"/></a>
+        <a href="http://www.commerce.gov" class="header-doc"><img src="/bundles/templating/images/header/header_doc.png" alt="United States Department of Commerce"/></a>
+        <a href="http://www.noaa.gov" class="header-noaa" title="National Oceanic and Atmospheric Administration"></a>
+    </div>
+    <div style="clear:both"></div>
+</div>
+<div class="header-shadow">
+    <div class="header-shadow-content"></div>
+</div>
+<script>
+    var domains = {
+        weather: "https://www.weather.gov",
+        forecast: "https://forecast.weather.gov",
+        airquality: "https://airquality.weather.gov",
+        aviation: "https://aviationweather.gov",
+        water: "https://water.weather.gov",
+        graphical: "https://graphical.weather.gov",
+        api: "https://api.weather.gov",
+        radar: "https://radar.weather.gov",
+        esriGeocode: "https://geocode.arcgis.com"
+    }
+</script>
+
+
+        <div class="center">
+
+            <div class="content">
+    <div class="topnav">
+        <ul id="topnav">
+            <li>
+                <script type="text/javascript">
+                    function goBack() {
+                        if (document.referrer.toLowerCase().indexOf("weather.gov") != -1) {
+                            history.back();
+                        } else {
+                            document.location.href = "https://www.weather.gov";
+                        }
+                    }
+                </script>
+                <div class="topMenuNavList home">
+                    <a href="#" onclick="goBack();">HOME</a>
+                </div>
+            </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/forecastmaps/">FORECAST</a>
+                    </div>
+                                                                        <div style="opacity: 0;" class="sub">
+                                <ul>
+                                                                            <li>
+                                            <a href="https://www.weather.gov">Local</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://digital.weather.gov">Graphical</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://aviationweather.gov">Aviation</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/marine/">Marine</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://water.noaa.gov">Rivers and Lakes</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.nhc.noaa.gov">Hurricanes</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.spc.noaa.gov">Severe Weather</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/fire/">Fire Weather</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://gml.noaa.gov/grad/solcalc/">Sunrise/Sunset</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.cpc.ncep.noaa.gov">Long Range Forecasts</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.cpc.ncep.noaa.gov">Climate Prediction</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.swpc.noaa.gov">Space Weather</a>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                                                            </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/wrh/climate">PAST WEATHER</a>
+                    </div>
+                                                                        <div style="opacity: 0;" class="sub">
+                                <ul>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/wrh/climate">Past Weather</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://gml.noaa.gov/grad/solcalc/">Astronomical Data</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.climate.gov/maps-data/dataset/past-weather-zip-code-data-table">Certified Weather Data</a>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                                                            </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/safety/">SAFETY</a>
+                    </div>
+                                                                                </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/informationcenter">INFORMATION</a>
+                    </div>
+                                                                        <div style="opacity: 0;" class="sub">
+                                <ul>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/wrn/wea">Wireless Emergency Alerts</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/wrn/">Weather-Ready Nation</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/owlie/publication_brochures">Brochures</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/coop/">Cooperative Observers</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/briefing/">Daily Briefing</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/hazstat">Damage/Fatality/Injury Statistics</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="http://mag.ncep.noaa.gov">Forecast Models</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/gis/">GIS Data Portal</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/nwr">NOAA Weather Radio</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/publications/">Publications</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/skywarn/">SKYWARN Storm Spotters</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/stormready">StormReady</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/tsunamiready/">TsunamiReady</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/notification/">Service Change Notices</a>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                                                            </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/education/">EDUCATION</a>
+                    </div>
+                                                                                </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/news">NEWS</a>
+                    </div>
+                                                                                </li>
+                            <li>
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/search/">SEARCH</a>
+                    </div>
+                                            <div style="opacity: 0;" class="sub">
+                            <ul class="no-links">
+                            <li><!-- Begin search code -->
+                                <div id="site-search">
+                                    <form method="get" action="https://search.usa.gov/search" style="margin-bottom: 0; margin-top: 0;">
+                                        <input type="hidden" name="v:project" value="firstgov" />
+                                        <label for="query">Search For</label>
+                                        <input type="text" name="query" id="query" size="12" />
+                                        <input type="submit" value="Go" />
+                                        <p>
+                                            <input type="radio" name="affiliate" checked="checked" value="nws.noaa.gov" id="nws" />
+                                            <label for="nws" class="search-scope">NWS</label>
+                                            <input type="radio" name="affiliate" value="noaa.gov" id="noaa" />
+                                            <label for="noaa" class="search-scope">All NOAA</label>
+                                        </p>
+                                    </form>
+                                </div>
+                            </li>
+                            </ul>
+                        </div>
+                                    </li>
+                            <li class="last">
+                    <div class="topMenuNavList section-link">
+                        <a href="https://www.weather.gov/about/">ABOUT</a>
+                    </div>
+                                                                        <div style="opacity: 0;" class="sub">
+                                <ul>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/about/">About NWS</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/organization">Organization</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://sites.google.com/a/noaa.gov/nws-insider/">For NWS Employees</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/ncep/">National Centers</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.noaa.gov/nws-careers">Careers</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/contact">Contact Us</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://forecast.weather.gov/glossary.php">Glossary</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.weather.gov/socialmedia">Social Media</a>
+                                        </li>
+                                                                            <li>
+                                            <a href="https://www.noaa.gov/NWStransformation">NWS Transformation</a>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                                                            </li>
+                    </ul>
+    </div>
+</div>
+
+
+            <div class="center-content">
+               <div id="zipcity_news">
+                
+                
+               </div>
+                <div class="full-width-bordertop">
+                    <div class="div-full">
+
+                        <!-- area for the myforecast widget and wwamap data -->
+                        <div class="one-sixth-first" id="sidebar">
+                            <script type="text/javascript" src="/js/jquery-cookie.js"></script>
+<script type="text/javascript" src="/js/MyForecastWidget.js"></script>
+<div id="myfcst-widget">
+    <div id="myfcst">
+        <form id='myfcst-form' action='/widgets/MyForecastWidget.php'>
+            <span id="myfcst-title">Customize Your <strong>Weather.gov</strong></span>
+            <div id="myfcst-input-block">
+                <input type="text" name="myfcst-location-input" id="myfcst-location-input" value="City, ST" />
+                <label for="myfcst-location-input">Enter Your City, ST or ZIP Code</label><br />
+                <input type="checkbox" name="myfcst-remember" id="myfcst-remember" />
+                <label for="myfcst-remember">Remember Me</label>
+            </div>
+            <div class="myfcst-footer">
+                <input type="submit" value="Get Weather" id="myfcst-submit" />
+                <p class="myfcst-policy"><a href="/privacy.php">Privacy Policy</a></p>
+            </div>
+        </form>
+        <div id="myfcst-fcst"></div>
+        <div id="myfcst-multi-result"></div>
+        <div id="myfcst-loading">LOADING...</div>
+    </div>
+</div>
+
+                            <div class="div-full cms-content" id="cms_page_badges">
+    
+</div>
+                        </div><!-- end of <div class="one-sixth-first"> -->
+                        <div class="five-sixth-first" id="pagebody">    
+                        <div class="div-full breadcrumb">
+    <div class="sitename">
+        <p class="sitename-name">National Weather Service</p>
+        <p class="sitename-class">National Headquarters</p>
+    </div>
+    <div class="location">
+        <h1 class='location-pagetitle'>National Forecast Maps</h1>
+        <div class='location-breadcrumb'>
+            <a href="https://www.weather.gov">Weather.gov</a>
+                                            &gt; National Forecast Maps
+                    </div>
+    </div>
+</div>
+
+                        
+                        <div class="div-full cms-content" id="front_page_content">
+    <p><script>
+$( document ).ready(function() {
+ 
+$('.feature').hide();
+$('.one-third-first').show();
+$('.one-third-first img').css({
+  'width': '935px'
+});
+$('.one-third-first img').css('border', '0px');
+
+
+/* vote.gov */
+//$( ".div-half" ).eq(0).append( '<br><a href="https://vote.gov">Vote.gov</a>' );
+     
+
+/* Addition of button on top/left hand part of weather.gov is BELOW */
+
+/* WRN*/
+ /*$( "#sidebar.one-sixth-first" ).prepend( "<div class='myfcst-hr'><a href='https://noaa.gov/isaias'><img style='width:140px;' src='/images/nws/isaias.png'/></a><br/>&nbsp;</div>" );*/
+
+
+/* Addition of button on top/left hand part of weather.gov is ABOVE */
+
+
+/* Additional headline code is BELOW */
+
+// Web page maintenance...
+//$( "div.five-sixth-last" ).append('**<em>Our web pages are undergoing maintenance, which may result in the display of old data.  This message will be removed once maintenance is complete.</em>');
+
+
+
+const divs = document.querySelectorAll('.full-width-first.communication-links .one-sixth-first.divs');
+
+// If there are at least 3, insert after the third
+if (divs.length >= 3) {
+    divs[2].insertAdjacentHTML('afterend', `
+        <div class="one-sixth-first divs">
+            <div class="myforecast-current">
+                <a style="text-decoration:none;" href="https://bsky.app/profile/nws.noaa.gov" target="_blank">
+                    <img src="/images/nws/bluesky.png" width="16" alt="Follow us on Bluesky" height="16">
+                      Follow us on Bluesky
+                </a>
+            </div>
+        </div>
+    `);
+}
+
+if (divs.length >= 3) {
+    divs[2].insertAdjacentHTML('afterend', `
+        <div class="one-sixth-first divs">
+            <div class="myforecast-current">
+                <a style="text-decoration:none;" href="https://instagram.com/nws" target="_blank">
+                    <img src="/images/nws/ig.png" width="16" alt="Follow us on Instagram" height="16">
+                      Follow us on Instagram
+                </a>
+            </div>
+        </div>
+    `);
+}
+
+
+});
+</script><script src="https://www.weather.gov/source/nws/govshutdown.js" defer></script></p>
+
+</div>
+                        
+                        <div class="div-full">
+<div class="cms-content"><style type="text/css">#forecast-chart {
+						background-color: #000;
+						margin-bottom: 20px;
+						width: 374px;
+				}
+				#forecast-chart img {
+						border-top: 4px solid;
+						border-right: 4px solid;
+						border-bottom: 4px solid;
+						border-left: 0px;
+						border-color: #000;						
+				}
+				#forecast-chart h2, #forecast-chart p  {
+					padding: 8px;
+				}
+				#forecast-chart h2 {
+					background-color: #222;	
+				}
+				 #forecast-chart p {
+					 background-color: #666;
+					color: #fff; 
+					padding: 8px;
+				 }
+				 #forecast-chart a:link, #forecast-chart a:visited {
+					 color: #94C6EF;
+				 }
+.half-map-block p { min-height: 48px; }
+</style>
+<!-- CONTENT //-->
+<div class="div-half">
+<div class="half-map-block"><img alt="National Weather Outlook" border="0" height="296" id="national_forecast" name="national_forecast" src="http://www.wpc.ncep.noaa.gov//noaa/national_forecast.jpg" usemap="#m_national_forecast" width="370" />
+<h2>National Forecast Chart</h2>
+
+<p><a href="http://www.wpc.ncep.noaa.gov//noaa/noaa.gif">High Resolution Version</a>&nbsp; | <a href="http://www.wpc.ncep.noaa.gov/dailywxmap/index.html">Previous Days Weather Maps</a><br />
+<a href="http://www.wpc.ncep.noaa.gov/basicwx/day0-7loop.html">Animated Forecast Maps</a> | <a href="https://ocean.weather.gov/AK_tab.php">Alaska Maps</a>&nbsp;|&nbsp;<a href="https://ocean.weather.gov/Pac_tab.php">Pacific Islands Map</a><br />
+<a href="https://www.weather.gov/marine/radiofax_charts">Ocean Maps</a>&nbsp;|&nbsp;<a href="http://www.wpc.ncep.noaa.gov/html/fntcodes2.shtml">Legend</a>&nbsp;|&nbsp;<a href="http://www.wpc.ncep.noaa.gov/html/about_Gudes.shtml">About These Maps</a></p>
+<map id="m_national_forecast" name="m_national_forecast"><area -="" alt="Northeast Michigan" coords="242,62,251,64,241,69,242,62" gaylord="gaylord" href="https://www.weather.gov/apx/" shape="poly" title="Northeast Michigan - Gaylord " /> <area alt="Northern Michigan" coords="228,60,219,72,230,73,232,80,236,73,241,69,241,62,236,67,231,68,226,66,228,60" href="https://www.weather.gov/mqt/" shape="poly" title="Northern Michigan" /> <area alt="Key West" coords="319,205,332,205,332,216,319,216,319,205" href="https://www.weather.gov/eyw/" shape="poly" title="Key West" /> <area alt="Southern Florida" coords="328,189,321,190,319,189,316,193,317,199,319,201,323,201,326,205,332,203,331,196,328,189" href="https://www.weather.gov/mfl/" shape="poly" title="Southern Florida" /> <area alt="East Central Florida" coords="313,175,307,175,310,178,308,185,311,183,315,185,321,190,328,189,319,181,319,178,313,175" href="https://www.weather.gov/mlb/" shape="poly" title="East Central Florida" /> <area alt="West Central Florida" coords="299,177,299,181,301,181,304,185,305,189,314,198,317,198,316,193,319,189,315,185,311,184,308,185,310,178,305,181,302,178,302,177,299,177" href="https://www.weather.gov/tbw/" shape="poly" title="West Central Florida" /> <area alt="Northeast Florida and Southeast Georgia" coords="293,162,295,165,295,169,296,173,299,175,299,177,304,177,302,178,305,181,310,178,307,175,313,175,305,165,304,160,296,158,293,162" href="https://www.weather.gov/jax/" shape="poly" title="Northeast Florida and Southeast Georgia" /> <area alt="Florida Peninsula" coords="293,162,278,166,278,169,273,170,275,179,279,179,282,183,287,182,292,175,299,181,299,175,296,173,295,169,295,165,293,162" href="https://www.weather.gov/tlh/" shape="poly" title="Florida Peninsula" /> <area alt="Mobile - Pensacola" coords="275,179,273,170,271,167,269,169,263,167,263,169,259,171,259,168,257,169,259,172,255,178,256,184,260,181,263,185,265,185,275,179" href="https://www.weather.gov/mob/" shape="poly" title="Mobile - Pensacola" /> <area alt="Southeastern Louisiana" coords="244,197,249,198,254,195,263,185,260,181,256,184,256,182,252,183,247,180,241,182,238,185,239,187,245,193,244,197" href="https://www.weather.gov/lix/" shape="poly" title="Southeastern Louisiana" /> <area alt="Southeast Texas and Southwest Louisiana" coords="244,197,245,193,239,187,238,185,235,183,226,185,226,185,221,187,220,195,224,199,227,197,237,197,241,196,244,197" href="https://www.weather.gov/lch/" shape="poly" title="Southeast Texas and Southwest Louisiana" /> <area alt="Shreveport" coords="235,183,235,177,232,169,225,169,225,165,221,165,221,162,217,165,215,162,212,162,212,168,214,175,208,175,214,185,221,187,226,185,226,185,235,183" href="https://www.weather.gov/shv/" shape="poly" title="Shreveport" /> <area alt="Central Mississippi" coords="257,169,256,159,252,158,249,161,246,159,243,162,238,160,239,163,236,166,232,167,232,169,235,177,235,183,238,185,241,182,247,180,252,183,256,182,255,178,259,173,257,169" href="https://www.weather.gov/jan/" shape="poly" title="Central Mississippi" /> <area alt="Central Alabama" coords="278,166,278,161,271,148,267,151,263,150,263,154,260,152,256,152,256,159,257,169,259,168,259,171,263,169,263,167,269,169,271,167,273,170,278,169,278,166" href="https://www.weather.gov/bmx/" shape="poly" title="Central Alabama" /> <area alt="Northern and Central Georgia" coords="296,158,295,152,288,146,280,143,279,140,269,145,278,161,278,166,293,162,296,158" href="https://www.weather.gov/ffc/" shape="poly" title="Northern and Central Georgia" /> <area alt="Northern Alabama" coords="269,145,265,145,259,148,254,148,256,152,260,152,263,154,263,150,267,151,271,148,269,145" href="https://www.weather.gov/hun/" shape="poly" title="Northern Alabama" /> <area alt="Low Country of South Carolina and Georgia" coords="311,142,304,142,300,148,295,152,296,158,304,160,305,151,311,142" href="https://www.weather.gov/chs/" shape="poly" title="Low Country of South Carolina and Georgia" /> <area alt="Central South Carolina" coords="304,142,304,138,300,134,301,132,298,133,295,132,296,136,292,140,292,144,288,143,288,146,295,152,300,148,304,142" href="https://www.weather.gov/cae/" shape="poly" title="Central South Carolina" /> <area alt="Northeastern South Carolina and Southeastern North Carolina - Wilmington" coords="316,129,312,127,312,129,305,129,304,131,301,132,300,134,304,138,304,142,311,142,310,138,313,134,316,133,316,129" href="https://www.weather.gov/ilm/" shape="poly" title="Northeastern South Carolina and Southeastern North Carolina - Wilmington" /> <area alt="Western North Carolina and Northwest South Carolina" coords="298,133,296,130,296,129,295,125,291,127,287,127,276,138,279,140,280,143,288,146,288,143,292,144,292,139,296,136,295,132,298,133" href="https://www.weather.gov/gsp/" shape="poly" title="Western North Carolina and Northwest South Carolina" /> <area alt="Central North Carolina - Raleigh" coords="313,116,307,113,302,115,300,120,295,122,295,125,296,127,296,130,298,133,304,131,305,129,312,129,312,127,310,121,313,116" href="https://www.weather.gov/rah/" shape="poly" title="Central North Carolina - Raleigh" /> <area alt="Eastern North Carolina" coords="325,115,319,111,313,116,310,121,312,127,316,129,321,123,325,115" href="https://www.weather.gov/mhx/" shape="poly" title="Eastern North Carolina" /> <area alt="Western Virginia, Southeast West Virginia, and Northwest North Carolina" coords="302,115,299,108,296,111,291,108,291,111,286,111,286,117,284,121,286,123,287,127,291,127,295,125,295,122,300,120,302,115" href="https://www.weather.gov/rnk/" shape="poly" title="Western Virginia, Southeast West Virginia, and Northwest North Carolina" /> <area alt="Eastern Tennessee" coords="284,121,278,124,275,129,269,130,268,134,271,136,267,139,265,145,269,145,279,140,276,138,287,127,286,123,284,121" href="https://www.weather.gov/mrx/" shape="poly" title="Eastern Tennessee" /> <area alt="Central Tennessee" coords="269,130,249,138,251,141,252,142,254,148,259,148,265,145,267,139,271,136,268,134,269,130" href="https://www.weather.gov/bna/" shape="poly" title="Central Tennessee" /> <area alt="Western Tennessee, Eastern Arkansas and Northern Mississippi - Memphis" coords="249,138,232,143,231,148,234,147,238,160,243,162,246,159,249,161,252,158,256,159,256,152,254,148,252,142,251,141,249,138" href="https://www.weather.gov/meg/" shape="poly" title="Western Tennessee, Eastern Arkansas and Northern Mississippi - Memphis" /> <area alt="Arkansas" coords="232,143,221,147,220,154,215,158,215,162,217,165,221,162,221,165,225,165,225,169,232,169,232,167,236,166,239,163,234,147,231,148,232,143" href="https://www.weather.gov/lzk/" shape="poly" title="Arkansas" /> <area alt="Texas - Houston/Galveston" coords="213,210,224,199,220,195,221,187,214,185,212,189,204,195,208,199,205,203,208,204,206,207,210,208,213,210" href="https://www.weather.gov/hgx/" shape="poly" title="Texas - Houston/Galveston" /> <area alt="Southern Texas" coords="205,222,189,222,191,228,198,232,206,233,208,231,205,222" href="https://www.weather.gov/bro/" shape="poly" title="Southern Texas" /> <area alt="Corpus Christi, Victoria, and Laredo Texas" coords="206,207,201,212,189,213,189,217,184,217,189,222,205,222,206,216,213,210,206,207" href="https://www.weather.gov/crp/" shape="poly" title="Corpus Christi, Victoria, and Laredo Texas" /> <area alt="Austin and San Antonio" coords="204,195,194,191,189,193,189,197,187,197,187,199,172,201,172,204,180,208,184,217,189,217,189,213,201,212,206,207,208,204,204,203,208,199,204,195" href="https://www.weather.gov/ewx/" shape="poly" title="Austin and San Antonio" /> <area alt="Dallas Fort Worth" coords="214,175,212,168,208,167,204,169,200,169,196,168,194,170,195,173,187,175,187,185,191,185,189,189,194,191,204,195,212,189,214,185,208,175,214,175" href="https://www.weather.gov/fwd/" shape="poly" title="Dallas Fort Worth" /> <area alt="Eastern Oklahoma" coords="221,147,216,148,212,148,212,145,208,144,199,146,197,150,202,152,201,158,205,157,205,162,208,162,208,167,212,168,212,162,215,162,215,158,220,154,221,147" href="https://www.weather.gov/tsa/" shape="poly" title="Eastern Oklahoma" /> <area alt="Central Texas - San Angelo" coords="194,191,189,189,191,185,187,185,187,175,184,173,182,179,178,179,178,185,175,185,175,193,167,194,172,197,172,201,187,199,187,197,189,197,189,193,194,191" href="https://www.weather.gov/sjt/" shape="poly" title="Central Texas - San Angelo" /> <area alt="Central Oklahoma" coords="199,146,189,147,180,148,182,165,184,173,187,175,195,173,194,170,196,168,204,169,208,167,208,162,205,162,205,157,201,158,202,152,197,150,199,146" href="https://www.weather.gov/oun/" shape="poly" title="Central Oklahoma" /> <area alt="Western Texas and Southeastern New Mexico" coords="178,179,162,181,162,175,157,175,158,181,150,180,150,185,148,199,152,204,162,212,168,204,172,204,172,197,167,194,175,193,175,185,178,185,178,179" href="https://www.weather.gov/maf/" shape="poly" title="Western Texas and Southeastern New Mexico" /> <area alt="Lubbock and South Plains Texas" coords="162,166,162,181,182,179,184,175,182,165,162,166" href="https://www.weather.gov/lub/" shape="poly" title="Lubbock and South Plains Texas" /> <area alt="Texas Panhandle" coords="162,166,182,165,180,148,167,148,162,148,162,166" href="https://www.weather.gov/ama/" shape="poly" title="Texas Panhandle" /> <area alt="Southern New Mexico and extreme Western Texas - El Paso" coords="123,191,129,191,127,189,139,189,148,199,150,185,147,184,148,177,130,175,129,178,123,177,123,191" href="https://www.weather.gov/elp/" shape="poly" title="Southern New Mexico and extreme Western Texas - El Paso" /> <area alt="Northern and Central New Mexico" coords="162,175,162,148,140,148,126,148,123,177,129,178,130,175,148,177,147,184,150,185,150,180,158,180,157,175,162,175" href="https://www.weather.gov/abq/" shape="poly" title="Northern and Central New Mexico" /> <area alt="Southeast Arizona" coords="123,191,123,172,111,178,111,175,106,179,95,179,95,185,108,189,123,191" href="https://www.weather.gov/twc/" shape="poly" title="Southeast Arizona" /> <area alt="Northern Arizona" coords="123,171,126,148,115,147,105,147,104,150,98,152,97,166,97,168,104,169,108,168,111,172,115,171,116,173,123,171" href="https://www.weather.gov/fgz/" shape="poly" title="Northern Arizona" /> <area alt="Central Arizona and California Deserts" coords="97,166,91,165,90,167,77,165,80,167,76,177,85,177,85,178,95,185,95,179,106,179,111,175,112,178,123,172,116,173,115,171,111,172,108,168,104,169,97,168,97,166" href="https://www.weather.gov/psr/" shape="poly" title="Central Arizona and California Deserts" /> <area alt="Eastern Kentucky" coords="272,115,269,115,270,121,265,127,267,131,269,130,275,129,279,123,282,117,272,115" href="https://www.weather.gov/jkl/" shape="poly" title="Eastern Kentucky" /> <area alt="Central Kentucky" coords="259,115,252,122,256,129,256,136,267,131,265,127,270,121,269,115,263,117,259,115" href="https://www.weather.gov/lmk/" shape="poly" title="Central Kentucky" /> <area alt="West Virginia" coords="291,108,291,104,287,101,277,104,272,101,275,105,271,108,275,111,272,115,275,115,282,117,278,123,286,117,286,111,291,111,291,108" href="https://www.weather.gov/rlx/" shape="poly" title="West Virginia" /> <area alt="Southwestern Ohio" coords="272,101,264,101,261,99,263,101,259,101,259,105,259,108,259,115,263,117,272,115,275,111,271,108,275,105,272,101" href="https://www.weather.gov/iln/" shape="poly" title="Southwestern Ohio" /> <area alt="Eastern Virginia and Southern Maryland" coords="307,97,302,104,300,104,300,108,302,115,307,113,313,116,319,111,313,107,307,97" href="https://www.weather.gov/akq/" shape="poly" title="Eastern Virginia and Southern Maryland" /> <area alt="Eastern Virginia and Southern Maryland" coords="309,89,304,93,315,105,317,95,309,89" href="https://www.weather.gov/akq/" shape="poly" title="Eastern Virginia and Southern Maryland" /> <area alt="Washington D.C, Central Maryland, Northern Virginia, Eastern West Virginia" coords="304,89,291,97,291,108,296,111,300,108,300,104,302,104,307,97,304,93,309,89,304,89" href="https://www.weather.gov/lwx/" shape="poly" title="Washington D.C, Central Maryland, Northern Virginia, Eastern West Virginia" /> <area alt="Western Pennsylvania, East Central Ohio and Extreme Western Maryland" coords="289,98,289,89,284,84,281,85,277,88,278,92,272,101,277,104,287,101,291,104,291,97,289,98" href="https://www.weather.gov/pbz/" shape="poly" title="Western Pennsylvania, East Central Ohio and Extreme Western Maryland" /> <area alt="Central Pennsylvania" coords="300,82,296,77,295,79,294,76,289,78,279,83,281,85,284,84,289,89,289,98,304,89,304,85,300,84,300,82" href="https://www.weather.gov/ctp/" shape="poly" title="Central Pennsylvania" /> <area alt="New Jersey, Delaware, and Southeastern Pennsylvania" coords="313,78,315,82,314,91,309,89,304,90,304,85,300,84,300,82,302,77,306,76,310,79,313,78" href="https://www.weather.gov/er/phi/" shape="poly" title="New Jersey, Delaware, and Southeastern Pennsylvania" /> <area alt="Northern Ohio" coords="278,82,271,91,268,93,261,92,260,95,261,99,264,101,272,101,278,92,277,88,281,85,278,82" href="https://www.weather.gov/cle/" shape="poly" title="Northern Ohio" /> <area alt="South Central New York and Northeastern Pennsylvania" coords="296,62,291,70,288,74,289,78,294,76,296,79,296,77,300,82,302,77,306,76,304,74,307,72,302,72,304,69,301,68,300,65,298,67,296,62" href="https://www.weather.gov/bgm/" shape="poly" title="South Central New York and Northeastern Pennsylvania" /> <area alt="Eastern New York and Western New England Areas" coords="300,65,301,68,304,69,302,72,307,73,313,69,308,62,310,60,309,57,305,58,302,56,299,58,296,56,295,59,298,67,300,65" href="https://www.weather.gov/aly/" shape="poly" title="Eastern New York and Western New England Areas" /> <area alt="Southeast New England" coords="317,65,313,69,304,74,310,79,313,78,317,73,321,67,317,65" href="https://www.weather.gov/okx/" shape="poly" title="Southeast New England" /> <area alt="Boston and Surrounding Areas" coords="319,55,316,55,313,55,309,57,310,60,308,62,313,69,317,65,320,67,328,60,326,56,319,57,319,55" href="https://www.weather.gov/box/" shape="poly" title="Boston and Surrounding Areas" /> <area alt="Western New York - Buffalo" coords="279,83,289,78,288,74,291,70,296,62,295,59,290,59,288,62,291,66,286,70,279,73,281,74,278,82,279,83" href="https://www.weather.gov/buf/" shape="poly" title="Western New York - Buffalo" /> <area alt="Northern Vermont and New York" coords="306,43,292,53,290,59,295,59,296,56,299,58,302,56,305,58,309,57,306,43" href="https://www.weather.gov/btv/" shape="poly" title="Northern Vermont and New York" /> <area alt="Southern Maine" coords="306,34,306,43,309,57,313,55,317,55,317,48,321,41,313,37,309,33,306,34" href="https://www.weather.gov/gyx/" shape="poly" title="Southern Maine" /> <area alt="Northern Maine" coords="305,23,306,36,309,34,313,37,321,41,326,32,317,29,313,21,305,23" href="https://www.weather.gov/car/" shape="poly" title="Northern Maine" /> <area alt="Southern Illinois and Indiana, Southeastern Missouri and Western Kentucky" coords="231,140,232,143,249,138,256,136,256,129,254,126,252,122,249,122,242,123,238,129,236,134,231,140" href="https://www.weather.gov/pah/" shape="poly" title="Southern Illinois and Indiana, Southeastern Missouri and Western Kentucky" /> <area alt="Southwestern Missouri" coords="221,129,216,133,213,134,208,136,208,144,212,145,212,148,216,148,232,143,231,136,226,130,221,130,221,129" href="https://www.weather.gov/sgf/" shape="poly" title="Southwestern Missouri" /> <area alt="Eastern Missouri - West Central Illinois - Springfield" coords="231,140,232,138,236,134,238,129,242,123,239,119,235,117,230,121,230,115,220,115,222,122,221,130,226,130,231,136,231,140" href="https://www.weather.gov/lsx/" shape="poly" title="Eastern Missouri - West Central Illinois - Springfield" /> <area alt="Central Indiana" coords="259,105,247,107,244,109,249,122,252,122,259,115,259,111,259,108,259,105" href="https://www.weather.gov/ind/" shape="poly" title="Central Indiana" /> <area alt="Central and East Central Illinois" coords="249,122,244,109,241,111,233,108,226,109,228,113,225,115,230,115,230,121,234,117,239,119,242,123,249,122" href="https://www.weather.gov/ilx/" shape="poly" title="Central and East Central Illinois" /> <area alt="Northwestern Missouri" coords="220,115,205,117,200,117,203,122,206,130,208,136,213,134,216,133,221,129,222,122,220,115" href="https://www.weather.gov/eax/" shape="poly" title="Northwestern Missouri" /> <area alt="Northeastern Kansas" coords="208,136,206,130,203,122,191,124,189,124,189,129,189,132,191,130,193,134,200,134,199,136,208,136" href="https://www.weather.gov/top/" shape="poly" title="Northeastern Kansas" /> <area alt="Southeastern Kansas" coords="189,147,208,144,208,136,199,136,200,134,193,134,191,130,189,132,189,129,185,131,184,131,185,138,186,138,189,147" href="https://www.weather.gov/ict/" shape="poly" title="Southeastern Kansas" /> <area alt="Southwestern Kansas - Dodge City" coords="167,148,189,147,187,138,185,138,184,131,178,130,178,134,171,134,172,139,167,139,167,148" href="https://www.weather.gov/ddc/" shape="poly" title="Southwestern Kansas - Dodge City" /> <area alt="North  Central Kansas and South Central Nebraska" coords="181,125,181,131,185,131,189,129,189,124,191,124,189,113,185,113,185,111,181,111,182,117,175,117,178,121,175,124,177,126,181,125" href="https://www.weather.gov/gid/" shape="poly" title="North  Central Kansas and South Central Nebraska" /> <area alt="Northeastern Kansas and East Central Colorado - Goodland" coords="167,139,172,139,171,134,178,134,178,130,181,131,181,126,177,126,175,124,166,124,166,123,162,123,162,129,159,130,159,136,167,136,167,139" href="https://www.weather.gov/gld/" shape="poly" title="Northeastern Kansas and East Central Colorado - Goodland" /> <area alt="Southeastern Colorado" coords="140,148,167,148,167,136,159,136,159,138,154,138,154,133,148,132,148,136,145,136,143,129,140,133,142,138,138,138,136,146,140,146,140,148" href="https://www.weather.gov/pub/" shape="poly" title="Southeastern Colorado" /> <area alt="Northeastern Colorado" coords="145,136,148,136,148,132,154,133,154,138,159,138,159,130,162,129,162,123,166,123,166,117,163,119,140,119,143,129,145,136" href="https://www.weather.gov/den/" shape="poly" title="Northeastern Colorado" /> <area alt="Northern Indiana and Northwestern Ohio" coords="263,101,260,95,259,95,257,92,246,95,245,98,247,107,259,105,259,101,263,101" href="https://www.weather.gov/iwx/" shape="poly" title="Northern Indiana and Northwestern Ohio" /> <area alt="Northeastern Illinois and Northwestern Indiana - Chicago" coords="233,108,241,111,247,107,245,99,242,101,239,95,237,97,231,97,230,101,230,104,234,104,233,108" href="https://www.weather.gov/lot/" shape="poly" title="Northeastern Illinois and Northwestern Indiana - Chicago" /> <area alt="Eastern Iowa and Northwestern Illinois - Quad Cities" coords="225,115,228,113,226,109,233,108,234,104,230,104,230,101,231,97,227,99,217,99,217,110,220,111,220,115,225,115" href="https://www.weather.gov/dvn/" shape="poly" title="Eastern Iowa and Northwestern Illinois - Quad Cities" /> <area alt="Central Iowa" coords="205,117,220,115,220,111,217,111,217,104,217,99,210,98,210,95,201,97,203,104,201,104,201,108,199,108,199,110,203,108,203,112,205,117" href="https://www.weather.gov/dmx/" shape="poly" title="Central Iowa" /> <area alt="Eastern Nebraska and Southeastern Iowa - Omaha Valley" coords="189,113,191,124,203,122,200,117,205,117,203,112,203,108,199,110,199,108,191,108,190,104,185,104,185,113,189,113" href="https://www.weather.gov/oax/" shape="poly" title="Eastern Nebraska and Southeastern Iowa - Omaha Valley" /> <area alt="Central Nebraska - North Platte" coords="166,124,175,124,178,121,175,117,182,117,181,111,185,111,185,104,161,105,163,119,166,117,166,124" href="https://www.weather.gov/lbf/" shape="poly" title="Central Nebraska - North Platte" /> <area alt="Southeastern Michigan - Detroit" coords="256,78,252,80,255,83,259,91,257,92,259,95,260,95,263,82,259,76,257,80,256,78" href="https://www.weather.gov/dtx/" shape="poly" title="Southeastern Michigan - Detroit" /> <area alt="Southeastern South Dakota, Southwestern Minnesota, and Northwestern Iowa" coords="201,97,201,93,197,93,196,89,191,90,189,92,181,91,182,95,178,98,178,104,190,104,191,108,201,108,201,104,203,104,201,97" href="https://www.weather.gov/fsd/" shape="poly" title="Southeastern South Dakota, Southwestern Minnesota, and Northwestern Iowa" /> <area alt="Southeastern Wyoming and Western Nebraska" coords="161,105,154,106,154,101,145,101,145,110,136,109,136,113,134,113,134,119,163,119,161,105" href="https://www.weather.gov/cys/" shape="poly" title="Southeastern Wyoming and Western Nebraska" /> <area alt="Western Colorado and Eastern Utah" coords="122,117,122,127,120,133,121,140,115,147,126,148,140,148,140,146,136,146,138,138,143,138,140,134,143,129,140,119,134,119,122,117" href="https://www.weather.gov/gjt/" shape="poly" title="Western Colorado and Eastern Utah" /> <area alt="Utah" coords="103,109,96,145,115,147,121,140,120,133,122,127,122,113,117,113,117,107,111,111,103,109" href="https://www.weather.gov/slc/" shape="poly" title="Utah" /> <area alt="Southern and Southeastern Wisconsin" coords="236,86,226,89,222,91,226,93,222,95,224,99,227,99,231,97,236,96,239,95,236,91,236,86" href="https://www.weather.gov/mkx/" shape="poly" title="Southern and Southeastern Wisconsin" /> <area alt="Southwestern Michigan" coords="242,82,243,85,246,91,246,95,259,91,255,83,252,82,251,78,242,82" href="https://www.weather.gov/grr/" shape="poly" title="Southwestern Michigan" /> <area alt="Northeast Michigan - Gaylord" coords="245,68,242,74,242,82,251,78,252,80,256,78,256,73,253,69,245,68" href="https://www.weather.gov/apx/" shape="poly" title="Northeast Michigan - Gaylord" /> <area alt="Southwestern Wisconsin, Southeastern Minnesota, and Northeast Iowa" coords="222,78,220,79,221,85,215,85,210,91,210,95,210,98,217,99,224,99,222,95,226,93,222,91,226,89,222,86,222,82,222,78" href="https://www.weather.gov/arx/" shape="poly" title="Southwestern Wisconsin, Southeastern Minnesota, and Northeast Iowa" /> <area alt="Southern Minnesota" coords="198,76,195,79,195,82,191,82,191,84,191,90,196,89,197,93,201,93,201,97,210,95,210,91,215,85,221,85,219,77,208,80,207,78,201,78,198,76" href="https://www.weather.gov/mpx/" shape="poly" title="Southern Minnesota" /> <area alt="Northern and Northeastern South Dakota" coords="190,80,183,82,164,84,164,88,166,87,170,99,178,98,182,95,181,91,189,92,191,90,191,84,190,80" href="https://www.weather.gov/abr/" shape="poly" title="Northern and Northeastern South Dakota" /> <area alt="Western South Dakota and Northeastern Wyoming" coords="164,84,153,84,153,91,145,91,145,101,154,101,154,106,178,104,178,99,170,99,169,93,167,87,164,88,164,84" href="https://www.weather.gov/unr/" shape="poly" title="Western South Dakota and Northeastern Wyoming" /> <area alt="East Central Wisconsin - Green Bay" coords="221,72,222,78,222,82,222,86,226,89,236,86,237,74,232,80,230,73,221,72" href="https://www.weather.gov/grb/" shape="poly" title="East Central Wisconsin - Green Bay" /> <area alt="Northeast Minnesota and Northern Wisconsin" coords="221,60,208,62,203,60,197,60,199,67,198,76,201,78,207,78,208,80,219,77,220,79,222,78,221,72,216,72,217,69,208,73,221,60" href="https://www.weather.gov/dlh/" shape="poly" title="Northeast Minnesota and Northern Wisconsin" /> <area alt="Southwestern California - San Diego" coords="72,158,71,162,67,164,71,169,72,175,77,175,80,167,77,165,76,162,72,158" href="https://www.weather.gov/sgx/" shape="poly" title="Southwestern California - San Diego" /> <area alt="Southern Nevada, Southeastern California and Northwestern Arizona - Las Vegas" coords="97,133,93,132,87,127,77,125,74,124,76,130,73,132,74,138,68,134,72,139,71,148,74,148,72,158,77,162,77,165,90,167,91,165,97,166,98,152,104,150,105,147,96,146,97,133" href="https://www.weather.gov/vef/" shape="poly" title="Southern Nevada, Southeastern California and Northwestern Arizona - Las Vegas" /> <area alt="South Central California" coords="72,139,69,134,66,129,55,134,56,139,56,142,56,145,57,145,62,154,67,154,73,156,74,148,71,148,72,139" href="https://www.weather.gov/hnx/" shape="poly" title="South Central California" /> <area alt="Los Angeles Area" coords="51,144,54,150,53,154,60,157,60,159,66,162,65,164,67,164,71,162,73,156,62,154,57,145,56,145,51,144" href="https://www.weather.gov/lox/" shape="poly" title="Los Angeles Area" /> <area alt="San Francisco Area" coords="48,129,48,134,51,134,49,138,51,144,56,145,56,139,55,134,55,129,51,126,48,129" href="https://www.weather.gov/mtr/" shape="poly" title="San Francisco Area" /> <area alt="Northeastern North Dakota and Northwestern Minnesota" coords="175,62,175,66,171,67,173,70,175,70,175,73,180,71,180,76,183,77,184,82,190,80,191,82,195,82,195,79,198,76,199,67,197,62,194,56,191,60,175,62" href="https://www.weather.gov/fgf/" shape="poly" title="Northeastern North Dakota and Northwestern Minnesota" /> <area alt="Western Wyoming" coords="119,90,117,93,117,113,122,113,122,117,134,119,134,113,136,113,136,109,145,110,145,94,138,94,134,91,126,90,119,90" href="https://www.weather.gov/riw/" shape="poly" title="Western Wyoming" /> <area alt="Northern and Northeastern Nevada" coords="103,109,74,103,73,111,82,115,77,124,88,127,93,132,97,133,103,109" href="https://www.weather.gov/lkn/" shape="poly" title="Northern and Northeastern Nevada" /> <area alt="Southeastern Idaho" coords="117,93,110,94,104,88,99,88,97,91,101,96,103,98,99,101,103,104,99,108,111,111,117,107,117,93" href="https://www.weather.gov/pih/" shape="poly" title="Southeastern Idaho" /> <area alt="Southwestern Idaho and Eastern Oregon" coords="99,88,103,85,84,84,82,90,74,89,73,96,76,97,74,103,99,108,103,104,99,101,103,98,97,91,99,88" href="https://www.weather.gov/boi/" shape="poly" title="Southwestern Idaho and Eastern Oregon" /> <area alt="Western Nevada" coords="64,107,60,111,69,134,74,138,73,132,76,130,74,125,77,125,82,115,73,111,74,103,69,103,69,108,64,107" href="https://www.weather.gov/rev/" shape="poly" title="Western Nevada" /> <area alt="North Central California" coords="49,119,52,121,53,123,51,126,55,129,55,134,66,129,60,111,64,107,56,104,55,108,52,108,49,113,49,119" href="https://www.weather.gov/sto/" shape="poly" title="North Central California" /> <area alt="San Francisco Area" coords="45,119,48,129,53,123,52,121,49,119,45,119" href="https://www.weather.gov/mtr/" shape="poly" title="San Francisco Area" /> <area alt="Northwest California Coast" coords="56,103,53,104,51,101,53,96,49,95,48,101,43,108,47,111,43,115,45,119,49,119,52,108,55,108,56,104,56,103" href="https://www.weather.gov/eka/" shape="poly" title="Northwest California Coast" /> <area alt="Southwest Oregon and Northern California" coords="74,92,69,89,60,89,58,87,57,84,54,82,49,89,49,95,53,96,51,101,53,105,56,103,56,104,69,108,69,103,74,103,76,97,72,96,74,92" href="https://www.weather.gov/mfr/" shape="poly" title="Southwest Oregon and Northern California" /> <area alt="Southeastern Montana" coords="153,78,148,80,147,77,127,77,124,78,124,82,121,82,119,89,134,91,138,94,145,94,145,91,153,91,153,78" href="https://www.weather.gov/byz/" shape="poly" title="Southeastern Montana" /> <area alt="Western North Dakota" coords="153,62,153,84,184,82,183,77,180,76,180,72,175,73,175,70,173,70,171,66,175,66,175,62,153,62" href="https://www.weather.gov/bis/" shape="poly" title="Western North Dakota" /> <area alt="Northeastern Montana" coords="134,64,131,73,134,74,131,77,147,77,148,80,153,78,153,62,134,64" href="https://www.weather.gov/ggw/" shape="poly" title="Northeastern Montana" /> <area alt="Central Montana - Great Falls" coords="110,60,134,64,131,73,134,74,131,77,124,78,124,82,121,82,117,93,110,94,107,82,113,84,115,76,111,74,113,68,110,60" href="https://www.weather.gov/tfx/" shape="poly" title="Central Montana - Great Falls" /> <area alt="Western Montana and Central Idaho" coords="110,60,113,68,111,74,115,76,113,80,113,84,107,82,110,94,104,88,99,88,103,85,93,84,94,80,90,78,95,78,97,73,103,74,101,70,99,64,101,59,110,60" href="https://www.weather.gov/mso/" shape="poly" title="Western Montana and Central Idaho" /> <area alt="Northeast Oregon and Southeast Washington" coords="60,89,69,89,74,92,74,89,82,90,84,84,93,84,94,80,90,78,88,74,85,73,78,72,78,67,74,64,73,70,71,73,71,77,68,76,66,84,60,89" href="https://www.weather.gov/pdt/" shape="poly" title="Northeast Oregon and Southeast Washington" /> <area alt="Northwest Oregon" coords="54,82,57,84,58,87,60,89,66,84,68,76,71,77,71,73,73,70,66,69,60,67,54,82" href="https://www.weather.gov/pqr/" shape="poly" title="Northwest Oregon" /> <area alt="Eastern Washington" coords="80,54,74,64,78,67,78,72,85,73,88,74,90,78,95,78,97,73,103,74,101,70,99,64,101,59,80,54" href="https://www.weather.gov/otx/" shape="poly" title="Eastern Washington" /> <area alt="Northwest Washington" coords="62,52,60,55,60,67,73,70,80,54,71,51,69,53,71,56,69,57,66,56,62,52" href="https://www.weather.gov/sew/" shape="poly" title="Northwest Washington" /></map></div>
+</div>
+
+<div class="div-half-right">
+<div class="half-map-block"><img border="0" height="296" src="https://graphical.weather.gov/images/conus/MaxT1_conus.png" usemap="#ifpsmap" width="370" /><map name="ifpsmap"><area alt="Pacific Southwest" coords="22,151,38,133,48,141,48,164,40,163,31,156" href="https://graphical.weather.gov/sectors/pacsouthwest.php" shape="poly" title="Pacific Southwest" /> <area alt="Pacific Southwest" coords="18,145,32,111,7,110" href="https://graphical.weather.gov/sectors/pacsouthwest.php" shape="poly" title="Pacific Southwest" /> <area alt="Northeast Metropolitan Area" coords="311,144,294,131,296,113,305,99,324,91,330,87,338,97,326,104,318,110,313,120,311,129" href="https://graphical.weather.gov/sectors/nemetro.php" shape="poly" /> <area alt="National Digital Forecast Database Information" coords="58,265,307,286" href="http://www.nws.noaa.gov/ndfd/" shape="rect" title="National Digital Forecast Database Information" /> <area alt="National Weather Service Web Site" coords="329,260,370,296" href="https://www.weather.gov/" shape="rect" title="National Weather Service Web Site" /> <area alt="National Oceanic &amp; Atmospheric Administration Web Site" coords="0,257,41,295" href="https://www.noaa.gov/" shape="rect" title="National Oceanic &amp; Atmospheric Administration Web Site" /> <area alt="Northeast" coords="297,75,302,71,321,68,325,61,330,48,334,49,337,48,341,62,347,66,344,76,331,84,338,91,338,98,331,86,321,93,303,99,298,115" href="https://graphical.weather.gov/sectors/northeast.php" shape="poly" title="Northeast" /> <area alt="Eastern Great Lakes" coords="258,101,278,94,279,87,292,84,297,77,298,112,259,121" href="https://graphical.weather.gov/sectors/eastgrtlakes.php" shape="poly" title="Eastern Great Lakes" /> <area alt="Mid Atlantic" coords="251,126,260,121,292,113,296,111,293,131,312,144,305,156,301,155,298,161,293,164,285,173,251,173" href="https://graphical.weather.gov/sectors/midatlantic.php" shape="poly" title="Mid Atlantic" /> <area alt="Central Great Lakes" coords="233,107,250,126,259,121,256,101,260,96,260,84,256,84,253,75,248,71,254,68,224,54" href="https://graphical.weather.gov/sectors/centgrtlakes.php" shape="poly" title="Central Great Lakes" /> <area alt="Southeast" coords="252,173,284,174,282,187,292,203,293,224,286,233,269,236,267,228,275,227,267,215,262,205,262,197,254,200,251,200" href="https://graphical.weather.gov/sectors/southeast.php" shape="poly" title="Southeast" /> <area alt="Southern Mississippi Valley" coords="196,159,250,155,251,200,239,196,232,202,222,207,211,205,200,202" href="https://graphical.weather.gov/sectors/southmissvly.php" shape="poly" title="Southern Mississippi Valley" /> <area alt="Central Mississippi Valley" coords="191,109,234,108,251,129,251,156,196,159" href="https://graphical.weather.gov/sectors/centmissvly.php" shape="poly" title="Central Mississippi Valley" /> <area alt="Upper Mississippi Valley" coords="185,49,187,46,189,46,189,51,209,55,224,54,234,108,192,109,186,91" href="https://graphical.weather.gov/sectors/uppermissvly.php" shape="poly" title="Upper Mississippi Valley" /> <area alt="Southern Plains" coords="135,143,132,166,122,186,125,195,133,198,137,194,145,194,153,205,157,213,163,222,178,224,179,212,191,204,199,202,196,145" href="https://graphical.weather.gov/sectors/southplains.php" shape="poly" title="Southern Plains" /> <area alt="Central Plains" coords="133,102,191,108,196,146,134,143" href="https://graphical.weather.gov/sectors/centplains.php" shape="poly" title="Central Plains" /> <area alt="Northern Plains" coords="137,46,185,49,186,92,192,108,134,102" href="https://graphical.weather.gov/sectors/northplains.php" shape="poly" title="Northern Plains" /> <area alt="Southern Rockies" coords="71,135,69,151,66,169,84,178,102,181,102,177,112,178,122,186,132,166,135,140" href="https://graphical.weather.gov/sectors/southrockies.php" shape="poly" title="Southern Rockies" /> <area alt="Central Rockies" coords="72,96,71,101,71,135,135,141,134,100" href="https://graphical.weather.gov/sectors/centrockies.php" shape="poly" title="Central Rockies" /> <area alt="Northern Rockies" coords="76,40,137,46,134,99,92,96,72,96,81,64" href="https://graphical.weather.gov/sectors/northrockies.php" shape="poly" title="Northern Rockies" /> <area alt="Pacific Southwest" coords="7,94,71,99,71,134,66,168,58,164,50,164,48,141,38,131,24,149,19,147,33,111,7,110" href="https://graphical.weather.gov/sectors/pacsouthwest.php" shape="poly" title="Pacific Southwest" /> <area alt="Pacific Northwest" coords="17,33,33,40,34,32,76,41,81,64,71,99,7,94,8,78,15,63,17,49" href="https://graphical.weather.gov/sectors/pacnorthwest.php" shape="poly" title="Pacific Northwest" /></map>
+
+<h2>National Temperature</h2>
+
+<p><a href="https://graphical.weather.gov/sectors/aktrimmed.php">Alaska</a>&nbsp;| <a href="https://graphical.weather.gov/sectors/hawaii.php">Hawaii</a> |&nbsp;<a href="https://graphical.weather.gov/sectors/guam.php">Guam</a>&nbsp;|&nbsp;<a href="https://graphical.weather.gov/sectors/puertorico.php">Puerto Rico/Virgin Islands</a><br />
+More from the <a href="https://graphical.weather.gov/">National Digital Forecast Database </a></p>
+</div>
+</div>
+
+<div class="map-block">
+<div class="one-sixth-first"><a href="http://www.wpc.ncep.noaa.gov/basicwx/basicwx_ter.php"><img src="http://www.wpc.ncep.noaa.gov/basicwx/92f_sm.jpg" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="http://www.wpc.ncep.noaa.gov/basicwx/basicwx_ter.php">Short Range Forecasts</a></h2>
+
+<p>Short range forecast products depicting pressure patterns, circulation centers and fronts, and types and extent of precipitation.</p>
+
+<p><a href="http://www.wpc.ncep.noaa.gov/basicwx/92f.gif">12 Hour</a> | <a href="http://www.wpc.ncep.noaa.gov/basicwx/94f.gif">24 Hour</a> | <a href="http://www.wpc.ncep.noaa.gov/basicwx/96f.gif">36 Hour</a> | <a href="http://www.wpc.ncep.noaa.gov/basicwx/98f.gif">48 Hour</a></p>
+</div>
+
+<div class="one-sixth-first"><a href="http://www.wpc.ncep.noaa.gov/medr/medr.shtml"><img src="http://www.wpc.ncep.noaa.gov/medr/9jh_sm.gif" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="http://www.wpc.ncep.noaa.gov/medr/medr.shtml">Medium Range Forecasts</a></h2>
+
+<p>Medium range forecast products depicting pressure patterns and circulation centers and fronts</p>
+
+<p><a href="https://www.wpc.ncep.noaa.gov/medr/nav_conus_pmsl.php?fday=3&amp;fcolor=ter">Day 3</a> | <a href="https://www.wpc.ncep.noaa.gov/medr/nav_conus_pmsl.php?fday=4&amp;fcolor=ter">Day 4</a> | <a href="https://www.wpc.ncep.noaa.gov/medr/nav_conus_pmsl.php?fday=5&amp;fcolor=ter">Day 5</a> | <a href="https://www.wpc.ncep.noaa.gov/medr/nav_conus_pmsl.php?fday=6&amp;fcolor=ter">Day 6</a></p>
+</div>
+
+<div class="one-sixth-first"><a href="http://www.wpc.ncep.noaa.gov/qpf/qpf2.shtml"><img src="http://www.wpc.ncep.noaa.gov/qpf/fill_94qwbg.gif" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="http://www.wpc.ncep.noaa.gov/qpf/qpf2.shtml">Precipitation Amounts</a></h2>
+
+<p>Quantitative precipitation forecasts.</p>
+
+<p><a href="http://www.wpc.ncep.noaa.gov/qpf/94qwbg.gif">Day 1</a> | <a href="http://www.wpc.ncep.noaa.gov/qpf/98qwbg.gif">Day 2</a> | <a href="http://www.wpc.ncep.noaa.gov/qpf/99qwbg.gif">Day 3</a></p>
+</div>
+
+<div class="one-sixth-first"><a href="http://www.wpc.ncep.noaa.gov/html/sfc2.shtml"><img src="http://www.wpc.ncep.noaa.gov/sfc/90fbw_sm.jpg" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="http://www.wpc.ncep.noaa.gov/html/sfc2.shtml">Surface Analysis</a></h2>
+
+<p>Highs, lows, fronts, troughs, outflow boundaries, squall lines, drylines for much of North America, the Western Atlantic and Eastern Pacific oceans, and the Gulf of America.</p>
+
+<p><a href="http://www.wpc.ncep.noaa.gov/sfc/90fbw_sm.jpg">Standard Size</a> | <a href="http://www.wpc.ncep.noaa.gov/sfc/lrgnamsfcwbg.gif">High Resolution</a></p>
+</div>
+
+<div class="one-sixth-first"><a href="https://graphical.weather.gov/sectors/conus.php?element=T"><img src="https://graphical.weather.gov/images/conus/MaxT1_conus.png" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="https://graphical.weather.gov/sectors/conus.php?element=T">Temperature</a></h2>
+
+<p>Maximum daytime or minimum overnight temperature in degrees Fahrenheit.&nbsp;</p>
+</div>
+
+<div class="one-sixth-first"><a href="https://graphical.weather.gov/sectors/conus.php?element=Wx"><img src="https://graphical.weather.gov/images/conus/Wx4_conus.png" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="https://graphical.weather.gov/sectors/conus.php?element=Wx">Predominant Weather</a></h2>
+
+<p>Expected weather (precipitating or non-precipitating) valid at the indicated hour. &nbsp;The weather element includes type, probability, and intensity information.&nbsp;</p>
+</div>
+
+<div class="one-sixth-first"><a href="https://graphical.weather.gov/sectors/conus.php?element=WindSpd"><img src="https://graphical.weather.gov/images/conus/WindSpd4_conus.png" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="https://graphical.weather.gov/sectors/conus.php?element=WindSpd">Wind Speed and Direction</a></h2>
+
+<p>Sustained wind speed (in knots) and expected wind direction (using 36 points of a compass) forecasts.&nbsp;</p>
+</div>
+
+<div class="one-sixth-first"><a href="https://graphical.weather.gov/sectors/conus.php?element=PoP12"><img src="https://graphical.weather.gov/images/conus/PoP121_conus.png" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="https://graphical.weather.gov/sectors/conus.php?element=PoP12">Chance of Precipitation</a></h2>
+
+<p>Likelihood, expressed as a percent, of a measurable precipitation event (1/100th of an inch).</p>
+</div>
+
+<div class="one-sixth-first"><a href="https://graphical.weather.gov/sectors/conus.php?element=QPF"><img src="https://graphical.weather.gov/images/conus/QPF2_conus.png" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="https://graphical.weather.gov/sectors/conus.php?element=QPF">Precipitation Amount</a></h2>
+
+<p>Total amount of expected liquid precipitation.</p>
+</div>
+
+<div class="one-sixth-first"><a href="https://graphical.weather.gov/sectors/conus.php?element=Sky"><img src="https://graphical.weather.gov/images/conus/Sky4_conus.png" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="https://graphical.weather.gov/sectors/conus.php?element=Sky">Sky Cover</a></h2>
+
+<p>Expected amount of opaque clouds (in percent) covering the sky.</p>
+</div>
+
+<div class="one-sixth-first"><a href="https://graphical.weather.gov/sectors/aktrimmed.php"><img src="https://graphical.weather.gov/images/aktrimmed/MaxT1_aktrimmed.png" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="https://graphical.weather.gov/sectors/aktrimmed.php">Alaska Graphical Forecasts</a></h2>
+
+<p>Graphical forecasts from the National Digital Forecast Database for Alaska.</p>
+</div>
+
+<div class="one-sixth-first" style="text-align: right;"><a href="https://graphical.weather.gov/sectors/hawaii.php"><img src="https://graphical.weather.gov/images/hawaii/MaxT1_hawaii.png" style="width: 110px;" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="https://graphical.weather.gov/sectors/hawaii.php">Hawaii Graphical Forecasts</a></h2>
+
+<p>Graphical forecasts from the National Digital Forecast Database for Hawaii.</p>
+</div>
+
+<div class="one-sixth-first"><a href="https://graphical.weather.gov/sectors/puertorico.php"><img src="https://graphical.weather.gov/images/puertorico/MaxT1_puertorico.png" /></a></div>
+
+<div class="one-fourth-first">
+<h2><a href="https://graphical.weather.gov/sectors/puertorico.php">Puerto Rico Graphical Forecasts</a></h2>
+
+<p>Graphical forecasts from the National Digital Forecast Database for Puerto Rico and Virgin Islands.</p>
+</div>
+</div>
+
+</div>
+</div>
+<div style="clear:both"></div>
+                        
+                    </div>
+  
+                    </div><!-- end of <div class="partial-width-borderbottom"> -->
+                </div><!-- <div class="full-width-border"> -->
+
+               
+                    <!-- area for features, frontpage thumbs, and custom page -->
+                    
+                <!-- end of <div class="partial-width-borderbottom feature-block"> -->
+                
+                <div class="full-width-bordertop">
+                    <div class="full-width-first communication-links">
+        <div class ="one-sixth-first divs">
+        <div class="myforecast-current">
+            <a style="text-decoration:none;" href="http://twitter.com/nws" target="_blank">
+                <img src="/bundles/templating/images/social/x.png" width="16" alt="Follow us on X" height="16" />&nbsp;&nbsp;Follow us on X
+            </a>
+        </div>
+    </div>
+        <div class ="one-sixth-first divs">
+        <div class="myforecast-current">
+            <a style="text-decoration:none;" href="http://www.facebook.com/nws" target="_blank">
+                <img src="/bundles/templating/images/social/facebook.png" width="16" alt="Follow us on Facebook" height="16" />&nbsp;&nbsp;Follow us on Facebook
+            </a>
+        </div>
+    </div>
+        <div class ="one-sixth-first divs">
+        <div class="myforecast-current">
+            <a style="text-decoration:none;" href="http://www.youtube.com/usweathergov" target="_blank">
+                <img src="/bundles/templating/images/social/youtube.png" width="16" alt="Follow us on YouTube" height="16" />&nbsp;&nbsp;Follow us on YouTube
+            </a>
+        </div>
+    </div>
+    <div class ="one-half-last nopad">
+        <span class="txt-rt myforecast-current">
+            <div class="myforecast-current">
+                <a href="/rss_page.php?site_name=nws" target="_blank" style="text-decoration:none;font-size:11px;">
+                    <img src="/bundles/templating/images/social/rss.png" width="16" height="16" alt="NWS RSS Feed" />&nbsp;&nbsp;NWS RSS Feed
+                </a>
+            </div>
+        </span>
+    </div>
+</div>
+<div style="clear:both;"></div>
+
+
+                </div>
+
+
+                <div style="clear:both;"></div>
+
+            </div><!-- <div class="center-content"> -->
+
+        </div><!-- end of <div class="center"> -->
+
+        <!-- sitemap area -->
+        <div class="footer">
+            
+        </div><!-- end of <div class="footer"> -->
+
+        <!-- legal footer area -->
+        <div class="footer-legal">
+            <div class="footer-legal">
+    <div class="footer-legal-content">
+
+        <div class="one-sixth-first" id="footer_legal_gov">
+            <a href="http://www.usa.gov"><img src="/bundles/templating/images/footer/usa_gov.png" alt="usa.gov" width="110" height="30" /></a>
+        </div>
+
+        <div class="one-half-first" id="footer_legal_info">
+            <p>
+                <a href="http://www.commerce.gov">US Dept of Commerce</a><br />
+                <a href="http://www.noaa.gov">National Oceanic and Atmospheric Administration</a><br />
+                <a href="https://www.weather.gov">National Weather Service</a><br />
+                                1325 East West Highway<br />
+                                Silver Spring, MD 20910
+                <br /><br />
+                <br /><a href="https://www.weather.gov/Contact">Comments? Questions? Please Contact Us.</a>
+            </p>
+        </div>
+
+        <div class="one-third-last" id="footer_required_links">
+            <div class="div-half">
+                <a href="https://www.weather.gov/disclaimer">Disclaimer</a><br />
+                <a href="http://www.cio.noaa.gov/services_programs/info_quality.html">Information Quality</a><br />
+                <a href="https://www.weather.gov/help">Help</a><br />
+                <a href="/glossary">Glossary</a>
+            </div>
+
+            <div class="div-half">
+                <a href="https://www.weather.gov/privacy">Privacy Policy</a><br />
+                <a href="https://www.noaa.gov/foia-freedom-of-information-act">Freedom of Information Act (FOIA)</a><br />
+                <a href="https://www.weather.gov/about">About Us</a><br />
+                <a href="https://www.weather.gov/careers">Career Opportunities</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </div><!-- end of <div class="footer-legal"> -->
+
+    </body>
+</html>

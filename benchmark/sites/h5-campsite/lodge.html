@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a lodge | Bracken Hollow Holiday Park</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f5efe2; font-family: "Trebuchet MS", system-ui, sans-serif; }
+.c-top { background: #2f4a2a; padding: 10px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
+.c-brand { color: #fff; font-weight: 700; font-size: 19px; display: flex; gap: 8px; align-items: center; }
+.c-brand em { font-weight: 400; color: #d9a441; font-style: normal; }
+.c-top nav a { color: #f5efe2; text-decoration: none; margin-right: 6px; padding: 6px 10px; border-radius: 14px; }
+.c-top nav a:hover { background: #46663f; }
+main { border: 2px solid #d8ccb0; border-radius: 10px; }
+h1 { color: #2f4a2a; }
+main button { background: #c46d2b; border-color: #c46d2b; border-radius: 6px; }
+main button.secondary { background: #fff; color: #2f4a2a; border-color: #2f4a2a; }
+.c-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5b5440; }
+.c-foot a, .c-flink { color: #2f4a2a; margin-right: 14px; text-decoration: underline; cursor: pointer; }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cards3 a { display: block; padding: 14px; border: 1px solid #c9bb98; border-radius: 8px; color: #2f4a2a; text-decoration: none; background: #fffaf0; }
+.cards3 a:hover { border-color: #2f4a2a; }
+
+.lodges label { display: block; margin: 4px 0; }
+.nights { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: 460px; user-select: none; touch-action: none; }
+.n { border: 1px solid #c9bb98; background: #fffaf0; text-align: center; padding: 6px 0; cursor: pointer; font-weight: 700; }
+.n small { display: block; font-weight: 400; font-size: 11px; color: #6d6450; }
+.n.on { background: #2f4a2a; color: #fff; } .n.on small { color: #d9e6cf; }
+
+</style>
+</head>
+<body>
+<header class="c-top">
+  <div class="c-brand"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M2 24 L17 3 L32 24 Z" fill="#d9a441"/><path d="M14 24 L17 15 L20 24 Z" fill="#2f4a2a"/></svg>Bracken Hollow <em>Holiday Park</em></div>
+  <nav aria-label="Primary"><a href="/sites/h5-campsite/home">Home</a><a href="/sites/h5-campsite/stay">Stay with us</a><a href="/sites/h5-campsite/availability">Check availability</a><a href="/sites/h5-campsite/activities">Activities</a><a href="/sites/h5-campsite/my-booking">My booking</a></nav>
+</header>
+<main id="main">
+<h1>Book a lodge</h1>
+<p class="lede">Timber lodges with a wood burner and a deck over the stream.</p>
+<form id="f" novalidate>
+  <fieldset class="lodges"><legend>Lodge</legend>
+    <label><input type="radio" name="glodge" value="Heron Lodge"> <strong>Heron Lodge</strong> sleeps 2</label>
+    <label><input type="radio" name="glodge" value="Alder Lodge"> <strong>Alder Lodge</strong> sleeps 4</label>
+    <label><input type="radio" name="glodge" value="Kingfisher Lodge"> <strong>Kingfisher Lodge</strong> sleeps 6</label></fieldset>
+  <div class="field"><span class="label">Your nights in March 2027</span><p class="hint">Press on your first night and drag to your last.</p>
+    <div class="nights" id="gnights"><div class="n" data-d="2027-03-01"><small>Mon</small>1</div><div class="n" data-d="2027-03-02"><small>Tue</small>2</div><div class="n" data-d="2027-03-03"><small>Wed</small>3</div><div class="n" data-d="2027-03-04"><small>Thu</small>4</div><div class="n" data-d="2027-03-05"><small>Fri</small>5</div><div class="n" data-d="2027-03-06"><small>Sat</small>6</div><div class="n" data-d="2027-03-07"><small>Sun</small>7</div><div class="n" data-d="2027-03-08"><small>Mon</small>8</div><div class="n" data-d="2027-03-09"><small>Tue</small>9</div><div class="n" data-d="2027-03-10"><small>Wed</small>10</div><div class="n" data-d="2027-03-11"><small>Thu</small>11</div><div class="n" data-d="2027-03-12"><small>Fri</small>12</div><div class="n" data-d="2027-03-13"><small>Sat</small>13</div><div class="n" data-d="2027-03-14"><small>Sun</small>14</div></div><p id="grange">No nights chosen.</p></div>
+  <div class="field"><label for="gname">Lead name</label><input type="text" id="gname"></div>
+  <div class="field"><label for="gemail">Email</label><input type="email" id="gemail"></div>
+  <button type="submit">Confirm lodge stay</button>
+  <p><a href="/sites/h5-campsite/enquire">Not sure yet? Send us an enquiry</a></p>
+</form>
+</main>
+<footer class="c-foot"><a href="/sites/h5-campsite/enquire">Make an enquiry</a><a href="/sites/h5-campsite/park-rules">Park rules</a><span class="c-flink" data-go="/sites/h5-campsite/dog-areas">Dog-friendly areas</span>
+<p>Bracken Hollow is a fictional holiday park on a synthetic test site.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+document.querySelectorAll('.c-flink').forEach(function (s) { s.addEventListener('click', function () { location.href = s.dataset.go; }); });
+
+const strip = document.getElementById('gnights'); const cells = Array.from(strip.querySelectorAll('.n'));
+let a = -1, b = -1, down = false;
+function paint() {
+  const lo = Math.min(a, b), hi = Math.max(a, b);
+  cells.forEach(function (c, i) { c.classList.toggle('on', a >= 0 && i >= lo && i <= hi); });
+  document.getElementById('grange').textContent = a < 0 ? 'No nights chosen.' : (hi - lo + 1) + (hi === lo ? ' night' : ' nights') + ' from ' + cells[lo].dataset.d;
+}
+strip.addEventListener('pointerdown', function (e) { const c = e.target.closest('.n'); if (!c) return; e.preventDefault(); down = true; a = b = cells.indexOf(c); paint(); });
+strip.addEventListener('pointermove', function (e) { if (!down) return; const el = document.elementFromPoint(e.clientX, e.clientY); const c = el && el.closest('.n'); if (c) { b = cells.indexOf(c); paint(); } });
+document.addEventListener('pointerup', function () { down = false; });
+Bench.wire(document.getElementById('f'), function () {
+  const l = document.querySelector('input[name=glodge]:checked');
+  if (!l) return 'Choose a lodge.';
+  if (a < 0) return 'Choose your nights.';
+  if (!Bench.val('gname') || !Bench.val('gemail')) return 'Please give a lead name and email.';
+  const lo = Math.min(a, b), hi = Math.max(a, b);
+  return { lodge: l.value, first_night: cells[lo].dataset.d, nights: String(hi - lo + 1), name: Bench.val('gname'), email: Bench.val('gemail') };
+}, 'Lodge stay confirmed');
+})();
+</script>
+</body>
+</html>

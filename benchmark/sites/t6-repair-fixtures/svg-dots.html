@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rate the session</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>circle{fill:#ccd;stroke:#334;cursor:pointer}circle.on{fill:#d93}</style></head>
+<body><main id="main"><h1>How useful was the session?</h1>
+<svg id="dots" width="300" height="60" viewBox="0 0 300 60">
+ <circle cx="30" cy="30" r="14"/><circle cx="90" cy="30" r="14"/><circle cx="150" cy="30" r="14"/><circle cx="210" cy="30" r="14"/><circle cx="270" cy="30" r="14"/>
+</svg>
+<p>1 = not useful, 5 = very useful</p>
+<p><button type="button" id="send">Send rating</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+let score=0; const dots=[...document.querySelectorAll('#dots circle')];
+dots.forEach((c,i)=>c.addEventListener('click',()=>{ score=i+1; dots.forEach((d,j)=>d.classList.toggle('on',j<=i)); }));
+document.getElementById('send').addEventListener('click',()=>{ if(score) apSubmit('svg-dots',{score:String(score)}); });
+</script></body></html>

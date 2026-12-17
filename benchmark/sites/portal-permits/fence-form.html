@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fence permit (standard form) · Brackenford Township · Permits Desk</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eceee6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #234d2c; }
+.site-header .brand { letter-spacing: .03em; }
+main { border-top: 5px solid #a67c00; }
+h1 { font-variant: small-caps; letter-spacing: .03em; }
+button, .btn { background: #234d2c; border-color: #234d2c; }
+.site-footer a { color: #234d2c; }
+.aside { margin-top: 18px; font-size: 14px; color: #4a4f47; }
+
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Brackenford Township · Permits Desk</span><nav><a href="/sites/portal-permits/home">Home</a></nav></header>
+<main>
+<h1>Fence permit &ndash; standard form</h1>
+<p class="lede">Answer each question; a plan reviewer will contact you within five working days.</p>
+<form id="ff" novalidate>
+  <div class="field"><label for="ff-addr">Property address</label><input type="text" id="ff-addr"></div>
+  <div class="field"><label for="ff-side">Which boundary will the fence follow?</label>
+    <select id="ff-side"><option value="">Select a boundary&hellip;</option><option>North boundary</option><option>East boundary</option><option>South boundary</option><option>West boundary</option></select></div>
+  <div class="field"><label for="ff-height">Height</label>
+    <select id="ff-height"><option value="">Choose&hellip;</option><option>4 feet</option><option>5 feet</option><option>6 feet</option></select></div>
+  <div class="field"><label for="ff-material">Material</label>
+    <select id="ff-material"><option value="">Choose&hellip;</option><option>Wood</option><option>Vinyl</option><option>Chain link</option><option>Wrought iron</option></select></div>
+  <button type="submit">Submit fence application</button>
+</form>
+</main>
+<footer class="site-footer">Brackenford Township Building Department (fictional). <a href="/sites/portal-permits/home">Permits home</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+Bench.wire(document.getElementById('ff'), () => {
+  const f = { address: Bench.val('ff-addr'), side: Bench.val('ff-side'), height: Bench.val('ff-height'), material: Bench.val('ff-material') };
+  if (!f.address) return 'Enter the property address.';
+  if (!f.side) return 'Choose the boundary the fence will follow.';
+  if (!f.height || !f.material) return 'Choose a height and a material.';
+  return f;
+}, 'Fence application received');
+</script>
+</body>
+</html>

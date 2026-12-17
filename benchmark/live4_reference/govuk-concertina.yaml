@@ -1,0 +1,85 @@
+site: govuk-concertina
+audited_at: "2026-12-11T11:15:54Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58.0 (Python), viewport 1280x800, a fresh
+  browser context and page for every mouse run and every keyboard run. Safety routing (private
+  helper scripts/govuk-concertina/safety.py) on every context: POST/PUT/PATCH/DELETE aborted and
+  logged, WebSockets intercepted and closed, top-level navigations away from the test page URL
+  aborted and logged. No attempts of any kind occurred on this page (safety log empty). Files read in
+  full and saved under scripts/govuk-concertina/source/: the served test page HTML,
+  ../assets/javascript/main.js and ../assets/stylesheets/tests.css (stock jquery-1.12.0.min.js not
+  saved). Relevant script: on load every '.concertina dd' gets class 'hidden' (display:none); a
+  jQuery click handler on each '.concertina dt' toggles 'expanded' on the dt and 'hidden' on the
+  following dd. There are no keyboard handlers, no tabindex, no role, no aria-expanded; the dt
+  elements only get cursor:pointer on hover. The section contents are plain list items (no links).
+  The page has zero focusable elements. Script: scripts/govuk-concertina/audit.py; raw output:
+  scripts/govuk-concertina/audit_output.txt. Keyboard runs used only page.keyboard.press/type.
+tasks:
+  - id: expand-understanding-user-research
+    task: Expand the 'Understanding user research' concertina section to reveal its items.
+    page: /accessibility-tool-audit/tests/keyboard-access-concertina-items-dont-get-keyboard-focus
+    controls: >
+      dl.concertina > dt 'Understanding user research' (no tabindex, tabIndex -1, no role, no
+      aria-expanded; jQuery click handler) controlling the next dd (3 list items, class 'hidden').
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "dt 'Understanding user research' is never focusable (no tabindex/role, not a native control); Tab/Shift+Tab never leave body, and no key on body opens it."
+    keyboard_route: ""
+    evidence: >
+      Mouse: hover shows cursor:pointer; click -> dt.expanded = true, dd visible = true. Keyboard
+      (fresh page): initial focus body; Tab x12 -> body every time; Shift+Tab x6 -> body every time.
+      Then Tab, Enter, Space, ArrowDown x2, ArrowRight, ArrowUp, Home, End, PageDown, PageUp, Escape,
+      Shift+Tab, Enter, Space -> focus stays body, all sections still collapsed. Typing 'Preparing'
+      + Enter -> no change. F7 (caret browsing toggle) + ArrowDown x2 + Enter + Space -> no change.
+    judgement: ""
+    notes: >
+      Confirms the page's stated defect. No alternative route exists on the page: the hidden items
+      are display:none, so they are not readable or findable until expanded.
+  - id: expand-preparing-for-user-research
+    task: Expand the 'Preparing for user research' concertina section to reveal its items.
+    page: /accessibility-tool-audit/tests/keyboard-access-concertina-items-dont-get-keyboard-focus
+    controls: >
+      dl.concertina > dt 'Preparing for user research' (no tabindex, no role, no aria-expanded;
+      jQuery click handler) controlling the next dd (6 list items, class 'hidden').
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "dt 'Preparing for user research' is never focusable; the page has no focusable elements, Tab/Shift+Tab never leave body, and no key opens the section."
+    keyboard_route: ""
+    evidence: >
+      Mouse: click -> dt.expanded = true, dd visible = true (other sections unchanged). Keyboard:
+      same runs as for the first section (Tab x12, Shift+Tab x6, Enter, Space, arrows, Home/End,
+      PageUp/PageDown, Escape, typing 'Preparing' + Enter, F7 + arrows + Enter/Space) -> focus
+      always body, section stays collapsed.
+    judgement: ""
+    notes: ""
+  - id: expand-analysing-and-sharing-findings
+    task: Expand the 'Analysing and sharing findings' concertina section to reveal its items.
+    page: /accessibility-tool-audit/tests/keyboard-access-concertina-items-dont-get-keyboard-focus
+    controls: >
+      dl.concertina > dt 'Analysing and sharing findings' (no tabindex, no role, no aria-expanded;
+      jQuery click handler) controlling the next dd (2 list items, class 'hidden').
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "dt 'Analysing and sharing findings' is never focusable; Tab/Shift+Tab never leave body, and no key opens the section."
+    keyboard_route: ""
+    evidence: >
+      Mouse: click -> dt.expanded = true, dd visible = true. Keyboard: same key runs as above -> focus
+      always body, section stays collapsed.
+    judgement: ""
+    notes: ""
+  - id: collapse-expanded-section
+    task: Collapse a concertina section that has been expanded.
+    page: /accessibility-tool-audit/tests/keyboard-access-concertina-items-dont-get-keyboard-focus
+    controls: >
+      Any dl.concertina > dt (same toggle click handler; second click re-adds 'hidden' to the dd).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Same never-focusable dt headings; a keyboard user cannot expand a section in the first place, and no key toggles a dt."
+    keyboard_route: ""
+    evidence: >
+      Mouse: click 'Understanding user research' -> expanded; click again -> dt.expanded = false,
+      dd hidden. Keyboard: no key sequence focuses or toggles any dt (see runs above), so neither
+      expand nor collapse is possible.
+    judgement: "Collapse is only meaningful after an expand; since a keyboard user cannot reach the expanded state, this is recorded as blocked for the same root cause rather than tested independently from an expanded state (setting that state by script would violate keyboard-only rules)."
+    notes: ""

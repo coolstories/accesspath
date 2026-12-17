@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build a session (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Northside Leisure Centre (fictional)</span>
+  <nav aria-label="Main"><a href="/sites/portal-gym/home">Home</a><a href="/sites/portal-gym/times">Opening times</a></nav>
+</header>
+<main>
+  <h1>Build a session</h1>
+  <form id="ss" novalidate>
+    <div class="field"><label for="sname">Member name</label><input id="sname" type="text" autocomplete="off"></div>
+    <p>Drag activities into your session.</p>
+    <div style="display:flex;gap:24px">
+      <div id="pool" style="min-width:160px">
+        <div class="act" style="border:1px solid #888;padding:6px;margin:4px;cursor:grab;user-select:none">Rowing</div>
+        <div class="act" style="border:1px solid #888;padding:6px;margin:4px;cursor:grab;user-select:none">Treadmill</div>
+        <div class="act" style="border:1px solid #888;padding:6px;margin:4px;cursor:grab;user-select:none">Weights</div>
+      </div>
+      <div id="box" style="min-width:200px;min-height:120px;border:2px dashed #888;padding:6px"><strong>My session</strong></div>
+    </div>
+    <button type="submit">Save session</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  let drag = null, ghost = null;
+  document.querySelectorAll('.act').forEach((a) => a.addEventListener('pointerdown', (e) => {
+    drag = a; ghost = a.cloneNode(true); ghost.style.cssText += ';position:fixed;pointer-events:none;opacity:.7';
+    document.body.appendChild(ghost); e.preventDefault();
+  }));
+  document.addEventListener('pointermove', (e) => { if (ghost) { ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; } });
+  document.addEventListener('pointerup', (e) => {
+    if (!drag) return;
+    const box = document.getElementById('box').getBoundingClientRect();
+    if (e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom) document.getElementById('box').appendChild(drag);
+    ghost.remove(); ghost = null; drag = null;
+  });
+  Bench.wire(document.getElementById('ss'), () => {
+    const acts = Array.from(document.querySelectorAll('#box .act')).map((a) => a.textContent.trim());
+    const f = { name: Bench.val('sname'), activities: acts.join(', ') };
+    if (!f.name || !acts.length) return 'Enter your name and drag at least one activity into your session.';
+    return f;
+  }, 'Session saved');
+</script>
+</body>
+</html>

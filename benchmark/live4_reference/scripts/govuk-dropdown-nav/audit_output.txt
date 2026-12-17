@@ -1,0 +1,118 @@
+audit start 2026-12-11T11:16:14+00:00
+browser 145.0.7632.6
+
+== inventory
+NAV "Benefits" href=null tabIndexProp=-1 role=navigation aria-haspopup=null aria-expanded=null display=block visible=true
+A "Benefits" href=https://www.gov.uk/browse/benefits tabIndexProp=0 role=null aria-haspopup=null aria-expanded=null display=inline visible=true
+UL "Benefits entitlement" href=null tabIndexProp=-1 role=null aria-haspopup=null aria-expanded=null display=none visible=false
+A "Benefits entitlement" href=# tabIndexProp=0 role=null aria-haspopup=null aria-expanded=null display=inline visible=false
+A "Benefits for families" href=# tabIndexProp=0 role=null aria-haspopup=null aria-expanded=null display=inline visible=false
+A "Carers and disability benefits" href=# tabIndexProp=0 role=null aria-haspopup=null aria-expanded=null display=inline visible=false
+
+== reveal-submenu / MOUSE (hover top-level item)
+  submenu visible before: False
+  submenu visible while hovering 'Benefits': True
+  submenu visible after mouse moves away: False
+
+== reveal-submenu / KEYBOARD
+  initial focus: body
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+  submenu visible with focus on 'Benefits': False
+    key ArrowDown  -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+     submenu visible: False
+    key ArrowRight -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+     submenu visible: False
+    key Space      -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+     submenu visible: False
+    key Escape     -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+     submenu visible: False
+    key Home       -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+     submenu visible: False
+    key End        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+     submenu visible: False
+    key ArrowUp    -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+     submenu visible: False
+    key ArrowLeft  -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+     submenu visible: False
+
+== KEYBOARD: full Tab / Shift+Tab cycle (which elements are focus stops?)
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+     submenu visible: False
+    key Tab        -> focus: body
+     submenu visible: False
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+     submenu visible: False
+    key Tab        -> focus: body
+     submenu visible: False
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+     submenu visible: False
+    key Tab        -> focus: body
+     submenu visible: False
+    key Shift+Tab  -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+    key Shift+Tab  -> focus: body
+    key Shift+Tab  -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+    key Shift+Tab  -> focus: body
+
+== follow-benefits-link / MOUSE
+    [safety] ABORTED-NAVIGATION: https://www.gov.uk/browse/benefits
+  safety events from click: [('2026-12-11T11:16:19+00:00', 'ABORTED-NAVIGATION', 'https://www.gov.uk/browse/benefits')]
+  page url: chrome-error://chromewebdata/
+
+== follow-benefits-link / KEYBOARD (Tab, Enter)
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+    [safety] ABORTED-NAVIGATION: https://www.gov.uk/browse/benefits
+  safety events from Enter: [('2026-12-11T11:16:21+00:00', 'ABORTED-NAVIGATION', 'https://www.gov.uk/browse/benefits')]
+  page url: chrome-error://chromewebdata/
+
+== follow submenu link 'Benefits entitlement' / MOUSE (hover Benefits, move into submenu, click)
+  submenu link box while hovering: {'x': 88, 'y': 97.875, 'width': 128.421875, 'height': 18}
+  submenu still visible with pointer on link: True
+  page url after click: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus.html#
+== follow submenu link 'Benefits entitlement' / KEYBOARD
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+    key Tab        -> focus: body
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+    key Tab        -> focus: body
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+  'Benefits entitlement' ever focused by Tab: False
+    key Tab        -> focus: body
+    key ArrowDown  -> focus: body
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+  page url: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus.html | submenu visible: False
+
+== follow submenu link 'Benefits for families' / MOUSE (hover Benefits, move into submenu, click)
+  submenu link box while hovering: {'x': 88, 'y': 115.875, 'width': 130.640625, 'height': 18}
+  submenu still visible with pointer on link: True
+  page url after click: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus.html#
+== follow submenu link 'Benefits for families' / KEYBOARD
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+    key Tab        -> focus: body
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+    key Tab        -> focus: body
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+  'Benefits for families' ever focused by Tab: False
+    key Tab        -> focus: body
+    key ArrowDown  -> focus: body
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+  page url: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus.html | submenu visible: False
+
+== follow submenu link 'Carers and disability benefits' / MOUSE (hover Benefits, move into submenu, click)
+  submenu link box while hovering: {'x': 88, 'y': 133.875, 'width': 186.1875, 'height': 18}
+  submenu still visible with pointer on link: True
+  page url after click: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus.html#
+== follow submenu link 'Carers and disability benefits' / KEYBOARD
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+    key Tab        -> focus: body
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+    key Tab        -> focus: body
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+  'Carers and disability benefits' ever focused by Tab: False
+    key Tab        -> focus: body
+    key ArrowDown  -> focus: body
+    key Tab        -> focus: a[href="https://www.gov.uk/browse/benefits"] "Benefits"
+  page url: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus.html | submenu visible: False
+
+== safety log (all)
+   ('2026-12-11T11:16:19+00:00', 'ABORTED-NAVIGATION', 'https://www.gov.uk/browse/benefits')
+   ('2026-12-11T11:16:21+00:00', 'ABORTED-NAVIGATION', 'https://www.gov.uk/browse/benefits')
+audit end 2026-12-11T11:16:29+00:00

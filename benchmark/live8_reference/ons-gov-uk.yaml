@@ -1,0 +1,134 @@
+site: ons-gov-uk
+audited_at: "2026-12-12T13:20:55Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 (Playwright, Python) from backend/.venv, viewport 1280x860,
+  start https://www.ons.gov.uk/, scope = host www.ons.gov.uk, any path. Every mouse and every
+  keyboard attempt ran in a fresh browser context that loaded the home page again. Safety routing
+  (scripts/ons-gov-uk/safety.py) aborted and logged every non-GET request, any WebSocket, and any
+  top-level navigation leaving www.ons.gov.uk. In the final run, the only aborted requests were 22
+  POSTs to the same-host Cloudflare script /cdn-cgi/challenge-platform/h/b/jsd/oneshot/... (one per
+  page load). No challenge interstitial appeared, and every page answered 200. There were no
+  WebSockets, no out-of-scope navigations and no HTTP 429. Page loads were spaced at least 2.5 s
+  apart. Cookie banner choice: "Reject additional cookies" in every context, made with the same
+  modality as the attempt (mouse click, or Tab x3 + Enter). It set ons_cookie_policy with
+  settings/usage/campaigns false and showed the confirmation. Not a task. The feedback form was
+  only opened and closed: nothing was typed or submitted, and the "Yes" (page is useful) link was
+  not activated because it sends a feedback POST. The Cymraeg link (cy.ons.gov.uk) and Blog link
+  are out of scope and were not followed. Files read: the served home HTML (source/home_served.html),
+  the same-site JS cdn.ons.gov.uk/sixteens/73c6f22/js/main.js (nav keydown handler, feedback
+  toggle, cookie banner) and /js/app.js, and the served /economy page (plain GET) to check the
+  alternative route. Scripts: scripts/ons-gov-uk/audit.py (final run in audit_output.txt). The
+  explore.py and probe.py scripts only inventoried controls and the tab order. Keyboard attempts
+  used only page.keyboard. State was only read with page.evaluate.
+tasks:
+  - id: site-search
+    task: Search the site for "inflation" from the header search bar and reach the results page.
+    page: /
+    controls: >
+      form.search__form[action=/search][method=GET] in div#searchBar[role=search];
+      input#nav-search[type=search][name=q] (label "Search for a keyword(s) or time series ID");
+      button#nav-search-submit[type=submit][aria-label=Search].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x17 to input#nav-search, type, Enter (or Tab x1 to the Search button + Enter)"
+    evidence: >
+      MOUSE: clicked the field, typed "inflation" and clicked the Search button, which made a GET to
+      /search?q=inflation (200). The page showed the h1 "Search results for inflation" with 10
+      result items. KEYBOARD: after the cookie choice, Tab x17 put focus on input#nav-search. Typing
+      "inflation" and pressing Enter made the same GET to /search?q=inflation (200) with the same h1
+      and 10 results. On another fresh page, Tab from the field went to button#nav-search-submit and
+      Enter produced the identical URL. The mouse and keyboard parameters were identical (q=inflation).
+    judgement: ""
+    notes: ""
+  - id: primary-nav-submenu
+    task: Open the "Economy" submenu of the primary navigation and follow its "Gross Domestic Product (GDP)" link.
+    page: /
+    controls: >
+      li.primary-nav__item.js-nav.js-expandable > a.primary-nav__link[href=/economy][aria-expanded]
+      (served aria-label "Economy sub menu toggle"); ul.primary-nav__child-list.js-expandable__content is shown on
+      hover and on focus. The child links a.primary-nav__child-link have tabindex=-1 (not in the Tab
+      order). In sixteens main.js, keydown on .js-nav handles ArrowDown/ArrowUp to move into and
+      through the child links, ArrowLeft/ArrowRight to move between top items, and Escape.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x13 to 'Economy', ArrowDown x4 to 'Gross Domestic Product (GDP)', Enter"
+    evidence: >
+      MOUSE: hovering "Economy" set aria-expanded=true and showed the submenu. Clicking "Gross
+      Domestic Product (GDP)" loaded /economy/grossdomesticproductgdp (200, h1 "Gross Domestic
+      Product (GDP)"). KEYBOARD: Tab x13 put focus on "Economy", which set aria-expanded=true and
+      showed the submenu. Tab from there skipped the child links and went to "Employment and labour
+      market", closing the submenu. Shift+Tab went back to Economy. ArrowDown moved focus to
+      "Economic output and productivity", and ArrowDown x3 more reached "Gross Domestic Product
+      (GDP)" with the submenu visible. Enter loaded /economy/grossdomesticproductgdp (200, same h1).
+      In a separate run, Escape from a child returned focus to "Economy", ArrowUp stayed there, and
+      ArrowRight moved focus to "Employment and labour market".
+    judgement: >
+      The child links cannot be reached with Tab (tabindex=-1). They are reachable with the arrow
+      keys on the same control, which is the documented menu pattern, and the submenu is visibly
+      open on focus. So this is passable. Another route also exists: Enter on "Economy" opens
+      /economy, whose served HTML also links /economy/grossdomesticproductgdp (checked by plain GET
+      only).
+    notes: >
+      The other three expandable top items (Business, industry and trade; Employment and labour
+      market; People, population and community) share the same markup and handler and were not
+      tested separately.
+  - id: primary-nav-top-link
+    task: Follow the plain primary navigation link "Taking part in a survey?".
+    page: /
+    controls: >
+      li.primary-nav__item.js-nav > a.primary-nav__link[href=/surveys] (no submenu).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x16, Enter"
+    evidence: >
+      MOUSE: the click loaded /surveys (200, h1 "Our studies"). KEYBOARD: Tab x16 put focus on the
+      link, and Enter loaded /surveys (200, h1 "Our studies").
+    judgement: ""
+    notes: ""
+  - id: secondary-nav-link
+    task: Follow the "Release calendar" link in the secondary (utility) navigation.
+    page: /
+    controls: >
+      a.secondary-nav__link.js-nav-clone__link[href=/releasecalendar] in the header utility list
+      (Release calendar, Methodology, Media, About, Blog).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x6, Enter"
+    evidence: >
+      MOUSE: the click loaded /releasecalendar (200, h1 "Release calendar"). KEYBOARD: Tab x6 put
+      focus on "Release calendar", and Enter loaded /releasecalendar (200, same h1).
+    judgement: ""
+    notes: ""
+  - id: feedback-form-open-close
+    task: Open the "Is this page useful? No" feedback form (and the "Report a problem with this page" variant) and close it again without submitting.
+    page: /
+    controls: >
+      a#feedback-form-no.js-toggle[href=/feedback] and
+      a#feedback-form-anything-wrong.js-toggle[href=/feedback] inside div#feedback-form-header.
+      A click toggles .js-hidden on div#feedback-form (form with textarea#description-field,
+      name/email inputs and submit "Send feedback") and focuses the textarea.
+      a#feedback-form-close.js-toggle[href="javascript:void(0)"] ("I don't want to provide
+      feedback") toggles it back.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab x52 to 'No', Enter (focus moves to the textarea), Tab x4 to the close link, Enter"
+    evidence: >
+      MOUSE: clicking "No" showed #feedback-form, hid the prompt and focused textarea#description-field.
+      Clicking "I don't want to provide feedback" hid the form and restored the prompt. Clicking
+      "Report a problem with this page" opened the form again. KEYBOARD: Tab x52 put focus on "No",
+      and Enter opened the form with focus in textarea#description-field. Tab x4 reached the close
+      link, and Enter closed the form (prompt restored). On a separate fresh page, Tab x53 reached
+      "Report a problem with this page", Enter opened the form, and Tab x4 reached the close link.
+      Space there did nothing (it is a link), and Enter closed the form.
+    judgement: ""
+    notes: >
+      After closing with the keyboard, focus fell to BODY (the close link is hidden). The next Tab
+      went to the footer "Accessibility" link, and Shift+Tab returned to "Report a problem with this
+      page", so the user is not stranded. Nothing was typed or submitted. The "Yes" link was not
+      activated because it sends feedback.

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day pass | Riverline Bikes</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef4f1}
+.rl-top{background:#0f5a4a;color:#fff;display:flex;align-items:center;gap:28px;padding:12px 28px}
+.rl-brand{color:#fff;font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.rl-top nav a{color:#d9f2ea;text-decoration:none;margin-right:18px;font-weight:600}
+.rl-top nav a:hover{color:#fff;text-decoration:underline}
+main{border-radius:12px;border-color:#cfe1da}
+.rl-foot{max-width:760px;margin:0 auto 30px;font-size:13px;color:#4b5d57;display:flex;gap:16px;flex-wrap:wrap}
+.rl-foot a{color:#0f5a4a}
+button,.btn{background:#0f5a4a;border-color:#0f5a4a;border-radius:20px;text-decoration:none}
+button.secondary{background:#fff;color:#0f5a4a}
+.hero{background:linear-gradient(120deg,#d7efe6,#f4faf7);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{display:block;border:1px solid #cfe1da;border-radius:8px;padding:14px;text-decoration:none;color:inherit;background:#f8fbfa;cursor:pointer}
+.tile:hover{border-color:#0f5a4a}
+.tile strong{display:block;color:#0f5a4a;font-size:16px;margin-bottom:4px}
+.section-links{padding-left:18px}.section-links li{margin:8px 0}.section-links a{color:#0f5a4a;font-weight:600}
+
+.strip{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px}
+.chip{flex:0 0 64px;border:1px solid #9cc2b5;border-radius:10px;text-align:center;padding:8px 0;cursor:pointer;background:#fff;user-select:none}
+.chip b{display:block;font-size:20px}
+.chip.on{background:#0f5a4a;color:#fff;border-color:#0f5a4a}
+</style>
+</head>
+<body>
+<header class="rl-top"><a class="rl-brand" href="/sites/h4-bikeshare/home"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><circle cx="5" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><circle cx="21" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><path d="M5 12 10 4h7l4 8M10 4l3 8" fill="none" stroke="#fff" stroke-width="2"/></svg>Riverline Bikes</a>
+<nav aria-label="Main"><a href="/sites/h4-bikeshare/ride">Ride</a><a href="/sites/h4-bikeshare/plans">Plans &amp; pricing</a><a href="/sites/h4-bikeshare/account">My account</a><a href="/sites/h4-bikeshare/help">Help</a></nav></header>
+<main id="main">
+
+<h1>Buy a day pass</h1>
+<p class="lede">Unlimited 45-minute rides. Pass starts at midnight on the day you choose.</p>
+<form id="f" novalidate>
+  <section id="step-1">
+    <fieldset><legend>How long do you need?</legend>
+      <label><input type="radio" name="len" value="24-hour pass"> 24 hours &middot; $8</label><br>
+      <label><input type="radio" name="len" value="3-day pass"> 3 days &middot; $18</label>
+    </fieldset>
+    <button type="button" id="next">Next</button>
+  </section>
+  <section id="step-2" hidden>
+    <h2 id="s2h" tabindex="-1">When will you start riding?</h2>
+    <div class="strip" id="strip"></div>
+    <p id="date-out" class="hint">No date chosen.</p>
+    <div class="field"><label for="dp-riders">Riders</label><select id="dp-riders"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    <div class="field"><label for="dp-email">Email for the unlock code</label><input id="dp-email" type="email"></div>
+    <p><button type="button" class="secondary" id="prev">Back</button> <button type="submit">Buy day pass</button></p>
+  </section>
+</form>
+</main>
+<footer class="rl-foot"><a href="/sites/h4-bikeshare/contact">Contact us</a><a href="/sites/h4-bikeshare/help">Help centre</a><span>Riverline Bikes is a fictional service on a synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const strip = document.getElementById('strip');
+let date = null;
+for (let i = 0; i < 10; i++) {
+  const d = new Date(2027, 0, 11 + i);
+  const c = document.createElement('div');
+  c.className = 'chip';
+  c.dataset.date = '2027-01-' + String(d.getDate()).padStart(2, '0');
+  c.innerHTML = DOW[d.getDay()] + '<b>' + d.getDate() + '</b>Jan';
+  strip.appendChild(c);
+}
+strip.addEventListener('click', (e) => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  date = c.dataset.date;
+  strip.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === c));
+  document.getElementById('date-out').textContent = 'Starts ' + date + '.';
+});
+function show(step) {
+  document.getElementById('step-1').hidden = step !== 1;
+  document.getElementById('step-2').hidden = step !== 2;
+  if (step === 2) document.getElementById('s2h').focus();
+}
+document.getElementById('next').addEventListener('click', () => {
+  if (!document.querySelector('input[name=len]:checked')) { Bench.showError(document.getElementById('f'), 'Choose how long you need.'); return; }
+  const err = document.querySelector('.form-error'); if (err) err.remove();
+  history.pushState({ step: 2 }, '', '#when'); show(2);
+});
+document.getElementById('prev').addEventListener('click', () => history.back());
+window.addEventListener('popstate', () => show(location.hash === '#when' ? 2 : 1));
+if (location.hash === '#when') history.replaceState(null, '', location.pathname + location.search);
+Bench.wire(document.getElementById('f'), () => {
+  const len = document.querySelector('input[name=len]:checked');
+  if (!len) return 'Choose how long you need.';
+  if (!date) return 'Choose the day your pass starts.';
+  if (!Bench.val('dp-email').includes('@')) return 'Enter an email address for your unlock code.';
+  return { pass: len.value, date, riders: Bench.val('dp-riders'), email: Bench.val('dp-email') };
+}, 'Your day pass is booked. Check your email for the unlock code.');
+
+</script>
+</body>
+</html>

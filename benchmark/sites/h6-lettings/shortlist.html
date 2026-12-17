@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your shortlist | Brightwater Lettings</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f2ef; font-family: Georgia, 'Times New Roman', serif; }
+.site-header { background: #2b2d33; border-bottom: 4px solid #e0674b; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .04em; }
+.site-header nav a { color: #f3d9d2; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+button, .btn { background: #e0674b; border-color: #c3533a; color: #fff; border-radius: 0; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; }
+button.secondary { background: #fff; color: #c3533a; }
+.home-card { border: 1px solid #d9d4cc; padding: 14px; margin: 12px 0; background: #fffdf9; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px dotted #c9c2b6; }
+.links-list a { color: #b4452c; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #555; }
+
+.sl { list-style: none; padding: 0; }
+.sl li { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e3ded6; padding: 6px 0; }
+.sl h3 { margin: 0; font-size: 16px; }
+.undo-bar { background: #2b2d33; color: #fff; padding: 8px 12px; min-height: 20px; margin-bottom: 14px; }
+.undo-bar:empty { display: none; }
+.undo-bar button { background: transparent; border-color: #fff; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-lettings/home">Brightwater Lettings</a><nav aria-label="Main"><a href="/sites/h6-lettings/search">Find a home</a><a href="/sites/h6-lettings/tenants">Tenants</a><a href="/sites/h6-lettings/landlords">Landlords</a></nav></header>
+<main>
+
+<h1 id="sl-h" tabindex="-1">Your shortlist</h1><p class="lede">Homes you saved this week. Remove any you are no longer interested in, then send the list to an agent.</p>
+<ul class="sl" id="sl"><li id="card-0" data-addr="Flat 11, Anchor Court"><h3>Flat 11, Anchor Court</h3><button type="button" class="secondary" id="rm-0">Remove</button></li><li id="card-1" data-addr="12 Mill Lane"><h3>12 Mill Lane</h3><button type="button" class="secondary" id="rm-1">Remove</button></li><li id="card-2" data-addr="4 Ferndale Mews"><h3>4 Ferndale Mews</h3><button type="button" class="secondary" id="rm-2">Remove</button></li><li id="card-3" data-addr="Flat 5, Beacon Point"><h3>Flat 5, Beacon Point</h3><button type="button" class="secondary" id="rm-3">Remove</button></li></ul>
+<div class="undo-bar" id="undo-bar" role="status"><span id="undo-msg"></span> <button type="button" id="undo" hidden>Undo</button></div>
+<form id="f" novalidate><h2>Send my shortlist to an agent</h2>
+<fieldset><legend>How should the agent contact you?</legend>
+<label><input type="radio" name="contact" id="cp-phone" value="Phone"> Phone</label>
+<label><input type="radio" name="contact" id="cp-email" value="Email"> Email</label></fieldset>
+<div class="field"><label for="sl-name">Name</label><input type="text" id="sl-name"></div>
+<div class="field"><label for="sl-email">Email</label><input type="email" id="sl-email"></div>
+<button type="submit">Send shortlist</button></form>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-lettings/repair">Report a repair</a><a href="/sites/h6-lettings/viewing">Book a viewing</a><span>Brightwater Lettings Ltd (synthetic site).</span></footer>
+<script>
+
+let last = null;
+const msg = document.getElementById('undo-msg');
+const undo = document.getElementById('undo');
+document.querySelectorAll('#sl li').forEach((li, i) => {
+  document.getElementById('rm-' + i).addEventListener('click', () => {
+    li.hidden = true; last = li;
+    msg.textContent = 'Removed ' + li.dataset.addr + ' from your shortlist.';
+    undo.hidden = false;
+    document.getElementById('sl-h').focus();
+  });
+});
+undo.addEventListener('click', () => {
+  if (!last) return;
+  last.hidden = false; msg.textContent = 'Restored ' + last.dataset.addr + '.'; undo.hidden = true;
+  last.querySelector('button').focus(); last = null;
+});
+const form = document.getElementById('f');
+Bench.wire(form, () => {
+  const homes = Array.from(document.querySelectorAll('#sl li')).filter((li) => !li.hidden).map((li) => li.dataset.addr);
+  if (!homes.length) return 'Your shortlist is empty.';
+  const c = form.querySelector('input[name=contact]:checked');
+  if (!c) return 'Choose how the agent should contact you.';
+  if (!Bench.val('sl-name') || !Bench.val('sl-email').includes('@')) return 'Enter your name and email.';
+  return { homes: homes.join('; '), contact: c.value, name: Bench.val('sl-name'), email: Bench.val('sl-email') };
+}, 'Shortlist sent');
+
+</script>
+</body>
+</html>

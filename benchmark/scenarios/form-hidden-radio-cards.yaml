@@ -1,0 +1,21 @@
+id: form-hidden-radio-cards
+title: Membership plan selection with radio cards
+workflow: Membership sign-up
+objective: Start a Premium membership for synthetic member Rafael Ortiz.
+variants:
+- broken
+- fixed
+steps:
+- action: choose
+  target: Membership plan
+  value: Premium
+- action: fill
+  target: Full name
+  value: Rafael Ortiz
+- action: activate
+  target: Start membership
+completion:
+  server_state:
+    plan: Premium
+    name: Rafael Ortiz
+  text_present: Membership started

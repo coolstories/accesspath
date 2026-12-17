@@ -1,0 +1,15 @@
+[mouse] hover only -> open panels: []
+[mouse] click Maps & charts at (537, 226) -> open panels: ['menu-panel-69c108ecde97570001a8e899 MAPS & CHARTS UK forecast UK weather map Cloud cover map Precipitation map Light'] url https://www.metoffice.gov.uk/ aria-expanded None
+[mouse] click UK weather map at (406, 390) url chrome-error://chromewebdata/
+[mouse] blocked writes: [] count 0
+[mouse] blocked navs: ['https://weather.metoffice.gov.uk/maps-and-charts/uk-weather-map']
+[keyboard] banner: Tab x3 -> Reject All, Enter
+[keyboard] Tab x10 -> a "Maps & charts" href=https://weather.metoffice.gov.uk/maps-and-charts; panels open on focus: []
+[keyboard] Enter -> a "Maps & charts" href=https://weather.metoffice.gov.uk/maps-and-charts url https://www.metoffice.gov.uk/ panels: ['menu-panel-69c108ecde97570001a8e899 MAPS & CHARTS UK forecast UK weather map Cloud cover map Precipitation map Light'] navs []
+[keyboard] Tab x8 -> a "UK weather map" href=https://weather.metoffice.gov.uk/maps-and-charts/uk-weather-map; path: ['a "Climate" href=https://weather.metoffice.gov.uk/climate', 'a "Specialist forecasts" href=https://weather.metoffice.gov.uk/specialist-forecasts', 'a "Learn about..." href=https://weather.metoffice.gov.uk/learn-about', 'button#large-screen-settings-button "Settings"', 'button#search-button ""', 'a "MAPS & CHARTS" href=https://weather.metoffice.gov.uk/maps-and-charts', 'a "UK forecast" href=https://weather.metoffice.gov.uk/forecast/uk', 'a "UK weather map" href=https://weather.metoffice.gov.uk/maps-and-charts/uk-weather-map']
+[keyboard] Enter -> body "" url chrome-error://chromewebdata/
+[keyboard] blocked writes: [] count 0
+[keyboard] blocked navs: ['https://weather.metoffice.gov.uk/maps-and-charts/uk-weather-map']
+[keyboard-escape] Escape after opening panel -> active a "Maps & charts" href=https://weather.metoffice.gov.uk/maps-and-charts panels: ['menu-panel-69c108ecde97570001a8e899 MAPS & CHARTS UK forecast UK weather map Cloud cover map Precipitation map Light']
+[keyboard-escape] blocked writes: [] count 0
+[keyboard-escape] blocked navs: []

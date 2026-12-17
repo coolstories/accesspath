@@ -1,0 +1,199 @@
+archive.org keyboard reference audit, started 2026-12-11T11:22:52.189024+00:00
+chromium 145.0.7632.6 viewport 1366x900, headless
+
+=== T1 search-site: search the archive from the home-page search bar ===
+ (a) MOUSE
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=99.09999990463257&iaprop_fontSize=16px&iaprop_devicePixe
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.96316214720148&service=ao_no_sampling&version=2&count
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Home&ea=SearchForm&el=%2F&cache_bust=0.4631465731282447&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=https%3A%2F%2Farchive.org%2F&visitor=new&loadtime=30.200000286102295&iaprop_fon
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Search&ea=loadDesktopView&el=%2Fsearch&cache_bust=0.6111095427010438&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.705364886356304&service=ao_no_sampling&version=2&coun
+   outcome: url=https://archive.org/search?query=moon+landing&tab=all title='Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine' result_tiles=72
+ (b) KEYBOARD
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=144.89999961853027&iaprop_fontSize=16px&iaprop_devicePix
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.26705877238361264&service=ao_no_sampling&version=2&co
+   Tab x35 -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-clearable-text-input >> input#text-input [type=text]
+   typed 'moon landing'
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Home&ea=SearchForm&el=%2F&cache_bust=0.3494884708397694&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+   key Enter       -> body 
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=https%3A%2F%2Farchive.org%2F&visitor=new&loadtime=32.700000286102295&iaprop_fon
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Search&ea=loadDesktopView&el=%2Fsearch&cache_bust=0.9822401661105398&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.8588294917056138&service=ao_no_sampling&version=2&cou
+   outcome: url=https://archive.org/search?query=moon+landing&tab=all title='Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine' result_tiles=72
+   variant: Tab to search button + Enter (fresh page)
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=159&iaprop_fontSize=16px&iaprop_devicePixelRatio=1&servi
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.2653049939425909&service=ao_no_sampling&version=2&cou
+   Tab x35 -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-clearable-text-input >> input#text-input [type=text]
+   key Tab         -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-clearable-text-input >> button#clear-button [type=button] "Clear search query" 
+   key Tab         -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar >> button#search-button [aria-label=Search] [type=button] 
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Home&ea=SearchForm&el=%2F&cache_bust=0.8741576937001725&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+   key Enter       -> <err Page.evaluate: Execution context was destroyed, most likely because of a navigation> 
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=https%3A%2F%2Farchive.org%2F&visitor=new&loadtime=416.09999990463257&iaprop_fon
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Search&ea=loadDesktopView&el=%2Fsearch&cache_bust=0.7339369152911362&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.11391714528454444&service=ao_no_sampling&version=2&co
+   outcome: url=https://archive.org/search?query=moon+landing&tab=all title='Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine' result_tiles=72
+
+=== T2 search-category: set the search category dropdown to 'Text Contents' and search ===
+ (a) MOUSE
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=122.80000019073486&iaprop_fontSize=16px&iaprop_devicePix
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.7095353576219948&service=ao_no_sampling&version=2&cou
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Home&ea=SearchCategoryChanged&el=fulltext&cache_bust=0.5072685792622137&service=ao_2&version=2&count=8
+   dropdown state: {'selected': '', 'label': 'Text Contents', 'expanded': 'false'}
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Home&ea=SearchForm&el=%2F&cache_bust=0.8728111885560337&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=https%3A%2F%2Farchive.org%2F&visitor=new&loadtime=41.19999980926514&iaprop_font
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Search&ea=loadDesktopView&el=%2Fsearch&cache_bust=0.056951525985852736&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.2101083276667065&service=ao_no_sampling&version=2&cou
+   outcome: url=https://archive.org/search?query=moon+landing&tab=fulltext title='Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine' result_tiles=72
+ (b) KEYBOARD
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=132.10000038146973&iaprop_fontSize=16px&iaprop_devicePix
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.6594089440338509&service=ao_no_sampling&version=2&cou
+   Tab x34 -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-dropdown >> button.click-main [aria-expanded=false] "Toggle search category"
+   key Enter       -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-dropdown >> button.click-main [aria-expanded=true] "Toggle search category" (open)
+   dropdown state: {'selected': 'All', 'label': 'All', 'expanded': 'true'}
+   try arrow keys first:
+   key ArrowDown   -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-dropdown >> button.click-main [aria-expanded=true] "Toggle search category" 
+   key ArrowDown   -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-dropdown >> button.click-main [aria-expanded=true] "Toggle search category" 
+   arrows did not move focus into the list if focus still on toggle; use Tab:
+   Tab x3 -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-dropdown >> button "Text Contents"
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Home&ea=SearchCategoryChanged&el=fulltext&cache_bust=0.5989239481125851&service=ao_2&version=2&count=8
+   key Enter       -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-clearable-text-input >> input#text-input [type=text] (choose)
+   dropdown state: {'selected': '', 'label': 'Text Contents', 'expanded': 'false'}
+   typed 'moon landing'
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Home&ea=SearchForm&el=%2F&cache_bust=0.7489558684892191&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+   key Enter       -> body 
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=https%3A%2F%2Farchive.org%2F&visitor=new&loadtime=32.69999980926514&iaprop_font
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Search&ea=loadDesktopView&el=%2Fsearch&cache_bust=0.20524932638455828&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.7014520523696668&service=ao_no_sampling&version=2&cou
+   outcome: url=https://archive.org/search?query=moon+landing&tab=fulltext title='Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine' result_tiles=72
+ (b2) KEYBOARD: Escape behaviour check (fresh page)
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=361&iaprop_fontSize=16px&iaprop_devicePixelRatio=1&servi
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.0075543774117623474&service=ao_no_sampling&version=2&
+   Tab x34 -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-dropdown >> button.click-main [aria-expanded=false] "Toggle search category"
+   key Space       -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-dropdown >> button.click-main [aria-expanded=true] "Toggle search category" (open with Space)
+   dropdown state: {'selected': 'All', 'label': 'All', 'expanded': 'true'}
+   key Escape      -> app-root>home-page>home-page-hero-block>ia-dropdown-search-bar>ia-dropdown >> button.click-main [aria-expanded=false] "Toggle search category" 
+   dropdown state: {'selected': '', 'label': 'All', 'expanded': 'false'}
+
+=== T3 texts-menu: open the TEXTS media menu in the top nav and go to 'American Libraries' ===
+ (a) MOUSE
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=502.7000002861023&iaprop_fontSize=16px&iaprop_devicePixe
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.657549959797546&service=ao_no_sampling&version=2&coun
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=TopNav&ea=NavMenuTexts&el=%2F&cache_bust=0.5777401587493414&service=ao_2&version=2&count=8
+   visible 'American Libraries' links: 2
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=TopNav&ea=AmericanLibrariesTexts&el=%2F&cache_bust=0.05464185290402501&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+   outcome: url= https://archive.org/details/americana title= Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine
+ (b) KEYBOARD
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=170.19999980926514&iaprop_fontSize=16px&iaprop_devicePix
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.6511464582563954&service=ao_no_sampling&version=2&cou
+   Tab x4 -> app-root>ia-topnav>ia-topnav-primary-nav>ia-topnav-media-menu>ia-topnav-media-button >> a.menu-item.texts [href=/details/texts] [title=Expand texts menu] "TEXTS"
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=TopNav&ea=NavMenuTexts&el=%2F&cache_bust=0.22551529778428825&service=ao_2&version=2&count=8
+   key Enter       -> app-root>ia-topnav>ia-topnav-media-slider>ia-topnav-media-subnav >> a [href=https://openlibrary.org/] "Open Library" (open menu)
+   menu open? 1 (slider tabindex 1 = open)
+   Tab from inside the open menu (documented behaviour check):
+   key Tab         -> app-root>ia-topnav>ia-topnav-primary-nav>ia-topnav-media-menu>ia-topnav-media-button >> a.menu-item.video [href=/details/movies] [title=Expand video menu] "VIDEO" 
+   key Shift+Tab   -> app-root>ia-topnav>ia-topnav-primary-nav>ia-topnav-media-menu>ia-topnav-media-button >> a.menu-item.texts [href=/details/texts] [title=Collapse texts menu] "TEXTS" 
+   fresh page, arrow keys inside the open menu:
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=110.19999980926514&iaprop_fontSize=16px&iaprop_devicePix
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.6866030803940911&service=ao_no_sampling&version=2&cou
+   Tab x4 -> app-root>ia-topnav>ia-topnav-primary-nav>ia-topnav-media-menu>ia-topnav-media-button >> a.menu-item.texts [href=/details/texts] [title=Expand texts menu] "TEXTS"
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=TopNav&ea=NavMenuTexts&el=%2F&cache_bust=0.023206469289188347&service=ao_2&version=2&count=8
+   key Enter       -> app-root>ia-topnav>ia-topnav-media-slider>ia-topnav-media-subnav >> a [href=https://openlibrary.org/] "Open Library" (open menu)
+   key ArrowDown   -> app-root>ia-topnav>ia-topnav-media-slider>ia-topnav-media-subnav >> a [href=/details/americana] "American Libraries" 
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=TopNav&ea=AmericanLibrariesTexts&el=%2F&cache_bust=0.9353878606166114&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+   key Enter       -> <err Page.evaluate: Execution context was destroyed, most likely because of a navigation> (follow link)
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+   outcome: url= https://archive.org/details/americana title= Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine
+
+=== T4 onboarding-carousel: advance the 'New to the Archive?' carousel to see more cards ===
+ (a) MOUSE
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=121.09999990463257&iaprop_fontSize=16px&iaprop_devicePix
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.8386460438414116&service=ao_no_sampling&version=2&cou
+   before: {'scrollLeft': 0, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:disabled', 'Next:enabled'], 'fully_visible_slides': [1, 2, 3, 4]}
+   after Next click: {'scrollLeft': 1000, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:enabled', 'Next:disabled'], 'fully_visible_slides': [5, 6, 7, 8]}
+ (b) KEYBOARD
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=102.90000009536743&iaprop_fontSize=16px&iaprop_devicePix
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.885675721577093&service=ao_no_sampling&version=2&coun
+   before: {'scrollLeft': 0, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:disabled', 'Next:enabled'], 'fully_visible_slides': [1, 2, 3, 4]}
+   Tab x42 -> app-root>home-page>home-page-onboarding>basic-carousel >> button.carousel__btn.disabled [aria-label=Previous] [title=View previous items] "ᐸ"
+   state: {'scrollLeft': 0, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:disabled', 'Next:enabled'], 'fully_visible_slides': [1, 2, 3, 4]}
+   key Enter       -> app-root>home-page>home-page-onboarding>basic-carousel >> button.carousel__btn.disabled [aria-label=Previous] [title=View previous items] "ᐸ" (Previous at start: expected no-op)
+   key Tab         -> app-root>home-page>home-page-onboarding >> a.onboarding-link [href=https://help.archive.org/help/search-a-basic-guide/] 
+     carousel: {'scrollLeft': 0, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:disabled', 'Next:enabled'], 'fully_visible_slides': [1, 2, 3, 4]}
+   key Tab         -> app-root>home-page>home-page-onboarding >> a.onboarding-link [href=https://help.archive.org/help/how-to-download-files/] 
+     carousel: {'scrollLeft': 0, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:disabled', 'Next:enabled'], 'fully_visible_slides': [1, 2, 3, 4]}
+   key Tab         -> app-root>home-page>home-page-onboarding >> a.onboarding-link [href=https://help.archive.org/help/media-players-a-basic-guide/] 
+     carousel: {'scrollLeft': 0, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:disabled', 'Next:enabled'], 'fully_visible_slides': [1, 2, 3, 4]}
+   key Tab         -> app-root>home-page>home-page-onboarding >> a.onboarding-link [href=https://help.archive.org/help/using-the-wayback-machine/] 
+     carousel: {'scrollLeft': 0, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:disabled', 'Next:enabled'], 'fully_visible_slides': [1, 2, 3, 4]}
+   key Tab         -> app-root>home-page>home-page-onboarding >> a.onboarding-link [href=https://help.archive.org/help/uploading-a-basic-guide/] 
+     carousel: {'scrollLeft': 500, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:enabled', 'Next:enabled'], 'fully_visible_slides': [3, 4, 5, 6]}
+   Tab x4 -> app-root>home-page>home-page-onboarding>basic-carousel >> button.carousel__btn.disabled [aria-label=Next] [title=View next items] "ᐳ"
+   state at Next button: {'scrollLeft': 1000, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:enabled', 'Next:disabled'], 'fully_visible_slides': [5, 6, 7, 8]}
+   key Enter       -> app-root>home-page>home-page-onboarding>basic-carousel >> button.carousel__btn.disabled [aria-label=Next] [title=View next items] "ᐳ" (Next)
+   state: {'scrollLeft': 1000, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:enabled', 'Next:disabled'], 'fully_visible_slides': [5, 6, 7, 8]}
+   go back to Previous button by Shift+Tab and press Enter:
+   Shift+Tab x9 -> app-root>home-page>home-page-onboarding>basic-carousel >> button.carousel__btn.disabled [aria-label=Previous] [title=View previous items] "ᐸ"
+   state: {'scrollLeft': 0, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:disabled', 'Next:enabled'], 'fully_visible_slides': [1, 2, 3, 4]}
+   key Enter       -> app-root>home-page>home-page-onboarding>basic-carousel >> button.carousel__btn.disabled [aria-label=Previous] [title=View previous items] "ᐸ" (Previous)
+   state: {'scrollLeft': 0, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:disabled', 'Next:enabled'], 'fully_visible_slides': [1, 2, 3, 4]}
+   key Space       -> app-root>home-page>home-page-onboarding>basic-carousel >> button.carousel__btn.disabled [aria-label=Previous] [title=View previous items] "ᐸ" (Previous again)
+   state: {'scrollLeft': 0, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:disabled', 'Next:enabled'], 'fully_visible_slides': [1, 2, 3, 4]}
+ (b2) KEYBOARD: reach Next by Shift+Tab from the first Top Collections tile? (fresh page)
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=84.7000002861023&iaprop_fontSize=16px&iaprop_devicePixel
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.20736710759298205&service=ao_no_sampling&version=2&co
+   Tab x52 -> app-root>home-page>infinite-scroller>tile-dispatcher >> a.tile-link [aria-label=Audio Books & Poetry] [href=/details/audio_bookspoetry] [title=Audio Books & Poetry]
+   state: {'scrollLeft': 1000, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:enabled', 'Next:disabled'], 'fully_visible_slides': [5, 6, 7, 8]}
+   key Shift+Tab   -> app-root>home-page>home-page-onboarding>basic-carousel >> button.carousel__btn.disabled [aria-label=Next] [title=View next items] "ᐳ" 
+   state: {'scrollLeft': 1000, 'clientWidth': 990, 'scrollWidth': 1990, 'buttons': ['Previous:enabled', 'Next:disabled'], 'fully_visible_slides': [5, 6, 7, 8]}
+
+=== T5 filter-results: on search results, filter to Media Type 'texts' ===
+ (a) MOUSE
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=173.69999980926514&iaprop_fontSize=16px&iaprop_devicePix
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Search&ea=loadDesktopView&el=%2Fsearch&cache_bust=0.5857525869034684&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.6397059751487324&service=ao_no_sampling&version=2&cou
+   start: url=https://archive.org/search?query=moon+landing title='Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine' result_tiles=72
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Search&ea=facetSelected&el=mediatype&cache_bust=0.296339777629149&service=ao_2&version=2&count=8
+   facet: {'checked': True}
+   outcome: url=https://archive.org/search?query=moon+landing&and%5B%5D=mediatype%3A%22texts%22 title='Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine' result_tiles=66
+ (b) KEYBOARD
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=pageview&timediff=-8&locale=en-US&referrer=-&visitor=new&loadtime=124.2000002861023&iaprop_fontSize=16px&iaprop_devicePixe
+[SAFETY] ABORTED POST https://sink.archive.org/api/2/envelope/?sentry_version=7&sentry_key=f36cc7e0e3484c2ab9aa70f5999ee9ca&sentry_client=sentry.javascript.browser%2F9.46.0
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Search&ea=loadDesktopView&el=%2Fsearch&cache_bust=0.7048188757308461&service=ao_2&version=2&count=8
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=OffshootLocalized&ea=Exposure&el=Variant%3AOff&cache_bust=0.9406670953613201&service=ao_no_sampling&version=2&cou
+   Tab x50 -> app-root>search-page>collection-browser>collection-facets>facets-template>facet-row >> input#mediatype:texts-show-only.select-facet-checkbox [type=checkbox] [name=mediatype] [title=Only show Media Type: texts] "texts"
+[SAFETY] ABORTED POST https://athena.archive.org/0.gif?kind=event&ec=Search&ea=facetSelected&el=mediatype&cache_bust=0.4899127708158406&service=ao_2&version=2&count=8
+   key Space       -> body (toggle checkbox)
+   facet: {'checked': True}
+   outcome: url=https://archive.org/search?query=moon+landing&and%5B%5D=mediatype%3A%22texts%22 title='Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine' result_tiles=66
+   focus after filter: body
+
+SAFETY LOG entries: 87
+off-host navigation attempts: none
+finished 2026-12-11T11:27:05.685813+00:00

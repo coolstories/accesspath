@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slipway | Saltmarsh Reach Marina</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eaf1f4; }
+.site-header { background: #0f2a3d; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .02em; }
+.site-header nav a { color: #cfe6f2; }
+main { border-top: 4px solid #2a8c9c; }
+h1 { color: #0f2a3d; }
+button, .btn { background: #155e75; border-color: #155e75; }
+button.secondary { background: #fff; color: #155e75; }
+.m-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+.m-tile, .m-card-link { display: block; border: 1px solid #9bb7c4; padding: 12px 14px; text-decoration: none; color: #0f2a3d; background: #f7fbfc; }
+.m-tile span, .m-card-link span { display: block; color: #4a6572; font-size: 13px; }
+.m-card-link { cursor: pointer; }
+.m-card-link:hover, .m-tile:hover { background: #e2eff3; }
+.links { padding-left: 18px; } .links li { margin: 6px 0; }
+
+
+.slip-cal { border-collapse: collapse; } .slip-cal th { font-size: 12px; padding: 2px 8px; color: #4a6572; }
+.slip-cal td { text-align: center; padding: 7px 9px; border: 1px solid #d3e2e8; }
+.slip-full { color: #9aa7ad; background: #f1f4f5; } .slip-free { background: #def3e6; cursor: pointer; }
+.slip-free.picked { background: #155e75; color: #fff; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-marina/home">Saltmarsh Reach Marina</a><nav aria-label="Main"><a href="/sites/h6-marina/berthing">Berthing</a> <a href="/sites/h6-marina/boatyard">Boatyard</a> <a href="/sites/h6-marina/tides">Tides</a> <a href="/sites/h6-marina/office">Contact</a></nav></header>
+<main id="main">
+
+<h1>Book the public slipway</h1>
+<p class="lede">Launch and recover trailed boats for a day ticket. Green days have space.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="lreg">Trailer registration</label><input id="lreg" type="text"></div>
+  <div class="field"><label for="lcraft">Craft</label><select id="lcraft"><option value="">Choose</option><option>Dinghy</option><option>RIB</option><option>Trailer sailer</option><option>Personal watercraft</option></select></div>
+  <div class="field"><span class="label">Day (February 2027)</span>
+    <table class="slip-cal" id="slip"><thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+    <tbody><tr><td class="slip-full">1</td><td class="slip-full">2</td><td class="slip-full">3</td><td class="slip-full">4</td><td class="slip-full">5</td><td class="slip-free" id="ld-6" data-date="2027-02-06">6</td><td class="slip-free" id="ld-7" data-date="2027-02-07">7</td></tr><tr><td class="slip-full">8</td><td class="slip-full">9</td><td class="slip-full">10</td><td class="slip-full">11</td><td class="slip-full">12</td><td class="slip-free" id="ld-13" data-date="2027-02-13">13</td><td class="slip-free" id="ld-14" data-date="2027-02-14">14</td></tr><tr><td class="slip-free" id="ld-15" data-date="2027-02-15">15</td><td class="slip-full">16</td><td class="slip-full">17</td><td class="slip-full">18</td><td class="slip-full">19</td><td class="slip-free" id="ld-20" data-date="2027-02-20">20</td><td class="slip-free" id="ld-21" data-date="2027-02-21">21</td></tr><tr><td class="slip-full">22</td><td class="slip-full">23</td><td class="slip-full">24</td><td class="slip-full">25</td><td class="slip-full">26</td><td class="slip-free" id="ld-27" data-date="2027-02-27">27</td><td class="slip-free" id="ld-28" data-date="2027-02-28">28</td></tr></tbody></table><p class="hint" id="lsel">No day chosen.</p></div>
+  <label><input type="checkbox" id="lrecover"> Recover on the same tide</label>
+  <p><button type="submit" id="lsubmit">Book the slipway</button></p>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-marina/berth-visitor">Visitor berths</a> <a href="/sites/h6-marina/fuel">Fuel dock</a> <a href="/sites/h6-marina/office">Marina office</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+let date = '';
+document.getElementById('slip').addEventListener('mousedown', e => {
+  const c = e.target.closest('.slip-free'); if (!c) return;
+  document.querySelectorAll('.slip-free').forEach(x => x.classList.toggle('picked', x === c));
+  date = c.dataset.date; document.getElementById('lsel').textContent = 'Launch day: ' + date;
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('lreg') || !Bench.val('lcraft')) return 'Enter the trailer and craft.';
+  if (!date) return 'Choose a day.';
+  return { registration: Bench.val('lreg'), craft: Bench.val('lcraft'), date, recover_same_tide: document.getElementById('lrecover').checked ? 'yes' : 'no' };
+}, 'Slipway booked');
+
+</script>
+</body>
+</html>

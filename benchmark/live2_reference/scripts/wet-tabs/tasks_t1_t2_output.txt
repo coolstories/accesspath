@@ -1,0 +1,92 @@
+--- t1 MOUSE
+  initial {'selected': ['Example 2'], 'visible_panels': ['details-panel2:It is needless, however, to prove that t']}
+  mouse click tab 3 -> {'selected': ['Example 3 (line 2)'], 'visible_panels': ['details-panel3:The story of the Norsemen runs thus. Tow']} focus=A#details-panel3-lnk name=None type=None role=tab text='Example 3\n(line 2)' href=#details-panel3
+  mouse click tab 1 -> {'selected': ['Example 1'], 'visible_panels': ['details-panel1:From time immemorial the Norsemen Exampl']}
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- t1 KEYBOARD
+  initial {'selected': ['Example 2'], 'visible_panels': ['details-panel2:It is needless, however, to prove that t']}
+  Tab -> A# name=None type=None role=None text='Skip to main content' href=#wb-cont
+  Tab -> A# name=None type=None role=None text='Skip to "About this site"' href=#wb-info
+  Tab -> A# name=None type=None role=None text='Switch to basic HTML version' href=?wbdisable=true
+  Tab -> A# name=None type=None role=None text='Français' href=tabs-fr.html
+  Tab -> A# name=None type=None role=None text='Web Experience Toolkit\n,\nCollaborative open source project l' href=../../index-en.html
+  Tab -> INPUT#wb-srch-q name=q type=search role=None text='' href=None
+  Tab -> BUTTON#wb-srch-sub name=None type=submit role=None text='Search' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='WET project' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Implement WET' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Contribute to WET' href=None
+  Tab -> A# name=None type=None role=None text='Home' href=../../index-en.html
+  Tab -> A# name=None type=None role=None text='Working examples' href=../../demos/index-en.html
+  Tab -> A# name=None type=None role=None text='Documentation' href=../../docs/ref/tabs/tabs-en.html
+  Tab -> A# name=None type=None role=None text='Questions or comments?' href=https://github.com/wet-boew/wet-boew/issues/new?title=Tabbed%20Interface:%20
+  Tab -> A#details-panel2-lnk name=None type=None role=tab text='Example 2' href=#details-panel2
+  Tabs to selected tab: 15
+  ArrowRight -> A#details-panel3-lnk name=None type=None role=tab text='Example 3\n(line 2)' href=#details-panel3
+     state {'selected': ['Example 3 (line 2)'], 'visible_panels': ['details-panel3:The story of the Norsemen runs thus. Tow']}
+  ArrowRight -> A#details-panel1-lnk name=None type=None role=tab text='Example 1' href=#details-panel1
+     state {'selected': ['Example 1'], 'visible_panels': ['details-panel1:From time immemorial the Norsemen Exampl']}
+  ArrowLeft -> A#details-panel3-lnk name=None type=None role=tab text='Example 3\n(line 2)' href=#details-panel3
+     state {'selected': ['Example 3 (line 2)'], 'visible_panels': ['details-panel3:The story of the Norsemen runs thus. Tow']}
+  ArrowLeft -> A#details-panel2-lnk name=None type=None role=tab text='Example 2' href=#details-panel2
+     state {'selected': ['Example 2'], 'visible_panels': ['details-panel2:It is needless, however, to prove that t']}
+  End -> A#details-panel2-lnk name=None type=None role=tab text='Example 2' href=#details-panel2
+     state {'selected': ['Example 2'], 'visible_panels': ['details-panel2:It is needless, however, to prove that t']}
+  Home -> A#details-panel2-lnk name=None type=None role=tab text='Example 2' href=#details-panel2
+     state {'selected': ['Example 2'], 'visible_panels': ['details-panel2:It is needless, however, to prove that t']}
+  ArrowUp -> A#details-panel1-lnk name=None type=None role=tab text='Example 1' href=#details-panel1
+     state {'selected': ['Example 1'], 'visible_panels': ['details-panel1:From time immemorial the Norsemen Exampl']}
+  ArrowDown -> A#details-panel2-lnk name=None type=None role=tab text='Example 2' href=#details-panel2
+     state {'selected': ['Example 2'], 'visible_panels': ['details-panel2:It is needless, however, to prove that t']}
+  ArrowRight -> A#details-panel3-lnk name=None type=None role=tab text='Example 3\n(line 2)' href=#details-panel3
+     state {'selected': ['Example 3 (line 2)'], 'visible_panels': ['details-panel3:The story of the Norsemen runs thus. Tow']}
+  ArrowRight -> A#details-panel1-lnk name=None type=None role=tab text='Example 1' href=#details-panel1
+     state {'selected': ['Example 1'], 'visible_panels': ['details-panel1:From time immemorial the Norsemen Exampl']}
+     state {'selected': ['Example 1'], 'visible_panels': ['details-panel1:From time immemorial the Norsemen Exampl']}
+  Enter -> DETAILS#details-panel1 name=None type=None role=tabpanel text='From time immemorial the Norsemen Example 3\n(line 2) were am' href=None
+     state {'selected': ['Example 1'], 'visible_panels': ['details-panel1:From time immemorial the Norsemen Exampl']}
+  Tab -> A# name=None type=None role=None text='Example 3\n(line 2)' href=#details-panel3
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- t2 MOUSE
+  initial {'selected': ['Example 2'], 'visible_panels': ['details-panel2:It is needless, however, to prove that t']}
+  mouse click 'Show the third panel' -> {'selected': ['Example 3 (line 2)'], 'visible_panels': ['details-panel3:The story of the Norsemen runs thus. Tow']} url=https://wet-boew.github.io/v4.0-ci/demos/tabs/tabs-en.html focus=A#details-panel3-lnk name=None type=None role=tab text='Example 3\n(line 2)' href=#details-panel3
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- t2 KEYBOARD
+  initial {'selected': ['Example 2'], 'visible_panels': ['details-panel2:It is needless, however, to prove that t']}
+  Tab -> A# name=None type=None role=None text='Skip to main content' href=#wb-cont
+  Tab -> A# name=None type=None role=None text='Skip to "About this site"' href=#wb-info
+  Tab -> A# name=None type=None role=None text='Switch to basic HTML version' href=?wbdisable=true
+  Tab -> A# name=None type=None role=None text='Français' href=tabs-fr.html
+  Tab -> A# name=None type=None role=None text='Web Experience Toolkit\n,\nCollaborative open source project l' href=../../index-en.html
+  Tab -> INPUT#wb-srch-q name=q type=search role=None text='' href=None
+  Tab -> BUTTON#wb-srch-sub name=None type=submit role=None text='Search' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='WET project' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Implement WET' href=None
+  Tab -> SUMMARY# name=None type=None role=None text='Contribute to WET' href=None
+  Tab -> A# name=None type=None role=None text='Home' href=../../index-en.html
+  Tab -> A# name=None type=None role=None text='Working examples' href=../../demos/index-en.html
+  Tab -> A# name=None type=None role=None text='Documentation' href=../../docs/ref/tabs/tabs-en.html
+  Tab -> A# name=None type=None role=None text='Questions or comments?' href=https://github.com/wet-boew/wet-boew/issues/new?title=Tabbed%20Interface:%20
+  Tab -> A#details-panel2-lnk name=None type=None role=tab text='Example 2' href=#details-panel2
+  Tab -> A# name=None type=None role=None text='Show the third panel' href=#details-panel3
+  Tabs to link: 16
+  Enter -> A#details-panel3-lnk name=None type=None role=tab text='Example 3\n(line 2)' href=#details-panel3
+     state {'selected': ['Example 3 (line 2)'], 'visible_panels': ['details-panel3:The story of the Norsemen runs thus. Tow']} url=https://wet-boew.github.io/v4.0-ci/demos/tabs/tabs-en.html
+  Tab -> A# name=None type=None role=None text='Show the third panel' href=#details-panel3
+  Shift+Tab -> A#details-panel3-lnk name=None type=None role=tab text='Example 3\n(line 2)' href=#details-panel3
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}

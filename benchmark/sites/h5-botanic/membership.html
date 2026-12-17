@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership | Larchmere Botanic Garden</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f1ea;font-family:Georgia,"Times New Roman",serif}
+.site-header{background:#2f4a2a;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:8px;font-size:19px}
+.site-header nav a{color:#eef3e6}
+h1,h2,h3{color:#24381f}
+main{border-radius:6px;border-color:#cfd6c2}
+button,.btn{background:#3d6b34;border-color:#3d6b34;border-radius:18px}
+button.secondary{background:#fff;color:#3d6b34}
+:focus-visible{outline-color:#b5502a}
+.site-footer a{color:#2f4a2a}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px}
+.tile{display:block;border:1px solid #cfd6c2;padding:14px;text-decoration:none;color:inherit;background:#f8faf4;border-radius:6px}
+.tile b{display:block;color:#2f4a2a;font-size:17px}.tile span{color:#555}
+.link-list li{margin:6px 0}
+
+
+.carousel{border:1px solid #cfd6c2;border-radius:8px;padding:12px;max-width:420px;background:#f8faf4}
+.car-bar{display:flex;justify-content:space-between;align-items:center}.car-bar button{padding:2px 12px}
+.slide h3{margin:8px 0 2px}.price{font-size:20px;margin:0;color:#3d6b34}
+.sw-row{display:flex;gap:10px;align-items:center;margin:10px 0}
+.sw{width:46px;height:24px;border-radius:12px;padding:0;background:#c7cbc2;border:1px solid #777;position:relative}
+.sw span{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw[aria-checked=true]{background:#3d6b34}.sw[aria-checked=true] span{left:24px}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22C4 10 12 4 23 3c0 11-6 19-18 19z" fill="#9cc58a"/><path d="M5 21 17 9" stroke="#2f4a2a" stroke-width="1.6"/></svg>Larchmere Botanic Garden</span><nav aria-label="Main"><a href="/sites/h5-botanic/home">Home</a><a href="/sites/h5-botanic/visit">Visit</a><a href="/sites/h5-botanic/learn">Learn</a><a href="/sites/h5-botanic/membership" aria-current="page">Membership</a><a href="/sites/h5-botanic/support">Support us</a><a href="/sites/h5-botanic/plant-enquiry">Ask a botanist</a></nav></header>
+<main>
+<h1>Become a member</h1>
+<p class="lede">Members get free entry every day we are open, plus ten percent off courses.</p>
+<form id="f" novalidate>
+  <section class="carousel" aria-roledescription="carousel" aria-label="Membership plans">
+    <div class="car-bar"><button type="button" class="secondary" id="prev-plan" aria-label="Previous plan">&#8249;</button>
+      <span id="car-pos" aria-live="polite">Plan 1 of 4</span>
+      <button type="button" class="secondary" id="next-plan" aria-label="Next plan">&#8250;</button></div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><h3>Individual</h3><p class="price">&pound;48 a year</p><p>Free entry for one adult.</p><button type="button" class="choose" data-plan="Individual">Select Individual</button></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4" hidden><h3>Joint</h3><p class="price">&pound;80 a year</p><p>Two adults at the same address.</p><button type="button" class="choose" data-plan="Joint">Select Joint</button></div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4" hidden><h3>Family</h3><p class="price">&pound;96 a year</p><p>Two adults and up to four children.</p><button type="button" class="choose" data-plan="Family">Select Family</button></div><div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4" hidden><h3>Patron</h3><p class="price">&pound;250 a year</p><p>Family entry plus private curator evenings.</p><button type="button" class="choose" data-plan="Patron">Select Patron</button></div>
+  </section>
+  <p id="plan-out" aria-live="polite">No plan selected yet.</p>
+  <div class="sw-row"><button type="button" role="switch" aria-checked="false" id="giftaid" aria-labelledby="ga-l" class="sw"><span></span></button>
+    <span id="ga-l">Add Gift Aid to my membership (UK taxpayers)</span></div>
+  <div class="field"><label for="mname">Full name</label><input type="text" id="mname"></div>
+  <div class="field"><label for="memail">Email</label><input type="email" id="memail"></div>
+  <button type="submit">Join now</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-botanic/tickets">Buy tickets</a> <a href="/sites/h5-botanic/visit">Opening times</a> <a href="/sites/h5-botanic/support">Ways to give</a></p><p>&copy; 2027 Larchmere Botanic Garden. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let idx = 0, plan = '';
+  function show() { slides.forEach(function (s, i) { s.hidden = i !== idx; });
+    document.getElementById('car-pos').textContent = 'Plan ' + (idx + 1) + ' of ' + slides.length; }
+  document.getElementById('prev-plan').addEventListener('click', function () { idx = (idx + slides.length - 1) % slides.length; show(); });
+  document.getElementById('next-plan').addEventListener('click', function () { idx = (idx + 1) % slides.length; show(); });
+  document.querySelectorAll('.choose').forEach(function (b) { b.addEventListener('click', function () {
+    plan = b.dataset.plan; document.getElementById('plan-out').textContent = 'Selected plan: ' + plan; }); });
+  const sw = document.getElementById('giftaid');
+  sw.addEventListener('click', function () { sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')); });
+  Bench.wire(document.getElementById('f'), function () {
+    if (!plan) return 'Select a membership plan.';
+    if (!Bench.val('mname')) return 'Enter your full name.';
+    if (!/^\S+@\S+\.\S+$/.test(Bench.val('memail'))) return 'Enter your email address.';
+    return { plan: plan, gift_aid: sw.getAttribute('aria-checked'), name: Bench.val('mname'), email: Bench.val('memail') };
+  }, 'Welcome, your membership is set up');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+site: wsu-testing-demo
+audited_at: "2026-12-11T15:23:59+00:00"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright Chromium 145.0.7632.6 (Playwright default headless, no stealth, no
+  user-agent override), viewport 1280x900. Safety routing (scripts/wsu-testing-demo/safety.py)
+  on every context: aborts POST/PUT/PATCH/DELETE, WebSockets and top-level navigation
+  outside daesa.wsu.edu/web-a11y-testing-demo/; nothing was aborted (no request got that far). The in-scope
+  start page https://daesa.wsu.edu/web-a11y-testing-demo/ returned HTTP 403 Forbidden from the AWS load balancer
+  (server: awselb/2.0, 118-byte "403 Forbidden" body) to the automated browser on
+  every attempt: 1 recon load (scripts/wsu-testing-demo/recon.py) and 3 gate attempts 20 s
+  apart in scripts/wsu-testing-demo/audit.py (raw output in audit_output.txt). A plain curl GET
+  of the same URL and of the host root https://daesa.wsu.edu/ also returned 403 from awselb,
+  while a control request to example.com returned 200, so our network works and the
+  site refuses automated clients (or this client/IP) at its edge. Per the brief, bot
+  protection was not evaded (no UA spoofing, no headed/stealth retries, no
+  third-party fetch or cache). No in-scope HTML or JS could be read; the saved
+  source/ files are the 403 error page only. Task enumeration was therefore
+  impossible: the single task below stands for every task on the site, all of which
+  are could_not_determine.
+tasks:
+  - id: access-start-page
+    task: Load the in-scope start page and perform any task on it (no task could be enumerated because the site refused the automated browser).
+    page: /web-a11y-testing-demo/
+    controls: >
+      None observable. The served response is a static nginx-style "403 Forbidden"
+      page from awselb/2.0 with no controls.
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    keyboard_route: ""
+    evidence: >
+      Mouse: page.goto(https://daesa.wsu.edu/web-a11y-testing-demo/) -> HTTP 403, title "403 Forbidden", body "403 Forbidden";
+      no content to act on. Keyboard: same 403 response; no content to act on. Repeated
+      3 times 20 s apart (15:23:00, 15:23:20, 15:23:40 UTC) with identical results; curl
+      also 403. navigator.userAgent contained "HeadlessChrome/145.0.7632.6".
+    judgement: >
+      The site refuses the automated browser at the edge (AWS ELB/WAF 403). Following the
+      independence/safety rules, this is recorded as could_not_determine rather than
+      evaded. mouse is "failed" only in the sense that no page loaded for the
+      automated client; it says nothing about the site's real mouse operability.
+    notes: >
+      Any scoring of an automated tool on this site should treat all its tasks as
+      unverifiable by this reference. A re-audit would need a network/client the site
+      accepts without evasion (e.g. the site owner allow-listing the auditor).

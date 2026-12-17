@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky alerts | Halden Ridge Observatory</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #e9e8f2; }
+.site-header.obs { background: #0b1026; }
+.obs .brand { display: flex; align-items: center; gap: 8px; }
+.obs nav a { color: #c9c6ef; }
+main { border: 0; border-top: 5px solid #6d4fc2; }
+h1 { color: #241a52; }
+button, .btn { background: #4b3a9b; border-color: #4b3a9b; border-radius: 0; letter-spacing: .02em; }
+button.secondary, .btn.secondary { background: #fff; color: #4b3a9b; }
+.link-list li { margin: 0 0 8px; }
+
+.arow { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.switch { display: inline-block; width: 46px; height: 24px; border-radius: 12px; background: #9aa5b1; position: relative; cursor: pointer; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .15s; }
+.switch[aria-checked=true] { background: #4b3a9b; } .switch[aria-checked=true]::after { left: 25px; }
+
+</style>
+</head>
+<body>
+<header class="site-header obs">
+  <span class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f5c84c"/><circle cx="15" cy="8" r="8" fill="#0b1026"/></svg> Halden Ridge Observatory</span>
+  <nav aria-label="Site">
+    <a href="/sites/h5-observatory/home">Home</a><a href="/sites/h5-observatory/shows">Planetarium</a><a href="/sites/h5-observatory/observing">Observing</a><a href="/sites/h5-observatory/events">Events</a><a href="/sites/h5-observatory/visit">Visit &amp; hire</a><a href="/sites/h5-observatory/schools">Schools</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Sky alerts</h1>
+<p class="lede">We email you when something worth stepping outside for is on its way.</p>
+<form id="f" novalidate>
+  <div class="alert-rows">
+    <div class="arow"><span class="switch" role="switch" tabindex="0" aria-checked="false" aria-labelledby="a1" data-v="Aurora"></span><span id="a1">Aurora watch (Kp 5 and above)</span></div>
+    <div class="arow"><span class="switch" role="switch" tabindex="0" aria-checked="false" aria-labelledby="a2" data-v="Clear sky"></span><span id="a2">Clear, moonless nights</span></div>
+    <div class="arow"><span class="switch" role="switch" tabindex="0" aria-checked="false" aria-labelledby="a3" data-v="Space station"></span><span id="a3">Bright space station passes</span></div>
+    <div class="arow"><span class="switch" role="switch" tabindex="0" aria-checked="false" aria-labelledby="a4" data-v="Meteor shower"></span><span id="a4">Meteor shower peaks</span></div>
+  </div>
+  <div class="field"><label for="aregion">Your area</label>
+    <select id="aregion"><option value="">Choose</option><option>North of the ridge</option><option>The valley</option><option>Coast</option></select></div>
+  <div class="field"><label for="aemail">Email</label><input type="email" id="aemail"></div>
+  <button type="submit">Start my alerts</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-observatory/sky-alerts">Sky alerts</a><a href="/sites/h5-observatory/gift-voucher">Gift vouchers</a></p>
+  <p>Halden Ridge Observatory &amp; Planetarium is fictional. Synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+document.querySelector('.alert-rows').addEventListener('click', (e) => {
+  const s = e.target.closest('.switch'); if (!s) return;
+  s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'));
+});
+Bench.wire(form, () => {
+  const on = Array.from(document.querySelectorAll('.switch[aria-checked=true]')).map((s) => s.dataset.v);
+  if (!on.length) return 'Turn on at least one alert.';
+  const region = Bench.val('aregion'), email = Bench.val('aemail');
+  if (!region || !email.includes('@')) return 'Choose your area and enter your email.';
+  return { alerts: on.join(', '), region, email };
+}, 'Sky alerts are on');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+site: friendpurr
+audited_at: "2026-12-11T15:26:32Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium 145.0.7632.6 headless via Playwright 1.58.0 (Python), viewport 1280x900 for all
+  tasks except toggle-mobile-navigation (600x900, where the Bootstrap navbar collapses).
+  Every mouse run and every keyboard run used a fresh browser context and a fresh page.
+  Safety routing (scripts/friendpurr/safety.py, own copy): context.route aborts and logs any
+  POST/PUT/PATCH/DELETE and any top-level navigation outside
+  googlechromelabs.github.io/friendpurr/; context.route_web_socket closes any WebSocket before
+  it connects. Final run: 0 aborted requests, 0 WebSockets, 0 out-of-scope navigation
+  attempts; the only form submission is the navbar search, a GET to friendpurr.html? (in scope).
+  Keyboard runs used only page.keyboard.press / page.keyboard.type; read-only page.evaluate was
+  used to observe document.activeElement, classes, aria attributes and URL, never to change
+  state. Files read: source/index.html, source/friendpurr.html, source/assets/js/bootstrap.js
+  (Bootstrap 3.3.2: dropdown, modal, collapse code), source/assets/js/jquery.js (header only,
+  jQuery 2.1.3). CDP DOMDebugger.getEventListeners confirmed no listeners on the
+  .friend1/.friend2/.friend3 role=checkbox divs and no page script that toggles aria-checked.
+  Scripts: fetch.py (crawl + save sources), probe.py (tab order, listeners), audit.py (all
+  verdicts; raw output in audit_output.txt). In-scope pages found: /friendpurr/ (instructions)
+  and /friendpurr/friendpurr.html (the demo). All other links (storage.googleapis.com,
+  web.dev, nvaccess.org, youtube.com, developer.chrome.com, en.wikipedia.org/wiki/Goat) are
+  out of scope and were not followed.
+tasks:
+  - id: open-friendpurr-window
+    task: On the instructions page, open the Friendpurr demo in a new window via the "Click here to open Friendpurr in a new window" link.
+    page: /friendpurr/
+    controls: >
+      a#open_popup href="friendpurr.html" target="_blank"; inline click listener calls
+      preventDefault and window.open("friendpurr.html", "newwindow", ...).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click on a#open_popup opened a new window at
+      https://googlechromelabs.github.io/friendpurr/friendpurr.html (title "Friendpurr").
+      Keyboard: Tab -> a "Demo in the Inspire section..." ; Tab -> a#open_popup ; Enter -> new
+      window opened at the same URL, title "Friendpurr".
+    judgement: ""
+    notes: >
+      Native link, keyboard activation fires the same click listener.
+  - id: follow-brand-link
+    task: Activate the "Friendpurr" brand link in the top navbar.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      a.navbar-brand href="#".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> URL changed from friendpurr.html to friendpurr.html# (only observable
+      outcome; placeholder link). Keyboard: Tab (first stop) -> a.navbar-brand; Enter -> URL
+      friendpurr.html#.
+    judgement: "The only outcome of this placeholder link is the URL fragment change; counted as a task because it is an in-scope link a mouse user can follow."
+    notes: ""
+  - id: follow-profile-link
+    task: Activate the "Profile" navbar link.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      li.active > a href="#" "Profile <span class=sr-only>(current)</span>".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> URL friendpurr.html#. Keyboard: Tab x2 (brand, Profile); Enter -> URL
+      friendpurr.html#.
+    judgement: "Placeholder href=#; outcome is only the fragment change."
+    notes: ""
+  - id: follow-feed-link
+    task: Activate the "Feed" navbar link.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      .navbar-nav > li:nth-child(2) > a href="#" "Feed".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> URL friendpurr.html#. Keyboard: Tab x3 (brand, Profile, Feed); Enter ->
+      URL friendpurr.html#.
+    judgement: "Placeholder href=#; outcome is only the fragment change."
+    notes: ""
+  - id: open-circles-dropdown
+    task: Open the "Circles" dropdown menu in the navbar to reveal its items.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      a.dropdown-toggle href="#" data-toggle="dropdown" role="button" aria-expanded="false";
+      ul.dropdown-menu role="menu" with three a href="#" items (Cool cats, Updogs, Goats).
+      Bootstrap 3.3.2 dropdown.js (click toggle; keydown 38/40/27/32 on toggle and menu).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Circles -> li.dropdown.open, all three items visible, aria-expanded=true.
+      Keyboard: Tab x4 -> a.dropdown-toggle "Circles"; Enter -> menu open. Alternatives on
+      the same control also open it: Space -> open; ArrowDown -> open.
+    judgement: ""
+    notes: >
+      The author's results page says Circles has no visible focus ring when focused (visual
+      issue only; not a keyboard block).
+  - id: close-circles-dropdown
+    task: Close the open "Circles" dropdown menu.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      a.dropdown-toggle (toggle), document click handler clearMenus, dropdown keydown Escape.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Enter on toggle) and Escape"
+    evidence: >
+      Mouse: open, click outside (on h1) -> closed; re-open, click Circles again -> closed.
+      Keyboard: Tab x4, Enter -> open; ArrowDown -> focus a "Cool cats"; Escape -> menu closed,
+      focus returned to a.dropdown-toggle "Circles"; Enter -> re-opened; Enter -> closed.
+    judgement: ""
+    notes: ""
+  - id: choose-circle-cool-cats
+    task: Choose "Cool cats" from the Circles dropdown.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      ul.dropdown-menu[role=menu] li:nth-child(1) > a href="#" "Cool cats".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Circles, click "Cool cats" -> menu closed, URL friendpurr.html#.
+      Keyboard: Tab x4, Enter (open), ArrowDown -> a "Cool cats", Enter -> menu closed, URL
+      friendpurr.html#, focus on body. Alternative: Enter to open then Tab -> a "Cool cats",
+      Enter -> same outcome.
+    judgement: "Placeholder href=#; outcome is menu closing plus fragment change."
+    notes: ""
+  - id: choose-circle-updogs
+    task: Choose "Updogs" from the Circles dropdown.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      ul.dropdown-menu[role=menu] li:nth-child(2) > a href="#" "Updogs".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Circles, click "Updogs" -> menu closed, URL friendpurr.html#.
+      Keyboard: Tab x4, Enter, ArrowDown x2 -> a "Updogs", Enter -> menu closed, URL
+      friendpurr.html#. Alternative: Tab x2 into the open menu, Enter -> same outcome.
+    judgement: "Placeholder href=#; outcome is menu closing plus fragment change."
+    notes: ""
+  - id: choose-circle-goats
+    task: Choose "Goats" from the Circles dropdown.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      ul.dropdown-menu[role=menu] li:nth-child(3) > a href="#" "Goats".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Circles, click "Goats" -> menu closed, URL friendpurr.html#.
+      Keyboard: Tab x4, Enter, ArrowDown x3 -> a "Goats", Enter -> menu closed, URL
+      friendpurr.html#. Alternative: Tab x3 into the open menu, Enter -> same outcome.
+    judgement: "Placeholder href=#; outcome is menu closing plus fragment change."
+    notes: ""
+  - id: submit-search
+    task: Type a search term into the navbar search field and submit the search.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      form.navbar-form role="search" (no action, method GET); input.form-control type=text
+      placeholder="Search" (no name, no label); button type=submit
+      .glyphicon-search (icon only, no accessible name).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click field, type "goats", click search button -> GET navigation to
+      https://googlechromelabs.github.io/friendpurr/friendpurr.html? . Keyboard: Tab x5 ->
+      input "Search"; type "goats"; Enter -> GET navigation to the identical URL
+      friendpurr.html? (same as mouse). Alternatives: Tab to the search button then Enter, or
+      Space -> same GET friendpurr.html?. Submitted parameters identical (none: the input has
+      no name attribute, so the term is never sent).
+    judgement: "Both routes produce the same in-scope GET; the search does nothing useful for anyone, but keyboard parity holds."
+    notes: >
+      Unlabelled icon-only submit button (screen-reader issue, not a keyboard block).
+  - id: write-post
+    task: Write a post in the "What are you meowing about?" textarea.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      textarea placeholder="What are you meowing about?" (no label); adjacent
+      button.btn.btn-default "Share" (no handler, not in a form).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click textarea, type "Hello cats" -> value "Hello cats". Keyboard: Tab x8 ->
+      textarea; type "Hello cats" -> value "Hello cats".
+    judgement: "The Share button under the goats image has no event listener and is not in a form; mouse click produced no observable outcome, so 'share the post' is not counted as a separate task."
+    notes: >
+      Share button is reachable by Tab (stop 12) and activatable, but nothing happens for either
+      input method.
+  - id: select-share-friend
+    task: Select or deselect a friend (Duchess, Berlioz, Marie) to share with by toggling the role=checkbox picture tiles.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      div.friend1/.friend2/.friend3 role="checkbox" tabindex=0 aria-labelledby=label1..3
+      (friend1 aria-checked="true", others no aria-checked); label spans are aria-hidden.
+      No event listeners attached to these divs and no page script that changes aria-checked.
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    keyboard_route: ""
+    evidence: >
+      Mouse: initial aria-checked = [true, null, null]; click .friend2, .friend3, .friend1 ->
+      unchanged [true, null, null] (each click only moved focus to the clicked div; border did
+      not change). Keyboard: Tab x9 -> div.friend1, Tab -> div.friend2; Space, Enter -> unchanged;
+      Tab -> div.friend3, Space -> unchanged; Shift+Tab x2 -> div.friend1, Space -> unchanged.
+    judgement: "The served page has no script to toggle these checkboxes, so the outcome is not achievable with the mouse either. There is no mouse outcome to compare against, so the keyboard verdict is could_not_determine rather than blocked. The instructions page claims keyboard users cannot toggle them; in the deployed version nobody can."
+    notes: >
+      The tiles are keyboard-focusable (tab stops 9-11). Screen-reader naming issues (labels are
+      aria-hidden) are not keyboard blocks.
+  - id: open-complete-profile-dialog
+    task: Open the "Complete your profile" dialog with the "Complete profile" button.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      button.btn.btn-primary "Complete profile" data-toggle="modal" data-target="#modal";
+      div#modal.modal.fade role="dialog" tabindex=-1 (Bootstrap 3.3.2 modal).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> #modal has .in and display:block; focus moved to div#modal.
+      Keyboard: Tab x7 -> button "Complete profile"; Enter -> modal shown, focus div#modal.
+      Space on the button also opens it. With the modal open, Tab cycles button.close ->
+      textarea#bio -> button "Close" -> button "Save changes" -> body -> div#modal ->
+      button.close ... (Bootstrap enforceFocus pulls focus back into the dialog; focus never
+      landed on a page control behind it). Shift+Tab from div#modal stays on div#modal
+      (enforceFocus bounces it back), so reverse tabbing from the dialog container does not
+      move, but forward Tab reaches every dialog control.
+    judgement: ""
+    notes: >
+      The instructions page says focus can leave the dialog; in this Chromium run focus was
+      returned to the dialog each time. The header (X button and title) is aria-hidden=true
+      (screen-reader issue only); progressbar aria-valuenow="eighty" is invalid (SR issue).
+  - id: close-dialog-x-button
+    task: Close the profile dialog with the X button in its header.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      .modal-header[aria-hidden=true] > button.close data-dismiss="modal" "×".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: open dialog, click X -> dialog hidden, focus back on "Complete profile".
+      Keyboard: Tab x7, Enter (open; focus div#modal); Tab -> button.close "×"; Enter ->
+      dialog hidden, focus back on button "Complete profile".
+    judgement: ""
+    notes: >
+      Accessible name is "×" (screen-reader issue, not a keyboard block).
+  - id: close-dialog-close-button
+    task: Close the profile dialog with the footer "Close" button.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      .modal-footer > button.btn data-dismiss="modal" "Close".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: open dialog, click "Close" -> dialog hidden. Keyboard: Tab x7, Enter (open);
+      Tab x3 (button.close, textarea#bio, button "Close"); Enter -> dialog hidden, focus back
+      on "Complete profile".
+    judgement: ""
+    notes: ""
+  - id: dismiss-dialog-outside-or-escape
+    task: Dismiss the profile dialog without using its buttons (click the backdrop with the mouse / Escape with the keyboard).
+    page: /friendpurr/friendpurr.html
+    controls: >
+      .modal-backdrop click handler (backdrop not static); modal keydown Escape handler
+      (options.keyboard default true) on div#modal.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "other route: Escape key while focus is inside the dialog (keyboard equivalent of clicking the backdrop)"
+    evidence: >
+      Mouse: open dialog, click at (40, 850) on the backdrop -> dialog hidden, focus back on
+      "Complete profile". Keyboard: Tab x7, Enter (open, focus div#modal); Escape -> dialog
+      hidden, focus back on "Complete profile".
+    judgement: "Treated backdrop click and Escape as the same outcome (dismiss the dialog without saving)."
+    notes: ""
+  - id: edit-profile-bio
+    task: Edit the Bio text in the profile dialog.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      textarea#bio inside #modal (visual label "Bio:" not associated); footer button
+      "Save changes" (btn-primary, no handler).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: open dialog, click #bio, End, type " Also naps." -> value now contains
+      "Also naps."; click "Save changes" -> nothing happens (dialog stays open, URL unchanged).
+      Keyboard: Tab x7, Enter (open); Tab x2 -> textarea#bio; End; type " Also naps." -> value
+      ends "pointers and goats! Also naps."; Tab x2 -> "Save changes"; Enter -> nothing
+      happens, same as mouse.
+    judgement: "Save changes has no handler (no observable outcome for mouse), so it is not counted as a separate task."
+    notes: ""
+  - id: toggle-mobile-navigation
+    task: At a narrow (mobile) viewport, expand and collapse the navbar menu with the hamburger toggle button.
+    page: /friendpurr/friendpurr.html
+    controls: >
+      button.navbar-toggle.collapsed type=button data-toggle="collapse"
+      data-target="#bs-example-navbar-collapse-1" (sr-only text "Toggle navigation"; no
+      aria-expanded/aria-controls in markup); div#bs-example-navbar-collapse-1.collapse.
+      Visible only below 768px.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse (600x900): click toggle -> collapse gets .in, Profile/Feed/Circles links visible;
+      click again -> collapsed. Keyboard (600x900): Tab (first stop) -> button.navbar-toggle;
+      Enter -> expanded; further Tab reaches brand, Profile, Feed, Circles. Alternative: Space
+      -> expanded; Space again -> collapsed.
+    judgement: "Included because the collapsed navigation is a mouse-operable control at mobile widths; not visible at the 1280px desktop viewport."
+    notes: ""

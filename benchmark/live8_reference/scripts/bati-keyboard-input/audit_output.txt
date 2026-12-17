@@ -1,0 +1,53 @@
+START 2026-12-12T13:14:20.025321Z chromium 145.0.7632.6 viewport 1280x860
+== t_toc_toggle
+RESULT toc-collapse-expand mouse {"initial_open": true, "after_click1": false, "after_click2": true}
+RESULT toc-collapse-expand keyboard {"tabs_to_summary": 11, "focus": "summary.bg-info \"Table of contents\"", "open_states_initial_enter_enter_space_space": [true, false, true, false, true]}
+== t_toc_link
+RESULT toc-link-jump mouse {"after": {"top": -0.0, "hash": "#keyboard-trap", "y": 7459}, "url": "https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html#keyboard-trap"}
+RESULT toc-link-jump keyboard {"tabs": 22, "after": {"top": -0.0, "hash": "#keyboard-trap", "y": 7459}, "url": "https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html#keyboard-trap", "next_tab_focus": "a \"ARIA Authoring Practices Guide\""}
+== t_expand_collapse_all
+RESULT expand-all-details mouse {"before": [false, false, false, false, false, false], "after": [true, true, true, true, true, true], "buttons_before": {"expand_disabled": false, "collapse_disabled": true}, "buttons_after": {"expand_disabled": true, "collapse_disabled": false}, "pageerrors": []}
+RESULT collapse-all-details mouse {"before": [true, true, true, true, true, true], "after": [false, false, false, false, false, false], "buttons_after": {"expand_disabled": false, "collapse_disabled": true}, "note": "after expand-all on the same page"}
+RESULT expand-all-details keyboard {"tabs": 28, "key": "Enter", "after": [true, true, true, true, true, true], "buttons_after": {"expand_disabled": true, "collapse_disabled": false}, "focus_after": "body \"Skip to main content Skip to \"About this Web appli\"", "pageerrors": []}
+RESULT collapse-all-details keyboard {"tabs_from_expand": 1, "shift_tabs": null, "key": "Space", "after": [false, false, false, false, false, false], "buttons_after": {"expand_disabled": false, "collapse_disabled": true}, "focus_after": "body \"Skip to main content Skip to \"About this Web appli\""}
+RESULT expand-all-details keyboard_space {"tabs": 28, "after": [true, true, true, true, true, true], "buttons_after": {"expand_disabled": true, "collapse_disabled": false}}
+== t_code_details
+RESULT view-javascript-details mouse {"initial": false, "after_click": true, "code_height": 561.0625, "after_second_click": false}
+RESULT view-javascript-details keyboard {"tabs": 36, "after_enter": true, "code_height": 561.0625, "after_second_enter": false, "focus": "summary.bg-info \"View JavaScript\""}
+== t_wcag_details
+RESULT related-wcag-details mouse {"initial": false, "after_click": true}
+RESULT related-wcag-details keyboard {"tabs": 54, "after_space": true, "next_tab": "a \"2.1.1: Keyboard\""}
+== t_menu_swap
+RESULT menu-image-highlight mouse {"initial": "images/menu_off.PNG", "on_hover": "images/menu_on.png", "after_mouse_out": "images/menu_off.PNG"}
+RESULT menu-image-highlight keyboard {"tabs": 35, "focus": "a", "on_focus": "images/menu_on.png", "after_tab_away": "images/menu_off.PNG"}
+== t_bad_image_link
+SAFETY aborted out-of-scope navigation https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/index.html
+   requestfailed GET https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/index.html net::ERR_FAILED
+RESULT bad-image-link-next-page mouse {"url_before": "https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html", "url_after": "chrome-error://chromewebdata/", "safety": ["SAFETY aborted out-of-scope navigation https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/index.html"]}
+RESULT bad-image-link-next-page keyboard_tabwalk {"img_focused_at": null, "tabs_walked": 86, "reached_body_at": [86], "tabindex": -1}
+RESULT bad-image-link-next-page keyboard_shift_tabwalk {"img_focused_at": null, "presses": 259}
+RESULT bad-image-link-next-page keyboard_next_after_menu {"tabs": 33, "next_focus": "input#newName", "shift_tab_back_from_newName": "a", "note": "the image sits between the menu link and #newName in the DOM; Tab goes straight from one to the other"}
+SAFETY aborted out-of-scope navigation https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/index.html
+   requestfailed GET https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/index.html net::ERR_FAILED
+RESULT bad-image-link-next-page keyboard_other_route {"links_to_same_target": [{"text": "Module 10 - Input modalities", "href": "https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/index.html", "inBreadcrumb": true}], "tabs": 10, "focus": "a \"Module 10 - Input modalities\"", "safety": ["SAFETY aborted out-of-scope navigation https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/index.html"], "url_after": "chrome-error://chromewebdata/"}
+== t_add_name
+RESULT add-name mouse {"list_after": ["Alex Test"], "field": "", "focus": "input#newName"}
+RESULT add-name keyboard {"tabs_to_field": 34, "focus_on_tab": "span \"Add name\"", "list_after_enter": ["Alex Test"], "focus_after_enter": "input#newName", "list_after_space": ["Alex Test", "Sam Demo"], "focus_after_space": "input#newName"}
+== t_modal
+RESULT open-dialog mouse {"modal_display": "block", "focus": "button.btn-close \"Close\""}
+RESULT close-dialog mouse {"route": "Close button", "modal_display": "none", "focus": "button#myBtn.submit \"Submit\""}
+RESULT close-dialog mouse_backdrop {"modal_display": "none", "focus": "button#myBtn.submit \"Submit\""}
+RESULT open-dialog keyboard {"tabs": 50, "key": "Enter", "modal_display": "block", "focus": "button.btn-close \"Close\"", "focus_after_tab": "button.btn-close \"Close\"", "focus_after_shift_tab": "button.btn-close \"Close\""}
+RESULT close-dialog keyboard_enter_close {"modal_display": "none", "focus": "button#myBtn.submit \"Submit\""}
+RESULT close-dialog keyboard_space_open_then_escape {"reopened_with_space": "block", "focus_when_open": "button.btn-close \"Close\"", "modal_display": "none", "focus": "button#myBtn.submit \"Submit\""}
+== t_back_to_top
+RESULT back-to-top mouse {"before": {"y": 6000, "btn": "block"}, "after": {"y": 0, "btn": "none"}, "hash": "#wb-tphp"}
+RESULT back-to-top keyboard {"tabs": 57, "before": {"y": 11897, "btn": "block"}, "after": {"y": 0, "btn": "none"}, "focus_next_tab": "a.wb-sl \"Skip to main content\""}
+== t_search
+SAFETY aborted out-of-scope navigation https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/search/search_form.html?q=focus&lang=en
+   requestfailed GET https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/search/search_form.html?q=focus&lang=en net::ERR_FAILED
+RESULT site-search mouse {"attempts": ["SAFETY aborted out-of-scope navigation https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/search/search_form.html?q=focus&lang=en"]}
+SAFETY aborted out-of-scope navigation https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/search/search_form.html?q=focus&lang=en
+   requestfailed GET https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/search/search_form.html?q=focus&lang=en net::ERR_FAILED
+RESULT site-search keyboard {"tabs": 10, "key": "Enter in field", "attempts": ["SAFETY aborted out-of-scope navigation https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/search/search_form.html?q=focus&lang=en"]}
+END 2026-12-12T13:20:10.734441Z

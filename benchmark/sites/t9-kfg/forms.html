@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Styled form controls (synthetic)</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 16px 24px; }
+  .wrap { position: relative; display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+  .wrap input { position: absolute; left: 0; top: 0; width: 20px; height: 20px; opacity: 0; margin: 0; z-index: -1; }
+  .box { width: 20px; height: 20px; border: 2px solid #333; box-sizing: border-box; cursor: pointer; }
+  .box.on { background: #333; }
+  .fake { display: inline-block; padding: 4px 8px; border: 1px solid #333; cursor: pointer; }
+  #menu { list-style: none; padding: 0; margin: 8px 0; }
+  #menu > li { display: inline-block; padding: 6px 10px; background: #eef; position: relative; }
+  #menu ul { display: none; position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #999; padding: 6px; margin: 0; list-style: none; min-width: 140px; }
+  #menu > li.open ul { display: block; }
+  #panel { position: fixed; left: 24px; top: 520px; width: 420px; height: 320px; overflow: auto; border: 1px solid #999; background: #fafafa; }
+  #panel .spacer { height: 260px; }
+  #notes { height: 200px; padding: 8px; background: #fff; }
+  #panel .tail { height: 40px; }
+</style></head>
+<body>
+<h1>Synthetic styled controls</h1>
+<ul id="menu">
+  <li id="more" onmouseenter="this.classList.add('open')" onmouseleave="this.classList.remove('open')">More
+    <ul><li><a href="forms">This page</a></li></ul>
+  </li>
+</ul>
+<div class="wrap">
+  <input type="checkbox" id="news" onchange="document.getElementById('newsbox').classList.toggle('on', this.checked); document.getElementById('newsstate').textContent = this.checked ? 'Newsletter: on' : 'Newsletter: off'">
+  <div class="box" id="newsbox" aria-hidden="true" onclick="const i=document.getElementById('news'); i.checked=!i.checked; i.dispatchEvent(new Event('change'))"></div>
+  <label for="news">Send me the newsletter</label>
+</div>
+<p id="newsstate">Newsletter: off</p>
+<p><span class="fake" id="late" onclick="setTimeout(() => { location.href = 'forms?step=review'; }, 1500)">Review order</span></p>
+<p><span class="fake" id="gift" onclick="this.textContent = this.textContent.includes('off') ? 'Gift wrap: on' : 'Gift wrap: off'">Gift wrap: off</span></p>
+<div id="panel">
+  <div class="spacer">Recipe panel</div>
+  <div id="notes" tabindex="-1" style="cursor: pointer" onclick="">Notes: stir often and keep the heat low. These are notes, not a control.</div>
+  <div class="tail"><span class="fake" id="rate" onclick="document.getElementById('rated').textContent='Rated: five stars'">Rate it</span><span id="rated"></span></div>
+</div>
+</body></html>

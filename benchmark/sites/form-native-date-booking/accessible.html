@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Facility tour (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Peakline Fitness</span>
+  <nav aria-label="Main"><a href="#classes">Classes</a><a href="#membership">Membership</a><a href="#locations">Locations</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <h1>Book a facility tour</h1>
+  <form id="tour" novalidate>
+    <div class="field"><label for="tname">Full name</label><input id="tname" type="text" autocomplete="off"></div>
+    <div class="field"><label for="tdate">Tour date</label><input id="tdate" type="date" min="2026-01-01" max="2027-12-31"></div>
+    <div class="field"><label for="ttime">Tour time</label><select id="ttime"><option value="">Select</option><option>9:00 AM</option><option>1:00 PM</option><option>4:00 PM</option></select></div>
+    <button type="submit">Book tour</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  Bench.wire(document.getElementById('tour'), () => {
+    const f = { name: Bench.val('tname'), date: Bench.val('tdate'), time: Bench.val('ttime') };
+    if (!f.name || !f.date || !f.time) return 'Please complete every field.';
+    return f;
+  }, 'Tour booked');
+</script>
+</body>
+</html>

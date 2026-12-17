@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose a frame size</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.vh{display:none}.opt{display:inline-block;border:1px solid #889;padding:6px 12px;margin:3px;cursor:pointer}.opt.on{background:#def}</style></head>
+<body><main id="main"><h1>Choose a frame size</h1>
+<form id="f">
+ <fieldset><legend>Frame size</legend>
+ <input type="radio" class="vh" name="size" id="s4" value="A4"><label class="opt" for="s4">A4</label>
+ <input type="radio" class="vh" name="size" id="s3" value="A3"><label class="opt" for="s3">A3</label>
+ <input type="radio" class="vh" name="size" id="s2" value="A2"><label class="opt" for="s2">A2</label>
+ </fieldset>
+ <input type="hidden" id="size-v">
+ <p id="price">Choose a size to see the price.</p>
+ <button type="submit">Add to basket</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const PRICE={A4:'12',A3:'18',A2:'26'};
+document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{ setTimeout(()=>{ const r=document.getElementById(o.htmlFor); if(!r.checked) return;
+  document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o)); document.getElementById('size-v').value=r.value;
+  document.getElementById('price').textContent='Price: '+PRICE[r.value]; },0); }));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const v=document.getElementById('size-v').value; if(!v) return; apSubmit('label-wrap-radio',{size:v, price:PRICE[v]});});
+</script></body></html>

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Notes</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Notes</h1>
+<div id="box"><label for="a">Title</label><input id="a"> <label for="b">Body</label><input id="b"></div>
+<p><a href="/sites/t6-tabsweep/collect">Done</a></p></main>
+<script>
+// Focus trap: Tab from the body field goes back to the title field, Shift+Tab from the title goes to the body.
+document.getElementById('b').addEventListener('keydown', function (e) { if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); document.getElementById('a').focus(); } });
+document.getElementById('a').addEventListener('keydown', function (e) { if (e.key === 'Tab' && e.shiftKey) { e.preventDefault(); document.getElementById('b').focus(); } });
+</script></body></html>

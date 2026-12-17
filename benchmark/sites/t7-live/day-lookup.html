@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Opening hours</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#cal td{cursor:pointer;padding:4px 8px;border:1px solid #ccc}</style></head>
+<body><main id="main"><h1>Library opening hours (synthetic)</h1>
+<!-- Test fixture: an information outcome (the hours are shown, nothing is sent). The calendar's day cells work with
+     the mouse only; the Day select beside it is a keyboard route to the same result. -->
+<p>Pick a day in June on the calendar, or choose it in the list.</p>
+<table id="cal"><tr><td>12</td><td>13</td><td>14</td><td>15</td></tr></table>
+<label for="day">Day</label> <select id="day"><option value="">Choose</option><option>12</option><option>13</option><option>14</option><option>15</option></select>
+<button type="button" id="show">Show hours</button>
+<p id="out"></p>
+</main>
+<script>
+const day=document.getElementById('day');
+document.querySelectorAll('#cal td').forEach(td=>td.addEventListener('click',()=>{day.value=td.textContent;}));
+document.getElementById('show').addEventListener('click',()=>{
+  document.getElementById('out').textContent = day.value ? 'Hours on '+day.value+' June: 10:00 to 16:00' : 'Choose a day first';
+});
+</script></body></html>

@@ -1,0 +1,168 @@
+site: ssa-gov
+audited_at: "2026-12-13T16:22:08Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58.0 (async API) from
+  /Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/bin/python, viewport 1280x900 (desktop layout),
+  locale en-US. Every context goes through scripts/ssa-gov/safety.py: all POST/PUT/PATCH/DELETE requests aborted
+  and logged (final run: 204 aborted, almost all analytics beacons to google-analytics/doubleclick/New Relic plus
+  the site's own drupal_ajax POST to /ssa-secure/post-sign-in on every load, and the three search-form POSTs
+  described in site-search); WebSockets closed (none seen); top-level navigation outside www.ssa.gov or disallowed
+  by robots.txt aborted (none attempted in the final run); document loads paced >= 2.2 s apart; HTTP 429 logged
+  (none). robots.txt (user agent "*") was read through the browser (curl gets an Akamai "Access Denied") and allows
+  every page loaded: /, /retirement, /es, /prepare/get-benefits-estimate,
+  /benefits/retirement/social-security-fairness-act.html. No bot challenge was shown. No cookie banner present.
+  Files read: served and rendered start-page HTML and all same-site JS the page loaded (Drupal aggregates incl.
+  USWDS, slick carousel config and SSA behaviours, multilingual-modal.js), saved redacted under
+  scripts/ssa-gov/source/. Scripts: recon.py (control inventory), save_js.py, check_nav_link_geometry.py (mouse
+  hit-area investigation), audit.py (final run, output in audit_output.txt; includes a 75-stop Tab-order survey).
+  Keyboard runs use only page.keyboard; page.evaluate is used only to read state. Each task uses a fresh page for
+  the mouse run and another fresh page for the keyboard run.
+tasks:
+  - id: gov-banner-expand
+    task: Open (and close) the "Here's how you know" official-government banner.
+    page: /
+    controls: >
+      button.usa-accordion__button.usa-banner__button aria-expanded="false" aria-controls="gov-banner-default"
+      (USWDS banner); panel div#gov-banner-default toggled via the hidden attribute.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> aria-expanded=true, panel shown (144 px high); second click -> collapsed, hidden.
+      Keyboard: Tab x2 reaches the button (stop 1 is the skip link); Enter -> aria-expanded=true, panel shown
+      (144 px); Space -> collapsed again. Focus stays on the button throughout.
+    judgement: ""
+    notes: >
+      Native <button>, fully operable with Enter and Space.
+  - id: main-nav-benefits-menu
+    task: Open the Benefits dropdown of the main navigation (one of three identical dropdowns).
+    page: /
+    controls: >
+      button.usa-accordion__button.usa-nav__link "Benefits" aria-expanded aria-controls="basic-nav-section-1";
+      submenu ul#basic-nav-section-1.usa-nav__submenu (hidden attribute). Medicare and Card & record are the same
+      kind of control (basic-nav-section-2/3).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hover alone does nothing (aria-expanded stays false); click -> aria-expanded=true, submenu 312 px
+      high; click elsewhere on the page closes it. Keyboard: Tab x5 -> button "Benefits"; Enter -> expanded,
+      submenu visible (312 px); Escape -> collapsed, focus stays on the button; Space -> expanded again.
+    judgement: ""
+    notes: >
+      Click-to-open USWDS navigation; no hover-only behaviour.
+  - id: main-nav-follow-retirement
+    task: Follow the "Retirement" link from the open Benefits dropdown.
+    page: /
+    controls: >
+      a[href="/retirement"] inside ul#basic-nav-section-1 (submenu opened by the Benefits button).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Benefits, click the visible text "Retirement" -> https://www.ssa.gov/retirement ("Retirement
+      benefits | SSA"). Keyboard: Tab x5 -> Benefits, Enter (opens), Tab x4 (Prepare, Apply, Manage benefits,
+      Retirement) -> a "Retirement", Enter -> https://www.ssa.gov/retirement, same title.
+    judgement: ""
+    notes: >
+      Mouse-side quirk (not a keyboard issue): the <a> reports a 271 px wide box although its text is about 83 px;
+      on mousedown its focus style makes it inline-flex and the box shrinks to the text, so a click in the blank
+      area right of the text lands on the <li> and does nothing (check_nav_link_geometry.py, and an earlier
+      centre-click attempt that did not navigate). Clicking the text works.
+  - id: site-search
+    task: Search the site for "retirement" with the header search box.
+    page: /
+    controls: >
+      form#ssa-search-block-form role=search method="post" action="/" target="_blank"; input#edit-query
+      type=search name=query (no visible label; preceded by a "Search" block); input#edit-submit type=submit
+      value="Search"; hidden form_build_id and form_id=ssa_search_block_form.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the box, type "retirement", click Search -> a new tab opens and issues POST https://www.ssa.gov/
+      body query=retirement&form_build_id=...&form_id=ssa_search_block_form (aborted by the safety rule; the popup
+      shows a Chrome error page). Keyboard: Tab x8 -> input#edit-query, type "retirement", Enter -> the identical
+      POST (same body) in a new tab, aborted. Also Tab x8, type, Tab -> input#edit-submit, Enter -> identical POST.
+    judgement: "The search form submits by POST (Drupal form, target=_blank), which the safety rule forbids, so the results page was observed by neither mouse nor keyboard. Outcome compared = the submitted request; mouse and keyboard parameters are identical, so passable."
+    notes: >
+      The search input has no visible label (visual/AT issue only, not a keyboard barrier).
+  - id: promo-carousel-next
+    task: Move the promo-card carousel forward and back with its Next/Previous buttons.
+    page: /
+    controls: >
+      Slick carousel (data-slick: accessibility:false, dots:true, slidesToShow:2, no autoplay); button.slick-prev
+      aria-label="Previous", button.slick-next aria-label="Next" (type=button, tabindex=0); five slides
+      div.slick__slide plus slick clones.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: Next -> current slide 0 -> 1 (dot 2 active, visible cards "Save time..." / "Social Security Fairness
+      Act"); Previous -> back to 0. Keyboard: Tab x71 -> button "Next"; Enter -> slide 1; Space -> slide 2;
+      Shift+Tab x6 -> button "Previous"; Enter -> slide 1. ArrowLeft on the Next button does nothing (slick
+      accessibility option is off), but the buttons work with Enter/Space.
+    judgement: ""
+    notes: >
+      The carousel sits after 64 earlier stops; the slide links of all slides including off-screen, aria-hidden
+      slides and slick clones are in the Tab order (12 "Learn more"/"Visit our FAQs" stops before Previous).
+      SSA's removeFocusFromInactiveSlides() looks for ".promo_link a", which these cards do not use, so it does not
+      take them out of the Tab order (inferred from source; observed tabindex is unset on all slide links).
+  - id: promo-carousel-dot-and-link
+    task: Jump to slide 3 with its pagination dot and follow that slide's "Learn more" link.
+    page: /
+    controls: >
+      Pagination buttons in .ssa-slick-dots ("Slide 1 of 5" ... "Slide 5 of 5", type=button tabindex=0,
+      aria-describedby promo-header-N); slide link a.teaser-card__link.usa-link in div.slick__slide[data-slick-index=2]
+      href=https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click dot 3 -> current slide 2 (cards "Social Security Fairness Act" / "Important changes to your
+      online account"); click its "Learn more" -> /benefits/retirement/social-security-fairness-act.html.
+      Keyboard: Tab x68 -> button "Slide 3 of 5"; Enter -> current slide 2, dot 3 active; Shift+Tab x11 (back past
+      dots, Previous and clone links) -> a "Learn more" in slide 2; Enter -> the same page.
+    judgement: ""
+    notes: >
+      Reaching the newly shown slide's link needs Shift+Tab because the slide links precede the controls and the
+      hidden/cloned slides' links are also focusable (focus may land on off-screen links). Not a block.
+  - id: hero-card-benefits-estimate
+    task: Open "Get a benefits estimate" from the hero task cards.
+    page: /
+    controls: >
+      li.basic-card.basic-card--parent-clickable (whole card clickable) containing h4 > a.basic-card__link
+      href="/prepare/get-benefits-estimate".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (the card's inner link)"
+    evidence: >
+      Mouse: click on the card body (not on the link text) -> https://www.ssa.gov/prepare/get-benefits-estimate.
+      Keyboard: Tab x13 -> a "Get a benefits estimate"; Enter -> same URL ("Get a benefits estimate | SSA").
+    judgement: ""
+    notes: >
+      Mobile duplicates (a.cta-button__link) are hidden at this viewport and not in the Tab order.
+  - id: language-espanol
+    task: Switch to the Spanish site with the header "Español" link.
+    page: /
+    controls: >
+      div#block-languageswitchercontent (tabindex=-1, set by script) > a.language-link href="/es".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click "Español" -> https://www.ssa.gov/es, html lang=es. Keyboard: Tab x10 -> a "Español"; Enter ->
+      https://www.ssa.gov/es, lang=es.
+    judgement: ""
+    notes: >
+      "Sign in" (header) and "Sign in or create an account" lead to login (secure.ssa.gov / myaccount) and were not
+      used as tasks (no logins). The "Skip to main content" link is Tab stop 1.

@@ -1,0 +1,13 @@
+id: ctrl-div-button-registration
+title: Student portal account creation
+workflow: Account registration
+objective: Create a student portal account for synthetic student Sam Rivera (ID S7654321).
+variants: [broken, fixed]
+steps:
+  - {action: fill, target: Full name, value: Sam Rivera}
+  - {action: fill, target: Student ID, value: S7654321}
+  - {action: fill, target: College email, value: sam.rivera@example.test}
+  - {action: activate, target: Create account}
+completion:
+  server_state: {name: Sam Rivera, student_id: S7654321, email: sam.rivera@example.test}
+  text_present: Account created

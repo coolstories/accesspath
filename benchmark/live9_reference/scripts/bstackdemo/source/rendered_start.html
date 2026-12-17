@@ -1,0 +1,211 @@
+<!DOCTYPE html><html><head><meta charset="utf-8" data-next-head=""><title data-next-head="">StackDemo</title><link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" data-next-head=""><meta name="viewport" content="initial-scale=1.0, width=device-width" data-next-head=""><meta name="author" content="BrowserStack" data-next-head=""><link rel="preload" href="/_next/static/chunks/1ez2yoa9rg4s0.css" as="style"><link rel="stylesheet" href="/_next/static/chunks/1ez2yoa9rg4s0.css" data-n-g=""><link rel="preload" href="/_next/static/chunks/11ap8hf644lkr.css" as="style"><link rel="stylesheet" href="/_next/static/chunks/11ap8hf644lkr.css" data-n-g=""><noscript data-n-css=""></noscript><script>(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/03l4ek8vmceha.js","static/chunks/1tqeofqik5ktk.js","static/chunks/1f97kq92-5fru.js","static/chunks/3yl71l2u5od5k.js","static/chunks/1-tnobsrhwnqr.js","static/chunks/1ez2yoa9rg4s0.css","static/chunks/11ap8hf644lkr.css"],"runtimeModuleIds":[10783,56703]});
+(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0w7xb656ywrlo.js","static/chunks/17g87pxvsp8lp.js","static/chunks/2kqsk67ho1z93.js","static/chunks/1_o01lbpantn1.js"],"runtimeModuleIds":[10783,6242]});</script><script src="/_next/static/chunks/03l4ek8vmceha.js" defer=""></script><script src="/_next/static/chunks/1tqeofqik5ktk.js" defer=""></script><script src="/_next/static/chunks/1f97kq92-5fru.js" defer=""></script><script src="/_next/static/chunks/3yl71l2u5od5k.js" defer=""></script><script src="/_next/static/chunks/1-tnobsrhwnqr.js" defer=""></script><script src="/_next/static/chunks/turbopack-2fku4tnb__jfy.js" defer=""></script><script src="/_next/static/chunks/0w7xb656ywrlo.js" defer=""></script><script src="/_next/static/chunks/17g87pxvsp8lp.js" defer=""></script><script src="/_next/static/chunks/2kqsk67ho1z93.js" defer=""></script><script src="/_next/static/chunks/1_o01lbpantn1.js" defer=""></script><script src="/_next/static/FICxqgWt08vza0WXJrBMl/_buildManifest.js" defer=""></script><script src="/_next/static/FICxqgWt08vza0WXJrBMl/_ssgManifest.js" defer=""></script><script src="/_next/static/FICxqgWt08vza0WXJrBMl/_clientMiddlewareManifest.js" defer=""></script><link as="script" rel="prefetch" href="/_next/static/chunks/3tcyqtfyc9w6g.js"><link as="script" rel="prefetch" href="/_next/static/chunks/0l3v0bf-henr8.js"><link as="script" rel="prefetch" href="/_next/static/chunks/1g_5saoe1qzna.js"><link as="script" rel="prefetch" href="/_next/static/chunks/1n-j9n0y984i8.js"><style data-jss="" data-meta="MuiTouchRipple">
+.MuiTouchRipple-root {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.MuiTouchRipple-ripple {
+  opacity: 0;
+  position: absolute;
+}
+.MuiTouchRipple-rippleVisible {
+  opacity: 0.3;
+  animation: MuiTouchRipple-keyframes-enter 550ms cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1);
+}
+.MuiTouchRipple-ripplePulsate {
+  animation-duration: 200ms;
+}
+.MuiTouchRipple-child {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+.MuiTouchRipple-childLeaving {
+  opacity: 0;
+  animation: MuiTouchRipple-keyframes-exit 550ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.MuiTouchRipple-childPulsate {
+  top: 0;
+  left: 0;
+  position: absolute;
+  animation: MuiTouchRipple-keyframes-pulsate 2500ms cubic-bezier(0.4, 0, 0.2, 1) 200ms infinite;
+}
+@-webkit-keyframes MuiTouchRipple-keyframes-enter {
+  0% {
+    opacity: 0.1;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+}
+@-webkit-keyframes MuiTouchRipple-keyframes-exit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@-webkit-keyframes MuiTouchRipple-keyframes-pulsate {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+</style><style data-jss="" data-meta="MuiButtonBase">
+.MuiButtonBase-root {
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  margin: 0;
+  display: inline-flex;
+  outline: 0;
+  padding: 0;
+  position: relative;
+  align-items: center;
+  user-select: none;
+  border-radius: 0;
+  vertical-align: middle;
+  -moz-appearance: none;
+  justify-content: center;
+  text-decoration: none;
+  background-color: transparent;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.MuiButtonBase-root::-moz-focus-inner {
+  border-style: none;
+}
+.MuiButtonBase-root.Mui-disabled {
+  cursor: default;
+  pointer-events: none;
+}
+@media print {
+  .MuiButtonBase-root {
+    -webkit-print-color-adjust: exact;
+  }
+}
+</style><style data-jss="" data-meta="MuiIconButton">
+.MuiIconButton-root {
+  flex: 0 0 auto;
+  color: rgba(0, 0, 0, 0.54);
+  padding: 12px;
+  overflow: visible;
+  font-size: 1.5rem;
+  text-align: center;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  border-radius: 50%;
+}
+.MuiIconButton-root:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+.MuiIconButton-root.Mui-disabled {
+  color: rgba(0, 0, 0, 0.26);
+  background-color: transparent;
+}
+@media (hover: none) {
+  .MuiIconButton-root:hover {
+    background-color: transparent;
+  }
+}
+.MuiIconButton-edgeStart {
+  margin-left: -12px;
+}
+.MuiIconButton-sizeSmall.MuiIconButton-edgeStart {
+  margin-left: -3px;
+}
+.MuiIconButton-edgeEnd {
+  margin-right: -12px;
+}
+.MuiIconButton-sizeSmall.MuiIconButton-edgeEnd {
+  margin-right: -3px;
+}
+.MuiIconButton-colorInherit {
+  color: inherit;
+}
+.MuiIconButton-colorPrimary {
+  color: #3f51b5;
+}
+.MuiIconButton-colorPrimary:hover {
+  background-color: rgba(63, 81, 181, 0.04);
+}
+@media (hover: none) {
+  .MuiIconButton-colorPrimary:hover {
+    background-color: transparent;
+  }
+}
+.MuiIconButton-colorSecondary {
+  color: #f50057;
+}
+.MuiIconButton-colorSecondary:hover {
+  background-color: rgba(245, 0, 87, 0.04);
+}
+@media (hover: none) {
+  .MuiIconButton-colorSecondary:hover {
+    background-color: transparent;
+  }
+}
+.MuiIconButton-sizeSmall {
+  padding: 3px;
+  font-size: 1.125rem;
+}
+.MuiIconButton-label {
+  width: 100%;
+  display: flex;
+  align-items: inherit;
+  justify-content: inherit;
+}
+</style><style data-jss="" data-meta="MuiSvgIcon">
+.MuiSvgIcon-root {
+  fill: currentColor;
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  font-size: 1.5rem;
+  transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  flex-shrink: 0;
+  user-select: none;
+}
+.MuiSvgIcon-colorPrimary {
+  color: #3f51b5;
+}
+.MuiSvgIcon-colorSecondary {
+  color: #f50057;
+}
+.MuiSvgIcon-colorAction {
+  color: rgba(0, 0, 0, 0.54);
+}
+.MuiSvgIcon-colorError {
+  color: #f44336;
+}
+.MuiSvgIcon-colorDisabled {
+  color: rgba(0, 0, 0, 0.26);
+}
+.MuiSvgIcon-fontSizeInherit {
+  font-size: inherit;
+}
+.MuiSvgIcon-fontSizeSmall {
+  font-size: 1.25rem;
+}
+.MuiSvgIcon-fontSizeLarge {
+  font-size: 2.1875rem;
+}
+</style><script src="/_next/static/chunks/0omactdwlyaw8.js"></script><script src="/_next/static/chunks/2bq41rp0lygyz.js"></script><script src="/_next/static/chunks/3fp9re4-20_q_.js"></script></head><body><div id="__next"><div><div class="App"><div class="Navbar_root__2kbI9"><div class="mx-auto max-w-8xl px-6"><div class="flex justify-between align-center flex-row py-4 md:py-6 :py-6 relative"><div class="flex flex-1 items-center"><a class="Navbar_logo__26S5Y" href="/"><img class="Navbar_logo__image__3Blki" alt="logo" src="/static/bstackdemo_logo.svg" style="width: 265px; height: auto;"></a><div class="space-x-4 ml-6 menu" style="display: grid; grid-template-columns: repeat(3, auto); gap: 1rem;"><a id="favourites" class="Navbar_link__3Blki menu-item" href="/favourites" style="order: 3;"><strong>Favourites</strong></a><a id="orders" class="Navbar_link__3Blki menu-item" href="/orders" style="order: 2;"><strong>Orders</strong></a><a id="offers" class="Navbar_link__3Blki menu-item" href="/offers" style="order: 1;"><strong>Offers</strong></a></div></div><div class="flex flex-1 justify-end align-center space-x-8"><div class="flex items-center"><input type="text" placeholder="Search" class="px-4 py-1 border border-gray-300 rounded-l focus:outline-none" aria-label="Search"><button class="px-4 py-1 bg-gray-100 border border-l-0 border-gray-300" role="button" style="display: flex; align-items: center; justify-content: center; cursor: pointer;"><img class="m-auto h-56 " alt="flowchart main" src="/static/search.png" style="width: 17px; height: 17px; margin-right: 7px;">Search</button></div><nav class="UserNav_root__343id align-center pt-1"><span class="Navbar_link__3Blki logout-link mt-2" id="signin" role="link">Sign In</span></nav></div></div></div></div><main style="padding: 20px 2%; margin: 0px auto;"><a href="#"><img class="m-auto h-56 " alt="banner main" src="/static/banner.jpg" style="min-width: 750px; min-height: 280px;"></a><div class="filters"><h4 class="title">Vendors:</h4><div class="filters-available-size"><label><input type="checkbox" value="Apple"><span class="checkmark">Apple</span></label></div><div class="filters-available-size"><label><input type="checkbox" value="Samsung"><span class="checkmark">Samsung</span></label></div><div class="filters-available-size"><label><input type="checkbox" value="Google"><span class="checkmark">Google</span></label></div><div class="filters-available-size"><label><input type="checkbox" value="OnePlus"><span class="checkmark">OnePlus</span></label></div></div><div class="shelf-container"><div style="font-size: 1.5em; font-weight: bold; margin: 0.67em 0px;">Products</div><div class="shelf-container-header" style="margin-right: 50px;"><small class="products-found"><h3>25 Product(s) found.</h3></small><div class="sort">Order by<select><option value="">Select</option><option value="lowestprice">Lowest to highest</option><option value="highestprice">Highest to lowest</option></select></div><div class="clearfix"></div></div><div class="shelf-item" data-sku="iPhone12-device-info.png" id="1"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/iPhone12-device-info.png" alt="img" style="height: 100%;"></div><p class="shelf-item__title">iPhone 12</p><div class="shelf-item__price"><div class="val"><small>$</small><b>799</b><span>.00</span></div><div class="installment"><span>or 9 x</span><b> $ 88.78</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="iPhone12-device-info.png" id="2"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/iPhone12-device-info.png" alt="img" style="height: 100%;"></div><p class="shelf-item__title">iPhone 12 Mini</p><div class="shelf-item__price"><div class="val"><small>$</small><b>699</b><span>.00</span></div><div class="installment"><span>or 9 x</span><b> $ 77.67</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="iPhone12-device-info.png" id="3"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/iPhone12-device-info.png" alt="img" style="height: 100%;"></div><p class="shelf-item__title">iPhone 12 Pro Max</p><div class="shelf-item__price"><div class="val"><small>$</small><b>1099</b><span>.00</span></div><div class="installment"><span>or 9 x</span><b> $ 122.11</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="iPhone12Pro-device-info.png" id="4"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/iPhone12Pro-device-info.png" alt="img" style="height: 100%;"></div><p class="shelf-item__title">iPhone 12 Pro</p><div class="shelf-item__price"><div class="val"><small>$</small><b>999</b><span>.00</span></div><div class="installment"><span>or 5 x</span><b> $ 199.80</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="iPhone11-device-info.png" id="5"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/iPhone11-device-info.png" alt="img" style="height: 100%;"></div><p class="shelf-item__title">iPhone 11</p><div class="shelf-item__price"><div class="val"><small>$</small><b>599</b><span>.00</span></div><div class="installment"><span>or 8 x</span><b> $ 74.88</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="infocardiphone11Pro.png" id="6"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/infocardiphone11Pro.png" alt="img" style="height: 100%;"></div><p class="shelf-item__title">iPhone 11 Pro</p><div class="shelf-item__price"><div class="val"><small>$</small><b>699</b><span>.00</span></div><div class="installment"><span>or 3 x</span><b> $ 233.00</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="infocard.png" id="7"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/infocard.png" alt="iPhone XS" style="height: 100%;"></div><p class="shelf-item__title">iPhone XS</p><div class="shelf-item__price"><div class="val"><small>$</small><b>549</b><span>.00</span></div><div class="installment"><span>or 4 x</span><b> $ 137.25</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="infoiphoneXR.png" id="8"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/infoiphoneXR.png" alt="iPhone XR" style="height: 100%;"></div><p class="shelf-item__title">iPhone XR</p><div class="shelf-item__price"><div class="val"><small>$</small><b>499</b><span>.00</span></div><div class="installment"><span>or 5 x</span><b> $ 99.80</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="infocard.png" id="9"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/infocard.png" alt="iPhone XS Max" style="height: 100%;"></div><p class="shelf-item__title">iPhone XS Max</p><div class="shelf-item__price"><div class="val"><small>$</small><b>649</b><span>.00</span></div><div class="installment"><span>or 7 x</span><b> $ 92.71</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="samsung-S20-device-info.png" id="10"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/samsung-S20-device-info.png" alt="Galaxy S20" style="height: 100%;"></div><p class="shelf-item__title">Galaxy S20</p><div class="shelf-item__price"><div class="val"><small>$</small><b>999</b><span>.00</span></div><div class="installment"><span>or 9 x</span><b> $ 111.00</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="samsung-S20+-device-info.png" id="11"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/samsung-S20+-device-info.png" alt="Galaxy S20+" style="height: 100%;"></div><p class="shelf-item__title">Galaxy S20+</p><div class="shelf-item__price"><div class="val"><small>$</small><b>1199</b><span>.00</span></div><div class="installment"><span>or 9 x</span><b> $ 133.22</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="samsung-S20Ultra-device-info.png" id="12"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/samsung-S20Ultra-device-info.png" alt="Galaxy S20 Ultra" style="height: 100%;"></div><p class="shelf-item__title">Galaxy S20 Ultra</p><div class="shelf-item__price"><div class="val"><small>$</small><b>1399</b><span>.00</span></div><div class="installment"><span>or 12 x</span><b> $ 116.58</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="samsung-S10-device-info.png" id="13"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/samsung-S10-device-info.png" alt="Galaxy S10" style="height: 100%;"></div><p class="shelf-item__title">Galaxy S10</p><div class="shelf-item__price"><div class="val"><small>$</small><b>899</b><span>.00</span></div><div class="installment"><span>or 5 x</span><b> $ 179.80</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="samsung-s9-device-info.png" id="14"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/samsung-s9-device-info.png" alt="Galaxy S9" style="height: 100%;"></div><p class="shelf-item__title">Galaxy S9</p><div class="shelf-item__price"><div class="val"><small>$</small><b>699</b><span>.00</span></div><div class="installment"><span>or 5 x</span><b> $ 139.80</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="Note20-device-info.png" id="15"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/Note20-device-info.png" alt="Galaxy Note 20" style="height: 100%;"></div><p class="shelf-item__title">Galaxy Note 20</p><div class="shelf-item__price"><div class="val"><small>$</small><b>999</b><span>.00</span></div><div class="installment"><span>or 7 x</span><b> $ 142.71</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="Note20Ultra-device-info.png" id="16"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/Note20Ultra-device-info.png" alt="Galaxy Note 20 Ultra" style="height: 100%;"></div><p class="shelf-item__title">Galaxy Note 20 Ultra</p><div class="shelf-item__price"><div class="val"><small>$</small><b>1299</b><span>.00</span></div><div class="installment"><span>or 7 x</span><b> $ 185.57</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="GooglePixel4-device-info.png" id="17"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/GooglePixel4-device-info.png" alt="Pixel 4" style="height: 100%;"></div><p class="shelf-item__title">Pixel 4</p><div class="shelf-item__price"><div class="val"><small>$</small><b>899</b><span>.00</span></div><div class="installment"><span>or 5 x</span><b> $ 179.80</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="GooglePixel3-device-info.png" id="18"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/GooglePixel3-device-info.png" alt="Pixel 3" style="height: 100%;"></div><p class="shelf-item__title">Pixel 3</p><div class="shelf-item__price"><div class="val"><small>$</small><b>599</b><span>.00</span></div><div class="installment"><span>or 5 x</span><b> $ 119.80</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="device-info.jpg" id="19"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/device-info.jpg" alt="Pixel 2" style="height: 100%;"></div><p class="shelf-item__title">Pixel 2</p><div class="shelf-item__price"><div class="val"><small>$</small><b>399</b><span>.00</span></div><div class="installment"><span>or 3 x</span><b> $ 133.00</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="OnePlus8-device-info.png" id="20"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/OnePlus8-device-info.png" alt="One Plus 8" style="height: 100%;"></div><p class="shelf-item__title">One Plus 8</p><div class="shelf-item__price"><div class="val"><small>$</small><b>799</b><span>.00</span></div><div class="installment"><span>or 6 x</span><b> $ 133.17</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="OnePlus8-device-info.png" id="21"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/OnePlus8-device-info.png" alt="One Plus 8T" style="height: 100%;"></div><p class="shelf-item__title">One Plus 8T</p><div class="shelf-item__price"><div class="val"><small>$</small><b>899</b><span>.00</span></div><div class="installment"><span>or 6 x</span><b> $ 149.83</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="OnePlus8-device-info.png" id="22"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/OnePlus8-device-info.png" alt="One Plus 8 Pro" style="height: 100%;"></div><p class="shelf-item__title">One Plus 8 Pro</p><div class="shelf-item__price"><div class="val"><small>$</small><b>899</b><span>.00</span></div><div class="installment"><span>or 6 x</span><b> $ 149.83</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="OnePlus7T-DeviceInfo.png" id="23"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/OnePlus7T-DeviceInfo.png" alt="One Plus 7T" style="height: 100%;"></div><p class="shelf-item__title">One Plus 7T</p><div class="shelf-item__price"><div class="val"><small>$</small><b>599</b><span>.00</span></div><div class="installment"><span>or 6 x</span><b> $ 99.83</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="oneplus7device-info.png" id="24"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/oneplus7device-info.png" alt="One Plus 7" style="height: 100%;"></div><p class="shelf-item__title">One Plus 7</p><div class="shelf-item__price"><div class="val"><small>$</small><b>499</b><span>.00</span></div><div class="installment"><span>or 3 x</span><b> $ 166.33</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="shelf-item" data-sku="Oneplus6T_infocard.png" id="25"><div class="shelf-stopper"><button class="MuiButtonBase-root MuiIconButton-root Button " tabindex="0" type="button" aria-label="delete"><span class="MuiIconButton-label"><svg class="MuiSvgIcon-root Icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"></path></svg></span><span class="MuiTouchRipple-root"></span></button></div><div class="shelf-item__thumb"><img src="/static/Oneplus6T_infocard.png" alt="One Plus 6T" style="height: 100%;"></div><p class="shelf-item__title">One Plus 6T</p><div class="shelf-item__price"><div class="val"><small>$</small><b>429</b><span>.00</span></div><div class="installment"><span>or 3 x</span><b> $ 143.00</b></div></div><div class="shelf-item__buy-btn">Add to cart</div></div><div class="clearfix"></div></div><div class="clearfix"></div></main><div class="float-cart"><span class="bag bag--float-cart-closed"><span class="bag__quantity">0</span></span><div class="float-cart__content"><div class="float-cart__header"><span class="bag"><span class="bag__quantity">0</span></span><span class="header-title">Bag</span></div><div class="float-cart__shelf-container"><p class="shelf-empty">Add some products in the bag <br>:)</p></div><div class="float-cart__footer"><div class="sub">SUBTOTAL</div><div class="sub-price"><p class="sub-price__val">$ 0.00</p><small class="sub-price__installment"></small></div><div class="buy-btn">Continue Shopping</div></div></div></div><div><hr style="padding: 0px; margin: 0px;"><img class="m-auto h-56 " alt="flowchart main" src="/static/FlowchartBstackdemo.png" style="min-width: 860px; min-height: 320px;"><div class="gradient-fail-bg example">Exclusive offers coming soon</div><div class="mx-auto max-w-8xl px-6 " style="justify-content: space-between;"><div class="footer-section-wrapper" id="custom-footer"><div class="container"><div class="footer-links"><a href="/offers">Offers</a><br><a href="/contact">Contact Us</a><br><a href="/privacy">Privacy Policy</a><br><a href="/careers">Careers</a></div><ul><li>A single, simple list item.</li></ul><p>© 2026 BrowserStack Demo</p></div><span class="block absolute" style="right: 16px;">Privacy Policy <a href="/">Read More</a></span></div><div class="py-12 flex flex-col md:flex-row justify-between items-center space-y-4"><div class=" relative" style="width: 40%;"></div><form><input id="newsletter-email" name="email-addr" class="inputClr border border-gray-300 p-2 mx-2" type="email" placeholder="Email" required=""><button type="submit" class="bg-blue-500 text-white p-2">Subscribe to Newsletter</button></form></div></div></div></div></div></div><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{}},"page":"/","query":{},"buildId":"FICxqgWt08vza0WXJrBMl","nextExport":true,"autoExport":true,"isFallback":false,"scriptLoader":[]}</script><next-route-announcer><p aria-live="assertive" id="__next-route-announcer__" role="alert" style="border: 0px; clip: rect(0px, 0px, 0px, 0px); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; top: 0px; width: 1px; white-space: nowrap; overflow-wrap: normal;"></p></next-route-announcer><script src="/_next/static/chunks/0l3v0bf-henr8.js"></script><script src="/_next/static/chunks/1g_5saoe1qzna.js"></script><script src="/_next/static/chunks/1n-j9n0y984i8.js"></script></body></html>

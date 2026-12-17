@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Course picker</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #fff; margin: 0; padding: 10px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.course { border: 1px solid #1b78b8; border-radius: 6px; padding: 10px; cursor: pointer; }
+.course b { display: block; color: #0f3d63; }
+.course span { font-size: 13px; color: #4b6476; }
+.course.on { background: #0f3d63; } .course.on b, .course.on span { color: #fff; }
+</style></head>
+<body><div class="grid"><div class="course" data-course="Penguins"><b>Penguins</b><span>Ages 4 to 6, Saturdays 09:00</span></div><div class="course" data-course="Snowflakes"><b>Snowflakes</b><span>Ages 7 to 11, Saturdays 10:00</span></div><div class="course" data-course="Teen Starters"><b>Teen Starters</b><span>Ages 12 to 16, Wednesdays 17:30</span></div><div class="course" data-course="Adult Beginners"><b>Adult Beginners</b><span>Ages 17 and over, Tuesdays 19:30</span></div></div>
+<script>
+document.querySelectorAll('.course').forEach(function (c) {
+  c.addEventListener('click', function () {
+    document.querySelectorAll('.course').forEach(function (x) { x.classList.toggle('on', x === c); });
+    parent.postMessage({kind: 'course', course: c.dataset.course}, location.origin);
+  });
+});
+</script></body></html>

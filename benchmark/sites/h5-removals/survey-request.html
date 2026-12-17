@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a survey | Kestrel &amp; Lane Removals</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#fbf7f2;font-family:"Trebuchet MS",system-ui,sans-serif}
+.site-header{background:#0f5257;border-bottom:4px solid #e0a458}
+.site-header .brand{display:flex;align-items:center;gap:8px}
+.site-header nav a{color:#f1ece4}
+main{border-color:#e6dccf;border-top:4px solid #0f5257}
+button,.btn{background:#0f5257;border-color:#0f5257;border-radius:2px}
+button.secondary{background:#fff;color:#0f5257}
+:focus-visible{outline-color:#d9480f}
+.site-footer a{color:#0f5257}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+.svc li{border:1px solid #e6dccf;padding:12px;background:#fffdf9}
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="4" width="20" height="12" fill="#e0a458"/><path d="M21 8h7l4 5v3H21z" fill="#f3d9b1"/><circle cx="8" cy="18" r="3" fill="#222"/><circle cx="26" cy="18" r="3" fill="#222"/></svg>Kestrel &amp; Lane Removals</span><nav aria-label="Main"><a href="/sites/h5-removals/home">Home</a><a href="/sites/h5-removals/quote">Get a quote</a><a href="/sites/h5-removals/services">Services</a><a href="/sites/h5-removals/packing">Packing shop</a><a href="/sites/h5-removals/after-move">After your move</a></nav></header>
+<main>
+<h1>Request a survey by email</h1>
+<p class="lede">Tell us when suits you and we will confirm by email.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="rday">Day</label>
+    <select id="rday"><option value="">Choose a day</option><option>Monday 3 May</option><option>Tuesday 4 May</option><option>Wednesday 5 May</option><option>Thursday 6 May</option><option>Friday 7 May</option></select></div>
+  <div class="field"><label for="rtime">Time</label>
+    <select id="rtime"><option value="">Choose a time</option><option>09:00</option><option>10:30</option><option>13:00</option><option>14:30</option><option>16:00</option></select></div>
+  <div class="field"><label for="rname">Your name</label><input type="text" id="rname"></div>
+  <div class="field"><label for="remail">Email</label><input type="email" id="remail"></div>
+  <button type="submit">Send my request</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-removals/review">Leave a review</a> <a href="/sites/h5-removals/services">All services</a> <a href="/sites/h5-removals/quote">Free quote</a></p><p>&copy; 2027 Kestrel &amp; Lane Removals. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('rday')) return 'Choose a day.';
+  if (!Bench.val('rtime')) return 'Choose a time.';
+  if (!Bench.val('rname')) return 'Enter your name.';
+  if (!/^\S+@\S+\.\S+$/.test(Bench.val('remail'))) return 'Enter your email address.';
+  return { date: Bench.val('rday'), time: Bench.val('rtime'), name: Bench.val('rname'), email: Bench.val('remail') };
+}, 'We have your survey request');
+</script>
+</body>
+</html>

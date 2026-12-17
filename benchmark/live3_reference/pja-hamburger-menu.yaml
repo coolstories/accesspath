@@ -1,0 +1,55 @@
+site: pja-hamburger-menu
+audited_at: "2026-12-11T07:27:02Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright 145 Chromium (headless shell), viewport 1280x900, macOS host. Every context
+  aborted POST/PUT/PATCH/DELETE, WebSocket connections and any top-level navigation off
+  https://pauljadam.com/demos/hamburger-menu.html (none were attempted; the menu links are href="#"
+  same-document links). A click logger (capturing click events with isTrusted/detail) and state probes
+  were injected read-only. The served HTML and its inline openNav/closeNav script were read in full
+  (scripts/pja-hamburger-menu/source/). Scripts: scripts/pja-hamburger-menu/audit.py (raw output
+  audit_output.txt), shared safety helper scripts/pja4_helpers.py. The "Back to Demos", "Learn more"
+  and w3schools links lead off the page and were not treated as tasks.
+tasks:
+  - id: open-menu-and-choose-link
+    task: Open the side navigation menu with the hamburger button and activate one of its links (About, Services, Clients, Contact).
+    page: /demos/hamburger-menu.html
+    controls: >
+      <button id="opennav" aria-label="Navigation Menu" aria-expanded="false" onclick="openNav()">
+      (hamburger glyph). openNav() widens nav#mySidenav to 250px, sets visibility:visible, sets
+      aria-hidden=true on main, tabindex=-1 on main's links, disables main's buttons and focuses the close
+      button after 500 ms. Menu items are <a href="#"> links inside the nav (visibility:hidden while
+      closed).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click on hamburger centre -> nav width 250px, visibility visible, focus on #closenav; click
+      on "Services" -> URL becomes ...hamburger-menu.html#, click logged on a "Services" (trusted).
+      Keyboard (fresh page): Tab x3 -> button#opennav, Enter -> nav open (width 250px, visible), focus
+      moved to button#closenav "Close Navigation Menu"; Tab x2 -> a "Services", Enter -> URL ...#, click
+      event logged on a "Services" (trusted, detail=0) - same outcome as the mouse. Space on the
+      hamburger also opens the menu. Tab cycle while open: About, Services, Clients, Contact, body (main
+      content links removed from the Tab order as intended).
+    notes: >
+      aria-expanded stays "false" after opening (never updated). Escape does not close the menu (no key
+      handler; state unchanged after Escape). Focus is not trapped: after Contact, Tab goes to <body>
+      and then back into the nav. The menu links are placeholders (href="#"), so "navigation" is only a
+      hash change. Focus outline is a strong 3px orangered.
+  - id: close-menu
+    task: Close the open side navigation menu and return to the page content.
+    page: /demos/hamburger-menu.html
+    controls: >
+      <button id="closenav" class="closebtn" aria-label="Close Navigation Menu" onclick="closeNav()">x
+      </button> inside the nav; closeNav() collapses the nav, restores main and focuses #opennav.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click on the x close button -> nav width 0px, visibility hidden, main aria-hidden removed,
+      focus returned to #opennav. Keyboard: with the menu open and focus on Services, Shift+Tab x2 ->
+      button#closenav, Enter -> nav width 0px, hidden, focus on button#opennav. In a separate run, Space
+      on the hamburger opened the menu (focus auto-moved to close) and Space on the close button closed
+      it (focus back on the hamburger).
+    notes: >
+      No Escape-to-close. Closing restores focus to the hamburger button correctly.

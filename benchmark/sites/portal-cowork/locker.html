@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lockers · Lanternworks Commons</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f0f8; }
+.site-header { background: #3b2a5a; }
+main { border-radius: 14px; border-color: #d9d0ea; box-shadow: 0 6px 20px rgba(59,42,90,.08); }
+button, .btn { background: #6a4fa3; border-color: #6a4fa3; border-radius: 999px; padding: 8px 20px; }
+input[type=text], input[type=email], select, textarea { border-radius: 8px; }
+.site-footer a { color: #6a4fa3; }
+.aside { margin-top: 18px; font-size: 14px; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid #c9bde3; border-radius: 999px; overflow: hidden; background: #fff; }
+.stepper .st { width: 38px; height: 34px; line-height: 34px; text-align: center; font-size: 20px; color: #6a4fa3; cursor: pointer; user-select: none; }
+.stepper .st:hover { background: #efe9fb; }
+.stepper output { min-width: 40px; text-align: center; font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Lanternworks Commons</span><nav><a href="/sites/portal-cowork/home">Home</a></nav></header>
+<main>
+<h1>Rent a locker</h1>
+<p class="lede">Lockers are on the lower ground floor, next to the showers.</p>
+<form id="lk" novalidate>
+  <div class="field"><label for="lk-name">Member name</label><input type="text" id="lk-name"></div>
+  <fieldset><legend>Locker size</legend>
+    <label><input type="radio" name="size" value="Small"> Small (shoebox)</label><br>
+    <label><input type="radio" name="size" value="Medium"> Medium (backpack)</label><br>
+    <label><input type="radio" name="size" value="Tall"> Tall (coat and bag)</label>
+  </fieldset>
+  <div class="field"><span class="label">Months</span>
+    <div class="stepper" id="lk-step"><span class="st" data-d="-1">&minus;</span><output id="lk-months">0</output><span class="st" data-d="1">+</span></div>
+    <p class="hint">Billed monthly with your membership.</p></div>
+  <button type="submit">Rent locker</button>
+</form>
+</main>
+<footer class="site-footer">Lanternworks Commons member services (fictional). <a href="/sites/portal-cowork/home">Member desk</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  let months = 0;
+  const out = document.getElementById('lk-months');
+  document.getElementById('lk-step').addEventListener('pointerdown', (e) => {
+    const s = e.target.closest('.st');
+    if (!s) return;
+    e.preventDefault();
+    months = Math.max(0, Math.min(12, months + Number(s.dataset.d)));
+    out.textContent = String(months);
+  });
+  const form = document.getElementById('lk');
+  Bench.wire(form, () => {
+    const size = form.querySelector('input[name=size]:checked');
+    if (!Bench.val('lk-name')) return 'Add the member name.';
+    if (!size) return 'Choose a locker size.';
+    if (months < 1) return 'Choose for how many months.';
+    return { name: Bench.val('lk-name'), size: size.value, months: String(months) };
+  }, 'Locker reserved');
+})();
+</script>
+</body>
+</html>

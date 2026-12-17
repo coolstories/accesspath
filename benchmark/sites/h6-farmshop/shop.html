@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Click and collect | Hollin Farm Shop</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3eee2; font-family: "Trebuchet MS", system-ui, sans-serif; }
+.hf-top { background: #3d5a2a; padding: 0 26px; display: flex; align-items: stretch; gap: 26px; }
+.hf-brand { color: #fff8e6; font: 700 21px "Trebuchet MS", sans-serif; text-decoration: none; padding: 14px 0; }
+.hf-top nav { display: flex; gap: 2px; align-items: stretch; }
+.hf-top nav a { color: #f1ecd8; text-decoration: none; padding: 16px 12px; }
+.hf-top nav a:hover { background: #2f4720; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(60, 50, 20, .12); max-width: 800px; }
+h1 { color: #3d5a2a; font-size: 25px; }
+button, .btn { background: #b4572a; border-color: #b4572a; border-radius: 20px; }
+button.secondary { background: #fff; color: #7e3a1a; border-color: #b4572a; }
+.hf-foot { max-width: 800px; margin: 0 auto 30px; font-size: 13px; color: #6b6450; }
+.hf-foot a { color: #3d5a2a; margin-right: 14px; }
+.promo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.promo > * { background: #fbf7ec; border: 1px solid #d8cfb4; border-radius: 8px; padding: 12px; }
+
+
+.plist { list-style: none; padding: 0; margin: 0 0 12px; max-height: 300px; overflow: auto; border: 1px solid #d8cfb4; border-radius: 8px; }
+.plist li { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid #efe8d3; }
+.plist button { padding: 3px 14px; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #2b2b22; color: #fff; padding: 10px 16px; border-radius: 8px; min-height: 0; }
+.toast:empty, .toast.off { display: none; }</style>
+</head>
+<body>
+<header class="hf-top">
+  <a class="hf-brand" href="/sites/h6-farmshop/home">Hollin Farm Shop</a>
+  <nav aria-label="Shop">
+    <a href="/sites/h6-farmshop/shop">Click &amp; collect</a>
+    <a href="/sites/h6-farmshop/veg-box">Veg boxes</a>
+    <a href="/sites/h6-farmshop/deliveries">Deliveries</a>
+    <a href="/sites/h6-farmshop/christmas-hub">Christmas</a>
+    <a href="/sites/h6-farmshop/pick-your-own">Pick your own</a>
+    <a href="/sites/h6-farmshop/feedback">Reviews</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Click &amp; collect</h1>
+<p class="lede">Order before 10am and collect from the shop the same afternoon.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="sh-q">Search the shop</label><input type="text" id="sh-q" autocomplete="off"><p class="hint" id="sh-count" aria-live="polite"></p></div>
+  <ul class="plist" id="sh-list"><li data-name="Damson jam"><span>Damson jam</span><button type="button" class="add secondary" data-item="Damson jam">Add<span class="sr-only"> Damson jam</span></button></li><li data-name="Strawberry jam"><span>Strawberry jam</span><button type="button" class="add secondary" data-item="Strawberry jam">Add<span class="sr-only"> Strawberry jam</span></button></li><li data-name="Free-range eggs (6)"><span>Free-range eggs (6)</span><button type="button" class="add secondary" data-item="Free-range eggs (6)">Add<span class="sr-only"> Free-range eggs (6)</span></button></li><li data-name="Sourdough loaf"><span>Sourdough loaf</span><button type="button" class="add secondary" data-item="Sourdough loaf">Add<span class="sr-only"> Sourdough loaf</span></button></li><li data-name="Farmhouse cheddar"><span>Farmhouse cheddar</span><button type="button" class="add secondary" data-item="Farmhouse cheddar">Add<span class="sr-only"> Farmhouse cheddar</span></button></li><li data-name="Leeks (bunch)"><span>Leeks (bunch)</span><button type="button" class="add secondary" data-item="Leeks (bunch)">Add<span class="sr-only"> Leeks (bunch)</span></button></li><li data-name="Carrots (1 kg)"><span>Carrots (1 kg)</span><button type="button" class="add secondary" data-item="Carrots (1 kg)">Add<span class="sr-only"> Carrots (1 kg)</span></button></li><li data-name="Red cabbage"><span>Red cabbage</span><button type="button" class="add secondary" data-item="Red cabbage">Add<span class="sr-only"> Red cabbage</span></button></li><li data-name="Apple juice"><span>Apple juice</span><button type="button" class="add secondary" data-item="Apple juice">Add<span class="sr-only"> Apple juice</span></button></li><li data-name="Pork sausages (6)"><span>Pork sausages (6)</span><button type="button" class="add secondary" data-item="Pork sausages (6)">Add<span class="sr-only"> Pork sausages (6)</span></button></li><li data-name="Smoked bacon"><span>Smoked bacon</span><button type="button" class="add secondary" data-item="Smoked bacon">Add<span class="sr-only"> Smoked bacon</span></button></li><li data-name="Runny honey"><span>Runny honey</span><button type="button" class="add secondary" data-item="Runny honey">Add<span class="sr-only"> Runny honey</span></button></li><li data-name="Oat biscuits"><span>Oat biscuits</span><button type="button" class="add secondary" data-item="Oat biscuits">Add<span class="sr-only"> Oat biscuits</span></button></li><li data-name="Butternut squash"><span>Butternut squash</span><button type="button" class="add secondary" data-item="Butternut squash">Add<span class="sr-only"> Butternut squash</span></button></li><li data-name="Rapeseed oil"><span>Rapeseed oil</span><button type="button" class="add secondary" data-item="Rapeseed oil">Add<span class="sr-only"> Rapeseed oil</span></button></li><li data-name="Fruit cake"><span>Fruit cake</span><button type="button" class="add secondary" data-item="Fruit cake">Add<span class="sr-only"> Fruit cake</span></button></li></ul>
+  <div class="toast" id="sh-toast" role="status" aria-live="polite"><span id="sh-toast-msg"></span> <button type="button" id="sh-undo" class="secondary" hidden>Undo</button></div>
+  <h2>Your basket</h2>
+  <ul id="sh-basket"><li class="hint">Nothing yet</li></ul>
+  <div class="field"><label for="sh-slot">Collection time</label><select id="sh-slot"><option value="">Choose a time</option><option>Today 2pm to 3pm</option><option>Today 3pm to 4pm</option><option>Saturday 10am to 11am</option><option>Saturday 11am to 12pm</option></select></div>
+  <div class="field"><label for="sh-name">Name for the order</label><input type="text" id="sh-name"></div>
+  <button type="submit">Reserve for collection</button>
+</form>
+</main>
+<footer class="hf-foot">
+  <p>Open Tuesday to Sunday, 9 till 5. <a href="/sites/h6-farmshop/deliveries">Delivery information</a> <a href="/sites/h6-farmshop/home">Home</a></p>
+  <p>Hollin Farm Shop is a fictional business on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+
+var basket = [], timer = null;
+var toast = document.getElementById('sh-toast'), undo = document.getElementById('sh-undo');
+toast.classList.add('off');
+function drawBasket() {
+  var ul = document.getElementById('sh-basket'); ul.innerHTML = '';
+  if (!basket.length) { ul.innerHTML = '<li class="hint">Nothing yet</li>'; return; }
+  basket.forEach(function (b) { var li = document.createElement('li'); li.textContent = b; ul.append(li); });
+}
+function say(text, withUndo) {
+  toast.classList.remove('off'); document.getElementById('sh-toast-msg').textContent = text; undo.hidden = !withUndo;
+  clearTimeout(timer); timer = setTimeout(function () { toast.classList.add('off'); undo.hidden = true; }, 10000);
+}
+document.getElementById('sh-list').addEventListener('click', function (e) {
+  var b = e.target.closest('button.add'); if (!b) return;
+  basket.push(b.dataset.item); drawBasket(); say(b.dataset.item + ' added to your basket.', true);
+});
+undo.addEventListener('click', function () { var it = basket.pop(); drawBasket(); say(it ? it + ' removed.' : 'Nothing to undo.', false); });
+document.getElementById('sh-q').addEventListener('input', function (e) {
+  var q = e.target.value.trim().toLowerCase(), n = 0;
+  document.querySelectorAll('#sh-list li').forEach(function (li) { var on = li.dataset.name.toLowerCase().indexOf(q) >= 0; li.hidden = !on; if (on) n++; });
+  document.getElementById('sh-count').textContent = q ? n + ' products match' : '';
+});
+Bench.wire(document.getElementById('f'), function () {
+  var f = {items: basket.join(', '), slot: Bench.val('sh-slot'), name: Bench.val('sh-name')};
+  if (!basket.length) return 'Your basket is empty.';
+  if (!f.slot) return 'Choose a collection time.';
+  if (!f.name) return 'Please enter a name for the order.';
+  return f;
+}, 'Your order is reserved for collection');
+</script>
+</body>
+</html>

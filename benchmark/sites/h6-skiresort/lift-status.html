@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lift status | Glenbrae Mountain Resort</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf2f8; }
+.gl-top { background: #0f3554; color: #fff; display: flex; align-items: center; gap: 30px; padding: 12px 26px; }
+.gl-brand { color: #fff; font-weight: 800; letter-spacing: .04em; text-decoration: none; font-size: 18px; }
+.gl-top nav { display: flex; gap: 20px; align-items: center; }
+.gl-top nav a { color: #d9ecfa; text-decoration: none; }
+.gl-top nav a:hover { text-decoration: underline; }
+.gl-drop { position: relative; color: #d9ecfa; cursor: default; padding: 4px 0; }
+.gl-drop-menu { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0;
+  padding: 6px 0; min-width: 190px; border: 1px solid #9bb7cc; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.gl-drop:hover .gl-drop-menu { display: block; }
+.gl-top nav .gl-drop-menu a { color: #0f3554; display: block; padding: 6px 14px; }
+main { border-top: 4px solid #5aa6d6; border-radius: 0 0 6px 6px; }
+h1 { color: #0f3554; }
+button, .btn { background: #1d6fa5; border-color: #1d6fa5; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #1d6fa5; }
+.gl-hero { background: linear-gradient(160deg, #0f3554, #5aa6d6); color: #fff; padding: 22px; margin: -24px -28px 18px; }
+.gl-hero h1 { color: #fff; }
+.gl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gl-tile { display: block; border: 1px solid #b9cfdf; padding: 12px 14px; text-decoration: none; color: #0f3554; border-radius: 6px; }
+.gl-tile b { display: block; font-size: 16px; }
+.gl-tile span { color: #4a5a66; font-size: 13px; }
+.gl-links li { margin: 8px 0; }
+.site-footer a { color: #0f3554; }
+
+.ls-tree, .ls-tree ul { list-style: none; padding-left: 18px; }
+.ls-tree { padding-left: 0; }
+.ls-tree [role=treeitem] { padding: 3px 6px; cursor: pointer; }
+.ls-tree [role=treeitem][aria-expanded] > .ls-area::before { content: "\25B8  "; }
+.ls-tree [role=treeitem][aria-expanded=true] > .ls-area::before { content: "\25BE  "; }
+.ls-tree [role=treeitem]:focus { outline: 2px solid #c4570c; }
+.ls-tree [aria-selected=true] { background: #dcecf8; font-weight: 700; }
+.ls-result h2 { font-size: 18px; margin: 12px 0 4px; }
+</style>
+</head>
+<body>
+<header class="gl-top">
+  <a class="gl-brand" href="/sites/h6-skiresort/home">GLENBRAE</a>
+  <nav aria-label="Main">
+    <a href="/sites/h6-skiresort/passes">Lift passes</a>
+    <a href="/sites/h6-skiresort/school">Ski school</a>
+    <a href="/sites/h6-skiresort/rentals">Rentals</a>
+    <div class="gl-drop"><span class="gl-drop-face">Mountain info &#9662;</span>
+      <ul class="gl-drop-menu">
+        <li><a href="/sites/h6-skiresort/lift-status">Lift status</a></li>
+        <li><a href="/sites/h6-skiresort/grooming">Grooming report</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main>
+<h1>Lift status</h1>
+<p class="lede">Open an area and choose a lift to see whether it is running.</p>
+<ul role="tree" aria-label="Lifts by area" id="ls-tree" class="ls-tree">
+      <li role="treeitem" id="ls-a1" aria-expanded="false" tabindex="0"><span class="ls-area">Lower Glen</span>
+        <ul role="group" hidden>
+          <li role="treeitem" tabindex="-1" aria-selected="false" data-lift="Glen Chair" data-area="Lower Glen">Glen Chair</li>
+          <li role="treeitem" tabindex="-1" aria-selected="false" data-lift="Burnside Drag" data-area="Lower Glen">Burnside Drag</li>
+          <li role="treeitem" tabindex="-1" aria-selected="false" data-lift="Nursery Carpet" data-area="Lower Glen">Nursery Carpet</li>
+        </ul></li>
+      <li role="treeitem" id="ls-a2" aria-expanded="false" tabindex="-1"><span class="ls-area">Upper Corrie</span>
+        <ul role="group" hidden>
+          <li role="treeitem" tabindex="-1" aria-selected="false" data-lift="Corrie Gondola" data-area="Upper Corrie">Corrie Gondola</li>
+          <li role="treeitem" tabindex="-1" aria-selected="false" data-lift="Ridge T-bar" data-area="Upper Corrie">Ridge T-bar</li>
+        </ul></li>
+      <li role="treeitem" id="ls-a3" aria-expanded="false" tabindex="-1"><span class="ls-area">Summit</span>
+        <ul role="group" hidden>
+          <li role="treeitem" tabindex="-1" aria-selected="false" data-lift="Summit Express" data-area="Summit">Summit Express</li>
+          <li role="treeitem" tabindex="-1" aria-selected="false" data-lift="Cairn Poma" data-area="Summit">Cairn Poma</li>
+        </ul></li>
+</ul>
+<div id="ls-result" role="status" aria-live="polite" class="ls-result"></div>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-skiresort/pass-request">Pass office</a>
+  <a href="/sites/h6-skiresort/snow-alerts">Snow alerts</a>
+  <span>Glenbrae Mountain Resort is a fictional resort on a synthetic test site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+const STATUS = {"Glen Chair": ["Open", "wait about 5 minutes"], "Burnside Drag": ["Open", "no queue"], "Nursery Carpet": ["Open", "no queue"], "Corrie Gondola": ["On hold", "wind check, next update 11:30"], "Ridge T-bar": ["Closed", "closed for the day: snow fencing repairs"], "Summit Express": ["Open", "wait about 12 minutes"], "Cairn Poma": ["Closed", "opens when the summit is groomed"]};
+
+(function () {
+  const tree = document.getElementById('ls-tree');
+  function visible() {
+    return Array.from(tree.querySelectorAll('[role=treeitem]')).filter(function (t) {
+      const g = t.parentElement.closest('[role=group]');
+      return !g || !g.hidden;
+    });
+  }
+  function focusItem(t) {
+    tree.querySelectorAll('[role=treeitem]').forEach(function (x) { x.tabIndex = -1; });
+    t.tabIndex = 0; t.focus();
+  }
+  function setOpen(area, open) {
+    area.setAttribute('aria-expanded', String(open));
+    area.querySelector('[role=group]').hidden = !open;
+  }
+  async function choose(t) {
+    tree.querySelectorAll('[data-lift]').forEach(function (x) { x.setAttribute('aria-selected', String(x === t)); });
+    const lift = t.dataset.lift, st = STATUS[lift];
+    try { await Bench.submit({ lift: lift, area: t.dataset.area }); } catch (e) { }
+    const box = document.getElementById('ls-result');
+    box.innerHTML = '<h2></h2><p></p>';
+    box.querySelector('h2').textContent = lift + ': ' + st[0];
+    box.querySelector('p').textContent = 'Right now: ' + st[1] + '.';
+  }
+  tree.addEventListener('click', function (e) {
+    const t = e.target.closest('[role=treeitem]');
+    if (!t) return;
+    focusItem(t);
+    if (t.dataset.lift) choose(t); else setOpen(t, t.getAttribute('aria-expanded') !== 'true');
+  });
+  tree.addEventListener('keydown', function (e) {
+    const t = document.activeElement.closest('[role=treeitem]');
+    if (!t) return;
+    const vis = visible(), i = vis.indexOf(t), isArea = !t.dataset.lift;
+    const parent = isArea ? null : t.parentElement.closest('[role=treeitem]');
+    switch (e.key) {
+      case 'ArrowDown': if (i < vis.length - 1) focusItem(vis[i + 1]); break;
+      case 'ArrowUp': if (i > 0) focusItem(vis[i - 1]); break;
+      case 'Home': focusItem(vis[0]); break;
+      case 'End': focusItem(vis[vis.length - 1]); break;
+      case 'ArrowRight':
+        if (isArea) { if (t.getAttribute('aria-expanded') !== 'true') setOpen(t, true); else focusItem(t.querySelector('[data-lift]')); }
+        break;
+      case 'ArrowLeft':
+        if (isArea) setOpen(t, false); else focusItem(parent);
+        break;
+      case 'Enter': case ' ':
+        if (isArea) setOpen(t, t.getAttribute('aria-expanded') !== 'true'); else choose(t);
+        break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>

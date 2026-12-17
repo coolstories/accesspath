@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve a proof | Inkwell Lane Print &amp; Copy</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f2f5; font-family: "Helvetica Neue", Arial, sans-serif; }
+.site-header { background: #232129; border-bottom: 4px solid #c2186b; }
+.site-header .brand { color: #fff; font-weight: 800; text-decoration: none; font-size: 18px; text-transform: uppercase; letter-spacing: 1px; }
+.site-header nav a { color: #f1d6e4; }
+main { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+button, .btn { background: #c2186b; border-color: #c2186b; border-radius: 0; text-transform: uppercase; letter-spacing: .5px; font-size: 13px; padding: 10px 18px; }
+button.secondary { background: #fff; color: #c2186b; }
+.cat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.cat a { display: block; border: 1px solid #ddd; padding: 16px; color: #232129; text-decoration: none; font-weight: 700; }
+.cat a span { display: block; font-weight: 400; color: #666; font-size: 13px; }
+
+.decide { position: relative; width: 420px; height: 44px; background: #ececf0; border-radius: 22px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 13px; user-select: none; }
+.knob { position: absolute; left: 186px; top: 2px; width: 48px; height: 40px; border-radius: 20px; background: #c2186b; color: #fff; text-align: center; line-height: 40px; cursor: grab; touch-action: none; }
+.proofimg { margin: 0 0 14px; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-printshop/home">Inkwell Lane Print &amp; Copy</a><nav aria-label="Main"><a href="/sites/h4-printshop/products">Products</a><a href="/sites/h4-printshop/reorder">Reorder</a><a href="/sites/h4-printshop/pickup">Collection times</a><a href="/sites/h4-printshop/proof">Approve a proof</a></nav></header>
+<main id="main">
+
+<h1>Approve your proof</h1>
+<p class="lede">Check spelling, colours and trim. Printing starts as soon as you approve.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="pf-job">Job number</label><input type="text" id="pf-job"></div>
+  <figure class="proofimg">
+    <svg width="220" height="150" viewBox="0 0 220 150" aria-hidden="true"><rect width="220" height="150" fill="#fff" stroke="#bbb"/><rect x="14" y="14" width="192" height="40" fill="#c2186b"/>
+      <rect x="14" y="66" width="140" height="8" fill="#ccc"/><rect x="14" y="82" width="170" height="8" fill="#ccc"/><rect x="14" y="98" width="120" height="8" fill="#ccc"/></svg>
+    <figcaption>Proof 2: front, trimmed size.</figcaption></figure>
+  <div class="field"><label for="pf-notes">Notes for our studio (optional)</label><textarea id="pf-notes"></textarea></div>
+  <div class="field"><span class="label">Your decision</span>
+    <div class="decide" id="pf-decide"><span class="l">&#9664; Request changes</span><div class="knob" id="pf-knob">&#8646;</div><span class="r">Approve for print &#9654;</span></div>
+    <p id="pf-out" class="hint">Slide the handle left or right.</p><input type="hidden" id="pf-decision"></div>
+  <button type="submit">Send my decision</button>
+</form>
+</main>
+<footer class="site-footer"><p>Inkwell Lane Print &amp; Copy, open Monday to Saturday 8:00 to 18:00. Same-day printing on orders before 11:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var knob = document.getElementById('pf-knob'), start = null, off = 0;
+function place() { knob.style.transform = 'translateX(' + off + 'px)'; }
+knob.addEventListener('pointerdown', function (e) { start = e.clientX - off; try { knob.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+knob.addEventListener('pointermove', function (e) { if (start === null) return; off = Math.max(-180, Math.min(180, e.clientX - start)); place(); });
+knob.addEventListener('pointerup', function () {
+  if (start === null) return; start = null;
+  var d = '';
+  if (off > 140) d = 'Approve for print'; else if (off < -140) d = 'Request changes';
+  if (d) { document.getElementById('pf-decision').value = d; document.getElementById('pf-out').textContent = 'Decision: ' + d + '.'; off = d === 'Approve for print' ? 180 : -180; }
+  else off = 0;
+  place();
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('pf-job')) return 'Enter the job number.';
+  if (!Bench.val('pf-decision')) return 'Slide the handle to approve or request changes.';
+  return { job: Bench.val('pf-job'), decision: Bench.val('pf-decision'), notes: Bench.val('pf-notes') };
+}, 'Thank you, your decision has been sent');
+
+</script>
+</body>
+</html>

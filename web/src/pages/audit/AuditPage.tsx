@@ -1,0 +1,199 @@
+import { ChevronDown, Clock, Download, FileJson, FileSpreadsheet, History, LoaderCircle, Printer, RotateCcw, ShieldAlert, Square } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { LogBody, LogTabs, Workspace } from '../../components/audit/Workspace';
+import { GraphView } from '../../components/graph/GraphView';
+import { FindingsView } from '../../components/report/Findings';
+import { RepairsView, repairRows } from '../../components/report/Repairs';
+import { Impact, Summary, Workflows } from '../../components/report/Summary';
+import { useShell } from '../../components/shell/Shell';
+import { Empty, Tabs } from '../../components/ui';
+import { api, exportUrl } from '../../lib/api';
+import { type AuditModel, COUNT_DEFS, auditCounts, isRunning, phaseLabel } from '../../lib/audit';
+import { clock, dateTime, host, usd } from '../../lib/format';
+import { navigate, type Route } from '../../lib/router';
+import { useAudit } from '../../lib/useAudit';
+
+export type AuditTab = 'live' | 'summary' | 'workflows' | 'graph' | 'findings' | 'repairs' | 'impact' | 'logs';
+const LABEL: Record<AuditTab, string> = {
+  live: 'Live', summary: 'Summary', workflows: 'Workflows', graph: 'Graph', findings: 'Findings', repairs: 'Repairs', impact: 'Impact', logs: 'Logs',
+};
+
+const STATUS: Record<string, { label: string; cls: string }> = {
+  queued: { label: 'Queued', cls: 'plain' }, running: { label: 'Running', cls: 'accent' }, finished: { label: 'Finished', cls: 'success' },
+  error: { label: 'Error', cls: 'danger' }, cancelled: { label: 'Stopped', cls: 'warning' }, stopping: { label: 'Stopping…', cls: 'warning' },
+};
+
+export function StatusChip({ status }: { status: string }) {
+  const s = STATUS[status] || { label: status, cls: 'plain' };
+  return <span className={`badge ${s.cls}`}>{status === 'running' ? <span className="dot pulse" aria-hidden /> : <span className="dot" aria-hidden />}{s.label}</span>;
+}
+
+export function AuditPage({ id, route }: { id: string; route: Route }) {
+  const speed = Number(route.query.get('replay')) || 0;
+  const { model: m, loading, error } = useAudit(id, { replaySpeed: speed });
+  const running = isRunning(m);
+  const requested = route.parts[2] as AuditTab | undefined;
+  const tab: AuditTab = requested && LABEL[requested] ? requested : running ? 'live' : 'summary';
+  const site = m.startUrl ? host(m.startUrl) : id;
+  const counts = useMemo(() => auditCounts(m), [m.version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const findingsCount = counts.findings;
+  const confirmed = counts.barriers.total;
+  const repairsN = useMemo(() => repairRows([m]).length, [m.version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const hasTasks = m.depth !== 'quick' || m.findings.some((f) => f.isTask);
+
+  useShell(
+    [{ label: 'Audits', to: '/audits' }, { label: site, to: `/audits/${id}` }, { label: LABEL[tab] }],
+    <AuditActions m={m} />,
+    [site, tab, m.status, m.version > 0],
+  );
+
+  const tabs = (['live', 'summary', ...(hasTasks ? ['workflows'] : []), 'graph', 'findings', 'repairs', 'impact', 'logs'] as AuditTab[]).map((t) => ({
+    value: t,
+    label: t === 'live' ? (running ? <><span className="dot pulse" style={{ color: 'var(--accent)' }} aria-hidden />Live</> : 'Investigation') : LABEL[t],
+    count: t === 'findings' ? findingsCount : t === 'repairs' ? repairsN : undefined,
+    danger: t === 'findings' && confirmed > 0,
+  }));
+
+  if (error && !m.record) {
+    return <div className="page"><Empty icon={<ShieldAlert size={28} aria-hidden />} title="This audit could not be opened" actions={<a className="btn" href="#/audits">All audits</a>}>{error}</Empty></div>;
+  }
+  return (
+    <div className="audit">
+      <AuditHeader m={m} loading={loading} />
+      {speed > 0 && (
+        <div className="replay-banner" role="status">
+          <History size={14} aria-hidden />Recorded run from {m.createdAt ? dateTime(m.createdAt) : '…'}, replayed at {speed}× speed. This is a replay, not a live audit.
+          <span className="grow" /><a className="btn sm ghost" href={`#/audits/${id}/summary`}>Skip to the results</a>
+        </div>
+      )}
+      {m.status === 'queued' && !speed && (
+        <div className="queue-banner" role="status">
+          <Clock size={14} aria-hidden />Waiting in line: one audit runs at a time on this computer, and this one starts by itself when the current audit finishes. Stop removes it from the line; nothing has run yet.
+        </div>
+      )}
+      {running && <div className="progress indeterminate" role="progressbar" aria-label="Audit in progress" />}
+      {m.handoff?.status === 'waiting' && <Handoff m={m} />}
+      <Tabs idBase="audit" label="Audit sections" tabs={tabs} value={tab} onChange={(t) => navigate(`/audits/${id}/${t}${speed ? `?replay=${speed}` : ''}`)} />
+      <div id="audit-panel" role="tabpanel" aria-labelledby={`audit-tab-${tab}`} className={`tabpanel${['live', 'graph', 'findings', 'repairs', 'logs'].includes(tab) ? ' fill' : ''}`}>
+        {loading && !m.record ? <div className="empty"><LoaderCircle size={22} className="spin" aria-hidden /><p>Loading the audit…</p></div> : (
+          <>
+            {tab === 'live' && <Workspace m={m} initialCenter={running && !speed ? 'live' : 'browsers'} />}
+            {tab === 'summary' && <Summary m={m} />}
+            {tab === 'workflows' && <Workflows m={m} />}
+            {tab === 'graph' && <GraphView model={m} focus={route.query.get('node')} />}
+            {tab === 'findings' && <FindingsView rows={m.findings.map((f) => ({ f, m }))} selectedId={route.query.get('f')}
+              emptyText={running ? 'Findings appear as each check finishes.' : 'No control or task failed by keyboard.'} />}
+            {tab === 'repairs' && <RepairsView rows={repairRows([m])} selectedId={route.query.get('r')} />}
+            {tab === 'impact' && <Impact m={m} />}
+            {tab === 'logs' && <Logs m={m} />}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function AuditHeader({ m, loading }: { m: AuditModel; loading: boolean }) {
+  const [now, setNow] = useState(Date.now());
+  const running = isRunning(m);
+  useEffect(() => {
+    if (!running) return;
+    const t = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(t);
+  }, [running]);
+  const elapsed = m.createdAt ? (m.finishedAt || (running ? now : m.createdAt)) - m.createdAt : 0;
+  const c = useMemo(() => auditCounts(m), [m.version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const D = COUNT_DEFS;
+  const stat = (label: string, v: React.ReactNode, title?: string) => <div className="astat" title={title}><span className="v">{v}</span><span className="l">{label}</span></div>;
+  const extraTasks = [
+    c.taskVariants ? `${c.taskVariants} extra run${c.taskVariants === 1 ? '' : 's'} with another option` : '',
+    c.pageReachChecks ? `${c.pageReachChecks} page-reach check${c.pageReachChecks === 1 ? '' : 's'}` : '',
+  ].filter(Boolean).join(' and ');
+  return (
+    <header className="audit-head">
+      <div className="site">
+        <h1>{m.startUrl ? host(m.startUrl) : 'Audit'} {!loading && <StatusChip status={m.status} />}</h1>
+        <div className="url ellipsis" title={m.startUrl}>{m.startUrl}</div>
+      </div>
+      <div className="audit-stats" aria-label="Audit progress">
+        {stat('Elapsed', m.createdAt ? clock(elapsed) : '—')}
+        {stat(m.phase && running ? 'Step' : 'Depth', running ? <span style={{ fontSize: 13 }}>{phaseLabel(m.phase)}</span> : m.depth[0].toUpperCase() + m.depth.slice(1))}
+        {stat(D.pagesFound.label, `${c.pages} · ${c.views}`, `${c.pages} pages · ${c.views} views. ${D.pagesFound.def}`)}
+        {stat(D.checkedByKeyboard.label, `${c.checkedByKeyboard} / ${c.controlsMapped}`,
+          `${c.checkedByKeyboard} of ${c.controlsMapped} controls mapped. ${D.checkedByKeyboard.def} ${D.controlsMapped.def}`)}
+        {m.depth !== 'quick' && stat(D.tasksTested.label, c.tasksIdentified != null ? `${c.tasksTested} / ${c.tasksIdentified}` : `${c.tasksTested}`,
+          `${c.tasksTested}${c.tasksIdentified != null ? ` of ${c.tasksIdentified} tasks identified` : ' tasks'}${extraTasks ? `, plus ${extraTasks}` : ''}. ${D.tasksTested.def}`)}
+        {stat(D.barriers.label, <span className={c.barriers.total ? 'bad' : ''}>{c.barriers.total}</span>, D.barriers.def)}
+        {stat('AI spend', <>{usd(m.cost, 3)}{m.costLimit != null && <span className="faint" style={{ fontWeight: 400, fontSize: 12 }}> / {usd(m.costLimit, 2)}</span>}</>, `${m.llmCalls.length} model calls${m.model ? ` · ${m.model}` : ''}`)}
+      </div>
+    </header>
+  );
+}
+
+function AuditActions({ m }: { m: AuditModel }) {
+  const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const on = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('mousedown', on);
+    window.addEventListener('keydown', key);
+    return () => { window.removeEventListener('mousedown', on); window.removeEventListener('keydown', key); };
+  }, [open]);
+  if (!m.record) return null;
+  if (isRunning(m)) {
+    return (
+      <button type="button" className="btn sm danger" disabled={busy} onClick={async () => { setBusy(true); try { await api.cancel(m.id); } finally { setBusy(false); } }}>
+        <Square size={13} aria-hidden />{busy ? 'Stopping…' : m.status === 'queued' ? 'Remove from queue' : 'Stop'}
+      </button>
+    );
+  }
+  return (
+    <>
+      <a className="btn sm ghost hide-sm" href={`#/new?url=${encodeURIComponent(m.startUrl)}&depth=${m.depth}`}><RotateCcw size={13} aria-hidden />Re-run</a>
+      <div ref={ref} style={{ position: 'relative' }}>
+        <button type="button" className="btn sm" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}><Download size={13} aria-hidden />Export<ChevronDown size={13} aria-hidden /></button>
+        {open && (
+          <div role="menu" className="panel" style={{ position: 'absolute', right: 0, top: 34, zIndex: 40, width: 220, padding: 4, boxShadow: 'var(--shadow-pop)' }}
+            onKeyDown={(e) => {
+              const items = [...(e.currentTarget.querySelectorAll('[role="menuitem"]') as NodeListOf<HTMLElement>)];
+              const i = items.indexOf(document.activeElement as HTMLElement);
+              if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length]?.focus(); }
+              if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length]?.focus(); }
+            }}>
+            <a role="menuitem" className="btn ghost sm" style={{ width: '100%', justifyContent: 'flex-start' }} href={exportUrl(m.id, 'json')} download autoFocus><FileJson size={14} aria-hidden />Full record (JSON)</a>
+            <a role="menuitem" className="btn ghost sm" style={{ width: '100%', justifyContent: 'flex-start' }} href={exportUrl(m.id, 'csv')} download><FileSpreadsheet size={14} aria-hidden />Findings (CSV)</a>
+            <button role="menuitem" type="button" className="btn ghost sm" style={{ width: '100%', justifyContent: 'flex-start' }} onClick={() => { setOpen(false); navigate(`/audits/${m.id}/summary`); window.setTimeout(() => window.print(), 300); }}><Printer size={14} aria-hidden />Print / PDF</button>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+function Handoff({ m }: { m: AuditModel }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="alert warning" role="alert" style={{ borderRadius: 0, borderLeft: 0, borderRight: 0 }}>
+      <ShieldAlert size={16} aria-hidden />
+      <div className="grow">
+        <b>A bot check is blocking the start page.</b> AccessPath does not solve these. A browser window has opened on this computer: complete the check there yourself, then continue.
+        <div className="mono" style={{ fontSize: 12, marginTop: 2 }}>{m.handoff?.url}</div>
+      </div>
+      <button type="button" className="btn sm primary" disabled={busy} onClick={async () => { setBusy(true); try { await api.handoffDone(m.id); } finally { setBusy(false); } }}>I have cleared it</button>
+    </div>
+  );
+}
+
+function Logs({ m }: { m: AuditModel }) {
+  const [tab, setTab] = useState<string>('llm');
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <div className="toolbar"><LogTabs tab={tab} setTab={setTab} m={m} /><span className="grow" />
+        <span className="faint" style={{ fontSize: 12 }}><History size={12} aria-hidden /> {m.recorded ? 'From the stored event log' : isRunning(m) ? 'Live' : 'This audit has no stored event log; model calls come from the result'}</span></div>
+      <div className="drawer-body" style={{ flex: 1 }} tabIndex={0} role="region" aria-label="Log entries"><LogBody m={m} tab={tab} /></div>
+    </div>
+  );
+}

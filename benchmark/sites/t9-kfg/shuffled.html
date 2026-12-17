@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shuffled notes</title>
+<style>.note{margin:12px 0;padding:8px;border:1px solid #888} .note p.more{display:none} .note.open p.more{display:block}</style></head>
+<body>
+<h1>Shuffled notes</h1>
+<p>Synthetic page: its sections come in a different order on every load. One heading opens its text with the mouse only.</p>
+<main id="notes"></main>
+<script>
+  // Synthetic fixture: the order of the sections is random on every load (a page that shuffles its parts).
+  var parts = [
+    '<div class="note"><p>Plain note one about gardening tools.</p></div>',
+    '<div class="note"><p>Plain note two about watering plans.</p></div>',
+    '<div class="note"><div class="disc"><h2>More about compost</h2><p class="more">Compost needs air and water.</p></div></div>',
+    '<div class="note"><p>Plain note three about seeds.</p><a href="#top">Back to top</a></div>'
+  ];
+  for (var i = parts.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = parts[i]; parts[i] = parts[j]; parts[j] = t; }
+  document.getElementById('notes').innerHTML = parts.join('');
+  document.querySelector('.disc h2').addEventListener('click', function () { this.parentNode.parentNode.classList.toggle('open'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Synthetic model router (sticky header, scripts delayed until the first input)</title>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  header, .sticky-copy { padding: 10px 24px; background: #123; color: #fff; }
+  /* The sticky copy of the header: made at start (hidden), shown fixed at the top once the page is scrolled down. */
+  .sticky-copy { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 20; }
+  .sticky-copy.is-sticky { display: block; }
+  .menu { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .menu > li { position: relative; }
+  .menu a { color: #fff; cursor: pointer; display: inline-block; padding: 6px 4px; }
+  .sub { display: none; position: absolute; top: 32px; left: 0; background: #fff; list-style: none; padding: 8px;
+         margin: 0; width: 240px; z-index: 25; box-shadow: 0 2px 6px #0004; }
+  .sub a { color: #036; }
+  /* "Products": a CSS hover menu. "Resources": opened by a script, under the pointer only. */
+  .products-item:hover > .sub { display: block; }
+  .resources-item.open > .sub { display: block; }
+  .hero { padding: 24px; height: 820px; }
+  /* A page builder's logo row: list items holding only an svg, with a pointer cursor and a tooltip shown under the
+     pointer (no name, no focus, nothing for keys). */
+  .logos { padding: 24px; }
+  .icon-list-items { display: flex; gap: 32px; list-style: none; padding: 0; margin: 12px 0; }
+  .icon-list-item { cursor: pointer; position: relative; }
+  .icon-list-icon { display: inline-block; width: 40px; height: 40px; }
+  .icon-tip { display: none; position: absolute; top: 44px; left: 0; white-space: nowrap; background: #222; color: #fff;
+              padding: 4px 8px; font-size: 13px; }
+  .icon-list-item:hover > .icon-tip { display: block; }
+  .spacer { height: 3200px; }
+  .faq-title { padding: 8px; background: #eee; margin-top: 4px; }
+  .faq-answer { display: none; padding: 8px; }
+  .faq-item.open .faq-answer { display: block; }
+</style></head>
+<body>
+<header id="site-header">
+  <nav aria-label="Main">
+    <ul class="menu" id="menu-main">
+      <li class="products-item" id="products-item"><a class="menu-anchor">Products<span class="sub-arrow"> &#9662;</span></a>
+        <ul class="sub">
+          <li><a href="/sites/t9-kfg/delayed-end?p=21">Synthetic router</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=22">Synthetic context engine</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=23">Synthetic agents</a></li>
+        </ul>
+      </li>
+      <li class="resources-item" id="resources-item"><a class="menu-anchor">Resources<span class="sub-arrow"> &#9662;</span></a>
+        <ul class="sub">
+          <li><a href="/sites/t9-kfg/delayed-end?p=24">Synthetic research notes</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=25">Synthetic benchmarks</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=26">Synthetic changelog</a></li>
+        </ul>
+      </li>
+      <li><a href="/sites/t9-kfg/delayed-end?p=27">Pricing</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Synthetic model router</h1>
+    <p>Route synthetic prompts to synthetic models.</p>
+  </section>
+  <section class="logos">
+    <h2>Works with</h2>
+    <ul class="icon-list-items">
+      <li class="icon-list-item"><span class="icon-list-icon"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#4a7"/></svg></span><span class="icon-tip">Synthetic Alpha Agent</span></li>
+      <li class="icon-list-item"><span class="icon-list-icon"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#47a"/></svg></span><span class="icon-tip">Synthetic Beta Editor</span></li>
+      <li class="icon-list-item"><span class="icon-list-icon"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#a74"/></svg></span><span class="icon-tip">Synthetic Gamma Shell</span></li>
+      <li class="icon-list-item"><span class="icon-list-icon"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#74a"/></svg></span><span class="icon-tip">Synthetic Delta Pilot</span></li>
+    </ul>
+  </section>
+  <div class="spacer"></div>
+  <section id="faq">
+    <h2>Questions</h2>
+    <div class="faq-item"><div class="faq-title">What does the synthetic router do?</div>
+      <div class="faq-answer"><p>The synthetic router sends each synthetic prompt to a synthetic model.</p></div></div>
+    <div class="faq-item"><div class="faq-title">Is it priced per seat?</div>
+      <div class="faq-answer"><p>Synthetic pricing is per synthetic request.</p></div></div>
+  </section>
+</main>
+<!-- The page's own scripts, held back until the first input (a "delay JavaScript execution" optimiser). -->
+<script type="delayedscript">
+  const L = window.SyntheticLib;
+  // The accordion: titles become buttons, and the first item opens on start.
+  const items = Array.from(document.querySelectorAll('.faq-item'));
+  const setOpen = (it, on) => {
+    it.classList.toggle('open', on);
+    it.querySelector('.faq-title').setAttribute('aria-expanded', on ? 'true' : 'false');
+  };
+  for (const it of items) {
+    const t = it.querySelector('.faq-title');
+    t.setAttribute('role', 'button');
+    t.setAttribute('tabindex', '0');
+    t.addEventListener('click', () => setOpen(it, !it.classList.contains('open')));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(it, !it.classList.contains('open')); }
+    });
+  }
+  setOpen(items[0], true);
+  // The "Resources" menus open under the pointer only (nothing for focus or keys; the anchors have no address).
+  const pointerMenu = (li) => {
+    li.addEventListener('mouseenter', () => li.classList.add('open'));
+    li.addEventListener('mouseleave', () => li.classList.remove('open'));
+  };
+  pointerMenu(document.getElementById('resources-item'));
+  // The sticky header (a sticky plugin): a copy of the header made at start, its menu given new generated ids by the
+  // menu plugin, shown fixed at the top once the page is scrolled past 200 px.
+  const copy = document.createElement('div');
+  copy.className = 'sticky-copy';
+  copy.innerHTML = document.getElementById('site-header').innerHTML;
+  for (const el of copy.querySelectorAll('[id]')) el.removeAttribute('id');
+  for (const li of copy.querySelectorAll('.menu > li')) {
+    const a = li.querySelector(':scope > a'), sub = li.querySelector(':scope > .sub');
+    if (!sub) continue;
+    a.id = L.uid(); sub.id = L.uid();
+    a.setAttribute('aria-controls', sub.id);
+    if (li.classList.contains('resources-item')) pointerMenu(li);
+  }
+  document.body.appendChild(copy);
+  const stick = () => copy.classList.toggle('is-sticky', window.scrollY > 200);
+  window.addEventListener('scroll', stick, { passive: true });
+  stick();
+</script>
+<script>
+  // The loader: on the first input of any kind, fetches the page's library (same site, slow), then runs the held-back
+  // scripts. Trackers start at the same time: a beacon to another site (localhost on this port: another registrable
+  // domain than 127.0.0.1) that answers only after 2.5 s.
+  (function () {
+    const EVENTS = ['keydown', 'mousedown', 'mousemove', 'touchstart', 'wheel', 'pointerdown'];
+    let ran = false;
+    function run() {
+      if (ran) return;
+      ran = true;
+      for (const e of EVENTS) window.removeEventListener(e, run, true);
+      const lib = document.createElement('script');
+      lib.src = '/sites/_slow/sticky-lib.js?ms=400';
+      lib.onload = function () {
+        for (const s of Array.from(document.querySelectorAll('script[type="delayedscript"]'))) {
+          const n = document.createElement('script');
+          n.textContent = s.textContent;
+          s.replaceWith(n);
+        }
+      };
+      document.head.appendChild(lib);
+      if (location.hostname !== 'localhost') {
+        const other = location.protocol + '//localhost:' + location.port + '/sites/_slow/beacon.gif?ms=2500';
+        try { fetch(other + '&k=fetch', { mode: 'no-cors', cache: 'no-store' }).catch(function () {}); } catch (e) {}
+        const img = new Image();
+        img.src = other + '&k=img';
+      }
+    }
+    for (const e of EVENTS) window.addEventListener(e, run, { capture: true, passive: true });
+  })();
+</script>
+</body>
+</html>

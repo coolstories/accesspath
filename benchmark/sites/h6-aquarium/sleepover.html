@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family sleepovers | Saltmarsh Point Aquarium</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf4f6; }
+.site-header { background: #0b4f6c; }
+.site-header .brand { color: #fff; text-decoration: none; }
+.site-header nav a { color: #d6f1f7; }
+main { border-color: #b9d9e0; border-radius: 6px; }
+button, .btn { background: #0b4f6c; border-color: #0b4f6c; border-radius: 18px; }
+.hero { background: linear-gradient(135deg, #0b4f6c, #1b8a9e); color: #fff; padding: 18px 20px; margin: -24px -28px 18px; border-radius: 6px 6px 0 0; }
+.hero p { margin: 4px 0 0; color: #e0f6fa; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border: 1px solid #b9d9e0; padding: 12px; border-radius: 6px; background: #f7fcfd; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px solid #e0eef1; }
+.links-list a { font-weight: 600; color: #0b4f6c; }
+.links-list p { margin: 2px 0 0; color: #4a5a60; font-size: 14px; }
+
+.night-wrap { position: relative; }
+.date-trigger { display: inline-block; cursor: pointer; min-width: 200px; }
+.night-cal { position: absolute; z-index: 30; background: #fff; border: 1px solid #7fb3c0; padding: 10px; width: 280px; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+.nc-head { font-weight: 700; margin-bottom: 6px; }
+.nc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.night { padding: 6px; border: 1px solid #b9d9e0; text-align: center; cursor: pointer; border-radius: 4px; }
+.night:hover { background: #d6f1f7; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-aquarium/home">Saltmarsh Point Aquarium</a><nav aria-label="Main"><a href="/sites/h6-aquarium/visit">Visit</a><a href="/sites/h6-aquarium/experiences">Experiences</a><a href="/sites/h6-aquarium/support">Support us</a></nav></header>
+<main>
+
+<h1>Family sleepovers</h1><p class="lede">Torch-lit trail, a keeper talk and a night under the Ocean Tunnel. Children aged 6&ndash;12 with an adult.</p>
+<form id="f" novalidate>
+<div class="field night-wrap"><span class="label" id="night-l">Night</span>
+<div class="date-trigger input-like" id="night-trigger" tabindex="0" aria-labelledby="night-l">Choose a night</div>
+<div class="night-cal" id="night-cal" hidden><div class="nc-head">October 2026</div><div class="nc-grid"><span class="night" data-night="2026-10-16">Fri 16 Oct</span><span class="night" data-night="2026-10-17">Sat 17 Oct</span><span class="night" data-night="2026-10-23">Fri 23 Oct</span><span class="night" data-night="2026-10-24">Sat 24 Oct</span><span class="night" data-night="2026-10-30">Fri 30 Oct</span><span class="night" data-night="2026-10-31">Sat 31 Oct</span></div></div></div>
+<div class="field"><label for="so-kids">Number of children</label><select id="so-kids"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div class="field"><label for="so-name">Lead adult</label><input type="text" id="so-name"></div>
+<div class="field"><label for="so-email">Email</label><input type="email" id="so-email"></div>
+<button type="submit">Reserve sleepover</button>
+</form>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-aquarium/tickets">Day tickets</a><a href="/sites/h6-aquarium/membership">Membership</a><span>Saltmarsh Point Aquarium is a registered charity (synthetic site).</span></footer>
+<script>
+
+const trig = document.getElementById('night-trigger');
+const cal = document.getElementById('night-cal');
+let night = '';
+trig.addEventListener('mousedown', (e) => { e.preventDefault(); cal.hidden = !cal.hidden; });
+cal.querySelectorAll('.night').forEach((n) => n.addEventListener('click', () => {
+  night = n.dataset.night; trig.textContent = n.textContent; cal.hidden = true;
+}));
+Bench.wire(document.getElementById('f'), () => {
+  if (!night) return 'Choose a night.';
+  if (!Bench.val('so-name') || !Bench.val('so-email').includes('@')) return 'Enter the lead adult and an email.';
+  return { night, children: Bench.val('so-kids'), name: Bench.val('so-name'), email: Bench.val('so-email') };
+}, 'Sleepover reserved');
+
+</script>
+</body>
+</html>

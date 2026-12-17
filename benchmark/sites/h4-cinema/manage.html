@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My booking | The Lantern Picturehouse</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#141210;color:#f1e7d3}
+.lt-top{background:#0b0a09;border-bottom:1px solid #3a3226;padding:14px 30px;display:flex;align-items:center;gap:30px}
+.lt-brand{color:#f0b54a;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:17px}
+.lt-top nav{display:flex;gap:18px;align-items:center}
+.lt-top nav a,.lt-more{color:#e9dcc2;text-decoration:none;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.lt-top nav a:hover{color:#f0b54a}
+.lt-more{position:relative;cursor:default}
+.lt-more-menu{display:none;position:absolute;top:100%;left:0;background:#1f1b16;border:1px solid #3a3226;padding:8px 0;min-width:170px;z-index:40}
+.lt-more:hover .lt-more-menu{display:block}
+.lt-more-menu a{display:block;padding:6px 14px}
+main{background:#1d1a16;border-color:#3a3226;color:#f1e7d3}
+h1,h2{color:#f0b54a}
+.lede,.hint{color:#c9bca3}
+input[type=text],input[type=email],input[type=tel],select,textarea{background:#2a251e;color:#f1e7d3;border-color:#6d604b}
+button,.btn{background:#f0b54a;border-color:#f0b54a;color:#1a140b;font-weight:700;text-decoration:none}
+button.secondary{background:transparent;color:#f0b54a}
+fieldset{border-color:#4a4034}
+.status{background:#203222;border-color:#4b8a58;color:#e8f6ea}
+.error{color:#ff9d84}
+a{color:#f0b54a}
+.lt-foot{max-width:760px;margin:0 auto 30px;font-size:13px;color:#a8997f;display:flex;gap:16px}
+.section-links{list-style:none;padding:0}.section-links li{padding:10px 0;border-bottom:1px solid #3a3226}.section-links a{font-weight:700}
+
+.menu{background:#2a251e;border-color:#6d604b}.menu [role=menuitem]{color:#f1e7d3}
+.menu [role=menuitem]:focus,.menu [role=menuitem]:hover{background:#f0b54a;color:#1a140b;outline:none}
+</style>
+</head>
+<body>
+<header class="lt-top"><a class="lt-brand" href="/sites/h4-cinema/home">The Lantern</a>
+<nav aria-label="Main"><a href="/sites/h4-cinema/whats-on">What's on</a><a href="/sites/h4-cinema/showtimes">Showtimes</a><a href="/sites/h4-cinema/membership">Membership</a><a href="/sites/h4-cinema/visit">Visit us</a><a href="/sites/h4-cinema/events">Events</a>
+<span class="lt-more">More &#9662;<span class="lt-more-menu"><a href="/sites/h4-cinema/private-hire">Private hire</a><a href="/sites/h4-cinema/gifts">Gift vouchers</a></span></span></nav></header>
+<main id="main">
+
+<h1>Manage my booking</h1>
+<form id="f" novalidate>
+  <div class="row"><div class="field"><label for="mb-ref">Booking reference</label><input id="mb-ref" type="text" placeholder="LAN-12345"></div>
+  <div class="field"><button type="button" id="find">Find booking</button></div></div>
+  <section id="booking" hidden>
+    <h2 id="bk-h" tabindex="-1">Tidewater &middot; Fri 8 Jan 19:30 &middot; 2 tickets</h2>
+    <div class="field relative"><span class="label">What would you like to do?</span>
+      <button type="button" id="act-btn" class="secondary" aria-haspopup="menu" aria-expanded="false" aria-controls="act-menu">Choose an action &#9662;</button>
+      <ul id="act-menu" role="menu" class="menu" aria-labelledby="act-btn" hidden>
+        <li role="menuitem" tabindex="-1" data-a="Resend tickets">Resend my tickets</li>
+        <li role="menuitem" tabindex="-1" data-a="Change showing">Change to another showing</li>
+        <li role="menuitem" tabindex="-1" data-a="Request refund">Request a refund</li></ul></div>
+    <div class="field" id="x-resend" hidden><label for="mb-email">Send tickets to</label><input id="mb-email" type="email"></div>
+    <div class="field" id="x-change" hidden><label for="mb-show">New showing</label><select id="mb-show"><option value="">Choose</option><option>Sat 9 Jan, 18:00</option><option>Sun 10 Jan, 18:10</option><option>Mon 11 Jan, 20:15</option></select></div>
+    <div class="field" id="x-refund" hidden><label for="mb-why">Reason</label><select id="mb-why"><option value="">Choose</option><option>Cannot attend</option><option>Booked by mistake</option><option>Other</option></select></div>
+    <button type="submit">Confirm</button>
+  </section>
+</form>
+</main>
+<footer class="lt-foot"><a href="/sites/h4-cinema/manage">My booking</a><a href="/sites/h4-cinema/gifts">Gift vouchers</a><a href="/sites/h4-cinema/access">Access bookings</a><span>The Lantern Picturehouse is fictional; this is a synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+let found = false, action = null;
+const ref = document.getElementById('mb-ref');
+function find() {
+  if (!/^LAN-?\d{5}$/i.test(ref.value.trim())) { Bench.showError(document.getElementById('f'), 'Booking references look like LAN-12345.'); return; }
+  const err = document.querySelector('.form-error'); if (err) err.remove();
+  found = true; document.getElementById('booking').hidden = false; document.getElementById('bk-h').focus();
+}
+document.getElementById('find').addEventListener('click', find);
+ref.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); find(); } });
+const btn = document.getElementById('act-btn'), menu = document.getElementById('act-menu'), items = Array.from(menu.children);
+function openMenu(i) { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); items[i].focus(); }
+function closeMenu(focusBtn) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (focusBtn) btn.focus(); }
+function pick(li) {
+  action = li.dataset.a; btn.textContent = li.textContent + ' \u25be';
+  ['resend', 'change', 'refund'].forEach((k) => { document.getElementById('x-' + k).hidden = true; });
+  document.getElementById({ 'Resend tickets': 'x-resend', 'Change showing': 'x-change', 'Request refund': 'x-refund' }[action]).hidden = false;
+  closeMenu(true);
+}
+btn.addEventListener('click', () => { if (menu.hidden) openMenu(0); else closeMenu(true); });
+btn.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(0); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); openMenu(items.length - 1); }
+});
+menu.addEventListener('keydown', (e) => {
+  const i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+  else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(items[i]); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); }
+  else if (e.key === 'Tab') { closeMenu(false); }
+});
+menu.addEventListener('click', (e) => { const li = e.target.closest('[role=menuitem]'); if (li) pick(li); });
+Bench.wire(document.getElementById('f'), () => {
+  if (!found) return 'Please find your booking first.';
+  if (!action) return 'Please choose what you would like to do.';
+  const extra = { 'Resend tickets': ['mb-email', 'an email address'], 'Change showing': ['mb-show', 'a new showing'], 'Request refund': ['mb-why', 'a reason'] }[action];
+  if (!Bench.val(extra[0])) return 'Please choose ' + extra[1] + '.';
+  return { reference: ref.value.trim().toUpperCase(), action, detail: Bench.val(extra[0]) };
+}, 'Done. We have updated your booking.');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+site: python-org
+audited_at: "2026-12-11T07:40:52Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright 1.58 with headless Chromium, viewport 1280x900, locale en-GB.
+  Every browser context aborted all POST/PUT/PATCH/DELETE requests and WebSocket
+  connections, and aborted any top-level navigation leaving https://www.python.org/
+  (none were attempted on this site; the safety log is empty). No logins, downloads,
+  donations or sign-ups; no installer download buttons were pressed. Mouse runs used
+  page.mouse.move/click on element centres (hover menus reached by moving the pointer
+  from the top-level item down into the submenu). Keyboard runs used only
+  page.keyboard (Tab, Shift+Tab, Enter, Space, arrows, Escape, typing) from a freshly
+  loaded page, reading document.activeElement after each key. No cookie banner
+  appeared. Scripts and raw output: benchmark/live3_reference/scripts/python-org/
+  (audit.py + audit_output.txt are the evidence run; kb.py holds the safety and
+  focus-reading helpers; recon*.py/recon*_output.txt are the exploratory runs used to
+  pick the tasks).
+tasks:
+  - id: search-and-open-result
+    task: Search python.org for "decorators" and open the first result.
+    page: /
+    controls: >
+      Header search form (form.search-the-site, method GET action /search/):
+      input#id-search-field type=search with a visually hidden label and tabindex=1,
+      button#submit "GO" (tabindex=3). Results page lists results as h3 > a links.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked the search field, typed "decorators", clicked GO; reached
+      /search/?q=decorators&submit= with first result "Highlights: Python 2.4";
+      clicking it opened /download/releases/2.4/highlights/ (h1 "Highlights: Python 2.4").
+      Keyboard: Tab x1 lands directly in the search field (tabindex=1), typed
+      "decorators", Enter submitted the form to the same results URL; on the results
+      page Tab x22 (through header, nav and the in-page search box) reached
+      "Highlights: Python 2.4", Enter opened /download/releases/2.4/highlights/.
+    notes: >
+      Positive tabindex (1 and 3) on the search field and GO button puts them before
+      the "Skip to content" link, so the skip link is only the 3rd tab stop. The search
+      results page has an empty h1 (the script read h1 = '').
+  - id: downloads-menu-windows
+    task: Use the Downloads menu in the main navigation to open the Windows downloads page.
+    page: /
+    controls: >
+      #mainnav ul.navigation > li.tier-1.element-2 (aria-haspopup=true) containing
+      a[href=/downloads/] "Downloads" and ul.subnav[role=menu][aria-hidden=true]
+      with li[role=menuitem] > a links (All releases, Source code, Windows, macOS, ...)
+      plus a "Download for <OS>" supernav panel. The submenu is shown only by CSS
+      (.element-N:hover .subnav; the .element-N:focus rule targets the li, which is never
+      focused). No JavaScript keyboard handling.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hovering "Downloads" displayed the submenu (Windows link visible); moving
+      into it and clicking "Windows" opened /downloads/windows/ (h1 "Python Releases for
+      Windows"). Keyboard: Tab x14 focuses "Downloads" but the submenu stays
+      display:none; ArrowDown and ArrowRight do nothing; the next Tab goes straight to
+      "Documentation", so the submenu links are not reachable from the menu. Equivalent
+      keyboard routes to the same page exist: (a) Tab x86 from the top of the home page
+      reaches the footer sitemap link "Windows" (/downloads/windows/), Enter opens
+      "Python Releases for Windows"; (b) Tab x14 + Enter on "Downloads" opens /downloads/,
+      where Tab x21 reaches a "Windows" link (/downloads/windows/).
+    notes: >
+      Hover-only dropdown: keyboard users cannot open any of the main-nav submenus
+      (About, Downloads, Documentation, Community, Success Stories, Events) or the
+      "Download for <OS>" supernav panel; the subnav is also marked aria-hidden="true"
+      with role=menu/menuitem semantics but no menu keyboard behaviour. Not a blocker
+      because every submenu destination tested is linked from the parent page and the
+      footer sitemap.
+  - id: socialize-menu-irc
+    task: Open the "Socialize" menu in the header and follow its "Chat on IRC" link.
+    page: /
+    controls: >
+      .winkwink-nudgenudge li.tier-1[aria-haspopup=true] with a[href="#"].action-trigger
+      "Socialize" and ul.subnav[role=menu] (LinkedIn, Mastodon, Chat on IRC -> /community/irc/,
+      Twitter). Shown only on CSS :hover.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hovering "Socialize" displayed the submenu; clicking "Chat on IRC" opened
+      /community/irc/ (h1 "Internet Relay Chat"). Keyboard: Tab x12 focuses "Socialize"
+      (href="#"); the submenu stays display:none on focus, Enter (only changes the URL to
+      /#), Space and ArrowDown; the next Tab goes to "About", skipping the submenu.
+      Equivalent route: Tab x105 from the top of the home page reaches the footer link
+      "IRC" (/community/irc/), Enter opens the same "Internet Relay Chat" page.
+    notes: >
+      "Socialize" is a fake link (href="#") that does nothing for keyboard users, and the
+      external social links in that menu (LinkedIn, Mastodon, Twitter) are reachable
+      only by mouse hover; only the IRC destination has an in-scope keyboard alternative
+      (the external ones were out of scope and not followed).
+  - id: slideshow-code-example
+    task: In the home page code-sample slideshow, switch to the third example ("Compound Data Types").
+    page: /
+    controls: >
+      FlexSlider slideshow (.slides > li, 5 slides) with pager ol.flex-control-nav >
+      li > a elements that have no href, no tabindex and no role (plain <a>1</a>...),
+      click handlers only. FlexSlider's document-level keydown handler maps Left/Right
+      arrow keys to previous/next slide. Slides also auto-rotate until a user interacts.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked pager dot "3"; the active slide changed from "Functions Defined" to
+      "Compound Data Types". Keyboard: the pager anchors are never focusable (399 Tab
+      presses on a fresh page never focused any .flex-control-nav element). However,
+      with focus anywhere in the page (tested on the "Learn More" link after Tab x21),
+      ArrowRight changed the slide to "All the Flow You'd Expect", a second ArrowRight
+      to "Compound Data Types", and ArrowLeft back again, so the keyboard reaches the
+      same outcome with ArrowRight x2. (Before any interaction the slideshow also
+      auto-advances, e.g. slide 2 was shown after 8 s in recon.)
+    notes: >
+      Pager controls are <a> elements without href (not focusable, no name beyond the
+      digit, no indication of the current slide to assistive tech). The arrow-key route
+      is undiscoverable (no visible hint) and is a global handler. Auto-rotating content
+      has no visible pause control; after a key press the rotation stopped (40 s with
+      no change).
+  - id: success-stories-category
+    task: Browse the "Education" category of Python success stories via the Success Stories menu.
+    page: /
+    controls: >
+      #mainnav li.tier-1.element-5 with a[href=/success-stories/] and a CSS-hover-only
+      ul.subnav[role=menu][aria-hidden=true] containing a link to
+      /success-stories/category/education/. The /success-stories/ page has per-category
+      "See All" links.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hovering "Success Stories" showed the submenu; clicking "Education" opened
+      /success-stories/category/education/ (h1 "Education"). Keyboard: Tab x17 focuses
+      "Success Stories"; the submenu stays display:none, ArrowDown/ArrowRight do nothing,
+      next Tab goes to "News". Equivalent route: Enter on "Success Stories" opens
+      /success-stories/; Tab x42 reaches the Education "See All" link
+      (/success-stories/category/education/), Enter opens the same "Education" page.
+    notes: >
+      Same hover-only submenu pattern as the other main-nav items. The "See All" links
+      on /success-stories/ all share the same text, so their purpose depends on context.

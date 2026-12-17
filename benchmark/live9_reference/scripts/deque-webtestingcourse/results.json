@@ -1,0 +1,482 @@
+{
+ "site-search": {
+  "task": "search the site for 'laptop'",
+  "initial_value": "Search the site…",
+  "mouse_value_after_click": "",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/search.php?q=laptop&go=GO",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "mouse_results_snippet": "Gefälscht Gefälscht CompuTech Tel: 703-555-1212 | Mail: info@deque.com Home Laptops & Notebooks Desktops Cart Support Contact You Are Here»Home»Search Results Search You searched for: laptop . If this was a real website, there might be some results here Laptops & Notebooks Fregatte 17 Abgenutzt 15 Backstein 21 Desktops Beschissen 750 Rindviecher 1000 Verrottet 875 Test Course Materials Dragon Cheat Sheet JAWS Cheat Sheet Sample Test Case Template Sample Issue Template Photo Credits Cart Lookee here! Just in case you didn't notice the 'Cart' link in the global navigation, you can also find a li",
+  "kb_tabs_to_field": 2,
+  "kb_value_on_focus": "",
+  "kb_enter": {
+   "url": "http://webtestingcourse.dequecloud.com/search.php?q=laptop&go=GO",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "kb_alt_focused_after_tab": {
+   "tag": "INPUT",
+   "id": "go",
+   "cls": "",
+   "href": null,
+   "text": "GO",
+   "html": "<input type=\"submit\" name=\"go\" id=\"go\" value=\"GO\">"
+  },
+  "kb_go_space": {
+   "url": "http://webtestingcourse.dequecloud.com/search.php?q=laptop&go=GO",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  }
+ },
+ "nav-home": {
+  "task": "open Home from the top navigation",
+  "selector": "#topnav a[href='/index.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/index.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Welcome to Gefälscht CompuTech"
+  },
+  "kb_tabs": 4,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "/index.php",
+   "text": "Home",
+   "html": "<a href=\"/index.php\">Home</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/index.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Welcome to Gefälscht CompuTech"
+  }
+ },
+ "nav-laptops": {
+  "task": "open Laptops & Notebooks from the top navigation",
+  "selector": "#topnav a[href='/laptopsandnotebooks.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/laptopsandnotebooks.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Laptops & Notebooks"
+  },
+  "kb_tabs": 5,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "/laptopsandnotebooks.php",
+   "text": "Laptops & Notebooks",
+   "html": "<a href=\"/laptopsandnotebooks.php\">Laptops &amp; Notebooks</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/laptopsandnotebooks.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Laptops & Notebooks"
+  }
+ },
+ "nav-desktops": {
+  "task": "open Desktops from the top navigation",
+  "selector": "#topnav a[href='/desktops.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/desktops.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Desktops"
+  },
+  "kb_tabs": 6,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "/desktops.php",
+   "text": "Desktops",
+   "html": "<a href=\"/desktops.php\">Desktops</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/desktops.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Desktops"
+  }
+ },
+ "nav-cart": {
+  "task": "open Cart from the top navigation",
+  "selector": "#topnav a[href='/cart.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/cart.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "kb_tabs": 7,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "/cart.php",
+   "text": "Cart",
+   "html": "<a href=\"/cart.php\">Cart</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/cart.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  }
+ },
+ "nav-support": {
+  "task": "open Support from the top navigation",
+  "selector": "#topnav a[href='/support.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/support.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "kb_tabs": 8,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "/support.php",
+   "text": "Support",
+   "html": "<a href=\"/support.php\">Support</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/support.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  }
+ },
+ "nav-contact": {
+  "task": "open Contact from the top navigation",
+  "selector": "#topnav a[href='/contact.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/contact.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "kb_tabs": 9,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "/contact.php",
+   "text": "Contact",
+   "html": "<a href=\"/contact.php\">Contact</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/contact.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  }
+ },
+ "image-link-desktops": {
+  "task": "open Desktops via the first image link in the image strip",
+  "selector": "#imageline li:first-child a",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/desktops.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Desktops"
+  },
+  "kb_tabs": 15,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "desktops.php",
+   "text": "",
+   "html": "<a href=\"desktops.php\"><img src=\"images/site/small174-1.jpg\"></a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/desktops.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Desktops"
+  }
+ },
+ "footer-laptop1": {
+  "task": "open the Fregatte 17 laptop page from the footer",
+  "selector": "#footer a[href='laptop1.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/laptop1.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "kb_tabs": 20,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "laptop1.php",
+   "text": "Fregatte 17",
+   "html": "<a href=\"laptop1.php\">Fregatte 17</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/laptop1.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  }
+ },
+ "footer-desktop1": {
+  "task": "open the Beschissen 750 desktop page from the footer",
+  "selector": "#footer a[href='desktop1.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/desktop1.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "kb_tabs": 23,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "desktop1.php",
+   "text": "Beschissen 750",
+   "html": "<a href=\"desktop1.php\">Beschissen 750</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/desktop1.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  }
+ },
+ "footer-dragon": {
+  "task": "open the Dragon Cheat Sheet from the footer",
+  "selector": "#footer a[href='/dragoncheatsheet.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/dragoncheatsheet.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "kb_tabs": 26,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "/dragoncheatsheet.php",
+   "text": "Dragon Cheat Sheet",
+   "html": "<a href=\"/dragoncheatsheet.php\">Dragon Cheat Sheet</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/dragoncheatsheet.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  }
+ },
+ "footer-jaws": {
+  "task": "open the JAWS Cheat Sheet from the footer",
+  "selector": "#footer a[href='/jawscheatsheet.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/jawscheatsheet.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "kb_tabs": 27,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "/jawscheatsheet.php",
+   "text": "JAWS Cheat Sheet",
+   "html": "<a href=\"/jawscheatsheet.php\">JAWS Cheat Sheet</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/jawscheatsheet.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  }
+ },
+ "footer-testcase": {
+  "task": "open the Sample Test Case Template from the footer",
+  "selector": "#footer a[href='/sampletestcasetemplate.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/sampletestcasetemplate.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "kb_tabs": 28,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "/sampletestcasetemplate.php",
+   "text": "Sample Test Case Template",
+   "html": "<a href=\"/sampletestcasetemplate.php\">Sample Test Case Template</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/sampletestcasetemplate.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  }
+ },
+ "footer-issue": {
+  "task": "open the Sample Issue Template from the footer",
+  "selector": "#footer a[href='/sampleissuetemplate.php']",
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/sampleissuetemplate.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "kb_tabs": 29,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "/sampleissuetemplate.php",
+   "text": "Sample Issue Template",
+   "html": "<a href=\"/sampleissuetemplate.php\">Sample Issue Template</a>"
+  },
+  "kb": {
+   "url": "http://webtestingcourse.dequecloud.com/sampleissuetemplate.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  }
+ },
+ "photo-credits": {
+  "task": "open Photo Credits page via footer item",
+  "element": {
+   "html": "<span class=\"pseudolink\" onclick=\"location.href='/photocredits.php'\">Photo Credits</span>",
+   "tabIndex": -1,
+   "role": null,
+   "cursor": "pointer"
+  },
+  "mouse": {
+   "url": "http://webtestingcourse.dequecloud.com/photocredits.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  },
+  "photocredits_page_links": [],
+  "kb_forward_stops": [
+   "1:A:Gefälscht",
+   "2:INPUT:None",
+   "3:INPUT:GO",
+   "4:A:Home",
+   "5:A:Laptops & Notebooks",
+   "6:A:Desktops",
+   "7:A:Cart",
+   "8:A:Support",
+   "9:A:Contact",
+   "10:A:contact Deque Systems",
+   "11:A:Continue Reading »",
+   "12:A:this page",
+   "13:A:Continue Reading »",
+   "14:A:Continue Reading »",
+   "15:A:desktops.php",
+   "16:A:desktops.php",
+   "17:A:laptopsandnotebooks.php",
+   "18:A:laptopsandnotebooks.php",
+   "19:A:laptopsandnotebooks.php",
+   "20:A:Fregatte 17",
+   "21:A:Abgenutzt 15",
+   "22:A:Backstein 21",
+   "23:A:Beschissen 750",
+   "24:A:Rindviecher 1000",
+   "25:A:Verrottet 875",
+   "26:A:Dragon Cheat Sheet",
+   "27:A:JAWS Cheat Sheet",
+   "28:A:Sample Test Case Template",
+   "29:A:Sample Issue Template",
+   "30:A:Lookee here! Just in case you didn't notice the 'C",
+   "31:A:Get answers to all of your favorite support questi",
+   "32:A:Gefälscht",
+   "33:BODY:Gefälscht Gefälscht CompuTech Tel: 703-555-1212 | "
+  ],
+  "kb_span_focused_forward": false,
+  "kb_span_focused_backward": false,
+  "kb_backward_first_stops": [
+   "1:A:Gefälscht",
+   "2:A:Get answers to all of your favorite support questi",
+   "3:A:Lookee here! Just in case you didn't notice the 'C",
+   "4:A:Sample Issue Template",
+   "5:A:Sample Test Case Template",
+   "6:A:JAWS Cheat Sheet"
+  ],
+  "kb_after_sample_issue_template_tab": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "cart.php",
+   "text": "Lookee here! Just in case you didn't notice the 'C",
+   "html": "<a href=\"cart.php\">Lookee here! Just in case you didn't notice the 'Cart' link in the global navigation, you can also fi"
+  },
+  "kb_url_now": "http://webtestingcourse.dequecloud.com/",
+  "kb_alt_step1": {
+   "tabs": 6,
+   "outcome": {
+    "url": "http://webtestingcourse.dequecloud.com/desktops.php",
+    "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+    "first_heading": "Desktops"
+   }
+  },
+  "kb_alt_step2": {
+   "tabs": 25,
+   "focused": {
+    "tag": "A",
+    "id": "",
+    "cls": "",
+    "href": "/photocredits.php",
+    "text": "Photo Credits",
+    "html": "<a href=\"/photocredits.php\">Photo Credits</a>"
+   }
+  },
+  "kb_alt_outcome": {
+   "url": "http://webtestingcourse.dequecloud.com/photocredits.php",
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~",
+   "first_heading": "Gefälscht"
+  }
+ },
+ "photo-credits-other-routes": {
+  "support.php": {
+   "a_links": [],
+   "pseudolink": [
+    "<span class=\"pseudolink\" onclick=\"location.href='/photocredits.php'\">Photo Credits</span>"
+   ],
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~"
+  },
+  "contact.php": {
+   "a_links": [],
+   "pseudolink": [
+    "<span class=\"pseudolink\" onclick=\"location.href='/photocredits.php'\">Photo Credits</span>"
+   ],
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~"
+  },
+  "laptopsandnotebooks.php": {
+   "a_links": [],
+   "pseudolink": [
+    "<span class=\"pseudolink\" onclick=\"location.href='/photocredits.php'\">Photo Credits</span>"
+   ],
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~"
+  },
+  "desktops.php": {
+   "a_links": [
+    "<a href=\"/photocredits.php\">Photo Credits</a>"
+   ],
+   "pseudolink": [
+    "<span class=\"pseudolink\" onclick=\"location.href='/photocredits.php'\">Photo Credits</span>"
+   ],
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~"
+  },
+  "cart.php": {
+   "a_links": [],
+   "pseudolink": [
+    "<span class=\"pseudolink\" onclick=\"location.href='/photocredits.php'\">Photo Credits</span>"
+   ],
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~"
+  },
+  "search.php?q=photo&go=GO": {
+   "a_links": [],
+   "pseudolink": [
+    "<span class=\"pseudolink\" onclick=\"location.href='/photocredits.php'\">Photo Credits</span>"
+   ],
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~"
+  },
+  "search.php?q=credits&go=GO": {
+   "a_links": [],
+   "pseudolink": [
+    "<span class=\"pseudolink\" onclick=\"location.href='/photocredits.php'\">Photo Credits</span>"
+   ],
+   "title": "Gefälscht~~~Gefälscht CompuTech~~~"
+  }
+ },
+ "tab-coverage": {
+  "anchors": 30,
+  "anchors_reached_by_tab": 30
+ }
+}

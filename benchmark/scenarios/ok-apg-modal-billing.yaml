@@ -1,0 +1,24 @@
+id: ok-apg-modal-billing
+title: Subscription billing change in a modal dialog
+workflow: Account management
+objective: Switch the synthetic subscription for Eli Novak to annual billing and confirm it.
+variants:
+- accessible
+steps:
+- action: activate
+  target: Change billing period
+- action: choose
+  target: Billing period
+  value: Annual
+- action: activate
+  target: Save changes
+- action: fill
+  target: Name on account
+  value: Eli Novak
+- action: activate
+  target: Confirm subscription
+completion:
+  server_state:
+    name: Eli Novak
+    period: Annual
+  text_present: Subscription confirmed

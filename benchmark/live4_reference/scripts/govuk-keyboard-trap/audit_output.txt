@@ -1,0 +1,34 @@
+audit start 2026-12-11T11:16:42+00:00
+browser 145.0.7632.6
+
+== inventory
+A "Example page that contains a keyboard trap" href=../example-pages/keyboardtrap.html resolved=https://alphagov.github.io/accessibility-tool-audit/example-pages/keyboardtrap.html class="" tabIndexProp=0
+  jQuery handlers bound to page elements: ['window: keyup']
+
+== follow-example-link / MOUSE
+    [safety] ABORTED-NAVIGATION: https://alphagov.github.io/accessibility-tool-audit/example-pages/keyboardtrap.html
+  safety events from click: [('2026-12-11T11:16:44+00:00', 'ABORTED-NAVIGATION', 'https://alphagov.github.io/accessibility-tool-audit/example-pages/keyboardtrap.html')]
+  pages: ['chrome-error://chromewebdata/']
+
+== follow-example-link / KEYBOARD (Tab, Enter)
+  initial focus: body
+    key Tab        -> focus: a[href="../example-pages/keyboardtrap.html"] "Example page that contains a keyboard tr"
+    [safety] ABORTED-NAVIGATION: https://alphagov.github.io/accessibility-tool-audit/example-pages/keyboardtrap.html
+  safety events from Enter: [('2026-12-11T11:16:46+00:00', 'ABORTED-NAVIGATION', 'https://alphagov.github.io/accessibility-tool-audit/example-pages/keyboardtrap.html')]
+  pages: ['chrome-error://chromewebdata/']
+
+== KEYBOARD: can focus move freely on this page? (Tab/Shift+Tab cycle, no navigation expected)
+    key Tab        -> focus: a[href="../example-pages/keyboardtrap.html"] "Example page that contains a keyboard tr"
+    key Tab        -> focus: body
+    key Tab        -> focus: a[href="../example-pages/keyboardtrap.html"] "Example page that contains a keyboard tr"
+    key Tab        -> focus: body
+    key Shift+Tab  -> focus: a[href="../example-pages/keyboardtrap.html"] "Example page that contains a keyboard tr"
+    key Shift+Tab  -> focus: body
+    key Shift+Tab  -> focus: a[href="../example-pages/keyboardtrap.html"] "Example page that contains a keyboard tr"
+    key Shift+Tab  -> focus: body
+  safety events during cycle: [] | pages: ['https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-keyboard-trap.html']
+
+== safety log (all)
+   ('2026-12-11T11:16:44+00:00', 'ABORTED-NAVIGATION', 'https://alphagov.github.io/accessibility-tool-audit/example-pages/keyboardtrap.html')
+   ('2026-12-11T11:16:46+00:00', 'ABORTED-NAVIGATION', 'https://alphagov.github.io/accessibility-tool-audit/example-pages/keyboardtrap.html')
+audit end 2026-12-11T11:16:49+00:00

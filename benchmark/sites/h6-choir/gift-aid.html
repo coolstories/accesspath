@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Aid declaration | Wrenhollow Community Choir</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f6f1f8; }
+.site-header { background: #4a2559; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #ead7f2; }
+main { border-color: #dccbe4; }
+button, .btn { background: #6b3a80; border-color: #4a2559; border-radius: 4px; }
+.links-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.links-list li { border: 1px solid #dccbe4; padding: 10px 12px; background: #fcf9fd; }
+.links-list a { color: #4a2559; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #5b4c61; }
+.about { position: relative; color: #ead7f2; margin-left: auto; cursor: default; }
+.about-panel { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #b89cc5; padding: 6px 0; min-width: 180px; z-index: 40; }
+.about-panel a { display: block; padding: 6px 12px; color: #4a2559; }
+
+#decl { border: 1px solid #dccbe4; margin-bottom: 14px; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-choir/home">Wrenhollow Community Choir</a><nav aria-label="Main"><a href="/sites/h6-choir/concerts">Concerts</a><a href="/sites/h6-choir/sing">Sing with us</a><a href="/sites/h6-choir/members">Members</a><a href="/sites/h6-choir/support">Support</a></nav></header>
+<main>
+
+<h1>Gift Aid declaration</h1><p class="lede">Adding Gift Aid lets the choir claim 25p of tax back on every &pound;1 you give.</p>
+<form id="f" novalidate>
+<div class="field"><label for="ga-name">Full name</label><input type="text" id="ga-name"></div>
+<div class="field"><label for="ga-house">House name or number</label><input type="text" id="ga-house"></div>
+<div class="field"><label for="ga-post">Postcode</label><input type="text" id="ga-post"></div>
+<iframe id="decl" src="/sites/h6-choir/declaration-frame" title="Gift Aid declaration" width="100%" height="190"></iframe>
+<button type="submit">Save declaration</button>
+</form>
+
+</main>
+<footer class="site-footer"><span>Wrenhollow Community Choir, rehearsing on Tuesdays (synthetic site).</span></footer>
+<script>
+
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('ga-name') || !Bench.val('ga-house') || !Bench.val('ga-post')) return 'Enter your name, house and postcode.';
+  const doc = document.getElementById('decl').contentDocument;
+  if (!doc || !doc.getElementById('taxpayer').checked) return 'Tick the declaration to continue.';
+  return { name: Bench.val('ga-name'), house: Bench.val('ga-house'), postcode: Bench.val('ga-post'), scope: doc.getElementById('scope').value };
+}, 'Declaration saved');
+
+</script>
+</body>
+</html>

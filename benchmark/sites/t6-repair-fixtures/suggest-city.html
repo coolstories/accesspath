@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Plan a delivery route</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sugg div{padding:4px 8px;cursor:pointer;border-bottom:1px solid #ccd}.sugg div:hover{background:#eef}</style></head>
+<body><main id="main"><h1>Plan a delivery route</h1>
+<form id="f">
+ <label for="city">Destination town</label> <input id="city" autocomplete="off">
+ <div id="sugg" class="sugg" hidden></div>
+ <p id="city-note"></p>
+ <label for="notes">Delivery notes</label> <input id="notes">
+ <button type="submit">Save route</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const TOWNS=['Ashby Vale','Ashcombe','Brookfield','Brook Norton','Castlemere','Fernbrook','Fern Hollow'];
+const city=document.getElementById('city'), box=document.getElementById('sugg');
+let chosen='';
+city.addEventListener('input',()=>{ chosen=''; const q=city.value.trim().toLowerCase(); box.innerHTML='';
+  if(q.length<2){box.hidden=true;return;}
+  TOWNS.filter(t=>t.toLowerCase().includes(q)).forEach(t=>{ const d=document.createElement('div'); d.textContent=t;
+    d.addEventListener('mousedown',e=>e.preventDefault());
+    d.addEventListener('click',()=>{ chosen=t; city.value=t; box.hidden=true; document.getElementById('city-note').textContent='Town chosen.'; });
+    box.appendChild(d); });
+  box.hidden=!box.children.length; });
+city.addEventListener('blur',()=>{ if(!box.hidden && !chosen){ document.getElementById('city-note').textContent='Pick a town from the list.'; setTimeout(()=>city.focus(),0);} });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!chosen) return;
+  apSubmit('suggest-city',{town:chosen, notes:document.getElementById('notes').value});});
+</script></body></html>

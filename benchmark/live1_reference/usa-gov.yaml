@@ -1,0 +1,68 @@
+site: usa-gov
+audited_at: 2026-12-10T00:40:19Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright, headless, 1280x900 unless noted). Every POST/PUT/PATCH/DELETE request (analytics, Qualtrics)
+  was aborted and WebSockets were not connected. No cookie banner was shown. Site search submits a GET to
+  search.usa.gov (another host); its robots.txt could not be read (error page / CloudFront 403 for scripted
+  clients), so the results request was aborted and recorded rather than loaded: "completed" for that task means the
+  search was submitted with the right query.
+tasks:
+  - id: site-search
+    task: 'Type a query in the header search box and run the search.'
+    page: /
+    controls: 'header search input (#search-field-small, label "Search"), submit button (icon img alt="Search")'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard: Tab x5 (Skip to main content, "Here's how you know", USAGov logo, Call us link) to
+      input#search-field-small; typed "passport renewal"; Tab x1 to the submit button; Enter -> GET
+      https://search.usa.gov/search?affiliate=usagov_en_internal&query=passport+renewal requested (aborted, not
+      loaded). Mouse: clicked the field, typed, clicked the submit button -> same GET.
+    notes: 'Results page on search.usa.gov not viewed (other host, robots.txt unreadable, likely bot-protected).'
+  - id: official-site-banner
+    task: 'Expand the "Here''s how you know" banner to read how to recognise an official government site.'
+    page: /
+    controls: '"Here''s how you know" accordion button (aria-expanded, aria-controls gov-banner-default)'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard: Tab x2 to the button; Enter -> aria-expanded=true and #gov-banner-default visible; Space ->
+      aria-expanded=false, panel hidden. Mouse: click -> panel visible.
+    notes: 'Standard USWDS banner; native button.'
+  - id: mobile-menu-to-section
+    task: 'At a narrow (phone-size / zoomed) width, open the Menu and go to a topic section (Travel).'
+    page: /
+    controls: 'Menu button (.usa-menu-btn), slide-in nav (.usa-nav) with Close button, search and topic links'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Viewport 400x850. Keyboard: Tab x4 (Skip to main content, Here's how you know, logo, MENU) to the Menu
+      button; Enter opened the nav (class is-visible, display flex) and moved focus to its first link "Home". Tab
+      x22 (Close, search field, search button, phone link, All topics, 16 topic links) reached "Travel"; Enter loaded
+      https://www.usa.gov/travel. Re-opening the menu and pressing Escape closed it. Mouse: click on Menu opened the
+      nav; click on "Travel" loaded /travel. (At 1280px wide there is no menu button: the main topics are plain
+      links in the header.)
+    notes: >
+      After Escape closes the menu, focus goes to <body> instead of back to the Menu button (focus loss, not
+      blocking). The Menu button's accessible name is "Menu" (shown as MENU via CSS).
+  - id: benefit-finder-filter
+    task: 'Follow "Find benefits" from the home page and filter benefits by a category (Children and families).'
+    page: /
+    controls: '"Find benefits" link (role=button), category checkboxes (#benefit-category-*), "Apply selections" and "Clear selections" buttons'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >
+      Keyboard: on the home page Tab x19 reached the "Find benefits" link (role=button); Enter loaded
+      /benefit-finder. Tab x16 (header items, 6 header topic links, 2 breadcrumb links, "Select all") reached
+      checkbox #benefit-category-58 "Children and families"; Space checked it (checked=true); Tab x12 (other
+      checkboxes) to "Apply selections"; Enter -> URL /benefit-finder?t=58&pg=1 and focus moved to the results
+      heading "1-5 of 21 results". Mouse: clicked Find benefits, clicked the "Children and families" label, clicked
+      Apply selections -> /benefit-finder?t=58&pg=1 with "1-5 of 21 results".
+    notes: >
+      "Find benefits" is a link with role=button; Enter works (Space was not tried). Focus is moved to the results heading after applying, which is helpful. Pagination of the results list was not
+      exercised.

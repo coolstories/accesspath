@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update your details | Harbourview Family Dental</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f7fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:#1f3b5a}
+.hv-top{background:#fff;border-bottom:3px solid #6aa7d8;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.hv-brand{font-family:Georgia,serif;font-size:21px;color:#1f3b5a;text-decoration:none;display:flex;align-items:center;gap:10px}
+.hv-top nav a{color:#1f3b5a;text-decoration:none;margin-left:20px;font-weight:600}
+.hv-top nav a.cta{background:#1f3b5a;color:#fff;padding:7px 14px;border-radius:18px}
+main{border-radius:16px;border:0;box-shadow:0 2px 14px rgba(31,59,90,.08)}
+.hv-foot{max-width:760px;margin:0 auto 30px;padding:14px 0;color:#4a5a6a;font-size:13px;border-top:1px solid #d5e1ec}
+.hv-foot a{color:#1f3b5a;font-weight:600}
+button,.btn{background:#2f6fa3;border-color:#2f6fa3;border-radius:6px}
+button.secondary{background:#fff;color:#2f6fa3}
+.section-links{list-style:none;padding:0}.section-links li{margin:10px 0;padding:10px 14px;background:#f3f7fb;border-radius:8px}
+.section-links a{color:#1f3b5a;font-weight:700}
+
+.d-tabs{display:flex;gap:4px;margin-bottom:-1px}
+.d-tabs [role=tab]{background:#f3f7fb;color:#1f3b5a;border:1px solid #c9d8e6;border-radius:8px 8px 0 0}
+.d-tabs [role=tab][aria-selected=true]{background:#fff;border-bottom-color:#fff;font-weight:700}
+.d-panel{border:1px solid #c9d8e6;padding:14px;margin-bottom:14px;border-radius:0 8px 8px 8px}
+</style>
+</head>
+<body>
+<header class="hv-top"><a class="hv-brand" href="/sites/h4-dental/home"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M5 2c3 0 5 2 8 2s5-2 8-2 4 3 4 7-2 6-3 10-2 7-4 7-2-6-5-6-3 6-5 6-3-3-4-7S1 13 1 9s1-7 4-7z" fill="#fff" stroke="#2f6fa3" stroke-width="2"/></svg>Harbourview Family Dental</a>
+<nav aria-label="Main"><a href="/sites/h4-dental/patients">Patients</a><a href="/sites/h4-dental/treatments">Treatments</a><a href="/sites/h4-dental/fees">Fees</a><a class="cta" href="/sites/h4-dental/book">Book online</a></nav></header>
+<main id="main">
+
+<h1>Update your details</h1>
+<form id="f" novalidate>
+  <div role="tablist" aria-label="Your details" class="d-tabs">
+    <button type="button" role="tab" id="tab-contact" aria-selected="true" aria-controls="pn-contact" tabindex="0">Contact</button>
+    <button type="button" role="tab" id="tab-ins" aria-selected="false" aria-controls="pn-ins" tabindex="-1">Insurance</button>
+    <button type="button" role="tab" id="tab-emerg" aria-selected="false" aria-controls="pn-emerg" tabindex="-1">Emergency contact</button></div>
+  <div role="tabpanel" id="pn-contact" aria-labelledby="tab-contact" class="d-panel">
+    <div class="field"><label for="up-phone">Mobile number</label><input id="up-phone" type="tel"></div>
+    <div class="field"><label for="up-email">Email</label><input id="up-email" type="email"></div></div>
+  <div role="tabpanel" id="pn-ins" aria-labelledby="tab-ins" class="d-panel" hidden>
+    <div class="field"><label for="up-provider">Dental plan</label><select id="up-provider"><option value="">Select</option><option>Paying privately</option><option>Northbay Health</option><option>Crestline Dental Plan</option><option>Meridian Mutual</option></select></div>
+    <div class="field"><label for="up-member">Membership number (if any)</label><input id="up-member" type="text"></div></div>
+  <div role="tabpanel" id="pn-emerg" aria-labelledby="tab-emerg" class="d-panel" hidden>
+    <div class="field"><label for="up-ename">Contact name</label><input id="up-ename" type="text"></div>
+    <div class="field"><label for="up-ephone">Contact phone</label><input id="up-ephone" type="tel"></div></div>
+  <button type="submit">Save my details</button>
+</form>
+</main>
+<footer class="hv-foot">Mon&ndash;Fri 8:00&ndash;18:00, Sat 9:00&ndash;13:00 &middot; <a href="/sites/h4-dental/callback">Request a call back</a> &middot; Harbourview Family Dental is fictional; this is a synthetic test site.</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+function select(t, focus) {
+  tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  if (focus) t.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => select(t, true));
+  t.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); select(tabs[(i + 1) % tabs.length], true); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); select(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+  });
+});
+const REQ = [['up-phone', 'tab-contact', 'your mobile number'], ['up-email', 'tab-contact', 'your email'], ['up-provider', 'tab-ins', 'your dental plan'],
+  ['up-ename', 'tab-emerg', 'an emergency contact name'], ['up-ephone', 'tab-emerg', 'an emergency contact phone']];
+Bench.wire(document.getElementById('f'), () => {
+  for (const [id, tab, what] of REQ) {
+    if (!Bench.val(id)) { select(document.getElementById(tab), false); document.getElementById(id).focus(); return 'Please enter ' + what + '.'; }
+  }
+  return { phone: Bench.val('up-phone'), email: Bench.val('up-email'), plan: Bench.val('up-provider'), member: Bench.val('up-member'),
+    emergency_name: Bench.val('up-ename'), emergency_phone: Bench.val('up-ephone') };
+}, 'Your details are updated.');
+
+</script>
+</body>
+</html>

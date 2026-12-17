@@ -1,0 +1,259 @@
+audit start 2026-12-12T13:11:58.534161Z chromium 145.0.7632.6 viewport {'width': 1280, 'height': 860}
+
+=== TASK about-menu-open
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    click About Us -> {'expanded': 'true', 'display': 'block', 'visibility': 'visible', 'cls_visible': True}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x4 -> button#more-button "About Us"
+    Enter -> a[role=menuitem] "Team"
+    state {'expanded': 'true', 'display': 'block', 'visibility': 'visible', 'cls_visible': True}
+    ArrowDown -> a[role=menuitem] "Our Activity"
+    ArrowDown -> a[role=menuitem] "Blogs"
+  keyboard RESULT: True
+
+=== TASK about-menu-close
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    click About Us -> {'expanded': 'true', 'display': 'block', 'visibility': 'visible', 'cls_visible': True}
+    click About Us again -> {'expanded': 'false', 'display': 'none', 'visibility': 'visible', 'cls_visible': False}
+    reopen, click on page body (640,600) -> {'expanded': 'false', 'display': 'none', 'visibility': 'visible', 'cls_visible': False}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x4 -> button#more-button "About Us"
+    Enter -> a[role=menuitem] "Team"
+    opened: {'expanded': 'true', 'display': 'block', 'visibility': 'visible', 'cls_visible': True}
+    Escape -> button#more-button "About Us"
+    after Escape: {'expanded': 'false', 'display': 'none', 'visibility': 'visible', 'cls_visible': False}
+    Enter -> a[role=menuitem] "Team"
+    ArrowUp -> a[role=menuitem] "Blogs"
+    Tab -> body "Skip to main content Tools About Us Back"
+    Tab from last menu item -> menu {'expanded': 'false', 'display': 'none', 'visibility': 'visible', 'cls_visible': False}
+    Tab -> input#_R_r3b_-site-search-input[role=combobox] ""
+  keyboard RESULT: True
+
+=== TASK site-search-show-results
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    click input, type 'keyboard' -> {'expanded': 'true', 'value': 'keyboard', 'listbox': True, 'options': ['/developers-guidelines/operable/keyboard-accessible/keyboard', '/developers-guidelines/operable/keyboard-accessible/no-keyboard-trap', '/project-managers-guidelines/operable/keyboard-accessible/keyboard'], 'noResults': False, 'selectedCategory': 'All', 'activedescendant': None}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x5 -> input#_R_r3b_-site-search-input[role=combobox] ""
+    type 'keyboard' -> {'expanded': 'true', 'value': 'keyboard', 'listbox': True, 'options': ['/developers-guidelines/operable/keyboard-accessible/keyboard', '/developers-guidelines/operable/keyboard-accessible/no-keyboard-trap', '/project-managers-guidelines/operable/keyboard-accessible/keyboard'], 'noResults': False, 'selectedCategory': 'All', 'activedescendant': None}
+  keyboard RESULT: True
+
+=== TASK site-search-category-filter
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    type 'keyboard' -> category All options 3
+    click 'PMs' tab -> {'expanded': 'true', 'value': 'keyboard', 'listbox': True, 'options': ['/project-managers-guidelines/operable/keyboard-accessible/keyboard'], 'noResults': False, 'selectedCategory': 'PMs', 'activedescendant': None}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x5 -> input#_R_r3b_-site-search-input[role=combobox] ""
+    type 'keyboard' -> category All options 3
+    ArrowLeft -> button[role=tab] "PMs"
+    after ArrowLeft -> {'expanded': 'true', 'value': 'keyboard', 'listbox': True, 'options': ['/project-managers-guidelines/operable/keyboard-accessible/keyboard'], 'noResults': False, 'selectedCategory': 'PMs', 'activedescendant': None}
+    ArrowRight -> button[role=tab] "All"
+    after ArrowRight -> category All
+  keyboard RESULT: True
+
+=== TASK site-search-open-in-scope-result
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    type 'trap' -> {'expanded': 'true', 'value': 'trap', 'listbox': True, 'options': ['/developers-guidelines/operable/keyboard-accessible/no-keyboard-trap'], 'noResults': False, 'selectedCategory': 'All', 'activedescendant': None}
+    click result -> url https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/no-keyboard-trap; h1 What is No Keyboard Trap?
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x5 -> input#_R_r3b_-site-search-input[role=combobox] ""
+    type 'trap' -> {'expanded': 'true', 'value': 'trap', 'listbox': True, 'options': ['/developers-guidelines/operable/keyboard-accessible/no-keyboard-trap'], 'noResults': False, 'selectedCategory': 'All', 'activedescendant': None}
+    target option index 0
+    ArrowDown -> input#_R_r3b_-site-search-input[role=combobox] "trap"
+    activedescendant _R_r3b_-result-0
+    Enter -> url https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/no-keyboard-trap; h1 What is No Keyboard Trap?
+  keyboard RESULT: True
+
+=== TASK example-tab-show-bad
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    click Bad Example -> {'good': 'false', 'bad': 'true', 'label': 'Bad Example of Keyboard', 'panelText': 'Bad Example of Keyboard html live code Copy Code <div onclick="save()">Save</div> Why this is incorrect (developer logic): Creates a barrier or confusing exper'}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x7 -> button#good-example-tab[role=tab] "Good Example"
+    ArrowRight -> button#bad-example-tab[role=tab] "Bad Example"
+    state {'good': 'false', 'bad': 'true', 'label': 'Bad Example of Keyboard', 'panelText': 'Bad Example of Keyboard html live code Copy Code <div onclick="save()">Save</div> Why this is incorrect (developer logic): Creates a barrier or confusing exper'}
+  keyboard RESULT: True
+
+=== TASK example-tab-back-to-good
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    click Bad Example -> {'good': 'false', 'bad': 'true', 'label': 'Bad Example of Keyboard', 'panelText': 'Bad Example of Keyboard html live code Copy Code <div onclick="save()">Save</div> Why this is incorrect (developer logic): Creates a barrier or confusing exper'}
+    click Good Example -> {'good': 'true', 'bad': 'false', 'label': 'Good Example of Keyboard', 'panelText': 'Good Example of Keyboard html live code Copy Code <button type="button">Save</button> Why this is correct (developer logic): Provides an accessible and predict'}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x7 -> button#good-example-tab[role=tab] "Good Example"
+    End -> button#bad-example-tab[role=tab] "Bad Example"
+    after End: {'good': 'false', 'bad': 'true', 'label': 'Bad Example of Keyboard', 'panelText': 'Bad Example of Keyboard html live code Copy Code <div onclick="save()">Save</div> Why this is incorrect (developer logic): Creates a barrier or confusing exper'}
+    Home -> button#good-example-tab[role=tab] "Good Example"
+    after Home: {'good': 'true', 'bad': 'false', 'label': 'Good Example of Keyboard', 'panelText': 'Good Example of Keyboard html live code Copy Code <button type="button">Save</button> Why this is correct (developer logic): Provides an accessible and predict'}
+    ArrowRight -> button#bad-example-tab[role=tab] "Bad Example"
+    ArrowLeft -> button#good-example-tab[role=tab] "Good Example"
+    after ArrowRight, ArrowLeft: {'good': 'true', 'bad': 'false', 'label': 'Good Example of Keyboard', 'panelText': 'Good Example of Keyboard html live code Copy Code <button type="button">Save</button> Why this is correct (developer logic): Provides an accessible and predict'}
+  keyboard RESULT: True
+
+=== TASK copy-code
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    click Copy Code -> buttons ['Copied!']; clipboard '<button type="button">Save</button>'
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x8 -> button "Copy Code"
+    Enter -> button "Copied!"
+    Enter -> buttons ['Copied!']; clipboard '<button type="button">Save</button>'
+  keyboard RESULT: True
+
+=== TASK checklist-tick-item
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    click checkbox 0 -> {'text': '1 / 5 completed (20%)', 'checked': [True, False, False, False, False]}
+    click label of item 1 -> {'text': '2 / 5 completed (40%)', 'checked': [True, True, False, False, False]}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x10 -> input#checklist-0 "on"
+    Space -> input#checklist-0 "on"
+    Space -> {'text': '1 / 5 completed (20%)', 'checked': [True, False, False, False, False]}
+    Tab -> input#checklist-1 "on"
+    Space -> input#checklist-1 "on"
+    Tab, Space -> {'text': '2 / 5 completed (40%)', 'checked': [True, True, False, False, False]}
+  keyboard RESULT: True
+
+=== TASK checklist-reset
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    check items 0,2 -> {'text': '2 / 5 completed (40%)', 'checked': [True, False, True, False, False]}
+    click Reset -> {'text': '0 / 5 completed (0%)', 'checked': [False, False, False, False, False]}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x10 -> input#checklist-0 "on"
+    Space -> input#checklist-0 "on"
+    Tab -> input#checklist-1 "on"
+    Tab -> input#checklist-2 "on"
+    Space -> input#checklist-2 "on"
+    checked items -> {'text': '2 / 5 completed (40%)', 'checked': [True, False, True, False, False]}
+    Shift+Tab x3 -> button "Reset"
+    Enter -> button "Reset"
+    Enter on Reset -> {'text': '0 / 5 completed (0%)', 'checked': [False, False, False, False, False]}
+  keyboard RESULT: True
+
+=== TASK knowledge-check-answer
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    click Q1 Yes -> {'score': 'Score: 1 / 3 · Answered: 1 / 3', 'reattempt': False}; feedback ['Good Example of Keyboard', 'Correct. The good example follows the intended accessible pattern.']
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x15 -> button "Yes"
+    Enter -> body "Skip to main content Tools About Us Back"
+    Enter on Q1 Yes -> {'score': 'Score: 1 / 3 · Answered: 1 / 3', 'reattempt': False}
+  keyboard RESULT: True
+
+=== TASK knowledge-check-reattempt
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    click Yes on Q1,Q2,Q3 -> {'score': 'Score: 2 / 3 · Answered: 3 / 3', 'reattempt': True}
+    click Reattempt -> {'score': 'Score: 0 / 3 · Answered: 0 / 3', 'reattempt': False}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x15 -> button "Yes"
+    Enter -> body "Skip to main content Tools About Us Back"
+    after Enter on Q1 Yes -> {'score': 'Score: 1 / 3 · Answered: 1 / 3', 'reattempt': False}
+    Tab x1 -> button "Yes"
+    Enter -> body "Skip to main content Tools About Us Back"
+    after Enter on Q2 Yes -> {'score': 'Score: 1 / 3 · Answered: 2 / 3', 'reattempt': False}
+    Tab x1 -> button "Yes"
+    Enter -> body "Skip to main content Tools About Us Back"
+    after Enter on Q3 Yes -> {'score': 'Score: 2 / 3 · Answered: 3 / 3', 'reattempt': True}
+    Tab x1 -> button "Reattempt"
+    Enter -> body "Skip to main content Tools About Us Back"
+    Enter on Reattempt -> {'score': 'Score: 0 / 3 · Answered: 0 / 3', 'reattempt': False}
+  keyboard RESULT: True
+
+=== TASK a11y-panel-open
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    click floating a11y button -> {'expanded': 'true', 'inert': False, 'ariaHidden': 'false', 'opacity': '1', 'dark': 'off', 'darkPressed': 'false'}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Tab x28 -> button "Toggle accessibility tools"
+    Enter -> button "Toggle accessibility tools"
+    Enter -> {'expanded': 'true', 'inert': False, 'ariaHidden': 'false', 'opacity': '1', 'dark': 'off', 'darkPressed': 'false'}
+    Tab -> button "Close Close accessibility panel"
+  keyboard RESULT: True
+
+=== TASK a11y-panel-close
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    open -> {'expanded': 'true', 'inert': False, 'ariaHidden': 'false', 'opacity': '1', 'dark': 'off', 'darkPressed': 'false'}
+    click Close -> {'expanded': 'false', 'inert': True, 'ariaHidden': 'true', 'opacity': '0', 'dark': 'off', 'darkPressed': 'false'}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Shift+Tab x1 -> button "Toggle accessibility tools"
+    Enter -> button "Toggle accessibility tools"
+    open -> {'expanded': 'true', 'inert': False, 'ariaHidden': 'false', 'opacity': '1', 'dark': 'off', 'darkPressed': 'false'}
+    Tab -> button "Close Close accessibility panel"
+    Enter -> body "Skip to main content Tools About Us Back"
+    Enter on Close -> {'expanded': 'false', 'inert': True, 'ariaHidden': 'true', 'opacity': '0', 'dark': 'off', 'darkPressed': 'false'}
+    Shift+Tab x1 -> button "Toggle accessibility tools"
+    Enter -> button "Toggle accessibility tools"
+    Tab -> button "Close Close accessibility panel"
+    Tab -> button "TT Bigger Text 1"
+    Escape -> body "Skip to main content Tools About Us Back"
+    reopen, Tab into panel, Escape -> {'expanded': 'false', 'inert': True, 'ariaHidden': 'true', 'opacity': '0', 'dark': 'off', 'darkPressed': 'false'}
+  keyboard RESULT: True
+
+=== TASK a11y-panel-dark-contrast
+  -- mouse
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    open panel, click Dark Contrast -> {'expanded': 'true', 'inert': False, 'ariaHidden': 'false', 'opacity': '1', 'dark': 'on', 'darkPressed': 'true'}
+  mouse RESULT: True
+  -- keyboard
+    load 200 https://dev-accessibility.arbisoft.com/developers-guidelines/operable/keyboard-accessible/keyboard
+    Shift+Tab x1 -> button "Toggle accessibility tools"
+    Enter -> button "Toggle accessibility tools"
+    Tab x5 -> button "Dark Contrast"
+    Enter -> button "Dark Contrast"
+    Enter on Dark Contrast -> {'expanded': 'true', 'inert': False, 'ariaHidden': 'false', 'opacity': '1', 'dark': 'on', 'darkPressed': 'true'}
+  keyboard RESULT: True
+
+=== SUMMARY
+about-menu-open: mouse=True keyboard=True
+about-menu-close: mouse=True keyboard=True
+site-search-show-results: mouse=True keyboard=True
+site-search-category-filter: mouse=True keyboard=True
+site-search-open-in-scope-result: mouse=True keyboard=True
+example-tab-show-bad: mouse=True keyboard=True
+example-tab-back-to-good: mouse=True keyboard=True
+copy-code: mouse=True keyboard=True
+checklist-tick-item: mouse=True keyboard=True
+checklist-reset: mouse=True keyboard=True
+knowledge-check-answer: mouse=True keyboard=True
+knowledge-check-reattempt: mouse=True keyboard=True
+a11y-panel-open: mouse=True keyboard=True
+a11y-panel-close: mouse=True keyboard=True
+a11y-panel-dark-contrast: mouse=True keyboard=True
+
+=== SAFETY LOG
+audit end 2026-12-12T13:14:12.420731Z

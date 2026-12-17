@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a prospectus | Corrin Fells University</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f1ee; }
+.u-top { background: #3b1f2b; color: #fff; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.u-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; padding: 12px 0; }
+.u-brand small { font-weight: 400; color: #e9c46a; border-left: 1px solid #8a6a76; padding-left: 10px; }
+.u-nav { display: flex; align-items: center; gap: 4px; }
+.u-nav > a, .mega-trigger { color: #fbeff3; text-decoration: none; padding: 18px 10px; display: inline-block; }
+.u-nav > a:hover, .mega:hover .mega-trigger { background: #552f3f; }
+.mega { position: relative; }
+.mega-trigger { cursor: default; }
+.mega-panel { display: none; position: absolute; right: 0; top: 100%; background: #fff; min-width: 220px; border: 1px solid #c9bcc1; box-shadow: 0 6px 18px rgba(0,0,0,.18); z-index: 40; }
+.mega:hover .mega-panel { display: block; }
+.mega-panel a { display: block; padding: 10px 14px; color: #3b1f2b; text-decoration: none; }
+.mega-panel a:hover { background: #f5e9ee; }
+main { border-top: 4px solid #e9c46a; }
+h1 { font-family: Georgia, "Times New Roman", serif; color: #3b1f2b; font-size: 26px; }
+.u-btn, main button[type=submit] { background: #3b1f2b; border-color: #3b1f2b; border-radius: 20px; padding: 9px 22px; }
+.u-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5a4a50; }
+.u-foot a { color: #3b1f2b; margin-right: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0; }
+.tiles a { display: block; border: 1px solid #c9bcc1; padding: 12px 14px; color: #3b1f2b; text-decoration: none; background: #fbf8f9; }
+.tiles a strong { display: block; font-size: 16px; }
+.tiles a:hover { border-color: #3b1f2b; }
+
+</style>
+</head>
+<body>
+<header class="u-top">
+  <div class="u-brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 L28 9 L15 16 L2 9 Z" fill="#e9c46a"/><path d="M7 12 v8 c4 4 12 4 16 0 v-8" fill="none" stroke="#e9c46a" stroke-width="2"/></svg>
+    <span>Corrin Fells University</span><small>Admissions</small></div>
+  <nav class="u-nav" aria-label="Main">
+    <a href="/sites/h5-university/home">Home</a><a href="/sites/h5-university/courses">Courses</a><a href="/sites/h5-university/visit">Visit us</a><a href="/sites/h5-university/apply">Apply</a><a href="/sites/h5-university/funding">Fees &amp; funding</a>
+    <div class="mega"><span class="mega-trigger">Student life &#9662;</span>
+      <div class="mega-panel"><a href="/sites/h5-university/halls-gallery">Halls photo tour</a><a href="/sites/h5-university/accommodation">Rank your halls</a></div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+<h1>Order a printed prospectus</h1>
+<p class="lede">We post the undergraduate prospectus free of charge.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="pname">Full name</label><input type="text" id="pname" autocomplete="name"></div>
+  <div class="field"><label for="pemail">Email</label><input type="email" id="pemail"></div>
+  <div class="field relative"><label for="pregion">Delivery region</label>
+    <input type="text" id="pregion" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pregion-list" aria-describedby="pregion-hint" autocomplete="off">
+    <ul id="pregion-list" class="listbox" role="listbox" aria-label="Delivery regions" hidden></ul>
+    <p class="hint" id="pregion-hint">Start typing, then pick a region from the suggestions.</p></div>
+  <fieldset><legend>Subjects you are interested in</legend>
+    <label><input type="checkbox" name="psubj" value="Sciences"> Sciences</label>
+    <label><input type="checkbox" name="psubj" value="Humanities"> Humanities</label>
+    <label><input type="checkbox" name="psubj" value="Health"> Health</label>
+    <label><input type="checkbox" name="psubj" value="Computing"> Computing</label></fieldset>
+  <button type="submit">Post my prospectus</button>
+</form>
+</main>
+<footer class="u-foot"><a href="/sites/h5-university/prospectus">Order a prospectus</a><a href="/sites/h5-university/accommodation">Accommodation</a><a href="/sites/h5-university/privacy">Privacy notice</a>
+<p>Corrin Fells University is a fictional institution on a synthetic test site.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+const REGIONS = ['Northern region', 'Southern region', 'Eastern region', 'Western region', 'Central region', 'Island territories', 'Overseas: Europe zone', 'Overseas: Americas zone', 'Overseas: Asia-Pacific zone', 'Overseas: Africa zone'];
+const input = document.getElementById('pregion'); const list = document.getElementById('pregion-list');
+let shown = [], active = -1;
+function render() {
+  list.innerHTML = '';
+  shown.forEach(function (r, i) {
+    const li = document.createElement('li'); li.id = 'pregion-opt-' + i; li.setAttribute('role', 'option'); li.textContent = r;
+    li.setAttribute('aria-selected', i === active ? 'true' : 'false'); if (i === active) li.classList.add('active');
+    li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    li.addEventListener('click', function () { choose(r); });
+    list.appendChild(li);
+  });
+  if (active >= 0) input.setAttribute('aria-activedescendant', 'pregion-opt-' + active); else input.removeAttribute('aria-activedescendant');
+}
+function open() {
+  const q = input.value.trim().toLowerCase();
+  shown = REGIONS.filter(function (r) { return r.toLowerCase().includes(q); });
+  render(); list.hidden = shown.length === 0; input.setAttribute('aria-expanded', String(!list.hidden));
+}
+function close() { list.hidden = true; active = -1; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); }
+function choose(r) { input.value = r; input.dataset.selected = r; close(); }
+input.addEventListener('input', function () { delete input.dataset.selected; active = -1; open(); });
+input.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) open(); if (shown.length) { active = Math.min(active + 1, shown.length - 1); render(); } }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); if (!list.hidden && shown.length) { active = Math.max(active - 1, 0); render(); } }
+  else if (e.key === 'Enter') { if (!list.hidden && active >= 0) { e.preventDefault(); choose(shown[active]); } }
+  else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); close(); } }
+});
+input.addEventListener('blur', close);
+Bench.wire(document.getElementById('f'), function () {
+  const subj = Array.from(document.querySelectorAll('input[name=psubj]:checked')).map(function (c) { return c.value; });
+  if (!Bench.val('pname') || !Bench.val('pemail')) return 'Please give your name and email.';
+  if (!input.dataset.selected) return 'Choose your delivery region from the suggestions.';
+  if (!subj.length) return 'Tick at least one subject.';
+  return { name: Bench.val('pname'), email: Bench.val('pemail'), region: input.dataset.selected, subjects: subj.join(', ') };
+}, 'Your prospectus is on its way');
+})();
+</script>
+</body>
+</html>

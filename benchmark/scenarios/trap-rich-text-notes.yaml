@@ -1,0 +1,13 @@
+id: trap-rich-text-notes
+title: After-school registration with a rich-text notes field
+workflow: School enrollment
+objective: Register synthetic student Theo Grant for Robotics club with the note "Peanut allergy".
+variants: [broken, fixed]
+steps:
+  - {action: fill, target: Child's name, value: Theo Grant}
+  - {action: fill, target: Notes for staff, value: Peanut allergy}
+  - {action: select, target: Program, value: Robotics club}
+  - {action: activate, target: Register child}
+completion:
+  server_state: {child: Theo Grant, notes: Peanut allergy, program: Robotics club}
+  text_present: Registration received

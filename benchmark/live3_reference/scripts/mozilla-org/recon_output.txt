@@ -1,0 +1,97 @@
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+--- cookie / consent ---
+<aside class="moz-consent-banner" id="moz-consent-banner" role="region" aria-label="Cookie Banner" data-nosnippet="true" data-testid="consent-banner"> <div class="moz-consent-banner-content"> <h2 class="moz-consent-banner-heading">Help us improve your Mozilla experience</h2> <div class="moz-consent-banner-copy"> <p>In addition to Cookies necessary for this site to function, we’d like your permission to set some additional Cookies to better understand your browsing needs and improve your experien
+<div class="moz-consent-banner-content"> <h2 class="moz-consent-banner-heading">Help us improve your Mozilla experience</h2> <div class="moz-consent-banner-copy"> <p>In addition to Cookies necessary for this site to function, we’d like your permission to set some additional Cookies to better understand your browsing needs and improve your experience. Rest assured — we value your privacy.</p> <div class="moz-consent-banner-controls"> <button type="button" id="moz-consent-banner-button-accept" cla
+<h2 class="moz-consent-banner-heading">Help us improve your Mozilla experience</h2>
+<div class="moz-consent-banner-copy"> <p>In addition to Cookies necessary for this site to function, we’d like your permission to set some additional Cookies to better understand your browsing needs and improve your experience. Rest assured — we value your privacy.</p> <div class="moz-consent-banner-controls"> <button type="button" id="moz-consent-banner-button-accept" class="moz-consent-banner-button moz-consent-banner-button-accept" data-testid="consent-banner-accept-button"> Accept All Additi
+<div class="moz-consent-banner-controls"> <button type="button" id="moz-consent-banner-button-accept" class="moz-consent-banner-button moz-consent-banner-button-accept" data-testid="consent-banner-accept-button"> Accept All Additional Cookies </button> <button type="button" id="moz-consent-banner-button-reject" class="moz-consent-banner-button moz-consent-banner-button-reject" data-testid="consent-banner-reject-button"> Reject All Additional Cookies </button> <a href="/en-US/privacy/websites/coo
+--- tab order (first 70) ---
+1: <a href=https://www.mozillafoundation.org/?form=26-eoy-org-gen> "Donate ♥"
+2: <button type=button> "Close"
+3: <a href=/en-US/> ""
+4: <a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-products href=/en-US/products/> "Products"
+5: <a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-about href=/en-US/about/> "About us"
+6: <button > "Pause animation"
+7: <a href=/en-US/about/> "Learn about us"
+8: <a href=https://www.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_camp> "Firefox: Get the gold standard for browsing with speed, priv"
+9: <a href=https://www.thunderbird.net/?utm_source=www.mozilla.org&utm_medium=referral&utm_> "Thunderbird: Go chaos-free with one app for all your emails,"
+10: <a href=https://www.firefox.com/enterprise/?utm_source=www.mozilla.org&utm_medium=referr> "Firefox Enterprise: Protect and govern your organization’s d"
+11: <a href=/en-US/products/vpn/> "Mozilla VPN: Keep your location and online adventures privat"
+12: <a href=/en-US/products/monitor/> "Mozilla Monitor: Get a heads-up if your personal info is at "
+13: <a href=https://relay.firefox.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_ca> "Firefox Relay: Mask your email and phone number so you only "
+14: <a href=https://0din.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=hom> "0DIN: Secure your AI by finding and fixing GenAI vulnerabili"
+15: <a href=https://tabstack.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign> "Tabstack: Reliably automate web tasks with a simple develope"
+16: <a href=/en-US/products/> "Explore our products"
+17: <a href=https://www.mozillafoundation.org/en/join-us/?utm_medium=referral&utm_source=www> "Donate"
+18: <a href=https://stateofopensource.ai/> "Open Source AI Is Winning"
+19: <a href=https://newsletter.ownersnotrenters.com/> "Owners Not Renters"
+20: <a href=https://stateof.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_> "Read the report"
+21: <a href=https://blog.mozilla.org/en/firefox/come-back-to-firefox/?utm_source=www.mozilla> "The Internet You Loved Is Still Here"
+22: <a href=https://mozilladatacollective.com/> "AI Datasets In 450 Languages"
+23: <a href=https://thunderbolt.io> "AI You Control"
+24: <a href=https://blog.mozilla.org/en/mozilla/ams-card-template/?utm_source=www.mozilla.or> "Open Source AI For Everyone"
+25: <a href=https://otari.ai/> "Any Model In 5 Minutes"
+26: <a href=https://mozilla.vc/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=> "Got An Early-Stage Startup?"
+27: <a href=https://fortune.com/2026/06/29/open-source-ai-mozilla-middle-powers-canada-eu-ma> "Article Fortune Artificial Intelligence Mozilla President: m"
+28: <a href=https://www.nytimes.com/2026/04/15/opinion/mythos-open-souce-internet.html> "Article New York Times Privacy & Security It’s the End of th"
+29: <a href=https://www.lemonde.fr/economy/article/2026/02/18/ai-summit-in-india-pushes-a-th> "Article Le Monde News AI summit in India pushes a 'third way"
+30: <a href=https://www.theregister.com/software/2026/04/16/mozilla-takes-on-enterprise-ai-p> "Article The Register Products Mozilla throws Thunderbolt at "
+31: <a href=https://restofworld.org/2026/ai-data-collectives-mozilla/> "Article Rest of World News Fed up with Big Tech, communities"
+32: <a href=https://youtu.be/KS5dcvZXuUg?si=rh9tyBUEOoUA4ypf> "Video Mozilla Products Why Firefox is Letting You Turn Off A"
+33: <input id=id_email type=email name=email> ""
+34: <select id=id_country name=country> "Afghanistan Akrotiri Albania Algeria American Samoa Andorra "
+35: <select id=id_lang name=lang> "Deutsch English Español Français Polski Português"
+36: <input id=privacy type=checkbox name=privacy> "on"
+37: <a href=/en-US/privacy/websites/> "this Privacy Notice"
+38: <button id=newsletter-submit type=submit> "Sign Up Now"
+39: <a href=/en-US/about/leadership/> "Leadership"
+40: <a href=https://blog.mozilla.org/category/mozilla/news/?utm_source=www.mozilla.org&utm_m> "Press Center"
+41: <a href=/en-US/careers/> "Careers"
+42: <a href=https://shop.mozilla.com/?utm_source=www.mozilla.org&utm_medium=referral&utm_cam> "Merch Store"
+43: <a href=/en-US/contact/> "Contact"
+44: <a href=https://support.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_> "Product Help"
+45: <a href=https://bugzilla.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm> "File a Bug"
+46: <a href=https://pontoon.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_> "Localize Mozilla"
+47: <a href=/en-US/security/> "Security"
+48: <a href=https://www.firefox.com/channel/desktop/developer/?utm_source=www.mozilla.org&ut> "Developer Edition"
+49: <a href=https://www.firefox.com/enterprise/?utm_source=www.mozilla.org&utm_medium=referr> "Enterprise"
+50: <a href=https://firefox-source-docs.mozilla.org/devtools-user/?utm_source=www.mozilla.or> "Tools"
+51: <a href=https://developer.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&ut> "MDN"
+52: <a href=https://www.firefox.com/firefox/162.0/releasenotes/?utm_source=www.mozilla.org&u> "Firefox Release Notes"
+53: <a href=https://bsky.app/profile/mozilla.org> "Bluesky (@mozilla.org)"
+54: <a href=https://www.instagram.com/mozilla/> "Instagram (@mozilla)"
+55: <a href=https://www.linkedin.com/company/mozilla-corporation/> "LinkedIn (@mozilla)"
+56: <a href=https://www.tiktok.com/@mozilla> "TikTok (@mozilla)"
+57: <a href=https://open.spotify.com/show/0vT7LJMeVDxyQ2ZamHKu08?si=_uDRD6bRR_6M5YZyISGXgA> "Spotify (@mozilla)"
+58: <a href=https://bsky.app/profile/firefox.com> "Bluesky (@firefox.com)"
+59: <a href=https://www.instagram.com/firefox/> "Instagram (@firefox)"
+60: <a href=https://www.youtube.com/user/firefoxchannel> "YouTube (@firefoxchannel)"
+61: <a href=https://www.tiktok.com/@firefox> "TikTok (@firefox)"
+62: <a href=https://www.mozillafoundation.org/?form=moco-donate-footer> "Donate"
+63: <a href=/locales/> "All languages"
+64: <select id=page-language-select name=lang> "aragonés عربي Asturianu Azərbaycanca Беларуская Български বা"
+65: <a href=https://www.mozillafoundation.org/?utm_source=www.mozilla.org&utm_medium=referra> "Mozilla Foundation"
+66: <a href=/en-US/foundation/licensing/website-content/> "Creative Commons license"
+67: <a href=/en-US/privacy/websites/> "Website Privacy Notice"
+68: <a href=/en-US/privacy/websites/cookie-settings/> "Cookies"
+69: <a href=/en-US/about/legal/> "Legal"
+70: <a href=/en-US/about/governance/policies/participation/> "Community Participation Guidelines"
+--- nav ---
+<nav class="m24-navigation-refresh enable-main-nav-sticky m24-mzp-is-sticky mzp-is-scrolling mzp-is-hidden" aria-label="Primary"> <div class="m24-c-navigation-l-content"> <div class="m24-c-navigation-container"> <button class="m24-c-navigation-menu-button" type="button" aria-controls="m24-c-navigation-items" data-testid="m24-navigation-menu-button">Menu</button> <a class="m24-c-navigation-logo-link" href="/en-US/" data-link-text="mozilla home icon" data-link-position="nav"> <img class="m24-c-navigation-logo-image" src="https://www.mozilla.org/media/img/logos/m24/lockup-black.f2ddba3f0724.svg" alt="Mozilla" width="101" height="24"> </a> <div class="m24-c-navigation-items" id="m24-c-navigation-items" data-testid="m24-navigation-menu-items"> <div class="m24-c-navigation-menu"> <div class="m24-c-menu m24-mzp-is-enhanced"> <ul class="m24-c-menu-category-list"> <li class="m24-c-menu-category mzp-has-drop-down mzp-js-expandable"> <a class="m24-c-menu-title" href="/en-US/products/" aria-haspopup="true" aria-controls="m24-c-menu-panel-products" data-testid="m24-navigation-link-products" aria-expanded="false">Products</a> <div class="m24-c-menu-panel" id="m24-c-menu-panel-products" data-testid="m24-navigation-panel-products"> <div class="m24-c-menu-panel-container" data-testid="m24-navigation-menu-products"> <button class="m24-c-menu-button-close" type="button" aria-controls="m24-c-menu-panel-products">Close Products menu</button> <div class="m24-c-menu-panel-content"> <ul class="m24-mzp-l-content"> <li> <section class="m24-c-menu-item mzp-has-icon"> <a class="m24-c-menu-item-link" href="https://www.firefox.com?utm_source=www.mozilla.org&amp;utm_medium=referral&amp;utm_campaign=nav&amp;utm_content=products" data-link-text="Firefox browsers" data-link-position="topnav - products" data-testid="m24-navigation-menu-link-firefox"> <img loading="lazy" src="https://www.mozilla.org/media/protocol/img/logos/firefox/browser/logo.eb1324e44442.svg" class="m24-c-menu-item-icon" width="32" height="32" alt=""> <h2 class="m24-c-menu-item-title">Firefox browsers</h2> </a> </section> </li> <li> <section class="m24-c-menu-item mzp-has-icon"> <a class="m24-c-menu-item-link" href="https://www.firefox.com/enterprise/?utm_source=www.mozilla.org&amp;utm_medium=referral&amp;utm_campaign=nav&amp;utm_content=products" data-link-text="Firefox Enterprise" data-link-position="topnav - products"> <img loading="lazy" src="https://www.mozilla.org/media/img/logos/firefox/firefox-enterprise-64.3861f1ea8672.png" class="m24-c-menu-item-icon" width="32" height="32" alt=""> <h2 class="m24-c-menu-item-title">Firefox Enterprise</h2> </a> </section> </li> <li> <section class="m24-c-menu-item mzp-has-icon"> <a class="m24-c-menu-item-link" href="/en-US/products/vpn/" data-link-text="Mozilla VPN" data-link-position="topnav - products" data-testid="m24-navigation-menu-link-products-vpn"> <img loading="lazy" src="https://www.mozilla.org/media/protocol/img/logos/mozilla/vpn/logo.c648f487bfb8.svg" class="m24-c-menu-item-icon" width="32" height="32" alt=""> <h2 class="m24-c-menu-item-title">Mozilla VPN</h2> </a> </section> </li> <li> <section class="m24-c-menu-item mzp-has-icon"> <a class="m24-c-menu-item-link" href="/en-US/products/monitor/" data-link-text="Mozilla Monitor" data-link-position="topnav - products"> <img loading="lazy" src="https://www.mozilla.org/media/protocol/img/logos/firefox/monitor/logo.d97e5516f9e6.svg" class="m24-c-menu-item-icon" width="32" height="32" alt=""> <h2 class="m24-c-menu-item-title">Mozilla Monitor</h2> </a> </section> </li> <li> <section class="m24-c-menu-item mzp-has-icon"> <a class="m24-c-menu-item-link" href="https://relay.firefox.com/?utm_source=www.mozilla.org&amp;utm_medium=referral&amp;utm_campaign=nav&amp;utm_content=products" data-link-text="Firefox Relay" data-link-position="topnav - products"> <img loading="lazy" src="https://www.mozilla.org/media/protocol/img/logos/firefox/relay/logo.d42a8b52e44c.svg" class="m24-c-menu-item-icon" width="32" height="32" alt=""> <h2 class="m24-c-menu-item-title">Firefox Relay</h2> </a> </section> </li> <li> <section class="m24-c-menu-item mzp-has-icon"> <a class="m24-c-menu-item-link" href="https://developer.mozilla.org/plus?utm_source=www.mozilla.org&amp;utm_medium=referral&amp;utm_campaign=nav&amp;utm_content=products" data-link-text="MDN Plus" data-link-position="topnav - products"> <img loading="lazy" src="https://www.mozilla.org/media/img/logos/mdn/mdn-plus-logo.c615b46ca4ce.svg" class="m24-c-menu-item-icon" width="32" height="32" alt=""> <h2 class="m24-c-menu-item-title">MDN Plus</h2> </a> </section> </li> <li> <section class="m24-c-menu-item mzp-has-icon"> <a class="m24-c-menu-item-link" href="https://www.thunderbird.net/?utm_source=www.mozilla.org&amp;utm_medium=referral&amp;utm_campaign=nav&amp;utm_content=products" data-link-text="Thunderbird" data-link-position="topnav - products"> <img loading="lazy" src="https://www.mozilla.org/media/img/logos/thunderbird/logo-thunderbird.12
+--- interactive (buttons/selects/aria) ---
+<button type="button" id="moz-consent-banner-button-accept" class="moz-consent-banner-button moz-consent-banner-button-accept" data-testid="consent-banner-accept-button"> Accept All Additional Cookies </button>
+<button type="button" id="moz-consent-banner-button-reject" class="moz-consent-banner-button moz-consent-banner-button-reject" data-testid="consent-banner-reject-button"> Reject All Additional Cookies </button>
+<button class="m24-pencil-banner-close" type="button">Close</button>
+<button class="m24-c-navigation-menu-button" type="button" aria-controls="m24-c-navigation-items" data-testid="m24-navigation-menu-button">Menu</button>
+<a class="m24-c-menu-title" href="/en-US/products/" aria-haspopup="true" aria-controls="m24-c-menu-panel-products" data-testid="m24-navigation-link-products" aria-expanded="false">Products</a>
+<button class="m24-c-menu-button-close" type="button" aria-controls="m24-c-menu-panel-products">Close Products menu</button>
+<a class="m24-c-menu-title" href="/en-US/about/" aria-haspopup="true" aria-controls="m24-c-menu-panel-about" data-testid="m24-navigation-link-about-us" aria-expanded="false">About us</a>
+<button class="m24-c-menu-button-close" type="button" aria-controls="m24-c-menu-panel-about">Close About us menu</button>
+<button class="m24-c-flag-button js-animation-button hide-from-legacy-ie" aria-live="assertive"> <span class="m24-c-flag-button-pause"> <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"
+<select name="country" required="required" aria-required="true" data-testid="newsletter-country-select" id="id_country"> <option value="af">Afghanistan</option> <option value="qz">Akrotiri</option> <option value="al">Alb
+<select name="lang" required="required" aria-required="true" id="id_lang"> <option value="de">Deutsch</option> <option value="en" selected="">English</option> <option value="es">Español</option> <option value="fr">França
+<button type="submit" id="newsletter-submit" class="mzp-c-button " data-cta-text="Newsletter Sign Up" data-testid="newsletter-submit-button"> <span class="submit-text"> Sign Up Now </span> <svg class="submit-loading" hid
+<select id="page-language-select" class="mzp-js-language-switcher-select" name="lang" dir="ltr" data-testid="footer-language-select" data-previous-language="en-US"> <option lang="an" value="an">aragonés</option> <option 
+
+=== SAFETY LOG (attempted and aborted) ===
+  (none)

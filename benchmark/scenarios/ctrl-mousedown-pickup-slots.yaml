@@ -1,0 +1,20 @@
+id: ctrl-mousedown-pickup-slots
+title: Prescription pickup time selection
+workflow: Healthcare scheduling
+objective: Schedule a 4:30 PM prescription pickup for synthetic patient Omar Haddad.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Full name
+  value: Omar Haddad
+- action: activate
+  target: 4:30 PM
+- action: activate
+  target: Schedule pickup
+completion:
+  server_state:
+    name: Omar Haddad
+    time: 4:30 PM
+  text_present: Pickup scheduled

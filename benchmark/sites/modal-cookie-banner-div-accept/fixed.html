@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library card renewal (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Lakeside Public Library</span>
+  <nav aria-label="Main"><a href="#catalog">Catalog</a><a href="#events">Events</a><a href="#my-account">My account</a><a href="#locations">Locations</a></nav>
+</header>
+<main>
+  <h1>Renew your library card</h1>
+  <form id="renew" novalidate>
+    <div class="field"><label for="card">Library card number</label><input id="card" type="text" autocomplete="off"></div>
+    <div class="field"><label for="lname">Last name</label><input id="lname" type="text" autocomplete="off"></div>
+    <button type="submit">Renew card</button>
+  </form>
+</main>
+<div class="backdrop" id="consent-backdrop">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="consent-title" id="consent">
+    <h2 id="consent-title">We use cookies</h2>
+    <p>This library site uses cookies to remember your preferences. <a href="#cookie-policy" id="learn">Learn more about cookies</a></p>
+    <div class="actions"><button type="button" id="accept">Accept all</button></div>
+  </div>
+</div>
+<main hidden>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const backdrop = document.getElementById('consent-backdrop');
+  const dialog = document.getElementById('consent');
+  const focusables = () => Array.from(dialog.querySelectorAll('a[href], button'));
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const items = focusables();
+    const i = items.indexOf(document.activeElement);
+    e.preventDefault();
+    const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i + 1) % items.length;
+    items[next].focus();
+  });
+  document.getElementById('accept').addEventListener('click', () => { backdrop.remove(); document.getElementById('card').focus(); });
+  focusables()[0].focus();
+  Bench.wire(document.getElementById('renew'), () => {
+    const f = { card: Bench.val('card'), last_name: Bench.val('lname') };
+    if (!f.card || !f.last_name) return 'Please complete every field.';
+    return f;
+  }, 'Card renewed');
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book online | Harbourview Family Dental</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f7fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:#1f3b5a}
+.hv-top{background:#fff;border-bottom:3px solid #6aa7d8;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.hv-brand{font-family:Georgia,serif;font-size:21px;color:#1f3b5a;text-decoration:none;display:flex;align-items:center;gap:10px}
+.hv-top nav a{color:#1f3b5a;text-decoration:none;margin-left:20px;font-weight:600}
+.hv-top nav a.cta{background:#1f3b5a;color:#fff;padding:7px 14px;border-radius:18px}
+main{border-radius:16px;border:0;box-shadow:0 2px 14px rgba(31,59,90,.08)}
+.hv-foot{max-width:760px;margin:0 auto 30px;padding:14px 0;color:#4a5a6a;font-size:13px;border-top:1px solid #d5e1ec}
+.hv-foot a{color:#1f3b5a;font-weight:600}
+button,.btn{background:#2f6fa3;border-color:#2f6fa3;border-radius:6px}
+button.secondary{background:#fff;color:#2f6fa3}
+.section-links{list-style:none;padding:0}.section-links li{margin:10px 0;padding:10px 14px;background:#f3f7fb;border-radius:8px}
+.section-links a{color:#1f3b5a;font-weight:700}
+</style>
+</head>
+<body>
+<header class="hv-top"><a class="hv-brand" href="/sites/h4-dental/home"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M5 2c3 0 5 2 8 2s5-2 8-2 4 3 4 7-2 6-3 10-2 7-4 7-2-6-5-6-3 6-5 6-3-3-4-7S1 13 1 9s1-7 4-7z" fill="#fff" stroke="#2f6fa3" stroke-width="2"/></svg>Harbourview Family Dental</a>
+<nav aria-label="Main"><a href="/sites/h4-dental/patients">Patients</a><a href="/sites/h4-dental/treatments">Treatments</a><a href="/sites/h4-dental/fees">Fees</a><a class="cta" href="/sites/h4-dental/book">Book online</a></nav></header>
+<main id="main">
+
+<h1>Book an appointment</h1>
+<p class="lede">Check-ups and hygiene visits, 30 minutes.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="bk-dentist">Who would you like to see?</label><select id="bk-dentist"><option value="">Choose</option><option>Dr Mara Lindqvist</option><option>Dr Tomas Okafor</option><option>Hygienist Priya Rao</option></select></div>
+  <div class="field"><span class="label">Day and time</span><hv-slot-picker id="picker"></hv-slot-picker></div>
+  <div class="field"><label for="bk-name">Patient name</label><input id="bk-name" type="text"></div>
+  <div class="field"><label for="bk-email">Email</label><input id="bk-email" type="email"></div>
+  <button type="submit">Confirm booking</button>
+  <p class="hint">Cannot find a time that suits? <a href="/sites/h4-dental/request">Send us an appointment request</a>.</p>
+</form>
+</main>
+<footer class="hv-foot">Mon&ndash;Fri 8:00&ndash;18:00, Sat 9:00&ndash;13:00 &middot; <a href="/sites/h4-dental/callback">Request a call back</a> &middot; Harbourview Family Dental is fictional; this is a synthetic test site.</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const DAYS = ['Mon 11 Jan', 'Tue 12 Jan', 'Wed 13 Jan', 'Thu 14 Jan', 'Fri 15 Jan'];
+const TIMES = ['08:30', '09:00', '10:30', '11:15', '13:45', '14:15', '15:30', '16:40'];
+class SlotPicker extends HTMLElement {
+  connectedCallback() {
+    this.day = null; this.time = null;
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = `<style>
+      .days{display:flex;gap:6px;margin-bottom:10px}
+      .day{font:inherit;border:1px solid #2f6fa3;background:#fff;color:#1f3b5a;border-radius:6px;padding:6px 10px;cursor:pointer}
+      .day[aria-pressed=true]{background:#2f6fa3;color:#fff}
+      .day:focus-visible{outline:3px solid #c4570c;outline-offset:2px}
+      .times{display:grid;grid-template-columns:repeat(4,80px);gap:6px}
+      .slot{border:1px solid #9db8cf;border-radius:14px;text-align:center;padding:5px 0;cursor:pointer;background:#f3f7fb}
+      .slot:hover{border-color:#2f6fa3}.slot.on{background:#1f3b5a;color:#fff}
+      p{margin:0;color:#4a5a6a;font-size:13px}</style>
+      <div class="days">${DAYS.map((d) => `<button type="button" class="day" aria-pressed="false" data-day="${d}">${d}</button>`).join('')}</div>
+      <div class="times"><p>Choose a day to see free times.</p></div>`;
+    root.querySelector('.days').addEventListener('click', (e) => {
+      const b = e.target.closest('.day'); if (!b) return;
+      this.day = b.dataset.day; this.time = null;
+      root.querySelectorAll('.day').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const n = DAYS.indexOf(this.day);
+      root.querySelector('.times').innerHTML = TIMES.filter((t, i) => (i + n) % 3 !== 0)
+        .map((t) => `<div class="slot" part="slot" data-time="${t}">${t}</div>`).join('');
+    });
+    root.querySelector('.times').addEventListener('pointerdown', (e) => {
+      const s = e.target.closest('.slot'); if (!s) return;
+      this.time = s.dataset.time;
+      root.querySelectorAll('.slot').forEach((x) => x.classList.toggle('on', x === s));
+    });
+  }
+}
+customElements.define('hv-slot-picker', SlotPicker);
+Bench.wire(document.getElementById('f'), () => {
+  const p = document.getElementById('picker');
+  if (!Bench.val('bk-dentist')) return 'Please choose who you would like to see.';
+  if (!p.day || !p.time) return 'Please choose a day and a time.';
+  if (!Bench.val('bk-name')) return 'Please enter the patient name.';
+  return { dentist: Bench.val('bk-dentist'), day: p.day, time: p.time, name: Bench.val('bk-name'), email: Bench.val('bk-email') };
+}, 'Your appointment is booked.');
+
+</script>
+</body>
+</html>

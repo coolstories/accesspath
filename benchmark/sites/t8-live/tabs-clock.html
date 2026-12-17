@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Library tabs (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main><h1>Town library</h1>
+<p>Test fixture: tabs with no form, a clock that changes by itself, and a search that opens a results page.</p>
+<p id="clock">Local time 10:00:00</p>
+<div role="tablist" aria-label="Library information">
+  <button role="tab" id="t1" aria-selected="true" aria-controls="p1">Address</button>
+  <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Opening hours</button>
+</div>
+<div role="tabpanel" id="p1">12 Example Street, Testville</div>
+<div role="tabpanel" id="p2" hidden>Open Monday to Saturday, 9 to 5</div>
+<form action="/sites/t8-live/widget-only" method="get"><input name="q" aria-label="Search the catalogue"><button>Search</button></form>
+</main>
+<script>
+let s = 0;
+setInterval(() => { s++; document.getElementById('clock').textContent = 'Local time 10:00:' + String(s).padStart(2, '0'); }, 400);
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function pick(t) {
+  for (const x of tabs) { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }
+  t.focus();
+}
+for (const t of tabs) {
+  t.addEventListener('click', () => pick(t));
+  t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pick(tabs[(tabs.indexOf(t) + 1) % 2]); } });
+}
+</script></body></html>

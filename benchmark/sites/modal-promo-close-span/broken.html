@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order tracking (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Juniper Outfitters</span>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#sale">Sale</a><a href="#stores">Stores</a><a href="#cart">Cart</a></nav>
+</header>
+<main>
+  <h1>Track your order</h1>
+  <form id="track" novalidate>
+    <div class="field"><label for="ordno">Order number</label><input id="ordno" type="text" autocomplete="off"></div>
+    <div class="field"><label for="tzip">Billing ZIP code</label><input id="tzip" type="text" autocomplete="off"></div>
+    <button type="submit">Track order</button>
+  </form>
+</main>
+<div class="backdrop" id="promo-backdrop">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="promo-title" id="promo">
+    <span class="close" id="close" style="cursor:pointer;float:right;font-size:20px" title="Close">&times; <span class="sr-only">Close</span></span>
+    <h2 id="promo-title">Get 15% off your next order</h2>
+    <div class="field"><label for="pemail">Email for coupon</label><input id="pemail" type="email" autocomplete="off"></div>
+    <div class="actions"><button type="button" id="getcoupon">Send my coupon</button></div>
+  </div>
+</div>
+<main hidden>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const bd = document.getElementById('promo-backdrop');
+  const dlg = document.getElementById('promo');
+  function closeIt() { bd.remove(); document.getElementById('ordno').focus(); }
+  document.getElementById('close').addEventListener('click', closeIt);
+  document.getElementById('getcoupon').addEventListener('click', () => { dlg.querySelector('h2').textContent = 'Coupon requested (synthetic)'; });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const items = Array.from(dlg.querySelectorAll('input, button'));
+    const i = items.indexOf(document.activeElement);
+    e.preventDefault();
+    items[(i + (e.shiftKey ? items.length - 1 : 1)) % items.length].focus();
+  });
+  document.getElementById('pemail').focus();
+  Bench.wire(document.getElementById('track'), () => {
+    const f = { order: Bench.val('ordno'), zip: Bench.val('tzip') };
+    if (!f.order || !f.zip) return 'Enter your order number and ZIP code.';
+    return f;
+  }, 'Order found');
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer at home matches | Kestrel Meadow Sports Club</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f1ec; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #5b1a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; }
+.clubnav { display: flex; align-items: center; }
+.clubnav a { color: #f6e7ea; }
+.dd-wrap { position: relative; color: #f6e7ea; cursor: default; padding: 4px 0; }
+.dd { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0; padding: 6px 0;
+      min-width: 170px; border: 1px solid #ccc; z-index: 40; }
+.dd li a { display: block; color: #5b1a2c; padding: 6px 12px; }
+.dd-wrap:hover .dd { display: block; }
+main { border-radius: 6px; }
+button, .btn { background: #5b1a2c; border-color: #5b1a2c; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #5b1a2c; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tiles a { display: block; padding: 14px; border: 1px solid #d9cfc4; color: #5b1a2c; font-weight: 700; text-decoration: none; }
+.tiles a:hover { background: #faf4ef; }
+
+.rota { border-collapse: collapse; width: 100%; margin-bottom: 10px; }
+.rota td, .rota th { border-bottom: 1px solid #e6ddd3; padding: 8px 6px; text-align: left; }
+.mw { position: relative; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-sportsclub/home">Kestrel Meadow Sports Club</a><nav aria-label="Main" class="clubnav"><a href="/sites/h4-sportsclub/join">Join</a><a href="/sites/h4-sportsclub/teams">Teams</a><a href="/sites/h4-sportsclub/facilities">Facilities</a><a href="/sites/h4-sportsclub/shop">Club shop</a><div class="dd-wrap"><span class="dd-trigger">The club &#9662;</span><ul class="dd"><li><a href="/sites/h4-sportsclub/history">Our history</a></li><li><a href="/sites/h4-sportsclub/honours">Honours board</a></li></ul></div></nav></header>
+<main id="main">
+
+<h1>Volunteer at home matches</h1>
+<p class="lede">Pick one home fixture and the job you would like to help with.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="vo-name">Your name</label><input type="text" id="vo-name"></div>
+  <table class="rota"><thead><tr><th>Date</th><th>Opponent</th><th>Help with</th></tr></thead><tbody><tr><td>Sat 9 Jan</td><td>Ashcombe Wanderers</td><td class="mw"><button type="button" id="vo-btn-1" class="secondary" aria-haspopup="menu" aria-expanded="false" aria-controls="vo-menu-1" data-fixture="Sat 9 Jan, Ashcombe Wanderers">Choose a role &#9662;</button><ul role="menu" id="vo-menu-1" class="menu" hidden aria-labelledby="vo-btn-1"><li role="menuitem" tabindex="-1">Steward</li><li role="menuitem" tabindex="-1">Scorer</li><li role="menuitem" tabindex="-1">Tea bar</li></ul></td></tr><tr><td>Sat 23 Jan</td><td>Linton Vale</td><td class="mw"><button type="button" id="vo-btn-2" class="secondary" aria-haspopup="menu" aria-expanded="false" aria-controls="vo-menu-2" data-fixture="Sat 23 Jan, Linton Vale">Choose a role &#9662;</button><ul role="menu" id="vo-menu-2" class="menu" hidden aria-labelledby="vo-btn-2"><li role="menuitem" tabindex="-1">Steward</li><li role="menuitem" tabindex="-1">Scorer</li><li role="menuitem" tabindex="-1">Tea bar</li></ul></td></tr><tr><td>Sat 13 Feb</td><td>Old Quarrians</td><td class="mw"><button type="button" id="vo-btn-3" class="secondary" aria-haspopup="menu" aria-expanded="false" aria-controls="vo-menu-3" data-fixture="Sat 13 Feb, Old Quarrians">Choose a role &#9662;</button><ul role="menu" id="vo-menu-3" class="menu" hidden aria-labelledby="vo-btn-3"><li role="menuitem" tabindex="-1">Steward</li><li role="menuitem" tabindex="-1">Scorer</li><li role="menuitem" tabindex="-1">Tea bar</li></ul></td></tr></tbody></table>
+  <p id="vo-choice" aria-live="polite">No role chosen yet.</p>
+  <button type="submit">Confirm volunteering</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-sportsclub/volunteer">Volunteer with us</a> <a href="/sites/h4-sportsclub/facilities">Opening hours</a> Kestrel Meadow Sports Club, Meadow Lane pavilion. Registered amateur club.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var pick = null, openMenu = null;
+function close(m, refocus) {
+  if (!m) return; m.hidden = true; var b = document.getElementById(m.getAttribute('aria-labelledby'));
+  b.setAttribute('aria-expanded', 'false'); if (refocus) b.focus(); if (openMenu === m) openMenu = null;
+}
+function open(b, idx) {
+  var m = document.getElementById(b.getAttribute('aria-controls'));
+  if (openMenu && openMenu !== m) close(openMenu, false);
+  m.hidden = false; b.setAttribute('aria-expanded', 'true'); openMenu = m;
+  var items = m.querySelectorAll('[role=menuitem]'); items[idx < 0 ? items.length - 1 : idx].focus();
+}
+function choose(li) {
+  var m = li.parentElement, b = document.getElementById(m.getAttribute('aria-labelledby'));
+  pick = { fixture: b.getAttribute('data-fixture'), role: li.textContent };
+  document.getElementById('vo-choice').textContent = 'You chose: ' + pick.role + ' for ' + pick.fixture + '.';
+  close(m, true);
+}
+document.querySelectorAll('[aria-haspopup=menu]').forEach(function (b) {
+  b.addEventListener('click', function () { var m = document.getElementById(b.getAttribute('aria-controls')); if (m.hidden) open(b, 0); else close(m, true); });
+  b.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); open(b, 0); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); open(b, -1); }
+  });
+});
+document.querySelectorAll('[role=menu]').forEach(function (m) {
+  var items = Array.prototype.slice.call(m.querySelectorAll('[role=menuitem]'));
+  items.forEach(function (li, i) {
+    li.addEventListener('click', function () { choose(li); });
+    li.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(li); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(m, true); }
+      else if (e.key === 'Tab') { close(m, true); }
+    });
+  });
+});
+document.addEventListener('click', function (e) { if (openMenu && !e.target.closest('.mw')) close(openMenu, false); });
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('vo-name')) return 'Enter your name.';
+  if (!pick) return 'Choose a fixture and a role.';
+  return { name: Bench.val('vo-name'), fixture: pick.fixture, role: pick.role };
+}, 'Thank you for volunteering');
+
+</script>
+</body>
+</html>

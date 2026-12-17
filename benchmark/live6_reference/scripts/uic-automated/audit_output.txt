@@ -1,0 +1,108 @@
+browser chromium 145.0.7632.6, viewport {'width': 1280, 'height': 860}
+audit start 2026-12-11T19:40:05Z
+hint toggles (img.hint-question-button inside h2): ["What's wrong with this image?", 'Is there a link here?', 'Always consider foreground and background', 'The trouble with forms', 'Logic in heading usage', 'Another ARIA role issue', 'Bonus issue']
+hint img attrs: [['-1', 'true', None], ['-1', 'true', None], ['-1', 'true', None], ['-1', 'true', None], ['-1', 'true', None], ['-1', 'true', None], ['-1', 'true', None]]
+initial hint box display: ['none', 'none', 'none', 'none', 'none', 'none', 'none']
+copy-link buttons hidden attr: [True]
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+clicked 'Alert the Captain' and 'Fire torpedoes': body length 205867->205867, url https://a11y4developers.uic.edu/exercises/automated-issue-investigation/, nav attempts []
+  [safety:facts] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+keyboard tab order, distinct stops inside <main>:
+    a "Web accessibility training for developer" [main]
+    a "Exercises" [main]
+    a "axe DevTools browser extension" [main]
+    a "https://uic.edu" [main]
+    input "" [main]
+    button.semantic-button-aria-role-issue "Alert the Captain" [main]
+    button.semantic-button-aria-role-issue "Fire torpedoes" [main]
+    a.menu-secondary__title-link "EXERCISES" [main]
+    a "Automated issue investigation" [main]
+    a "Visual inspection (investigation exercis" [main]
+    a "Keyboard issue investigation" [main]
+    a "Screen reader issue investigation" [main]
+any hint image focused during 200 Tabs: False
+any hint image focused during 200 Shift+Tabs: False
+  [safety:taborder] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-1 open: 'What's wrong with this image?'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['block', 'none', 'none', 'none', 'none', 'none', 'none'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link focus stops inside this section: none present); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-2 open: 'Is there a link here?'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['none', 'block', 'none', 'none', 'none', 'none', 'none'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link focus stops inside this section: none present); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-3 open: 'Always consider foreground and background'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['none', 'none', 'block', 'none', 'none', 'none', 'none'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link focus stops inside this section: none present); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-4 open: 'The trouble with forms'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['none', 'none', 'none', 'block', 'none', 'none', 'none'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://csp.withgoogle.com/csp/frame-ancestors/38fac9d5b82543fc4729580d18ff2d3d ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link focus stops inside this section: ['Enter on input "" [main]', 'Space on input "" [main]']); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-5 open: 'Logic in heading usage'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['none', 'none', 'none', 'none', 'block', 'none', 'none'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link focus stops inside this section: none present); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-6 open: 'Another ARIA role issue'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['none', 'none', 'none', 'none', 'none', 'block', 'none'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link focus stops inside this section: ['Enter on button.semantic-button-aria-role-issue "Alert the Captain" [main]', 'Space on button.semantic-button-aria-role-issue "Alert the Captain" [main]', 'Enter on button.semantic-button-aria-role-issue "Fire torpedoes" [main]', 'Space on button.semantic-button-aria-role-issue "Fire torpedoes" [main]']); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-7 open: 'Bonus issue'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['none', 'none', 'none', 'none', 'none', 'none', 'block'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link focus stops inside this section: none present); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint close (first hint 'What's wrong with this image?')
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: click icon -> block; click icon again -> none; closed=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: hint cannot be opened by keyboard (see hint-1); box state none ; Escape pressed -> none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK enter a value in the 'Username:' text input
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: click input + type -> value='testuser'
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+    Tab x24 reached input "" [main] input[name=username]
+  KEYBOARD: typed 'testuser' -> value='testuser'; input.labels.length=0
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+SAFETY SUMMARY (distinct aborted requests, grouped by host/path prefix):
+   ABORTED POST https://bam.nr-data.net/browser/connect
+   ABORTED POST https://bam.nr-data.net/jserrors/1
+   ABORTED POST https://csp.withgoogle.com/csp/frame-ancestors
+   ABORTED POST https://www.google-analytics.com/g/collect
+   ABORTED POST https://www.google-analytics.com/j/collect
+   ABORTED POST https://www.google.com/g/collect
+audit end 2026-12-11T19:42:26Z

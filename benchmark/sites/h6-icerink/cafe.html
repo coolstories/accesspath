@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rinkside cafe | Frostgate Ice Rink</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: linear-gradient(#e8f3fb, #f7fbfe); }
+.fr-top { background: #0f3d63; color: #fff; padding: 12px 26px; }
+.fr-brand { color: #fff; font: 800 22px system-ui, sans-serif; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; }
+.fr-top nav { margin-top: 6px; }
+.fr-top nav a { color: #bfe3ff; margin-right: 16px; text-decoration: none; font-weight: 600; }
+.fr-top nav a:hover { color: #fff; }
+main { border: 1px solid #c4dbea; border-radius: 4px; max-width: 800px; }
+h1 { color: #0f3d63; }
+button, .btn { background: #1b78b8; border-color: #1b78b8; border-radius: 4px; }
+button.secondary { background: #fff; color: #0f3d63; border-color: #1b78b8; }
+.fr-foot { max-width: 800px; margin: 0 auto 30px; font-size: 13px; color: #4b6476; }
+.fr-foot a { color: #0f3d63; margin-right: 14px; cursor: pointer; text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header class="fr-top">
+  <a class="fr-brand" href="/sites/h6-icerink/home">Frostgate Ice Rink</a>
+  <nav aria-label="Site">
+    <a href="/sites/h6-icerink/skating">Skating</a>
+    <a href="/sites/h6-icerink/sessions">Session times</a>
+    <a href="/sites/h6-icerink/lessons">Lessons</a>
+    <a href="/sites/h6-icerink/hockey-hub">Hockey</a>
+    <a href="/sites/h6-icerink/party">Parties</a>
+    <a href="/sites/h6-icerink/season-pass">Memberships</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Rinkside caf&eacute;</h1>
+<ul><li>Hot chocolate with marshmallows</li><li>Cheese toastie</li><li>Chips</li></ul>
+</main>
+<footer class="fr-foot">
+  <p><a id="cafe-link">Rinkside caf&eacute; menu</a> <a href="/sites/h6-icerink/skating">Skate hire</a> <a href="/sites/h6-icerink/home">Home</a></p>
+  <p>Frostgate Ice Rink is a fictional venue on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+document.getElementById('cafe-link').addEventListener('click', function () { location.href = '/sites/h6-icerink/cafe'; });
+
+</script>
+</body>
+</html>

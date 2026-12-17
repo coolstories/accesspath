@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a botanist | Larchmere Botanic Garden</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f1ea;font-family:Georgia,"Times New Roman",serif}
+.site-header{background:#2f4a2a;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:8px;font-size:19px}
+.site-header nav a{color:#eef3e6}
+h1,h2,h3{color:#24381f}
+main{border-radius:6px;border-color:#cfd6c2}
+button,.btn{background:#3d6b34;border-color:#3d6b34;border-radius:18px}
+button.secondary{background:#fff;color:#3d6b34}
+:focus-visible{outline-color:#b5502a}
+.site-footer a{color:#2f4a2a}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px}
+.tile{display:block;border:1px solid #cfd6c2;padding:14px;text-decoration:none;color:inherit;background:#f8faf4;border-radius:6px}
+.tile b{display:block;color:#2f4a2a;font-size:17px}.tile span{color:#555}
+.link-list li{margin:6px 0}
+
+
+.seg{display:inline-flex;border:1px solid #3d6b34;border-radius:18px;overflow:hidden}
+.seg [role=radio]{padding:6px 12px;cursor:pointer;border-left:1px solid #3d6b34}.seg [role=radio]:first-child{border-left:none}
+.seg [role=radio][aria-checked=true]{background:#3d6b34;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip span{display:inline-block;border:1px solid #8a8f96;border-radius:14px;padding:4px 12px;cursor:pointer}
+.chip input:checked+span{background:#e3eedc;border-color:#3d6b34}.chip input:focus-visible+span{outline:3px solid #b5502a}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22C4 10 12 4 23 3c0 11-6 19-18 19z" fill="#9cc58a"/><path d="M5 21 17 9" stroke="#2f4a2a" stroke-width="1.6"/></svg>Larchmere Botanic Garden</span><nav aria-label="Main"><a href="/sites/h5-botanic/home">Home</a><a href="/sites/h5-botanic/visit">Visit</a><a href="/sites/h5-botanic/learn">Learn</a><a href="/sites/h5-botanic/membership">Membership</a><a href="/sites/h5-botanic/support">Support us</a><a href="/sites/h5-botanic/plant-enquiry" aria-current="page">Ask a botanist</a></nav></header>
+<main>
+<h1>Ask a botanist</h1>
+<p class="lede">Describe the problem and our plant health team will reply within a week.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label" id="pt-l">What kind of plant?</span>
+    <div role="radiogroup" aria-labelledby="pt-l" class="seg" id="ptype"><span role="radio" aria-checked="false" tabindex="0" data-v="Houseplant">Houseplant</span><span role="radio" aria-checked="false" tabindex="-1" data-v="Tree or shrub">Tree or shrub</span><span role="radio" aria-checked="false" tabindex="-1" data-v="Vegetable or fruit">Vegetable or fruit</span><span role="radio" aria-checked="false" tabindex="-1" data-v="Lawn">Lawn</span><span role="radio" aria-checked="false" tabindex="-1" data-v="Something else">Something else</span></div></div>
+  <fieldset><legend>What have you noticed?</legend><div class="chips"><label class="chip"><input type="checkbox" class="sr-only" value="Yellow leaves"><span>Yellow leaves</span></label><label class="chip"><input type="checkbox" class="sr-only" value="Brown spots"><span>Brown spots</span></label><label class="chip"><input type="checkbox" class="sr-only" value="Wilting"><span>Wilting</span></label><label class="chip"><input type="checkbox" class="sr-only" value="Pests"><span>Pests</span></label></div></fieldset>
+  <div class="field"><label for="question">Your question</label><textarea id="question"></textarea></div>
+  <div class="field"><label for="pemail">Email</label><input type="email" id="pemail"></div>
+  <button type="submit">Ask our botanists</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-botanic/tickets">Buy tickets</a> <a href="/sites/h5-botanic/visit">Opening times</a> <a href="/sites/h5-botanic/support">Ways to give</a></p><p>&copy; 2027 Larchmere Botanic Garden. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const radios = Array.from(document.querySelectorAll('#ptype [role=radio]'));
+  let chosen = '';
+  function check(i) { radios.forEach(function (r, j) { r.setAttribute('aria-checked', String(j === i)); r.tabIndex = j === i ? 0 : -1; });
+    radios[i].focus(); chosen = radios[i].dataset.v; }
+  document.getElementById('ptype').addEventListener('keydown', function (e) {
+    const i = radios.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); check((i + 1) % radios.length); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); check((i + radios.length - 1) % radios.length); }
+    else if (e.key === ' ') { e.preventDefault(); check(i); }
+  });
+  radios.forEach(function (r, i) { r.addEventListener('click', function () { check(i); }); });
+  Bench.wire(document.getElementById('f'), function () {
+    if (!chosen) return 'Tell us what kind of plant it is.';
+    if (!Bench.val('question')) return 'Write your question.';
+    if (!/^\S+@\S+\.\S+$/.test(Bench.val('pemail'))) return 'Enter your email address.';
+    const s = Array.from(document.querySelectorAll('.chip input:checked')).map(function (x) { return x.value; });
+    return { plant_type: chosen, symptoms: s.join(', '), question: Bench.val('question'), email: Bench.val('pemail') };
+  }, 'Your question is with our botanists');
+})();
+</script>
+</body>
+</html>

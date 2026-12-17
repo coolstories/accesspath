@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Appointment date</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#g{border-collapse:collapse}#g [role=gridcell]{width:44px;height:34px;text-align:center;border:1px solid #bbb;cursor:pointer}#g .act{outline:3px solid #036}#g [aria-selected=true]{background:#dfd}</style></head>
+<body><main id="main"><h1>Appointment date (synthetic)</h1>
+<form id="f" novalidate>
+ <p id="cap"></p>
+ <div role="grid" id="g" tabindex="0" aria-labelledby="cap"></div>
+ <p id="out">No date chosen.</p>
+ <label for="em">Email</label><input id="em" type="email">
+ <p id="err" role="alert"></p><button type="submit">Request appointment</button></form></main>
+<script>
+const SC="t6-grid", VR="activedescendant-month";
+// Focus stays on the grid; aria-activedescendant names the current day. Weeks start on Monday; Down past the last week
+// shows the next month. March 2028 starts on a Wednesday, so its last week (27-31) is short.
+const M=['March','April','May'], LEN=[31,30,31], START=[2,5,0];
+let mi=0, cur=11, picked=null; const g=document.getElementById('g');
+function render(){ document.getElementById('cap').textContent=M[mi]+' 2028'; const n=LEN[mi], s=START[mi]; let h='';
+  for(let r=0;r*7<s+n;r++){ h+='<div role="row" style="display:flex">'; for(let c=0;c<7;c++){ const d=r*7+c-s+1;
+    if(d<1||d>n){h+='<div role="gridcell" aria-hidden="true" style="width:44px;height:34px;border:1px solid transparent"></div>';continue;}
+    const id='d'+mi+'-'+d; h+='<div role="gridcell" id="'+id+'" data-d="'+d+'" class="'+(d===cur?'act':'')+'" aria-selected="'+(picked===id)+'" aria-label="'+d+' '+M[mi]+' 2028">'+d+'</div>'; }
+    h+='</div>'; }
+  g.innerHTML=h; g.setAttribute('aria-activedescendant','d'+mi+'-'+cur); }
+function move(k){ let d=cur+k; if(d<1){ if(mi>0){mi--; d+=LEN[mi];} else d=1; } else if(d>LEN[mi]){ if(mi<2){d-=LEN[mi]; mi++;} else d=LEN[mi]; } cur=d; render(); }
+g.addEventListener('keydown',e=>{ const k={ArrowRight:1,ArrowLeft:-1,ArrowDown:7,ArrowUp:-7}[e.key];
+  if(k){e.preventDefault(); move(k); return;} if(e.key==='Enter'||e.key===' '){e.preventDefault(); picked='d'+mi+'-'+cur; render(); document.getElementById('out').textContent='Date: '+cur+' '+M[mi];} });
+g.addEventListener('click',e=>{const c=e.target.closest('[data-d]'); if(!c)return; cur=+c.dataset.d; picked=c.id; render(); g.focus(); document.getElementById('out').textContent='Date: '+cur+' '+M[mi];});
+render();
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();
+  const pd=picked?picked.split('-')[1]+' '+M[+picked.slice(1).split('-')[0]]:''; const v={date:pd,email:em.value};
+  if(!picked||!v.email.includes('@')){err.textContent='Choose a date and enter your email.';return;}
+  const run=new URLSearchParams(location.search).get("run")||""; await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({run,scenario:SC,variant:VR,fields:v})}); document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Saved.</p>");});
+</script></body></html>

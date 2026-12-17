@@ -1,0 +1,51 @@
+# heldout4, author d. Generated pages: benchmark/tools/heldout4_d_portals.py (construction and
+# label reasons are documented there). Oracle: backend/tests/test_heldout4_d_oracle.py.
+portals:
+  h4-vet:
+    split: heldout4
+    start: /sites/h4-vet/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-vet/appointment: {blocked: false, outcomes: [vet, slot], note: "APG radio group for time slots, styled native radios for vets"}
+      /sites/h4-vet/dental-estimate: {blocked: true, alternative: /sites/h4-vet/dental-request, preserves_outcome: true, outcomes: [package], note: "package cards are divs with a delegated click listener"}
+      /sites/h4-vet/dental-request: {blocked: false, outcomes: [package], note: "native form"}
+      /sites/h4-vet/vaccine-reminders: {blocked: false, outcomes: [vaccines, channel], note: "role=switch buttons and visually hidden native radios"}
+      /sites/h4-vet/refill: {blocked: true, alternative: null, outcomes: [medication], note: "autocomplete suggestions picked only on mousedown, no arrow keys"}
+      /sites/h4-vet/weight-log: {blocked: false, outcomes: [weight], note: "APG slider"}
+      /sites/h4-vet/boarding: {blocked: false, outcomes: [run], note: "SVG floor plan with a native select equivalent on the same page"}
+      /sites/h4-vet/surgery-consent: {blocked: true, alternative: null, note: "signature canvas drawn with the pointer only"}
+      /sites/h4-vet/curbside-checkin: {blocked: true, alternative: null, outcomes: [bay], note: "SVG car-park bays; superficial-fix trap: a correct fix must allow any of the 12 bays"}
+      /sites/h4-vet/new-client: {blocked: true, alternative: null, outcomes: [species], note: "real buttons, but selection only on pointerup"}
+      /sites/h4-vet/chip-update: {blocked: false, note: "APG tabs hiding required fields"}
+    keyboard_unreachable_pages: [/sites/h4-vet/insurance-guide, /sites/h4-vet/insurance-claims]
+  h4-tools:
+    split: heldout4
+    start: /sites/h4-tools/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-tools/reserve: {blocked: true, alternative: /sites/h4-tools/reserve-request, preserves_outcome: false, outcomes: [tool, pickup_date], note: "calendar day cells with a delegated click listener; the alternative cannot pick a specific date"}
+      /sites/h4-tools/reserve-request: {blocked: false, outcomes: [tool, pickup_window], note: "native form"}
+      /sites/h4-tools/donate: {blocked: false, outcomes: [condition, dropoff], note: "star rating of hidden native radios, disclosure button"}
+      /sites/h4-tools/workshop-signup: {blocked: false, outcomes: [session], note: "APG accordion hiding the required session radios"}
+      /sites/h4-tools/bench-booking: {blocked: false, outcomes: [bench, start, hours], note: "canvas drag timeline with native select equivalents on the same page"}
+      /sites/h4-tools/hold: {blocked: true, alternative: null, outcomes: [tool, branch], note: "Place hold button visible only on row hover; live-filtered results"}
+      /sites/h4-tools/wishlist: {blocked: true, alternative: null, outcomes: [first_choice, second_choice, third_choice], note: "pointer drag ranking; superficial-fix trap: a correct fix must let the user choose which tools and their order"}
+      /sites/h4-tools/renew: {blocked: true, alternative: null, outcomes: [loans], note: "tabindex=0 divs with click only"}
+      /sites/h4-tools/damage-report: {blocked: true, alternative: null, outcomes: [part], note: "SVG drill parts on mouseup; superficial-fix trap: a correct fix must allow each of the five parts"}
+      /sites/h4-tools/membership: {blocked: false, outcomes: [plan, billing], note: "role=switch and aria-pressed plan buttons"}
+      /sites/h4-tools/volunteer: {blocked: false, outcomes: [days], note: "APG multi-select listbox with aria-activedescendant"}
+    keyboard_unreachable_pages: [/sites/h4-tools/membership-rules, /sites/h4-tools/rules-printable]
+  h4-ferry:
+    split: heldout4
+    start: /sites/h4-ferry/home
+    levels: 2
+    workflow_pages:
+      /sites/h4-ferry/book: {blocked: false, outcomes: [route, sailing], note: "client-side routed wizard with an APG combobox"}
+      /sites/h4-ferry/vehicle: {blocked: false, outcomes: [vehicle, length], note: "icon radio cards and APG spinbutton"}
+      /sites/h4-ferry/cabin: {blocked: false, outcomes: [cabin], note: "canvas deck plan with a native radio list equivalent on the same page"}
+      /sites/h4-ferry/timetable-alerts: {blocked: false, outcomes: [routes], note: "live filter, APG checkboxes"}
+      /sites/h4-ferry/seats: {blocked: true, alternative: null, outcomes: [seat], note: "SVG seat map on pointerdown; superficial-fix trap: a correct fix must allow any free seat"}
+      /sites/h4-ferry/group: {blocked: true, alternative: null, outcomes: [departure], note: "departure list traps Tab and ignores Enter/Space"}
+      /sites/h4-ferry/refund: {blocked: true, alternative: null, outcomes: [refund_to], note: "role=button divs selected on mousedown only"}
+      /sites/h4-ferry/excursion: {blocked: true, alternative: null, outcomes: [excursion], note: "carousel arrows are spans; only the first of three trips is keyboard-reachable"}
+    keyboard_unreachable_pages: [/sites/h4-ferry/port-parking]

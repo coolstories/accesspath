@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head>
+<title>Accordion Bad Demo - Mobile Accessibility Workshop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" crossorigin="anonymous">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+</head>
+<body>
+<div class="container">
+  <nav role="navigation" class="navbar navbar-inverse">
+    <div class="container-fluid">
+      <div class="navbar-header"> <a class="navbar-brand" href="http://pauljadam.com/csunmobile/">Workshop</a> </div>
+      <div>
+        <ul class="nav navbar-nav">
+          <li><a href="http://pauljadam.com/csunmobile/form-bad.html">Form Bad</a></li>
+          <li><a href="http://pauljadam.com/csunmobile/form-aria.html">Form ARIA</a></li>
+          <li><a href="http://pauljadam.com/csunmobile/form-html5.html">Form HTML5</a></li>
+          <li class="active"><a aria-current="page" href="http://pauljadam.com/csunmobile/accordion-bad.html">Accordion Bad</a></li>
+          <li><a href="http://pauljadam.com/csunmobile/accordion-aria.html">Accordion ARIA</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main role="main">
+  <a id="shipping-toggle" style="cursor:pointer; font-weight:bold;">Shipping &amp; Returns <i class="fa fa-plus-square"></i></a>
+  <div id="shipping-panel" style="display:none">
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit,
+      sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+      quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit,
+      sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+      quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit,
+      sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+      quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  </div><br><br>
+  </main>
+</div>
+<script>
+$('#shipping-toggle').click(function(e){
+    $('#shipping-panel').slideToggle('500');
+    $(this).find('i').toggleClass('fa-plus-square fa-minus-square')
+});
+</script>
+
+</body></html>

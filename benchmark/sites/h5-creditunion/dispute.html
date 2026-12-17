@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute a transaction | Brackenridge Community Credit Union</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eef2f6; }
+.site-header.cu { background: #102a43; }
+.cu .brand small { font-weight: 400; opacity: .8; }
+.cu nav a { color: #d9e8f5; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(16,42,67,.12); }
+button, .btn { background: #0f766e; border-color: #0f766e; border-radius: 6px; }
+button.secondary, .btn.secondary { background: #fff; color: #0f766e; }
+h1 { color: #102a43; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 20px; }
+.tile { border: 1px solid #c4d3e0; border-radius: 10px; padding: 14px; cursor: pointer; background: #f7fafc; }
+.tile:hover { border-color: #0f766e; box-shadow: 0 2px 6px rgba(15,118,110,.2); }
+.tile h2 { margin: 0 0 4px; font-size: 16px; color: #0f766e; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: #102a43; color: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 90; display: flex; gap: 12px; align-items: center; }
+.toast button { background: transparent; border-color: #7fb8b3; }
+.link-list li { margin: 0 0 8px; }
+
+.txns { border-collapse: collapse; width: 100%; margin-bottom: 10px; }
+.txns td, .txns th { border-bottom: 1px solid #dde5ec; padding: 8px; text-align: left; }
+.txns tr.chosen-row td { background: #e6f4f2; }
+.kebab { cursor: pointer; padding: 2px 8px; border-radius: 4px; font-size: 18px; }
+.kebab:hover { background: #e6edf3; }
+.ctx { position: absolute; }
+.ctx li:hover { background: #e3edf2; }
+.chosen { font-weight: 600; margin-top: 18px; }
+
+</style>
+</head>
+<body>
+<header class="site-header cu">
+  <span class="brand">Brackenridge <small>Community Credit Union</small></span>
+  <nav aria-label="Primary">
+    <a href="/sites/h5-creditunion/home">Home</a><a href="/sites/h5-creditunion/accounts">Accounts</a><a href="/sites/h5-creditunion/loans">Loans</a><a href="/sites/h5-creditunion/branches">Branches</a><a href="/sites/h5-creditunion/member-hub">Member hub</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Dispute a card transaction</h1>
+<p class="lede">Find the charge in your recent activity and choose "Dispute this charge" from its actions menu.</p>
+<table class="txns"><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th><span class="sr-only">Actions</span></th></tr></thead>
+<tbody id="txn-body"><tr data-txn="TX-30881" data-desc="Northgate Grocers"><td>Sep 2</td><td>Northgate Grocers</td><td>-$64.20</td><td><span class="kebab" title="More actions">&#8943;</span></td></tr><tr data-txn="TX-30874" data-desc="StreamBox subscription"><td>Sep 1</td><td>StreamBox subscription</td><td>-$14.99</td><td><span class="kebab" title="More actions">&#8943;</span></td></tr><tr data-txn="TX-30860" data-desc="Corner Fuel"><td>Aug 30</td><td>Corner Fuel</td><td>-$38.75</td><td><span class="kebab" title="More actions">&#8943;</span></td></tr><tr data-txn="TX-30851" data-desc="Lantern Books"><td>Aug 29</td><td>Lantern Books</td><td>-$22.40</td><td><span class="kebab" title="More actions">&#8943;</span></td></tr></tbody></table>
+<button type="button" class="secondary" id="more">Load older transactions</button>
+<ul id="ctx" class="menu ctx" role="menu" hidden><li role="menuitem" tabindex="-1" data-act="dispute">Dispute this charge</li><li role="menuitem" tabindex="-1" data-act="receipt">View receipt</li></ul>
+<form id="f" novalidate>
+  <p id="txn-out" class="chosen">No transaction chosen yet.</p>
+  <fieldset><legend>What went wrong?</legend>
+    <label><input type="radio" name="reason" value="Not recognised"> I don't recognise this charge</label><br>
+    <label><input type="radio" name="reason" value="Charged twice"> I was charged twice</label><br>
+    <label><input type="radio" name="reason" value="Not received"> I never received the goods</label><br>
+    <label><input type="radio" name="reason" value="Wrong amount"> The amount is wrong</label>
+  </fieldset>
+  <div class="field"><label for="details">Tell us what happened</label><textarea id="details"></textarea></div>
+  <button type="submit">Send dispute</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-creditunion/open-account-form">Simple application forms</a><a href="/sites/h5-creditunion/branches">Branch hours</a></p>
+  <p>Brackenridge Community Credit Union is fictional. Synthetic test site; no real accounts or money.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+function toast(text) {
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('aria-live', 'polite');
+  const s = document.createElement('span'); s.textContent = text;
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Dismiss';
+  b.addEventListener('click', () => t.remove());
+  t.append(s, b); document.body.append(t);
+  setTimeout(() => t.remove(), 6000);
+}
+
+const OLDER = [["TX-30832", "Aug 26", "Quickbite Delivery", "-$31.10"], ["TX-30815", "Aug 24", "Hillside Pharmacy Express", "-$12.65"], ["TX-30807", "Aug 23", "Metro Parking", "-$9.00"]];
+const form = document.getElementById('f');
+const body = document.getElementById('txn-body');
+const menu = document.getElementById('ctx');
+let menuRow = null, txn = null;
+function openMenu(row, x, y) {
+  menuRow = row; menu.hidden = false;
+  menu.style.left = (x + window.scrollX) + 'px'; menu.style.top = (y + window.scrollY) + 'px';
+}
+body.addEventListener('click', (e) => {
+  const k = e.target.closest('.kebab'); if (!k) return;
+  e.stopPropagation();
+  const r = k.getBoundingClientRect();
+  openMenu(k.closest('tr'), r.left - 150, r.bottom);
+});
+body.addEventListener('contextmenu', (e) => {
+  const row = e.target.closest('tr'); if (!row) return;
+  e.preventDefault(); openMenu(row, e.clientX, e.clientY);
+});
+document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.hidden = true; });
+menu.addEventListener('click', (e) => {
+  const item = e.target.closest('[role=menuitem]'); if (!item || !menuRow) return;
+  if (item.dataset.act === 'dispute') {
+    txn = { id: menuRow.dataset.txn, desc: menuRow.dataset.desc };
+    body.querySelectorAll('tr').forEach((r) => r.classList.toggle('chosen-row', r === menuRow));
+    document.getElementById('txn-out').textContent = 'Disputing: ' + txn.desc + ' (' + txn.id + ')';
+  } else {
+    toast('Receipts for card payments are kept by the merchant.');
+  }
+  menu.hidden = true;
+});
+document.getElementById('more').addEventListener('click', (e) => {
+  const b = e.currentTarget; b.disabled = true; b.textContent = 'Loading...';
+  setTimeout(() => {
+    OLDER.forEach(([id, dt, d, a]) => {
+      const tr = document.createElement('tr'); tr.dataset.txn = id; tr.dataset.desc = d;
+      tr.innerHTML = '<td></td><td></td><td></td><td><span class="kebab" title="More actions">&#8943;</span></td>';
+      tr.children[0].textContent = dt; tr.children[1].textContent = d; tr.children[2].textContent = a;
+      body.append(tr);
+    });
+    b.remove();
+  }, 350);
+});
+Bench.wire(form, () => {
+  if (!txn) return 'Choose the transaction you want to dispute.';
+  const r = form.querySelector('input[name=reason]:checked');
+  if (!r) return 'Tell us what went wrong.';
+  return { transaction: txn.id, description: txn.desc, reason: r.value, details: Bench.val('details') };
+}, 'Dispute opened');
+
+</script>
+</body>
+</html>

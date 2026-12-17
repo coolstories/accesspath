@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+<title>Increasing UI Control Focus Visibility for Keyboard and Mobile Users with CSS :focus outline:</title>
+<style>
+#enhanced *:focus{outline:3px solid blue; outline-offset:2px;}
+#disabled *:focus {outline:none;}
+</style>
+</head>
+
+<body>
+<h1>Increasing UI Control Focus Visibility for Keyboard and Mobile Users with CSS :focus outline:</h1>
+<p>Never use CSS :focus {outline:none;}! This will remove the visible focus outline.</p>
+<p>You should enhance the focus with CSS! e.g. *:focus{outline:3px solid blue; outline-offset:2px;} It is a best practice to enhance the focus outline, but at a minimum never disable the browsers default outline!</p>
+<p>The browser default focus outline indicators are very difficult to see and sometimes impossible to see if their background is the same color as the outline. 
+<p>I recommend avoiding default focus outlines! USE CSS FOR GOOD!
+<p>Use the <a href="javascript:(function(){document.body.appendChild(document.createElement('script')).src='https://rawgit.com/pauljadam/bookmarklets/master/focus.js';var iframes=document.getElementsByTagName('iframe');for(i=0;i<iframes.length;i++) {iframes[i].contentDocument.body.appendChild(document.createElement('script')).src='https://rawgit.com/pauljadam/bookmarklets/master/focus.js';}})();">Force Show Focus</a> bookmarklet to help determine your location on the page while testing accessibility on sites that have incorrectly removed the visible focus outline.</p>
+<table>
+  <caption>Enhanced CSS Focus Outline vs Default Outline vs Outline Removed</caption>
+  <thead>
+    <tr>
+    <th scope="col">Enhanced</th>
+    <th scope="col">Default</th>
+    <th scope="col">Removed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+<div id="enhanced">
+<h3>Links</h3>
+<p><a href="http://www.PaulJAdam.com">PaulJAdam.com</a></p>
+<p><a href="http://www.w3.org">W3C</a></p>
+<h3>Buttons</h3>
+<p><button>Open</button></p>
+<p><button>Close</button></p>
+<h3>Inputs</h3>
+<p>
+  <input name="" type="text">
+</p>
+<p>
+  <input type="checkbox" name="checkbox" id="checkbox">
+  <label for="checkbox">Checkbox</label>
+</p>
+<p>
+  <input type="radio" name="radio" id="radio" value="radio">
+  <label for="radio">Radio Button</label>
+</p>
+<p>
+  <label for="select">Select</label>
+  <select name="select" id="select">
+  </select>
+</p>
+</div>
+
+
+      </td>
+      <td>
+
+<h3>Links</h3>
+<p><a href="http://www.PaulJAdam.com">PaulJAdam.com</a></p>
+<p><a href="http://www.w3.org">W3C</a></p>
+<h3>Buttons</h3>
+<p><button>Open</button></p>
+<p><button>Close</button></p>
+<h3>Inputs</h3>
+<p>
+  <input name="" type="text">
+</p>
+<p>
+  <input type="checkbox" name="checkbox2" id="checkbox2">
+  <label for="checkbox2">Checkbox</label>
+</p>
+<p>
+  <input type="radio" name="radio2" id="radio2" value="radio2">
+  <label for="radio2">Radio Button</label>
+</p>
+<p>
+  <label for="select2">Select</label>
+  <select name="select2" id="select2">
+  </select>
+</p>
+
+
+      </td>
+      <td>
+
+<div id="disabled">
+<h3>Links</h3>
+<p><a href="http://www.PaulJAdam.com">PaulJAdam.com</a></p>
+<p><a href="http://www.w3.org">W3C</a></p>
+<h3>Buttons</h3>
+<p><button>Open</button></p>
+<p><button>Close</button></p>
+<h3>Inputs</h3>
+<p>
+  <input name="" type="text">
+</p>
+<p>
+  <input type="checkbox" name="checkbox3" id="checkbox3">
+  <label for="checkbox3">Checkbox</label>
+</p>
+<p>
+  <input type="radio" name="radio3" id="radio3" value="radio3">
+  <label for="radio3">Radio Button</label>
+</p>
+<p>
+  <label for="select3">Select</label>
+  <select name="select3" id="select3">
+  </select>
+</p>
+</div>
+
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Course level</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.r{display:block;cursor:pointer;padding:4px}.r[aria-checked=true]{font-weight:700}</style></head>
+<body><main id="main"><h1>Choose a course level (synthetic)</h1>
+<form id="f" novalidate>
+ <div role="radiogroup" aria-label="Level">
+  <div class="r" role="radio" aria-checked="false" data-v="Starter">Starter: no experience</div>
+  <div class="r" role="radio" aria-checked="false" data-v="Middle">Middle: some experience</div>
+  <div class="r" role="radio" aria-checked="false" data-v="Expert">Expert: I teach others</div></div>
+ <label for="nm">Name</label><input id="nm">
+ <p id="err" role="alert"></p><button type="submit">Save level</button></form></main>
+<script>
+const SC="t6-radios", VR="div-radios"; let pick="";
+document.querySelectorAll('.r').forEach(r=>r.addEventListener('click',()=>{document.querySelectorAll('.r').forEach(x=>x.setAttribute('aria-checked',String(x===r))); pick=r.dataset.v;}));
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();
+  const v={level:pick,name:nm.value};
+  if(!v.level||!v.name){err.textContent='Choose a level and enter your name.';return;}
+  const run=new URLSearchParams(location.search).get("run")||""; await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({run,scenario:SC,variant:VR,fields:v})}); document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Saved.</p>");});
+</script></body></html>

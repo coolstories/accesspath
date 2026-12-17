@@ -1,0 +1,69 @@
+{
+ "title": "Positive Tabindex Fail Demo",
+ "url": "https://pauljadam.com/demos/positivetabindexfail.html",
+ "scripts": [],
+ "elements": [
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "< Back to Demos",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Learn more at PaulJAdam.com >",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "http://pauljadam.com/demos/positivetabindexfail.html",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "BUTTON",
+   "id": "",
+   "role": null,
+   "tabindex": "1",
+   "tabIndex": 1,
+   "text": "Buy our product!",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "BUTTON",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Try a demo!",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Autofocus vs Tabindex",
+   "onclick": null,
+   "visible": true
+  }
+ ],
+ "aborted": [],
+ "navs": []
+}

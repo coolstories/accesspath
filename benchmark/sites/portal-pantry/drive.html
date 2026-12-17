@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection bins · Hollowbrook Community Pantry</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #fbf5ec; font-size: 16px; }
+.site-header { background: #7a3e12; }
+main { border: 2px dashed #e2c9a6; }
+h1 { color: #7a3e12; }
+button, .btn { background: #b5541b; border-color: #b5541b; border-radius: 6px; }
+.site-footer a { color: #7a3e12; }
+.aside { margin-top: 18px; font-size: 15px; }
+#map { width: 360px; height: 220px; border: 1px solid #e2c9a6; border-radius: 10px; background: #fffaf3; display: block; }
+#map path { fill: #f6dcc0; stroke: #b5541b; stroke-width: 2; cursor: pointer; }
+#map path:hover { fill: #f1c99e; }
+#map path[aria-checked=true] { fill: #b5541b; }
+#map path:focus { outline: none; stroke: #2b1a0c; stroke-width: 4; }
+#map text { font: 13px system-ui, sans-serif; fill: #3a1d07; pointer-events: none; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Hollowbrook Community Pantry</span><nav><a href="/sites/portal-pantry/home">Home</a></nav></header>
+<main>
+<h1>Host a collection bin</h1>
+<p class="lede">Bins are emptied every Friday by our drivers.</p>
+<form id="dr" novalidate>
+  <div class="field"><label for="dr-host">Organisation or household</label><input type="text" id="dr-host"></div>
+  <div class="field"><label for="dr-email">Email</label><input type="email" id="dr-email"></div>
+  <div class="field"><span class="label" id="map-lab">Neighbourhood</span>
+    <svg id="map" viewBox="0 0 360 220" role="radiogroup" aria-labelledby="map-lab">
+      <path role="radio" aria-checked="false" aria-label="Millbrook" tabindex="0" d="M10 10 L170 10 L160 105 L10 115 Z"/>
+      <path role="radio" aria-checked="false" aria-label="Fernside" tabindex="-1" d="M170 10 L350 10 L350 100 L160 105 Z"/>
+      <path role="radio" aria-checked="false" aria-label="Quarry Hill" tabindex="-1" d="M10 115 L160 105 L175 210 L10 210 Z"/>
+      <path role="radio" aria-checked="false" aria-label="Old Wharf" tabindex="-1" d="M160 105 L350 100 L350 210 L175 210 Z"/>
+      <text x="55" y="65">Millbrook</text><text x="230" y="60">Fernside</text>
+      <text x="45" y="165">Quarry Hill</text><text x="230" y="160">Old Wharf</text>
+    </svg>
+    <p id="dr-out" class="hint" aria-live="polite">No neighbourhood chosen.</p></div>
+  <div class="field"><label for="dr-weeks">For how long?</label>
+    <select id="dr-weeks"><option value="">Choose&hellip;</option><option>4 weeks</option><option>8 weeks</option><option>Until further notice</option></select></div>
+  <button type="submit">Request a bin</button>
+</form>
+</main>
+<footer class="site-footer">Hollowbrook Community Pantry is a fictional organisation. <a href="/sites/portal-pantry/home">Back to the pantry</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const radios = Array.from(document.querySelectorAll('#map [role=radio]'));
+  let picked = '';
+  function check(r) {
+    radios.forEach((x) => { const on = x === r; x.setAttribute('aria-checked', String(on)); x.setAttribute('tabindex', on ? '0' : '-1'); });
+    r.focus();
+    picked = r.getAttribute('aria-label');
+    document.getElementById('dr-out').textContent = 'Bin location: ' + picked;
+  }
+  radios.forEach((r, i) => {
+    r.addEventListener('click', () => check(r));
+    r.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); check(radios[(i + 1) % radios.length]); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); check(radios[(i - 1 + radios.length) % radios.length]); }
+      else if (e.key === ' ') { e.preventDefault(); check(r); }
+    });
+  });
+  Bench.wire(document.getElementById('dr'), () => {
+    if (!Bench.val('dr-host') || !Bench.val('dr-email').includes('@')) return 'Add who is hosting and an email.';
+    if (!picked) return 'Choose a neighbourhood on the map.';
+    if (!Bench.val('dr-weeks')) return 'Choose how long you can host the bin.';
+    return { host: Bench.val('dr-host'), email: Bench.val('dr-email'), neighbourhood: picked, duration: Bench.val('dr-weeks') };
+  }, 'Bin request received');
+})();
+</script>
+</body>
+</html>

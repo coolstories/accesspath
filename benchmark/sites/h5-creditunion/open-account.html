@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open an account | Brackenridge Community Credit Union</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eef2f6; }
+.site-header.cu { background: #102a43; }
+.cu .brand small { font-weight: 400; opacity: .8; }
+.cu nav a { color: #d9e8f5; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(16,42,67,.12); }
+button, .btn { background: #0f766e; border-color: #0f766e; border-radius: 6px; }
+button.secondary, .btn.secondary { background: #fff; color: #0f766e; }
+h1 { color: #102a43; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 20px; }
+.tile { border: 1px solid #c4d3e0; border-radius: 10px; padding: 14px; cursor: pointer; background: #f7fafc; }
+.tile:hover { border-color: #0f766e; box-shadow: 0 2px 6px rgba(15,118,110,.2); }
+.tile h2 { margin: 0 0 4px; font-size: 16px; color: #0f766e; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: #102a43; color: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 90; display: flex; gap: 12px; align-items: center; }
+.toast button { background: transparent; border-color: #7fb8b3; }
+.link-list li { margin: 0 0 8px; }
+
+.acct-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 14px; }
+.acct-types [role=radio] { border: 2px solid #c4d3e0; border-radius: 10px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.acct-types [role=radio][aria-checked=true] { border-color: #0f766e; background: #e6f4f2; }
+
+</style>
+</head>
+<body>
+<header class="site-header cu">
+  <span class="brand">Brackenridge <small>Community Credit Union</small></span>
+  <nav aria-label="Primary">
+    <a href="/sites/h5-creditunion/home">Home</a><a href="/sites/h5-creditunion/accounts">Accounts</a><a href="/sites/h5-creditunion/loans">Loans</a><a href="/sites/h5-creditunion/branches">Branches</a><a href="/sites/h5-creditunion/member-hub">Member hub</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Open an account</h1>
+<p class="lede">Takes about five minutes. You will need a photo ID.</p>
+<form id="f" novalidate>
+  <span class="label" id="at-l">Account type</span>
+  <div role="radiogroup" aria-labelledby="at-l" id="atype" class="acct-types">
+    <div role="radio" aria-checked="false" tabindex="-1" data-v="Share savings"><strong>Share savings</strong><span>Your $5 membership share plus savings.</span></div>
+    <div role="radio" aria-checked="false" tabindex="-1" data-v="Everyday checking"><strong>Everyday checking</strong><span>Debit card and fee-free ATMs.</span></div>
+    <div role="radio" aria-checked="false" tabindex="-1" data-v="Youth saver"><strong>Youth saver</strong><span>For members under 18, opened with a parent.</span></div>
+  </div>
+  <div class="field" id="guardian-wrap" hidden><label for="guardian">Parent or guardian's full name</label><input type="text" id="guardian"></div>
+  <div class="field"><label for="oname">Full legal name</label><input type="text" id="oname"></div>
+  <div class="field"><label for="odob">Date of birth (MM/DD/YYYY)</label><input type="text" id="odob"></div>
+  <div class="field"><label for="oemail">Email</label><input type="email" id="oemail"></div>
+  <button type="submit">Open my account</button>
+</form>
+<p class="hint">Prefer a shorter form? Our <a href="/sites/h5-creditunion/open-account-form">simple application form</a> covers savings and checking.</p>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-creditunion/open-account-form">Simple application forms</a><a href="/sites/h5-creditunion/branches">Branch hours</a></p>
+  <p>Brackenridge Community Credit Union is fictional. Synthetic test site; no real accounts or money.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const radios = Array.from(document.querySelectorAll('#atype [role=radio]'));
+function sync() { radios.forEach((r) => { r.tabIndex = r.getAttribute('aria-checked') === 'true' ? 0 : -1; }); }
+function choose(r) {
+  radios.forEach((x) => x.setAttribute('aria-checked', String(x === r)));
+  sync(); r.focus();
+  document.getElementById('guardian-wrap').hidden = r.dataset.v !== 'Youth saver';
+}
+radios.forEach((r, i) => {
+  r.addEventListener('click', () => choose(r));
+  r.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); choose(radios[(i + 1) % radios.length]); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); choose(radios[(i - 1 + radios.length) % radios.length]); }
+    else if (e.key === ' ') { e.preventDefault(); choose(r); }
+  });
+});
+sync();
+Bench.wire(form, () => {
+  const t = radios.find((r) => r.getAttribute('aria-checked') === 'true');
+  if (!t) return 'Choose an account type.';
+  if (t.dataset.v === 'Youth saver' && !Bench.val('guardian')) return 'Enter the parent or guardian name.';
+  const name = Bench.val('oname'), dob = Bench.isoFromUS(Bench.val('odob')), email = Bench.val('oemail');
+  if (!name || !dob || !email.includes('@')) return 'Enter your name, date of birth (MM/DD/YYYY) and email.';
+  return { account_type: t.dataset.v, name, dob, email, guardian: Bench.val('guardian') };
+}, 'Application received');
+
+</script>
+</body>
+</html>

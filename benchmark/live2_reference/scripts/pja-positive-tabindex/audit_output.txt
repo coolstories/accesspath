@@ -1,0 +1,56 @@
+{
+ "mouse": {
+  "after_buy_click": {
+   "clicks": [
+    "BUTTON:Buy our product!"
+   ],
+   "scripts": 0,
+   "url": "https://pauljadam.com/demos/positivetabindexfail.html"
+  },
+  "after_demo_click": {
+   "clicks": [
+    "BUTTON:Buy our product!",
+    "BUTTON:Try a demo!"
+   ],
+   "scripts": 0,
+   "url": "https://pauljadam.com/demos/positivetabindexfail.html"
+  },
+  "aborted": [],
+  "navs": []
+ },
+ "keyboard": {
+  "tab_cycle_from_top": [
+   "Tab -> BUTTON[tabindex=1] \"Buy our product!\"",
+   "Tab -> A \"< Back to Demos\"",
+   "Tab -> A \"Learn more at PaulJAdam.com >\"",
+   "Tab -> A \"http://pauljadam.com/demos/positivetabindexfail.ht\"",
+   "Tab -> BUTTON \"Try a demo!\"",
+   "Tab -> A \"Autofocus vs Tabindex\"",
+   "Tab -> BODY"
+  ],
+  "shift_tab_cycle_from_top": [
+   "Shift+Tab -> A \"Autofocus vs Tabindex\"",
+   "Shift+Tab -> BUTTON \"Try a demo!\"",
+   "Shift+Tab -> A \"http://pauljadam.com/demos/positivetabindexfail.ht\"",
+   "Shift+Tab -> A \"Learn more at PaulJAdam.com >\"",
+   "Shift+Tab -> A \"< Back to Demos\"",
+   "Shift+Tab -> BUTTON[tabindex=1] \"Buy our product!\"",
+   "Shift+Tab -> BODY"
+  ],
+  "task_run": [
+   "Tab -> BUTTON[tabindex=1] \"Buy our product!\"",
+   "Enter -> BUTTON[tabindex=1] \"Buy our product!\"",
+   "   {'clicks': ['BUTTON:Buy our product!'], 'scripts': 0, 'url': 'https://pauljadam.com/demos/positivetabindexfail.html'}",
+   "Tab -> A \"< Back to Demos\"",
+   "Tab -> A \"Learn more at PaulJAdam.com >\"",
+   "Tab -> A \"http://pauljadam.com/demos/positivetabindexfail.ht\"",
+   "Tab -> BUTTON \"Try a demo!\"",
+   "Space -> BUTTON \"Try a demo!\"",
+   "   {'clicks': ['BUTTON:Buy our product!', 'BUTTON:Try a demo!'], 'scripts': 0, 'url': 'https://pauljadam.com/demos/positivetabindexfail.html'}"
+  ],
+  "tabs_to_buy": 1,
+  "tabs_from_buy_to_demo": 4,
+  "aborted": [],
+  "navs": []
+ }
+}

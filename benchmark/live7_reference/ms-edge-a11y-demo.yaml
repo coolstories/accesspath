@@ -1,0 +1,157 @@
+site: ms-edge-a11y-demo
+audited_at: "2026-12-12T10:28:28Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58.0 (Python), viewport 1280x860,
+  default prefers-color-scheme (light). Start page https://microsoftedge.github.io/Demos/devtools-a11y-testing/,
+  scope = host microsoftedge.github.io + path prefix /Demos/devtools-a11y-testing/.
+  Every browser context had safety routing (scripts/ms-edge-a11y-demo/safety.py): any
+  POST/PUT/PATCH/DELETE, any WebSocket and any top-level navigation leaving the prefix is aborted
+  and logged. Aborted attempts in the final run: 2 out-of-scope navigations to
+  https://microsoftedge.github.io/cats (task more-link, one mouse, one keyboard). No POST or
+  WebSocket was ever issued by this page. The donation widget is client-side only (buttons.js:
+  clicking div.submitbutton runs alert('Thanks for your donation!'); no form, no request);
+  the alert was dismissed automatically and the network log shows zero requests during the click,
+  so nothing was sent. No real personal data used (search word "kitten", amount "25").
+  Files read: served index.html, buttons.js, css/styles.css, css/light-theme.css (saved in
+  scripts/ms-edge-a11y-demo/source/). Scripts: scripts/ms-edge-a11y-demo/audit.py (final run output
+  in audit_output.txt). Each mouse and keyboard attempt ran on a fresh browser context/page; keyboard
+  attempts used only page.keyboard (Tab, Shift+Tab, Enter, Space, arrows, typing); page.evaluate was
+  used only to read state (document.activeElement, classes, scroll position, URL).
+  Full tab cycle (19 stops): search input, go, 5 x "More" links, 5 sidebar anchors, #freedonation,
+  5 top-nav links, then BODY/browser chrome. The three preset donation divs and the "Donate" div are
+  never in it (tabIndex -1, no role, no tabindex attribute).
+tasks:
+  - id: search-submit
+    task: Type a search term into the header search box and submit it with the "go" button.
+    page: /Demos/devtools-a11y-testing/
+    controls: >
+      header form (no action/method, so GET to the same URL); <label>Search</label> not associated;
+      <input type="search"> with no name attribute; <input type="submit" value="go">.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x1 to field, type, Enter; or Tab x2 to go, Enter)"
+    evidence: >
+      MOUSE: clicked the search field, typed "kitten", clicked "go" -> GET navigation to
+      /Demos/devtools-a11y-testing/? (page reloads). KEYBOARD: Tab x1 -> INPUT (search), typed
+      "kitten" (value confirmed), Enter -> same GET navigation to /Demos/devtools-a11y-testing/?.
+      Separately Tab x2 -> INPUT "go", Enter -> same navigation. Submitted parameters identical
+      for mouse and keyboard: none (URL ends with "?").
+    judgement: "The form submits nothing because the input has no name; this is a functional defect for everyone, not a keyboard barrier. Keyboard reproduces exactly the mouse outcome."
+    notes: >
+      The "Search" label is not programmatically associated with the input (no for/id, not wrapping),
+      so the field has no accessible name. Not a keyboard blocker.
+  - id: sidebar-section-jump
+    task: Use a sidebar navigation link (Cats/Dogs/Sheep/Horses/Alpacas) to jump to that animal's section.
+    page: /Demos/devtools-a11y-testing/
+    controls: >
+      #sidebar nav ul li a[href="#cats"|"#dogs"|"#sheep"|"#horses"|"#alpacas"]; CSS sets
+      outline:none on these links (no visible focus indicator).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x8..x12, Enter)"
+    evidence: >
+      MOUSE: before, #horses top = 1041px; click "Horses" -> URL #horses, #horses top = 90px
+      (scrollY 951). KEYBOARD: Tab x11 -> A "Horses" href=#horses, Enter -> URL #horses, #horses
+      top = 90px, scrollY 951 (identical). Also verified by keyboard: Cats (Tab x8), Dogs (x9),
+      Sheep (x10), Alpacas (x12) each move the URL fragment and scroll the section into view
+      (Alpacas top 393px because the page cannot scroll further).
+    judgement: ""
+    notes: >
+      #sidebar nav li a has outline:none and the highlight is only on :hover, so a sighted keyboard
+      user gets no visible focus indicator on these links (visual issue only, WCAG 2.4.7).
+  - id: site-nav-select
+    task: Select a top site-navigation item (e.g. "Jobs") so it becomes the highlighted current item.
+    page: /Demos/devtools-a11y-testing/
+    controls: >
+      nav#sitenavigation ul li a[href="/"] (Home, Adopt a Pet, Donate, Jobs, About Us); buttons.js
+      click listener on #sitenavigation calls preventDefault and moves class "current" to the
+      clicked link's li.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x17 to Jobs, Enter)"
+    evidence: >
+      MOUSE: before current = [Home]; click "Jobs" -> current = [Jobs], URL unchanged (navigation
+      prevented). KEYBOARD: Tab x17 -> A "Jobs" href=/, Enter -> current = [Jobs], URL unchanged,
+      focus stays on Jobs. Enter on a link fires the click event, so the same handler runs.
+    judgement: ""
+    notes: >
+      The nav is placed last in the DOM/tab order although it is rendered visually at the top
+      (focus order differs from visual order). Not a blocker.
+  - id: donation-preset-amount
+    task: Choose a preset donation amount (50, 100 or 200) in the donation widget.
+    page: /Demos/devtools-a11y-testing/
+    controls: >
+      #donate .donationrow div.donationbutton x3 ("50","100","200"): plain <div>, no tabindex, no
+      role, cursor:pointer; buttons.js click listener on #donate toggles class "current". No
+      keydown handler anywhere.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "never focusable: div.donationbutton (50/100/200) has tabIndex -1 and no role/keyboard handler; Tab and Shift+Tab cycles skip all three"
+    keyboard_route: "none (no other control on the page selects a preset amount)"
+    evidence: >
+      MOUSE: click "100" -> class current on [100]; click "200" -> selection moves to [200]; no
+      network requests. KEYBOARD: Tab x40 (two full cycles of the 19-stop tab order) never focused
+      any donationbutton; Shift+Tab x40 likewise never focused one. From the adjacent "Other" field
+      tried Shift+Tab, Tab, ArrowUp, ArrowLeft, Enter, Space -> selection stays [] (none).
+    judgement: "Typing an amount in the 'Other' field is a different function (free amount), not selection of a preset; counted as no equivalent route."
+    notes: >
+      Selected state is conveyed only by colour (class current), not programmatically.
+  - id: donation-other-amount
+    task: Enter a custom donation amount in the "Other" field.
+    page: /Demos/devtools-a11y-testing/
+    controls: >
+      <label for="freedonation">Other</label> <input id="freedonation" class="smallinput"> (not in a
+      form).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x13, type)"
+    evidence: >
+      MOUSE: clicked field, typed 25 -> value "25". KEYBOARD: Tab x13 -> INPUT#freedonation, typed 25
+      -> value "25". Enter in the field does nothing further (no form, no dialog, no request), same as
+      with the mouse.
+    judgement: ""
+    notes: >
+      Low-contrast grey field without border (visual only).
+  - id: donate-button
+    task: Activate the "Donate" button to confirm the donation (shows a thank-you alert).
+    page: /Demos/devtools-a11y-testing/
+    controls: >
+      #donate div.submitbutton "Donate": plain <div>, no tabindex, no role; buttons.js click
+      listener on #donate calls alert('Thanks for your donation!') when target has class submitbutton.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "never focusable: div.submitbutton 'Donate' is not in the tab order (tabIndex -1, no role, no key handler); Enter in the Other field does not trigger it"
+    keyboard_route: "none (the top-nav link 'Donate' href=/ only changes the nav highlight; no other route)"
+    evidence: >
+      MOUSE: click "Donate" -> browser alert "Thanks for your donation!" (auto-dismissed by the
+      script); zero network requests during the click; URL unchanged. KEYBOARD: Tab x40 (two full
+      cycles) never focused div.submitbutton. Second attempt: Tab x13 to #freedonation, typed 25,
+      Enter (nothing), Tab -> focus jumps to top-nav "Home" (skips Donate div), Enter, Space ->
+      no alert ever appeared, no requests.
+    judgement: "Safe to click with the mouse: source shows the handler only calls alert(); no data is sent (verified by request log)."
+    notes: >
+      The top navigation also has a link named "Donate" (href=/); with keyboard it only moves the
+      nav highlight (see site-nav-select), it does not complete a donation.
+  - id: more-link
+    task: Follow an article's "More" link (e.g. Cats -> /cats) to read more about that animal.
+    page: /Demos/devtools-a11y-testing/
+    controls: >
+      article a.more[href="/cats"|"/dogs"|"/sheep"|"/horses"|"/alpacas"] with text "More" and an
+      inline SVG arrow; all five links have the identical accessible name "More".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x3 to the first More link, Enter)"
+    evidence: >
+      MOUSE: click "More" in Cats -> top-level navigation request to https://microsoftedge.github.io/cats
+      (outside the prefix; aborted and logged by safety routing). KEYBOARD: Tab x3 -> A.more "More"
+      href=/cats, Enter -> identical navigation request to https://microsoftedge.github.io/cats
+      (aborted and logged). All five More links are in the tab order (stops 3-7).
+    judgement: "Target pages are outside the audit prefix, so the outcome measured is the navigation attempt, which is identical for mouse and keyboard. Whether /cats exists on the host was not checked (out of scope)."
+    notes: >
+      Link text "More" is ambiguous out of context (WCAG 2.4.4); not a keyboard blocker.

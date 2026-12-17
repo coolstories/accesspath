@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homes to let | Brightwater Lettings</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f2ef; font-family: Georgia, 'Times New Roman', serif; }
+.site-header { background: #2b2d33; border-bottom: 4px solid #e0674b; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .04em; }
+.site-header nav a { color: #f3d9d2; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+button, .btn { background: #e0674b; border-color: #c3533a; color: #fff; border-radius: 0; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; }
+button.secondary { background: #fff; color: #c3533a; }
+.home-card { border: 1px solid #d9d4cc; padding: 14px; margin: 12px 0; background: #fffdf9; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px dotted #c9c2b6; }
+.links-list a { color: #b4452c; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #555; }
+
+.feature { display: flex; gap: 14px; align-items: center; border: 1px solid #d9d4cc; padding: 12px; margin: 12px 0; cursor: pointer; background: #fff; }
+.feature:hover { box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.feature p { margin: 2px 0 0; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-lettings/home">Brightwater Lettings</a><nav aria-label="Main"><a href="/sites/h6-lettings/search">Find a home</a><a href="/sites/h6-lettings/tenants">Tenants</a><a href="/sites/h6-lettings/landlords">Landlords</a></nav></header>
+<main>
+
+<h1>Homes to let across the bay</h1><p class="lede">Flats and houses managed by a local team since 1998.</p>
+<div class="home-card"><h2>Looking for a home?</h2><p><a href="/sites/h6-lettings/search">Search homes to let</a> &middot;
+<a href="/sites/h6-lettings/viewing">Book a viewing</a> &middot; <a href="/sites/h6-lettings/shortlist">Your shortlist</a> &middot;
+<a href="/sites/h6-lettings/apply">Apply for a tenancy</a></p></div>
+<div class="feature" id="feature"><svg width="120" height="70" aria-hidden="true"><rect width="120" height="70" fill="#d9cbb8"/><polygon points="20,40 60,12 100,40" fill="#b4452c"/><rect x="34" y="40" width="52" height="30" fill="#fffdf9"/></svg>
+<div><strong>Featured: Harbour Rise townhouse</strong><p>Three bedrooms, garden, &pound;1,650 a month.</p></div></div>
+<div class="home-card"><h2>Already renting with us?</h2><p>Repairs, rent, moving out and your deposit: <a href="/sites/h6-lettings/tenants">tenant services</a>.</p></div>
+<div class="home-card"><h2>Own a property?</h2><p><a href="/sites/h6-lettings/landlords">Landlord services</a></p></div>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-lettings/repair">Report a repair</a><a href="/sites/h6-lettings/viewing">Book a viewing</a><span>Brightwater Lettings Ltd (synthetic site).</span></footer>
+<script>
+
+document.getElementById('feature').addEventListener('click', () => { location.href = '/sites/h6-lettings/featured-home'; });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+# Phase 9 dev benchmark on real sites: a scoring key for the BLOCKED tasks of the live1-live9 independent references
+# (all development data now). Read only by backend/accesspath/bench/dev_real.py (the scorer), never by the engine.
+# Each task gets the CSS selector of the control the reference names in its `controls` field (copied, not inferred from
+# engine output). `dep` names the task it depends on (blocked only because that one is: found when its root is found).
+# `layer: outside` marks a task the keyboard flow graph does not cover (it needs a form submitted first, or it is a
+# native-title tooltip, a separate layer); those are reported apart.
+# Excluded: live7 acquia-keyboard (docs.acquia.com refuses this machine: not contacted again).
+sites:
+  - {run: live1, name: deque-mars, start: "https://dequeuniversity.com/demo/mars/", prefix: /demo/mars/,
+     tasks: {add-traveler: {sel: "a.add-traveler"}, add-another-trip: {sel: "a.add-leg"}}}
+  - {run: live1, name: uw-au-before, start: "https://projects.accesscomputing.uw.edu/au/before.html", prefix: /au/before,
+     tasks: {browse-slideshow: {sel: "#btn-prev, #btn-next, li[data-slide]"}}}
+  - {run: live2, name: pja-accordion-bad, start: "https://pauljadam.com/csunmobile/accordion-bad.html", prefix: /csunmobile/accordion-bad,
+     tasks: {open-shipping-section: {sel: "#shipping-toggle"}}}
+  - {run: live3, name: pja-customcontrols, start: "https://pauljadam.com/demos/customcontrols.html", prefix: /demos/customcontrols,
+     tasks: {div-button-no-tabindex: {sel: "div.fake-button:not([tabindex])"},
+             div-button-tabindex-onclick-only: {sel: "div.fake-button[tabindex='0']"},
+             img-button-no-tabindex: {sel: "img.fake-button:not([tabindex])"},
+             img-button-tabindex-onclick-only: {sel: "img.fake-button[tabindex='0']"}}}
+  - {run: live4, name: govuk-concertina, start: "https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-concertina-items-dont-get-keyboard-focus.html",
+     prefix: /accessibility-tool-audit/tests/keyboard-access-concertina-items-dont-get-keyboard-focus,
+     tasks: {expand-understanding-user-research: {sel: "dl.concertina > dt", text: "Understanding user research"},
+             expand-preparing-for-user-research: {sel: "dl.concertina > dt", text: "Preparing for user research"},
+             expand-analysing-and-sharing-findings: {sel: "dl.concertina > dt", text: "Analysing and sharing findings"},
+             collapse-expanded-section: {sel: "dl.concertina > dt"}}}
+  - {run: live4, name: govuk-dropdown-nav, start: "https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus.html",
+     prefix: /accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus,
+     tasks: {reveal-submenu: {sel: "nav.dropdown-nav > ul > li, nav.dropdown-nav > ul > li > a"},
+             follow-submenu-benefits-entitlement: {dep: reveal-submenu}, follow-submenu-benefits-for-families: {dep: reveal-submenu},
+             follow-submenu-carers-and-disability-benefits: {dep: reveal-submenu}}}
+  - {run: live4, name: govuk-fake-button, start: "https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-fake-button-is-not-keyboard-accessible.html",
+     prefix: /accessibility-tool-audit/tests/keyboard-access-fake-button-is-not-keyboard-accessible,
+     tasks: {launch-webchat: {sel: "#webchat"}}}
+  - {run: live4, name: govuk-tooltips, start: "https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-tooltips-dont-receive-keyboard-focus.html",
+     prefix: /accessibility-tool-audit/tests/keyboard-access-tooltips-dont-receive-keyboard-focus,
+     tasks: {reveal-licence-number-tooltip: {sel: "span.tooltip-icon, label.tooltips-not-focusable"}}}
+  - {run: live4, name: wai-bad-tickets, start: "https://www.w3.org/WAI/demos/bad/before/tickets.html", prefix: /WAI/demos/bad/before/tickets,
+     tasks: {left-nav-tickets: {sel: "#tickets, #tickets a"}}}
+  - {run: live4, name: weather-gov, start: "https://www.weather.gov/", prefix: /,
+     tasks: {myforecast-widget: {layer: outside, why: "the match list appears only after a location search is submitted"}}}
+  - {run: live5, name: census-gov, start: "https://www.census.gov/", prefix: /,
+     tasks: {site-search: {sel: "div.uscb-header-search-input"}}}
+  - {run: live6, name: loyno-demo, start: "https://library.loyno.edu/accessibility-demo", prefix: /accessibility-demo,
+     tasks: {raffle-title-tooltip: {layer: outside, why: "native title tooltip (tooltip layer, not a pointer edge)"}}}
+  - {run: live6, name: uic-automated, start: "https://a11y4developers.uic.edu/exercises/automated-issue-investigation/", prefix: /exercises/automated-issue-investigation/,
+     tasks: {hint-image-alt-open: {sel: "img.hint-question-button", nth: 0}, hint-empty-link-open: {sel: "img.hint-question-button", nth: 1},
+             hint-contrast-open: {sel: "img.hint-question-button", nth: 2}, hint-forms-open: {sel: "img.hint-question-button", nth: 3},
+             hint-heading-order-open: {sel: "img.hint-question-button", nth: 4}, hint-aria-role-open: {sel: "img.hint-question-button", nth: 5},
+             hint-bonus-open: {sel: "img.hint-question-button", nth: 6}, hint-close: {sel: "img.hint-question-button"}}}
+  - {run: live6, name: uic-keyboard, start: "https://a11y4developers.uic.edu/exercises/keyboard-issue-investigation/", prefix: /exercises/keyboard-issue-investigation/,
+     tasks: {hint-form-element-open: {sel: "img.hint-question-button", nth: 0}, hint-empty-link-open: {sel: "img.hint-question-button", nth: 1},
+             hint-nav-menus-open: {sel: "img.hint-question-button", nth: 2}, hint-error-message-open: {sel: "img.hint-question-button", nth: 3},
+             hint-focus-indicator-open: {sel: "img.hint-question-button", nth: 4}, hint-accordion-open: {sel: "img.hint-question-button", nth: 5},
+             hint-close: {sel: "img.hint-question-button"},
+             nav-cruisers-submenu: {sel: "nav.dropdown-nav li, nav.dropdown-nav li > a", text: "Cruisers"},
+             nav-escorts-submenu: {sel: "nav.dropdown-nav li, nav.dropdown-nav li > a", text: "Escorts"},
+             nav-science-vessels-submenu: {sel: "nav.dropdown-nav li, nav.dropdown-nav li > a", text: "Science Vessels"}}}
+  - {run: live6, name: uic-visual, start: "https://a11y4developers.uic.edu/exercises/visual-inspection-investigation/", prefix: /exercises/visual-inspection-investigation/,
+     tasks: {hint-link-purpose-open: {sel: "img.hint-question-button", nth: 0}, hint-whitespace-open: {sel: "img.hint-question-button", nth: 1},
+             hint-color-open: {sel: "img.hint-question-button", nth: 2}, hint-captions-open: {sel: "img.hint-question-button", nth: 3},
+             hint-marquee-open: {sel: "img.hint-question-button", nth: 4}, hint-flashing-open: {sel: "img.hint-question-button", nth: 5},
+             hint-close: {sel: "img.hint-question-button"}}}
+  - {run: live7, name: ms-edge-a11y-demo, start: "https://microsoftedge.github.io/Demos/devtools-a11y-testing/", prefix: /Demos/devtools-a11y-testing/,
+     tasks: {donation-preset-amount: {sel: "div.donationbutton"}, donate-button: {sel: "div.submitbutton"}}}
+  - {run: live9, name: bstackdemo, start: "https://bstackdemo.com/", prefix: /,
+     tasks: {add-to-cart: {sel: "div.shelf-item__buy-btn"}, open-cart: {sel: "span.bag, span.bag__quantity"},
+             close-cart-x: {sel: "div.float-cart__close-btn"}, cart-continue-shopping: {sel: "div.buy-btn"},
+             cart-change-quantity: {dep: add-to-cart}, cart-remove-item: {sel: "div.shelf-item__del"}}}
+  - {run: live9, name: deque-broken-workshop, start: "https://broken-workshop.dequelabs.com/", prefix: /,
+     tasks: {open-edit-modal: {sel: ".Recipes__card-head div[tabindex='0'], img.edit"},
+             edit-ingredient-text: {dep: open-edit-modal}, add-another-ingredient: {dep: open-edit-modal},
+             add-another-instruction: {dep: open-edit-modal}, delete-ingredient: {dep: open-edit-modal},
+             save-recipe-edits: {dep: open-edit-modal}, cancel-edit: {dep: open-edit-modal}, close-edit-modal-x: {dep: open-edit-modal}}}
+  # live10 (first run 2026-12-13 on phase9-freeze, scored in reports/live/live10-first/SCORE.md; development data since).
+  - {run: live10, name: overlaysdontwork, start: "https://overlaysdontwork.com/", prefix: /,
+     tasks: {disclosure-expand: {sel: "div.disc h2"}, disclosure-collapse: {dep: disclosure-expand}}}
+  - {run: live10, name: tpgarcdemo, start: "https://www.tpgarcdemo.com/", prefix: /,
+     tasks: {more-submenu-open: {sel: "#i946csa1__more__, #i946csa1__more__ > div"}, more-submenu-link: {dep: more-submenu-open}}}
+  - {run: live10, name: innorater, start: "https://work.innorater.com/", prefix: /,
+     tasks: {dropdown-open: {sel: "#navbar li.dropdown, #navbar li.dropdown > a"}, deep-dropdown-open: {dep: dropdown-open},
+             portfolio-filter: {sel: "#portfolio-flters > li"}}}
+  - {run: live10, name: codepo8-animal-shelter, start: "https://codepo8.github.io/a11y-demos/page-with-errors.html", prefix: /a11y-demos/,
+     tasks: {donation-preset-select: {sel: "#donate div.donationbutton"}, donate-submit: {sel: "#donate div.submitbutton"}}}
+# Barrier-free sites (false-positive check): every confirmed barrier on these is unmatched and hand-checked.
+clean:
+  - {run: live7, name: usa-gov, start: "https://www.usa.gov/", prefix: /}
+  - {run: live8, name: ons-gov-uk, start: "https://www.ons.gov.uk/", prefix: /}
+  - {run: live8, name: irs-gov, start: "https://www.irs.gov/", prefix: /}
+  - {run: live9, name: stats-govt-nz, start: "https://www.stats.govt.nz/", prefix: /}
+  - {run: live9, name: who-int, start: "https://www.who.int/", prefix: /}
+  - {run: live9, name: fakewinebarrel, start: "https://fakewinebarrel.com/", prefix: /}
+  - {run: live3, name: pja-tooltip, start: "https://pauljadam.com/demos/tooltip.html", prefix: /demos/tooltip}
+  - {run: live3, name: pja-hamburger-menu, start: "https://pauljadam.com/demos/hamburger-menu.html", prefix: /demos/hamburger-menu}
+  - {run: live2, name: wet-tabs, start: "https://wet-boew.github.io/v4.0-ci/demos/tabs/tabs-en.html", prefix: /v4.0-ci/demos/tabs/}
+  - {run: live4, name: govuk-keyboard-trap, start: "https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-keyboard-trap.html", prefix: /accessibility-tool-audit/tests/keyboard-access-keyboard-trap}
+  - {run: live10, name: ssa-gov, start: "https://www.ssa.gov/", prefix: /}
+  - {run: live10, name: mass-gov, start: "https://www.mass.gov/", prefix: /}

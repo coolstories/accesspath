@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store finder (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Juniper Outfitters</span>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#sale">Sale</a><a href="#stores">Stores</a><a href="#cart">Cart</a></nav>
+</header>
+<main>
+  <h1>Find a store</h1>
+  <form id="find" novalidate>
+    <div class="field"><label for="q">Search stores</label><input id="q" type="text" autocomplete="off"></div>
+    <div class="field relative">
+      <button type="button" class="secondary" id="filters" aria-expanded="false" aria-controls="fpanel">Filters</button>
+      <div id="fpanel" hidden style="border:1px solid #8a8f96;padding:10px;margin-top:4px;background:#fff">
+        <div><input type="checkbox" id="open"> <label for="open">Open now</label></div>
+        <div><input type="checkbox" id="ramp"> <label for="ramp">Step-free entrance</label></div>
+        <button type="button" id="apply" style="margin-top:6px">Apply filters</button>
+      </div>
+      <div class="hint" id="active-filters">No filters applied.</div></div>
+    <button type="submit">Search</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const toggle = document.getElementById('filters');
+  const panel = document.getElementById('fpanel');
+  let applied = { open_now: 'false', step_free: 'false' };
+  let pointerInPanel = false;
+  panel.addEventListener('mousedown', () => { pointerInPanel = true; });
+  document.addEventListener('mouseup', () => setTimeout(() => { pointerInPanel = false; }, 0));
+  function show(on) { panel.hidden = !on; toggle.setAttribute('aria-expanded', String(on)); }
+  toggle.addEventListener('click', () => show(panel.hidden));
+  // Close only when focus leaves both the button and the panel.
+  [toggle, panel].forEach((el) => el.addEventListener('focusout', (e) => {
+    if (pointerInPanel) return;
+    if (!e.relatedTarget || (!panel.contains(e.relatedTarget) && e.relatedTarget !== toggle)) show(false);
+  }));
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { show(false); toggle.focus(); } });
+  document.getElementById('apply').addEventListener('click', () => {
+    applied = { open_now: String(document.getElementById('open').checked), step_free: String(document.getElementById('ramp').checked) };
+    document.getElementById('active-filters').textContent = 'Filters: ' + (applied.open_now === 'true' ? 'open now ' : '') + (applied.step_free === 'true' ? 'step-free' : '');
+    show(false); toggle.focus();
+  });
+  Bench.wire(document.getElementById('find'), () => {
+    const f = { query: Bench.val('q'), ...applied };
+    if (!f.query) return 'Enter a search term.';
+    return f;
+  }, 'Search results ready');
+</script>
+</body>
+</html>

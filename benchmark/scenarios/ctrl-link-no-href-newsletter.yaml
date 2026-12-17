@@ -1,0 +1,21 @@
+id: ctrl-link-no-href-newsletter
+title: Newsletter sign-up
+workflow: Government services
+objective: Subscribe synthetic resident jo.park@example.test to road work updates.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Email address
+  value: jo.park@example.test
+- action: select
+  target: Topic
+  value: Road work
+- action: activate
+  target: Subscribe
+completion:
+  server_state:
+    email: jo.park@example.test
+    topic: Road work
+  text_present: Subscription confirmed

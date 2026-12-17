@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a quote | Kestrel &amp; Lane Removals</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#fbf7f2;font-family:"Trebuchet MS",system-ui,sans-serif}
+.site-header{background:#0f5257;border-bottom:4px solid #e0a458}
+.site-header .brand{display:flex;align-items:center;gap:8px}
+.site-header nav a{color:#f1ece4}
+main{border-color:#e6dccf;border-top:4px solid #0f5257}
+button,.btn{background:#0f5257;border-color:#0f5257;border-radius:2px}
+button.secondary{background:#fff;color:#0f5257}
+:focus-visible{outline-color:#d9480f}
+.site-footer a{color:#0f5257}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+.svc li{border:1px solid #e6dccf;padding:12px;background:#fffdf9}
+
+
+.spin{display:inline-flex;align-items:center;gap:6px}.spin button{padding:2px 12px}
+[role=spinbutton]{min-width:50px;text-align:center;border:1px solid #8a8f96;padding:6px;font-weight:700;background:#fff}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="4" width="20" height="12" fill="#e0a458"/><path d="M21 8h7l4 5v3H21z" fill="#f3d9b1"/><circle cx="8" cy="18" r="3" fill="#222"/><circle cx="26" cy="18" r="3" fill="#222"/></svg>Kestrel &amp; Lane Removals</span><nav aria-label="Main"><a href="/sites/h5-removals/home">Home</a><a href="/sites/h5-removals/quote" aria-current="page">Get a quote</a><a href="/sites/h5-removals/services">Services</a><a href="/sites/h5-removals/packing">Packing shop</a><a href="/sites/h5-removals/after-move">After your move</a></nav></header>
+<main>
+<h1>Get a free quote</h1>
+<p class="lede">A fixed price by email. No obligation, no phone calls unless you ask.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="from-pc">Moving from (postcode)</label><input type="text" id="from-pc"></div>
+  <div class="field"><label for="to-pc">Moving to (postcode)</label><input type="text" id="to-pc"></div>
+  <div class="field"><span class="label" id="bed-l">Bedrooms at your current home</span>
+    <div class="spin"><button type="button" class="secondary" tabindex="-1" id="bed-dec" aria-label="Fewer bedrooms">&minus;</button>
+      <div role="spinbutton" id="bedrooms" tabindex="0" aria-labelledby="bed-l" aria-valuemin="1" aria-valuemax="6" aria-valuenow="2" aria-valuetext="2 bedrooms">2</div>
+      <button type="button" class="secondary" tabindex="-1" id="bed-inc" aria-label="More bedrooms">+</button></div>
+    <p class="hint">Use the up and down arrow keys or the buttons.</p></div>
+  <fieldset><legend>Do you need us to pack?</legend>
+    <label><input type="radio" name="pack" value="We will pack ourselves"> We will pack ourselves</label><br>
+    <label><input type="radio" name="pack" value="Fragile items only"> Fragile items only</label><br>
+    <label><input type="radio" name="pack" value="Full packing service"> Full packing service</label></fieldset>
+  <p><a href="/sites/h5-removals/inventory">List every item for a more accurate quote</a></p>
+  <div class="field"><label for="qemail">Email for your quote</label><input type="email" id="qemail"></div>
+  <button type="submit">Email me a quote</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-removals/review">Leave a review</a> <a href="/sites/h5-removals/services">All services</a> <a href="/sites/h5-removals/quote">Free quote</a></p><p>&copy; 2027 Kestrel &amp; Lane Removals. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const sb = document.getElementById('bedrooms'); let v = 2;
+  function set(n) { v = Math.max(1, Math.min(6, n)); sb.setAttribute('aria-valuenow', v); sb.setAttribute('aria-valuetext', v + (v === 1 ? ' bedroom' : ' bedrooms')); sb.textContent = v; }
+  sb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowUp') set(v + 1); else if (e.key === 'ArrowDown') set(v - 1);
+    else if (e.key === 'Home') set(1); else if (e.key === 'End') set(6); else return;
+    e.preventDefault();
+  });
+  document.getElementById('bed-inc').addEventListener('click', function () { set(v + 1); });
+  document.getElementById('bed-dec').addEventListener('click', function () { set(v - 1); });
+  Bench.wire(document.getElementById('f'), function () {
+    if (!Bench.val('from-pc') || !Bench.val('to-pc')) return 'Enter both postcodes.';
+    const p = document.querySelector('input[name=pack]:checked');
+    if (!p) return 'Tell us whether you need packing.';
+    if (!/^\S+@\S+\.\S+$/.test(Bench.val('qemail'))) return 'Enter your email address.';
+    return { from_postcode: Bench.val('from-pc'), to_postcode: Bench.val('to-pc'), bedrooms: String(v), packing: p.value, email: Bench.val('qemail') };
+  }, 'Your quote is on its way');
+})();
+</script>
+</body>
+</html>

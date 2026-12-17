@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Plain request</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><script src="/sites/_shared/bench.js"></script></head>
+<body><main><h1>Test fixture: plain request form</h1>
+<form id="f"><label>Name <input name="name"></label>
+<label>Side <select name="side"><option>West</option><option>East</option></select></label>
+<button type="submit">Send plain request</button></form></main>
+<script>
+const f=document.getElementById('f');Bench.wire(f,()=>({side:f.side.value}),'Plain request sent');
+</script></body></html>

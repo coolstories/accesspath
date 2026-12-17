@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register for lectures | Halden Ridge Observatory</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #e9e8f2; }
+.site-header.obs { background: #0b1026; }
+.obs .brand { display: flex; align-items: center; gap: 8px; }
+.obs nav a { color: #c9c6ef; }
+main { border: 0; border-top: 5px solid #6d4fc2; }
+h1 { color: #241a52; }
+button, .btn { background: #4b3a9b; border-color: #4b3a9b; border-radius: 0; letter-spacing: .02em; }
+button.secondary, .btn.secondary { background: #fff; color: #4b3a9b; }
+.link-list li { margin: 0 0 8px; }
+
+.mlb { list-style: none; margin: 0; padding: 4px 0; border: 1px solid #8a8f96; max-width: 420px; }
+.mlb li { padding: 7px 10px; cursor: pointer; display: flex; gap: 8px; align-items: center; }
+.mlb li.focus { outline: 2px solid #4b3a9b; outline-offset: -2px; }
+.mlb .box { width: 16px; height: 16px; border: 2px solid #4b3a9b; display: inline-block; }
+.mlb li[aria-selected=true] .box { background: #4b3a9b; }
+
+</style>
+</head>
+<body>
+<header class="site-header obs">
+  <span class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f5c84c"/><circle cx="15" cy="8" r="8" fill="#0b1026"/></svg> Halden Ridge Observatory</span>
+  <nav aria-label="Site">
+    <a href="/sites/h5-observatory/home">Home</a><a href="/sites/h5-observatory/shows">Planetarium</a><a href="/sites/h5-observatory/observing">Observing</a><a href="/sites/h5-observatory/events">Events</a><a href="/sites/h5-observatory/visit">Visit &amp; hire</a><a href="/sites/h5-observatory/schools">Schools</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Register for the winter lectures</h1>
+<p class="lede">Free for members, $6 per talk otherwise. Choose as many as you like.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label" id="lec-l">Lectures</span>
+  <ul id="lectures" role="listbox" aria-multiselectable="true" tabindex="0" aria-labelledby="lec-l" class="mlb">
+    <li role="option" id="lec-0" aria-selected="false" data-v="7 Oct: Black holes for beginners"><span class="box" aria-hidden="true"></span>7 Oct: Black holes for beginners</li>
+    <li role="option" id="lec-1" aria-selected="false" data-v="21 Oct: Hunting exoplanets"><span class="box" aria-hidden="true"></span>21 Oct: Hunting exoplanets</li>
+    <li role="option" id="lec-2" aria-selected="false" data-v="4 Nov: The life of the Sun"><span class="box" aria-hidden="true"></span>4 Nov: The life of the Sun</li>
+    <li role="option" id="lec-3" aria-selected="false" data-v="18 Nov: Dark skies and light pollution"><span class="box" aria-hidden="true"></span>18 Nov: Dark skies and light pollution</li>
+    <li role="option" id="lec-4" aria-selected="false" data-v="2 Dec: How telescopes changed history"><span class="box" aria-hidden="true"></span>2 Dec: How telescopes changed history</li>
+  </ul></div>
+  <fieldset><legend>How will you attend?</legend>
+    <label><input type="radio" name="mode" value="In the dome"> In the dome</label>
+    <label><input type="radio" name="mode" value="Online stream"> Online stream</label>
+  </fieldset>
+  <div class="field"><label for="lname">Name</label><input type="text" id="lname"></div>
+  <div class="field"><label for="lemail">Email</label><input type="email" id="lemail"></div>
+  <button type="submit">Register for lectures</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-observatory/sky-alerts">Sky alerts</a><a href="/sites/h5-observatory/gift-voucher">Gift vouchers</a></p>
+  <p>Halden Ridge Observatory &amp; Planetarium is fictional. Synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const lb = document.getElementById('lectures');
+const opts = Array.from(lb.querySelectorAll('[role=option]'));
+let active = -1;
+function move(i) {
+  active = Math.max(0, Math.min(opts.length - 1, i));
+  opts.forEach((o, j) => o.classList.toggle('focus', j === active));
+  lb.setAttribute('aria-activedescendant', opts[active].id);
+}
+function toggle(i) { const o = opts[i]; o.setAttribute('aria-selected', String(o.getAttribute('aria-selected') !== 'true')); }
+lb.addEventListener('focus', () => { if (active < 0) move(0); });
+lb.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); move(active + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); move(active - 1); }
+  else if (e.key === 'Home') { e.preventDefault(); move(0); }
+  else if (e.key === 'End') { e.preventDefault(); move(opts.length - 1); }
+  else if (e.key === ' ') { e.preventDefault(); if (active >= 0) toggle(active); }
+});
+opts.forEach((o, i) => o.addEventListener('click', () => { move(i); toggle(i); }));
+Bench.wire(form, () => {
+  const sel = opts.filter((o) => o.getAttribute('aria-selected') === 'true').map((o) => o.dataset.v);
+  if (!sel.length) return 'Choose at least one lecture.';
+  const mode = form.querySelector('input[name=mode]:checked');
+  if (!mode) return 'Choose how you will attend.';
+  const name = Bench.val('lname'), email = Bench.val('lemail');
+  if (!name || !email.includes('@')) return 'Enter your name and email.';
+  return { lectures: sel.join('; '), attendance: mode.value, name, email };
+}, 'You are registered');
+
+</script>
+</body>
+</html>

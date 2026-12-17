@@ -1,0 +1,2 @@
+unfocused {'focused': False, 'outline': 'none 0px', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset', 'border': 'rgb(204, 204, 204)'}
+focused   {'focused': True, 'outline': 'none 0px', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 233, 0.57) 0px 0px 7.57998px 0px', 'border': 'rgb(107, 177, 231)'}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Garden club settings (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<style>
+  /* Styled radios: the native input is invisible over a drawn circle; the label is what a person sees and clicks. */
+  .choice { position: relative; padding-left: 2.4rem; margin: .6rem 0; }
+  .choice input { position: absolute; left: 0; top: 0; width: 1.8rem; height: 1.8rem; margin: 0; opacity: 0; cursor: pointer; }
+  .choice label::before { content: ""; position: absolute; left: 0; top: 0; width: 1.4rem; height: 1.4rem;
+    border: 2px solid #0b0c0c; border-radius: 50%; }
+  .choice input:checked + label::after { content: ""; position: absolute; left: .45rem; top: .45rem; width: .7rem;
+    height: .7rem; border-radius: 50%; background: #0b0c0c; }
+  .choice input:focus + label::before { outline: 3px solid #fd0; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Riverside Garden Club</span></header>
+<main>
+  <h1>Club settings</h1>
+  <h2>Remember my settings</h2>
+  <!-- Native radios sharing a name, with no fieldset and no role=group: the browser still makes them one group, with
+       one Tab stop (the checked radio), and the arrow keys move the choice. -->
+  <div id="remember">
+    <div class="choice"><input type="radio" id="remember-yes" name="remember" value="yes"><label for="remember-yes">Remember the colour theme I pick</label></div>
+    <div class="choice"><input type="radio" id="remember-no" name="remember" value="no" checked><label for="remember-no">Do not remember the colour theme I pick</label></div>
+  </div>
+  <button type="button" id="save">Save settings</button>
+  <p id="saved" role="status"></p>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  document.getElementById('save').addEventListener('click', () => {
+    const yes = document.getElementById('remember-yes').checked;
+    document.getElementById('saved').textContent = yes ? 'Your theme will be remembered' : 'Your theme will not be remembered';
+  });
+</script>
+</body>
+</html>

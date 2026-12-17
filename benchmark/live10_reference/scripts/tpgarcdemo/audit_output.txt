@@ -1,0 +1,143 @@
+browser chromium 145.0.7632.6 | playwright 1.58.0 | viewport 1280x900 | headless
+
+=== shop-submenu-open
+MOUSE hover Shop at (574, 38) -> submenu: ['Shop', 'Women', 'Men', 'Fashion', 'Health', 'Gadgets', 'Sale', 'JI Sample', 'Form Sample', 'Image Sample'] aria-expanded: true
+KEYBOARD Tab x6 -> DIV[role=button] "Shop" trail: ['DIV#SCROLL_TO_TOP[role=region] "top of page"', 'BUTTON#SKIP_TO_CONTENT_BTN "Skip to Main Content"', 'A[href=] "as"', 'A[href=] "awesome store"', 'A[href=] "Home"', 'DIV[role=button] "Shop"']
+  Enter on Shop -> submenu: [] expanded: false active: DIV[role=button] "Shop"
+  Space on Shop -> submenu: [] expanded: false scrollY: 860
+KEYBOARD Tab x7 -> BUTTON "More Shop pages"
+  Enter on 'More Shop pages' button -> submenu: ['Shop', 'Women', 'Men', 'Fashion', 'Health', 'Gadgets', 'Sale', 'JI Sample', 'Form Sample', 'Image Sample'] expanded: true
+
+=== shop-submenu-link
+MOUSE hover Shop, click 'Women' at (544, 103) -> url: https://www.tpgarcdemo.com/women title: Women | ARC Demo Site
+KEYBOARD Tab to 'More Shop pages', Enter, Tab x2 -> A[href=/women] "Women" ['A[href=/shop] "Shop"', 'A[href=/women] "Women"']
+  Enter -> url: https://www.tpgarcdemo.com/women title: Women | ARC Demo Site
+
+=== shop-submenu-close
+MOUSE hover Shop -> submenu: 10
+  move pointer away to (300,600) -> submenu: [] expanded: false
+KEYBOARD open via 'More Shop pages' + Enter -> submenu: 10
+  Escape -> submenu: [] expanded: false active: BUTTON "More Shop pages"
+  Enter again on BUTTON "More Shop pages" -> submenu: 10 expanded: true
+  Enter again (toggle) -> submenu: 0 expanded: false
+  Enter (reopen) -> submenu: 10
+  Tab x12 out through the submenu: ['A[href=/shop] "Shop"', 'A[href=/women] "Women"', 'A[href=/men] "Men"', 'A[href=/copy-of-men] "Fashion"', 'A[href=/copy-of-fashion] "Health"', 'A[href=/copy-of-health] "Gadgets"', 'A[href=/copy-of-gadgets] "Sale"', 'A[href=/productpage] "JI Sample"', 'A[href=/form] "Form Sample"', 'A[href=/image] "Image Sample"', 'A[href=/about-as] "About AS"', 'DIV "More"'] -> submenu: [] expanded: false
+
+=== more-submenu-open
+MOUSE hover More at (769, 38) -> submenu: ['Customer Service', 'Delivery', 'Services', 'News', 'Team', 'Blog', 'Plans & Pricing']
+  click on More -> https://www.tpgarcdemo.com/ submenu: 7
+KEYBOARD Tab x9 -> DIV "More"
+  More element: <div data-testid="linkElement" class="qMvpu5" tabindex="0" aria-haspopup="true"><div class="EWeavx"><div class=""><p class="wGxoBM" id="i946csa1__more__label" style="line-height: 26px;">More</p></div>
+  Enter -> submenu: [] active: DIV "More" url: https://www.tpgarcdemo.com/
+  Space -> submenu: [] active: DIV "More" url: https://www.tpgarcdemo.com/
+  ArrowDown -> submenu: [] active: DIV "More" url: https://www.tpgarcdemo.com/
+  ArrowRight -> submenu: [] active: DIV "More" url: https://www.tpgarcdemo.com/
+  ArrowUp -> submenu: [] active: DIV "More" url: https://www.tpgarcdemo.com/
+  next Tabs: ['A[href=]', 'A[href=/shop]', 'A[href=/about-as]', 'BUTTON "Log In"'] submenu: []
+
+=== more-submenu-link
+  customer-service links after hover (all / visible): 2 1 ['{"x":728,"y":25,"width":170.921875,"height":0,"top":25,"right":898.921875,"bottom":25,"left":728} ti=null hidden-ancestor=true', '{"x":644.078125,"y":58,"width":165.921875,"height":30,"top":58,"right":810,"bottom":88,"left":644.078125} ti=null hidden-ancestor=false']
+MOUSE hover More, click 'Customer Service' at (727, 73) -> url: https://www.tpgarcdemo.com/customer-service title: Customer Service | ARC Demo Site
+KEYBOARD: links to /customer-service in DOM before any interaction: 1
+  full Tab pass (70 presses) stops naming Customer Service: []
+  Tab to More, Enter, Tab -> A[href=] url: https://www.tpgarcdemo.com/
+
+=== nav-about-link
+MOUSE click 'About AS' at (672, 38) -> url: https://www.tpgarcdemo.com/about-as title: About AS | ARC Demo Site
+KEYBOARD Tab x8 -> A[href=/about-as] "About AS", Enter -> url: https://www.tpgarcdemo.com/about-as title: About AS | ARC Demo Site
+
+=== login-dialog-open / login-dialog-close
+MOUSE click 'Log In' at (882, 35) -> dialogs: [': Sign Up | Already a member?Log In | Sign up with Google | Sign up with Faceb'] active: DIV#SM_ROOT_COMP985[role=dialog] "Sign Up Already a member?Log In Sign up with "
+  close button: <button class="cvLbpb" data-testid="xButton" aria-label="Close" type="button" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img"><defs><filter i
+MOUSE click close (X) at (1252, 30) -> dialogs: []
+KEYBOARD Tab x13 -> BUTTON "Log In", Enter -> dialogs: [': Sign Up | Already a member?Log In | Sign up with Google | Sign up with Faceb'] active: DIV#SM_ROOT_COMP985[role=dialog] "Sign Up Already a member?Log In Sign up with "
+  Tab x12 inside dialog: ['BUTTON "Log In"', 'BUTTON "Sign up with Google"', 'BUTTON "Sign up with Facebook"', 'BUTTON "Sign up with email"', 'INPUT "on"', 'BUTTON "Read more"', 'BUTTON "Close"', 'BODY "Skip to Main Content as awesome store Home Sh"', 'BUTTON "Log In"', 'BUTTON "Sign up with Google"', 'BUTTON "Sign up with Facebook"', 'BUTTON "Sign up with email"']
+  Escape -> dialogs: [] active: BUTTON "Log In"
+KEYBOARD (route 2) open, Shift+Tab x2 -> BUTTON "Close"
+  Enter on close -> dialogs: [] active: BUTTON "Log In"
+
+=== cart-panel-open / cart-panel-close
+MOUSE click cart icon at (974, 30) -> dialogs: ['Side Cart: Cart | (0 items) | Your cart is empty.'] url: https://www.tpgarcdemo.com/ active: DIV#popups-wrapper[role=dialog] "Cart (0 items) Your cart is empty."
+  visible close-like buttons: ['<button data-hook="Header.closeButton" aria-label="Close cart" type="button" class="sybHMsC sSGECJu shcesop o__3quK_Q---skin-4-line o__3quK_Q---theme-4-none sQe']
+MOUSE click close at (1248, 34) -> dialogs: []
+KEYBOARD Tab x14 -> A[role=button][href=/cart-page] "0", Enter -> dialogs: ['Side Cart: Cart | (0 items) | Your cart is empty.'] url: https://www.tpgarcdemo.com/ active: DIV#popups-wrapper[role=dialog] "Cart (0 items) Your cart is empty."
+  Tab x8 inside panel: ['BUTTON "Close cart"', 'BODY "Skip to Main Content as awesome store Home Sh"', 'BUTTON "Close cart"', 'BODY "Skip to Main Content as awesome store Home Sh"', 'BUTTON "Close cart"', 'BODY "Skip to Main Content as awesome store Home Sh"', 'BUTTON "Close cart"', 'BODY "Skip to Main Content as awesome store Home Sh"']
+  Escape -> dialogs: [] active: A[role=button][href=/cart-page] "0"
+KEYBOARD (route 2) open, Tab x1 -> BUTTON "Close cart"
+  Enter -> dialogs: [] active: A[role=button][href=/cart-page] "0"
+
+=== site-search
+MOUSE click search box at (1150, 30) typed 'shoe' -> value: shoe active: INPUT#input_search-box-input-comp- "shoe"
+MOUSE click search button at (1092, 30) -> url: https://www.tpgarcdemo.com/search?q=shoe title: Search Results: 'shoe' - ARC Demo Site
+KEYBOARD Tab x15 -> INPUT#input_search-box-input-comp- "Search...", typed 'shoe' -> value: shoe
+  Enter -> url: https://www.tpgarcdemo.com/search?q=shoe title: Search Results: 'shoe' - ARC Demo Site
+KEYBOARD (route 2) Tab x2 -> ['BUTTON "Clear search"', 'BUTTON "Search..."']
+  Enter on search button -> url: https://www.tpgarcdemo.com/search?q=shoe
+
+=== products-carousel-next / products-carousel-previous
+MOUSE visible products before: ['palo-santo-sage-crystal-smudgi', 'recycled-ocean-plastic-transpa', 'new-shaping-legging-with-extra', 'v5-training-shoe']
+  click Next Product -> visible: ['recycled-ocean-plastic-transpa', 'new-shaping-legging-with-extra', 'v5-training-shoe', 'i-m-a-product-16']
+  click Previous Product -> visible: ['palo-santo-sage-crystal-smudgi', 'recycled-ocean-plastic-transpa', 'new-shaping-legging-with-extra', 'v5-training-shoe']
+  buttons: <button aria-label="Next Product" data-hook="ArrowsNavigationWrapperDataHook.RightArrow" tabindex="0" type="button" class="s__0giNnx s__3zb7a3 spNjkYn odyY2sQ-- <button aria-label="Previous Product" data-hook="ArrowsNavigationWrapperDataHook.LeftArrow" tabindex="0" type="button" class="s__0giNnx s__3zb7a3 oz1PfV2--focus
+KEYBOARD Shift+Tab x25 from page start -> BUTTON "Next Product"
+  stops: ['DIV#SCROLL_TO_TOP[role=region] "top of page"', 'BODY "Skip to Main Content as awesome store Home Sh"', 'IFRAME "Currency Converter"', 'BUTTON "Subscribe Now"', 'INPUT#input_comp-jtsm3a9t', 'BUTTON "Submit"', 'TEXTAREA#textarea_comp-jtsl39o4', 'INPUT#input_comp-jtsl39ny', 'INPUT#input_comp-jtsl39nw', 'INPUT#input_comp-jtsl39nu', 'A[href=http://instagram.com/wix] "White Instagram Icon"', 'A[href=http://www.twitter.com/wix] "White Twitter Icon"', 'A[href=http://www.facebook.com/wix] "White Facebook Icon"', 'A[href=mailto:info@mysite.com] "info@mysite.com"', 'IFRAME "Wix Chat"', 'A[href=https://www.tiktok.com/@wix?_d=secCgYIASAHKAESPgo8bJWqrWC4Nr%2BRYzP%2BVtrmkW1yv8onKe340Iy%2FTDOE1GiC5K1C6e8qw19A1ZDHAm8CRSncDs9zU2FiADwVGgA%3D&checksum=6ee3b8ed09a7b80754f53d8d9654f3607efacb929e1fe7cb2168ab163f9c106d&language=en&sec_uid=MS4wLjABAAAAYHhFoEGKGLJwnIBxd-QXc1KVcUtlG1sHpsa0HQUHGw4zmND_lFqx6z2IPJH7chg_&sec_user_id=MS4wLjABAAAAgPHZ_FdpBZBJUM3ddmqfpjOvm-vJLKHpFiyv4dstvGcgdF3_apqTw54z5V4uOXel&share_app_id=1233&share_author_id=6795533291946083333&share_link_id=830633BB-5464-41EC-A582-52B78B5041AC&tt_from=copy&u_code=dccm9a1hm10m3e&user_id=6827810298247119878&utm_campaign=client_share&utm_medium=ios&utm_source=copy&source=h5_m&_r=1] "TikTok"', 'A[href=https://www.youtube.com/user/Wix]', 'A[href=https://il.linkedin.com/company/wix-com?trk=public_jobs_topcard_logo]', 'A[href=https://www.twitter.com/wix] "Twitter"', 'A[href=https://www.facebook.com/wix] "Facebook"', 'A[href=https://www.instagram.com/wix] "Instagram"', 'A[href=] "SHOP SALE"', 'A[href=]', 'BUTTON "Shop Now"', 'BUTTON "Next Product"']
+  visible products before: ['recycled-ocean-plastic-transpa', 'new-shaping-legging-with-extra', 'v5-training-shoe', 'i-m-a-product-16']
+  Enter on Next Product -> visible: ['new-shaping-legging-with-extra', 'v5-training-shoe', 'i-m-a-product-16', 'i-m-a-product-15'] active: BUTTON "Next Product"
+  Space on Next Product -> visible: ['v5-training-shoe', 'i-m-a-product-16', 'i-m-a-product-15', 'the-ward-sneaker-from-vans-roc'] active: BUTTON "Next Product"
+  Shift+Tab x9 -> BUTTON "Previous Product" (stops: ['A[href=/product-page/i-m-a-product-15] "I\'m a Product Regular Price €140.00 Sale Pric"', 'A[href=/product-page/i-m-a-product-15]', 'A[href=/product-page/i-m-a-product-16] "I\'m a Product Price €150.00"', 'A[href=/product-page/i-m-a-product-16]', 'A[href=/product-page/v5-training-shoe] "V5 Training Shoe Price €185.00"', 'A[href=/product-page/v5-training-shoe]', 'A[href=/product-page/new-shaping-legging-with-extra-high-8-waistband-black] "New Shaping Legging With Extra High 8" Waistb"', 'A[href=/product-page/new-shaping-legging-with-extra-high-8-waistband-black]', 'BUTTON "Previous Product"'])
+  visible products now: ['new-shaping-legging-with-extra', 'v5-training-shoe', 'i-m-a-product-16', 'i-m-a-product-15']
+  Enter on Previous Product -> visible: ['recycled-ocean-plastic-transpa', 'new-shaping-legging-with-extra', 'v5-training-shoe', 'i-m-a-product-16'] active: BUTTON "Previous Product"
+  Enter again -> visible: ['palo-santo-sage-crystal-smudgi', 'recycled-ocean-plastic-transpa', 'new-shaping-legging-with-extra', 'v5-training-shoe']
+KEYBOARD forward Tab x35 -> BUTTON "Next Product"
+  stops inside slider: ['BUTTON "Previous Product"', 'A[href=/product-page/palo-santo-sage-crystal-smudging-bundle]', 'A[href=/product-page/palo-santo-sage-crystal-smudging-bundle] "Palo Santo, Sage & Crystal Smudging Bundle Ou"', 'A[href=/product-page/recycled-ocean-plastic-transparent-phone-case]', 'A[href=/product-page/recycled-ocean-plastic-transparent-phone-case] "Recycled Ocean Plastic Transparent Phone Case"', 'A[href=/product-page/new-shaping-legging-with-extra-high-8-waistband-black]', 'A[href=/product-page/new-shaping-legging-with-extra-high-8-waistband-black] "New Shaping Legging With Extra High 8" Waistb"', 'A[href=/product-page/v5-training-shoe]', 'A[href=/product-page/v5-training-shoe] "V5 Training Shoe Price €185.00"', 'A[href=/product-page/i-m-a-product-2] "I\'m a Product Regular Price €180.00 Sale Pric"', 'A[href=/product-page/i-m-a-product-4] "I\'m a Product Price €145.00"', 'A[href=/product-page/i-m-a-product-3] "I\'m a Product Regular Price €185.00 Sale Pric"', 'A[href=/product-page/i-m-a-product-1] "I\'m a Product Price €185.00"', 'A[href=/product-page/i-m-a-product] "I\'m a Product Price €185.00"', 'BUTTON "Next Product"']
+  visible products at this point: ['i-m-a-product-4', 'i-m-a-product-3', 'i-m-a-product-1', 'i-m-a-product']
+  Enter on Next Product -> visible: ['i-m-a-product-4', 'i-m-a-product-3', 'i-m-a-product-1', 'i-m-a-product'] active: BUTTON "Next Product"
+KEYBOARD (arrow route) Tab x20 -> DIV[role=group] "Palo Santo, Sage & Crystal Smudging Bundle Ou"; visible ['palo-santo-sage-crystal-smudgi', 'recycled-ocean-plastic-transpa', 'new-shaping-legging-with-extra', 'v5-training-shoe']
+  ArrowRight -> visible: ['recycled-ocean-plastic-transpa', 'new-shaping-legging-with-extra', 'v5-training-shoe', 'i-m-a-product-16'] active: DIV[role=group] "Palo Santo, Sage & Crystal Smudging Bundle Ou"
+  ArrowLeft -> visible: ['palo-santo-sage-crystal-smudgi', 'recycled-ocean-plastic-transpa', 'new-shaping-legging-with-extra', 'v5-training-shoe'] active: DIV[role=group] "Palo Santo, Sage & Crystal Smudging Bundle Ou"
+
+=== product-link
+  product name link: <a href="https://www.tpgarcdemo.com/product-page/recycled-ocean-plastic-transparent-phone-case" class="JPDEZd" data-hook="product-item-product-details-link" tabindex="0"><div style="display:var(--show
+MOUSE click product name 'Recycled Ocean Plastic...' at (493, 450) -> url: https://www.tpgarcdemo.com/product-page/recycled-ocean-plastic-transparent-phone-case title: Recycled Ocean Plastic Transparent Phone Case | ARC Demo Site
+KEYBOARD Tab x25 -> A[href=/product-page/recycled-ocean-plastic-transparent-phone-case] "Recycled Ocean Plastic Transparent Phone Case", Enter -> url: https://www.tpgarcdemo.com/product-page/recycled-ocean-plastic-transparent-phone-case title: Recycled Ocean Plastic Transparent Phone Case | ARC Demo Site
+
+=== contact-form-submit
+MOUSE filled values: ['Test User', 'test.user@example.com', '5550100', 'Synthetic test message']
+  dialogs after click: ["reCAPTCHA: Verification |  | Please confirm you're human."] active: DIV[role=dialog] "Verification Please confirm you're human."
+MOUSE click Submit at (496, 572) -> non-GET requests (all aborted) during submit: [('POST', 'https://frog.wix.com/form-builder', '{"dt":340,"e":[{"dt":0,"f":{"evid":900,"num_of_attachments":"0","form_url":"https://www.tpgarcdemo.com/","form_name":"Contact","template":"contact01","_rp":"form-builder"}},{"dt":1,"f":{"evid":1453,"reason":"client","origin":"web","btype":"ua","_rp":"form-builder"}}],"g":{"_brandId":"wix","_siteBranchId":"7db2079a-cd4d-411c-8de1-46ec159875b2","_ms":12224,"_hostingPlatform":"VIEWER","_lv":"2.0.985|C","_msid":"9d79c38c-ed34-4326-8549-801b0c4dbea0","vsi":"d67ef96b-fd54-435a-b0b6-836f72d5a449","_av":"thunderbolt-1.18601.0","isb":true,"isbr":"ua","_siteOwnerId":"9b7f681c-91df-49c9-99f1-0c15221c7da4","_viewMode":"site","_mt_instance":"K5sabsni5rp1oDUeaLq0znvO_k8RgUX0FbqTc2QvxP0.eyJpbnN0YW5jZUlkIjo')]
+  field aria-invalid after: ['name:false', 'email:false', 'phone:false', ':false', 'email:false']
+  safety aborts during submit: ['ABORTED POST https://frog.wix.com/form-builder post_data=\'{"dt":340,"e":[{"dt":0,"f":{"evid":900,"num_of_attachments":"0","form_url":"https://www.tpgarcdemo.com/","form_name":"Co\'']
+  visible messages: []
+KEYBOARD Tab x50 -> INPUT#input_comp-jtsl39nu
+  fields in order: ['INPUT#input_comp-jtsl39nu', 'INPUT#input_comp-jtsl39nw', 'INPUT#input_comp-jtsl39ny', 'TEXTAREA#textarea_comp-jtsl39o4'] then: BUTTON "Submit"
+  values: ['Test User', 'test.user@example.com', '5550100', 'Synthetic test message']
+  +300ms after Enter: dialogs=["reCAPTCHA: Verification |  | Please confirm you're human."] active=DIV[role=dialog] "Verification Please confirm you're human." scrollY=2766
+  +1000ms after Enter: dialogs=["reCAPTCHA: Verification |  | Please confirm you're human."] active=DIV[role=dialog] "Verification Please confirm you're human." scrollY=2766
+  +1700ms after Enter: dialogs=["reCAPTCHA: Verification |  | Please confirm you're human."] active=DIV[role=dialog] "Verification Please confirm you're human." scrollY=2766
+  dialogs after Enter: ["reCAPTCHA: Verification |  | Please confirm you're human."] active: DIV[role=dialog] "Verification Please confirm you're human."
+  Enter on Submit -> non-GET requests (all aborted) during submit: [('POST', 'https://frog.wix.com/wix-search-platform', '{"dt":300,"e":[{"dt":0,"f":{"_ms":7408,"evid":245,"isDemo":false,"isFullscreen":false,"_rp":"wix-search-platform"}},{"dt":86,"f":{"_ms":7472,"evid":242,"correlationId":"ef824035-fb92-463c-88aa-a3c8d593f8f2","target":"","type":"trending","error":"Error: Network Error","loadingDuration":63,"success":false,"_rp":"wix-search-platform"}}],"g":{"_brandId":"wix","_siteBranchId":"7db2079a-cd4d-411c-8de1-46ec159875b2","_hostingPlatform":"VIEWER","_lv":"2.0.985|C","_msid":"9d79c38c-ed34-4326-8549-801b0c4dbea0","vsi":"2711d82d-8d49-4898-a9ee-f7a900493c7e","_av":"thunderbolt-1.18601.0","isb":true,"isbr":"ua","_siteOwnerId":"9b7f681c-91df-49c9-99f1-0c15221c7da4","_viewMode":"site","_mt_instance":"y7EzNOe'), ('POST', 'https://frog.wix.com/form-builder', '{"dt":336,"e":[{"dt":0,"f":{"_ms":7510,"evid":900,"num_of_attachments":"0","form_url":"https://www.tpgarcdemo.com/","form_name":"Contact","template":"contact01","_rp":"form-builder"}},{"dt":2,"f":{"_ms":7511,"evid":1453,"reason":"client","origin":"web","btype":"ua","_rp":"form-builder"}}],"g":{"_brandId":"wix","_siteBranchId":"7db2079a-cd4d-411c-8de1-46ec159875b2","_hostingPlatform":"VIEWER","_lv":"2.0.985|C","_msid":"9d79c38c-ed34-4326-8549-801b0c4dbea0","vsi":"2711d82d-8d49-4898-a9ee-f7a900493c7e","_av":"thunderbolt-1.18601.0","isb":true,"isbr":"ua","_siteOwnerId":"9b7f681c-91df-49c9-99f1-0c15221c7da4","_viewMode":"site","_mt_instance":"y7EzNOet7kDvE_MMZNg5fFziPk1GHjTVUQuc0FIfKoU.eyJpbnN0Y')]
+  field aria-invalid after: ['name:false', 'email:false', 'phone:false', ':false', 'email:false']
+  safety aborts during submit: ['ABORTED POST https://frog.wix.com/form-builder post_data=\'{"dt":336,"e":[{"dt":0,"f":{"_ms":7510,"evid":900,"num_of_attachments":"0","form_url":"https://www.tpgarcdemo.com/","for\'']
+KEYBOARD attempt 2: Tab x50 to Name, filled 4 fields, focus on BUTTON "Submit"; press Enter
+  +300ms: dialogs=["reCAPTCHA: Verification |  | Please confirm you're human."] active=DIV[role=dialog] "Verification Please confirm you're human." scrollY=2766
+  +1000ms: dialogs=["reCAPTCHA: Verification |  | Please confirm you're human."] active=DIV[role=dialog] "Verification Please confirm you're human." scrollY=2766
+  +1700ms: dialogs=["reCAPTCHA: Verification |  | Please confirm you're human."] active=DIV[role=dialog] "Verification Please confirm you're human." scrollY=2766
+KEYBOARD attempt 3: Tab x50 to Name, filled 4 fields, focus on BUTTON "Submit"; press Space
+  +300ms: dialogs=["reCAPTCHA: Verification |  | Please confirm you're human."] active=DIV[role=dialog] "Verification Please confirm you're human." scrollY=2766
+  +1000ms: dialogs=["reCAPTCHA: Verification |  | Please confirm you're human."] active=DIV[role=dialog] "Verification Please confirm you're human." scrollY=2766
+  +1700ms: dialogs=["reCAPTCHA: Verification |  | Please confirm you're human."] active=DIV[role=dialog] "Verification Please confirm you're human." scrollY=2766
+
+SAFETY LOG (beacons/telemetry counted, others listed):
+  aborted telemetry/beacons: 1787
+   ABORTED POST https://app.thecurrencyconverter.app/WixCurrency2 post_data='{"action":"getAutoConversionData","instanceID":"d3a93fc6-b178-4b63-a01e-c859414c6e86","origin":"init","url":"https://www'
+   ABORTED POST https://app.thecurrencyconverter.app/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.023237297613013852:1797176125:vqTiiSkN5f-vu19LQTNkEqAa9ztnr4dnvAEBzEKgtOw/a69663da287a7af2 post_data='jvMJ3c7feb
+   ABORTED POST https://engage.wixapps.net/_api/chat-web/v1/real-time-tokens post_data='{"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOiJmYjA0NTc4NC1hZDM3LTRhZmQtOWZjYS0wNWI3N2ZkNjQwZTciLCJwYXJ0a'
+   ABORTED POST https://engage.wixapps.net/serverless/chat-event-reporter/report-event post_data='{"eventIdentifier":{"eventUniqueId":"1a01776f-4f97-41df-b618-d7aca7509ab2","eventType":"chatVisitor/visitOnPage","source'
+   ABORTED POST https://engage.wixapps.net/_api/chat-web/v1/real-time-tokens?chatToken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOiJmYjA0NTc4NC1hZDM3LTRhZmQtOWZjYS0wNWI3N2ZkNjQwZTciLCJwYXJ0aWNpcGFudElkcyI6WyJmYjA0NTc
+   ABORTED POST https://engage.wixapps.net/_api/chat-web/v1/chatrooms-for-list-view?chatToken=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOiJmYjA0NTc4NC1hZDM3LTRhZmQtOWZjYS0wNWI3N2ZkNjQwZTciLCJwYXJ0aWNpcGFudElkcyI6WyJm
+   ABORTED POST https://www.tpgarcdemo.com/_api/search-services-sitesearch/v1/trending post_data='{"includeSeoHidden":false,"language":"en","properties":[]}'
+   ABORTED POST https://www.tpgarcdemo.com/_api/search-services-sitesearch/v1/autocomplete/federated post_data='{"query":"shoe","includeSeoHidden":false,"limit":1,"language":"en"}'
+   ABORTED POST https://www.tpgarcdemo.com/_api/search-services-sitesearch/v1/suggest/federated post_data='{"query":"shoe","limit":4,"includeSeoHidden":false,"language":"en","properties":[]}'
+   ABORTED POST https://www.tpgarcdemo.com/_api/search-services-sitesearch/v1/suggest/federated post_data='{"query":"s","limit":4,"includeSeoHidden":false,"language":"en","properties":[]}'
+   ABORTED POST https://www.tpgarcdemo.com/_api/wix-ecommerce-graphql-web/api post_data='{"query":"query getStoreMetaData {\\n  storeInfo {\\n    isPremium\\n    canStoreShip\\n    hasCreatedPaymentMethods\\n  }\\n '
+audited_at 2026-12-13T16:43:16.448948Z

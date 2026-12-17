@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose your seats</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.seats td{width:3rem;height:2.4rem;text-align:center;border:1px solid #789;cursor:pointer}
+.seats td[aria-selected=true]{background:#036;color:#fff}.seats td:focus{outline:3px solid #f80}</style></head>
+<body><main id="main"><h1>Choose your seats</h1>
+<form id="f">
+ <table role="grid" aria-label="Seats" id="grid" class="seats">
+  <tr role="row"><td role="gridcell" tabindex="0" aria-selected="false" aria-label="Seat A1">A1</td><td role="gridcell" tabindex="-1" aria-selected="false" aria-label="Seat A2">A2</td><td role="gridcell" tabindex="-1" aria-selected="false" aria-label="Seat A3">A3</td></tr>
+  <tr role="row"><td role="gridcell" tabindex="-1" aria-selected="false" aria-label="Seat B1">B1</td><td role="gridcell" tabindex="-1" aria-selected="false" aria-label="Seat B2">B2</td><td role="gridcell" tabindex="-1" aria-selected="false" aria-label="Seat B3">B3</td></tr>
+ </table>
+ <button type="submit">Reserve seats</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const KEYS_SELECT = false;
+const rows = [...document.querySelectorAll('#grid tr')].map(r => [...r.querySelectorAll('[role=gridcell]')]);
+const cells = rows.flat();
+function toggle(c) { c.setAttribute('aria-selected', c.getAttribute('aria-selected') === 'true' ? 'false' : 'true'); }
+function focusCell(c) { cells.forEach(x => x.tabIndex = x === c ? 0 : -1); c.focus(); }
+cells.forEach(c => c.addEventListener('click', () => { toggle(c); focusCell(c); }));
+document.getElementById('grid').addEventListener('keydown', e => {
+  const c = document.activeElement; const r = rows.findIndex(row => row.includes(c)); if (r < 0) return;
+  const k = rows[r].indexOf(c);
+  const move = {ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0]}[e.key];
+  if (move) {
+    e.preventDefault();
+    const nr = Math.max(0, Math.min(rows.length - 1, r + move[0])), nk = Math.max(0, Math.min(rows[nr].length - 1, k + move[1]));
+    focusCell(rows[nr][nk]);
+  } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (KEYS_SELECT) toggle(c); }
+});
+Bench.wire(document.getElementById('f'), () => {
+  const s = cells.filter(c => c.getAttribute('aria-selected') === 'true').map(c => c.textContent);
+  return s.length ? {seats: s.join(', ')} : 'Choose at least one seat.';
+}, 'Your seats are reserved');
+</script></body></html>

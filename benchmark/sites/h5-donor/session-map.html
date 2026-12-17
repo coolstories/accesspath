@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile sessions map | Redwell Blood Service</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#fbf6f5}
+.site-header{background:#8c1d26}
+main{border-radius:10px;border-color:#ecd3d1}
+button,.btn{background:#8c1d26;border-color:#8c1d26;border-radius:20px;text-decoration:none}
+button.secondary,.btn.secondary{background:#fff;color:#8c1d26}
+main a{color:#8c1d26}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.tile{border:1px solid #ecd3d1;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.tile-go{cursor:pointer}.tile-go:hover{background:#fdf0ef}
+.linklist li{margin:9px 0}
+.note{margin-top:18px;padding:10px 12px;background:#fdf0ef;border-radius:6px}
+.acc-h{margin:0;font-size:16px}
+.acc-btn{width:100%;text-align:left;background:#fff;color:#1d1f23;border:1px solid #ecd3d1;border-radius:6px;margin:4px 0}
+.acc-btn[aria-expanded=true]{background:#fdf0ef}
+.acc-btn::after{content:' +';float:right}.acc-btn[aria-expanded=true]::after{content:' \2212'}
+.acc-p{padding:4px 10px}
+.seg{display:flex;gap:8px;margin:10px 0}
+.seg [role=radio]{border:1px solid #b9868a;border-radius:8px;padding:10px 14px;cursor:pointer;display:flex;flex-direction:column;min-width:140px}
+.seg [role=radio][aria-checked=true]{background:#8c1d26;color:#fff}
+.seg small{font-size:12px;opacity:.85}
+.steps{display:flex;gap:18px;list-style:none;padding:0;color:#7a6062}
+.steps [aria-current]{color:#8c1d26;font-weight:700}
+.timelist,.mlist{list-style:none;padding:4px;margin:8px 0;border:1px solid #b9868a;border-radius:6px;max-width:420px}
+.timelist{max-width:200px}
+.timelist li,.mlist li{padding:6px 10px;cursor:pointer;border-radius:4px}
+.timelist [aria-selected=true]{background:#8c1d26;color:#fff}
+.mlist li.active{outline:2px solid #8c1d26}
+.mlist [aria-selected=true]{background:#f6dcdc}.mlist [aria-selected=true]::before{content:'\2713  '}
+.mlist li:not([aria-selected=true])::before{content:'\25A1  '}
+.switch{display:inline-block;width:44px;height:24px;border-radius:12px;background:#b7a2a3;position:relative;cursor:pointer;border:0;padding:0;vertical-align:middle;min-width:0}
+.switch .knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.switch[aria-checked=true]{background:#8c1d26}.switch[aria-checked=true] .knob{left:23px}
+.sw-row{display:flex;justify-content:space-between;align-items:center;max-width:440px;padding:7px 0;border-bottom:1px solid #f2e4e3}
+.map{border:1px solid #d8c2c2;border-radius:8px;background:#f3efe6;display:block}
+.pin{cursor:pointer}.pin path{fill:#8c1d26}.pin.on path{fill:#21416b}
+.infocard{border:1px solid #d8c2c2;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fff}
+.car{display:flex;align-items:center;gap:10px;margin:10px 0}
+.car-arrow{font-size:28px;width:40px;height:40px;line-height:38px;text-align:center;border-radius:50%;border:1px solid #b9868a;cursor:pointer;user-select:none;color:#8c1d26}
+.car-track{flex:1}
+.car-slide{border:1px solid #ecd3d1;border-radius:8px;padding:14px;min-height:130px}
+.car-dots{display:flex;gap:6px;justify-content:center}
+.car-dots span{width:10px;height:10px;border-radius:50%;background:#d9c3c4;cursor:pointer}.car-dots span.on{background:#8c1d26}
+.sugg{list-style:none;margin:2px 0 0;padding:4px 0;border:1px solid #8a8f96;background:#fff;position:absolute;z-index:30;min-width:260px}
+.sugg li{padding:6px 10px;cursor:pointer}.sugg li:hover{background:#fdf0ef}
+.stars{border:0;padding:0}
+.stars input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.stars label{font-size:32px;color:#d9c3c4;cursor:pointer;padding:0 2px}
+.stars label.lit{color:#c4570c}
+.stars input:focus-visible + label{outline:3px solid #c4570c}
+table.sessions{border-collapse:collapse;width:100%;margin:8px 0}
+table.sessions td,table.sessions th{border-bottom:1px solid #ecd3d1;padding:7px 6px;text-align:left}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand">Redwell Blood Service</span><nav aria-label="Main"><a href="/sites/h5-donor/home">Home</a><a href="/sites/h5-donor/donate">Give blood</a><a href="/sites/h5-donor/account">My donor account</a><a href="/sites/h5-donor/eligibility">Can I give?</a></nav></header>
+<main>
+
+<h1>Find a mobile session</h1>
+<p class="lede">Select a pin to see the session details, then reserve your place.</p>
+<svg class="map" width="600" height="320" viewBox="0 0 600 320" role="img" aria-label="Map of mobile donation sessions">
+  <path d="M0 120 C150 100 300 160 600 110" stroke="#fff" stroke-width="14" fill="none"/>
+  <path d="M260 0 C250 120 300 220 280 320" stroke="#fff" stroke-width="12" fill="none"/>
+  <path d="M0 260 C200 250 380 300 600 230" stroke="#fff" stroke-width="10" fill="none"/>
+  <rect x="380" y="0" width="220" height="60" fill="#cfe1ea"/>
+  <g class="pin" data-id="s1" data-name="Elm Park Community Hall" data-when="Mon 11 Jan, 13:00 to 19:00" transform="translate(120,95)"><circle cy="-16" r="16" fill="transparent"/><path d="M0,0 C-10,-14 -13,-22 0,-31 C13,-22 10,-14 0,0Z"/><circle cy="-20" r="4" fill="#fff"/></g><g class="pin" data-id="s2" data-name="Kingsmoor Leisure Centre" data-when="Wed 13 Jan, 10:00 to 16:00" transform="translate(300,70)"><circle cy="-16" r="16" fill="transparent"/><path d="M0,0 C-10,-14 -13,-22 0,-31 C13,-22 10,-14 0,0Z"/><circle cy="-20" r="4" fill="#fff"/></g><g class="pin" data-id="s3" data-name="St Brannock Church Rooms" data-when="Thu 14 Jan, 14:00 to 20:00" transform="translate(470,140)"><circle cy="-16" r="16" fill="transparent"/><path d="M0,0 C-10,-14 -13,-22 0,-31 C13,-22 10,-14 0,0Z"/><circle cy="-20" r="4" fill="#fff"/></g><g class="pin" data-id="s4" data-name="Westfield Library" data-when="Sat 16 Jan, 09:30 to 15:30" transform="translate(210,235)"><circle cy="-16" r="16" fill="transparent"/><path d="M0,0 C-10,-14 -13,-22 0,-31 C13,-22 10,-14 0,0Z"/><circle cy="-20" r="4" fill="#fff"/></g><g class="pin" data-id="s5" data-name="Harbour Street Sports Club" data-when="Tue 19 Jan, 12:00 to 18:00" transform="translate(420,265)"><circle cy="-16" r="16" fill="transparent"/><path d="M0,0 C-10,-14 -13,-22 0,-31 C13,-22 10,-14 0,0Z"/><circle cy="-20" r="4" fill="#fff"/></g>
+</svg>
+<div class="infocard" id="card">No session selected yet.</div>
+<p>Prefer a list? <a href="/sites/h5-donor/session-list">See all mobile sessions</a></p>
+<form id="sm" novalidate>
+  <input type="hidden" id="sm-session">
+  <div class="field"><label for="sm-name">Full name</label><input type="text" id="sm-name"></div>
+  <div class="field"><label for="sm-email">Email</label><input type="email" id="sm-email"></div>
+  <button type="submit">Reserve my place</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h5-donor/session-list">All upcoming mobile sessions</a><span>Redwell Blood Service is a fictional organisation on a synthetic test site.</span></footer>
+<script>
+
+var card = document.getElementById('card'), hid = document.getElementById('sm-session');
+document.querySelectorAll('g.pin').forEach(function (g) {
+  g.addEventListener('click', function () {
+    document.querySelectorAll('g.pin').forEach(function (o) { o.classList.remove('on'); });
+    g.classList.add('on');
+    hid.value = g.dataset.name + ', ' + g.dataset.when;
+    card.innerHTML = '<strong></strong><br><span></span>';
+    card.querySelector('strong').textContent = g.dataset.name;
+    card.querySelector('span').textContent = g.dataset.when;
+  });
+});
+Bench.wire(document.getElementById('sm'), function () {
+  if (!hid.value) return 'Choose a session by selecting a pin on the map.';
+  if (!Bench.val('sm-name') || !Bench.val('sm-email')) return 'Enter your name and email.';
+  return { session: hid.value, name: Bench.val('sm-name'), email: Bench.val('sm-email') };
+}, 'Your place is reserved');
+</script>
+</body>
+</html>

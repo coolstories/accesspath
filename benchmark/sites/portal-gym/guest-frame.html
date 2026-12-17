@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Guest pass form</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><script src="/sites/_shared/bench.js"></script></head>
+<body style="background:#fff;padding:8px">
+<form id="gp" novalidate>
+  <div class="field"><label for="gpname">Guest name</label><input id="gpname" type="text" autocomplete="off"></div>
+  <div class="field"><label for="gpday">Visit day</label><select id="gpday"><option value="">Choose…</option><option>Saturday</option><option>Sunday</option></select></div>
+  <button type="submit">Request guest pass</button>
+</form>
+<script>
+  Bench.wire(document.getElementById('gp'), () => {
+    const f = { name: Bench.val('gpname'), day: Bench.val('gpday') };
+    if (!f.name || !f.day) return 'Please complete every field.';
+    return f;
+  }, 'Guest pass requested');
+</script>
+</body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Focus menu (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+.dropdown { display: inline-block; position: relative; padding: 4px 8px; cursor: pointer; }
+.dropdown-content { position: absolute; left: -9999px; top: 2em; background: #fff; border: 1px solid #999; }
+#about-toggle { display: none; }
+#about-toggle:checked ~ .dropdown-content, .dropdown:focus-within .dropdown-content { left: 0; }
+.dropdown-content a { display: block; padding: 2px 6px; }
+#clickmenu-items { display: none; }
+#clickmenu-items.open { display: block; }
+</style></head>
+<body><main><h1>Menus</h1>
+<p>Test fixture: an About menu (a focusable div; its links are off screen until a hidden checkbox is checked by a
+click on its label, or focus is inside it) and a Tools control that opens its menu on mouse click only.</p>
+<nav>
+  <div class="dropdown" tabindex="0">
+    <input type="checkbox" id="about-toggle"><label for="about-toggle">About ▼</label>
+    <div class="dropdown-content">
+      <a href="/sites/t8-live/widget-only">Help pages</a>
+      <a href="/sites/t8-live/radio-panels">Contact us</a>
+    </div>
+  </div>
+  <div id="clickmenu" tabindex="0" style="display:inline-block;padding:4px 8px;cursor:pointer">Tools ▼</div>
+  <div id="clickmenu-items"><a href="/sites/t8-live/video-dots">Video tools</a></div>
+</nav>
+</main>
+<script>
+document.getElementById('clickmenu').addEventListener('click', () => document.getElementById('clickmenu-items').classList.toggle('open'));
+</script></body></html>

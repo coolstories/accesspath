@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pick a collection date</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+td{border:1px solid #789;padding:6px;cursor:pointer}</style></head>
+<body><main id="main"><h1>Pick a collection date</h1>
+
+<form id="f">
+ <p id="ml">March</p>
+ <table role="grid" aria-labelledby="ml"><tr><td id="c1" tabindex="0" data-d="1 March">1</td><td id="c2" tabindex="-1" data-d="2 March">2</td><td id="c3" tabindex="-1" data-d="3 March">3</td><td id="c4" tabindex="-1" data-d="4 March">4</td><td id="c5" tabindex="-1" data-d="5 March">5</td><td id="c6" tabindex="-1" data-d="6 March">6</td><td id="c7" tabindex="-1" data-d="7 March">7</td></tr><tr><td id="c8" tabindex="-1" data-d="8 March">8</td><td id="c9" tabindex="-1" data-d="9 March">9</td><td id="c10" tabindex="-1" data-d="10 March">10</td><td id="c11" tabindex="-1" data-d="11 March">11</td><td id="c12" tabindex="-1" data-d="12 March">12</td><td id="c13" tabindex="-1" data-d="13 March">13</td><td id="c14" tabindex="-1" data-d="14 March">14</td></tr><tr></tr></table>
+ <p id="chosen">No date chosen</p>
+ <button type="submit">Book collection</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+let date='';
+document.querySelectorAll('td[data-d]').forEach(td=>{ td.setAttribute('aria-label', td.dataset.d);
+  td.addEventListener('click',()=>{date=td.dataset.d; document.getElementById('chosen').textContent='Chosen: '+date;}); });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!date) return; apSubmit('dead-grid',{date});});
+</script></body></html>

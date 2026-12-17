@@ -1,0 +1,163 @@
+browser 145.0.7632.6 viewport 1280x860 headless chromium; started 2026-12-12T10:25:28.477527Z
+
+======================================================================
+TASK skip-to-main-content
+  [mouse] skip link box {'x': 0, 'y': 1, 'width': 143.1875, 'height': 24}
+  [mouse] focus after click SECTION#ttu_main_content.l-main-pagecontent "Keyboard Navigation Quick Start: What Yo" href=null rect=0,189,1280x9342
+  [mouse] url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php scrollY 0 main top 189
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x1 -> A.skip-btn "Skip to main content" href=#ttu_main_content rect=0,1,143x24
+  [kbd] focus after Enter SECTION#ttu_main_content.l-main-pagecontent "Keyboard Navigation Quick Start: What Yo" href=null rect=0,189,1280x9342
+  [kbd] Enter -> url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php scrollY 0 main top 189
+  [kbd] next Tab -> DIV.accordion-header "Visual Focus Indicators" href=null rect=150,388,609x84
+
+======================================================================
+TASK open-search
+  [mouse] before {'open': False, 'searchVisibility': 'hidden', 'inputBox': [0, 39, 604, 80], 'inputValue': '', 'inputFocused': False}
+  [mouse] after click search icon {'open': True, 'searchVisibility': 'visible', 'inputBox': [0, 39, 604, 80], 'inputValue': '', 'inputFocused': True}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x7 -> A.ttu-search-trigger "Open Search" href=#ttu-search rect=1210,25,44x44
+  [kbd] Enter -> {'open': True, 'searchVisibility': 'visible', 'inputBox': [0, 39, 604, 80], 'inputValue': '', 'inputFocused': True} focus INPUT#gsc-i-id1.gsc-input "Search Texas Tech" href=null rect=0,39,604x80
+
+======================================================================
+TASK close-search
+  [mouse] opened {'open': True, 'searchVisibility': 'visible', 'inputBox': [0, 39, 604, 80], 'inputValue': '', 'inputFocused': True}
+  [mouse] click search icon again -> {'open': False, 'searchVisibility': 'hidden', 'inputBox': [0, 39, 604, 80], 'inputValue': '', 'inputFocused': False}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x7, Enter -> opened {'open': True, 'searchVisibility': 'visible', 'inputBox': [0, 39, 604, 80], 'inputValue': '', 'inputFocused': True}
+  [kbd] Escape -> {'open': False, 'searchVisibility': 'hidden', 'inputBox': [0, 39, 604, 80], 'inputValue': '', 'inputFocused': False} focus BODY
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd alt] open then Tab from input -> {'open': False, 'searchVisibility': 'hidden', 'inputBox': [0, 39, 604, 80], 'inputValue': '', 'inputFocused': False} focus BODY
+
+======================================================================
+TASK submit-search
+  [mouse] search button visible: False state {'open': True, 'searchVisibility': 'visible', 'inputBox': [0, 39, 604, 80], 'inputValue': 'library', 'inputFocused': True}
+  [mouse] no visible submit button (Google CSE button.gsc-search-button has display:none); submitting with Enter in the field, the only submit route
+  [mouse] after Enter: url chrome-error://chromewebdata/
+  [mouse] safety log entries: ['ABORTED out-of-scope navigation https://www.ttu.edu/search/?q=library']
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x7, Enter, type 'library' -> {'open': True, 'searchVisibility': 'visible', 'inputBox': [0, 39, 604, 80], 'inputValue': 'library', 'inputFocused': True}
+  [kbd] Enter: url chrome-error://chromewebdata/
+  [kbd] safety log entries: ['ABORTED out-of-scope navigation https://www.ttu.edu/search/?q=library']
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd obs] typed, Tab -> A.gsst_a "×" href=javascript:void(0) rect=612,66,32x27 {'open': True, 'searchVisibility': 'visible', 'inputBox': [0, 39, 604, 80], 'inputValue': 'library', 'inputFocused': False}
+  [kbd obs] Enter on it -> INPUT#gsc-i-id1.gsc-input "Search Texas Tech" href=null rect=0,39,604x80 {'open': True, 'searchVisibility': 'visible', 'inputBox': [0, 39, 604, 80], 'inputValue': '', 'inputFocused': True}
+  [mouse obs] click clear x -> {'open': True, 'searchVisibility': 'visible', 'inputBox': [0, 39, 604, 80], 'inputValue': '', 'inputFocused': True}
+
+======================================================================
+TASK open-about-menu
+  [mouse] before {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [mouse] hover only -> {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [mouse] click -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Overview', 'Meet Our Team', 'Message from the Provost']} url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x9 -> A. "About" href=# rect=419,70,82x80; state {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [kbd] Enter -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Overview', 'Meet Our Team', 'Message from the Provost']} url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+  [kbd] next 4 Tabs -> ['A. "Overview" href=/accessibility/digital-accessibility/about/index.php rect=216,198,252x24', 'A. "Meet Our Team" href=/accessibility/digital-accessibility/about/staff.php rect=499,198,252x24', 'A. "Message from the Provost" href=/accessibility/digital-accessibility/about/message.php rect=781,198,252x24', 'A. "Training & Events" href=# rect=518,70,93x80']
+
+======================================================================
+TASK open-training-events-menu
+  [mouse] before {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [mouse] hover only -> {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [mouse] click -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Training Schedule and Registration', 'Recorded Trainings & Events']} url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x10 -> A. "Training & Events" href=# rect=518,70,93x80; state {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [kbd] Enter -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Training Schedule and Registration', 'Recorded Trainings & Events']} url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+  [kbd] next 4 Tabs -> ['A. "Training Schedule and Registration" href=/accessibility/digital-accessibility/events/ rect=358,198,252x36', 'A. "Recorded Trainings & Events" href=/accessibility/protected/recorded-training.php rect=640,198,252x36', 'A. "Guides & Tools" href=# rect=626,70,89x80', 'A. "Vendors/VPAT" href=# rect=731,70,139x80']
+
+======================================================================
+TASK open-guides-tools-menu
+  [mouse] before {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [mouse] hover only -> {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [mouse] click -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Accessible Web Pages', 'Accessible Social Media', 'Accessible Documents', 'Accessible Audio & Video', 'Accessible Forms']} url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x11 -> A. "Guides & Tools" href=# rect=626,70,89x80; state {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [kbd] Enter -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Accessible Web Pages', 'Accessible Social Media', 'Accessible Documents', 'Accessible Audio & Video', 'Accessible Forms']} url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+  [kbd] next 4 Tabs -> ['A. "Accessible Web Pages" href=/accessibility/digital-accessibility/accessibility-topics/ rect=90,198,190x36', 'A. "Silktide Web Testing Tool" href=/accessibility/digital-accessibility/automated-testing.php rect=90,258,164x48', 'A. "Accessible Social Media" href=/accessibility/digital-accessibility/accessibility-topics/social.php rect=310,198,190x36', 'A. "Accessible Documents" href=/accessibility/digital-accessibility/accessible-documents.php rect=530,198,190x36']
+
+======================================================================
+TASK open-vendors-vpat-menu
+  [mouse] before {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [mouse] hover only -> {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [mouse] click -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Procuring Accessible Software', 'Guide for Vendors', 'Vendors/VPAT FAQ']} url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x12 -> A. "Vendors/VPAT" href=# rect=731,70,139x80; state {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [kbd] Enter -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Procuring Accessible Software', 'Guide for Vendors', 'Vendors/VPAT FAQ']} url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+  [kbd] next 4 Tabs -> ['A. "Procuring Accessible Software" href=/accessibility/digital-accessibility/vendors/index.php rect=216,198,252x36', 'A. "Guide for Vendors" href=/accessibility/digital-accessibility/vendors/guide-for-vendors.php rect=499,198,252x24', 'A. "Vendors/VPAT FAQ" href=/accessibility/digital-accessibility/vendors/vendor-faq.php rect=781,198,252x24', 'A. "Contact Us" href=/accessibility/digital-accessibility/about/contact.php rect=886,70,76x80']
+
+======================================================================
+TASK open-additional-resources-menu
+  [mouse] before {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [mouse] hover only -> {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [mouse] click -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Accessibility at Texas Tech', 'Student Support', 'Creating Accessible Courses', 'Faculty and Staff Support']} url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x16 -> A. "Additional Resources" href=# rect=1126,70,113x80; state {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [kbd] Enter -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Accessibility at Texas Tech', 'Student Support', 'Creating Accessible Courses', 'Faculty and Staff Support']} url https://www.ttu.edu/accessibility/digital-accessibility/accessibility-topics/keyboard-accessibility.php
+  [kbd] next 4 Tabs -> ['A. "Accessibility at Texas Tech" href=/accessibility/ rect=90,198,245x24', 'A. "Student Support" href=https://www.depts.ttu.edu/sds/ rect=365,198,245x24', 'A. "Creating Accessible Courses" href=https://www.depts.ttu.edu/online/accessibility/index.php rect=640,198,245x36', 'A. "Faculty and Staff Support" href=https://www.depts.ttu.edu/hr/ADA/ rect=915,198,245x24']
+
+======================================================================
+TASK close-nav-menu
+  [mouse] opened About -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Overview', 'Meet Our Team', 'Message from the Provost']}
+  [mouse] click About again -> {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x9, Enter -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Overview', 'Meet Our Team', 'Message from the Provost']}
+  [kbd] Escape -> {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Overview', 'Meet Our Team', 'Message from the Provost']} focus A.selected "About" href=# rect=419,70,82x80
+  [kbd] Enter again on About -> {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []} focus A. "About" href=# rect=419,70,82x80
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd alt] open; Tab -> A. "Overview" href=/accessibility/digital-accessibility/about/index.php rect=216,198,252x24; Shift+Tab -> A.selected "About" href=# rect=419,70,82x80; Enter -> {'cls': 'ttu-secondary-nav is-hidden', 'visibility': 'hidden', 'opacity': '0', 'aSelected': False, 'visibleLinks': []}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd alt2] open About, Tab x5 -> A. "Guides & Tools" href=# rect=626,70,89x80 {'cls': 'ttu-secondary-nav', 'visibility': 'visible', 'opacity': '1', 'aSelected': True, 'visibleLinks': ['Overview', 'Meet Our Team', 'Message from the Provost']}
+
+======================================================================
+TASK expand-visual-focus-indicators
+  [mouse] before {'header': 'Visual Focus Indicators', 'headerActive': False, 'contentActive': False, 'contentHeight': 0, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 0}
+  [mouse] click -> {'header': 'Visual Focus Indicators', 'headerActive': True, 'contentActive': True, 'contentHeight': 215, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x21 -> DIV.accordion-header "Visual Focus Indicators" href=null rect=150,388,609x84
+  [kbd] Enter -> {'header': 'Visual Focus Indicators', 'headerActive': True, 'contentActive': True, 'contentHeight': 215, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd alt] Tab x21, Space -> {'header': 'Visual Focus Indicators', 'headerActive': True, 'contentActive': True, 'contentHeight': 215, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1} scrollY 2197
+
+======================================================================
+TASK expand-logical-tab-order
+  [mouse] before {'header': 'Logical Tab Order', 'headerActive': False, 'contentActive': False, 'contentHeight': 0, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 0}
+  [mouse] click -> {'header': 'Logical Tab Order', 'headerActive': True, 'contentActive': True, 'contentHeight': 246, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x22 -> DIV.accordion-header "Logical Tab Order" href=null rect=150,492,609x84
+  [kbd] Enter -> {'header': 'Logical Tab Order', 'headerActive': True, 'contentActive': True, 'contentHeight': 246, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd alt] Tab x22, Space -> {'header': 'Logical Tab Order', 'headerActive': True, 'contentActive': True, 'contentHeight': 246, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1} scrollY 2197
+
+======================================================================
+TASK expand-interactive-elements
+  [mouse] before {'header': 'Interactive Elements', 'headerActive': False, 'contentActive': False, 'contentHeight': 0, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 0}
+  [mouse] click -> {'header': 'Interactive Elements', 'headerActive': True, 'contentActive': True, 'contentHeight': 308, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x23 -> DIV.accordion-header "Interactive Elements" href=null rect=150,597,609x84
+  [kbd] Enter -> {'header': 'Interactive Elements', 'headerActive': True, 'contentActive': True, 'contentHeight': 308, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd alt] Tab x23, Space -> {'header': 'Interactive Elements', 'headerActive': True, 'contentActive': True, 'contentHeight': 308, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1} scrollY 2197
+
+======================================================================
+TASK expand-keyboard-traps
+  [mouse] before {'header': 'Keyboard Traps', 'headerActive': False, 'contentActive': False, 'contentHeight': 0, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 0}
+  [mouse] click -> {'header': 'Keyboard Traps', 'headerActive': True, 'contentActive': True, 'contentHeight': 215, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x24 -> DIV.accordion-header "Keyboard Traps" href=null rect=150,701,609x84
+  [kbd] Enter -> {'header': 'Keyboard Traps', 'headerActive': True, 'contentActive': True, 'contentHeight': 215, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd alt] Tab x24, Space -> {'header': 'Keyboard Traps', 'headerActive': True, 'contentActive': True, 'contentHeight': 215, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1} scrollY 2197
+
+======================================================================
+TASK collapse-accordion
+  [mouse] click 'Logical Tab Order' -> {'header': 'Logical Tab Order', 'headerActive': True, 'contentActive': True, 'contentHeight': 246, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1}
+  [mouse] click again -> {'header': 'Logical Tab Order', 'headerActive': False, 'contentActive': False, 'contentHeight': 0, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 0}
+  [cookie] initial focus BUTTON.stcm-accept-all stcm-button-ol "Accept all" href=null rect=596,748,118x48; Tab -> BUTTON.stcm-reject-all stcm-button-ol "Reject non-essential" href=null rect=730,748,205x48; Enter (Reject non-essential)
+  [kbd] Tab x22, Enter -> {'header': 'Logical Tab Order', 'headerActive': True, 'contentActive': True, 'contentHeight': 246, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1}
+  [kbd] Enter again -> {'header': 'Logical Tab Order', 'headerActive': False, 'contentActive': False, 'contentHeight': 0, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 0} focus DIV.accordion-header "Logical Tab Order" href=null rect=150,493,609x84
+  [kbd] Space -> {'header': 'Logical Tab Order', 'headerActive': True, 'contentActive': True, 'contentHeight': 246, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 1}
+  [kbd] Space again -> {'header': 'Logical Tab Order', 'headerActive': False, 'contentActive': False, 'contentHeight': 0, 'contentDisplay': 'block', 'ariaExpanded': 'false', 'anyOtherOpen': 0}
+
+SAFETY LOG (non-analytics entries):
+   ABORTED out-of-scope navigation https://www.ttu.edu/search/?q=library
+   ABORTED out-of-scope navigation https://www.ttu.edu/search/?q=library
+  aborted POST requests (analytics beacons) total: 624; hosts: ['pagead2.googlesyndication.com', 'www.google-analytics.com', 'www.google.com']

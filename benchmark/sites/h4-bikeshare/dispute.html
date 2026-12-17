@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ride history | Riverline Bikes</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef4f1}
+.rl-top{background:#0f5a4a;color:#fff;display:flex;align-items:center;gap:28px;padding:12px 28px}
+.rl-brand{color:#fff;font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.rl-top nav a{color:#d9f2ea;text-decoration:none;margin-right:18px;font-weight:600}
+.rl-top nav a:hover{color:#fff;text-decoration:underline}
+main{border-radius:12px;border-color:#cfe1da}
+.rl-foot{max-width:760px;margin:0 auto 30px;font-size:13px;color:#4b5d57;display:flex;gap:16px;flex-wrap:wrap}
+.rl-foot a{color:#0f5a4a}
+button,.btn{background:#0f5a4a;border-color:#0f5a4a;border-radius:20px;text-decoration:none}
+button.secondary{background:#fff;color:#0f5a4a}
+.hero{background:linear-gradient(120deg,#d7efe6,#f4faf7);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{display:block;border:1px solid #cfe1da;border-radius:8px;padding:14px;text-decoration:none;color:inherit;background:#f8fbfa;cursor:pointer}
+.tile:hover{border-color:#0f5a4a}
+.tile strong{display:block;color:#0f5a4a;font-size:16px;margin-bottom:4px}
+.section-links{padding-left:18px}.section-links li{margin:8px 0}.section-links a{color:#0f5a4a;font-weight:600}
+
+.viewport{position:relative;height:264px;overflow-y:auto;border:1px solid #cfe1da;border-radius:6px}
+.trips-head,.trip{display:grid;grid-template-columns:90px 110px 1fr 60px;gap:8px;padding:0 10px;align-items:center}
+.trips-head{font-weight:700;font-size:13px;color:#4b5d57;padding-bottom:4px}
+.trip{position:absolute;left:0;right:0;height:44px;border-bottom:1px solid #edf3f0;cursor:pointer}
+.trip:hover{background:#f0f7f4}.trip.sel{background:#d7efe6;font-weight:600}
+</style>
+</head>
+<body>
+<header class="rl-top"><a class="rl-brand" href="/sites/h4-bikeshare/home"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><circle cx="5" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><circle cx="21" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><path d="M5 12 10 4h7l4 8M10 4l3 8" fill="none" stroke="#fff" stroke-width="2"/></svg>Riverline Bikes</a>
+<nav aria-label="Main"><a href="/sites/h4-bikeshare/ride">Ride</a><a href="/sites/h4-bikeshare/plans">Plans &amp; pricing</a><a href="/sites/h4-bikeshare/account">My account</a><a href="/sites/h4-bikeshare/help">Help</a></nav></header>
+<main id="main">
+
+<h1>Ride history and disputes</h1>
+<p class="lede">Select the ride you want to query, then tell us what went wrong.</p>
+<form id="f" novalidate>
+  <div class="trips-head"><span>Ride</span><span>Date</span><span>Route</span><span>Cost</span></div>
+  <div id="vp" class="viewport"><div id="spacer"></div></div>
+  <p id="trip-out" aria-live="polite" class="hint">No ride selected.</p>
+  <div class="field"><label for="ds-reason">What went wrong?</label><select id="ds-reason"><option value="">Select</option><option>I was charged for a ride I did not take</option><option>The bike would not dock</option><option>I was overcharged for time</option><option>Something else</option></select></div>
+  <div class="field"><label for="ds-details">Details</label><textarea id="ds-details"></textarea></div>
+  <button type="submit">Submit dispute</button>
+</form>
+</main>
+<footer class="rl-foot"><a href="/sites/h4-bikeshare/contact">Contact us</a><a href="/sites/h4-bikeshare/help">Help centre</a><span>Riverline Bikes is a fictional service on a synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const ROW = 44, N = 400;
+const ST = ['Mill Quay', 'Granary Square', 'Old Ferry Steps', 'Tannery Lane', 'Weir Gardens', 'Signal Box Yard', 'Northbank Library', 'Chandlers Row'];
+const vp = document.getElementById('vp'), spacer = document.getElementById('spacer');
+spacer.style.height = (N * ROW) + 'px';
+let trip = null;
+function info(i) {
+  const d = new Date(2026, 11, 5); d.setDate(d.getDate() - Math.floor(i / 3));
+  return { id: 'T-' + (10400 - i), date: d.toISOString().slice(0, 10), from: ST[i % 8], to: ST[(i * 3 + 1) % 8], cost: '$' + (1 + (i * 7) % 5) + '.' + String((i * 13) % 100).padStart(2, '0') };
+}
+function draw() {
+  vp.querySelectorAll('.trip').forEach((r) => r.remove());
+  const first = Math.floor(vp.scrollTop / ROW), last = Math.min(N - 1, first + Math.ceil(264 / ROW) + 1);
+  for (let i = first; i <= last; i++) {
+    const t = info(i), r = document.createElement('div');
+    r.className = 'trip' + (trip === t.id ? ' sel' : '');
+    r.dataset.id = t.id; r.style.top = (i * ROW) + 'px';
+    r.innerHTML = '<span>' + t.id + '</span><span>' + t.date + '</span><span>' + t.from + ' &rarr; ' + t.to + '</span><span>' + t.cost + '</span>';
+    vp.appendChild(r);
+  }
+}
+vp.addEventListener('scroll', draw);
+vp.addEventListener('click', (e) => {
+  const r = e.target.closest('.trip'); if (!r) return;
+  trip = r.dataset.id; draw();
+  document.getElementById('trip-out').textContent = 'Selected ride ' + trip + '.';
+});
+draw();
+Bench.wire(document.getElementById('f'), () => {
+  if (!trip) return 'Select the ride you want to query.';
+  if (!Bench.val('ds-reason')) return 'Tell us what went wrong.';
+  return { trip, reason: Bench.val('ds-reason'), details: Bench.val('ds-details') };
+}, 'Your dispute has been logged. We reply within 5 working days.');
+
+</script>
+</body>
+</html>

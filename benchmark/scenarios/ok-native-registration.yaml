@@ -1,0 +1,15 @@
+id: ok-native-registration
+title: Patient portal registration (native controls)
+workflow: Account registration
+objective: Create a patient portal account for synthetic user Jordan Lee at Maple Avenue Clinic and accept the terms.
+variants: [accessible]
+steps:
+  - {action: fill, target: Full name, value: Jordan Lee}
+  - {action: fill, target: Email address, value: jordan.lee@example.test}
+  - {action: fill, target: Password, value: correct-horse-42}
+  - {action: select, target: Preferred clinic, value: Maple Avenue Clinic}
+  - {action: check, target: I accept the terms of use}
+  - {action: activate, target: Create account}
+completion:
+  server_state: {full_name: Jordan Lee, email: jordan.lee@example.test, clinic: Maple Avenue Clinic, terms: "true"}
+  text_present: Account created

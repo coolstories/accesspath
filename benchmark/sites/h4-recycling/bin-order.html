@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a bin | Fernbrook Valley Waste &amp; Recycling</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eef3ee; }
+.site-header { background: #1e4a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
+.site-header nav a { color: #e3f1e6; }
+main { border-top: 4px solid #4f9a3a; }
+button, .btn { background: #1e4a2c; border-color: #1e4a2c; }
+button.secondary { background: #fff; color: #1e4a2c; }
+.linklist { list-style: none; padding: 0; }
+.linklist li { padding: 8px 0; border-bottom: 1px solid #dfe6df; }
+.linklist a { font-weight: 600; color: #1e4a2c; }
+
+.size-row { display: flex; gap: 12px; align-items: flex-end; }
+.size-tile { border: 1px solid #9aa79a; padding: 10px; width: 150px; cursor: pointer; text-align: center; background: #fff; position: relative; }
+.size-tile strong, .size-tile span { display: block; }
+.size-tile span { font-size: 12px; color: #555; }
+.size-tile.popular { border-color: #4f9a3a; }
+.size-tile em { position: absolute; top: -10px; right: 6px; background: #4f9a3a; color: #fff; font-size: 11px; font-style: normal; padding: 1px 6px; }
+.size-tile.chosen { outline: 3px solid #1e4a2c; background: #e5f1e1; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-recycling/home">Fernbrook Valley Waste &amp; Recycling</a><nav aria-label="Main"><a href="/sites/h4-recycling/bins">Bins &amp; collections</a><a href="/sites/h4-recycling/bulky">Bulky waste</a><a href="/sites/h4-recycling/centres">Recycling centres</a><a href="/sites/h4-recycling/report">Report a problem</a></nav></header>
+<main id="main">
+
+<h1>Order a new or replacement bin</h1>
+<p class="lede">Delivered within 10 working days.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="bo-addr">Delivery address</label><input type="text" id="bo-addr"></div>
+  <div class="field"><label for="bo-reason">Why do you need a bin?</label>
+    <select id="bo-reason"><option value="">Select a reason</option><option>New property</option><option>Damaged bin</option><option>Stolen bin</option><option>Larger household</option></select></div>
+  <div class="field"><span class="label">Bin size</span>
+    <div class="size-row" id="bo-sizes"><div class="size-tile" data-size="140 litre"><svg width="30" height="40" viewBox="0 0 30 40" aria-hidden="true"><rect x="2" y="6" width="26" height="34" rx="2" fill="#3b3b3b"/><rect x="0" y="2" width="30" height="5" fill="#3b3b3b"/></svg><strong>140 litre</strong><span>1 to 2 people</span></div><div class="size-tile popular" data-size="240 litre"><svg width="36" height="52" viewBox="0 0 36 52" aria-hidden="true"><rect x="2" y="6" width="32" height="46" rx="2" fill="#3b3b3b"/><rect x="0" y="2" width="36" height="5" fill="#3b3b3b"/></svg><strong>240 litre</strong><span>3 to 4 people</span><em>Most popular</em></div><div class="size-tile" data-size="360 litre"><svg width="44" height="62" viewBox="0 0 44 62" aria-hidden="true"><rect x="2" y="6" width="40" height="56" rx="2" fill="#3b3b3b"/><rect x="0" y="2" width="44" height="5" fill="#3b3b3b"/></svg><strong>360 litre</strong><span>5 or more people, by approval</span></div></div>
+    <input type="hidden" id="bo-size"></div>
+  <button type="submit">Place bin order</button>
+</form>
+<p class="hint">Having trouble with this page? <a href="/sites/h4-recycling/bin-order-basic">Use the basic order form</a>.</p>
+
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-recycling/a-z">A to Z of services</a> Fernbrook Valley Waste Partnership. Collections Monday to Friday, 6:30 to 16:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+document.getElementById('bo-sizes').addEventListener('click', function (e) {
+  var t = e.target.closest('.size-tile');
+  if (!t) return;
+  document.querySelectorAll('.size-tile').forEach(function (x) { x.classList.toggle('chosen', x === t); });
+  document.getElementById('bo-size').value = t.getAttribute('data-size');
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('bo-addr')) return 'Enter the delivery address.';
+  if (!Bench.val('bo-reason')) return 'Tell us why you need a bin.';
+  if (!Bench.val('bo-size')) return 'Choose a bin size.';
+  return { address: Bench.val('bo-addr'), reason: Bench.val('bo-reason'), size: Bench.val('bo-size') };
+}, 'Bin order placed');
+
+</script>
+</body>
+</html>

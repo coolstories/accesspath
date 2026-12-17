@@ -1,0 +1,160 @@
+site: overlaysdontwork
+audited_at: "2026-12-13T16:11:34Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright 1.58.0 (Python) driving headless Chromium 145.0.7632.6, viewport 1280x900, one browser context per
+  run with a site-local safety helper (scripts/overlaysdontwork/safety.py) routing every request: POST/PUT/PATCH/DELETE
+  aborted and logged (12 aborted, all Google Analytics g/collect beacons), WebSockets closed (none seen), top-level
+  navigations leaving overlaysdontwork.com aborted (none attempted), and in-scope GET navigations carrying a query
+  string (form submissions) aborted and logged (2: /?formInput= from a labelled diagnostic, /?formInput=cats from the
+  keyboard Enter test). Page loads paced at least 2.2 s apart; no HTTP 429 seen. robots.txt answers 404 (no rules),
+  so the whole host is allowed. Files read and saved under scripts/overlaysdontwork/source/: index.html,
+  js/overlaysDontWork.min.js, jquery.min.js (library, not studied), style.min.css, problems.json and the 12
+  problems/*.html fragments that the page script fetches and appends into <main>. Scripts: fetch_sources.py,
+  fetch_problems.py (source capture), audit.py (the audit; raw output in audit_output.txt). Analytics identifiers in
+  saved files and logs are redacted.
+  Two page-wide facts shape every task. (1) style.min.css contains ":focus,:hover{outline:0;cursor:none;
+  pointer-events:none}". As soon as the pointer is inside the viewport the html element matches :hover, gets
+  pointer-events:none, and every descendant inherits it, so hit-testing returns HTML everywhere: every real mouse
+  click on the page (headings, links, inputs, select, buttons) was delivered to HTML and did nothing, and Playwright's
+  own actionability check reports "<html> intercepts pointer events". (2) The page script appends the 12 problem
+  fragments in network-completion order, so the section order (and therefore the Tab order) changes from load to load;
+  the tasks below find their targets by Tab-until-reached rather than fixed counts.
+  Task selection judgement: because a real mouse can operate nothing on this page, a literal reading of "functions a
+  mouse user can operate" would give zero tasks. The tasks below are the page's intended interactive functions, taken
+  from its HTML and script before any keyboard test, each recorded with mouse: failed. Not made into tasks: the
+  "Register" button and the layout-table "submit" input (neither has a form owner, document.forms holds only theForm, and
+  pressing them does nothing by any input method); the visually-hidden "some work-arounds for this mess" and
+  "explanation" in-page links (inside .sr-only, clip rect(1px,1px,1px,1px), no visible area for a mouse user; both are
+  keyboard-focusable); all off-site links (out of scope; the script opens them with window.open).
+tasks:
+  - id: disclosure-expand
+    task: Expand the "More reasons why overlays don't work" disclosure to show its hidden paragraph.
+    page: /
+    controls: >
+      <div class="disc"><h2>More reasons why overlays don't work</h2><p>...</p></div> inside the "Disclosure
+      Controls" example. overlaysDontWork.min.js hides the p on load and binds
+      t.find("h2").on("click", function(){ o.toggle() }). The h2 has no tabindex (tabIndex -1), no role, no
+      aria-expanded and no key handler.
+    mouse: failed
+    keyboard: blocked
+    blocked_at: "The h2 heading is never focusable (no tabindex, no role) and has only a click handler; nothing in the Tab order operates it."
+    keyboard_route: "same control: not reachable; no other route exists"
+    evidence: >
+      MOUSE: moved to the h2 (x213,y450) and pressed/released twice; elementFromPoint and the click target were HTML
+      (html pointer-events computed "none" while hovered); paragraph stayed hidden. page.click timed out with "<html>
+      intercepts pointer events". DIAGNOSTIC (synthetic element.click(), not a user route): the paragraph becomes
+      visible, a second call hides it, confirming the function. KEYBOARD: 70 forward Tab presses (two full cycles: 34
+      focusable stops then BODY) and 70 Shift+Tab presses never focused the h2 or anything in .disc; Enter, Space,
+      ArrowDown, ArrowRight, Home and End afterwards left the paragraph hidden and the URL unchanged.
+    judgement: "Mouse failure is caused by the page-wide :hover pointer-events:none rule, not by this widget; the keyboard verdict is judged on its own."
+    notes: >
+      No visible focus indicator anywhere (outline:0 on :focus) and cursor:none on all elements; visual only.
+  - id: disclosure-collapse
+    task: Collapse the "More reasons why overlays don't work" disclosure again after it has been expanded.
+    page: /
+    controls: >
+      Same .disc h2 click toggle (jQuery o.toggle()) as disclosure-expand; no focusable element, no key handler.
+    mouse: failed
+    keyboard: blocked
+    blocked_at: "Same h2 heading: never focusable, click-only toggle; a keyboard user cannot expand it, and has no control to collapse it either."
+    keyboard_route: "same control: not reachable; no other route exists"
+    evidence: >
+      MOUSE: second real click on the h2 also landed on HTML; state unchanged (hidden). DIAGNOSTIC: second synthetic
+      element.click() hides the paragraph again, so collapse is a real function. KEYBOARD: same Tab/Shift+Tab cycles
+      as disclosure-expand; the h2 is never focused, so neither toggle direction is available.
+    judgement: "Collapse cannot be tested from an expanded state by keyboard because expansion itself is blocked; verdict follows from the toggle being on a never-focusable element."
+    notes: >
+      No aria-expanded or other state is exposed on the heading.
+  - id: search-submit
+    task: Type a search word into the "Search:" field and submit it.
+    page: /
+    controls: >
+      <form name="theForm" class="theForm"> (no action, no method: GET to the same page) containing text
+      <input name="formInput"> and <span>🔎</span> (no tabindex, no role). Script binds
+      $(".theForm span").on("click", function(){ document.theForm.submit() }). No submit button in the form.
+    mouse: failed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "other route: Tab to the Search field, type, press Enter (implicit submission); the magnifier span itself is never focusable"
+    evidence: >
+      MOUSE: real click on the input left activeElement on BODY and typing gave value ""; real click on the
+      magnifier span was delivered to HTML and caused no navigation. DIAGNOSTIC: synthetic span.click() submits
+      GET /?formInput= (aborted), confirming the span's function. KEYBOARD: Tab x30 (this load's order) reached
+      INPUT[name=formInput]; typed "cats" (value "cats"); the next Tab skipped the span and went to the next link
+      ("outline algorithm"); Shift+Tab back to the field; Enter produced GET https://overlaysdontwork.com/?formInput=cats
+      (aborted and logged). Submitted parameters by keyboard (formInput=cats) are the same parameter set the span's
+      document.theForm.submit() sends (formInput=<value>).
+    judgement: "The intended submit control (span) is not keyboard-operable, but Enter in the only text field submits the same form with the same parameters, so the outcome is reachable."
+    notes: >
+      The span has no accessible name or role. Implicit submission works here because the form has a single text field.
+  - id: read-more-link
+    task: Follow a "Read More..." story link in the Ambiguous Link text example.
+    page: /
+    controls: >
+      Ten same-site links <a href="/path/to/storyN.html">Read More...</a> (N = 1..10) in a layout table; no script
+      handler (the window.open handler is attached only to off-domain links).
+    mouse: failed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: real click on the first "Read More..." was delivered to HTML; no navigation, URL unchanged; page.click
+      timed out ("<html> intercepts pointer events"). KEYBOARD: Tab x15 reached A[href=/path/to/story1.html];
+      Enter navigated to https://overlaysdontwork.com/path/to/story1.html (HTTP 404, title "Page not found").
+    judgement: "The destination does not exist (404), but the link function (navigation in scope) is achieved by keyboard exactly as the link defines it."
+    notes: >
+      All ten links share the text "Read More..." (ambiguous link text; not a keyboard barrier).
+  - id: register-form-fields
+    task: Fill in the First Name, Last Name, Address and City text fields of the unlabelled registration form.
+    page: /
+    controls: >
+      <input id="fname">, <input id="lname">, <input id="addy">, <input id="city"> (type text, no labels; visible
+      text sits in nearby div/span). Not inside any form element.
+    mouse: failed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: real clicks on #fname, #lname and #addy left activeElement on BODY; typing "Test" gave value "" each time.
+      KEYBOARD: Tab x18 reached INPUT#fname; typed Alex, Tab, Sample, Tab, 1 Main St, Tab, Springfield; values read
+      back ['Alex','Sample','1 Main St','Springfield'].
+    judgement: ""
+    notes: >
+      Missing labels and duplicate id "city" (also used in the layout-table form) are screen-reader/markup issues,
+      not keyboard barriers. The "Register" button is focusable but has no form owner and does nothing (Enter on it
+      caused no request or navigation); it is not a task.
+  - id: state-select
+    task: Choose a State/Province in the registration form's select.
+    page: /
+    controls: >
+      <select id="tehState" name="tehState"> with "Select One" plus optgroups United States and Canada.
+    mouse: failed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: real click on the select was delivered to HTML; it did not open or take focus (activeElement BODY);
+      value stayed "". KEYBOARD: from #city, Tab focused SELECT#tehState; typing "NY" selected value NY.
+    judgement: ""
+    notes: >
+      Native select; standard keyboard selection works. Label is not programmatically associated.
+  - id: layout-table-fields
+    task: Fill in the six text fields of the layout-table form (First Name, Address, Last Name, City, Phone, State).
+    page: /
+    controls: >
+      <table class="layout_table"> with <input id="first_name">, #address, #last_name, #city, #phone, #state
+      (labels are in separate cells); <input type="submit"> with no form owner.
+    mouse: failed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: real clicks on #first_name and #phone left activeElement on BODY; typed text not entered (value "").
+      KEYBOARD: Tab x14 reached INPUT#first_name; focus order first_name, address, last_name, city, phone, state, then
+      the submit input; typed values read back first_name=Alex, address=1 Main St, last_name=Sample,
+      city=Springfield, phone=5550100, state=NY.
+    judgement: ""
+    notes: >
+      DOM/Tab order goes across the table rows (First Name, Address, Last Name, City...), which may not match the
+      visual column a sighted user reads; not a barrier. The submit input does nothing (no form owner) and is not a task.

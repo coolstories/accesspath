@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Picnic guide</title>
+<style>.hidden{display:none} dt{cursor:pointer;font-weight:bold} .box{border:2px solid #333;padding:10px}</style></head>
+<body>
+<h1>Picnic guide</h1>
+<p><a href="" id="open">See the picnic map</a></p>
+<div class="box hidden" id="box"><p>The picnic area is beside the lake.</p></div>
+<dl>
+  <dt id="d1">What to bring</dt><dd class="hidden">A blanket and some water.</dd>
+  <dt id="d2">Where to park</dt><dd class="hidden">Use the car park on Lake Road.</dd>
+  <dt id="d3">When it opens</dt><dd class="hidden">Every day from eight until dusk.</dd>
+</dl>
+<script>
+  document.getElementById('open').addEventListener('click', function (e) { e.preventDefault(); document.getElementById('box').classList.remove('hidden'); });
+  document.querySelectorAll('dt').forEach(function (dt) { dt.addEventListener('click', function () { dt.nextElementSibling.classList.toggle('hidden'); }); });
+</script>
+</body>
+</html>

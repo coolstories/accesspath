@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Opening hours (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main><h1>Opening hours</h1>
+<p>Test fixture: a page with no form; its function is a "show more" button.</p>
+<p id="today">Today: 9am to 5pm</p>
+<button type="button" id="more" aria-expanded="false">Show the whole week</button>
+<ul id="week" hidden><li>Monday: 9am to 5pm</li><li>Saturday: closed</li></ul>
+</main>
+<script>
+document.getElementById('more').addEventListener('click', (e) => {
+  const w = document.getElementById('week'); w.hidden = !w.hidden; e.target.setAttribute('aria-expanded', String(!w.hidden));
+});
+</script></body></html>

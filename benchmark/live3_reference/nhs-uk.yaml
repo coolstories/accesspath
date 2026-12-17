@@ -1,0 +1,136 @@
+site: nhs-uk
+audited_at: "2026-12-11T07:45:31Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright 1.58 with headless Chromium, viewport 1280x900, locale en-GB.
+  Every run used a brand-new browser context (no stored cookies), so the NHS cookie
+  banner appeared every time; mouse runs clicked "Reject analytics cookies", keyboard
+  runs reached it with Tab x2 and pressed Enter (recorded in each task). Every context
+  aborted all POST/PUT/PATCH/DELETE requests and WebSocket connections and any
+  top-level navigation leaving https://www.nhs.uk/. Attempted and aborted: 2x POST
+  https://api.nhs.uk/health-assessment-tools/bmit/calculate-body-mass-index (the BMI
+  calculator's Calculate step, once per mouse/keyboard run). Invented values only (height
+  170 cm, weight 70 kg, "Prefer not to say"); no logins, no sign-ups, no GP/pharmacy
+  postcode searches (those forms POST). Mouse runs used page.mouse on element centres;
+  keyboard runs used only page.keyboard from a freshly loaded page, reading
+  document.activeElement after each key. Scripts and raw output:
+  benchmark/live3_reference/scripts/nhs-uk/ (audit.py + audit_output.txt are the
+  evidence run; kb.py has the safety/focus helpers; recon*.py and their outputs are the
+  exploratory runs used to choose tasks).
+tasks:
+  - id: cookie-banner-reject
+    task: Dismiss the cookie banner by rejecting analytics cookies.
+    page: /
+    controls: >
+      div#nhsuk-cookie-banner with native <button> "Accept analytics cookies"
+      (#nhsuk-cookie-banner__link_accept_analytics), <button> "Reject analytics cookies"
+      (#nhsuk-cookie-banner__link_accept) and a link "Choose your cookie settings";
+      first in the tab order.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking "Reject analytics cookies" hid the banner (display:none) and showed
+      the confirmation "Change your cookie settings at any time using our cookie settings
+      page." Keyboard: Tab x2 focuses "Reject analytics cookies"; Enter hid the banner and
+      showed the same confirmation (focus moved to the confirmation <p>; the next Tab goes
+      to its "cookie settings page" link, then "Skip to main content"). A separate fresh
+      run with Tab x2 + Space also hid the banner.
+    notes: >
+      Banner sits before the skip link in the tab order, which is reasonable. No problems
+      found.
+  - id: search-and-open-result
+    task: Search the NHS website for "asthma" and open the Asthma condition page from the results.
+    page: /
+    controls: >
+      Header search form#search (GET /search/) with input#search-field role=combobox
+      (accessible-autocomplete, aria-controls=search-field__listbox, options li[role=option])
+      and a submit <button> with visually hidden text "Search". Results are
+      a.app-search-results-item links via /search/click?url=... redirects.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: after rejecting cookies, clicked the search field, typed "asthma"
+      (autocomplete offered "asthma"), clicked Search; reached /search/results?q=asthma
+      (h1 "Search results for asthma"); clicked the first result "Asthma" and reached
+      /conditions/asthma/ (h1 "Asthma"). Keyboard: cookie banner Tab x2 + Enter, then
+      Tab x4 to the search field, typed "asthma", Enter -> same results page; Tab x12 to
+      the first result link, Enter -> /conditions/asthma/ (h1 "Asthma"). Also checked the
+      autocomplete by keyboard: typing "asthm", ArrowDown highlights the option
+      (aria-selected=true), Enter submits it and opens /search/results?q=asthma.
+    notes: >
+      Pressing Escape while an autocomplete option is highlighted closed the list but
+      left focus on BODY (focus was not returned to the input); Shift+Tab brought it
+      back. Minor, does not stop the task.
+  - id: conditions-a-to-z
+    task: Use Health A to Z to find the Migraine condition page via the letter M.
+    page: /
+    controls: >
+      Header nav link "Health A to Z" (/health-a-to-z/), link "Conditions A to Z"
+      (/health-a-to-z/conditions/), nav#nhsuk-nav-a-z with letter links (<a href="#m">)
+      that jump to in-page h2 headings, and plain links to condition pages.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked nav "Health A to Z" -> /health-a-to-z/; "Conditions A to Z" ->
+      /health-a-to-z/conditions/ (h1 "Conditions A to Z: common topics"); letter "M" ->
+      #m (page scrolled to y=10570); "Migraine" -> /conditions/migraine/ (h1 "Migraine").
+      Keyboard: cookie Tab x2 + Enter; Tab x7 + Enter on "Health A to Z"; Tab x12 + Enter
+      on "Conditions A to Z"; Tab x25 + Enter on letter "M" (URL #m, page scrolled, focus
+      reported as BODY but the sequential focus start point moved to the target); Tab x5
+      reached "Migraine"; Enter -> /conditions/migraine/ (h1 "Migraine").
+    notes: >
+      None affecting keyboard use; the in-page letter jump correctly moves the Tab
+      starting point.
+  - id: medicine-dose-expander
+    task: On the Paracetamol for adults page, expand "500mg or 1g tablets and capsules" to read the dosage.
+    page: /medicines/paracetamol-for-adults/
+    controls: >
+      Native <details class="nhsuk-details nhsuk-expander"> with <summary> containing a
+      span with the label; content in .nhsuk-details__text.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking the summary set details.open=true and showed "Paracetamol tablets
+      and capsules for adults usually contain 500mg of paracetamol..." Keyboard: cookie
+      Tab x2 + Enter, then Tab x16 to the <summary>; Enter opened it (same text); Space
+      closed it and Space again re-opened it.
+    notes: >
+      No problems found; native details/summary semantics.
+  - id: bmi-calculator
+    task: Use the adult BMI calculator, entering a height, a weight and an ethnic background, and submit it with Calculate.
+    page: /health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/
+    controls: >
+      Next.js multi-step tool: a "Start now" <a role=button>, <button type=button>
+      "Yes, I am 18 or over", number inputs with labels (height in cm, weight in kg) and
+      <button type=button> "Continue", a "Switch to feet and inches" <button role=link>,
+      a native radio group (visually styled nhsuk-radios, name=ethnicBackground), and
+      <button type=button> "Calculate", which sends a POST to api.nhs.uk.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Outcome compared: pressing Calculate with all steps filled sends the calculation
+      request (POST https://api.nhs.uk/health-assessment-tools/bmit/calculate-body-mass-index),
+      which the audit's safety rule aborted, so the tool then showed "Sorry, there is a
+      problem with the service" at /calculate-bmi-for-adults/result in both runs; the BMI
+      value itself was therefore not observed by either input method. Mouse: Start now ->
+      "Are you aged 18 or over?" -> clicked "Yes, I am 18 or over" -> "What is your
+      height?" typed 170, Continue -> "How much do you weigh?" typed 70, Continue ->
+      "Ethnic background" clicked label "Prefer not to say" (checked=true) -> Calculate ->
+      POST attempted and aborted. Keyboard: cookie Tab x2 + Enter; Tab x18 + Enter on
+      "Start now"; Tab x7 + Enter on "Yes, I am 18 or over"; Tab x6 to the cm field,
+      typed 170, Tab x2 + Enter on Continue; Tab x6 to the kg field, typed 70, Tab x2 +
+      Enter on Continue; Tab x6 into the radio group, ArrowDown x6 checked "notProvided"
+      (Prefer not to say); Tab x1 + Enter on Calculate -> the same POST attempted and
+      aborted and the same result-page state.
+    notes: >
+      After each step transition focus is left on BODY (not moved to the new heading or
+      form), so keyboard and screen-reader users start again from the top of the page on
+      every step (Tab x6-7 each time). "Start now" is a link with role=button and
+      "Switch to feet and inches" is a button with role=link (role/element mismatch).
+      The final BMI result could not be observed because the safety rules forbid the
+      POST; this is why the comparison stops at the Calculate submission.

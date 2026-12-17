@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Request a hospital visit</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.combo{border:1px solid #789;padding:6px 10px;width:14rem;cursor:pointer}.pop{border:1px solid #789;width:14rem}.pop [role=option]{padding:4px 10px;cursor:pointer}.pop .active{background:#def}</style></head>
+<body><main id="main"><h1>Request a hospital visit</h1>
+<form id="f">
+ <p id="wl"><b>Ward</b></p>
+ <div role="combobox" id="ward" tabindex="0" aria-labelledby="wl" aria-haspopup="listbox" aria-expanded="false" aria-controls="wlist" aria-activedescendant="" class="combo">Choose a ward</div>
+ <div role="listbox" id="wlist" aria-labelledby="wl" hidden class="pop">
+  <div role="option" id="w-0" data-id="W-11">Ash Ward</div><div role="option" id="w-1" data-id="W-12">Elm Ward</div><div role="option" id="w-2" data-id="W-13">Oak Ward</div>
+ </div>
+ <input type="hidden" id="ward_id" name="ward_id">
+ <button type="submit">Request visit</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const ENTER_SETS_ID = false;
+const cb = document.getElementById('ward'), lst = document.getElementById('wlist'), wid = document.getElementById('ward_id');
+const opts = [...lst.querySelectorAll('[role=option]')];
+let active = -1;
+function open() { lst.hidden = false; cb.setAttribute('aria-expanded', 'true'); }
+function close() { lst.hidden = true; cb.setAttribute('aria-expanded', 'false'); cb.setAttribute('aria-activedescendant', ''); }
+function highlight(i) { active = i; opts.forEach((o, j) => o.classList.toggle('active', j === i)); cb.setAttribute('aria-activedescendant', opts[i].id); cb.textContent = opts[i].textContent; }
+cb.addEventListener('click', () => lst.hidden ? open() : close());
+opts.forEach((o, i) => o.addEventListener('click', () => { highlight(i); wid.value = o.dataset.id; close(); }));
+cb.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); if (lst.hidden) open();
+    highlight(Math.max(0, Math.min(opts.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1))));
+  } else if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    if (lst.hidden) { open(); return; }
+    if (active >= 0 && ENTER_SETS_ID) wid.value = opts[active].dataset.id;
+    close();
+  }
+});
+Bench.wire(document.getElementById('f'), () => wid.value ? {ward: cb.textContent, ward_id: wid.value} : 'We could not find that record. Please try again.',
+  'Visit requested');
+</script></body></html>

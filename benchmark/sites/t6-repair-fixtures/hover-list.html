@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Book a tour time</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.tp{position:relative;display:inline-block;margin-bottom:100px}.tp .tlist{visibility:hidden;position:absolute;list-style:none;margin:0;padding:0;border:1px solid #889;background:#fff}.tp:hover .tlist{visibility:visible}.tlist li{padding:4px 10px;cursor:pointer}</style></head>
+<body><main id="main"><h1>Book a tour time</h1>
+<form id="f">
+ <div class="tp"><button type="button" id="tbtn">Tour time</button>
+ <ul class="tlist" id="times"><li>10:00</li><li>12:00</li><li>14:00</li></ul></div>
+ <p id="time-out">No time chosen.</p>
+ <button type="submit">Book tour</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+let time='';
+document.querySelectorAll('#times li').forEach(li=>li.addEventListener('click',()=>{ time=li.textContent; document.getElementById('time-out').textContent='Time: '+time; }));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!time) return; apSubmit('hover-list',{time});});
+</script></body></html>

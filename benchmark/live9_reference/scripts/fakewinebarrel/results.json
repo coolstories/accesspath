@@ -1,0 +1,498 @@
+{
+ "misc": {
+  "menu_trigger": {
+   "display": "none",
+   "visible": false
+  },
+  "lateral_nav_visible": false,
+  "page_height": 1435,
+  "all_links": [
+   "javascript:",
+   "https://fakewinebarrel.com/",
+   "https://fakewinebarrel.com/about/",
+   "https://fakewinebarrel.com/wines/",
+   "https://fakewinebarrel.com/vineyards/",
+   "https://fakewinebarrel.com/blog/",
+   "https://fakewinebarrel.com/contact-us/",
+   "#0",
+   "https://fakewinebarrel.com/contact-us/",
+   "https://fakewinebarrel.com/contact-us/",
+   "mailto:hello@winebarrel.co",
+   "tel:+881000000000",
+   "https://silktide.com/",
+   "https://fakewinebarrel.com/about/",
+   "https://fakewinebarrel.com/wines/",
+   "https://fakewinebarrel.com/vineyards/",
+   "https://fakewinebarrel.com/blog/",
+   "https://fakewinebarrel.com/contact-us/"
+  ]
+ },
+ "logo-home": {
+  "task": "activate the WB logo link to (re)load the home page",
+  "selector": "a.intro-homepage__logo",
+  "mouse": {
+   "navigation_requests": [],
+   "committed": [
+    "https://fakewinebarrel.com/"
+   ],
+   "url": "https://fakewinebarrel.com/",
+   "title": "",
+   "h1": "WINE SELECTION"
+  },
+  "kb_tabs": 1,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "intro-homepage__logo",
+   "href": "https://fakewinebarrel.com/",
+   "text": "",
+   "html": "<a href=\"https://fakewinebarrel.com/\" class=\"intro-homepage__logo\">\n\t\t\t\t\t\t<img src=\"https://fakewinebarrel.com//app/themes/wine-barrel/image"
+  },
+  "kb": {
+   "navigation_requests": [
+    "https://fakewinebarrel.com/"
+   ],
+   "committed": [
+    "https://fakewinebarrel.com/"
+   ],
+   "url": "https://fakewinebarrel.com/",
+   "title": "",
+   "h1": "WINE SELECTION"
+  }
+ },
+ "nav-about": {
+  "task": "open About from the main navigation",
+  "selector": ".intro-homepage__navigation a[href$='/about/']",
+  "mouse": {
+   "navigation_requests": [],
+   "committed": [
+    "https://fakewinebarrel.com/about/"
+   ],
+   "url": "https://fakewinebarrel.com/about/",
+   "title": "About - Wine Barrel",
+   "h1": ""
+  },
+  "kb_tabs": 2,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "nav-link",
+   "href": "https://fakewinebarrel.com/about/",
+   "text": "ABOUT",
+   "html": "<a href=\"https://fakewinebarrel.com/about/\" class=\"nav-link\">About</a>"
+  },
+  "kb": {
+   "navigation_requests": [
+    "https://fakewinebarrel.com/about/"
+   ],
+   "committed": [
+    "https://fakewinebarrel.com/about/"
+   ],
+   "url": "https://fakewinebarrel.com/about/",
+   "title": "About - Wine Barrel",
+   "h1": ""
+  }
+ },
+ "nav-wines": {
+  "task": "open Wines from the main navigation",
+  "selector": ".intro-homepage__navigation a[href$='/wines/']",
+  "mouse": {
+   "navigation_requests": [],
+   "committed": [
+    "https://fakewinebarrel.com/wines/"
+   ],
+   "url": "https://fakewinebarrel.com/wines/",
+   "title": "Wines Archive - Wine Barrel",
+   "h1": ""
+  },
+  "kb_tabs": 3,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "nav-link",
+   "href": "https://fakewinebarrel.com/wines/",
+   "text": "WINES",
+   "html": "<a href=\"https://fakewinebarrel.com/wines/\" class=\"nav-link\">Wines</a>"
+  },
+  "kb": {
+   "navigation_requests": [
+    "https://fakewinebarrel.com/wines/"
+   ],
+   "committed": [
+    "https://fakewinebarrel.com/wines/"
+   ],
+   "url": "https://fakewinebarrel.com/wines/",
+   "title": "Wines Archive - Wine Barrel",
+   "h1": ""
+  }
+ },
+ "nav-vineyards": {
+  "task": "open Vineyards from the main navigation",
+  "selector": ".intro-homepage__navigation a[href$='/vineyards/']",
+  "mouse": {
+   "navigation_requests": [],
+   "committed": [
+    "https://fakewinebarrel.com/vineyards/"
+   ],
+   "url": "https://fakewinebarrel.com/vineyards/",
+   "title": "Vineyards - Wine Barrel",
+   "h1": "This is a duplicate H1"
+  },
+  "kb_tabs": 4,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "nav-link",
+   "href": "https://fakewinebarrel.com/vineyards/",
+   "text": "VINEYARDS",
+   "html": "<a href=\"https://fakewinebarrel.com/vineyards/\" class=\"nav-link\">Vineyards</a>"
+  },
+  "kb": {
+   "navigation_requests": [
+    "https://fakewinebarrel.com/vineyards/"
+   ],
+   "committed": [
+    "https://fakewinebarrel.com/vineyards/"
+   ],
+   "url": "https://fakewinebarrel.com/vineyards/",
+   "title": "Vineyards - Wine Barrel",
+   "h1": "This is a duplicate H1"
+  }
+ },
+ "nav-blog": {
+  "task": "open Blog from the main navigation",
+  "selector": ".intro-homepage__navigation a[href$='/blog/']",
+  "mouse": {
+   "navigation_requests": [],
+   "committed": [
+    "https://fakewinebarrel.com/blog/"
+   ],
+   "url": "https://fakewinebarrel.com/blog/",
+   "title": "Blog - Wine Barrel",
+   "h1": ""
+  },
+  "kb_tabs": 5,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "nav-link",
+   "href": "https://fakewinebarrel.com/blog/",
+   "text": "BLOG",
+   "html": "<a href=\"https://fakewinebarrel.com/blog/\" class=\"nav-link\">Blog</a>"
+  },
+  "kb": {
+   "navigation_requests": [
+    "https://fakewinebarrel.com/blog/"
+   ],
+   "committed": [
+    "https://fakewinebarrel.com/blog/"
+   ],
+   "url": "https://fakewinebarrel.com/blog/",
+   "title": "Blog - Wine Barrel",
+   "h1": ""
+  }
+ },
+ "nav-contact": {
+  "task": "open Contact from the main navigation",
+  "selector": ".intro-homepage__navigation a[href$='/contact-us/']",
+  "mouse": {
+   "navigation_requests": [],
+   "committed": [
+    "https://fakewinebarrel.com/contact-us/"
+   ],
+   "url": "https://fakewinebarrel.com/contact-us/",
+   "title": "Contact us - Wine Barrel",
+   "h1": ""
+  },
+  "kb_tabs": 6,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "nav-link",
+   "href": "https://fakewinebarrel.com/contact-us/",
+   "text": "CONTACT",
+   "html": "<a href=\"https://fakewinebarrel.com/contact-us/\" class=\"nav-link\">Contact</a>"
+  },
+  "kb": {
+   "navigation_requests": [
+    "https://fakewinebarrel.com/contact-us/"
+   ],
+   "committed": [
+    "https://fakewinebarrel.com/contact-us/"
+   ],
+   "url": "https://fakewinebarrel.com/contact-us/",
+   "title": "Contact us - Wine Barrel",
+   "h1": ""
+  }
+ },
+ "hero-contact-us": {
+  "task": "open the contact page via the hero 'Contact us' button",
+  "selector": "a.wine-barrel-button",
+  "mouse": {
+   "navigation_requests": [],
+   "committed": [
+    "https://fakewinebarrel.com/contact-us/"
+   ],
+   "url": "https://fakewinebarrel.com/contact-us/",
+   "title": "Contact us - Wine Barrel",
+   "h1": ""
+  },
+  "kb_tabs": 7,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "wine-barrel-button wine-barrel-button__f",
+   "href": "https://fakewinebarrel.com/contact-us/",
+   "text": "CONTACT US",
+   "html": "<a href=\"https://fakewinebarrel.com/contact-us/\" class=\"wine-barrel-button wine-barrel-button__full-background wine-barrel-button__full-back"
+  },
+  "kb": {
+   "navigation_requests": [
+    "https://fakewinebarrel.com/contact-us/"
+   ],
+   "committed": [
+    "https://fakewinebarrel.com/contact-us/"
+   ],
+   "url": "https://fakewinebarrel.com/contact-us/",
+   "title": "Contact us - Wine Barrel",
+   "h1": ""
+  }
+ },
+ "footer-how-to-contact": {
+  "task": "open the contact page via the footer 'How to contact us' heading link",
+  "selector": "footer a[href$='/contact-us/']",
+  "mouse": {
+   "navigation_requests": [],
+   "committed": [
+    "https://fakewinebarrel.com/contact-us/"
+   ],
+   "url": "https://fakewinebarrel.com/contact-us/",
+   "title": "Contact us - Wine Barrel",
+   "h1": ""
+  },
+  "kb_tabs": 10,
+  "kb_focused": {
+   "tag": "A",
+   "id": "",
+   "cls": "",
+   "href": "https://fakewinebarrel.com/contact-us/",
+   "text": "HOW TO CONTACT US",
+   "html": "<a href=\"https://fakewinebarrel.com/contact-us/\">\n                                    <h3 class=\"footer-column__title\">How to contact us</h3"
+  },
+  "kb": {
+   "navigation_requests": [
+    "https://fakewinebarrel.com/contact-us/"
+   ],
+   "committed": [
+    "https://fakewinebarrel.com/contact-us/"
+   ],
+   "url": "https://fakewinebarrel.com/contact-us/",
+   "title": "Contact us - Wine Barrel",
+   "h1": ""
+  }
+ },
+ "newsletter-subscribe": {
+  "task": "enter a (synthetic) email in the newsletter field and press Subscribe (submission aborted)",
+  "form": "<form action=\"#\">\n\t\t\t\t\t<label>Email</label>\n\t\t\t\t\t<br>\n\t\t\t\t\t<input type=\"email\" placeholder=\"YOUR E-MAIL\" required=\"\">\n\t\t\t\t\t<input type=\"submit\" value=\"Subscribe\">\n\t\t\t\t</form>",
+  "mouse": {
+   "submit_events": [
+    {
+     "action": "#",
+     "method": "get",
+     "fields": [
+      {
+       "type": "email",
+       "name": "",
+       "value": "test.user@example.com",
+       "valid": true
+      },
+      {
+       "type": "submit",
+       "name": "",
+       "value": "Subscribe",
+       "valid": true
+      }
+     ]
+    }
+   ],
+   "navigation_requests": [
+    "https://fakewinebarrel.com/?"
+   ],
+   "safety_log_new": [
+    "ABORTED form-submission navigation GET https://fakewinebarrel.com/?"
+   ],
+   "url": "chrome-error://chromewebdata/"
+  },
+  "kb_tabs_to_field": 8,
+  "kb_enter": {
+   "submit_events": [
+    {
+     "action": "#",
+     "method": "get",
+     "fields": [
+      {
+       "type": "email",
+       "name": "",
+       "value": "test.user@example.com",
+       "valid": true
+      },
+      {
+       "type": "submit",
+       "name": "",
+       "value": "Subscribe",
+       "valid": true
+      }
+     ]
+    }
+   ],
+   "navigation_requests": [
+    "https://fakewinebarrel.com/?"
+   ],
+   "safety_log_new": [
+    "ABORTED form-submission navigation GET https://fakewinebarrel.com/?"
+   ],
+   "url": "chrome-error://chromewebdata/"
+  },
+  "kb_focused_after_tab": {
+   "tag": "INPUT",
+   "id": "",
+   "cls": "",
+   "href": null,
+   "text": "Subscribe",
+   "html": "<input type=\"submit\" value=\"Subscribe\">"
+  },
+  "kb_button_space": {
+   "submit_events": [
+    {
+     "action": "#",
+     "method": "get",
+     "fields": [
+      {
+       "type": "email",
+       "name": "",
+       "value": "test.user@example.com",
+       "valid": true
+      },
+      {
+       "type": "submit",
+       "name": "",
+       "value": "Subscribe",
+       "valid": true
+      }
+     ]
+    }
+   ],
+   "navigation_requests": [
+    "https://fakewinebarrel.com/?"
+   ],
+   "safety_log_new": [
+    "ABORTED form-submission navigation GET https://fakewinebarrel.com/?"
+   ],
+   "url": "chrome-error://chromewebdata/"
+  }
+ },
+ "return-to-top": {
+  "task": "CANDIDATE (task-selection check): after scrolling down, use the floating return-to-top button",
+  "page_errors_on_load": [
+   "Bootstrap tooltips require Tether (http://github.hubspot.com/tether/)"
+  ],
+  "jquery_handlers": {
+   "window": [
+    "load"
+   ],
+   "rtt": null
+  },
+  "state_at_load": {
+   "cls": "",
+   "visibility": "hidden",
+   "opacity": "0",
+   "display": "block",
+   "tabIndex": 0,
+   "x": 1185,
+   "y": 765,
+   "w": 45
+  },
+  "mouse_scrollY_after_wheel": 575,
+  "state_after_scroll": {
+   "cls": "",
+   "visibility": "hidden",
+   "opacity": "0",
+   "display": "block",
+   "tabIndex": 0,
+   "x": 1185,
+   "y": 765,
+   "w": 45
+  },
+  "mouse_rtt_visible_to_playwright": false,
+  "element_under_pointer_at_button_spot": "FOOTER#.main-footer element-paddings",
+  "state_on_hover": {
+   "cls": "",
+   "visibility": "hidden",
+   "opacity": "0",
+   "display": "block",
+   "tabIndex": 0,
+   "x": 1185,
+   "y": 765,
+   "w": 45
+  },
+  "mouse_click": "not attempted: button stays visibility:hidden/opacity:0, nothing to click",
+  "kb_scrollY_after_End": 575,
+  "kb_state_after_End": {
+   "cls": "",
+   "visibility": "hidden",
+   "opacity": "0",
+   "display": "block",
+   "tabIndex": 0,
+   "x": 1185,
+   "y": 765,
+   "w": 45
+  },
+  "kb_focused_after_Tab": {
+   "tag": "A",
+   "id": "",
+   "cls": "intro-homepage__logo",
+   "href": "https://fakewinebarrel.com/",
+   "text": "",
+   "html": "<a href=\"https://fakewinebarrel.com/\" class=\"intro-homepage__logo\">\n\t\t\t\t\t\t<img src=\"https://fakewinebarrel.com//app/themes/wine-barrel/image"
+  },
+  "kb_rtt_focused": false,
+  "kb_scrollY_after_Tab": 0,
+  "kb_nav_requests": [],
+  "kb2_stops": [
+   "1:A:https://fakewinebarrel.com/",
+   "2:A:ABOUT",
+   "3:A:WINES",
+   "4:A:VINEYARDS",
+   "5:A:BLOG",
+   "6:A:CONTACT",
+   "7:A:CONTACT US",
+   "8:INPUT:YOUR E-MAIL",
+   "9:INPUT:Subscribe",
+   "10:A:HOW TO CONTACT US",
+   "11:A:hello@winebarrel.co",
+   "12:A:+88 (0) 100 0000 000",
+   "13:A:Silktide",
+   "14:BODY:ABOUT WINES VINEYARDS BLOG CONTACT WINE SELECTION ",
+   "15:A:https://fakewinebarrel.com/",
+   "16:A:ABOUT",
+   "17:A:WINES",
+   "18:A:VINEYARDS",
+   "19:A:BLOG",
+   "20:A:CONTACT",
+   "21:A:CONTACT US",
+   "22:INPUT:YOUR E-MAIL",
+   "23:INPUT:Subscribe",
+   "24:A:HOW TO CONTACT US",
+   "25:A:hello@winebarrel.co",
+   "26:A:+88 (0) 100 0000 000",
+   "27:A:Silktide",
+   "28:BODY:ABOUT WINES VINEYARDS BLOG CONTACT WINE SELECTION ",
+   "29:A:https://fakewinebarrel.com/"
+  ],
+  "kb2_rtt_reached_at": null,
+  "kb3_End_then_Home": [
+   575,
+   0
+  ]
+ }
+}

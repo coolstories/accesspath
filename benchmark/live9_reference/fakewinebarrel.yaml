@@ -1,0 +1,159 @@
+site: fakewinebarrel
+audited_at: "2026-12-12T16:08:00Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58 (Python) from backend/.venv, viewport 1280x860.
+  Each mouse attempt and each keyboard attempt ran in its own fresh browser context loaded from https://fakewinebarrel.com/.
+  Safety routing (scripts/fakewinebarrel/safety.py) aborts and logs every POST/PUT/PATCH/DELETE, every WebSocket
+  (context.route_web_socket), every top-level navigation off host fakewinebarrel.com and every top-level navigation
+  carrying a query string, which catches the newsletter form's GET submission. Page loads were spaced at least 2.2 s apart.
+  The final run aborted 50 third-party POSTs: 40 Google Analytics /j/collect beacons and 10 Google Maps internal RPC/log calls on
+  /contact-us/. It also aborted 3 newsletter form submissions (GET https://fakewinebarrel.com/?), one per attempt. There were no WebSockets, no
+  out-of-scope navigations, no HTTP 429 and no bot challenge. Synthetic email only: test.user@example.com. Keyboard attempts used
+  only page.keyboard.press/type (Tab, Enter, Space, End, Home). document.activeElement and computed styles were read by
+  script for inspection only. Files read: served index.html, the rendered DOM, theme scripts.min.js (scroll, return-to-top and
+  menu-trigger handlers) and style.min.css (#return-to-top rules), saved with the WordPress/plugin JS/CSS under
+  scripts/fakewinebarrel/source/. Scripts: recon.py (inventory and Tab order, recon_output.txt), probe_rtt.py and
+  probe_rtt2.py (return-to-top investigation, *_output.txt), and audit.py (all tasks, raw output in audit_output.txt, results.json).
+  Mouse clicks on links did not always produce a Playwright "request" event because the page's speculation rules
+  (prefetch, eagerness conservative) prefetch on pointer-down. Navigation was confirmed with framenavigated commits and the final URL.
+  Task selection: the start page offers the logo link, 5 main-navigation links, the hero "Contact us" button, the
+  newsletter form and the footer "How to contact us" link, which gives 9 tasks. Not tasks: the mailto: and tel: footer links (they leave
+  the scope and would start an email or a call) and the external Silktide link (out of scope). The mobile .menu-trigger and #lateral-nav
+  are display:none at 1280 px, so no mouse user can operate them. Neither can the floating #return-to-top button: the theme
+  script throws "Bootstrap tooltips require Tether" during load, so the window scroll handler that adds .isVisible is
+  never bound. After a mouse-wheel scroll to scrollY 575 the button stays visibility:hidden and opacity 0, and hovering its spot hits the footer.
+  So a mouse user cannot use it, and it is recorded here as a non-task (keyboard Tab never reaches it either).
+tasks:
+  - id: logo-home
+    task: Activate the WB logo link to return to (reload) the home page.
+    page: /
+    controls: >
+      a.intro-homepage__logo[href="https://fakewinebarrel.com/"] wrapping img[alt="WB"]
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click committed a main-frame navigation to https://fakewinebarrel.com/ and the home page reloaded (h1 "WINE SELECTION").
+      Keyboard: Tab x1 focused the logo link, and Enter made a navigation request to https://fakewinebarrel.com/ and the home page reloaded.
+    judgement: "The link targets the page it is on; the observable outcome is a reload of the home page."
+    notes: "The page <title> is empty on the home page (a non-keyboard issue)."
+  - id: nav-about
+    task: Open About from the main navigation.
+    page: /
+    controls: >
+      ul#menu-main-navigation li > a.nav-link[href="https://fakewinebarrel.com/about/"] "About"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /about/ (title "About - Wine Barrel"). Keyboard: Tab x2 focused the link, and Enter led to /about/.
+    judgement: ""
+    notes: "The menu <li> elements are not closed in the served HTML (malformed list markup); no effect on keyboard operation."
+  - id: nav-wines
+    task: Open Wines from the main navigation.
+    page: /
+    controls: >
+      a.nav-link[href="https://fakewinebarrel.com/wines/"] "Wines"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /wines/ (title "Wines Archive - Wine Barrel"). Keyboard: Tab x3 focused the link, and Enter led to /wines/.
+    judgement: ""
+    notes: ""
+  - id: nav-vineyards
+    task: Open Vineyards from the main navigation.
+    page: /
+    controls: >
+      a.nav-link[href="https://fakewinebarrel.com/vineyards/"] "Vineyards"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /vineyards/ (title "Vineyards - Wine Barrel"). Keyboard: Tab x4 focused the link, and Enter led to /vineyards/.
+    judgement: ""
+    notes: ""
+  - id: nav-blog
+    task: Open Blog from the main navigation.
+    page: /
+    controls: >
+      a.nav-link[href="https://fakewinebarrel.com/blog/"] "Blog"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /blog/ (title "Blog - Wine Barrel"). Keyboard: Tab x5 focused the link, and Enter led to /blog/.
+    judgement: ""
+    notes: ""
+  - id: nav-contact
+    task: Open Contact from the main navigation.
+    page: /
+    controls: >
+      a.nav-link[href="https://fakewinebarrel.com/contact-us/"] "Contact"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /contact-us/ (title "Contact us - Wine Barrel"). Keyboard: Tab x6 focused the link, and Enter led to /contact-us/.
+    judgement: ""
+    notes: "The contact page loads Google Maps, whose POST calls were aborted by the safety routing."
+  - id: hero-contact-us
+    task: Open the contact page via the "Contact us" button in the hero banner.
+    page: /
+    controls: >
+      a.wine-barrel-button.wine-barrel-button__full-background[href="https://fakewinebarrel.com/contact-us/"] "Contact us"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /contact-us/. Keyboard: Tab x7 focused the button-styled link, and Enter led to /contact-us/.
+    judgement: ""
+    notes: ""
+  - id: newsletter-subscribe
+    task: Enter an email address in the newsletter field and press Subscribe (submission aborted by the auditor).
+    page: /
+    controls: >
+      section.newsletter form[action="#"] (GET) with input[type=email][required][placeholder="YOUR E-MAIL"] (no name, no id;
+      a separate <label>Email</label> with no for attribute) and input[type=submit][value=Subscribe].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked the email field, typed test.user@example.com and clicked Subscribe. A submit event fired (action "#", method get,
+      email value test.user@example.com, valid true), and the navigation GET https://fakewinebarrel.com/? was aborted by the safety
+      routing. Keyboard: Tab x8 focused the email input, typed the same address and pressed Enter. The same submit event fired and the same
+      aborted GET https://fakewinebarrel.com/? followed. Second keyboard route: Tab from the field focused the Subscribe input, and Space
+      gave the same submit event and aborted request. Mouse and keyboard submitted identical parameters. The URL carries no
+      parameters in either case, because the email input has no name attribute.
+    judgement: >
+      Counted as completed/passable because the submission was triggered identically by mouse and keyboard. The real
+      outcome after submission was not observed because submission is aborted. The form appears to be a dummy (action="#", unnamed field),
+      so a real subscription would not happen for anyone.
+    notes: >
+      The label is not associated with the input (no for/id), so the field has only a placeholder as its name. This is a
+      screen-reader issue, not a keyboard block.
+  - id: footer-how-to-contact
+    task: Open the contact page via the "How to contact us" heading link in the footer.
+    page: /
+    controls: >
+      footer .footer-column > a[href="https://fakewinebarrel.com/contact-us/"] wrapping h3.footer-column__title "How to contact us"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /contact-us/. Keyboard: Tab x10 focused the link, and Enter led to /contact-us/.
+    judgement: ""
+    notes: >
+      The full Tab cycle on / is: logo, About, Wines, Vineyards, Blog, Contact, Contact us, email input, Subscribe, How to contact
+      us, mailto link, tel link, Silktide, then BODY, and it wraps to the logo. There is no focus trap. #return-to-top (tabIndex 0 but
+      visibility:hidden) is never a Tab stop.

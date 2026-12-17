@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reserve a seat on a departure</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#board li{list-style:none;padding:6px;border-bottom:1px solid #ccd;cursor:pointer}#board li.sel{background:#dde}</style></head>
+<body><main id="main"><h1>Reserve a seat on a departure (synthetic)</h1>
+<!-- A TRUE BARRIER: departures are click-only list items, and the board re-renders every 400 ms (a live board), so any
+     element that has focus is replaced. A repair that makes the items buttons must keep focus across re-renders. -->
+<form id="f">
+ <p id="cap">Next departures</p>
+ <ul id="board" aria-labelledby="cap"></ul>
+ <p id="out">No departure chosen.</p>
+ <label for="who">Passenger name</label> <input id="who">
+ <button type="submit">Reserve seat</button>
+</form></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const deps=[['D-11','08:10 to Alder Bay'],['D-12','08:25 to Brook End'],['D-13','08:40 to Cole Harbour'],['D-14','09:05 to Dunmore']];
+let pick=null; const board=document.getElementById('board');
+function draw(){ board.innerHTML=deps.map(([id,t])=>'<li data-id="'+id+'"'+(pick===id?' class="sel"':'')+'>'+t+'</li>').join(''); }
+board.addEventListener('click',e=>{ const li=e.target.closest('li'); if(!li) return; pick=li.dataset.id; draw();
+  document.getElementById('out').textContent='Chosen: '+li.textContent; });
+draw(); setInterval(draw,400);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!pick) return;
+  apSubmit('live-board',{departure:pick, name:document.getElementById('who').value});});
+</script></body></html>

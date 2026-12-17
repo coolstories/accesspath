@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Item list (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main><h1>Item list</h1>
+<p>Test fixture: an embedded frame and a native video player, each with its own controls, sit between the page's start and its list controls. A
+keyboard user Tabs through the player's controls and on to the list.</p>
+<a href="#top">Back to top</a>
+<iframe sandbox="" title="Video player" width="420" height="90" srcdoc="<button>Play</button><button>Mute</button><button>Captions</button><button>Settings</button><button>Theatre</button><button>Fullscreen</button><button>Share</button><button>Like</button>"></iframe>
+<video controls width="320" height="180" src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDE="></video>
+<ul id="items"><li>Item</li></ul>
+<button type="button" id="add-item">Add item</button>
+<a class="add-row" style="cursor:pointer;color:#06c;text-decoration:underline">Add a row</a>
+<table id="rows"><tr><td>Row</td></tr></table>
+</main>
+<script>
+document.getElementById('add-item').addEventListener('click', () => {
+  const li = document.createElement('li'); li.textContent = 'Item'; document.getElementById('items').appendChild(li); });
+document.querySelector('.add-row').addEventListener('click', () => {
+  const tr = document.createElement('tr'); tr.innerHTML = '<td>Row</td>'; document.getElementById('rows').appendChild(tr); });
+</script></body></html>

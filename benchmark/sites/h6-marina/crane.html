@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mast crane | Saltmarsh Reach Marina</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eaf1f4; }
+.site-header { background: #0f2a3d; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .02em; }
+.site-header nav a { color: #cfe6f2; }
+main { border-top: 4px solid #2a8c9c; }
+h1 { color: #0f2a3d; }
+button, .btn { background: #155e75; border-color: #155e75; }
+button.secondary { background: #fff; color: #155e75; }
+.m-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+.m-tile, .m-card-link { display: block; border: 1px solid #9bb7c4; padding: 12px 14px; text-decoration: none; color: #0f2a3d; background: #f7fbfc; }
+.m-tile span, .m-card-link span { display: block; color: #4a6572; font-size: 13px; }
+.m-card-link { cursor: pointer; }
+.m-card-link:hover, .m-tile:hover { background: #e2eff3; }
+.links { padding-left: 18px; } .links li { margin: 6px 0; }
+
+
+.dd-trigger { display: inline-block; border: 1px solid #8a8f96; padding: 7px 10px; min-width: 260px; background: #fff; cursor: pointer; }
+.dd-list { list-style: none; margin: 2px 0 0; padding: 4px 0; border: 1px solid #8a8f96; background: #fff; position: absolute; z-index: 30; min-width: 260px; }
+.dd-list li { padding: 6px 10px; cursor: pointer; } .dd-list li:hover { background: #e2eff3; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-marina/home">Saltmarsh Reach Marina</a><nav aria-label="Main"><a href="/sites/h6-marina/berthing">Berthing</a> <a href="/sites/h6-marina/boatyard">Boatyard</a> <a href="/sites/h6-marina/tides">Tides</a> <a href="/sites/h6-marina/office">Contact</a></nav></header>
+<main id="main">
+
+<h1>Book the mast crane</h1>
+<p class="lede">The crane runs at weekends in March and October. A rigger is booked for stepping jobs.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="cboat">Boat name</label><input id="cboat" type="text"></div>
+  <div class="field"><span class="label" id="job-l">Crane job</span>
+    <div class="dd relative"><div class="dd-trigger" id="job-trigger">Choose a job &#9662;</div>
+      <ul class="dd-list" id="job-list" hidden>
+        <li data-job="Unstep mast">Unstep mast</li><li data-job="Step mast">Step mast</li><li data-job="Unstep and store mast">Unstep and store in the mast rack</li>
+      </ul></div></div>
+  <div class="field"><label for="cmast">Mast length (m)</label><input id="cmast" type="text" inputmode="decimal">
+    <p class="error" id="cmast-err" hidden></p></div>
+  <div class="field"><label for="cdate">Date</label><select id="cdate"><option value="">Choose a date</option><option>Sat 6 Mar</option><option>Sun 7 Mar</option><option>Sat 13 Mar</option><option>Sun 14 Mar</option></select></div>
+  <button type="submit" id="csubmit">Request the crane</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-marina/berth-visitor">Visitor berths</a> <a href="/sites/h6-marina/fuel">Fuel dock</a> <a href="/sites/h6-marina/office">Marina office</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+let job = '';
+const trig = document.getElementById('job-trigger'), list = document.getElementById('job-list');
+trig.addEventListener('click', () => { list.hidden = !list.hidden; });
+list.addEventListener('click', e => { const li = e.target.closest('li'); if (!li) return; job = li.dataset.job; trig.textContent = li.textContent; list.hidden = true; document.getElementById('cmast-err').hidden = true; });
+document.getElementById('cmast').addEventListener('keydown', e => {
+  if (e.key === 'Tab' && !e.shiftKey && !job) {
+    e.preventDefault();
+    const err = document.getElementById('cmast-err'); err.hidden = false;
+    err.textContent = 'Choose the crane job first, so we know whether to book the rigger.';
+  }
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('cboat')) return 'Enter the boat name.';
+  if (!job) return 'Choose the crane job.';
+  if (!Bench.val('cmast')) return 'Enter the mast length.';
+  if (!Bench.val('cdate')) return 'Choose a date.';
+  return { boat: Bench.val('cboat'), job, mast_length: Bench.val('cmast'), date: Bench.val('cdate') };
+}, 'Crane booking requested');
+
+</script>
+</body>
+</html>

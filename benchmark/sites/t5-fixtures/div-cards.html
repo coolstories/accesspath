@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose a plan</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.plan{display:inline-block;border:2px solid #789;padding:8px;margin:4px;cursor:pointer}.plan.on{background:#def}</style></head>
+<body><main id="main"><h1>Choose a plan</h1>
+
+<form id="f">
+ <div class="plans">
+  <div class="plan" data-v="Basic"><b>Basic</b><small>5 GB</small></div>
+  <div class="plan" data-v="Plus"><b>Plus</b><small>50 GB</small></div>
+  <div class="plan" data-v="Pro"><b>Pro</b><small>1 TB</small></div>
+ </div>
+ <input type="hidden" id="plan">
+ <button type="submit">Subscribe</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+document.querySelectorAll('.plan').forEach(p=>p.addEventListener('click',()=>{
+  document.querySelectorAll('.plan').forEach(x=>x.classList.toggle('on',x===p)); document.getElementById('plan').value=p.dataset.v;}));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const v=document.getElementById('plan').value;
+  if(!v) return; apSubmit('div-cards',{plan:v});});
+</script></body></html>

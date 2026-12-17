@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extras and cover | Kestrel Car Hire</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f1efec; }
+.kh-top { background: #262a2f; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+.kh-brand { color: #ff8a3d; font-weight: 800; font-size: 20px; text-decoration: none; text-transform: uppercase; letter-spacing: .08em; }
+.kh-top nav a { color: #f3f3f3; text-decoration: none; margin-left: 18px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+.kh-top nav a:hover { color: #ff8a3d; }
+main { border: 0; border-left: 6px solid #d9661f; }
+h1 { font-size: 24px; text-transform: uppercase; letter-spacing: .03em; }
+button, .btn { background: #d9661f; border-color: #b14f12; border-radius: 4px; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; font-weight: 700; }
+button.secondary { background: #fff; color: #b14f12; }
+.fleet-card { border: 1px solid #c7c2bb; border-radius: 8px; padding: 16px; margin: 16px 0; cursor: pointer; background: #fff7f1; }
+.fleet-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.kh-links li { margin: 8px 0; }
+</style>
+</head>
+<body>
+<header class="kh-top">
+  <a class="kh-brand" href="/sites/h6-carhire/home">Kestrel</a>
+  <nav aria-label="Primary">
+    <a href="/sites/h6-carhire/quote">Get a quote</a>
+    <a href="/sites/h6-carhire/branch-finder">Branches</a>
+    <a href="/sites/h6-carhire/upgrade">Upgrades</a>
+    <a href="/sites/h6-carhire/account">Manage booking</a>
+  </nav>
+</header>
+<main>
+<h1>Add extras and cover</h1>
+<p class="lede">Choose your damage cover and any extras for collection.</p>
+<form id="ex-form" novalidate>
+  <div class="field"><label for="ex-ref">Booking reference</label><input id="ex-ref" type="text" placeholder="KH-"></div>
+  <div class="field"><span class="label">Damage cover</span><kh-cover-picker id="ex-cover"></kh-cover-picker></div>
+  <fieldset><legend>Extras</legend>
+    <label><input type="checkbox" value="Child seat"> Child seat</label>
+    <label><input type="checkbox" value="Snow chains"> Snow chains</label>
+    <label><input type="checkbox" value="Sat-nav"> Sat-nav</label>
+  </fieldset>
+  <button type="submit">Save extras</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-carhire/manage-booking">Change a booking</a>
+  <a href="/sites/h6-carhire/branch-finder">Find a branch</a>
+  <span>Kestrel Car Hire is fictional; no vehicles are hired from this synthetic site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const OPTS = [['Basic', 'Excess 1,200', 'included'], ['Plus', 'Excess 400', '9.00 a day'], ['Full', 'No excess', '16.00 a day']];
+  class KhCoverPicker extends HTMLElement {
+    constructor() {
+      super();
+      this.value = '';
+      const root = this.attachShadow({ mode: 'open' });
+      root.innerHTML = '<style>.wrap{display:flex;gap:10px}.opt{border:1px solid #a39d95;border-radius:8px;padding:10px 14px;cursor:pointer;min-width:150px;background:#fff}'
+        + '.opt b,.opt span{display:block}.opt span{font-size:13px;color:#555}.opt.on{border:2px solid #d9661f;background:#fff1e6}</style>'
+        + '<div class="wrap">' + OPTS.map(function (o) { return '<div class="opt" part="opt" data-v="' + o[0] + '"><b>' + o[0] + '</b><span>' + o[1] + '</span><span>' + o[2] + '</span></div>'; }).join('') + '</div>';
+      const self = this;
+      root.querySelector('.wrap').addEventListener('click', function (e) {
+        const o = e.target.closest('.opt');
+        if (!o) return;
+        self.value = o.dataset.v;
+        root.querySelectorAll('.opt').forEach(function (x) { x.classList.toggle('on', x === o); });
+        self.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    }
+  }
+  customElements.define('kh-cover-picker', KhCoverPicker);
+  Bench.wire(document.getElementById('ex-form'), function () {
+    const ref = Bench.val('ex-ref'), cover = document.getElementById('ex-cover').value;
+    if (!ref) return 'Enter your booking reference.';
+    if (!cover) return 'Choose a damage cover level.';
+    const extras = Array.from(document.querySelectorAll('#ex-form input[type=checkbox]:checked')).map(function (c) { return c.value; });
+    return { ref: ref, cover: cover, extras: extras.join(', ') };
+  }, 'Extras saved to your booking');
+})();
+</script>
+</body>
+</html>

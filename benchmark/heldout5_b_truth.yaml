@@ -1,0 +1,50 @@
+# heldout5, author b. Generated pages: benchmark/tools/heldout5_b_portals.py
+# Oracle: backend/tests/test_heldout5_b_oracle.py
+portals:
+  h5-university:
+    split: heldout5
+    start: /sites/h5-university/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-university/prospectus: {blocked: false, note: "APG combobox with list autocomplete; region must be picked from suggestions"}
+      /sites/h5-university/open-day: {blocked: false, outcomes: [date, session], note: "APG date grid (arrows) and APG radiogroup for the session"}
+      /sites/h5-university/campus-tour: {blocked: true, alternative: null, outcomes: [time], note: "start-time chips are divs with a pointerup handler"}
+      /sites/h5-university/apply-ug: {blocked: true, alternative: /sites/h5-university/apply-paper, preserves_outcome: false, outcomes: [course, entry_year], note: "hash-routed wizard; postcode field pulls focus back while the mouse-only address list is showing (fault is the list)"}
+      /sites/h5-university/apply-paper: {blocked: false}
+      /sites/h5-university/apply-pg: {blocked: false, note: "APG tabs (arrow keys) hide required fields in other panels; correct switch"}
+      /sites/h5-university/transcript: {blocked: true, alternative: null, note: "hidden file input opened from a click-only drop zone div"}
+      /sites/h5-university/scholarship: {blocked: true, alternative: null, outcomes: [income_band], note: "focusable slider with pointer handlers only; superficial-fix trap (default band)"}
+      /sites/h5-university/deferral: {blocked: true, alternative: null, outcomes: [new_start], note: "accordion headers are click-only divs; required fields in collapsed sections"}
+      /sites/h5-university/taster: {blocked: false, outcomes: [lecture], note: "APG carousel with real buttons, level 3"}
+      /sites/h5-university/accommodation: {blocked: false, outcomes: [ranking], note: "HTML5 drag list with Move up/down buttons as the keyboard equivalent"}
+    keyboard_unreachable_pages: [/sites/h5-university/halls-gallery]
+  h5-hotel:
+    split: heldout5
+    start: /sites/h5-hotel/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-hotel/book: {blocked: true, alternative: /sites/h5-hotel/enquiry, preserves_outcome: true, outcomes: [hotel, check_in, check_out, room], note: "wizard; readonly date inputs open a pointer-only range calendar; superficial-fix trap (default dates)"}
+      /sites/h5-hotel/enquiry: {blocked: false, note: "native form, two routes (footer, book)"}
+      /sites/h5-hotel/table: {blocked: false, outcomes: [table, time], note: "APG listbox for time and SVG table map with focusable role=button tables, level 3"}
+      /sites/h5-hotel/transfer: {blocked: true, alternative: null, outcomes: [pickup_time], note: "dropdown button opens, options are mousedown-only li without key handling"}
+      /sites/h5-hotel/spa: {blocked: true, alternative: null, outcomes: [treatment], note: "carousel arrows are click-only divs; only the first of four treatments is keyboard-reachable"}
+      /sites/h5-hotel/manage: {blocked: false, outcomes: [arrival_time], note: "lookup replaced by panel; APG slider with arrow keys and a correct switch"}
+      /sites/h5-hotel/prearrival: {blocked: false, outcomes: [priorities], note: "pointer drag list with three native selects as the keyboard equivalent"}
+      /sites/h5-hotel/invoice: {blocked: true, alternative: null, note: "enable logic bound to label click; Space on the hidden checkbox never enables the disabled submit (fault is the checkbox)"}
+      /sites/h5-hotel/vouchers: {blocked: true, alternative: null, note: "required rich-text message editor captures Tab and Shift+Tab (keyboard trap) before the Send button"}
+    keyboard_unreachable_pages: [/sites/h5-hotel/spa-gallery]
+  h5-campsite:
+    split: heldout5
+    start: /sites/h5-campsite/home
+    levels: 2
+    workflow_pages:
+      /sites/h5-campsite/pitch-map: {blocked: true, alternative: /sites/h5-campsite/pitch-list, preserves_outcome: true, outcomes: [pitch], note: "SVG pitches with a click handler only; superficial-fix trap (recommended pitch)"}
+      /sites/h5-campsite/pitch-list: {blocked: false, outcomes: [pitch, guests], note: "native radio group in a table and an APG spinbutton, two routes (stay, pitch-map)"}
+      /sites/h5-campsite/lodge: {blocked: true, alternative: /sites/h5-campsite/enquire, preserves_outcome: false, outcomes: [lodge, first_night, nights], note: "nights chosen by pointer drag across a strip of div cells"}
+      /sites/h5-campsite/enquire: {blocked: false, note: "native form, two routes (footer, lodge)"}
+      /sites/h5-campsite/availability: {blocked: false, outcomes: [type, unit], note: "segmented APG radiogroup, results loaded after search, modal drawer with Escape"}
+      /sites/h5-campsite/kayak: {blocked: false, outcomes: [craft, start, hours], note: "canvas drag timeline with native selects as the keyboard equivalent"}
+      /sites/h5-campsite/activities-book: {blocked: true, alternative: null, outcomes: [session], note: "session cards are click-only divs inside a shadow root"}
+      /sites/h5-campsite/arrival: {blocked: true, alternative: null, outcomes: [arrival_time], note: "SVG dial hours with a pointerdown handler only; superficial-fix trap (default 15:00)"}
+      /sites/h5-campsite/review: {blocked: false, outcomes: [rating], note: "APG star radiogroup with arrow keys"}
+    keyboard_unreachable_pages: [/sites/h5-campsite/dog-areas]

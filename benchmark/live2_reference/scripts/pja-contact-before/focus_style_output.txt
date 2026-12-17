@@ -1,0 +1,24 @@
+1 {'tag': 'A', 'name': 'http://pauljadam.com/bootcamp/', 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(35, 82, 124)', 'labels': None, 'placeholder': None}
+2 {'tag': 'A', 'name': 'Bootcamp', 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(255, 255, 255)', 'labels': None, 'placeholder': None}
+3 {'tag': 'A', 'name': 'Contact', 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(255, 255, 255)', 'labels': None, 'placeholder': None}
+4 {'tag': 'A', 'name': 'Contact After WAI-ARIA', 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(255, 255, 255)', 'labels': None, 'placeholder': None}
+5 {'tag': 'A', 'name': 'Contact After HTML5', 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(255, 255, 255)', 'labels': None, 'placeholder': None}
+6 {'tag': 'A', 'name': 'Collapse', 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(255, 255, 255)', 'labels': None, 'placeholder': None}
+7 {'tag': 'A', 'name': 'Collapse After', 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(255, 255, 255)', 'labels': None, 'placeholder': None}
+8 {'tag': 'INPUT', 'name': 'firstName', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(143, 187, 221)', 'labels': 0, 'placeholder': 'First Name *'}
+9 {'tag': 'INPUT', 'name': 'lastName', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(155, 190, 218)', 'labels': 0, 'placeholder': 'Last Name *'}
+10 {'tag': 'INPUT', 'name': 'email', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(153, 190, 218)', 'labels': 0, 'placeholder': 'Email Address *'}
+11 {'tag': 'INPUT', 'name': 'phone', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(153, 190, 219)', 'labels': 0, 'placeholder': 'Phone # *'}
+12 {'tag': 'INPUT', 'name': 'street', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(151, 189, 219)', 'labels': 0, 'placeholder': 'Street Address *'}
+13 {'tag': 'INPUT', 'name': 'apt', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(153, 189, 219)', 'labels': 0, 'placeholder': 'Apt, Suite or Floor (Optional)'}
+14 {'tag': 'INPUT', 'name': 'lastName', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(164, 193, 215)', 'labels': 0, 'placeholder': 'City *'}
+15 {'tag': 'SELECT', 'name': 'state', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(154, 190, 218)', 'labels': 0, 'placeholder': None}
+16 {'tag': 'INPUT', 'name': 'zip', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(155, 190, 218)', 'labels': 0, 'placeholder': 'Zip Code *'}
+17 {'tag': 'INPUT', 'name': 'website', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(153, 190, 218)', 'labels': 0, 'placeholder': 'Website *'}
+18 {'tag': 'INPUT', 'name': 'emailMe', 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(51, 51, 51)', 'labels': 0, 'placeholder': None}
+19 {'tag': 'INPUT', 'name': 'callMe', 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(51, 51, 51)', 'labels': 0, 'placeholder': None}
+20 {'tag': 'INPUT', 'name': 'mailMe', 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(51, 51, 51)', 'labels': 0, 'placeholder': None}
+21 {'tag': 'TEXTAREA', 'name': 'message', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(145, 187, 221)', 'labels': 0, 'placeholder': 'Message *'}
+22 {'tag': 'BUTTON', 'name': 'Submit Contact Form', 'outline': 'none 0px rgb(85, 85, 85)', 'boxShadow': 'rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset, rgba(102, 175, 2', 'border': 'rgb(155, 190, 218)', 'labels': 0, 'placeholder': None}
+23 {'tag': 'A', 'name': 'PaulJAdam', 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(35, 82, 124)', 'labels': None, 'placeholder': None}
+24 {'tag': 'A', 'name': "Deque's", 'outline': 'auto 5px rgb(0, 95, 204)', 'boxShadow': 'none', 'border': 'rgb(35, 82, 124)', 'labels': None, 'placeholder': None}

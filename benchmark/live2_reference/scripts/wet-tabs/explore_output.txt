@@ -1,0 +1,305 @@
+title: Tabbed Interface - Working examples - Web Experience Toolkit url: https://wet-boew.github.io/v4.0-ci/demos/tabs/tabs-en.html
+[
+ "H2 Language selection",
+ "H2 Search and menus",
+ "H3 Search",
+ "H3 Language selection",
+ "H3 Topics menu",
+ "H3 About this site",
+ "H2 Search",
+ "H2 Topics menu",
+ "H2 Breadcrumb Navigation",
+ "H1 Tabbed Interface",
+ "H2 Purpose",
+ "H2 Example 1",
+ "H2 Example 2",
+ "H2 Example 3",
+ "H2 About this site",
+ "H3 Contact us",
+ "H3 About",
+ "H3 News",
+ "H3 Stay connected"
+]
+[
+ {
+  "i": 0,
+  "id": "wb-auto-2",
+  "cls": "wb-tabs wb-init wb-tabs-inited tabs-acc",
+  "data": {},
+  "prevHeading": "Example 1",
+  "tabs": [
+   {
+    "text": "Example 1",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 2",
+    "sel": "true",
+    "ti": 0,
+    "tag": "A"
+   },
+   {
+    "text": "Example 3\n(line 2)",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 1",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 2",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 3(line 2)",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   }
+  ],
+  "panels": 3,
+  "controls": [],
+  "visible": true
+ },
+ {
+  "i": 1,
+  "id": "wb-auto-6",
+  "cls": "wb-tabs ignore-session wb-init wb-tabs-inited tabs-acc",
+  "data": {},
+  "prevHeading": "Example 2",
+  "tabs": [
+   {
+    "text": "Example 1",
+    "sel": "true",
+    "ti": 0,
+    "tag": "A"
+   },
+   {
+    "text": "Example 2",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 3",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 1",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 2",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 3",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   }
+  ],
+  "panels": 3,
+  "controls": [],
+  "visible": true
+ },
+ {
+  "i": 2,
+  "id": "wb-auto-10",
+  "cls": "wb-tabs wb-init wb-tabs-inited tabs-acc",
+  "data": {},
+  "prevHeading": "Example 3",
+  "tabs": [
+   {
+    "text": "Example 1",
+    "sel": "true",
+    "ti": 0,
+    "tag": "A"
+   },
+   {
+    "text": "Example 2",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 3",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 4",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 5",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 6",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 7",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 8",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 9",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 10",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 11",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 12",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 13",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 14",
+    "sel": "false",
+    "ti": -1,
+    "tag": "A"
+   },
+   {
+    "text": "Example 1",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 2",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 3",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 4",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 5",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 6",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 7",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 8",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 9",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 10",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 11",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 12",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 13",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   },
+   {
+    "text": "Example 14",
+    "sel": "true",
+    "ti": 0,
+    "tag": "SUMMARY"
+   }
+  ],
+  "panels": 14,
+  "controls": [],
+  "visible": true
+ }
+]
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tune-up · SPOKESHAVE CYCLE WORKS</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #e9eef0; }
+.site-header { background: #0f4c5c; }
+.site-header .brand { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; }
+main { border-left: 6px solid #e36414; }
+h1 { font-family: ui-monospace, Menlo, Consolas, monospace; }
+button, .btn { background: #0f4c5c; border-color: #0f4c5c; text-transform: uppercase; letter-spacing: .05em; font-size: 13px; }
+.site-footer a { color: #0f4c5c; }
+.aside { margin-top: 18px; font-size: 14px; }
+.rail { position: relative; width: 300px; height: 10px; background: #c8d4d8; border-radius: 5px; margin: 22px 0 8px; cursor: pointer; }
+.rail::before { content: ''; position: absolute; left: -10px; right: -10px; top: -14px; bottom: -14px; }
+.knob { position: absolute; top: -8px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: #e36414; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.ticks { display: flex; justify-content: space-between; width: 300px; font-size: 13px; color: #4d5c61; }
+.ticks span:first-child { visibility: hidden; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">SPOKESHAVE CYCLE WORKS</span><nav><a href="/sites/portal-repair/home">Home</a></nav></header>
+<main>
+<h1>Book a tune-up</h1>
+<p class="lede">Drop your bike off before 10:00 and collect it the same evening.</p>
+<form id="tu" novalidate>
+  <div class="field"><label for="tu-name">Name</label><input type="text" id="tu-name"></div>
+  <div class="field"><label for="tu-bike">Bike type</label>
+    <select id="tu-bike"><option value="">Choose&hellip;</option><option>Road</option><option>Mountain</option><option>Hybrid</option><option>Cargo</option><option>Kids'</option></select></div>
+  <div class="field"><span class="label" id="tu-lab">Service depth</span>
+    <div class="rail" id="tu-rail"><div class="knob" id="tu-depth" role="slider" tabindex="0" aria-labelledby="tu-lab" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-valuetext="Not chosen" style="left:0%"></div></div>
+    <div class="ticks"><span>&nbsp;</span><span>Basic</span><span>Standard</span><span>Complete</span></div>
+    <p id="tu-out" class="hint" aria-live="polite">Slide to choose: Basic (adjust and lube), Standard (plus brakes and gears), Complete (strip and rebuild).</p></div>
+  <div class="field"><label for="tu-day">Drop-off day</label>
+    <select id="tu-day"><option value="">Choose&hellip;</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
+  <button type="submit">Book tune-up</button>
+</form>
+<p class="aside">Rather talk to a mechanic first? <a href="/sites/portal-repair/tuneup-phone">Ask for a call-back</a> (a $4 booking fee applies).</p>
+</main>
+<footer class="site-footer">Spokeshave Cycle Works (fictional shop). <a href="/sites/portal-repair/home">Workshop home</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const STOPS = ['Not chosen', 'Basic', 'Standard', 'Complete'];
+  const rail = document.getElementById('tu-rail');
+  const knob = document.getElementById('tu-depth');
+  let depth = 0;
+  let dragging = false;
+  function setFromX(x) {
+    const r = rail.getBoundingClientRect();
+    const f = Math.min(1, Math.max(0, (x - r.left) / r.width));
+    depth = Math.max(1, Math.round(f * 3));
+    knob.style.left = (depth / 3 * 100) + '%';
+    knob.setAttribute('aria-valuenow', String(depth));
+    knob.setAttribute('aria-valuetext', STOPS[depth]);
+    document.getElementById('tu-out').textContent = 'Service depth: ' + STOPS[depth];
+  }
+  rail.addEventListener('mousedown', (e) => { e.preventDefault(); dragging = true; setFromX(e.clientX); });
+  document.addEventListener('mousemove', (e) => { if (dragging) setFromX(e.clientX); });
+  document.addEventListener('mouseup', () => { dragging = false; });
+  Bench.wire(document.getElementById('tu'), () => {
+    if (!Bench.val('tu-name')) return 'Add your name.';
+    if (!Bench.val('tu-bike')) return 'Choose the bike type.';
+    if (depth < 1) return 'Choose a service depth.';
+    if (!Bench.val('tu-day')) return 'Choose a drop-off day.';
+    return { name: Bench.val('tu-name'), bike: Bench.val('tu-bike'), depth: STOPS[depth], day: Bench.val('tu-day') };
+  }, 'Tune-up booked');
+})();
+</script>
+</body>
+</html>

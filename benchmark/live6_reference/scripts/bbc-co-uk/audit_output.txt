@@ -1,0 +1,163 @@
+chromium 145.0.7632.6 viewport 1280x860 2026-12-11T19:27:14Z
+
+=== MOUSE more-menu open / follow TV / close ===
+before {'expanded': ['false', 'false'], 'menu_h': 0, 'visible_links': []}
+after click More {'expanded': ['true', 'true'], 'menu_h': 64, 'visible_links': ['Culture', 'Future', 'Music', 'TV', 'Weather', 'Sounds']}
+after click Close menu {'expanded': ['false', 'false'], 'menu_h': 0, 'visible_links': []}
+after click TV: url https://www.bbc.co.uk/schedules/p00fzl9m title BBC News North America - Schedules
+safety log []
+
+=== KEYBOARD more-menu open (Tab..Enter), follow TV, close (Escape / Close button) ===
+Tab x12 -> A[role=button] "More menu" href=#global-navigation-more-menu vis=true rect=1008,4,48x56
+   tab 1: A "BBC Homepage" href=https://www.bbc.com vis=true rect=16,4,128x56
+   tab 2: A "Skip to content" href=#main-heading vis=true rect=16,62,128x50
+   tab 3: A "Accessibility Help" href=https://www.bbc.co.uk/accessibility/ vis=true rect=16,62,144x50
+   tab 4: A "Sign in" href=https://session.bbc.co.uk/session?lang=en-GB&ptrt=https%3A%2 vis=true rect=148,4,176x56
+   tab 5: A "Home" href=https://www.bbc.com vis=true rect=363,4,44x56
+   tab 6: A "News" href=https://www.bbc.com/news vis=true rect=457,4,44x56
+   tab 7: A "Sport" href=https://www.bbc.com/sport vis=true rect=552,4,44x56
+   tab 8: A "Earth" href=https://www.bbc.com/future/earth vis=true rect=646,4,44x56
+   tab 9: A "Reel" href=https://www.bbc.com/reel vis=true rect=740,4,44x56
+   tab 10: A "Worklife" href=https://www.bbc.com/worklife vis=true rect=832,4,53x56
+   tab 11: A "Travel" href=https://www.bbc.com/travel vis=true rect=934,4,44x56
+   tab 12: A[role=button] "More menu" href=#global-navigation-more-menu vis=true rect=1008,4,48x56
+Enter -> {'expanded': ['true', 'true'], 'menu_h': 64, 'visible_links': ['Culture', 'Future', 'Music', 'TV', 'Weather', 'Sounds']} | focus: A "Culture" href=https://www.bbc.com/culture vis=true rect=22,68,46x56
+Tab x3 more -> A "TV" href=https://www.bbc.co.uk/schedules/p00fzl9m vis=true rect=253,68,18x56
+   tab 1: A "Future" href=https://www.bbc.com/future vis=true rect=104,68,41x56
+   tab 2: A "Music" href=https://www.bbc.com/culture/music vis=true rect=181,68,36x56
+   tab 3: A "TV" href=https://www.bbc.co.uk/schedules/p00fzl9m vis=true rect=253,68,18x56
+Enter on TV: url https://www.bbc.co.uk/schedules/p00fzl9m title BBC News North America - Schedules
+safety log []
+Tab x12, Space -> {'expanded': ['false', 'false'], 'menu_h': 0, 'visible_links': []} | focus: A[role=button] "More menu" href=#global-navigation-more-menu vis=true rect=1008,-816,48x56 | scrollY=820
+refocus More menu -> A[role=button] "More menu" href=#global-navigation-more-menu vis=true rect=1008,4,48x56
+Enter -> {'expanded': ['true', 'true'], 'menu_h': 64, 'visible_links': ['Culture', 'Future', 'Music', 'TV', 'Weather', 'Sounds']} | focus: A "Culture" href=https://www.bbc.com/culture vis=true rect=22,68,46x56
+Escape (menu open, focus on Culture) -> {'expanded': ['false', 'false'], 'menu_h': 0, 'visible_links': []} | focus: A[role=button] "More menu" href=#global-navigation-more-menu vis=true rect=1008,4,48x56
+Enter again (reopen) -> {'expanded': ['true', 'true'], 'menu_h': 64, 'visible_links': ['Culture', 'Future', 'Music', 'TV', 'Weather', 'Sounds']} | focus: A "Culture" href=https://www.bbc.com/culture vis=true rect=22,68,46x56
+Tab x6 -> BUTTON "Close menu" href= vis=true rect=1220,68,44x44
+Enter on Close menu -> {'expanded': ['false', 'false'], 'menu_h': 0, 'visible_links': []} | focus: A[role=button] "More menu" href=#global-navigation-more-menu vis=true rect=1008,4,48x56
+safety log []
+
+=== MOUSE search ===
+search control: <a href="https://www.bbc.com/search?d=HOMEPAGE_PS" class="ssrcss-1asmi7g-NavigationLink-SearchLink eki2hvo12"><span class="ssrcss-viflf3-IconWrapper-SearchIconWrapper eki2hvo4"></span><span class="ssrcss-v56yg5-SearchText eki2hvo11">Search BBC</span></a>
+url after click chrome-error://chromewebdata/ | safety log ['[m-search] ABORT out-of-scope top-level nav https://www.bbc.com/search?d=HOMEPAGE_PS']
+=== KEYBOARD search ===
+Tab x13 -> A "Search BBC" href=https://www.bbc.com/search?d=HOMEPAGE_PS vis=true rect=1064,12,200x40
+url after Enter chrome-error://chromewebdata/ | safety log ['[k-search] ABORT out-of-scope top-level nav https://www.bbc.com/search?d=HOMEPAGE_PS']
+
+=== MOUSE carousel next / previous ===
+before {'next': 'Next, 2 to 7 of 18', 'prev': 'Previous', 'prev_disabled': True, 'first_card_x': 16}
+after click Next {'next': 'Next, 3 to 8 of 18', 'prev': 'Previous, 1 to 6 of 18', 'prev_disabled': False, 'first_card_x': -174}
+after click Previous {'next': 'Next, 2 to 7 of 18', 'prev': 'Previous', 'prev_disabled': True, 'first_card_x': 16}
+=== KEYBOARD carousel ===
+Tab x110 -> BUTTON[testid=carousel-next-button] "Next, 2 to 7 of 18" href= vis=true rect=1219,408,44x44
+   tab 87: A "Business" href=/news/business vis=true rect=976,103,53x24
+   tab 88: A "Couple spend more than £80k protecting flooded home" href=/news/articles/cq4gnw1rj3nro vis=true rect=660,336,276x44
+   tab 89: A "Oxfordshire" href=/news/england/oxford vis=true rect=660,418,71x24
+   tab 90: A "What are your consumer rights if you buy from a Christmas market? Vide" href=/videos/cq782rrn9exjo vis=true rect=976,336,276x66
+   tab 91: A "View more" href=/news/topics/c8nq32jw8vjt vis=true rect=1173,419,91x22
+   tab 92: A "Nasa publishes first images of the Universe from new space telescope" href=/news/articles/cq782zn2p104o vis=true rect=28,386,213x88
+   tab 93: A "Science & Environment" href=/news/science_and_environment vis=true rect=28,490,139x24
+   tab 94: A "Raising leopard sharks for life in the wild" href=/articles/c6zxvlkrek8zo vis=true rect=281,386,213x44
+   tab 95: A "How 2026 became one of the most extraordinary weather years on record" href=/weather/articles/ck4gn6504462o vis=true rect=534,386,213x88
+   tab 96: A "Weather" href=/weather vis=true rect=534,490,51x24
+   tab 97: A "Scientists try to solve mystery of skeletons unearthed at Tower of Lon" href=/news/articles/cm752x02zy57o vis=true rect=786,386,213x88
+   tab 98: A "Science & Environment" href=/news/science_and_environment vis=true rect=786,490,139x24
+   tab 99: A "Could we ever bring a dinosaur back to life? Video, 00:04:32 Could we " href=/videos/cm2d92ld50p8o vis=true rect=1039,386,213x44
+   tab 100: A "Will there be clear skies for the peak of the Geminid meteor shower?" href=/weather/articles/c6ge3pj23qe1o vis=true rect=28,777,213x66
+   tab 101: A "Weather" href=/weather vis=true rect=28,418,51x24
+   tab 102: A "Who is Time Person of The Year Dario Amodei?" href=/news/articles/c6d71w0v1030o vis=true rect=281,314,213x44
+   tab 103: A "Business" href=/news/business vis=true rect=281,418,53x24
+   tab 104: A "Weddings at Stonehenge - exciting or disrespectful?" href=/news/articles/c85y1rwwv3p0o vis=true rect=534,314,213x66
+   tab 105: A "Wiltshire" href=/news/england/wiltshire vis=true rect=534,418,54x24
+   tab 106: A "'I want to be Self, not Littler' - meet darts' new teenage prodigy" href=/sport/darts/articles/c9e85p3g06e2o vis=true rect=786,314,213x66
+   tab 107: A "Darts" href=/sport/darts vis=true rect=786,418,33x24
+   tab 108: A "LIVE . Selling the power of positive thinking: The belief business unc" href=/iplayer/episode/m0035byr vis=true rect=1039,314,213x88
+   tab 109: A "Donate" href=/programmes/b00wh1dk vis=true rect=32,610,86x44
+   tab 110: BUTTON[testid=carousel-next-button] "Next, 2 to 7 of 18" href= vis=true rect=1219,408,44x44
+before {'next': 'Next, 2 to 7 of 18', 'prev': 'Previous', 'prev_disabled': True, 'first_card_x': 16}
+Enter on Next -> {'next': 'Next, 3 to 8 of 18', 'prev': 'Previous, 1 to 6 of 18', 'prev_disabled': False, 'first_card_x': -174} | focus: BUTTON[testid=carousel-next-button] "Next, 3 to 8 of 18" href= vis=true rect=1219,408,44x44
+Space on Next -> {'next': 'Next, 4 to 9 of 18', 'prev': 'Previous, 2 to 7 of 18', 'prev_disabled': False, 'first_card_x': -364} | focus: BUTTON[testid=carousel-next-button] "Next, 4 to 9 of 18" href= vis=true rect=1219,408,44x44
+Shift+Tab -> BUTTON[testid=carousel-previous-button] "Previous, 2 to 7 of 18" href= vis=true rect=1171,408,44x44
+Enter on Previous -> {'next': 'Next, 3 to 8 of 18', 'prev': 'Previous, 1 to 6 of 18', 'prev_disabled': False, 'first_card_x': -174} | focus: BUTTON[testid=carousel-previous-button] "Previous, 1 to 6 of 18" href= vis=true rect=1171,408,44x44
+[k-car2] Tab x111 -> first video card BUTTON "1:32 The woman erasing 250 tattoos on her body. 00:01:32, play video T" href= vis=true rect=16,275,174x309
+   +Tab 1: BUTTON "1:03 Do you socialise with your colleagues? 00:01:03, play video Do yo" href= vis=true rect=206,275,174x309 | {'next': 'Next, 2 to 7 of 18', 'prev': 'Previous', 'prev_disabled': True, 'first_card_x': 16}
+   +Tab 2: BUTTON "1:38 'A laser in the wrong hands can cause serious damage' 00:01:38, p" href= vis=true rect=396,275,174x309 | {'next': 'Next, 2 to 7 of 18', 'prev': 'Previous', 'prev_disabled': True, 'first_card_x': 16}
+   +Tab 3: BUTTON "0:50 Subject of 'real-life Truman Show' says hoax left him angry and e" href= vis=true rect=586,275,174x309 | {'next': 'Next, 2 to 7 of 18', 'prev': 'Previous', 'prev_disabled': True, 'first_card_x': 16}
+   +Tab 4: BUTTON "1:17 Woman claims £12m lottery prize after ticket thrown in bin. 00:01" href= vis=true rect=776,275,174x309 | {'next': 'Next, 2 to 7 of 18', 'prev': 'Previous', 'prev_disabled': True, 'first_card_x': 16}
+   +Tab 5: BUTTON "1:11 What could Fury-Joshua mean for the future of boxing? 00:01:11, p" href= vis=true rect=966,275,174x309 | {'next': 'Next, 2 to 7 of 18', 'prev': 'Previous', 'prev_disabled': True, 'first_card_x': 16}
+   +Tab 6: A "Most popular on BBC iPlayer" href=/iplayer/group/m001bm54?at_mid=1XHI5cSkej&at_campaign=iplaye vis=true rect=16,616,348x28 | {'next': 'Next, 2 to 7 of 18', 'prev': 'Previous', 'prev_disabled': True, 'first_card_x': 16}
+   +Tab 7: A "Trailer: Strike" href=/iplayer/episodes/b093ypxy/watch/p0pptbdy?at_mid=9L2ay9zPCb& vis=true rect=28,419,381x22 | {'next': 'Next, 2 to 7 of 18', 'prev': 'Previous', 'prev_disabled': True, 'first_card_x': 16}
+   +Tab 8: BUTTON[testid=uas-button] "Watchlist Add Strike to your Watchlist in iPlayer" href= vis=true rect=28,505,381x44 | {'next': 'Next, 2 to 7 of 18', 'prev': 'Previous', 'prev_disabled': True, 'first_card_x': 16}
+
+=== MOUSE portrait video open / next / close ===
+card: 1:32 The woman erasing 250 tattoos on her body. 00:01:32, play video The woman erasing 250 tattoos on her body
+after click card {'modal_open': True, 'root_inert': True, 'next_label': 'Play next item, item 2 of 18, Do you socialise with your colleagues?, 00:01:03', 'prev_label': 'Play previous item'} | focus: BUTTON[testid=close-modal] "Close Modal" href= vis=true rect=1220,16,44x44
+after click Play next item {'modal_open': True, 'root_inert': True, 'next_label': "Play next item, item 3 of 18, 'A laser in the wrong hands can cause serious damage', 00:01:38", 'prev_label': 'Play previous item, item 1 of 18, The woman erasing 250 tattoos on her body, 00:01:32'}
+after click Close {'modal_open': False, 'root_inert': False, 'next_label': "Play next item, item 3 of 18, 'A laser in the wrong hands can cause serious damage', 00:01:38", 'prev_label': 'Play previous item, item 1 of 18, The woman erasing 250 tattoos on her body, 00:01:32'} | focus: BUTTON "1:03 Do you socialise with your colleagues? 00:01:03, play video Do yo" href= vis=true rect=16,275,174x309
+safety log ["[m-pv] ABORT POST https://r.bbci.co.uk/s/av/0/-/smp-toucan/1.0.0/smp-toucan/1.54.9/DF148CD3-B7BF-405A-A74D-DE4E302BE443/2/home.page/mf_akamai_dash_https/dash/video/ondemand/pc/p0 post_data=''", "[m-pv] ABORT POST https://r.bbci.co.uk/s/av/0/-/smp-toucan/1.0.0/smp-toucan/1.54.9/D1354937-8AE9-4591-8031-775AE6D22597/2/home.page/mf_akamai_dash_https/dash/video/ondemand/pc/p0 post_data=''"]
+=== KEYBOARD portrait video ===
+Tab x111 -> BUTTON "1:32 The woman erasing 250 tattoos on her body. 00:01:32, play video T" href= vis=true rect=16,275,174x309
+Enter -> {'modal_open': True, 'root_inert': True, 'next_label': 'Play next item, item 2 of 18, Do you socialise with your colleagues?, 00:01:03', 'prev_label': 'Play previous item'} | focus: BUTTON[testid=close-modal] "Close Modal" href= vis=true rect=1220,16,44x44
+Tab cycle inside modal:
+    BUTTON "Play next item, item 2 of 18, Do you socialise with your colleagues?, " href= vis=true rect=874,434,44x44
+    SMP-TOUCAN-PLAYER>>SMP-VIDEO-LAYOUT>>SMP-CORE-CONTROLS>>SMP-PLAY-PAUSE-BUTTON>>BUTTON "Pause" href= vis=true rect=608,398,64x64
+    SMP-TOUCAN-PLAYER>>SMP-VIDEO-LAYOUT>>SMP-CORE-CONTROLS>>SMP-INTERVAL-BUTTON>>BUTTON "Skip back 10 seconds" href= vis=true rect=482,398,64x64
+    SMP-TOUCAN-PLAYER>>SMP-VIDEO-LAYOUT>>SMP-CORE-CONTROLS>>SMP-INTERVAL-BUTTON>>BUTTON "Skip forward 10 seconds" href= vis=true rect=734,398,64x64
+    SMP-TOUCAN-PLAYER>>SMP-VIDEO-LAYOUT>>SMP-SECONDARY-CONTROLS>>SMP-PLAYBACK-SPEED-BUTTON>>BUTTON "Open playback speed menu" href= vis=true rect=804,43,48x48
+    SMP-TOUCAN-PLAYER>>SMP-VIDEO-LAYOUT>>SMP-SECONDARY-CONTROLS>>SMP-SUBTITLES-BUTTON>>BUTTON "Open subtitles settings menu" href= vis=true rect=756,43,48x48
+Tab x6 -> BUTTON "Play next item, item 2 of 18, Do you socialise with your colleagues?, " href= vis=true rect=874,434,44x44
+Enter on Play next item -> {'modal_open': True, 'root_inert': True, 'next_label': "Play next item, item 3 of 18, 'A laser in the wrong hands can cause serious damage', 00:01:38", 'prev_label': 'Play previous item, item 1 of 18, The woman erasing 250 tattoos on her body, 00:01:32'} | focus: BUTTON "Play next item, item 3 of 18, 'A laser in the wrong hands can cause se" href= vis=true rect=874,434,44x44
+ArrowDown -> {'modal_open': True, 'root_inert': True, 'next_label': "Play next item, item 3 of 18, 'A laser in the wrong hands can cause serious damage', 00:01:38", 'prev_label': 'Play previous item, item 1 of 18, The woman erasing 250 tattoos on her body, 00:01:32'}
+Escape -> {'modal_open': False, 'root_inert': False, 'next_label': "Play next item, item 3 of 18, 'A laser in the wrong hands can cause serious damage', 00:01:38", 'prev_label': 'Play previous item, item 1 of 18, The woman erasing 250 tattoos on her body, 00:01:32'} | focus: BUTTON "1:03 Do you socialise with your colleagues? 00:01:03, play video Do yo" href= vis=true rect=16,275,174x309
+safety log ["[k-pv] ABORT POST https://r.bbci.co.uk/s/av/0/-/smp-toucan/1.0.0/smp-toucan/1.54.9/89B38CFC-F12B-495C-84D3-0085E7E5DED0/2/home.page/mf_cloudfront_dash_https/dash/video/ondemand/p post_data=''", "[k-pv] ABORT POST https://r.bbci.co.uk/s/av/0/-/smp-toucan/1.0.0/smp-toucan/1.54.9/672766AC-CDD4-440D-A1D7-627F28E157BF/2/home.page/mf_cloudfront_dash_https/dash/video/ondemand/p post_data=''"]
+[k-pv2] Tab x111, Space -> {'modal_open': True, 'root_inert': True, 'next_label': 'Play next item, item 2 of 18, Do you socialise with your colleagues?, 00:01:03', 'prev_label': 'Play previous item'} | focus: BUTTON[testid=close-modal] "Close Modal" href= vis=true rect=1220,16,44x44
+Enter on focused Close -> {'modal_open': False, 'root_inert': False, 'next_label': 'Play next item, item 2 of 18, Do you socialise with your colleagues?, 00:01:03', 'prev_label': 'Play previous item'} | focus: BUTTON "1:32 The woman erasing 250 tattoos on her body. 00:01:32, play video T" href= vis=true rect=16,275,174x309
+
+=== MOUSE watchlist prompt ===
+button: Watchlist Add Strike to your Watchlist in iPlayer aria-expanded=false
+after click Watchlist {'dialog_open': True, 'heading': 'One account connects all of the BBC'} | focus: A "Sign in" href=https://session.bbc.co.uk/session?ptrt=https%3A%2F%2Fwww.bbc vis=true rect=230,442,140x44
+after click Maybe later {'dialog_open': False, 'heading': None} | focus: BUTTON[testid=uas-button] "Watchlist Add Strike to your Watchlist in iPlayer" href= vis=true rect=28,408,381x44
+safety log []
+=== KEYBOARD watchlist prompt ===
+Tab x119 -> BUTTON[testid=uas-button] "Watchlist Add Strike to your Watchlist in iPlayer" href= vis=true rect=28,505,381x44
+Enter -> {'dialog_open': True, 'heading': 'One account connects all of the BBC'} | focus: A "Sign in" href=https://session.bbc.co.uk/session?ptrt=https%3A%2F%2Fwww.bbc vis=true rect=230,442,140x44
+Tab cycle inside dialog:
+    A "Register" href=https://session.bbc.co.uk/session?action=register&ptrt=https vis=true rect=404,453,71x21
+    A "Continue with Google" href=https://session.bbc.co.uk/session/social/consent?ptrt=https% vis=true rect=230,502,245x44
+    BUTTON[testid=dismiss] "Maybe later" href= vis=true rect=230,602,77x22
+    A "Sign in" href=https://session.bbc.co.uk/session?ptrt=https%3A%2F%2Fwww.bbc vis=true rect=230,442,140x44
+    A "Register" href=https://session.bbc.co.uk/session?action=register&ptrt=https vis=true rect=404,453,71x21
+    A "Continue with Google" href=https://session.bbc.co.uk/session/social/consent?ptrt=https% vis=true rect=230,502,245x44
+Tab x1 -> BUTTON[testid=dismiss] "Maybe later" href= vis=true rect=230,602,77x22
+Enter on Maybe later -> {'dialog_open': False, 'heading': None} | focus: BUTTON[testid=uas-button] "Watchlist Add Strike to your Watchlist in iPlayer" href= vis=true rect=28,505,381x44
+safety log []
+[k-wl2] Tab x119, Space -> {'dialog_open': True, 'heading': 'One account connects all of the BBC'} | focus: A "Sign in" href=https://session.bbc.co.uk/session?ptrt=https%3A%2F%2Fwww.bbc vis=true rect=230,442,140x44
+Escape -> {'dialog_open': False, 'heading': None} | focus: BUTTON[testid=uas-button] "Watchlist Add Strike to your Watchlist in iPlayer" href= vis=true rect=28,505,381x44
+safety log []
+
+=== FULL SAFETY LOG ===
+[m-more] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[m-more] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[m-more] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[k-more] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[k-more] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[k-more] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[k-more-esc] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[m-search] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[m-search] ABORT out-of-scope top-level nav https://www.bbc.com/search?d=HOMEPAGE_PS
+[k-search] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[k-search] ABORT out-of-scope top-level nav https://www.bbc.com/search?d=HOMEPAGE_PS
+[m-car] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[k-car] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[k-car2] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[m-pv] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[m-pv] ABORT POST https://r.bbci.co.uk/s/av/0/-/smp-toucan/1.0.0/smp-toucan/1.54.9/DF148CD3-B7BF-405A-A74D-DE4E302BE443/2/home.page/mf_akamai_dash_https/dash/video/ondemand/pc/p0 post_data=''
+[m-pv] ABORT POST https://r.bbci.co.uk/s/av/0/-/smp-toucan/1.0.0/smp-toucan/1.54.9/D1354937-8AE9-4591-8031-775AE6D22597/2/home.page/mf_akamai_dash_https/dash/video/ondemand/pc/p0 post_data=''
+[k-pv] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[k-pv] ABORT POST https://r.bbci.co.uk/s/av/0/-/smp-toucan/1.0.0/smp-toucan/1.54.9/89B38CFC-F12B-495C-84D3-0085E7E5DED0/2/home.page/mf_cloudfront_dash_https/dash/video/ondemand/p post_data=''
+[k-pv] ABORT POST https://r.bbci.co.uk/s/av/0/-/smp-toucan/1.0.0/smp-toucan/1.54.9/672766AC-CDD4-440D-A1D7-627F28E157BF/2/home.page/mf_cloudfront_dash_https/dash/video/ondemand/p post_data=''
+[k-pv2] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[k-pv2] ABORT POST https://r.bbci.co.uk/s/av/0/-/smp-toucan/1.0.0/smp-toucan/1.54.9/9B3E672F-0A7C-41F8-A933-09056EE7B6FE/2/home.page/mf_akamai_dash_https/dash/video/ondemand/pc/p0 post_data=''
+[m-wl] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[k-wl] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)
+[k-wl2] blocked geo lookup GET https://www.bbc.co.uk/userinfo (prevents international redirect)

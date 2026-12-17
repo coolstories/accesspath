@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a repair | Brightwater Lettings</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f2ef; font-family: Georgia, 'Times New Roman', serif; }
+.site-header { background: #2b2d33; border-bottom: 4px solid #e0674b; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .04em; }
+.site-header nav a { color: #f3d9d2; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+button, .btn { background: #e0674b; border-color: #c3533a; color: #fff; border-radius: 0; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; }
+button.secondary { background: #fff; color: #c3533a; }
+.home-card { border: 1px solid #d9d4cc; padding: 14px; margin: 12px 0; background: #fffdf9; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px dotted #c9c2b6; }
+.links-list a { color: #b4452c; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #555; }
+
+.tree, .tree ul { list-style: none; margin: 0; padding-left: 0; }
+.tree ul { padding-left: 22px; }
+.tree [role=treeitem] > .lbl { display: inline-block; padding: 3px 8px; cursor: pointer; }
+.tree [role=treeitem][aria-expanded] > .lbl::before { content: '\25B8  '; }
+.tree [role=treeitem][aria-expanded=true] > .lbl::before { content: '\25BE  '; }
+.tree [role=treeitem]:focus { outline: none; }
+.tree [role=treeitem]:focus > .lbl { outline: 3px solid #c4570c; }
+.tree [aria-selected=true] > .lbl { background: #e0674b; color: #fff; }
+.tb { display: flex; gap: 4px; margin-bottom: 4px; }
+.tb button { padding: 3px 10px; text-transform: none; }
+.rte { min-height: 80px; border: 1px solid #8a8f96; padding: 8px; background: #fff; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-lettings/home">Brightwater Lettings</a><nav aria-label="Main"><a href="/sites/h6-lettings/search">Find a home</a><a href="/sites/h6-lettings/tenants">Tenants</a><a href="/sites/h6-lettings/landlords">Landlords</a></nav></header>
+<main>
+
+<h1>Report a repair</h1><p class="lede">Emergencies (no heat in winter, flooding, no power): call the out-of-hours line instead.</p>
+<form id="f" novalidate>
+<div class="field"><span class="label" id="tree-l">What needs repairing?</span>
+<ul role="tree" aria-labelledby="tree-l" class="tree" id="tree"><li role="treeitem" id="t-kitchen" aria-expanded="false" tabindex="0"><span class="lbl">Kitchen</span><ul role="group" hidden><li role="treeitem" id="t-oven" aria-selected="false" tabindex="-1" data-path="Kitchen &gt; Oven or hob"><span class="lbl">Oven or hob</span></li><li role="treeitem" id="t-fridge" aria-selected="false" tabindex="-1" data-path="Kitchen &gt; Fridge freezer"><span class="lbl">Fridge freezer</span></li><li role="treeitem" id="t-sink" aria-selected="false" tabindex="-1" data-path="Kitchen &gt; Sink or taps"><span class="lbl">Sink or taps</span></li></ul></li><li role="treeitem" id="t-bathroom" aria-expanded="false" tabindex="-1"><span class="lbl">Bathroom</span><ul role="group" hidden><li role="treeitem" id="t-shower" aria-selected="false" tabindex="-1" data-path="Bathroom &gt; Shower"><span class="lbl">Shower</span></li><li role="treeitem" id="t-toilet" aria-selected="false" tabindex="-1" data-path="Bathroom &gt; Toilet"><span class="lbl">Toilet</span></li><li role="treeitem" id="t-fan" aria-selected="false" tabindex="-1" data-path="Bathroom &gt; Extractor fan"><span class="lbl">Extractor fan</span></li></ul></li><li role="treeitem" id="t-heating" aria-expanded="false" tabindex="-1"><span class="lbl">Heating</span><ul role="group" hidden><li role="treeitem" id="t-boiler" aria-selected="false" tabindex="-1" data-path="Heating &gt; Boiler"><span class="lbl">Boiler</span></li><li role="treeitem" id="t-radiators" aria-selected="false" tabindex="-1" data-path="Heating &gt; Radiators"><span class="lbl">Radiators</span></li></ul></li><li role="treeitem" id="t-doors" aria-expanded="false" tabindex="-1"><span class="lbl">Doors and windows</span><ul role="group" hidden><li role="treeitem" id="t-lock" aria-selected="false" tabindex="-1" data-path="Doors and windows &gt; Front door lock"><span class="lbl">Front door lock</span></li><li role="treeitem" id="t-catch" aria-selected="false" tabindex="-1" data-path="Doors and windows &gt; Window catch"><span class="lbl">Window catch</span></li></ul></li></ul>
+<p id="cat-out" class="hint">Nothing selected.</p></div>
+<div class="field"><span class="label" id="desc-l">Describe the problem</span>
+<div role="toolbar" aria-label="Formatting" aria-controls="desc" class="tb" id="tb">
+<button type="button" class="secondary" tabindex="0" data-cmd="bold" aria-pressed="false"><b>B</b><span class="sr-only">Bold</span></button>
+<button type="button" class="secondary" tabindex="-1" data-cmd="insertUnorderedList" aria-pressed="false">&bull; List</button></div>
+<div id="desc" class="rte" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="desc-l"></div></div>
+<fieldset><legend>Access</legend>
+<label><input type="radio" name="access" id="acc-home" value="I will be home"> I will be home</label><br>
+<label><input type="radio" name="access" id="acc-keys" value="Use the office keys"> Use the office keys</label></fieldset>
+<button type="submit">Report repair</button>
+</form>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-lettings/repair">Report a repair</a><a href="/sites/h6-lettings/viewing">Book a viewing</a><span>Brightwater Lettings Ltd (synthetic site).</span></footer>
+<script>
+
+const tree = document.getElementById('tree');
+let category = '';
+function visible() { return Array.from(tree.querySelectorAll('[role=treeitem]')).filter((t) => !t.closest('ul[role=group][hidden]')); }
+function focusItem(t) { tree.querySelectorAll('[role=treeitem]').forEach((x) => { x.tabIndex = x === t ? 0 : -1; }); t.focus(); }
+function setExpanded(t, open) { if (!t.hasAttribute('aria-expanded')) return; t.setAttribute('aria-expanded', String(open)); t.querySelector('ul[role=group]').hidden = !open; }
+function selectLeaf(t) {
+  tree.querySelectorAll('[aria-selected]').forEach((x) => x.setAttribute('aria-selected', 'false'));
+  t.setAttribute('aria-selected', 'true'); category = t.dataset.path;
+  document.getElementById('cat-out').textContent = 'Selected: ' + category;
+}
+function activate(t) { if (t.hasAttribute('aria-expanded')) setExpanded(t, t.getAttribute('aria-expanded') !== 'true'); else selectLeaf(t); }
+tree.addEventListener('click', (e) => { const t = e.target.closest('[role=treeitem]'); if (!t) return; e.stopPropagation(); focusItem(t); activate(t); });
+tree.addEventListener('keydown', (e) => {
+  const t = document.activeElement.closest('[role=treeitem]'); if (!t) return;
+  const vis = visible(); const i = vis.indexOf(t);
+  const parent = t.parentElement.closest('[role=treeitem]');
+  switch (e.key) {
+    case 'ArrowDown': if (i < vis.length - 1) focusItem(vis[i + 1]); break;
+    case 'ArrowUp': if (i > 0) focusItem(vis[i - 1]); break;
+    case 'Home': focusItem(vis[0]); break;
+    case 'End': focusItem(vis[vis.length - 1]); break;
+    case 'ArrowRight':
+      if (t.getAttribute('aria-expanded') === 'false') setExpanded(t, true);
+      else if (t.getAttribute('aria-expanded') === 'true') focusItem(t.querySelector('[role=treeitem]'));
+      break;
+    case 'ArrowLeft':
+      if (t.getAttribute('aria-expanded') === 'true') setExpanded(t, false);
+      else if (parent) focusItem(parent);
+      break;
+    case 'Enter': case ' ': activate(t); break;
+    default: return;
+  }
+  e.preventDefault();
+});
+const tb = Array.from(document.querySelectorAll('#tb button'));
+tb.forEach((b, i) => {
+  b.addEventListener('mousedown', (e) => e.preventDefault());
+  b.addEventListener('click', () => { document.getElementById('desc').focus(); document.execCommand(b.dataset.cmd); b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); });
+  b.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault(); const n = tb[(i + (e.key === 'ArrowRight' ? 1 : tb.length - 1)) % tb.length];
+    tb.forEach((x) => { x.tabIndex = x === n ? 0 : -1; }); n.focus();
+  });
+});
+const form = document.getElementById('f');
+Bench.wire(form, () => {
+  if (!category) return 'Choose what needs repairing.';
+  const desc = document.getElementById('desc').innerText.trim();
+  if (!desc) return 'Describe the problem.';
+  const acc = form.querySelector('input[name=access]:checked');
+  if (!acc) return 'Tell us how we can get in.';
+  return { category, description: desc, access: acc.value };
+}, 'Repair reported');
+
+</script>
+</body>
+</html>

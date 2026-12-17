@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pick a desk</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#floor{border:1px solid #889}</style></head>
+<body><main id="main"><h1>Pick a desk</h1>
+<form id="f">
+ <p>Click a desk on the floor plan.</p>
+ <svg id="floor" width="360" height="160" viewBox="0 0 360 160" role="img" aria-label="Floor plan">
+  <rect x="0" y="0" width="360" height="160" fill="#f6f6f6"/>
+  <rect x="20" y="30" width="90" height="100" fill="#cde"/><text x="40" y="85">Desk 1</text>
+  <rect x="135" y="30" width="90" height="100" fill="#cde"/><text x="155" y="85">Desk 2</text>
+  <rect x="250" y="30" width="90" height="100" fill="#cde"/><text x="270" y="85">Desk 3</text>
+ </svg>
+ <p id="desk-out">No desk chosen.</p>
+ <button type="submit">Reserve desk</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const svg=document.getElementById('floor'); let desk='';
+svg.addEventListener('click',e=>{ const r=svg.getBoundingClientRect(); const x=(e.clientX-r.left)*360/r.width, y=(e.clientY-r.top)*160/r.height;
+  if(y<30||y>130) return; const i=[20,135,250].findIndex(l=>x>=l&&x<l+90); if(i<0) return; desk='Desk '+(i+1);
+  document.getElementById('desk-out').textContent='Chosen: '+desk; });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!desk) return; apSubmit('svg-floor',{desk});});
+</script></body></html>

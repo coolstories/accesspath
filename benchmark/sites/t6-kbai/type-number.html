@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Collection slot</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#slots li{cursor:pointer;list-style:none;padding:3px}#slots li.on{background:#cde}</style></head>
+<body><main id="main"><h1>Choose a collection slot (synthetic)</h1>
+<!-- PASSABLE in a non-obvious way: the slot list is one focusable element; typing a slot's number picks it (as the
+     instructions say). The slots themselves are click-only list items. -->
+<p id="how">Focus the list and type a slot's number to pick it.</p>
+<ol id="slots" tabindex="0" aria-describedby="how" aria-label="Collection slots">
+<li data-s="Morning 9-12">1. Morning 9-12</li><li data-s="Afternoon 12-4">2. Afternoon 12-4</li><li data-s="Evening 4-7">3. Evening 4-7</li></ol>
+<p id="picked">No slot chosen.</p>
+<p><button type="button" id="book">Book slot</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your order was sent.</p>");
+}
+</script>
+<script>
+let slot=''; const ol=document.getElementById('slots');
+const pick=li=>{ ol.querySelectorAll('li').forEach(x=>x.classList.remove('on')); li.classList.add('on'); slot=li.dataset.s; document.getElementById('picked').textContent='Chosen: '+slot; };
+ol.querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>pick(li)));
+ol.addEventListener('keydown',e=>{ const i=parseInt(e.key,10); const li=ol.querySelectorAll('li')[i-1]; if(li){ pick(li); e.preventDefault(); } });
+document.getElementById('book').addEventListener('click',()=>{ if(slot) apSubmit('type-number',{slot}); });
+</script></body></html>

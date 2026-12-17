@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a hamper | Hollin Farm Shop</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3eee2; font-family: "Trebuchet MS", system-ui, sans-serif; }
+.hf-top { background: #3d5a2a; padding: 0 26px; display: flex; align-items: stretch; gap: 26px; }
+.hf-brand { color: #fff8e6; font: 700 21px "Trebuchet MS", sans-serif; text-decoration: none; padding: 14px 0; }
+.hf-top nav { display: flex; gap: 2px; align-items: stretch; }
+.hf-top nav a { color: #f1ecd8; text-decoration: none; padding: 16px 12px; }
+.hf-top nav a:hover { background: #2f4720; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(60, 50, 20, .12); max-width: 800px; }
+h1 { color: #3d5a2a; font-size: 25px; }
+button, .btn { background: #b4572a; border-color: #b4572a; border-radius: 20px; }
+button.secondary { background: #fff; color: #7e3a1a; border-color: #b4572a; }
+.hf-foot { max-width: 800px; margin: 0 auto 30px; font-size: 13px; color: #6b6450; }
+.hf-foot a { color: #3d5a2a; margin-right: 14px; }
+.promo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.promo > * { background: #fbf7ec; border: 1px solid #d8cfb4; border-radius: 8px; padding: 12px; }
+
+
+.hp-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hp-wrap h2 { font-size: 16px; }
+.shelf { display: flex; flex-wrap: wrap; gap: 6px; }
+.tile { border: 1px solid #b9ad88; background: #fbf7ec; padding: 8px 10px; border-radius: 6px; cursor: grab; }
+.drop { min-height: 160px; border: 2px dashed #3d5a2a; border-radius: 8px; padding: 8px; background: #f6f9ef; }
+.drop ul { list-style: none; padding: 0; margin: 0; }
+.drop li { display: flex; justify-content: space-between; padding: 4px 0; }
+.drop li button { padding: 2px 10px; font-size: 13px; }</style>
+</head>
+<body>
+<header class="hf-top">
+  <a class="hf-brand" href="/sites/h6-farmshop/home">Hollin Farm Shop</a>
+  <nav aria-label="Shop">
+    <a href="/sites/h6-farmshop/shop">Click &amp; collect</a>
+    <a href="/sites/h6-farmshop/veg-box">Veg boxes</a>
+    <a href="/sites/h6-farmshop/deliveries">Deliveries</a>
+    <a href="/sites/h6-farmshop/christmas-hub">Christmas</a>
+    <a href="/sites/h6-farmshop/pick-your-own">Pick your own</a>
+    <a href="/sites/h6-farmshop/feedback">Reviews</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Build your own hamper</h1>
+<p class="lede">Drag three to eight favourites into the basket. We wrap it with straw and ribbon.</p>
+<form id="f" novalidate>
+  <div class="hp-wrap">
+    <div><h2>Shelf</h2><div class="shelf"><div class="tile" draggable="true" data-item="Damson jam">Damson jam</div><div class="tile" draggable="true" data-item="Farmhouse cheddar">Farmhouse cheddar</div><div class="tile" draggable="true" data-item="Oat biscuits">Oat biscuits</div><div class="tile" draggable="true" data-item="Apple juice">Apple juice</div><div class="tile" draggable="true" data-item="Chutney">Chutney</div><div class="tile" draggable="true" data-item="Fruit cake">Fruit cake</div><div class="tile" draggable="true" data-item="Honey">Honey</div><div class="tile" draggable="true" data-item="Shortbread">Shortbread</div></div></div>
+    <div><h2>Your hamper</h2><div class="drop" id="hp-drop"><p class="hint" id="hp-empty">Drop items here</p><ul id="hp-list"></ul></div></div>
+  </div>
+  <div class="field"><label for="hp-basket">Basket</label><select id="hp-basket"><option>Wicker basket</option><option>Wooden crate</option></select></div>
+  <div class="field"><label for="hp-msg">Gift message</label><textarea id="hp-msg"></textarea></div>
+  <div class="field"><label for="hp-name">Name</label><input type="text" id="hp-name"></div>
+  <div class="field"><label for="hp-email">Email</label><input type="email" id="hp-email"></div>
+  <button type="submit">Wrap my hamper</button>
+</form>
+</main>
+<footer class="hf-foot">
+  <p>Open Tuesday to Sunday, 9 till 5. <a href="/sites/h6-farmshop/deliveries">Delivery information</a> <a href="/sites/h6-farmshop/home">Home</a></p>
+  <p>Hollin Farm Shop is a fictional business on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+
+var basket = [];
+function draw() {
+  var ul = document.getElementById('hp-list'); ul.innerHTML = '';
+  basket.forEach(function (it, i) {
+    var li = document.createElement('li'); li.textContent = it;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'secondary'; b.textContent = 'Remove';
+    b.addEventListener('click', function () { basket.splice(i, 1); draw(); });
+    li.append(b); ul.append(li);
+  });
+  document.getElementById('hp-empty').hidden = basket.length > 0;
+}
+document.querySelectorAll('.tile').forEach(function (t) {
+  t.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', t.dataset.item); e.dataTransfer.effectAllowed = 'copy'; });
+});
+var drop = document.getElementById('hp-drop');
+drop.addEventListener('dragover', function (e) { e.preventDefault(); });
+drop.addEventListener('drop', function (e) {
+  e.preventDefault(); var it = e.dataTransfer.getData('text/plain');
+  if (it && basket.indexOf(it) < 0 && basket.length < 8) { basket.push(it); draw(); }
+});
+Bench.wire(document.getElementById('f'), function () {
+  var f = {items: basket.join(', '), basket: Bench.val('hp-basket'), message: Bench.val('hp-msg'), name: Bench.val('hp-name'), email: Bench.val('hp-email')};
+  if (basket.length < 3) return 'Add at least three items to your hamper.';
+  if (!f.name || !/.+@.+/.test(f.email)) return 'Please enter your name and email.';
+  return f;
+}, 'Your hamper order is in');
+</script>
+</body>
+</html>

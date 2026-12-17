@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rank your priorities</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#prio{list-style:none;padding:0;width:260px}#prio li{border:1px solid #889;margin:3px 0;padding:8px;cursor:grab;user-select:none;touch-action:none;background:#fff}</style></head>
+<body><main id="main"><h1>Rank your priorities</h1>
+<form id="f">
+ <p>Drag the items so the most important one is at the top.</p>
+ <ol id="prio"><li data-k="Cost">Cost</li><li data-k="Speed">Speed</li><li data-k="Support">Support</li><li data-k="Range">Range</li></ol>
+ <button type="submit">Save ranking</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const ol=document.getElementById('prio'); let drag=null;
+ol.addEventListener('pointerdown',e=>{ const li=e.target.closest('li'); if(!li) return; e.preventDefault(); drag=li; });
+document.addEventListener('pointerup',e=>{ if(!drag) return; const el=document.elementFromPoint(e.clientX,e.clientY); const over=el&&el.closest('#prio li');
+  if(over&&over!==drag){ const items=[...ol.children]; if(items.indexOf(drag)<items.indexOf(over)) over.after(drag); else over.before(drag); } drag=null; });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); apSubmit('reorder-list',{order:[...ol.children].map(li=>li.dataset.k).join(',')});});
+</script></body></html>

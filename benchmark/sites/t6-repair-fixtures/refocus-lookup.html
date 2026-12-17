@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Delivery address</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.lk{color:#036;text-decoration:underline;cursor:pointer}#addrs li{cursor:pointer;list-style:none;padding:2px}</style></head>
+<body><main id="main"><h1>Delivery address (synthetic)</h1>
+<!-- A wrapper's focusout handler pulls focus back into the postcode field until an address is chosen from a click-only lookup. -->
+<div id="wrap"><label for="pc">Postcode</label><input id="pc" type="search"> <a class="lk" id="lk">Find address</a></div>
+<ul id="addrs" hidden><li>1 Mill Lane</li><li>2 Mill Lane</li><li>3 Mill Lane</li></ul>
+<label for="nm">Name</label><input id="nm">
+<p><button type="button" id="save">Save address</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+</script>
+<script>
+const pc=document.getElementById('pc'), ul=document.getElementById('addrs'); let addr='';
+document.getElementById('wrap').addEventListener('focusout',e=>{ if(!addr && e.target===pc) setTimeout(()=>pc.focus(),0); });
+document.getElementById('lk').addEventListener('mousedown',e=>e.preventDefault());
+ul.addEventListener('mousedown',e=>e.preventDefault());
+document.getElementById('lk').addEventListener('click',()=>{ ul.hidden=false; });
+ul.querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>{ addr=li.textContent; ul.hidden=true; }));
+document.getElementById('save').addEventListener('click',()=>{ const nm=document.getElementById('nm').value; if(addr&&nm) apSubmit('refocus-lookup',{address:addr,name:nm}); });
+</script></body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Set an alarm</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.wheel{display:inline-block;vertical-align:top;margin-right:16px;list-style:none;padding:0;border:1px solid #889;height:120px;overflow:auto;width:70px}.wheel li{padding:4px;text-align:center;cursor:pointer}.wheel li.on{background:#7ad}</style></head>
+<body><main id="main"><h1>Set an alarm</h1>
+<form id="f">
+ <p>Alarm time</p>
+ <ul class="wheel" id="w-hour" aria-label="Hour"></ul>
+ <ul class="wheel" id="w-min" aria-label="Minute"></ul>
+ <p id="alarm-out">No time set.</p>
+ <button type="submit">Save alarm</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const t={};
+function wheel(id, kind, vals){ const w=document.getElementById(id); w.innerHTML=vals.map(v=>'<li data-v="'+v+'">'+v+'</li>').join('');
+  w.addEventListener('click',e=>{ const li=e.target.closest('li'); if(!li) return; t[kind]=li.dataset.v;
+    w.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));
+    document.getElementById('alarm-out').textContent='Alarm: '+(t.h||'--')+':'+(t.m||'--'); }); }
+wheel('w-hour','h',['05','06','07','08','09']);
+wheel('w-min','m',['00','15','30','45']);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!t.h||!t.m) return; apSubmit('twin-wheels',{time:t.h+':'+t.m});});
+</script></body></html>

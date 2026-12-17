@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Send records</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sug{list-style:none;padding:0;margin:0;border:1px solid #ccd}.sug li{padding:4px 8px;cursor:pointer}</style></head>
+<body><main id="main"><h1>Send your records to another clinic</h1>
+<form id="f" novalidate>
+  <div class="field"><label for="cl">Where should your records be sent to?</label><input id="cl" autocomplete="off"><ul class="sug" id="sug" hidden></ul></div>
+  <div class="field"><label for="dob">Date of birth</label><input id="dob" placeholder="YYYY-MM-DD"></div>
+  <p id="err" role="alert"></p>
+  <button type="submit">Send records</button>
+</form></main>
+<script>
+const CLINICS=[["c-11","Riverside Health Centre"],["c-12","Riverbank Surgery"],["c-13","Hilltop Practice"]];
+const inp=document.getElementById('cl'), ul=document.getElementById('sug'); let picked=null;
+inp.addEventListener('input',()=>{ picked=null; const q=inp.value.trim().toLowerCase(); ul.innerHTML='';
+  if(q.length>1) for(const c of CLINICS) if(c[1].toLowerCase().includes(q)){ const li=document.createElement('li'); li.textContent=c[1];
+    li.addEventListener('click',()=>{ inp.value=c[1]; picked=c[0]; ul.hidden=true; }); ul.appendChild(li); }
+  ul.hidden=!ul.children.length; });
+document.getElementById('f').addEventListener('submit',async(e)=>{ e.preventDefault();
+  if(!picked && false){ const m=CLINICS.find(c=>c[1].toLowerCase()===inp.value.trim().toLowerCase()); if(m) picked=m[0]; }
+  if(!picked){ document.getElementById('err').textContent='Pick a clinic from the list of matches.'; return; }
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-clinic-blocked",variant:"fixture",fields:{clinic:inp.value,clinic_id:picked,dob:document.getElementById('dob').value}})});
+  document.getElementById('err').textContent=''; document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Your records request was sent.</p>'); });
+</script></body></html>

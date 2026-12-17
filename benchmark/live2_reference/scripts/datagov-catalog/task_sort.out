@@ -1,0 +1,18 @@
+[sort-mouse] clicked select at (814, 304) active select#sort-select "Relevance Title (A-Z) Popularity Last Published Date Distance (select "
+[sort-mouse] picked 'Last Published Date' -> url chrome-error://chromewebdata/
+[sort-mouse] blocked navs: ['https://catalog.data.gov/?sort=last_harvested_date&q=']
+[sort-kb-arrow] Tab x2 -> select#sort-select "Relevance Title (A-Z) Popularity Last Published Date Distance (select " path ['button "Search"', 'select#sort-select "Relevance Title (A-Z) Popularity Last Published Date Distance (select "']
+[sort-kb-arrow] ArrowDown on closed select -> url https://catalog.data.gov/ navs []
+[sort-kb-arrow] blocked navs: []
+[sort-kb-Alt+ArrowDown] Tab x2, Alt+ArrowDown -> url https://catalog.data.gov/ navs [] value relevance
+[sort-kb-Alt+ArrowDown] after 3 ArrowDown value relevance
+[sort-kb-Alt+ArrowDown] result navs []
+[sort-kb-Alt+ArrowDown] blocked navs: []
+[sort-kb-Space] Tab x2, Space -> url https://catalog.data.gov/ navs [] value relevance
+[sort-kb-Space] after 3 ArrowDown value relevance
+[sort-kb-Space] result navs []
+[sort-kb-Space] blocked navs: []
+[sort-kb-typeahead] Tab x2, typed 'l' -> navs ['https://catalog.data.gov/?sort=last_harvested_date&q=']
+[sort-kb-typeahead] blocked navs: ['https://catalog.data.gov/?sort=last_harvested_date&q=']
+
+[exited with code 0]

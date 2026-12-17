@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Order a paint sample</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.sw button{margin:4px}</style></head>
+<body><main id="main"><h1>Order a paint sample</h1>
+<form id="f">
+ <div class="field"><label for="col">Colour</label><input id="col" readonly placeholder="Click to choose"></div>
+ <div id="sw" class="sw" hidden>
+  <button type="button">Teal</button><button type="button">Ochre</button><button type="button">Slate</button>
+ </div>
+ <button type="submit">Order sample</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const col = document.getElementById('col'), sw = document.getElementById('sw');
+col.addEventListener('click', () => { sw.hidden = false; });
+sw.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { col.value = b.textContent; sw.hidden = true; }));
+Bench.wire(document.getElementById('f'), () => col.value ? {colour: col.value} : 'Choose a colour.', 'Sample ordered');
+</script></body></html>

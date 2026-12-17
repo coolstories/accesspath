@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Report a missing parcel</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#list{height:180px;overflow-y:auto;position:relative;border:1px solid #889}#list .row{position:absolute;left:0;right:0;height:36px;padding:6px;box-sizing:border-box;cursor:pointer;border-bottom:1px solid #dde}#list .row.sel{background:#def}</style></head>
+<body><main id="main"><h1>Report a missing parcel</h1>
+<form id="f">
+ <p id="list-cap">Your recent parcels</p>
+ <div id="list" aria-labelledby="list-cap"><div id="pad"></div></div>
+ <p id="out"></p>
+ <label for="why">What happened?</label> <input id="why">
+ <button type="submit">Send report</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const H=36,N=120; const list=document.getElementById('list'); document.getElementById('pad').style.height=(N*H)+'px';
+let pick=null; const ref=i=>'P-'+(5000+i*7);
+function draw(){ list.querySelectorAll('.row').forEach(r=>r.remove());
+  const a=Math.floor(list.scrollTop/H), b=Math.min(N-1,a+Math.ceil(180/H)+1);
+  for(let i=a;i<=b;i++){ const r=document.createElement('div'); r.className='row'+(pick===ref(i)?' sel':''); r.dataset.ref=ref(i);
+    r.style.top=(i*H)+'px'; r.textContent=ref(i)+' - '+['Shoes','Books','Lamp','Kettle'][i%4]; list.appendChild(r);} }
+list.addEventListener('scroll',draw);
+list.addEventListener('click',e=>{ const r=e.target.closest('.row'); if(!r) return; pick=r.dataset.ref; draw();
+  document.getElementById('out').textContent='Parcel '+pick+' selected.'; });
+draw();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!pick) return;
+  apSubmit('virtual-list',{parcel:pick, what:document.getElementById('why').value});});
+</script></body></html>

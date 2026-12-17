@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Garden club events (synthetic)</title>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  header { display: flex; gap: 16px; align-items: center; padding: 12px; background: #eef; }
+  #menu { position: absolute; z-index: 10; top: 52px; left: 12px; background: #fff; border: 1px solid #888; padding: 8px; }
+  #menu a { display: block; padding: 4px; }
+  #menux { display: block; width: 14px; height: 14px; margin-left: auto; cursor: pointer; background: #c33; }
+  #search { padding: 4px 8px; border: 1px solid #888; }
+  #q { display: none; }
+  #backdrop { position: fixed; inset: 0; z-index: 5; background: rgba(0, 0, 0, 0.2); }
+  #hero { position: relative; height: 320px; }
+  #bg { position: absolute; inset: 0; background: #f6f6f0; }
+  #hero h1 { position: relative; margin: 0; padding: 12px; font-size: 20px; }
+  .days { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .day { cursor: pointer; padding: 6px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<!-- Synthetic fixture (Phase 9b, from dev it14): a menu that closes on any click outside it (and on its dimmed backdrop,
+     and on a small close icon in it that only the pointer can use),
+     over a background block with its own (empty) click listener; a calendar of identical day cells; a search box that
+     opens only with the pointer. -->
+<header>
+  <button id="menubtn" type="button" aria-expanded="false">Menu</button>
+  <div id="search">Search the club</div>
+  <input id="q" type="search" aria-label="Search terms">
+</header>
+<div id="backdrop" hidden></div>
+<div id="menu" hidden>
+  <span id="menux"></span>
+  <a href="/sites/t9-kfg/topic-0">Seed swap</a>
+  <a href="/sites/t9-kfg/topic-1">Pruning day</a>
+</div>
+<main>
+  <section id="hero"><div id="bg"></div><h1>Garden club events</h1></section>
+  <p>Meetings are held on the <span id="tip1">first Saturday</span> of the month, <span id="tip2">rain or shine</span>.</p>
+  <div class="days" id="cal"></div>
+</main>
+<script>
+  const btn = document.getElementById('menubtn'), menu = document.getElementById('menu');
+  const backdrop = document.getElementById('backdrop');
+  const setOpen = (open) => { menu.hidden = !open; backdrop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', () => setOpen(menu.hidden));
+  backdrop.addEventListener('click', () => setOpen(false));
+  document.getElementById('menux').addEventListener('click', () => setOpen(false));  // a close icon: pointer only  // the dimmed page behind the menu closes it
+  document.addEventListener('click', (e) => {
+    if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) setOpen(false);
+  });
+  document.getElementById('bg').addEventListener('click', () => {});  // a page builder's listener on every block
+  for (const id of ['tip1', 'tip2']) document.getElementById(id).addEventListener('mouseenter', () => {});  // no effect
+  const cal = document.getElementById('cal');
+  for (let d = 1; d <= 12; d++) {
+    const s = document.createElement('span');
+    s.className = 'day'; s.textContent = d + ' June';
+    s.addEventListener('click', () => {});
+    cal.appendChild(s);
+  }
+  const search = document.getElementById('search'), q = document.getElementById('q');
+  search.addEventListener('mouseenter', () => { search.style.background = '#ddd'; });
+  search.addEventListener('click', () => { q.style.display = 'inline-block'; search.style.display = 'none'; });
+</script>
+</body>
+</html>

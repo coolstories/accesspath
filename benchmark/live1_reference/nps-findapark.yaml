@@ -1,0 +1,106 @@
+site: nps-findapark
+audited_at: 2026-12-10T00:35:00Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+setup: >-
+  Chromium (Playwright for Python), headless, viewport 1366x900, en-US. Every POST/PUT/PATCH/DELETE request aborted
+  (only analytics beacons and a chat-widget event POST were attempted and blocked) and WebSockets not connected.
+  Start URL https://www.nps.gov/findapark/index.htm; no cookie banner appeared. robots.txt for "*" disallows only
+  /ns/, /search/, loader.cfm; no disallowed URL was loaded. At this width the four filter buttons (Name, State,
+  Activity, Topic) are shown inline; the "Filter" collapse button is hidden. Each filter is a bootstrap-multiselect
+  widget: a toggle button opening a dropdown menu with a "Search" text field, a "Deselect all" button and one
+  button per option (each containing a checkbox). Filters apply immediately (no submit step) and update ?s= / ?a= /
+  ?t= / ?p= in the URL.
+tasks:
+  - id: filter-by-state
+    task: Find the parks in a given state (Utah) using the State choice list.
+    page: /findapark/index.htm
+    controls: State multiselect toggle button, in-menu Search field, "Utah" option button, results grid links
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 10 Tabs from page load reach the "State" toggle (usa.gov banner button, DOI search, 3 skip links,
+      logo, Menu, "PLAN YOUR VISIT", Name, State). Enter opens the menu (aria-expanded=true), focus stays on the
+      toggle. Tab moves to the in-menu Search field; typing "Utah" filters the list to one option; ArrowDown moves
+      focus to the "Utah" option button; Enter selects it (hidden native select gets "Utah", summary changes from
+      "1 - 10 of 475 results" to "1 - 10 of 17 results", URL ?s=UT), focus stays on the option. Escape or tabbing
+      out closes the menu (toggle now reads "State (1)"). Tabbing on: "Remove State: Utah", "Clear all filters",
+      List radio, location search, then the first result link "Arches National Park Utah" (5 Tabs after the menu).
+      Alternative without the Search field: ArrowDown/Tab walk the options in order (worked; e.g. Delaware ->
+      "1 - 4 of 4 results"). Mouse: click State, click Search field, type Utah, click the "Utah" label -> 17
+      results, ?s=UT.
+    notes: >-
+      Selecting an option with Space (instead of Enter) does select it (17 results) but focus is dropped to <body>;
+      the next Tab restarts at "PLAN YOUR VISIT" so the user is thrown back two controls and the menu closes -
+      disorienting but recoverable. Each option is two Tab stops (the option button and an inner checkbox input
+      with only its value code as name, e.g. "UT"), doubling Tab presses inside the menu. Typing while focus is on
+      the toggle does nothing (no type-ahead); the user must Tab to the Search field. Option focus is shown only by
+      a grey background (outline none). Mouse note: the centre of the option button's box falls on empty menu
+      area in this layout; clicking the visible label/checkbox works.
+  - id: filter-by-activity
+    task: Find parks offering an activity (Astronomy) using the Activity choice list.
+    page: /findapark/index.htm
+    controls: Activity multiselect toggle, in-menu Search field, "Astronomy" option button
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 11 Tabs to "Activity" toggle; Enter opens; Tab to Search field; type "Astronomy" (one option left);
+      ArrowDown to the option; Enter selects -> "1 - 10 of 110 results", URL ?a=12; Tab out closes the menu; first
+      result link "Abraham Lincoln Birthplace National Historical Park" reached by further Tabs. Mouse: same steps
+      by clicks -> 110 results, ?a=12.
+    notes: Same Space-drops-focus and duplicate checkbox tab stop issues as the State filter.
+  - id: filter-by-topic
+    task: Find parks about a topic (Volcanoes) using the Topic choice list.
+    page: /findapark/index.htm
+    controls: Topic multiselect toggle, in-menu Search field, "Volcanoes" option button
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 12 Tabs to "Topic" toggle; Enter opens; Tab to Search; type "Volcanoes"; ArrowDown; Enter ->
+      "1 - 10 of 29 results", URL ?t=188, first result "Ala Kahakai National Historic Trail Hawaii" reached by
+      Tab after leaving the menu. Mouse: same by clicks -> 29 results.
+    notes: The inner checkbox Tab stop is announced only by its numeric value (e.g. "188").
+  - id: find-park-by-name
+    task: Pick a specific park (Zion National Park) from the Name choice list.
+    page: /findapark/index.htm
+    controls: Name multiselect toggle, in-menu Search field, "Zion National Park" option button, result link
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 9 Tabs to "Name" toggle; Enter; Tab to Search; type "Zion National Park"; ArrowDown; Enter ->
+      "1 - 1 of 1 results" (?p=zion); Tab out, 4 more Tabs to the result link "Zion National Park Utah". Mouse:
+      same by clicks -> 1 result.
+    notes: With 475 options, the in-menu Search field is the only practical keyboard route (arrow-walking would
+      take hundreds of presses); it works.
+  - id: search-by-location
+    task: Search parks near a typed location (Moab) using the location search box and its suggestion list.
+    page: /findapark/index.htm
+    controls: '"Search by location, ZIP Code, city, state, or park" combobox (react-bootstrap-typeahead) and its suggestion listbox'
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 14 Tabs from load reach the combobox. Typing "Moab" shows suggestions (generic questions plus
+      "Moab, UT, USA", "Moab, AR, USA", ...). ArrowDown moves aria-activedescendant through the place suggestions
+      (locationSearchTypeahead-item-0 = "Moab, UT, USA") and fills the input; ArrowUp back to item-0; Enter
+      applies it: results re-sorted by distance (Arches, Canyonlands, Glen Canyon...), URL gets ?ds=.... Mouse:
+      click field, type Moab, click "Moab, UT, USA" -> same results.
+    notes: >-
+      After Enter focus drops to <body>; the next Tab restarts at "PLAN YOUR VISIT" and 9 Tabs are needed to reach
+      the first result. The combobox reports aria-expanded="true" while empty and idle. The summary keeps saying
+      "1 - 10 of 475 results" because the location search re-sorts rather than filters (not a barrier).
+  - id: browse-result-pages
+    task: Move to the next page of park results with the pagination links.
+    page: /findapark/index.htm
+    controls: Pagination nav (page number links, Next)
+    mouse: completed
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 26 Tabs from load reach the page "2" link (after the 10 result cards); Enter -> "11 - 20 of 475
+      results" (first result "Aleutian Islands World War II National Historic Area"), focus stays on the now
+      current page link ("You're currently on page 2"). Mouse: click "2" -> "11 - 20 of 475 results".
+    notes: Pagination links are href="#" anchors handled by script; they work with Enter.

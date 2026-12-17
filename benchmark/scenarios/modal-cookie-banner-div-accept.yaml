@@ -1,0 +1,12 @@
+id: modal-cookie-banner-div-accept
+title: Library card renewal behind a cookie consent dialog
+workflow: Library services
+objective: Renew synthetic library card 2900012345 for last name Okafor.
+variants: [broken, fixed]
+steps:
+  - {action: fill, target: Library card number, value: "2900012345"}
+  - {action: fill, target: Last name, value: Okafor}
+  - {action: activate, target: Renew card}
+completion:
+  server_state: {card: "2900012345", last_name: Okafor}
+  text_present: Card renewed

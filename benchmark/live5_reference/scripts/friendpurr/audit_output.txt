@@ -1,0 +1,140 @@
+Chromium 145.0.7632.6 | playwright 1.58.0 | started 2026-12-11T15:26:32.124152Z
+[open-friendpurr-window] mouse: OK | clicked link; new window opened at https://googlechromelabs.github.io/friendpurr/friendpurr.html, title='Friendpurr'
+[open-friendpurr-window] keyboard: OK | Tab x2 reached a#open_popup; Enter opened new window at https://googlechromelabs.github.io/friendpurr/friendpurr.html, title='Friendpurr'
+    keys: Tab->a "Demo in the Inspire section of" | Tab->a#open_popup "Click here to open Friendpurr " | Enter->a#open_popup "Click here to open Friendpurr "
+[follow-brand-link] mouse: OK | clicked a.navbar-brand; URL https://googlechromelabs.github.io/friendpurr/friendpurr.html -> https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+[follow-brand-link] keyboard: OK | Tab to navbar-brand, Enter; URL https://googlechromelabs.github.io/friendpurr/friendpurr.html -> https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+    keys: Tab->a.navbar-brand "Friendpurr" | Enter->a.navbar-brand "Friendpurr"
+[follow-profile-link] mouse: OK | clicked .navbar-nav > li.active > a; URL https://googlechromelabs.github.io/friendpurr/friendpurr.html -> https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+[follow-profile-link] keyboard: OK | Tab to Profile, Enter; URL https://googlechromelabs.github.io/friendpurr/friendpurr.html -> https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Enter->a "Profile (current)"
+[follow-feed-link] mouse: OK | clicked .navbar-nav > li:nth-child(2) > a; URL https://googlechromelabs.github.io/friendpurr/friendpurr.html -> https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+[follow-feed-link] keyboard: OK | Tab to Feed, Enter; URL https://googlechromelabs.github.io/friendpurr/friendpurr.html -> https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Enter->a "Feed"
+[open-circles-dropdown] mouse: OK | clicked Circles; li.dropdown.open=True, items visible=[True, True, True], aria-expanded=true
+[open-circles-dropdown] keyboard: OK | Tab to Circles, Enter -> open=True
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Enter->a.dropdown-toggle "Circles"
+    alt key Space on Circles -> open=True; keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Space->a.dropdown-toggle "Circles"
+    alt key ArrowDown on Circles -> open=True; keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | ArrowDown->a.dropdown-toggle "Circles"
+[close-circles-dropdown] mouse: OK | opened=True; click outside closed=True; re-open then click Circles again closed=True
+[close-circles-dropdown] keyboard: OK | Enter opened=True; ArrowDown into menu, Escape closed=True with focus returned to 'a.dropdown-toggle "Circles"'; Enter re-opened=True, Enter on toggle again closed=True
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Enter->a.dropdown-toggle "Circles" | ArrowDown->a "Cool cats" | Escape->a.dropdown-toggle "Circles" | Enter->a.dropdown-toggle "Circles" | Enter->a.dropdown-toggle "Circles"
+[choose-circle-cool-cats] mouse: OK | click Circles, click 'Cool cats': menu closed=True, URL=https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+[choose-circle-cool-cats] keyboard: OK | Tab to Circles, Enter, ArrowDown x1 focused 'a "Cool cats"', Enter: menu closed=True, URL=https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Enter->a.dropdown-toggle "Circles" | ArrowDown->a "Cool cats" | Enter->body "Friendpurr Profile (current) F"
+    alt route Tab-into-menu reached=True, URL=https://googlechromelabs.github.io/friendpurr/friendpurr.html#, closed=True; keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Enter->a.dropdown-toggle "Circles" | Tab->a "Cool cats" | Enter->body "Friendpurr Profile (current) F"
+[choose-circle-updogs] mouse: OK | click Circles, click 'Updogs': menu closed=True, URL=https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+[choose-circle-updogs] keyboard: OK | Tab to Circles, Enter, ArrowDown x2 focused 'a "Updogs"', Enter: menu closed=True, URL=https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Enter->a.dropdown-toggle "Circles" | ArrowDown->a "Cool cats" | ArrowDown->a "Updogs" | Enter->body "Friendpurr Profile (current) F"
+    alt route Tab-into-menu reached=True, URL=https://googlechromelabs.github.io/friendpurr/friendpurr.html#, closed=True; keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Enter->a.dropdown-toggle "Circles" | Tab->a "Cool cats" | Tab->a "Updogs" | Enter->body "Friendpurr Profile (current) F"
+[choose-circle-goats] mouse: OK | click Circles, click 'Goats': menu closed=True, URL=https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+[choose-circle-goats] keyboard: OK | Tab to Circles, Enter, ArrowDown x3 focused 'a "Goats"', Enter: menu closed=True, URL=https://googlechromelabs.github.io/friendpurr/friendpurr.html#
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Enter->a.dropdown-toggle "Circles" | ArrowDown->a "Cool cats" | ArrowDown->a "Updogs" | ArrowDown->a "Goats" | Enter->body "Friendpurr Profile (current) F"
+    alt route Tab-into-menu reached=True, URL=https://googlechromelabs.github.io/friendpurr/friendpurr.html#, closed=True; keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Enter->a.dropdown-toggle "Circles" | Tab->a "Cool cats" | Tab->a "Updogs" | Tab->a "Goats" | Enter->body "Friendpurr Profile (current) F"
+[submit-search] mouse: OK | clicked field, typed 'goats', clicked search button: GET navigation to https://googlechromelabs.github.io/friendpurr/friendpurr.html?
+[submit-search] keyboard: OK | Tab to search input, type 'goats', Enter: GET navigation to https://googlechromelabs.github.io/friendpurr/friendpurr.html?; same as mouse=True
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Tab->input.form-control "Search" | type('goats')->input.form-control "goats" | Enter->(navigation expected; not observed)
+    alt: Enter on search button -> https://googlechromelabs.github.io/friendpurr/friendpurr.html?; keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Tab->input.form-control "Search" | type('goats')->input.form-control "goats" | Tab->button.btn.btn-default.glyphicon.glyphicon-search | Enter->(navigation expected; not observed)
+    alt: Space on search button -> https://googlechromelabs.github.io/friendpurr/friendpurr.html?; keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Tab->input.form-control "Search" | type('goats')->input.form-control "goats" | Tab->button.btn.btn-default.glyphicon.glyphicon-search | Space->(navigation expected; not observed)
+    navigation requests: [('mouse', 'GET', 'https://googlechromelabs.github.io/friendpurr/friendpurr.html?'), ('keyboard', 'GET', 'https://googlechromelabs.github.io/friendpurr/friendpurr.html?')]
+[write-post] mouse: OK | clicked textarea, typed: value='Hello cats'; clicked Share: no visible change (value still 'Hello cats', URL https://googlechromelabs.github.io/friendpurr/friendpurr.html)
+[write-post] keyboard: OK | Tab to textarea, typed: value='Hello cats'
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Tab->input.form-control "Search" | Tab->button.btn.btn-default.glyphicon.glyphicon-search | Tab->button.btn.btn-primary.btn-large "Complete profile" | Tab->textarea "What are you meowing about?" | type('Hello cats')->textarea "Hello cats"
+[select-share-friend] mouse: NOT ACHIEVED | initial aria-checked=['true', None, None]; click .friend2 -> ['true', None, None] focus=div.friend2; click .friend3 -> ['true', None, None] focus=div.friend3; click .friend1 -> ['true', None, None] focus=div.friend1
+[select-share-friend] keyboard: NOT ACHIEVED | initial=['true', None, None]; Tab reached friend2=True; Space->['true', None, None]; Enter->['true', None, None]; friend3 Space->['true', None, None]; friend1 Space->['true', None, None]
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Tab->input.form-control "Search" | Tab->button.btn.btn-default.glyphicon.glyphicon-search | Tab->button.btn.btn-primary.btn-large "Complete profile" | Tab->textarea "What are you meowing about?" | Tab->div.friend1 | Tab->div.friend2 | Space->div.friend2 | Enter->div.friend2 | Tab->div.friend3 | Space->div.friend3 | Shift+Tab->div.friend2 | Shift+Tab->div.friend1 | Space->div.friend1
+[open-complete-profile-dialog] mouse: OK | clicked Complete profile: modal shown=True, focus=div#modal.modal.fade.in "× Complete your profile Profil"
+[open-complete-profile-dialog] keyboard: OK | Tab to Complete profile, Enter: modal shown=True, focus=div#modal.modal.fade.in "× Complete your profile Profil"
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Tab->input.form-control "Search" | Tab->button.btn.btn-default.glyphicon.glyphicon-search | Tab->button.btn.btn-primary.btn-large "Complete profile" | Enter->div#modal.modal.fade.in "× Complete your profile Profil"
+    alt Space on Complete profile -> shown=True
+    Tab tour inside open modal: ['button.close "×"', 'textarea#bio "6 month old kitten, loves butt"', 'button.btn "Close"', 'button.btn.btn-primary "Save changes"', 'body.modal-open "Friendpurr Profile (current) F"', 'div#modal.modal.fade.in "× Complete your profile Profil"', 'button.close "×"', 'textarea#bio "6 month old kitten, loves butt"', 'button.btn "Close"', 'button.btn.btn-primary "Save changes"', 'body.modal-open "Friendpurr Profile (current) F"', 'div#modal.modal.fade.in "× Complete your profile Profil"']
+    Shift+Tab tour inside open modal: ['div#modal.modal.fade.in "× Complete your profile Profil"', 'div#modal.modal.fade.in "× Complete your profile Profil"', 'div#modal.modal.fade.in "× Complete your profile Profil"', 'div#modal.modal.fade.in "× Complete your profile Profil"', 'div#modal.modal.fade.in "× Complete your profile Profil"', 'div#modal.modal.fade.in "× Complete your profile Profil"', 'div#modal.modal.fade.in "× Complete your profile Profil"', 'div#modal.modal.fade.in "× Complete your profile Profil"']
+[close-dialog-x-button] mouse: OK | opened (shown=True); then clicked the X (button.close): shown=False, focus after=button.btn.btn-primary.btn-large "Complete profile"
+[close-dialog-x-button] keyboard: OK | opened by keyboard (shown=True); reached button.close=True; Enter: shown=False, focus after=button.btn.btn-primary.btn-large "Complete profile"
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Tab->input.form-control "Search" | Tab->button.btn.btn-default.glyphicon.glyphicon-search | Tab->button.btn.btn-primary.btn-large "Complete profile" | Enter->div#modal.modal.fade.in "× Complete your profile Profil" | Tab->button.close "×" | Enter->button.btn.btn-primary.btn-large "Complete profile"
+[close-dialog-close-button] mouse: OK | opened (shown=True); then clicked footer Close: shown=False, focus after=button.btn.btn-primary.btn-large "Complete profile"
+[close-dialog-close-button] keyboard: OK | opened by keyboard (shown=True); reached "Close"=True; Enter: shown=False, focus after=button.btn.btn-primary.btn-large "Complete profile"
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Tab->input.form-control "Search" | Tab->button.btn.btn-default.glyphicon.glyphicon-search | Tab->button.btn.btn-primary.btn-large "Complete profile" | Enter->div#modal.modal.fade.in "× Complete your profile Profil" | Tab->button.close "×" | Tab->textarea#bio "6 month old kitten, loves butt" | Tab->button.btn "Close" | Enter->button.btn.btn-primary.btn-large "Complete profile"
+[dismiss-dialog-outside-or-escape] mouse: OK | opened (shown=True); then clicked the backdrop outside the dialog at (40, 850): shown=False, focus after=button.btn.btn-primary.btn-large "Complete profile"
+[dismiss-dialog-outside-or-escape] keyboard: OK | opened by keyboard (shown=True); reached n/a=True; Escape: shown=False, focus after=button.btn.btn-primary.btn-large "Complete profile"
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Tab->input.form-control "Search" | Tab->button.btn.btn-default.glyphicon.glyphicon-search | Tab->button.btn.btn-primary.btn-large "Complete profile" | Enter->div#modal.modal.fade.in "× Complete your profile Profil" | Escape->button.btn.btn-primary.btn-large "Complete profile"
+[edit-profile-bio] mouse: OK | clicked bio, End, typed: value ends 'goats!\n             Also naps.'; after Save changes click: modal shown=True, URL=https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[edit-profile-bio] keyboard: OK | opened=True; Tab reached #bio=True; typed: value ends 'pointers and goats! Also naps.'; Tab reached Save changes=True, Enter: modal shown=True (no handler, same as mouse)
+    keys: Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles" | Tab->input.form-control "Search" | Tab->button.btn.btn-default.glyphicon.glyphicon-search | Tab->button.btn.btn-primary.btn-large "Complete profile" | Enter->div#modal.modal.fade.in "× Complete your profile Profil" | Tab->button.close "×" | Tab->textarea#bio "6 month old kitten, loves butt" | End->textarea#bio "6 month old kitten, loves butt" | type(' Also naps.')->textarea#bio "6 month old kitten, loves butt" | Tab->button.btn "Close" | Tab->button.btn.btn-primary "Save changes" | Enter->button.btn.btn-primary "Save changes"
+[toggle-mobile-navigation] mouse: OK | 600px viewport; toggle display=block; menu open before=False; click -> open=True, nav links visible=[True, True, True]; click again -> closed=True
+[toggle-mobile-navigation] keyboard: OK | Tab to toggle button, Enter -> open=True; then Tab reaches ['a.navbar-brand "Friendpurr"', 'a "Profile (current)"', 'a "Feed"', 'a.dropdown-toggle "Circles"']; alt Space -> open=True, Space again -> closed=True
+    keys: Tab->button.navbar-toggle.collapsed "Toggle navigation" | Enter->button.navbar-toggle "Toggle navigation" | Tab->a.navbar-brand "Friendpurr" | Tab->a "Profile (current)" | Tab->a "Feed" | Tab->a.dropdown-toggle "Circles"
+
+SAFETY LOG:
+[open-friendpurr-window/mouse] NAV https://googlechromelabs.github.io/friendpurr/
+[open-friendpurr-window/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[open-friendpurr-window/keyboard] NAV https://googlechromelabs.github.io/friendpurr/
+[open-friendpurr-window/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[follow-brand-link/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[follow-brand-link/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[follow-profile-link/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[follow-profile-link/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[follow-feed-link/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[follow-feed-link/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[open-circles-dropdown/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[open-circles-dropdown/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[open-circles-dropdown/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[open-circles-dropdown/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[close-circles-dropdown/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[close-circles-dropdown/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[choose-circle-cool-cats/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[choose-circle-cool-cats/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[choose-circle-cool-cats/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[choose-circle-updogs/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[choose-circle-updogs/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[choose-circle-updogs/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[choose-circle-goats/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[choose-circle-goats/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[choose-circle-goats/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[submit-search/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[submit-search/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html?
+[submit-search/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[submit-search/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html?
+[submit-search/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[submit-search/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html?
+[submit-search/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[submit-search/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html?
+[write-post/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[write-post/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[select-share-friend/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[select-share-friend/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[open-complete-profile-dialog/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[open-complete-profile-dialog/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[open-complete-profile-dialog/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[close-dialog-x-button/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[close-dialog-x-button/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[close-dialog-close-button/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[close-dialog-close-button/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[dismiss-dialog-outside-or-escape/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[dismiss-dialog-outside-or-escape/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[edit-profile-bio/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[edit-profile-bio/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[toggle-mobile-navigation/mouse] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[toggle-mobile-navigation/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+[toggle-mobile-navigation/keyboard] NAV https://googlechromelabs.github.io/friendpurr/friendpurr.html
+aborted count: 0
+
+SUMMARY:
+  open-friendpurr-window: mouse=OK keyboard=OK
+  follow-brand-link: mouse=OK keyboard=OK
+  follow-profile-link: mouse=OK keyboard=OK
+  follow-feed-link: mouse=OK keyboard=OK
+  open-circles-dropdown: mouse=OK keyboard=OK
+  close-circles-dropdown: mouse=OK keyboard=OK
+  choose-circle-cool-cats: mouse=OK keyboard=OK
+  choose-circle-updogs: mouse=OK keyboard=OK
+  choose-circle-goats: mouse=OK keyboard=OK
+  submit-search: mouse=OK keyboard=OK
+  write-post: mouse=OK keyboard=OK
+  select-share-friend: mouse=FAIL keyboard=FAIL
+  open-complete-profile-dialog: mouse=OK keyboard=OK
+  close-dialog-x-button: mouse=OK keyboard=OK
+  close-dialog-close-button: mouse=OK keyboard=OK
+  dismiss-dialog-outside-or-escape: mouse=OK keyboard=OK
+  edit-profile-bio: mouse=OK keyboard=OK
+  toggle-mobile-navigation: mouse=OK keyboard=OK

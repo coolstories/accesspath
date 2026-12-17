@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annual berth application | Saltmarsh Reach Marina</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eaf1f4; }
+.site-header { background: #0f2a3d; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .02em; }
+.site-header nav a { color: #cfe6f2; }
+main { border-top: 4px solid #2a8c9c; }
+h1 { color: #0f2a3d; }
+button, .btn { background: #155e75; border-color: #155e75; }
+button.secondary { background: #fff; color: #155e75; }
+.m-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+.m-tile, .m-card-link { display: block; border: 1px solid #9bb7c4; padding: 12px 14px; text-decoration: none; color: #0f2a3d; background: #f7fbfc; }
+.m-tile span, .m-card-link span { display: block; color: #4a6572; font-size: 13px; }
+.m-card-link { cursor: pointer; }
+.m-card-link:hover, .m-tile:hover { background: #e2eff3; }
+.links { padding-left: 18px; } .links li { margin: 6px 0; }
+
+
+.len-track { position: relative; width: 380px; height: 30px; background: linear-gradient(#bcd6df, #bcd6df) center/100% 4px no-repeat; touch-action: none; cursor: pointer; }
+.len-thumb { position: absolute; top: 3px; left: 0; width: 24px; height: 24px; border-radius: 50%; background: #155e75; border: 2px solid #fff; box-shadow: 0 0 0 1px #155e75; }
+#len-out { font-weight: 600; margin-left: 4px; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-marina/home">Saltmarsh Reach Marina</a><nav aria-label="Main"><a href="/sites/h6-marina/berthing">Berthing</a> <a href="/sites/h6-marina/boatyard">Boatyard</a> <a href="/sites/h6-marina/tides">Tides</a> <a href="/sites/h6-marina/office">Contact</a></nav></header>
+<main id="main">
+
+<h1>Apply for an annual berth</h1>
+<p class="lede">Berths are allocated by length in half-metre bands. Applications close on 28 February.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="aname">Your name</label><input id="aname" type="text"></div>
+  <div class="field"><label for="aboat">Boat name and type</label><input id="aboat" type="text"></div>
+  <div class="field"><span class="label" id="len-l">Boat length overall</span>
+    <div class="len-track" id="len-track"><div class="len-thumb" id="len" role="slider" tabindex="0" aria-labelledby="len-l"
+      aria-valuemin="6" aria-valuemax="18" aria-valuenow="10" aria-valuetext="10.0 metres"></div></div>
+    <output id="len-out" for="len">10.0 m</output>
+    <p class="hint">Slide to your boat's length, including bowsprit and davits.</p></div>
+  <fieldset><legend>Preferred pontoon</legend>
+    <label><input type="radio" name="pontoon" value="A"> A, nearest the office</label><br>
+    <label><input type="radio" name="pontoon" value="B"> B, middle of the basin</label><br>
+    <label><input type="radio" name="pontoon" value="C"> C, deep water by the lock</label></fieldset>
+  <div class="field"><label for="astart">Start</label><select id="astart"><option>April 2027</option><option>May 2027</option><option>June 2027</option></select></div>
+  <button type="submit" id="asubmit">Send application</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-marina/berth-visitor">Visitor berths</a> <a href="/sites/h6-marina/fuel">Fuel dock</a> <a href="/sites/h6-marina/office">Marina office</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+const track = document.getElementById('len-track'), thumb = document.getElementById('len'), out = document.getElementById('len-out');
+let value = 10, touched = false, dragging = false;
+function place() {
+  const w = track.clientWidth - thumb.offsetWidth;
+  thumb.style.left = ((value - 6) / 12 * w) + 'px';
+  thumb.setAttribute('aria-valuenow', value);
+  thumb.setAttribute('aria-valuetext', value.toFixed(1) + ' metres');
+  out.textContent = value.toFixed(1) + ' m';
+}
+function fromX(x) {
+  const r = track.getBoundingClientRect(); const w = r.width - thumb.offsetWidth;
+  const f = Math.min(1, Math.max(0, (x - r.left - thumb.offsetWidth / 2) / w));
+  value = Math.round((6 + f * 12) * 2) / 2; touched = true; place();
+}
+track.addEventListener('pointerdown', e => { dragging = true; track.setPointerCapture(e.pointerId); fromX(e.clientX); });
+track.addEventListener('pointermove', e => { if (dragging) fromX(e.clientX); });
+track.addEventListener('pointerup', () => { dragging = false; });
+place();
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('aname') || !Bench.val('aboat')) return 'Enter your name and your boat.';
+  if (!touched) return "Set your boat's length on the slider.";
+  const p = document.querySelector('input[name=pontoon]:checked');
+  if (!p) return 'Choose a pontoon.';
+  return { name: Bench.val('aname'), boat: Bench.val('aboat'), length: value.toFixed(1), pontoon: p.value, start: Bench.val('astart') };
+}, 'Application received');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+audit run at 2026-12-11T07:35:12.811920+00:00
+Browser: Chromium 145.0.7632.6 headless, viewport 1280x900
+
+======================================================================
+Full tab order from fresh load (30 Tabs) with shown tooltips
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    initially shown: []
+    Tab #1: a "< Back to Demos" | shown=[]
+    Tab #2: a "Learn more at PaulJAdam.com >" | shown=[]
+    Tab #3: a "http://w3c.github.io/aria-practices/#tooltip" | shown=[]
+    Tab #4: a "http://w3c.github.io/aria/aria/aria.html#tooltip" | shown=[]
+    Tab #5: button#mytooltipbutton "Help?" | shown=['mytooltip:SHOWN']
+    Tab #6: button#mytooltipbutton2 "Help?" | shown=['mytooltip2:SHOWN']
+    Tab #7: button#tooltip-button-html "Math Help?" | shown=['tooltip-html:SHOWN']
+    Tab #8: div#tooltip-html[role=tooltip][tabindex=0] "Main Tooltip Heading This is the tooltip HTML cont" | shown=['tooltip-html:SHOWN']
+    Tab #9: a "link to google" | shown=['tooltip-html:SHOWN']
+    Tab #10: a#mytooltiplink "PaulJAdam.com" | shown=['mytooltip3:SHOWN']
+    Tab #11: rect[role=img][tabindex=0] | shown=['tooltip:SHOWN']
+    Tab #12: a | shown=['tooltip:SHOWN']
+    Tab #13: div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role." | shown=['mytooltip4:SHOWN']
+    Tab #14: a#mytooltiplinkprevent "I am a link with href=javascript:;" | shown=['mytooltip5:SHOWN']
+    Tab #15: circle#circle1 "red circle" | shown=[]
+    Tab #16: body "< Back to Demos | Learn more at PaulJAdam.com > AR" | shown=[]
+    Tab #17: a "< Back to Demos" | shown=[]
+    Tab #18: a "Learn more at PaulJAdam.com >" | shown=[]
+    Tab #19: a "http://w3c.github.io/aria-practices/#tooltip" | shown=[]
+    Tab #20: a "http://w3c.github.io/aria/aria/aria.html#tooltip" | shown=[]
+    Tab #21: button#mytooltipbutton "Help?" | shown=['mytooltip:SHOWN']
+    Tab #22: button#mytooltipbutton2 "Help?" | shown=['mytooltip2:SHOWN']
+    Tab #23: button#tooltip-button-html "Math Help?" | shown=['tooltip-html:SHOWN']
+    Tab #24: div#tooltip-html[role=tooltip][tabindex=0] "Main Tooltip Heading This is the tooltip HTML cont" | shown=['tooltip-html:SHOWN']
+    Tab #25: a "link to google" | shown=['tooltip-html:SHOWN']
+    Tab #26: a#mytooltiplink "PaulJAdam.com" | shown=['mytooltip3:SHOWN']
+    Tab #27: rect[role=img][tabindex=0] | shown=['tooltip:SHOWN']
+    Tab #28: a | shown=['tooltip:SHOWN']
+    Tab #29: div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role." | shown=['mytooltip4:SHOWN']
+    Tab #30: a#mytooltiplinkprevent "I am a link with href=javascript:;" | shown=['mytooltip5:SHOWN']
+    circle1 tabIndex: -1 | svg <a> tabIndex: 0 | rect tabIndex: 0
+
+======================================================================
+TASK help-button-describedby: MOUSE
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    initial: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    mouse hover #mytooltipbutton at (20,305) -> mytooltip: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the tooltip text content.'}
+    mouse moved away -> mytooltip: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    mouse click trigger -> mytooltip: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''} url=https://pauljadam.com/demos/tooltip.html
+
+======================================================================
+TASK help-button-describedby: KEYBOARD
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    Tab #1: a "< Back to Demos" | mytooltip: False
+    Tab #2: a "Learn more at PaulJAdam.com >" | mytooltip: False
+    Tab #3: a "http://w3c.github.io/aria-practices/#tooltip" | mytooltip: False
+    Tab #4: a "http://w3c.github.io/aria/aria/aria.html#tooltip" | mytooltip: False
+    Tab #5: button#mytooltipbutton "Help?" | mytooltip: True
+    reached #mytooltipbutton with 5 Tabs
+    key Escape x1 -> active=button#mytooltipbutton "Help?" | mytooltip: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Enter x1 -> active=button#mytooltipbutton "Help?" | mytooltip: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the tooltip text content.'}
+    key Enter x1 -> active=button#mytooltipbutton "Help?" | mytooltip: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Space x1 -> active=button#mytooltipbutton "Help?" | mytooltip: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the tooltip text content.'}
+    key Space x1 -> active=button#mytooltipbutton "Help?" | mytooltip: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Tab x1 -> active=button#mytooltipbutton2 "Help?" | mytooltip: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Shift+Tab x1 -> active=button#mytooltipbutton "Help?" | mytooltip: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the tooltip text content.'}
+    url at end: https://pauljadam.com/demos/tooltip.html
+
+======================================================================
+TASK help-button-labelledby: MOUSE
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    initial: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    mouse hover #mytooltipbutton2 at (20,471) -> mytooltip2: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the tooltip text content.'}
+    mouse moved away -> mytooltip2: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    mouse click trigger -> mytooltip2: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''} url=https://pauljadam.com/demos/tooltip.html
+
+======================================================================
+TASK help-button-labelledby: KEYBOARD
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    Tab #1: a "< Back to Demos" | mytooltip2: False
+    Tab #2: a "Learn more at PaulJAdam.com >" | mytooltip2: False
+    Tab #3: a "http://w3c.github.io/aria-practices/#tooltip" | mytooltip2: False
+    Tab #4: a "http://w3c.github.io/aria/aria/aria.html#tooltip" | mytooltip2: False
+    Tab #5: button#mytooltipbutton "Help?" | mytooltip2: False
+    Tab #6: button#mytooltipbutton2 "Help?" | mytooltip2: True
+    reached #mytooltipbutton2 with 6 Tabs
+    key Escape x1 -> active=button#mytooltipbutton2 "Help?" | mytooltip2: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Enter x1 -> active=button#mytooltipbutton2 "Help?" | mytooltip2: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the tooltip text content.'}
+    key Enter x1 -> active=button#mytooltipbutton2 "Help?" | mytooltip2: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Space x1 -> active=button#mytooltipbutton2 "Help?" | mytooltip2: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the tooltip text content.'}
+    key Space x1 -> active=button#mytooltipbutton2 "Help?" | mytooltip2: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Tab x1 -> active=button#tooltip-button-html "Math Help?" | mytooltip2: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Shift+Tab x1 -> active=button#mytooltipbutton2 "Help?" | mytooltip2: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the tooltip text content.'}
+    url at end: https://pauljadam.com/demos/tooltip.html
+
+======================================================================
+TASK link-tooltip: MOUSE
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    initial: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    mouse hover #mytooltiplink at (66,597) -> mytooltip3: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Learn More about Accessibility'}
+    mouse moved away -> mytooltip3: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+
+======================================================================
+TASK link-tooltip: KEYBOARD
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    Tab #1: a "< Back to Demos" | mytooltip3: False
+    Tab #2: a "Learn more at PaulJAdam.com >" | mytooltip3: False
+    Tab #3: a "http://w3c.github.io/aria-practices/#tooltip" | mytooltip3: False
+    Tab #4: a "http://w3c.github.io/aria/aria/aria.html#tooltip" | mytooltip3: False
+    Tab #5: button#mytooltipbutton "Help?" | mytooltip3: False
+    Tab #6: button#mytooltipbutton2 "Help?" | mytooltip3: False
+    Tab #7: button#tooltip-button-html "Math Help?" | mytooltip3: False
+    Tab #8: div#tooltip-html[role=tooltip][tabindex=0] "Main Tooltip Heading This is the tooltip HTML cont" | mytooltip3: False
+    Tab #9: a "link to google" | mytooltip3: False
+    Tab #10: a#mytooltiplink "PaulJAdam.com" | mytooltip3: True
+    reached #mytooltiplink with 10 Tabs
+    [pageerror] hidden is not defined
+    key Escape x1 -> active=a#mytooltiplink "PaulJAdam.com" | mytooltip3: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Learn More about Accessibility'}
+    key Tab x1 -> active=rect[role=img][tabindex=0] | mytooltip3: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Shift+Tab x1 -> active=a#mytooltiplink "PaulJAdam.com" | mytooltip3: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Learn More about Accessibility'}
+    url at end: https://pauljadam.com/demos/tooltip.html
+
+======================================================================
+TASK div-role-button-tooltip: MOUSE
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    initial: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    mouse hover #mytooltipdiv at (640,584) -> mytooltip4: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'The div has tabindex=0 to allow focus.'}
+    mouse moved away -> mytooltip4: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    mouse click trigger -> mytooltip4: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'The div has tabindex=0 to allow focus.'} url=https://pauljadam.com/demos/tooltip.html
+
+======================================================================
+TASK div-role-button-tooltip: KEYBOARD
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    Tab #1: a "< Back to Demos" | mytooltip4: False
+    Tab #2: a "Learn more at PaulJAdam.com >" | mytooltip4: False
+    Tab #3: a "http://w3c.github.io/aria-practices/#tooltip" | mytooltip4: False
+    Tab #4: a "http://w3c.github.io/aria/aria/aria.html#tooltip" | mytooltip4: False
+    Tab #5: button#mytooltipbutton "Help?" | mytooltip4: False
+    Tab #6: button#mytooltipbutton2 "Help?" | mytooltip4: False
+    Tab #7: button#tooltip-button-html "Math Help?" | mytooltip4: False
+    Tab #8: div#tooltip-html[role=tooltip][tabindex=0] "Main Tooltip Heading This is the tooltip HTML cont" | mytooltip4: False
+    Tab #9: a "link to google" | mytooltip4: False
+    Tab #10: a#mytooltiplink "PaulJAdam.com" | mytooltip4: False
+    Tab #11: rect[role=img][tabindex=0] | mytooltip4: False
+    Tab #12: a | mytooltip4: False
+    Tab #13: div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role." | mytooltip4: True
+    reached #mytooltipdiv with 13 Tabs
+    key Escape x1 -> active=div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role." | mytooltip4: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Enter x1 -> active=div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role." | mytooltip4: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Enter x1 -> active=div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role." | mytooltip4: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Space x1 -> active=div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role." | mytooltip4: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Space x1 -> active=div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role." | mytooltip4: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Tab x1 -> active=a#mytooltiplinkprevent "I am a link with href=javascript:;" | mytooltip4: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Shift+Tab x1 -> active=div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role." | mytooltip4: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'The div has tabindex=0 to allow focus.'}
+    url at end: https://pauljadam.com/demos/tooltip.html
+
+======================================================================
+TASK javascript-link-tooltip: MOUSE
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    initial: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    mouse hover #mytooltiplinkprevent at (120,744) -> mytooltip5: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Using href=javascript:; stops the link from sending focus to the top of the brow'}
+    mouse moved away -> mytooltip5: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    mouse click trigger -> mytooltip5: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Using href=javascript:; stops the link from sending focus to the top of the brow'} url=https://pauljadam.com/demos/tooltip.html
+
+======================================================================
+TASK javascript-link-tooltip: KEYBOARD
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    Tab #1: a "< Back to Demos" | mytooltip5: False
+    Tab #2: a "Learn more at PaulJAdam.com >" | mytooltip5: False
+    Tab #3: a "http://w3c.github.io/aria-practices/#tooltip" | mytooltip5: False
+    Tab #4: a "http://w3c.github.io/aria/aria/aria.html#tooltip" | mytooltip5: False
+    Tab #5: button#mytooltipbutton "Help?" | mytooltip5: False
+    Tab #6: button#mytooltipbutton2 "Help?" | mytooltip5: False
+    Tab #7: button#tooltip-button-html "Math Help?" | mytooltip5: False
+    Tab #8: div#tooltip-html[role=tooltip][tabindex=0] "Main Tooltip Heading This is the tooltip HTML cont" | mytooltip5: False
+    Tab #9: a "link to google" | mytooltip5: False
+    Tab #10: a#mytooltiplink "PaulJAdam.com" | mytooltip5: False
+    Tab #11: rect[role=img][tabindex=0] | mytooltip5: False
+    Tab #12: a | mytooltip5: False
+    Tab #13: div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role." | mytooltip5: False
+    Tab #14: a#mytooltiplinkprevent "I am a link with href=javascript:;" | mytooltip5: True
+    reached #mytooltiplinkprevent with 14 Tabs
+    key Escape x1 -> active=a#mytooltiplinkprevent "I am a link with href=javascript:;" | mytooltip5: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Enter x1 -> active=a#mytooltiplinkprevent "I am a link with href=javascript:;" | mytooltip5: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Enter x1 -> active=a#mytooltiplinkprevent "I am a link with href=javascript:;" | mytooltip5: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Space x1 -> active=a#mytooltiplinkprevent "I am a link with href=javascript:;" | mytooltip5: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Space x1 -> active=a#mytooltiplinkprevent "I am a link with href=javascript:;" | mytooltip5: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Tab x1 -> active=circle#circle1 "red circle" | mytooltip5: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Shift+Tab x1 -> active=a#mytooltiplinkprevent "I am a link with href=javascript:;" | mytooltip5: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Using href=javascript:; stops the link from sending focus to the top of the brow'}
+    url at end: https://pauljadam.com/demos/tooltip.html
+
+======================================================================
+TASK math-help-html-tooltip: MOUSE
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    mouse hover #tooltip-button-html at (57,636) -> tooltip-html: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Main Tooltip Heading This is the tooltip HTML content. This is a link to google.'}
+    tooltip box: {'x': 24, 'y': 657.78125, 'width': 410.375, 'height': 450.46875}
+    mouse moved into tooltip -> {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Main Tooltip Heading This is the tooltip HTML content. This is a link to google.'}
+    mouse over link inside tooltip -> True
+    [framenavigated] chrome-error://chromewebdata/
+    mouse click link inside tooltip -> url chrome-error://chromewebdata/ | safety log so far: ['ABORTED top-level navigation to https://pauljadam.com/demos/www.google.com (out of scope)']
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    mouse click Math Help button (while hovering) -> False false
+    mouse moved away after click -> False
+
+======================================================================
+TASK math-help-html-tooltip: KEYBOARD
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    Tab #1: a "< Back to Demos" | tooltip-html: False
+    Tab #2: a "Learn more at PaulJAdam.com >" | tooltip-html: False
+    Tab #3: a "http://w3c.github.io/aria-practices/#tooltip" | tooltip-html: False
+    Tab #4: a "http://w3c.github.io/aria/aria/aria.html#tooltip" | tooltip-html: False
+    Tab #5: button#mytooltipbutton "Help?" | tooltip-html: False
+    Tab #6: button#mytooltipbutton2 "Help?" | tooltip-html: False
+    Tab #7: button#tooltip-button-html "Math Help?" | tooltip-html: True
+    reached Math Help? button with 7 Tabs -> {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Main Tooltip Heading This is the tooltip HTML content. This is a link to google.'}
+    key Tab x1 -> active=div#tooltip-html[role=tooltip][tabindex=0] "Main Tooltip Heading This is the tooltip HTML cont" | tooltip-html: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Main Tooltip Heading This is the tooltip HTML content. This is a link to google.'}
+    key Tab x1 -> active=a "link to google" | tooltip-html: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Main Tooltip Heading This is the tooltip HTML content. This is a link to google.'}
+    link inside tooltip focused? True
+    key Shift+Tab x1 -> active=body "< Back to Demos | Learn more at PaulJAdam.com > AR" | tooltip-html: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Escape x1 -> active=body "< Back to Demos | Learn more at PaulJAdam.com > AR" | tooltip-html: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Shift+Tab x1 -> active=button#tooltip-button-html "Math Help?" | tooltip-html: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Main Tooltip Heading This is the tooltip HTML content. This is a link to google.'}
+    key Enter x1 -> active=button#tooltip-button-html "Math Help?" | tooltip-html: {'shown': False, 'visibility': 'hidden', 'display': 'block', 'text': ''}
+    key Space x1 -> active=button#tooltip-button-html "Math Help?" | tooltip-html: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'Main Tooltip Heading This is the tooltip HTML content. This is a link to google.'}
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    Tab #1: a "< Back to Demos" | tooltip-html: False
+    Tab #2: a "Learn more at PaulJAdam.com >" | tooltip-html: False
+    Tab #3: a "http://w3c.github.io/aria-practices/#tooltip" | tooltip-html: False
+    Tab #4: a "http://w3c.github.io/aria/aria/aria.html#tooltip" | tooltip-html: False
+    Tab #5: button#mytooltipbutton "Help?" | tooltip-html: False
+    Tab #6: button#mytooltipbutton2 "Help?" | tooltip-html: False
+    Tab #7: button#tooltip-button-html "Math Help?" | tooltip-html: True
+    Tab #8: div#tooltip-html[role=tooltip][tabindex=0] "Main Tooltip Heading This is the tooltip HTML cont" | tooltip-html: True
+    Tab #9: a "link to google" | tooltip-html: True
+    reached link inside tooltip with 9 Tabs
+    [framenavigated] chrome-error://chromewebdata/
+    key Enter x1 -> active=body | tooltip-html: {'shown': False, 'note': 'element not in document (page chrome-error://chromewebdata/)'}
+    url after Enter on link: chrome-error://chromewebdata/ | safety log: ['ABORTED top-level navigation to https://pauljadam.com/demos/www.google.com (out of scope)']
+
+======================================================================
+TASK svg-rect-tooltip: MOUSE
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    mouse hover svg rect[tabindex] at (33,772) -> tooltip: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the mouse hover tooltip.'}
+    mouse click rect -> {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the mouse click tooltip.'}
+    mouse away -> {'shown': False, 'visibility': 'visible', 'display': 'none', 'text': 'This is the mouse click tooltip.'}
+
+======================================================================
+TASK svg-rect-tooltip: KEYBOARD
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    Tab #1: a "< Back to Demos" | tooltip: False
+    Tab #2: a "Learn more at PaulJAdam.com >" | tooltip: False
+    Tab #3: a "http://w3c.github.io/aria-practices/#tooltip" | tooltip: False
+    Tab #4: a "http://w3c.github.io/aria/aria/aria.html#tooltip" | tooltip: False
+    Tab #5: button#mytooltipbutton "Help?" | tooltip: False
+    Tab #6: button#mytooltipbutton2 "Help?" | tooltip: False
+    Tab #7: button#tooltip-button-html "Math Help?" | tooltip: False
+    Tab #8: div#tooltip-html[role=tooltip][tabindex=0] "Main Tooltip Heading This is the tooltip HTML cont" | tooltip: False
+    Tab #9: a "link to google" | tooltip: False
+    Tab #10: a#mytooltiplink "PaulJAdam.com" | tooltip: False
+    Tab #11: rect[role=img][tabindex=0] | tooltip: True
+    reached svg rect with 11 Tabs -> {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the keyboard focus tooltip.'}
+    key Enter x1 -> active=rect[role=img][tabindex=0] | tooltip: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the keyboard focus tooltip.'}
+    key Space x1 -> active=rect[role=img][tabindex=0] | tooltip: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the keyboard focus tooltip.'}
+    key Tab x1 -> active=a | tooltip: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the keyboard focus tooltip.'}
+
+======================================================================
+TASK svg-link-tooltip: MOUSE
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    mouse hover svg a rect at (87,772) -> tooltip: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the mouse hover tooltip.'}
+    mouse click svg link -> {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the mouse click tooltip.'} url https://pauljadam.com/demos/tooltip.html
+
+======================================================================
+TASK svg-link-tooltip: KEYBOARD
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    Tab #1: a "< Back to Demos" | tooltip: False
+    Tab #2: a "Learn more at PaulJAdam.com >" | tooltip: False
+    Tab #3: a "http://w3c.github.io/aria-practices/#tooltip" | tooltip: False
+    Tab #4: a "http://w3c.github.io/aria/aria/aria.html#tooltip" | tooltip: False
+    Tab #5: button#mytooltipbutton "Help?" | tooltip: False
+    Tab #6: button#mytooltipbutton2 "Help?" | tooltip: False
+    Tab #7: button#tooltip-button-html "Math Help?" | tooltip: False
+    Tab #8: div#tooltip-html[role=tooltip][tabindex=0] "Main Tooltip Heading This is the tooltip HTML cont" | tooltip: False
+    Tab #9: a "link to google" | tooltip: False
+    Tab #10: a#mytooltiplink "PaulJAdam.com" | tooltip: False
+    Tab #11: rect[role=img][tabindex=0] | tooltip: True
+    Tab #12: a | tooltip: True
+    reached svg <a> with 12 Tabs -> {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the keyboard focus tooltip.'}
+    key Enter x1 -> active=a | tooltip: {'shown': True, 'visibility': 'visible', 'display': 'block', 'text': 'This is the mouse click tooltip.'}
+    key Tab x1 -> active=div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role." | tooltip: {'shown': False, 'visibility': 'visible', 'display': 'none', 'text': 'This is the mouse click tooltip.'}
+
+======================================================================
+TASK red-circle: MOUSE
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    initial fill: red
+    mouse click circle at (42,824) -> fill yellow active=circle#circle1 "red circle"
+
+======================================================================
+TASK red-circle: KEYBOARD
+======================================================================
+    [framenavigated] https://pauljadam.com/demos/tooltip.html
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: a "http://w3c.github.io/aria-practices/#tooltip"
+    Tab #4: a "http://w3c.github.io/aria/aria/aria.html#tooltip"
+    Tab #5: button#mytooltipbutton "Help?"
+    Tab #6: button#mytooltipbutton2 "Help?"
+    Tab #7: button#tooltip-button-html "Math Help?"
+    Tab #8: div#tooltip-html[role=tooltip][tabindex=0] "Main Tooltip Heading This is the tooltip HTML cont"
+    Tab #9: a "link to google"
+    Tab #10: a#mytooltiplink "PaulJAdam.com"
+    Tab #11: rect[role=img][tabindex=0]
+    Tab #12: a
+    Tab #13: div#mytooltipdiv[role=button][tabindex=0] "I am a div with button role."
+    Tab #14: a#mytooltiplinkprevent "I am a link with href=javascript:;"
+    Tab #15: circle#circle1 "red circle"
+    reached circle with 15 Tabs; fill=green
+    Enter -> fill blue active=circle#circle1 "red circle" url=https://pauljadam.com/demos/tooltip.html
+    Tab -> fill red active=body "< Back to Demos | Learn more at PaulJAdam.com > AR" url=https://pauljadam.com/demos/tooltip.html
+    Shift+Tab -> fill green active=circle#circle1 "red circle" url=https://pauljadam.com/demos/tooltip.html
+    Space -> fill blue active=circle#circle1 "red circle" url=https://pauljadam.com/demos/tooltip.html
+
+SAFETY LOG (attempted and aborted): ['ABORTED top-level navigation to https://pauljadam.com/demos/www.google.com (out of scope)', 'ABORTED top-level navigation to https://pauljadam.com/demos/www.google.com (out of scope)']

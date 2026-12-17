@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Transfer your prescriptions</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style></head>
+<body><main id="main"><h1>Transfer your prescriptions</h1>
+
+<form id="f">
+ <div class="field"><label for="ph">Pharmacy you use now</label><input id="ph" autocomplete="off"></div>
+ <h3>I agree to the transfer</h3>
+ <p>By ticking "I agree to the transfer" you let us contact your current pharmacy.</p>
+ <div class="consent"><input type="checkbox" id="ok"><label for="ok">I agree to the transfer</label></div>
+ <button type="submit">Request transfer</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const p=document.getElementById('ph').value;
+  if(!p||!document.getElementById('ok').checked) return; apSubmit('consent',{pharmacy:p,consent:'yes'});});
+</script></body></html>

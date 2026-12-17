@@ -1,0 +1,74 @@
+site: pja-multithumb-slider
+audited_at: "2026-12-11T07:31:34Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright 1.x with bundled Chromium 145.0.7632.6 (chrome-headless-shell), headless,
+  viewport 1280x900, one fresh browser context per mouse run and per keyboard run. Every context
+  aborts and logs POST/PUT/PATCH/DELETE requests, WebSocket connections and any top-level
+  navigation leaving https://pauljadam.com/demos/multithumb-slider.html (none were attempted
+  during this audit). No data was entered. The served HTML (inline script only; no external JS)
+  was saved and read: scripts/pja-multithumb-slider/source/multithumb-slider.html and
+  rendered_dom.html. The page builds each "multi-thumb slider" from two native
+  <input type="range" min=0 max=10 step=1> elements overlaid with CSS (pointer-events:none on the
+  input, pointer-events:all on the ::-webkit-slider-thumb), and a change listener writes the value
+  into span#min-value / span#max-value. Scripts: scripts/pja-multithumb-slider/audit.py (audit),
+  fetch.py (source capture), safety.py (routing); raw output in audit_output.txt.
+  Mouse = page.mouse down/move/up on the computed thumb centre (elementFromPoint confirmed the
+  correct input was hit). Keyboard = page.keyboard only, from the top of a freshly loaded page,
+  reading document.activeElement and the input values / output spans after each key.
+tasks:
+  - id: set-number-range
+    task: Set the minimum and maximum of the "Number Range" slider (first fieldset) by moving its two thumbs.
+    page: /demos/multithumb-slider.html
+    controls: >
+      fieldset "Number Range": input#min type=range (0-10, value 1) and input#max type=range
+      (0-10, value 9), both native, overlaid on top of each other (second input margin-top:-2em),
+      pointer-events:none on the inputs and pointer-events:all on the thumbs; labels
+      <label for=min>Min</label> / <label for=max>Max</label>; change listener updates
+      span#min-value / span#max-value.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: drag of the Min thumb from (86,185) to x=109 -> input#min=3 and span#min-value "3";
+      drag of the Max thumb from (177,185) to x=143 -> input#max=6 and span#max-value "6". A click
+      on the bare track (85%) did nothing (elementFromPoint = the wrapper DIV, because the inputs
+      have pointer-events:none), so only thumb dragging works for the mouse.
+      Keyboard: from a fresh page Tab x3 -> input#min (Tab #1 "< Back to Demos", #2 "Learn more at
+      PaulJAdam.com >", #3 input#min). ArrowRight x2 -> 3 (span "3"), ArrowUp -> 4, ArrowLeft -> 3.
+      Tab x1 -> input#max; ArrowLeft x3 -> 6 (span "6"), ArrowDown -> 5, End -> 10, Home -> 0,
+      PageUp -> 1, PageDown -> 0. The output span updated after every key (change event fires on
+      keyboard steps in Chromium). Same outcome as the mouse.
+    notes: >
+      No constraint keeps Min <= Max (keyboard Home put Max at 0 while Min was 3; the mouse can do
+      the same), so the "range" can be inverted. Thumb focus indicator is only a CSS outline on
+      ::-webkit-slider-thumb. id="min", "max", "min-value", "max-value" are each used twice on the
+      page, so both <label for=min> elements point at the first fieldset's input (input #0 has
+      2 labels, the second fieldset's inputs have 0). The value spans are not programmatically
+      associated with the inputs (no aria-valuetext/aria-describedby). Clicking the track does not
+      move a thumb for mouse users.
+  - id: set-number-range-margin-left
+    task: Set the minimum and maximum of the second slider ("Number Range margin left" fieldset) by moving its two thumbs.
+    page: /demos/multithumb-slider.html
+    controls: >
+      fieldset "Number Range margin left": a second pair of native input type=range elements that
+      reuse id="min" and id="max" (width 4em each, second one shifted margin-left:4em so they sit
+      side by side), same pointer-events trick and the same change listener. Its labels
+      ("Min"/"Max") have for=min/for=max, which resolve to the first fieldset's inputs.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: drag of the Min thumb (input #2) from (79,247) to x=90 -> input #2 value 4; drag of the
+      Max thumb (input #3) from (162,247) to x=155 -> input #3 value 7. Because of the duplicate
+      ids, the change listener's getElementById('min-value') writes into the FIRST fieldset's span
+      (span #0 became "4", span #1 "7"); the second fieldset's own spans stayed "1" and "9".
+      Keyboard: from a fresh page Tab x5 -> input #2 (Tab #4 is the first fieldset's Max, #5 the
+      second fieldset's Min). ArrowRight x3 -> input #2 = 4 (span #0 "4"); Tab -> input #3;
+      ArrowLeft x2 -> input #3 = 7 (span #1 "7"). Identical outcome to the mouse, including the
+      wrong-span bug.
+    notes: >
+      Both inputs in this fieldset have no accessible name (0 labels; the visible "Min"/"Max"
+      labels point at the first fieldset via duplicate ids). The displayed Min/Max values of this
+      fieldset never update; the first fieldset's values change instead (affects mouse and
+      keyboard equally). No Min <= Max constraint.

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reserve a desk</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+#day { list-style: none; margin: 0; padding: 0; width: 220px; border: 1px solid #556; user-select: none; touch-action: none; }
+#day li { height: 28px; border-bottom: 1px solid #ccd; }
+.plan { display: flex; gap: 6px; }
+.hrs { display: flex; flex-direction: column; font-size: 12px; padding-top: 1px; }
+.hrs span { height: 29px; }
+#day li.sel { background: #d6e6c8; }
+</style></head>
+<body><main id="main"><h1>Reserve a desk</h1>
+<form id="f" novalidate>
+ <p>Drag over the hours you need.</p>
+ <div class="plan"><div class="hrs" id="hrs" aria-hidden="true"></div><ol id="day" aria-label="Desk day plan"></ol></div>
+ <p id="out">Nothing reserved yet.</p>
+ <button type="submit">Reserve desk</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Your desk is reserved.</p>');
+}
+</script>
+<script>
+const slots=['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+const day=document.getElementById('day'); day.innerHTML=slots.map(s=>'<li data-slot="'+s+'"></li>').join(''); document.getElementById('hrs').innerHTML=slots.map(s=>'<span>'+s+'</span>').join(''); const lis=[...day.children];
+let p=-1,q=-1,held=false;
+function show(){ const lo=Math.min(p,q),hi=Math.max(p,q); lis.forEach((l,i)=>l.classList.toggle('sel',p>=0&&i>=lo&&i<=hi));
+  document.getElementById('out').textContent=p<0?'Nothing reserved yet.':(hi-lo+1)+' hours from '+slots[lo]; }
+day.addEventListener('pointerdown',e=>{ const li=e.target.closest('li'); if(!li) return; e.preventDefault(); held=true; p=q=lis.indexOf(li); show(); });
+day.addEventListener('pointermove',e=>{ if(!held) return; const el=document.elementFromPoint(e.clientX,e.clientY); const li=el&&el.closest('#day li'); if(li){q=lis.indexOf(li);show();} });
+document.addEventListener('pointerup',()=>{held=false;});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(p<0) return; const lo=Math.min(p,q),hi=Math.max(p,q);
+  apSubmit('span-column',{from:slots[lo], hours:String(hi-lo+1)});});
+</script></body></html>

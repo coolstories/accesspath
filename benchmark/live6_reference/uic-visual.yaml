@@ -1,0 +1,160 @@
+site: uic-visual
+audited_at: "2026-12-11T19:42:27Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright Chromium 145.0.7632.6 (headless), viewport 1280x860, fresh browser context and page
+  for every mouse run and every keyboard run. Start/scope: https://a11y4developers.uic.edu/exercises/visual-inspection-investigation/
+  (prefix /exercises/visual-inspection-investigation/). Safety router (scripts/uic-visual/safety.py)
+  on every context: all non-GET requests aborted and logged (analytics/telemetry POSTs to
+  google-analytics.com, google.com/g/collect, bam.nr-data.net, csp.withgoogle.com; and inside the
+  embedded Vimeo iframe: POSTs to player.vimeo.com/video/345020007, player.vimeo.com/cdn-cgi/challenge-platform
+  and challenges.cloudflare.com), WebSockets logged (none), out-of-prefix top-level navigations
+  aborted (none attempted). The site page itself showed no bot challenge, but the third-party Vimeo
+  player iframe served a Cloudflare challenge ("We couldn't verify the security of your connection.
+  Access to this content has been restricted.") to the automated browser; not evaded (screenshot
+  scripts/uic-visual/vimeo_iframe.png). Cookie notice (University of Illinois banner,
+  role=alertdialog, holds Tab focus until dismissed): choice made on every page = "Close Cookie
+  Notice" (mouse: click; keyboard: Tab x4 + Enter). Files read: source/served.html,
+  source/rendered_dom.html (inline hint-box script in served HTML) and same-site JS (main.js etc.;
+  none touches the exercise widgets). Scripts: scripts/uic-visual/audit.py (+ kit.py, safety.py),
+  raw output audit_output.txt. Task selection is limited to the exercise content in the page
+  article; site-wide header/sidebar/footer chrome is shared template and not part of this demo
+  (judgement). Non-tasks: the "Click here" link goes to uic.edu (out of scope); the marquee and the
+  flashing GIF have no controls (nothing to operate, mouse or keyboard); copy-link buttons carry the
+  hidden attribute.
+tasks:
+  - id: hint-link-purpose-open
+    task: Open the hint box for "Conveying link purpose" by clicking its question-mark icon.
+    page: /exercises/visual-inspection-investigation/
+    controls: >
+      img.hint-question-button (src hint-question-button.svg, alt "question mark icon for code hint",
+      aria-hidden="true", tabindex="-1") inside the h2; inline script click listener toggles
+      style.display of the following div.hint-question-box (initially display:none).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "the hint icon is an <img> with tabindex=-1 and only a click listener; it never receives focus"
+    keyboard_route: "same control: none; no other route reveals the hint box"
+    evidence: >
+      Mouse: real click at icon centre -> first box none -> block. Keyboard: cookie banner closed (Tab
+      x4, Enter); 200 Tabs and 200 Shift+Tabs: icon never focused. Focus stops in main: breadcrumb
+      links, "Click here", #input-too-far-away, Vimeo iframe, sidebar links. Box stayed none.
+    judgement: ""
+    notes: >
+      The hint content and its links stay display:none for keyboard users.
+  - id: hint-whitespace-open
+    task: Open the hint box for "Space...the final accessibility barrier".
+    page: /exercises/visual-inspection-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> second box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never
+      focused; Enter and Space on #input-too-far-away (the section's only non-link stop) did nothing; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-color-open
+    task: Open the hint box for "Something about color".
+    page: /exercises/visual-inspection-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> third box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never focused; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-captions-open
+    task: Open the hint box for "Lip reading won't help".
+    page: /exercises/visual-inspection-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> fourth box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never focused; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-marquee-open
+    task: Open the hint box for "Elemental deprecation".
+    page: /exercises/visual-inspection-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> fifth box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never focused; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-flashing-open
+    task: Open the hint box for "Flashing/blinking media".
+    page: /exercises/visual-inspection-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> sixth box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never focused; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-close
+    task: Close an open hint box (first hint) by clicking its question-mark icon again.
+    page: /exercises/visual-inspection-investigation/
+    controls: >
+      Same img.hint-question-button toggle (tabindex="-1", aria-hidden="true"); second click sets display back to none.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint cannot be opened or toggled by keyboard; icon never focusable"
+    keyboard_route: "same control: none"
+    evidence: >
+      Mouse: click -> block, click again -> none. Keyboard: the box cannot be opened (see
+      hint-link-purpose-open); the toggle is unreachable; Escape has no effect.
+    judgement: "Closing is judged blocked because the same unfocusable toggle is the only close control; a keyboard user never gets the box open in the first place."
+    notes: ""
+  - id: country-input
+    task: Type a value into the "Country" text field.
+    page: /exercises/visual-inspection-investigation/
+    controls: >
+      p.too-much-something containing label for="input-too-far-away" "Country" and input#input-too-far-away type=text
+      (label at x=357, input at x=1069 on the same line - large visual gap).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click input + type "Canada" -> value "Canada". Keyboard: Tab x23 after the cookie banner
+      reached #input-too-far-away; typed "Canada" -> value set.
+    judgement: ""
+    notes: >
+      The label/input separation is the page's intended visual issue (whitespace), not a keyboard barrier.
+  - id: vimeo-video-play
+    task: Play the embedded Vimeo video ("Video about Lacrosse that has no captions for audio content.").
+    page: /exercises/visual-inspection-investigation/
+    controls: >
+      div.video-container > iframe src=https://player.vimeo.com/video/345020007 (title "Video about
+      Lacrosse that has no captions for audio content.", allowfullscreen); player controls live in the
+      cross-origin Vimeo document.
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    keyboard_route: ""
+    evidence: >
+      In the automated browser the Vimeo iframe rendered a Cloudflare challenge page ("We couldn't
+      verify the security of your connection. Access to this content has been restricted.") with no
+      <video> element and no player controls; the challenge's POST requests were aborted by the safety
+      router and it was not evaded. Mouse: click at the iframe centre -> no video element, nothing
+      played. Keyboard: Tab x24 reached the iframe element; next Tab put focus on the challenge page's
+      BODY inside the frame; no player controls to operate.
+    judgement: "Third-party bot protection (plus mandatory POST blocking) prevented the player from loading; mouse 'failed' reflects this environment, not the page. The iframe itself is in the tab order, so keyboard access to the real Vimeo player could not be determined."
+    notes: >
+      The video lacks captions (the page's intended issue).

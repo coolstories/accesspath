@@ -1,0 +1,40 @@
+site: govuk-fake-button
+audited_at: "2026-12-11T11:16:39Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Page: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-fake-button-is-not-keyboard-accessible.html
+  (scope: this page only). Playwright 1.58.0 (Python) driving headless Chromium 145.0.7632.6 on macOS,
+  viewport 1280x800, a fresh browser context per run. Safety router (scripts/govuk-fake-button/safety.py) on
+  every context: aborts and logs POST/PUT/PATCH/DELETE, intercepts every WebSocket, aborts and logs every
+  top-level navigation after the initial load, including the navigation of any popup window. Aborted attempt
+  (mouse run only): popup navigation GET https://alphagov.github.io/accessibility-tool-audit/example-pages/demo.html.
+  No unsafe requests or WebSockets. Files read in full: served HTML (source/page.html),
+  ../assets/javascript/main.js (source/main.js) and ../assets/stylesheets/tests.css (source/tests.css).
+  Relevant code: `$('#webchat').click(function(){ window.open('../example-pages/demo.html','webchat',
+  'width=200, height=200'); });` (the second `.tests #webchat` handler does not match: <body> has no class
+  "tests"; jQuery._data confirms exactly one click handler on #webchat). No keydown/keyup handler exists for
+  it. Script: scripts/govuk-fake-button/audit.py; raw output: audit_output.txt. Keyboard runs use only
+  page.keyboard.press; mouse runs use only page.mouse; no element.focus()/click() via script.
+tasks:
+  - id: launch-webchat
+    task: Activate the "launch webchat" button to open the webchat popup window.
+    page: /accessibility-tool-audit/tests/keyboard-access-fake-button-is-not-keyboard-accessible
+    controls: >
+      <div class="button" id="webchat">launch webchat</div> inside <main>; styled as a green button
+      (cursor:pointer), no tabindex (tabIndex -1), no role, only a jQuery click handler that calls
+      window.open('../example-pages/demo.html','webchat','width=200, height=200'). It is the only interactive
+      element on the page.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "div#webchat is never focusable: Tab and Shift+Tab only cycle on BODY (no tab stops on the page), and no key press opens the popup."
+    keyboard_route: "none (same control unreachable; no other control on the page opens webchat)"
+    evidence: >
+      MOUSE: fresh page, page.mouse.click at the centre of div#webchat -> Playwright 'popup' event fired (new
+      window opened) and the safety log recorded aborted-navigation GET
+      https://alphagov.github.io/accessibility-tool-audit/example-pages/demo.html with in_popup=true.
+      KEYBOARD: fresh page, Tab x4 -> document.activeElement BODY every time; Shift+Tab x3 -> BODY every time.
+      From the initial state pressed Enter, Space, ArrowDown, ArrowRight, Home, End, PageDown, PageUp, Escape,
+      then Tab, Enter, Space -> no popup event, empty safety log, activeElement BODY at the end.
+    judgement: ""
+    notes: >
+      The element is announced to assistive technology as plain text ("launch webchat"), not as a button.

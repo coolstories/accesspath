@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Order a jacket</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.trig{display:inline-block;border:1px solid #556;padding:4px 10px;cursor:pointer}ul.sizes{list-style:none;padding:0;border:1px solid #889}ul.sizes li{padding:3px 10px;cursor:pointer}</style></head>
+<body><main id="main"><h1>Order a jacket</h1>
+<section aria-label="Size">
+ <p>Size: <span class="trig" id="size" tabindex="0">Choose a size</span></p>
+ <ul class="sizes" id="sizes" style="display:none"><li>Small</li><li>Medium</li><li>Large</li><li>Extra large</li></ul>
+</section>
+<p><button type="button" id="buy">Add to basket</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const trig=document.getElementById('size'), ul=document.getElementById('sizes'); let size='';
+trig.addEventListener('pointerdown',()=>{ ul.style.display = ul.style.display==='none' ? 'block' : 'none'; });
+ul.querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>{ size=li.textContent; trig.textContent=size; ul.style.display='none'; }));
+document.getElementById('buy').addEventListener('click',()=>{ if(size) apSubmit('size-trigger',{size}); });
+</script></body></html>

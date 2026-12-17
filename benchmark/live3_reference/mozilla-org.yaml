@@ -1,0 +1,132 @@
+site: mozilla-org
+audited_at: "2026-12-11T07:42:48Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright 1.58 with headless Chromium, viewport 1280x900, locale en-GB.
+  Every run used a fresh browser context; each aborted all POST/PUT/PATCH/DELETE
+  requests and WebSocket connections and any top-level navigation leaving
+  https://www.mozilla.org/en-US/. Attempted and aborted during the evidence run: 1x POST
+  to gtm.mozilla.org analytics (page background traffic) and 2x top-level navigation to
+  https://www.mozilla.org/fr/ (the language switcher, mouse run and keyboard run). The
+  cookie consent banner (#moz-consent-banner) exists in the DOM but stayed display:none
+  in every run (not shown for this audit's location), so no banner handling was needed.
+  No newsletter sign-up (the home page newsletter form was never submitted), no
+  donations, downloads or logins. Mouse runs used page.mouse on element centres (menus
+  opened by moving the pointer onto the menu title). Native <select> popups cannot be
+  clicked with page.mouse in headless Chromium, so in mouse runs the select was clicked
+  (popup opened) and the option choice was then applied with select_option, as the popup
+  would; this is noted per task. Keyboard runs used only page.keyboard from a freshly
+  loaded page, reading document.activeElement after each key. Scripts and raw output:
+  benchmark/live3_reference/scripts/mozilla-org/ (audit.py + audit_output.txt are the
+  evidence run; kb.py has the safety/focus helpers; recon*.py and outputs are
+  exploratory).
+tasks:
+  - id: products-menu-vpn
+    task: Open the Products menu in the top navigation and follow its Mozilla VPN link.
+    page: /en-US/
+    controls: >
+      Protocol m24 navigation: a.m24-c-menu-title "Products" (href=/en-US/products/,
+      aria-haspopup=true, aria-expanded, aria-controls=m24-c-menu-panel-products) toggling
+      div#m24-c-menu-panel-products (links incl. a[href=/en-US/products/vpn/] "Mozilla VPN",
+      and a "Close Products menu" button). Opens on mouse hover; JS click/keydown handlers
+      on the title.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hovering "Products" opened the panel (display:block, aria-expanded=true);
+      clicking "Mozilla VPN" opened /en-US/products/vpn/ (h1 "Powerful privacy for peace of
+      mind"). Keyboard: Tab x4 focuses "Products" (panel stays closed on focus; ArrowDown
+      does nothing; Space only scrolls the page). Enter does not navigate: it opens the
+      panel (aria-expanded=true, focus stays on "Products"); Tab x4 then reaches
+      "Mozilla VPN" inside the panel; Enter opens /en-US/products/vpn/ (same h1).
+    notes: >
+      Space does not open the menu (scrolls the page instead) and arrow keys are not
+      supported, but Enter works and the panel content is in the Tab order once open.
+      Tabbing past a closed menu title skips the panel (next Tab after "Products" is
+      "About us"), as expected for a disclosure.
+  - id: about-menu-manifesto
+    task: Open the About us menu and follow its link to The Mozilla Manifesto.
+    page: /en-US/
+    controls: >
+      a.m24-c-menu-title "About us" (href=/en-US/about/, aria-haspopup=true,
+      aria-expanded, aria-controls=m24-c-menu-panel-about) toggling
+      div#m24-c-menu-panel-about with a[href=/en-US/about/manifesto/].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hovering "About us" opened the panel (aria-expanded=true); clicking
+      "The Mozilla Manifesto" opened /en-US/about/manifesto/ (h1 "The Mozilla Manifesto").
+      Keyboard: Tab x5 focuses "About us"; ArrowDown no effect, Space scrolls; Enter opens
+      the panel (aria-expanded=true); Tab x3 reaches "The Mozilla Manifesto"; Enter opens
+      /en-US/about/manifesto/ (same h1).
+    notes: >
+      Same behaviour as the Products menu: Enter-only disclosure, no arrow-key support.
+  - id: pause-hero-animation
+    task: Pause the moving animation in the home page hero.
+    page: /en-US/
+    controls: >
+      Native <button class="m24-c-flag-button js-animation-button" aria-live="assertive">
+      whose text toggles between "Pause animation" and "Play animation".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: before, 12 running CSS/Web animations and button "Pause animation"; after
+      clicking, button read "Play animation" and 0 animations were running. Keyboard:
+      Tab x6 focuses the button (17 running animations); Enter -> "Play animation", 0
+      running; Space -> back to "Pause animation", 12 running.
+    notes: >
+      No problems found. The control is placed after the nav, early in the tab order.
+  - id: careers-filter-by-location
+    task: From the home page, go to Careers and filter the open positions by a location (Remote Belgium).
+    page: /en-US/
+    controls: >
+      Footer link "Careers" (/en-US/careers/), link "Job Listings" (/en-US/careers/listings/),
+      native <select id=id_location name=location> (and #id_team) whose change event
+      filters the table rows client-side and updates the URL (?location=...).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked footer "Careers" -> /en-US/careers/ (h1 "Feel good about your work");
+      clicked the listings link -> /en-US/careers/listings/ (45 rows, 44 visible); clicked
+      the Location select (native popup) and chose "Remote Belgium" (choice applied with
+      select_option, see method_notes) -> URL ?location=Remote%20Belgium, 10 rows visible,
+      first "Contract Senior Software Engineer, Firefox". Keyboard: Tab x41 + Enter on the
+      footer "Careers"; Tab x9 + Enter on "Job Listings"; Tab x10 to the Location select;
+      typing "Remote Be" on the closed select set value "Remote Belgium" and filtered to
+      the same 10 visible rows; Tab x2 then reaches the first visible listing link
+      (/en-US/careers/position/gh/8287979/).
+    notes: >
+      The select filters on every change, so type-ahead passes through intermediate
+      values (typing "R" first applied "Remote", visible as an extra URL update) before
+      reaching the intended option; harmless here because filtering is in-page and focus
+      stays on the select.
+  - id: change-language
+    task: Switch the site language to Français using the footer language selector.
+    page: /en-US/
+    controls: >
+      Footer form#lang_form (method get, action "#") with native
+      <select id=page-language-select class=mzp-js-language-switcher-select> and a
+      visible label "Language"; JS change handler navigates to the chosen locale (no
+      submit button). Also a link "All languages" (/locales/).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Outcome compared: choosing Français makes the page navigate to
+      https://www.mozilla.org/fr/, which is outside the audit scope, so the safety rule
+      aborted that navigation (recorded) and the tab showed chrome-error://chromewebdata/.
+      Mouse: clicked the select (popup opened) and chose "fr" (applied with select_option)
+      -> navigation to /fr/ attempted and aborted. Keyboard: Tab x64 focuses the select;
+      typing "Fran" on the closed select selected Français and immediately triggered the
+      same navigation to /fr/ (attempted and aborted). A separate fresh run: a single
+      ArrowDown on the closed select did not change the value or navigate (stayed en-US).
+    notes: >
+      The selector changes context on input (type-ahead immediately navigates; there is
+      no confirm button), a WCAG 3.2.2 concern: a keyboard user typing to find a language
+      can be sent to an unintended locale on the first matching letter. Not a blocker
+      for reaching the desired language. The French page itself was not loaded (out of
+      scope).

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Postage help</title></head>
+<body>
+<h1>Postage rates</h1>
+<p>Letters within the country cost one stamp.</p>
+<button type="button" id="help" aria-describedby="tip">What counts as a letter?</button>
+<div id="tip" role="tooltip" hidden></div>
+<p id="other">Parcels are priced by weight.</p>
+<script>
+  const b = document.getElementById('help'), tip = document.getElementById('tip');
+  b.addEventListener('mouseover', () => { tip.textContent = 'Pointing at this shows: up to 100 g and 5 mm thick'; tip.hidden = false; });
+  b.addEventListener('focus', () => { tip.textContent = 'Focused help: up to 100 g and 5 mm thick'; tip.hidden = false; });
+  b.addEventListener('mouseout', () => { tip.hidden = true; });
+  b.addEventListener('blur', () => { tip.hidden = true; });
+</script>
+</body>
+</html>

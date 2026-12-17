@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Synthetic review tool (scripts delayed until the first input)</title>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  header { padding: 10px 24px; background: #123; color: #fff; }
+  .menu { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .menu > li { position: relative; }
+  .menu a { color: #fff; cursor: pointer; display: inline-block; padding: 6px 4px; }
+  .sub { display: none; position: absolute; top: 32px; left: 0; background: #fff; list-style: none; padding: 8px;
+         margin: 0; width: 240px; z-index: 5; box-shadow: 0 2px 6px #0004; }
+  .sub a { color: #036; }
+  /* "Products": a CSS hover menu. "Resources": opened by a script, under the pointer only. */
+  #products-item:hover > .sub { display: block; }
+  #resources-item.open > .sub { display: block; }
+  .hero { padding: 24px; }
+  /* A page builder's decorative icon row: a theme rule gives its items a pointer cursor; they do nothing. */
+  .icon-list-items { display: flex; gap: 24px; list-style: none; padding: 0; margin: 12px 0; }
+  .icon-list-item { cursor: pointer; }
+  .icon-list-icon { display: inline-block; width: 40px; height: 40px; }
+  .info-toggle { display: inline-block; padding: 6px 10px; border: 1px solid #333; cursor: pointer; }
+  #details-panel { display: none; padding: 8px; background: #eef; }
+  #details-panel.shown { display: block; }
+  .spacer { height: 6500px; }
+  .faq-title { padding: 8px; background: #eee; margin-top: 4px; }
+  .faq-answer { display: none; padding: 8px; }
+  .faq-item.open .faq-answer { display: block; }
+</style></head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <ul class="menu">
+      <li id="products-item"><a class="menu-item menu-anchor">Products<span class="sub-arrow"> &#9662;</span></a>
+        <ul class="sub">
+          <li><a href="/sites/t9-kfg/delayed-end?p=1">Synthetic code reviewer</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=2">Synthetic test writer</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=3">Synthetic doc helper</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=4">Synthetic chat panel</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=5">Synthetic integrations</a></li>
+        </ul>
+      </li>
+      <li id="resources-item"><a class="menu-item menu-anchor">Resources<span class="sub-arrow"> &#9662;</span></a>
+        <ul class="sub">
+          <li><a href="/sites/t9-kfg/delayed-end?p=6">Synthetic blog</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=7">Synthetic case studies</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=8">Synthetic webinars</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=9">Synthetic help docs</a></li>
+          <li><a href="/sites/t9-kfg/delayed-end?p=10">Synthetic changelog</a></li>
+        </ul>
+      </li>
+      <li><a href="/sites/t9-kfg/delayed-end?p=11">Pricing</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Synthetic review tool</h1>
+    <p>Trusted by synthetic teams:</p>
+    <ul class="icon-list-items inline-items">
+      <li class="icon-list-item"><span class="icon-list-icon"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g><rect x="4" y="4" width="32" height="32" rx="6" fill="#4a7"/><path d="M10 20 L18 28 L30 12" stroke="#fff" stroke-width="3" fill="none"/></g></svg></span></li>
+      <li class="icon-list-item"><span class="icon-list-icon"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g><rect x="4" y="4" width="32" height="32" rx="6" fill="#47a"/><path d="M12 12 H28 V28 H12 Z" stroke="#fff" stroke-width="3" fill="none"/></g></svg></span></li>
+      <li class="icon-list-item"><span class="icon-list-icon"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g><rect x="4" y="4" width="32" height="32" rx="6" fill="#a74"/><path d="M20 10 L30 30 H10 Z" stroke="#fff" stroke-width="3" fill="none"/></g></svg></span></li>
+      <li class="icon-list-item"><span class="icon-list-icon"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g><rect x="4" y="4" width="32" height="32" rx="6" fill="#74a"/><path d="M10 20 H30 M20 10 V30" stroke="#fff" stroke-width="3" fill="none"/></g></svg></span></li>
+    </ul>
+    <!-- A genuine pointer-only control: a div whose click shows a panel; the keyboard cannot reach it. -->
+    <div class="info-toggle" id="info-toggle" onclick="toggleDetails()">Delivery details</div>
+    <div id="details-panel"><p>Synthetic parcels arrive within three working days.</p>
+      <a href="/sites/t9-kfg/delayed-end?p=12">Synthetic delivery policy</a></div>
+  </section>
+  <div class="spacer"></div>
+  <section id="faq">
+    <h2>Questions</h2>
+    <div class="faq-item"><div class="faq-title">What is the synthetic review tool?</div>
+      <div class="faq-answer"><p>The synthetic review tool puts review teams back in control of their queue.</p>
+        <a href="/sites/t9-kfg/delayed-end?p=13">Read the synthetic guide</a></div></div>
+    <div class="faq-item"><div class="faq-title">How is it priced?</div>
+      <div class="faq-answer"><p>Synthetic pricing is per seat and per month.</p></div></div>
+    <div class="faq-item"><div class="faq-title">Where is my data kept?</div>
+      <div class="faq-answer"><p>Synthetic data stays in a synthetic region.</p></div></div>
+  </section>
+</main>
+<script>
+  function toggleDetails() { document.getElementById('details-panel').classList.toggle('shown'); }
+</script>
+<!-- The page's own scripts, held back until the first input (a "delay JavaScript execution" optimiser). -->
+<script type="delayedscript">
+  // The accordion (page-builder style): titles become buttons, and the first item opens on start.
+  const items = Array.from(document.querySelectorAll('.faq-item'));
+  const setOpen = (it, on) => {
+    it.classList.toggle('open', on);
+    it.querySelector('.faq-title').setAttribute('aria-expanded', on ? 'true' : 'false');
+  };
+  for (const it of items) {
+    const t = it.querySelector('.faq-title');
+    t.setAttribute('role', 'button');
+    t.setAttribute('tabindex', '0');
+    t.addEventListener('click', () => setOpen(it, !it.classList.contains('open')));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(it, !it.classList.contains('open')); }
+    });
+  }
+  setOpen(items[0], true);
+  // The "Resources" menu: opened under the pointer only (nothing for focus or keys; its anchor has no address).
+  const res = document.getElementById('resources-item');
+  res.addEventListener('mouseenter', () => res.classList.add('open'));
+  res.addEventListener('mouseleave', () => res.classList.remove('open'));
+</script>
+<script>
+  // The loader: runs the held-back scripts on the first input of any kind (?wake=press: only on the first press of
+  // a pointer button or a touch, as some loaders do).
+  (function () {
+    const EVENTS = new URLSearchParams(location.search).get('wake') === 'press'
+      ? ['mousedown', 'pointerdown', 'touchstart']
+      : ['keydown', 'mousedown', 'mousemove', 'touchstart', 'wheel', 'pointerdown'];
+    let ran = false;
+    function run() {
+      if (ran) return;
+      ran = true;
+      for (const e of EVENTS) window.removeEventListener(e, run, true);
+      for (const s of Array.from(document.querySelectorAll('script[type="delayedscript"]'))) {
+        const n = document.createElement('script');
+        n.textContent = s.textContent;
+        s.replaceWith(n);
+      }
+    }
+    for (const e of EVENTS) window.addEventListener(e, run, { capture: true, passive: true });
+  })();
+</script>
+</body>
+</html>

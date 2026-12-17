@@ -1,0 +1,285 @@
+[05:19:20] chromium 145.0.7632.6
+[05:19:21] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d052
+[05:19:22] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:19:23] site-search [mouse-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:19:24]   main-frame navigation response 200 https://www.ons.gov.uk/search?q=inflation
+[05:19:24] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d053
+[05:19:24] site-search [mouse] typed 'inflation', clicked Search button -> url https://www.ons.gov.uk/search?q=inflation ok=True {'title': 'Search - Office for National Statistics', 'q': '', 'results': 10} h1='Search results for inflation'
+[05:19:25] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d054
+[05:19:27] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:19:27] site-search [keyboard-cookie] Tab x3 -> focus button.btn.btn--full-width "Reject additional cookies"
+[05:19:27] site-search [keyboard-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:19:27] site-search [keyboard-cookie] focus after cookie choice: BODY
+[05:19:29] site-search [keyboard] Tab x17 -> focus input#nav-search.search__input.col ""
+[05:19:30]   main-frame navigation response 200 https://www.ons.gov.uk/search?q=inflation
+[05:19:30] site-search [keyboard] press Enter -> focus BODY url https://www.ons.gov.uk/search?q=inflation
+[05:19:30] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d056
+[05:19:31] site-search [keyboard] after Enter in field -> url https://www.ons.gov.uk/search?q=inflation ok=True {'title': 'Search - Office for National Statistics', 'q': '', 'results': 10} h1='Search results for inflation'
+[05:19:32] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d056
+[05:19:33] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:19:33] site-search [keyboard-button-cookie] Tab x3 -> focus button.btn.btn--full-width "Reject additional cookies"
+[05:19:34] site-search [keyboard-button-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:19:34] site-search [keyboard-button-cookie] focus after cookie choice: BODY
+[05:19:35] site-search [keyboard-button] Tab x17 -> focus input#nav-search.search__input.col ""
+[05:19:36] site-search [keyboard-button] Tab x1 -> focus button#nav-search-submit.search__button.col--md-3 "Search"
+[05:19:36]   main-frame navigation response 200 https://www.ons.gov.uk/search?q=inflation
+[05:19:36] site-search [keyboard-button] press Enter -> focus <page navigating> url https://www.ons.gov.uk/
+[05:19:37] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d058
+[05:19:37] site-search [keyboard-button] after Enter on Search button -> url https://www.ons.gov.uk/search?q=inflation ok=True {'title': 'Search - Office for National Statistics', 'q': '', 'results': 10}
+[05:19:38] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d059
+[05:19:40] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:19:40] primary-nav-submenu [mouse-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:19:40] primary-nav-submenu [mouse] initial {'label': 'Economy', 'expanded': 'false', 'li_class': 'primary-nav__item js-nav js-expandable', 'submenu_visible': False, 'gdp_link_visible': False}
+[05:19:41] primary-nav-submenu [mouse] after hover on Economy {'label': 'Economy', 'expanded': 'true', 'li_class': 'primary-nav__item js-nav js-expandable', 'submenu_visible': True, 'gdp_link_visible': True}
+[05:19:41]   main-frame navigation response 200 https://www.ons.gov.uk/economy/grossdomesticproductgdp
+[05:19:41] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d05a
+[05:19:42] primary-nav-submenu [mouse] clicked 'Gross Domestic Product (GDP)' -> url https://www.ons.gov.uk/economy/grossdomesticproductgdp ok=True h1='Gross Domestic Product (GDP)'
+[05:19:43] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d05b
+[05:19:44] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:19:45] primary-nav-submenu [keyboard-cookie] Tab x3 -> focus button.btn.btn--full-width "Reject additional cookies"
+[05:19:45] primary-nav-submenu [keyboard-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:19:45] primary-nav-submenu [keyboard-cookie] focus after cookie choice: BODY
+[05:19:46] primary-nav-submenu [keyboard] Tab x13 -> focus a.primary-nav__link.col "Economy"
+[05:19:47] primary-nav-submenu [keyboard] on focus {'label': 'Economy', 'expanded': 'true', 'li_class': 'primary-nav__item js-nav js-expandable', 'submenu_visible': True, 'gdp_link_visible': True}
+[05:19:47] primary-nav-submenu [keyboard] press Tab -> focus a.primary-nav__link.col "Employment and labour market" url https://www.ons.gov.uk/
+[05:19:47] primary-nav-submenu [keyboard] Tab from Economy goes to the next top-level item (child links have tabindex=-1): {'label': 'Economy', 'expanded': 'false', 'li_class': 'primary-nav__item js-nav js-expandable', 'submenu_visible': False, 'gdp_link_visible': False}
+[05:19:47] primary-nav-submenu [keyboard] press Shift+Tab -> focus a.primary-nav__link.col "Economy" url https://www.ons.gov.uk/
+[05:19:48] primary-nav-submenu [keyboard] press ArrowDown -> focus a.primary-nav__child-link "Economic output and productivity" url https://www.ons.gov.uk/
+[05:19:48] primary-nav-submenu [keyboard] after ArrowDown {'label': 'Economy', 'expanded': 'true', 'li_class': 'primary-nav__item js-nav js-expandable primary-nav__item--focus', 'submenu_visible': True, 'gdp_link_visible': True}
+[05:19:48] primary-nav-submenu [keyboard] press ArrowDown -> focus a.primary-nav__child-link "Environmental accounts" url https://www.ons.gov.uk/
+[05:19:48] primary-nav-submenu [keyboard] press ArrowDown -> focus a.primary-nav__child-link "Government, public sector and taxes" url https://www.ons.gov.uk/
+[05:19:49] primary-nav-submenu [keyboard] press ArrowDown -> focus a.primary-nav__child-link "Gross Domestic Product (GDP)" url https://www.ons.gov.uk/
+[05:19:49] primary-nav-submenu [keyboard] after 3 more ArrowDown {'label': 'Economy', 'expanded': 'true', 'li_class': 'primary-nav__item js-nav js-expandable primary-nav__item--focus', 'submenu_visible': True, 'gdp_link_visible': True}
+[05:19:49]   main-frame navigation response 200 https://www.ons.gov.uk/economy/grossdomesticproductgdp
+[05:19:49] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d05d
+[05:19:49] primary-nav-submenu [keyboard] press Enter -> focus BODY url https://www.ons.gov.uk/economy/grossdomesticproductgdp
+[05:19:50] primary-nav-submenu [keyboard] after Enter -> url https://www.ons.gov.uk/economy/grossdomesticproductgdp ok=True h1='Gross Domestic Product (GDP)'
+[05:19:51] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d05e
+[05:19:53] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:19:53] primary-nav-submenu [keyboard-escape-cookie] Tab x3 -> focus button.btn.btn--full-width "Reject additional cookies"
+[05:19:53] primary-nav-submenu [keyboard-escape-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:19:53] primary-nav-submenu [keyboard-escape-cookie] focus after cookie choice: BODY
+[05:19:54] primary-nav-submenu [keyboard-escape] Tab x13 -> focus a.primary-nav__link.col "Economy"
+[05:19:55] primary-nav-submenu [keyboard-escape] press ArrowDown -> focus a.primary-nav__child-link "Economic output and productivity" url https://www.ons.gov.uk/
+[05:19:55] primary-nav-submenu [keyboard-escape] press Escape -> focus a.primary-nav__link.col "Economy" url https://www.ons.gov.uk/
+[05:19:55] primary-nav-submenu [keyboard-escape] after Escape {'label': 'Economy', 'expanded': 'true', 'li_class': 'primary-nav__item js-nav js-expandable', 'submenu_visible': True, 'gdp_link_visible': True}
+[05:19:56] primary-nav-submenu [keyboard-escape] press ArrowUp -> focus a.primary-nav__link.col "Economy" url https://www.ons.gov.uk/
+[05:19:56] primary-nav-submenu [keyboard-escape] press ArrowRight -> focus a.primary-nav__link.col "Employment and labour market" url https://www.ons.gov.uk/
+[05:19:57] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d060
+[05:19:58] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:19:59] primary-nav-top-link [mouse-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:19:59]   main-frame navigation response 200 https://www.ons.gov.uk/surveys
+[05:19:59] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d061
+[05:20:00] primary-nav-top-link [mouse] clicked 'Taking part in a survey?' -> url https://www.ons.gov.uk/surveys ok=True h1='Our studies'
+[05:20:00] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d062
+[05:20:02] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:20:02] primary-nav-top-link [keyboard-cookie] Tab x3 -> focus button.btn.btn--full-width "Reject additional cookies"
+[05:20:03] primary-nav-top-link [keyboard-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:20:03] primary-nav-top-link [keyboard-cookie] focus after cookie choice: BODY
+[05:20:04] primary-nav-top-link [keyboard] Tab x16 -> focus a.primary-nav__link.col "Taking part in a survey?"
+[05:20:04]   main-frame navigation response 200 https://www.ons.gov.uk/surveys
+[05:20:04] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d063
+[05:20:04] primary-nav-top-link [keyboard] press Enter -> focus BODY url https://www.ons.gov.uk/surveys
+[05:20:05] primary-nav-top-link [keyboard] after Enter -> url https://www.ons.gov.uk/surveys ok=True h1='Our studies'
+[05:20:06] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d064
+[05:20:08] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:20:08] secondary-nav-link [mouse-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:20:09]   main-frame navigation response 200 https://www.ons.gov.uk/releasecalendar
+[05:20:09] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d065
+[05:20:10] secondary-nav-link [mouse] clicked 'Release calendar' -> url https://www.ons.gov.uk/releasecalendar ok=True h1='Release calendar'
+[05:20:11] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d066
+[05:20:12] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:20:12] secondary-nav-link [keyboard-cookie] Tab x3 -> focus button.btn.btn--full-width "Reject additional cookies"
+[05:20:13] secondary-nav-link [keyboard-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:20:13] secondary-nav-link [keyboard-cookie] focus after cookie choice: BODY
+[05:20:14] secondary-nav-link [keyboard] Tab x6 -> focus a.secondary-nav__link.js-nav-clone__link "Release calendar"
+[05:20:14]   main-frame navigation response 200 https://www.ons.gov.uk/releasecalendar
+[05:20:14] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d067
+[05:20:14] secondary-nav-link [keyboard] press Enter -> focus BODY url https://www.ons.gov.uk/releasecalendar
+[05:20:15] secondary-nav-link [keyboard] after Enter -> url https://www.ons.gov.uk/releasecalendar ok=True h1='Release calendar'
+[05:20:16] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d068
+[05:20:17] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:20:18] feedback-form-open-close [mouse-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:20:18] feedback-form-open-close [mouse] initial {'form_shown': False, 'header_shown': True}
+[05:20:18] feedback-form-open-close [mouse] after click 'No' {'form_shown': True, 'header_shown': False} url https://www.ons.gov.uk/ focus textarea#description-field.form-control ""
+[05:20:19] feedback-form-open-close [mouse] after click "I don't want to provide feedback" {'form_shown': False, 'header_shown': True} url https://www.ons.gov.uk/
+[05:20:20] feedback-form-open-close [mouse] after click 'Report a problem with this page' {'form_shown': True, 'header_shown': False} url https://www.ons.gov.uk/
+[05:20:20] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d069
+[05:20:22] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:20:22] feedback-form-open-close [keyboard-cookie] Tab x3 -> focus button.btn.btn--full-width "Reject additional cookies"
+[05:20:23] feedback-form-open-close [keyboard-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:20:23] feedback-form-open-close [keyboard-cookie] focus after cookie choice: BODY
+[05:20:27] feedback-form-open-close [keyboard] Tab x52 -> focus a#feedback-form-no.js-toggle "No"
+[05:20:28] feedback-form-open-close [keyboard] press Enter -> focus textarea#description-field.form-control "" url https://www.ons.gov.uk/
+[05:20:28] feedback-form-open-close [keyboard] after Enter on 'No' {'form_shown': True, 'header_shown': False}
+[05:20:28] feedback-form-open-close [keyboard] Tab x4 -> focus a#feedback-form-close.improve-this-page__close.js-toggle "I don't want to provide feedback"
+[05:20:29] feedback-form-open-close [keyboard] press Enter -> focus BODY url https://www.ons.gov.uk/
+[05:20:29] feedback-form-open-close [keyboard] after Enter on close {'form_shown': False, 'header_shown': True}
+[05:20:29] feedback-form-open-close [keyboard] press Tab -> focus a "Accessibility" url https://www.ons.gov.uk/
+[05:20:29] feedback-form-open-close [keyboard] press Shift+Tab -> focus a#feedback-form-anything-wrong.js-toggle.improve-this-page__anything-wrong "Report a problem with this page" url https://www.ons.gov.uk/
+[05:20:30] ABORTED POST https://www.ons.gov.uk/cdn-cgi/challenge-platform/h/b/jsd/oneshot/9bc446e81c12/0.7187495994995826:1797078934:2dIjI4wu0Hq2d69g2UajebpVIeXb6T-uyrP1PB4vOqs/a68d06d
+[05:20:32] loaded https://www.ons.gov.uk/ status=200 title='Home - Office for National Statistics'
+[05:20:32] feedback-form-open-close [keyboard-report-cookie] Tab x3 -> focus button.btn.btn--full-width "Reject additional cookies"
+[05:20:32] feedback-form-open-close [keyboard-report-cookie] cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': "ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}"}
+[05:20:32] feedback-form-open-close [keyboard-report-cookie] focus after cookie choice: BODY
+[05:20:37] feedback-form-open-close [keyboard-report] Tab x53 -> focus a#feedback-form-anything-wrong.js-toggle.improve-this-page__anything-wrong "Report a problem with this page"
+[05:20:37] feedback-form-open-close [keyboard-report] press Enter -> focus textarea#description-field.form-control "" url https://www.ons.gov.uk/
+[05:20:37] feedback-form-open-close [keyboard-report] after Enter on 'Report a problem' {'form_shown': True, 'header_shown': False}
+[05:20:38] feedback-form-open-close [keyboard-report] Tab x4 -> focus a#feedback-form-close.improve-this-page__close.js-toggle "I don't want to provide feedback"
+[05:20:38] feedback-form-open-close [keyboard-report] press   -> focus a#feedback-form-close.improve-this-page__close.js-toggle "I don't want to provide feedback" url https://www.ons.gov.uk/
+[05:20:38] feedback-form-open-close [keyboard-report] after Space on close link {'form_shown': True, 'header_shown': False}
+[05:20:39] feedback-form-open-close [keyboard-report] press Enter -> focus BODY url https://www.ons.gov.uk/
+[05:20:39] feedback-form-open-close [keyboard-report] after Enter on close link {'form_shown': False, 'header_shown': True}
+
+===== RESULTS JSON =====
+{
+ "site-search": {
+  "mouse-cookie": [
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}"
+  ],
+  "mouse": [
+   "typed 'inflation', clicked Search button -> url https://www.ons.gov.uk/search?q=inflation ok=True {'title': 'Search - Office for National Statistics', 'q': '', 'results': 10} h1='Search results for inflation'"
+  ],
+  "keyboard-cookie": [
+   "Tab x3 -> focus button.btn.btn--full-width \"Reject additional cookies\"",
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}",
+   "focus after cookie choice: BODY"
+  ],
+  "keyboard": [
+   "Tab x17 -> focus input#nav-search.search__input.col \"\"",
+   "press Enter -> focus BODY url https://www.ons.gov.uk/search?q=inflation",
+   "after Enter in field -> url https://www.ons.gov.uk/search?q=inflation ok=True {'title': 'Search - Office for National Statistics', 'q': '', 'results': 10} h1='Search results for inflation'"
+  ],
+  "keyboard-button-cookie": [
+   "Tab x3 -> focus button.btn.btn--full-width \"Reject additional cookies\"",
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}",
+   "focus after cookie choice: BODY"
+  ],
+  "keyboard-button": [
+   "Tab x17 -> focus input#nav-search.search__input.col \"\"",
+   "Tab x1 -> focus button#nav-search-submit.search__button.col--md-3 \"Search\"",
+   "press Enter -> focus <page navigating> url https://www.ons.gov.uk/",
+   "after Enter on Search button -> url https://www.ons.gov.uk/search?q=inflation ok=True {'title': 'Search - Office for National Statistics', 'q': '', 'results': 10}"
+  ]
+ },
+ "primary-nav-submenu": {
+  "mouse-cookie": [
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}"
+  ],
+  "mouse": [
+   "initial {'label': 'Economy', 'expanded': 'false', 'li_class': 'primary-nav__item js-nav js-expandable', 'submenu_visible': False, 'gdp_link_visible': False}",
+   "after hover on Economy {'label': 'Economy', 'expanded': 'true', 'li_class': 'primary-nav__item js-nav js-expandable', 'submenu_visible': True, 'gdp_link_visible': True}",
+   "clicked 'Gross Domestic Product (GDP)' -> url https://www.ons.gov.uk/economy/grossdomesticproductgdp ok=True h1='Gross Domestic Product (GDP)'"
+  ],
+  "keyboard-cookie": [
+   "Tab x3 -> focus button.btn.btn--full-width \"Reject additional cookies\"",
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}",
+   "focus after cookie choice: BODY"
+  ],
+  "keyboard": [
+   "Tab x13 -> focus a.primary-nav__link.col \"Economy\"",
+   "on focus {'label': 'Economy', 'expanded': 'true', 'li_class': 'primary-nav__item js-nav js-expandable', 'submenu_visible': True, 'gdp_link_visible': True}",
+   "press Tab -> focus a.primary-nav__link.col \"Employment and labour market\" url https://www.ons.gov.uk/",
+   "Tab from Economy goes to the next top-level item (child links have tabindex=-1): {'label': 'Economy', 'expanded': 'false', 'li_class': 'primary-nav__item js-nav js-expandable', 'submenu_visible': False, 'gdp_link_visible': False}",
+   "press Shift+Tab -> focus a.primary-nav__link.col \"Economy\" url https://www.ons.gov.uk/",
+   "press ArrowDown -> focus a.primary-nav__child-link \"Economic output and productivity\" url https://www.ons.gov.uk/",
+   "after ArrowDown {'label': 'Economy', 'expanded': 'true', 'li_class': 'primary-nav__item js-nav js-expandable primary-nav__item--focus', 'submenu_visible': True, 'gdp_link_visible': True}",
+   "press ArrowDown -> focus a.primary-nav__child-link \"Environmental accounts\" url https://www.ons.gov.uk/",
+   "press ArrowDown -> focus a.primary-nav__child-link \"Government, public sector and taxes\" url https://www.ons.gov.uk/",
+   "press ArrowDown -> focus a.primary-nav__child-link \"Gross Domestic Product (GDP)\" url https://www.ons.gov.uk/",
+   "after 3 more ArrowDown {'label': 'Economy', 'expanded': 'true', 'li_class': 'primary-nav__item js-nav js-expandable primary-nav__item--focus', 'submenu_visible': True, 'gdp_link_visible': True}",
+   "press Enter -> focus BODY url https://www.ons.gov.uk/economy/grossdomesticproductgdp",
+   "after Enter -> url https://www.ons.gov.uk/economy/grossdomesticproductgdp ok=True h1='Gross Domestic Product (GDP)'"
+  ],
+  "keyboard-escape-cookie": [
+   "Tab x3 -> focus button.btn.btn--full-width \"Reject additional cookies\"",
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}",
+   "focus after cookie choice: BODY"
+  ],
+  "keyboard-escape": [
+   "Tab x13 -> focus a.primary-nav__link.col \"Economy\"",
+   "press ArrowDown -> focus a.primary-nav__child-link \"Economic output and productivity\" url https://www.ons.gov.uk/",
+   "press Escape -> focus a.primary-nav__link.col \"Economy\" url https://www.ons.gov.uk/",
+   "after Escape {'label': 'Economy', 'expanded': 'true', 'li_class': 'primary-nav__item js-nav js-expandable', 'submenu_visible': True, 'gdp_link_visible': True}",
+   "press ArrowUp -> focus a.primary-nav__link.col \"Economy\" url https://www.ons.gov.uk/",
+   "press ArrowRight -> focus a.primary-nav__link.col \"Employment and labour market\" url https://www.ons.gov.uk/"
+  ]
+ },
+ "primary-nav-top-link": {
+  "mouse-cookie": [
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}"
+  ],
+  "mouse": [
+   "clicked 'Taking part in a survey?' -> url https://www.ons.gov.uk/surveys ok=True h1='Our studies'"
+  ],
+  "keyboard-cookie": [
+   "Tab x3 -> focus button.btn.btn--full-width \"Reject additional cookies\"",
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}",
+   "focus after cookie choice: BODY"
+  ],
+  "keyboard": [
+   "Tab x16 -> focus a.primary-nav__link.col \"Taking part in a survey?\"",
+   "press Enter -> focus BODY url https://www.ons.gov.uk/surveys",
+   "after Enter -> url https://www.ons.gov.uk/surveys ok=True h1='Our studies'"
+  ]
+ },
+ "secondary-nav-link": {
+  "mouse-cookie": [
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}"
+  ],
+  "mouse": [
+   "clicked 'Release calendar' -> url https://www.ons.gov.uk/releasecalendar ok=True h1='Release calendar'"
+  ],
+  "keyboard-cookie": [
+   "Tab x3 -> focus button.btn.btn--full-width \"Reject additional cookies\"",
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}",
+   "focus after cookie choice: BODY"
+  ],
+  "keyboard": [
+   "Tab x6 -> focus a.secondary-nav__link.js-nav-clone__link \"Release calendar\"",
+   "press Enter -> focus BODY url https://www.ons.gov.uk/releasecalendar",
+   "after Enter -> url https://www.ons.gov.uk/releasecalendar ok=True h1='Release calendar'"
+  ]
+ },
+ "feedback-form-open-close": {
+  "mouse-cookie": [
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}"
+  ],
+  "mouse": [
+   "initial {'form_shown': False, 'header_shown': True}",
+   "after click 'No' {'form_shown': True, 'header_shown': False} url https://www.ons.gov.uk/ focus textarea#description-field.form-control \"\"",
+   "after click \"I don't want to provide feedback\" {'form_shown': False, 'header_shown': True} url https://www.ons.gov.uk/",
+   "after click 'Report a problem with this page' {'form_shown': True, 'header_shown': False} url https://www.ons.gov.uk/"
+  ],
+  "keyboard-cookie": [
+   "Tab x3 -> focus button.btn.btn--full-width \"Reject additional cookies\"",
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}",
+   "focus after cookie choice: BODY"
+  ],
+  "keyboard": [
+   "Tab x52 -> focus a#feedback-form-no.js-toggle \"No\"",
+   "press Enter -> focus textarea#description-field.form-control \"\" url https://www.ons.gov.uk/",
+   "after Enter on 'No' {'form_shown': True, 'header_shown': False}",
+   "Tab x4 -> focus a#feedback-form-close.improve-this-page__close.js-toggle \"I don't want to provide feedback\"",
+   "press Enter -> focus BODY url https://www.ons.gov.uk/",
+   "after Enter on close {'form_shown': False, 'header_shown': True}",
+   "press Tab -> focus a \"Accessibility\" url https://www.ons.gov.uk/",
+   "press Shift+Tab -> focus a#feedback-form-anything-wrong.js-toggle.improve-this-page__anything-wrong \"Report a problem with this page\" url https://www.ons.gov.uk/"
+  ],
+  "keyboard-report-cookie": [
+   "Tab x3 -> focus button.btn.btn--full-width \"Reject additional cookies\"",
+   "cookie banner choice 'Reject additional cookies' -> {'inform_hidden': True, 'confirmation_shown': True, 'cookie': \"ons_cookie_policy={'essential':true,'settings':false,'usage':false,'campaigns':false}\"}",
+   "focus after cookie choice: BODY"
+  ],
+  "keyboard-report": [
+   "Tab x53 -> focus a#feedback-form-anything-wrong.js-toggle.improve-this-page__anything-wrong \"Report a problem with this page\"",
+   "press Enter -> focus textarea#description-field.form-control \"\" url https://www.ons.gov.uk/",
+   "after Enter on 'Report a problem' {'form_shown': True, 'header_shown': False}",
+   "Tab x4 -> focus a#feedback-form-close.improve-this-page__close.js-toggle \"I don't want to provide feedback\"",
+   "press   -> focus a#feedback-form-close.improve-this-page__close.js-toggle \"I don't want to provide feedback\" url https://www.ons.gov.uk/",
+   "after Space on close link {'form_shown': True, 'header_shown': False}",
+   "press Enter -> focus BODY url https://www.ons.gov.uk/",
+   "after Enter on close link {'form_shown': False, 'header_shown': True}"
+  ]
+ }
+}

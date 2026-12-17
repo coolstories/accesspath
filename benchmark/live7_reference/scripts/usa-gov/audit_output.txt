@@ -1,0 +1,79 @@
+browser 145.0.7632.6 viewport 1280x860 headless chromium; started 2026-12-12T10:30:40.826303Z
+
+======================================================================
+TASK site-search
+  [mouse] typed; suggestion list present: 0
+  [mouse] click search button -> safety log ['ABORTED out-of-scope navigation https://search.usa.gov/search?affiliate=usagov_en_internal&query=passport']
+  [kbd] Tab x5 -> INPUT#search-field-small.usa-input text usagov-search-a "" href=null rect=911,125,246x44
+  [kbd] type 'passport', Enter -> safety log ['ABORTED out-of-scope navigation https://search.usa.gov/search?affiliate=usagov_en_internal&query=passport']
+  [kbd alt] Tab x5, type, Tab -> BUTTON.usa-button "" href=null rect=1158,125,44x44
+  [kbd alt] Enter on search button -> safety log ['ABORTED out-of-scope navigation https://search.usa.gov/search?affiliate=usagov_en_internal&query=passport']
+  params mouse: {'affiliate': ['usagov_en_internal'], 'query': ['passport']} | kbd Enter: {'affiliate': ['usagov_en_internal'], 'query': ['passport']} | kbd button: {'affiliate': ['usagov_en_internal'], 'query': ['passport']} | identical: True
+
+======================================================================
+TASK expand-gov-banner
+  [mouse] before {'ariaExpanded': 'false', 'hiddenAttr': '', 'contentHeight': 0, 'contentVisible': False}
+  [mouse] click 'Here's how you know' -> {'ariaExpanded': 'true', 'hiddenAttr': None, 'contentHeight': 144, 'contentVisible': True}
+  [kbd] Tab x2 -> BUTTON.usa-accordion__button usa-bann "Here's how you know" href=null rect=382,4,130x44
+  [kbd] Enter -> {'ariaExpanded': 'true', 'hiddenAttr': None, 'contentHeight': 144, 'contentVisible': True}
+  [kbd alt] Tab x2, Space -> {'ariaExpanded': 'true', 'hiddenAttr': None, 'contentHeight': 144, 'contentVisible': True}
+
+======================================================================
+TASK collapse-gov-banner
+  [mouse] open -> {'ariaExpanded': 'true', 'hiddenAttr': None, 'contentHeight': 144, 'contentVisible': True}
+  [mouse] click again -> {'ariaExpanded': 'false', 'hiddenAttr': '', 'contentHeight': 0, 'contentVisible': False}
+  [kbd] Tab x2, Enter -> {'ariaExpanded': 'true', 'hiddenAttr': None, 'contentHeight': 144, 'contentVisible': True}
+  [kbd] Enter again -> {'ariaExpanded': 'false', 'hiddenAttr': '', 'contentHeight': 0, 'contentVisible': False} focus BUTTON.usa-accordion__button usa-bann "Here's how you know" href=null rect=382,4,130x44
+  [kbd] Space -> {'ariaExpanded': 'true', 'hiddenAttr': None, 'contentHeight': 144, 'contentVisible': True}
+  [kbd] Escape (while open) -> {'ariaExpanded': 'true', 'hiddenAttr': None, 'contentHeight': 144, 'contentVisible': True}
+
+======================================================================
+TASK main-nav-government-benefits
+  [mouse] target box {'x': 443.65625, 'y': 192.109375, 'width': 161.171875, 'height': 44}
+  [mouse] -> {'url': 'https://www.usa.gov/benefits', 'h1': 'Government benefits', 'scrollY': 0}
+  [kbd] Tab x9 -> A.usa-nav__link "Government benefits" href=/benefits rect=444,192,161x44
+  [kbd] Enter -> {'url': 'https://www.usa.gov/benefits', 'h1': 'Government benefits', 'scrollY': 0} path ok: True
+
+======================================================================
+TASK how-do-i-renew-passport
+  [mouse] target box {'x': 400, 'y': 581.9375, 'width': 158.375, 'height': 44}
+  [mouse] -> {'url': 'https://www.usa.gov/passport', 'h1': 'U.S. passports', 'scrollY': 0}
+  [kbd] Tab x15 -> A. "Get or renew a passport" href=/passport rect=400,582,158x44
+  [kbd] Enter -> {'url': 'https://www.usa.gov/passport', 'h1': 'U.S. passports', 'scrollY': 0} path ok: True
+
+======================================================================
+TASK find-benefits-button
+  [mouse] target box {'x': 906, 'y': 807.796875, 'width': 260, 'height': 52}
+  [mouse] -> {'url': 'https://www.usa.gov/benefit-finder', 'h1': 'Find government benefits and financial help', 'scrollY': 0}
+  [kbd] Tab x19 -> A.usa-button benefits-link "Find benefits" href=/benefit-finder rect=906,808,260x52
+  [kbd] Enter -> {'url': 'https://www.usa.gov/benefit-finder', 'h1': 'Find government benefits and financial help', 'scrollY': 0} path ok: True
+
+======================================================================
+TASK topic-card-disability-services
+  [mouse] target box {'x': 646, 'y': 292.734375, 'width': 271, 'height': 285.046875}
+  [mouse] -> {'url': 'https://www.usa.gov/disability-services', 'h1': 'Disability services', 'scrollY': 0}
+  [kbd] Tab x21 -> A. "Disability services Find government bene" href=/disability-services rect=646,293,271x285
+  [kbd] Enter -> {'url': 'https://www.usa.gov/disability-services', 'h1': 'Disability services', 'scrollY': 0} path ok: True
+
+======================================================================
+TASK jump-to-all-topics
+  [mouse] click -> {'url': 'https://www.usa.gov/#all-topics-header', 'h1': 'Making government services easier to find', 'scrollY': 923} target top 10
+  [kbd] Tab x18 -> A. "Jump to all topics and services" href=#all-topics-header rect=532,679,217x72
+  [kbd] Enter -> {'url': 'https://www.usa.gov/#all-topics-header', 'h1': 'Making government services easier to find', 'scrollY': 923} target top 10
+  [kbd] next Tab -> A. "The U.S. and its government Learn about " href=/about-the-us rect=80,148,271x285
+
+======================================================================
+TASK back-to-top
+  [mouse] scrolled -> {'cls': 'stuck', 'x': 1190, 'y': 730, 'w': 90, 'h': 50, 'scrollY': 2200}
+  [mouse] click Top -> {'url': 'https://www.usa.gov/#main-content', 'h1': 'Making government services easier to find', 'scrollY': 226} focus BODY
+  [kbd] Tab x39 -> A#back-to-top.stuck "Top" href=#main-content rect=1287,730,90x50 state {'cls': 'stuck', 'x': 1287, 'y': 730, 'w': 90, 'h': 50, 'inViewport': False, 'scrollY': 1966}
+  [kbd] Enter -> {'url': 'https://www.usa.gov/#main-content', 'h1': 'Making government services easier to find', 'scrollY': 226}
+  [kbd] next Tab -> A. "Complete the FAFSA" href=/fafsa rect=144,356,134x44
+  [kbd alt] End -> {'url': 'https://www.usa.gov/', 'h1': 'Making government services easier to find', 'scrollY': 2445}
+  [kbd alt] Home -> {'url': 'https://www.usa.gov/', 'h1': 'Making government services easier to find', 'scrollY': 0}
+
+SAFETY LOG (non-analytics entries):
+   ABORTED out-of-scope navigation https://search.usa.gov/search?affiliate=usagov_en_internal&query=passport
+   ABORTED out-of-scope navigation https://search.usa.gov/search?affiliate=usagov_en_internal&query=passport
+   ABORTED out-of-scope navigation https://search.usa.gov/search?affiliate=usagov_en_internal&query=passport
+  aborted POST requests (analytics beacons) total: 181; hosts: ['gov1.siteintercept.qualtrics.com', 'www.google-analytics.com', 'www.google.com', 'www.googletagmanager.com']

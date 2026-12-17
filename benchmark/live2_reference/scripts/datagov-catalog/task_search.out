@@ -1,0 +1,11 @@
+[mouse] landed on https://catalog.data.gov/
+[mouse] clicked search box at (415, 224) active input#search-query "Search Data.gov..."
+[mouse] clicked Search at (866, 223) url chrome-error://chromewebdata/
+[mouse] blocked navs: ['https://catalog.data.gov/?q=water%20quality&sort=relevance']
+[keyboard] initial active (autofocus): input#search-query "Search Data.gov..."
+[keyboard] typed 'water quality', Enter -> url chrome-error://chromewebdata/
+[keyboard] blocked navs: ['https://catalog.data.gov/?q=water%20quality&sort=relevance']
+[keyboard-button] Tab from box -> button "Search"
+[keyboard-button] Enter on button -> url chrome-error://chromewebdata/
+[keyboard-button] blocked navs: ['https://catalog.data.gov/?q=water%20quality&sort=relevance']
+[verify] verify https://catalog.data.gov/?q=water%20quality&sort=relevance status 200 {'summary': 'Found over 10000 datasets matching "water quality".', 'first': 'Austin Water - Drinking Water Quality Reports'}

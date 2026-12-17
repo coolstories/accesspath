@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Plan</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><script src="/sites/_shared/bench.js"></script></head>
+<body><main><h1>Test fixture: choose a plan</h1>
+<form id="f"><p>Plan: <span id="cat" aria-live="polite">Nothing selected</span></p>
+<div><strong>Basic</strong><button type="button" data-v="Basic">Select</button></div>
+<div><strong>Premium</strong><button type="button" data-v="Premium">Select</button></div>
+<button type="submit">Confirm plan</button></form></main>
+<script>
+let chosen='';
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.v;document.getElementById('cat').textContent=chosen;}));
+Bench.wire(document.getElementById('f'),()=>chosen?{plan:chosen}:'Choose a plan.','Plan confirmed');
+</script></body></html>

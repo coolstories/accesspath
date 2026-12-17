@@ -1,0 +1,179 @@
+site: abc-net-au
+audited_at: "2026-12-11T15:40:22Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright driving headless Chromium 145.0.7632.6, viewport 1366x900, locale en-US.
+  Every page run gets its own new browser context, so there are no shared cookies or localStorage
+  between the mouse and keyboard runs. All requests route through scripts/abc-net-au/safety.py. That
+  script aborts and logs any POST/PUT/PATCH/DELETE, aborts top-level navigations whose host is not
+  www.abc.net.au, and closes WebSockets. The final run aborted 169 POSTs: Snowplow collector.abc.net.au,
+  dotmetrics, Qualtrics site-intercept, and Algolia search indexes. The Algolia aborts are why search
+  suggestions and the result list stayed empty or "Loading".
+  The final run recorded no off-scope top-level navigation and no WebSocket. During exploration, the
+  Local News "Set location" link tried to navigate to login.abc.net.au. That navigation was aborted
+  and logged, and the task was not used because it needs a login.
+  There was no bot challenge. The only "captcha" text on the page is the newsletter footer's
+  reCAPTCHA notice.
+  Files read are in scripts/abc-net-au/source/: served and rendered home HTML, and same-site Next.js
+  chunks (5180, 3640, 7188, 6194, 8437) holding the Top Stories preference form (onChange vs onClick
+  handlers), the colour-scheme dropdown, the menu drawer and the vertical video group.
+  Screenshots of the opened menus and dialogs are also in that folder.
+  Script: scripts/abc-net-au/audit.py. Raw output: scripts/abc-net-au/audit_output.txt. Keyboard runs
+  use only page.keyboard.
+tasks:
+  - id: site-search
+    task: Search the ABC for "bushfire" from the header search box and reach the search results page.
+    page: /
+    controls: >
+      form[role=search][aria-label="Search Keywords"] action="" contains input#abc-search-input
+      type=search role=combobox aria-haspopup=listbox, labelled "Search the ABC" (sr-only label). At
+      this width the "Search" and "Cancel" buttons are hidden, and "Clear search" is visible.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: clicked the input, typed "bushfire". No suggestions rendered (Algolia POST aborted) and
+      there is no visible submit button, so the only way to submit was Enter in the field. That
+      navigated to /news/search?query=bushfire (title 'Search results for "bushfire" - ABC News').
+      KEYBOARD: Tab x17 from page start focused input#abc-search-input. Typing "bushfire" and
+      pressing Enter navigated to /news/search?query=bushfire with the same title. Variant: ArrowDown
+      in the combobox, then Enter, gave the same URL.
+    judgement: "Mouse and keyboard submitted the same parameter (query=bushfire). The result list itself was not checked because it loads via Algolia POST, which the safety rules abort."
+    notes: >
+      The mouse path needs a keystroke (Enter) to submit at 1366px because the submit button is
+      hidden. That does not affect keyboard users.
+  - id: more-menu
+    task: Open the "More" menu in the ABC News navigation bar and go to the "Health" section.
+    page: /
+    controls: >
+      button[data-testid=toggleButton] role=button with text "More" that changes to "Less" when
+      open. It has no aria-expanded and no aria-controls. It toggles div[data-component=MastheadMenu],
+      which goes from display:none to flex and holds section links such as a[href="/news/health"].
+      A second icon button[data-testid=menuButton] aria-label="More" toggles the same panel.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: clicking "More" took MastheadMenu from display:none to flex (height 608) and changed the
+      text to "Less". Clicking "Health" opened /news/health (title "Health - ABC News").
+      KEYBOARD: Tab x16 focused the "More" button. Enter opened the panel with focus kept on the
+      button (now "Less"). Tab x7 focused a[href="/news/health"], and Enter opened /news/health.
+      Space also opens the panel, and Escape closes it, returning focus to the "More" button.
+    judgement: ""
+    notes: >
+      The toggle has no aria-expanded state, which is a screen-reader issue rather than a keyboard
+      one.
+  - id: colour-scheme-select
+    task: In the More panel, use the colour-scheme dropdown ("Follow system settings") to switch the site to "Always dark".
+    page: /
+    controls: >
+      button#darkModeControl-toggle-button role=combobox aria-haspopup=listbox
+      aria-controls=darkModeControl-menu, using aria-activedescendant. The options in
+      #darkModeControl-menu are "Always light", "Always dark" and "Follow system settings". The
+      chosen scheme is written to body[data-scheme] and to localStorage
+      'abc:news:preferences:scheme'.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: clicked "More", clicked the combobox and clicked "Always dark". body data-scheme went
+      from light to dark, CSS color-scheme became dark, and localStorage stored "dark".
+      KEYBOARD: Tab x16 to "More", then Enter. Tab x48 through the panel reached the combobox. Enter
+      opened it (aria-expanded=true, activedescendant item-1). ArrowDown and ArrowUp moved
+      aria-activedescendant between the items. With "Always dark" active, Enter applied it:
+      body data-scheme=dark, the listbox closed, and focus returned to the combobox.
+    judgement: ""
+    notes: >
+      Reaching the combobox takes many Tab presses (48) because it sits after all the More-panel
+      links.
+  - id: more-from-abc-drawer
+    task: Open the "More from ABC" drawer, expand its "ABC News" section and go to "More Topics".
+    page: /
+    controls: >
+      button[aria-controls=menu-drawer-content] aria-haspopup=true aria-expanded (sr-only text "More
+      from ABC", shown as the ABC logo) opens div#menu-drawer role=dialog aria-modal=true. Inside are
+      base-ui accordion triggers with aria-expanded (ABC News, ABC iview, ABC listen, Kids &
+      Students, Indigenous, Information & Services) and links such as
+      a[href="https://www.abc.net.au/news/topics?from=abc-news"] "More Topics".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: clicking the drawer button opened the drawer (aria-modal=true). Clicking "ABC News"
+      expanded it (aria-expanded=true). Clicking "More Topics" opened /news/topics?from=abc-news
+      (title "Browse by Topics - A-Z - ABC News").
+      KEYBOARD: Tab x3 focused "More from ABC". Enter opened the drawer and moved focus to "Close
+      menu" inside the dialog. Tab x2 reached the "ABC News" accordion trigger, and Enter expanded it
+      (aria-expanded=true). Tab x11 reached "More Topics", and Enter opened
+      /news/topics?from=abc-news.
+      In 40 Tabs inside the open drawer, focus never left the dialog. Escape closed it
+      (visibility:hidden, x=-360, button aria-expanded=false) and returned focus to the opener.
+    judgement: ""
+    notes: >
+      This is a well-behaved modal: focus moves in, focus stays inside, and Escape closes it and
+      returns focus to the opener.
+  - id: top-stories-region
+    task: Use "Select Region" to set the Top Stories region to Victoria so Victorian stories appear.
+    page: /
+    controls: >
+      The "Select Region" button in the NotificationBox and the sliders icon button "Select a state
+      or territory." both open a role=dialog aria-modal=true titled "Top Stories preference". It
+      contains form > div[role=radiogroup] of input[type=radio]
+      name="userPreferences[stateOrTerritoryView]" (act, nsw, nt, qld, sa, tas, vic, wa) styled as
+      pills, and a submit button "Save preferences" wrapped in ScreenReaderOnly (clip rect(0,0,0,0)).
+      From the JS source: onChange only updates the local selection. onClick applies and closes the
+      dialog only when clientX and clientY are non-zero, which is true for a real mouse click only.
+      Form onSubmit applies the selection.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: arrow keys to select 'Victoria', then Enter on the radio (implicit form submit). Tabbing to the visually hidden 'Save preferences' button and pressing Enter also works."
+    evidence: >
+      MOUSE: clicked "Select Region", then clicked the "Victoria" pill. The dialog closed at once,
+      the preference pill showed "VIC", localStorage abc:news:home:preferences:public was
+      {"stateOrTerritoryView":"vic"}, and the top story became "Liberals claim Ivanhoe and Essendon
+      as final Victorian election results roll in".
+      KEYBOARD: Tab x19 focused "Select Region". Enter opened the dialog with focus on "Close modal".
+      Tab x1 focused radio "act". ArrowDown x6 moved the checked radio to vic, applying nothing; the
+      dialog stayed open. Space on the checked vic radio did nothing. Enter on the vic radio
+      submitted the form: the dialog closed, the UI showed "I'm in Victoria", "Change" and "VIC",
+      localStorage held stateOrTerritoryView "vic", and the same Victorian top story appeared.
+      Route 2: after arrowing to vic, Tab x1 focused the "Save preferences" button, which is clipped
+      to zero size and invisible. Enter applied VIC the same way.
+    judgement: "Passable. Mouse selection applies on click, but keyboard selection needs a submit step: Enter on a radio, or the invisible Save button. Space and arrows alone do not apply it. I judged Enter on a radio in a form to be something a competent keyboard user would try. A sighted keyboard user gets no visible Save control, and focus disappears onto an invisible element (a visible-focus problem, not a block)."
+    notes: >
+      Escape does not close this dialog: after Escape it stayed open with focus on "Close modal".
+      Enter on "Close modal" is available. After the keyboard route the NotificationBox shows "I'm in
+      Victoria" / "Change". After the mouse route the NotificationBox is removed. Both show VIC
+      top stories.
+  - id: video-shorts-carousel
+    task: Move the "Video Shorts" carousel on the home page to the 4th video ("How the data breaches affect you") and play it.
+    page: /
+    controls: >
+      section#videoShorts has a ul horizontal scroller (overflow-x:auto) of
+      button[data-component="VerticalVideoCardGroup.VerticalVideoCard"]. The arrow buttons
+      button[title="Move left"] and button[title="Move right"] have tabindex=-1 and sit inside a
+      container with aria-hidden="true". Activating a card opens a role=dialog aria-modal=true video
+      player, and the video plays.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "other route: the Move left/right arrows are not focusable, but Tab through the video card buttons scrolls the carousel to the focused card, and Enter plays it"
+    evidence: >
+      MOUSE: scrolled to the section, where cards 0 and 1 were in view (scrollLeft 0). One click on
+      "Move right" set scrollLeft to 800 with cards 2 and 3 in view. Clicking card #4 opened the
+      video dialog ("Close video ... PREVIOUS VIDEO ... NEXT VIDEO ...") with 1 video playing.
+      KEYBOARD: the arrow buttons are tabindex -1 under aria-hidden, so they are not in the Tab
+      order. Tab x147 from page start reached card #1. Tab x3 moved focus to card #4, and the
+      scroller scrolled itself (scrollLeft 0 to 800, cards 2 and 3 in view). Enter opened the video
+      dialog with 1 video playing and focus on the in-dialog "Pause" button. Escape closed the dialog
+      and returned focus to card #4.
+    judgement: "Counted as passable via another route: the carousel's own arrow controls are mouse-only, but the outcome (bring a later video into view and play it) is reached by tabbing through the cards."
+    notes: >
+      Getting to the carousel takes about 147 Tab presses, because the home page has many story
+      links before it. The "Move left/right" buttons are hidden from assistive technology and from
+      the keyboard on purpose.

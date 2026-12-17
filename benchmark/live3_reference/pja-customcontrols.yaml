@@ -1,0 +1,262 @@
+site: pja-customcontrols
+audited_at: "2026-12-11T07:27:51Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Python Playwright 1.x with Chromium 145 headless, viewport 1280x900, one fresh page load per mouse
+  trial and per keyboard trial (Enter, Space and ArrowDown/ArrowRight/NumpadEnter each tried on a
+  separate fresh load). Every browser context aborted POST/PUT/PATCH/DELETE requests, WebSocket
+  connections and any top-level navigation leaving /demos/customcontrols.html (none were attempted;
+  the href="#" links only change the fragment). The served HTML and its inline jQuery script were
+  saved and read. The page is a demo of 15 button-like widgets (DOM order index #0-#14 in the
+  script = document.querySelectorAll('button, [role=button]')); each, when its handler fires, writes
+  a message into div#status (role=alert): ".fake-button" and "button" and "a" get a click handler
+  ("onclick Event Fired"); ".fake-button-enter" adds keyup Enter ("Enter keyCode 13 onkeyup Event
+  Fired"); ".fake-button-spacebar" adds keyup Space ("Spacebar keyCode 32 onkeyup Event Fired");
+  ".fake-button-keydown" has ONLY keydown Enter/Space handlers (no click). One task per widget; the
+  outcome of a task is that widget firing its action (status message written). The generic message
+  "onclick Event Fired" is also produced by other widgets (e.g. the native <button>), but that is the
+  demo's shared readout, not an equivalent route to the specific widget under test, so it is not
+  counted as one (mentioned in notes). Full Tab cycle from a fresh load: Tab x1 #0, x2 #2, x3 #3,
+  x4 #4, x5 #5, x6 #6, x7 #8, x8 #9, x9 #10, x10 #11, x11 #12, x12 #13, x13 #14, x14 body (browser
+  chrome), x15 back to #0; widgets #1 and #7 are never focused. Scripts and raw output:
+  benchmark/live3_reference/scripts/pja-customcontrols/ (audit.py, audit_output.txt, source/;
+  safety helpers in common.py; page sources fetched by scripts/pja3sites_fetch_sources.py).
+tasks:
+  - id: native-button-onclick
+    task: Activate the native <button> "onclick" to fire its action.
+    page: /demos/customcontrols.html
+    controls: <button>onclick</button>; jQuery click handler writes "onclick Event Fired" to #status.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click (36,146) -> #status "onclick Event Fired". Keyboard: fresh load, Tab x1 ->
+      button "onclick"; Enter x1 -> #status "onclick Event Fired"; (fresh load) Tab x1, Space x1 ->
+      #status "onclick Event Fired".
+    notes: >
+      Reference control; works with Enter and Space.
+  - id: div-button-no-tabindex
+    task: Activate the div role=button "onclick (no tabindex)" to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <div role="button" class="fake-button"> with no tabindex (tabIndex -1, not focusable); jQuery
+      click handler only.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "The div never receives focus: a full Tab cycle from a fresh load goes button #0 (Tab x1) straight to the next div #2 (Tab x2) and wraps at Tab x15 without ever landing on it."
+    evidence: >
+      Mouse: click (86,243) -> #status "onclick Event Fired" (focus stays on body). Keyboard: full
+      Tab cycle (15 presses, wrapping back to #0) visits #0,#2,#3,#4,#5,#6,#8,#9,#10,#11,#12,#13,#14
+      and never this div (tabIndex property -1, no tabindex attribute); Shift+Tab likewise. With no
+      focus there is no element to receive Enter/Space, and it has no key handlers anyway.
+    notes: >
+      Exposed as a button to assistive tech but not focusable. Other widgets write the same generic
+      "onclick Event Fired" text, but not as a route to this widget's action.
+  - id: div-button-tabindex-onclick-only
+    task: Activate the div role=button tabindex=0 "onclick" to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <div role="button" class="fake-button" tabindex="0">; jQuery click handler only, no key
+      handlers.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Receives focus at Tab x2, but Enter, Space, NumpadEnter and arrow keys do nothing (a div does not synthesize click from keys and no key handler exists)."
+    evidence: >
+      Mouse: click (199,243) -> #status "onclick Event Fired". Keyboard: fresh load, Tab x2 ->
+      div[role=button][tabindex=0] "onclick"; Enter x1 -> #status empty; (fresh) Tab x2, Space x1 ->
+      #status empty, page scrolled to 352 (Space's default page scroll); (fresh) Tab x2, ArrowDown,
+      ArrowRight, NumpadEnter -> #status empty (ArrowDown only scrolls).
+    notes: >
+      Focusable and announced as a button but not operable by keyboard - the classic fake-button
+      failure.
+  - id: div-button-onkeyup-enter
+    task: Activate the div role=button "onclick onkeyup Enter" to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <div role="button" class="fake-button fake-button-enter" tabindex="0">; jQuery click handler
+      plus keyup handler for keyCode 13.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click (316,243) -> #status "onclick Event Fired". Keyboard: fresh load, Tab x3 ->
+      div[role=button][tabindex=0] "onclick onkeyup Enter"; Enter x1 -> #status "Enter keyCode 13
+      onkeyup Event Fired". Space x1 (fresh, Tab x3) -> #status empty, page scrolls.
+    notes: >
+      Space does not activate although role=button implies it; Space scrolls the page instead.
+  - id: div-button-onkeyup-enter-space
+    task: Activate the div role=button "onclick onkeyup Enter + Spacebar" to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <div role="button" class="fake-button fake-button-enter fake-button-spacebar" tabindex="0">;
+      click handler plus keyup handlers for Enter and Space.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click (530,243) -> #status "onclick Event Fired". Keyboard: fresh load, Tab x4 ->
+      div[role=button] "onclick onkeyup Enter + Spacebar"; Enter x1 -> #status "Enter keyCode 13
+      onkeyup Event Fired"; (fresh) Tab x4, Space x1 -> #status "Spacebar keyCode 32 onkeyup Event
+      Fired".
+    notes: >
+      Space keydown is not prevented, so Space also scrolls the page (scrollY 0 -> 352) while
+      activating.
+  - id: div-button-onkeydown-enter-space
+    task: Activate the div role=button "onkeydown Enter + Spacebar" to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <div role="button" class="fake-button-keydown" tabindex="0">; keydown handler for Enter and
+      Space only - no click handler at all.
+    mouse: failed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click (771,243) -> #status stays empty (div only gains focus; there is no click
+      handler). Keyboard: fresh load, Tab x5 -> div[role=button] "onkeydown Enter + Spacebar"; Enter
+      x1 -> #status "Enter keyCode 13 onkeydown Event Fired"; (fresh) Tab x5, Space x1 -> #status
+      "Spacebar keyCode 32 onkeydown Event Fired".
+    notes: >
+      Inverse problem: keyboard-only control that mouse/touch users cannot activate. Space also
+      scrolls the page (default not prevented).
+  - id: div-button-onkeydown-title-only
+    task: Activate the empty div role=button with only a title ("TITLE ATTRIBUTE onkeydown Enter + Spacebar") to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <div role="button" class="fake-button-keydown" tabindex="0" title="..."> with no text content
+      (renders as a 10x10 px bordered box); keydown handler for Enter and Space only, no click
+      handler.
+    mouse: failed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click centre (891,243) -> #status stays empty (no click handler). Keyboard: fresh load,
+      Tab x6 -> div[role=button][tabindex=0] (no text); Enter x1 -> #status "Enter keyCode 13
+      onkeydown Event Fired"; (fresh) Tab x6, Space x1 -> #status "Spacebar keyCode 32 onkeydown
+      Event Fired".
+    notes: >
+      No visible label; accessible name only from title. 10x10 px target. Not mouse-operable.
+  - id: img-button-no-tabindex
+    task: Activate the first Deque image button "onclick (no tabindex)" to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <img role="button" aria-label="Deque" class="fake-button"> with no tabindex (not focusable);
+      jQuery click handler only.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "The image never receives focus: the full Tab cycle goes from the empty title div #6 (Tab x6) to the next image #8 (Tab x7), skipping it, and wraps at Tab x15."
+    evidence: >
+      Mouse: click (16,337) -> #status "onclick Event Fired" (focus stays on body). Keyboard: full Tab
+      cycle of 15 presses from a fresh load never focuses this img (tabIndex property -1). No key
+      handlers exist either.
+    notes: >
+      16x16 px target. All four image buttons share the identical accessible name "Deque", so they
+      are indistinguishable to screen-reader users.
+  - id: img-button-tabindex-onclick-only
+    task: Activate the second Deque image button "onclick" (tabindex=0) to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <img role="button" aria-label="Deque" tabindex="0" class="fake-button">; jQuery click handler
+      only, no key handlers.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Receives focus at Tab x7, but Enter, Space, NumpadEnter and arrow keys do nothing."
+    evidence: >
+      Mouse: click (16,359) -> #status "onclick Event Fired". Keyboard: fresh load, Tab x7 ->
+      img[role=button][tabindex=0] "Deque"; Enter x1 -> #status empty; (fresh) Tab x7, Space x1 ->
+      #status empty, page scrolls to 352; (fresh) Tab x7, ArrowDown, ArrowRight, NumpadEnter ->
+      #status empty.
+    notes: >
+      Same "Deque" name as the other image buttons; 16x16 px target.
+  - id: img-button-onkeyup-enter
+    task: Activate the third Deque image button "onclick onkeyup Enter" to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <img role="button" aria-label="Deque" tabindex="0" class="fake-button fake-button-enter">;
+      click handler plus keyup Enter handler.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click (16,381) -> #status "onclick Event Fired". Keyboard: fresh load, Tab x8 ->
+      img[role=button] "Deque"; Enter x1 -> #status "Enter keyCode 13 onkeyup Event Fired". Space x1
+      (fresh, Tab x8) -> #status empty, page scrolls.
+    notes: >
+      Space does not activate. Ambiguous name "Deque" shared by all image buttons.
+  - id: img-button-onkeyup-enter-space
+    task: Activate the fourth Deque image button "onclick onkeyup Enter + Spacebar" to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <img role="button" aria-label="Deque" tabindex="0" class="fake-button fake-button-enter
+      fake-button-spacebar">; click handler plus keyup Enter and Space handlers.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click (16,403) -> #status "onclick Event Fired". Keyboard: fresh load, Tab x9 ->
+      img[role=button] "Deque"; Enter x1 -> #status "Enter keyCode 13 onkeyup Event Fired"; (fresh)
+      Tab x9, Space x1 -> #status "Spacebar keyCode 32 onkeyup Event Fired".
+    notes: >
+      Space also scrolls the page. Ambiguous name "Deque".
+  - id: link-button-onclick
+    task: Activate the link role=button "onclick" to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <a href="#" role="button">; jQuery click handler on all a elements; default href="#" action
+      jumps to the top of the page.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click (37,813) -> #status "onclick Event Fired" and the page jumps to the top (scrollY
+      0). Keyboard: fresh load, Tab x10 -> a[role=button] "onclick"; Enter x1 -> #status "onclick
+      Event Fired", page jumps to top (same as mouse). Space x1 (fresh, Tab x10) -> #status empty,
+      page only scrolls.
+    notes: >
+      role=button on a link but Space (expected for buttons) does not activate it; the jump to the top
+      on activation loses the user's place (the demo's point).
+  - id: link-button-prevent-default
+    task: Activate the link role=button "onclick preventDefault()" to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <a href="#" class="prevent-default" role="button">; click handlers write status and call
+      preventDefault (no jump).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click (160,813) -> #status "onclick Event Fired", no jump (scrollY stays 352). Keyboard:
+      fresh load, Tab x11 -> a[role=button] "onclick preventDefault()"; Enter x1 -> #status "onclick
+      Event Fired", no jump. Space x1 (fresh, Tab x11) -> #status empty.
+    notes: >
+      Space does not activate despite role=button.
+  - id: link-button-prevent-default-space
+    task: Activate the link role=button "onclick preventDefault() onkeyup Spacebar" to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <a href="#" role="button" class="fake-button-spacebar prevent-default">; click handlers with
+      preventDefault plus keyup Space handler.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click (412,813) -> #status "onclick Event Fired". Keyboard: fresh load, Tab x12 ->
+      a[role=button] "onclick preventDefault() onkeyup Spacebar"; Enter x1 -> #status "onclick Event
+      Fired"; (fresh) Tab x12, Space x1 -> #status "Spacebar keyCode 32 onkeyup Event Fired".
+    notes: >
+      Space keydown default not prevented (page may scroll when there is room).
+  - id: link-button-title-only
+    task: Activate the empty link role=button with only a title ("TITLE ATTRIBUTE onclick preventDefault() onkeyup Spacebar") to fire its action.
+    page: /demos/customcontrols.html
+    controls: >
+      <a href="#" role="button" class="fake-button-spacebar prevent-default" title="..."> with no
+      text (10x10 px bordered box); click handlers with preventDefault plus keyup Space.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: click centre (579,813) -> #status "onclick Event Fired". Keyboard: fresh load, Tab x13 ->
+      a[role=button] (no text); Enter x1 -> #status "onclick Event Fired"; (fresh) Tab x13, Space x1
+      -> #status "Spacebar keyCode 32 onkeyup Event Fired".
+    notes: >
+      No visible label; accessible name only from title. 10x10 px target. Page-wide: #status has
+      role=alert, which is reasonable; focus indication relies on the browser default outline.

@@ -1,0 +1,111 @@
+
+table {
+	width:100%;
+	border-collapse:collapse;
+	table-layout:auto;
+	vertical-align:top;
+	margin-bottom:15px;
+	
+}
+
+td, th{
+	vertical-align: top;	
+}
+
+.data_table{
+    border:0;
+    border-collapse: collapse;
+}
+
+.data_table th, .data_table td{
+    border: 1px solid #000;
+    padding: 5px;
+}
+
+.data_table th{
+    background-color: #ddd;
+    color: #000;
+    border: 1px solid #666;
+}
+
+.data_table .odd_row{
+    padding: 5px;
+    background-color: #eee !important;
+    border: 1px solid #000;
+}
+
+.data_table .even_row{
+    background-color: #fff;
+}
+
+.data_table .row_th{
+    font-weight: normal;
+    color: #000 !important;
+    text-align: left !important;
+    background-color: #fff !important;
+    background-image: none !important;
+}
+
+
+#shoppingCart td{
+	padding: 8px;
+}
+
+#shoppingCart .header td{
+	font-size: 14px;
+	background-color: #ddd;
+	font-weight: bold;
+
+}
+
+table#contactForm{
+	width: 500px !important;
+	
+}
+
+table#contactForm td{
+	border-bottom: 1px dashed #666;	
+	padding: 5px;
+	text-align: right;
+	width: 240px;
+}
+
+
+table#testCaseTemplate td{
+	border: 1px solid #666;
+	padding: .5em;	
+}
+
+table#sampleIssueTemplate td{
+	border: 1px solid #666;
+	padding: .5em;	
+	text-align: right;
+}
+
+#supportTable {
+	border-collapse: separate;	
+}
+
+#supportTable td{
+		padding: 5px;
+}
+
+#supportTable td strong{
+	color: #fff;
+}
+
+.listingsTable td{
+	padding: .5em;
+}
+
+td.addToCart{
+	vertical-align:top;
+	text-align:right;
+	padding: 3px 3px 10px 3px;
+	border-bottom: 1px dashed #666;
+}
+
+td.addToCart img{
+	float:right;
+	
+}

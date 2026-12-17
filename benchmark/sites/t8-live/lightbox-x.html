@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Club notices</title>
+<style>#box{border:2px solid #333;padding:10px} #x{cursor:pointer;float:right;font-weight:bold}</style></head>
+<body>
+<h1>Club notices</h1>
+<p><a href="" id="open">Read the club notice</a></p>
+<div id="box" hidden>
+  <span id="x">X</span>
+  <p>The garden club now meets on Tuesday evenings in the community hall, from seven o'clock until nine, and new members are always welcome to come along and join in.</p>
+  <p><a href="/sites/t8-live/window-alert">More about meetings</a></p>
+</div>
+<script>
+  var box = document.getElementById('box');
+  function close() { box.hidden = true; }
+  document.getElementById('open').addEventListener('click', function (e) { e.preventDefault(); box.hidden = false; });
+  document.getElementById('x').addEventListener('click', close);
+
+</script>
+</body>
+</html>

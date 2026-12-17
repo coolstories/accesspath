@@ -1,0 +1,73 @@
+browser 145.0.7632.6
+status 200 https://broken-workshop.dequelabs.com/
+title [INSERT TITLE HERE]
+{"tag": "A", "id": "", "cls": "dqpl-skip-link", "text": "Skip to\nMain Content", "href": "#main-content", "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 15, "y": -995, "w": 165, "h": 51, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "dqpl-skip-one", "text": "Skip to", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 21, "y": -989, "w": 153, "h": 18, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "dqpl-skip-two", "text": "Main Content", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 21, "y": -971, "w": 153, "h": 21, "tabIndexProp": -1}
+{"tag": "LI", "id": "", "cls": "", "text": "awesome recipes", "href": null, "tabindex": "0", "role": "menuitem", "cursor": "pointer", "vis": true, "x": 128, "y": 0, "w": 185, "h": 50, "tabIndexProp": 0}
+{"tag": "IMG", "id": "", "cls": "", "text": "", "href": null, "tabindex": null, "role": "presentation", "cursor": "pointer", "vis": true, "x": 147, "y": 12, "w": 30, "h": 26, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "", "text": "awesome recipes", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 177, "y": 16, "w": 117, "h": 18, "tabIndexProp": -1}
+{"tag": "DIV", "id": "main-content", "cls": "dqpl-main-content", "text": "RECIPE DASHBOARD (with intentional a11y issues)\n9\nEGGS USED\n", "href": null, "tabindex": "-1", "role": "main", "cursor": "auto", "vis": true, "x": 0, "y": 50, "w": 1280, "h": 1543, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "auto", "vis": true, "x": 407, "y": 389, "w": 35, "h": 35, "tabIndexProp": 0}
+{"tag": "BUTTON", "id": "", "cls": "dqpl-button-primary", "text": "[\nCOOK CHOCOLATE CAKE\n]", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 175, "y": 687, "w": 277, "h": 47, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "BracketLeft", "text": "[", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 172, "y": 677, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "", "text": "COOK CHOCOLATE CAKE", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 220, "y": 702, "w": 186, "h": 17, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "BracketRight", "text": "]", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 441, "y": 677, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "auto", "vis": true, "x": 734, "y": 390, "w": 35, "h": 35, "tabIndexProp": 0}
+{"tag": "BUTTON", "id": "", "cls": "dqpl-button-primary", "text": "[\nCOOK MOM'S SPAGHETTI\n]", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 502, "y": 687, "w": 277, "h": 47, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "BracketLeft", "text": "[", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 499, "y": 677, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "", "text": "COOK MOM'S SPAGHETTI", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 547, "y": 702, "w": 186, "h": 17, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "BracketRight", "text": "]", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 768, "y": 677, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "auto", "vis": true, "x": 1061, "y": 389, "w": 35, "h": 35, "tabIndexProp": 0}
+{"tag": "BUTTON", "id": "", "cls": "dqpl-button-primary", "text": "[\nCOOK FILET MIGNON\n]", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 829, "y": 687, "w": 277, "h": 47, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "BracketLeft", "text": "[", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 826, "y": 677, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "", "text": "COOK FILET MIGNON", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 890, "y": 702, "w": 155, "h": 17, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "BracketRight", "text": "]", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1095, "y": 677, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "auto", "vis": true, "x": 407, "y": 794, "w": 35, "h": 35, "tabIndexProp": 0}
+{"tag": "BUTTON", "id": "", "cls": "dqpl-button-primary", "text": "[\nCOOK MEGA BURGER\n]", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 175, "y": 1091, "w": 277, "h": 47, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "BracketLeft", "text": "[", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 172, "y": 1081, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "", "text": "COOK MEGA BURGER", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 233, "y": 1106, "w": 160, "h": 17, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "BracketRight", "text": "]", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 441, "y": 1081, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "auto", "vis": true, "x": 734, "y": 794, "w": 35, "h": 35, "tabIndexProp": 0}
+{"tag": "BUTTON", "id": "", "cls": "dqpl-button-primary", "text": "[\nCOOK GRILLED CHEESE\n]", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 502, "y": 1091, "w": 277, "h": 47, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "BracketLeft", "text": "[", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 499, "y": 1081, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "", "text": "COOK GRILLED CHEESE", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 551, "y": 1106, "w": 178, "h": 17, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "BracketRight", "text": "]", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 768, "y": 1081, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "auto", "vis": true, "x": 1061, "y": 794, "w": 35, "h": 35, "tabIndexProp": 0}
+{"tag": "BUTTON", "id": "", "cls": "dqpl-button-primary", "text": "[\nCOOK LEMON SQUARES\n]", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 829, "y": 1091, "w": 277, "h": 47, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "BracketLeft", "text": "[", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 826, "y": 1081, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "", "text": "COOK LEMON SQUARES", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 877, "y": 1106, "w": 179, "h": 17, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "BracketRight", "text": "]", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1095, "y": 1081, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "auto", "vis": true, "x": 570, "y": 1198, "w": 35, "h": 35, "tabIndexProp": 0}
+{"tag": "BUTTON", "id": "", "cls": "dqpl-button-primary", "text": "[\nCOOK KALE SALAD\n]", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 338, "y": 1495, "w": 277, "h": 47, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "BracketLeft", "text": "[", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 335, "y": 1485, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "", "text": "COOK KALE SALAD", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 406, "y": 1510, "w": 140, "h": 17, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "BracketRight", "text": "]", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 604, "y": 1485, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "auto", "vis": true, "x": 897, "y": 1199, "w": 35, "h": 35, "tabIndexProp": 0}
+{"tag": "BUTTON", "id": "", "cls": "dqpl-button-primary", "text": "[\nCOOK TRAIL MIX\n]", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 665, "y": 1494, "w": 277, "h": 47, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "BracketLeft", "text": "[", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 662, "y": 1484, "w": 14, "h": 58, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "", "text": "COOK TRAIL MIX", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 743, "y": 1509, "w": 121, "h": 17, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "BracketRight", "text": "]", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 931, "y": 1484, "w": 14, "h": 58, "tabIndexProp": -1}
+---- requests
+('GET', 'document', 'https://broken-workshop.dequelabs.com/')
+('GET', 'script', 'https://use.fontawesome.com/99d8f1b106.js')
+('GET', 'stylesheet', 'https://fonts.googleapis.com/css?family=Roboto:400,500,700')
+('GET', 'stylesheet', 'https://broken-workshop.dequelabs.com/src.39d9c52b.css')
+('GET', 'script', 'https://broken-workshop.dequelabs.com/src.59c6a9aa.js')
+('GET', 'stylesheet', 'https://use.fontawesome.com/99d8f1b106.css')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/logo.044ba9b4.svg')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/egg.8b86a041.svg')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/recipe.d071fedf.svg')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/fire.012d9ab2.svg')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/pencil.e81f7a41.png')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/food/cake.png')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/food/spaget.png')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/food/steak.png')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/food/burger.png')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/food/grilled_cheese.png')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/food/lemon_bar.png')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/food/kale_salad.png')
+('GET', 'image', 'https://broken-workshop.dequelabs.com/food/trail_mix.png')
+('GET', 'font', 'https://fonts.gstatic.com/l/font?kit=KFOBCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbQuYoPsOC-chym82_D9n6ufFb_LiQw&skey=a0a0114a1dcab3ac&v=v51')
+('GET', 'stylesheet', 'https://use.fontawesome.com/releases/v4.7.0/css/font-awesome-css.min.css')
+('GET', 'font', 'https://use.fontawesome.com/releases/v4.7.0/fonts/fontawesome-webfont.woff2')

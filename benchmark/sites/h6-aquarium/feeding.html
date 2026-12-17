@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeper feeding experience | Saltmarsh Point Aquarium</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf4f6; }
+.site-header { background: #0b4f6c; }
+.site-header .brand { color: #fff; text-decoration: none; }
+.site-header nav a { color: #d6f1f7; }
+main { border-color: #b9d9e0; border-radius: 6px; }
+button, .btn { background: #0b4f6c; border-color: #0b4f6c; border-radius: 18px; }
+.hero { background: linear-gradient(135deg, #0b4f6c, #1b8a9e); color: #fff; padding: 18px 20px; margin: -24px -28px 18px; border-radius: 6px 6px 0 0; }
+.hero p { margin: 4px 0 0; color: #e0f6fa; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border: 1px solid #b9d9e0; padding: 12px; border-radius: 6px; background: #f7fcfd; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px solid #e0eef1; }
+.links-list a { font-weight: 600; color: #0b4f6c; }
+.links-list p { margin: 2px 0 0; color: #4a5a60; font-size: 14px; }
+
+#plan .tank { fill: #cfe9ef; stroke: #0b4f6c; stroke-width: 2; cursor: pointer; }
+#plan .tank:hover { fill: #a9dbe6; }
+#plan .tank.sel { fill: #0b4f6c; }
+#plan text { text-anchor: middle; font-size: 14px; pointer-events: none; fill: #12313c; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-aquarium/home">Saltmarsh Point Aquarium</a><nav aria-label="Main"><a href="/sites/h6-aquarium/visit">Visit</a><a href="/sites/h6-aquarium/experiences">Experiences</a><a href="/sites/h6-aquarium/support">Support us</a></nav></header>
+<main>
+
+<h1>Keeper feeding experience</h1><p class="lede">Ninety minutes with a keeper: prepare the food, then serve it at your chosen tank. Ages 12+.</p>
+<form id="f" novalidate>
+<div class="field"><span class="label">Choose a tank on the plan</span>
+<svg id="plan" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="Gallery floor plan">
+<rect x="0" y="0" width="440" height="250" fill="#f3fbfc"/>
+<rect class="tank" data-tank="Ocean Tunnel" x="20" y="20" width="190" height="95" rx="10"/>
+<rect class="tank" data-tank="Kelp Forest" x="230" y="20" width="190" height="95" rx="10"/>
+<rect class="tank" data-tank="Ray Lagoon" x="20" y="135" width="190" height="95" rx="10"/>
+<rect class="tank" data-tank="Penguin Coast" x="230" y="135" width="190" height="95" rx="10"/>
+<text x="115" y="72">Ocean Tunnel</text><text x="325" y="72">Kelp Forest</text>
+<text x="115" y="187">Ray Lagoon</text><text x="325" y="187">Penguin Coast</text>
+</svg>
+<p>Selected tank: <strong id="tank-name">Ocean Tunnel</strong></p>
+<input type="hidden" id="tank" value="Ocean Tunnel"></div>
+<div class="field"><label for="fd-date">Date</label><select id="fd-date"><option value="">Choose a date</option>
+<option>Saturday 10 October</option><option>Sunday 11 October</option><option>Saturday 17 October</option></select></div>
+<div class="field"><label for="fd-name">Participant name</label><input type="text" id="fd-name"></div>
+<div class="field"><label for="fd-email">Email</label><input type="email" id="fd-email"></div>
+<button type="submit">Book feeding experience</button>
+</form>
+<p>Prefer to tell us your preferences? <a href="/sites/h6-aquarium/experience-request">Request an experience</a>.</p>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-aquarium/tickets">Day tickets</a><a href="/sites/h6-aquarium/membership">Membership</a><span>Saltmarsh Point Aquarium is a registered charity (synthetic site).</span></footer>
+<script>
+
+const plan = document.getElementById('plan');
+function select(name) {
+  document.getElementById('tank').value = name;
+  document.getElementById('tank-name').textContent = name;
+  plan.querySelectorAll('.tank').forEach((t) => t.classList.toggle('sel', t.dataset.tank === name));
+}
+plan.querySelectorAll('.tank').forEach((t) => t.addEventListener('click', () => select(t.dataset.tank)));
+select('Ocean Tunnel');
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('fd-date')) return 'Choose a date.';
+  if (!Bench.val('fd-name') || !Bench.val('fd-email').includes('@')) return 'Enter the participant name and an email.';
+  return { tank: Bench.val('tank'), date: Bench.val('fd-date'), name: Bench.val('fd-name'), email: Bench.val('fd-email') };
+}, 'Feeding experience booked');
+
+</script>
+</body>
+</html>

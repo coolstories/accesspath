@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a visit (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Willow Court Housing (fictional)</span>
+  <nav aria-label="Main"><a href="/sites/portal-housing/home">Home</a><a href="/sites/portal-housing/contact">Contact</a></nav>
+</header>
+<main>
+  <h1>Book an inspection visit</h1>
+  <form id="vs" novalidate>
+    <div class="field"><label for="vflat">Flat number</label><input id="vflat" type="text" autocomplete="off"></div>
+    <div class="field"><label for="vdate">Visit date</label><input id="vdate" type="date"></div>
+    <div class="field"><label for="vtime">Preferred time</label><input id="vtime" type="time"></div>
+    <button type="submit">Book visit</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  Bench.wire(document.getElementById('vs'), () => {
+    const f = { flat: Bench.val('vflat'), date: Bench.val('vdate'), time: Bench.val('vtime') };
+    if (!f.flat || !f.date || !f.time) return 'Please complete every field.';
+    return f;
+  }, 'Visit booked');
+</script>
+</body>
+</html>

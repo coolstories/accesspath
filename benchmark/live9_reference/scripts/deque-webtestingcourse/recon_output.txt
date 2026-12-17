@@ -1,0 +1,100 @@
+status 200 final url http://webtestingcourse.dequecloud.com/
+title Gefälscht~~~Gefälscht CompuTech~~~
+saved: {
+ "http://webtestingcourse.dequecloud.com/": [
+  "index.html",
+  200,
+  7007
+ ],
+ "http://webtestingcourse.dequecloud.com/styles/layout.css": [
+  "styles__layout.css",
+  200,
+  9284
+ ],
+ "http://webtestingcourse.dequecloud.com/styles/navi.css": [
+  "styles__navi.css",
+  200,
+  2981
+ ],
+ "http://webtestingcourse.dequecloud.com/styles/forms.css": [
+  "styles__forms.css",
+  200,
+  1305
+ ],
+ "http://webtestingcourse.dequecloud.com/styles/tables.css": [
+  "styles__tables.css",
+  200,
+  1621
+ ]
+}
+scripts: ['http://code.jquery.com/jquery-latest.js', 'inline:270']
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/", "type": null, "onclick": null, "aria": "", "text": "Gef\u00e4lscht", "vis": true, "x": 160, "y": 20}
+{"tag": "INPUT", "id": "", "cls": "", "role": null, "tabindex": null, "href": null, "type": "text", "onclick": null, "aria": "", "text": "Search the site\u2026", "vis": true, "x": 160, "y": 145}
+{"tag": "INPUT", "id": "go", "cls": "", "role": null, "tabindex": null, "href": null, "type": "submit", "onclick": null, "aria": "", "text": "GO", "vis": true, "x": 415, "y": 145}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/index.php", "type": null, "onclick": null, "aria": "", "text": "Home", "vis": true, "x": 514, "y": 124}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/laptopsandnotebooks.php", "type": null, "onclick": null, "aria": "", "text": "Laptops & Notebooks", "vis": true, "x": 592, "y": 124}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/desktops.php", "type": null, "onclick": null, "aria": "", "text": "Desktops", "vis": true, "x": 770, "y": 124}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/cart.php", "type": null, "onclick": null, "aria": "", "text": "Cart", "vis": true, "x": 871, "y": 124}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/support.php", "type": null, "onclick": null, "aria": "", "text": "Support", "vis": true, "x": 938, "y": 124}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/contact.php", "type": null, "onclick": null, "aria": "", "text": "Contact", "vis": true, "x": 1030, "y": 124}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "http://www.deque.com", "type": null, "onclick": null, "aria": "", "text": "contact Deque Systems", "vis": true, "x": 731, "y": 437}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "support.php", "type": null, "onclick": null, "aria": "", "text": "Continue Reading \u00bb", "vis": true, "x": 160, "y": 767}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "contact.php", "type": null, "onclick": null, "aria": "", "text": "this page", "vis": true, "x": 575, "y": 651}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "contact.php", "type": null, "onclick": null, "aria": "", "text": "Continue Reading \u00bb", "vis": true, "x": 495, "y": 783}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "support.php", "type": null, "onclick": null, "aria": "", "text": "Continue Reading \u00bb", "vis": true, "x": 830, "y": 783}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "desktops.php", "type": null, "onclick": null, "aria": "", "text": "", "vis": true, "x": 165, "y": 871}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "desktops.php", "type": null, "onclick": null, "aria": "", "text": "", "vis": true, "x": 359, "y": 871}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "laptopsandnotebooks.php", "type": null, "onclick": null, "aria": "", "text": "", "vis": true, "x": 553, "y": 871}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "laptopsandnotebooks.php", "type": null, "onclick": null, "aria": "", "text": "", "vis": true, "x": 747, "y": 871}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "laptopsandnotebooks.php", "type": null, "onclick": null, "aria": "", "text": "", "vis": true, "x": 941, "y": 871}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "laptop1.php", "type": null, "onclick": null, "aria": "", "text": "Fregatte 17", "vis": true, "x": 160, "y": 1077}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "laptop2.php", "type": null, "onclick": null, "aria": "", "text": "Abgenutzt 15", "vis": true, "x": 160, "y": 1097}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "laptop3.php", "type": null, "onclick": null, "aria": "", "text": "Backstein 21", "vis": true, "x": 160, "y": 1117}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "desktop1.php", "type": null, "onclick": null, "aria": "", "text": "Beschissen 750", "vis": true, "x": 355, "y": 1077}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "desktop2.php", "type": null, "onclick": null, "aria": "", "text": "Rindviecher 1000", "vis": true, "x": 355, "y": 1097}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "desktop3.php", "type": null, "onclick": null, "aria": "", "text": "Verrottet 875", "vis": true, "x": 355, "y": 1117}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/dragoncheatsheet.php", "type": null, "onclick": null, "aria": "", "text": "Dragon Cheat Sheet", "vis": true, "x": 550, "y": 1077}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/jawscheatsheet.php", "type": null, "onclick": null, "aria": "", "text": "JAWS Cheat Sheet", "vis": true, "x": 550, "y": 1097}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/sampletestcasetemplate.php", "type": null, "onclick": null, "aria": "", "text": "Sample Test Case Template", "vis": true, "x": 550, "y": 1117}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/sampleissuetemplate.php", "type": null, "onclick": null, "aria": "", "text": "Sample Issue Template", "vis": true, "x": 550, "y": 1137}
+{"tag": "SPAN", "id": "", "cls": "pseudolink", "role": null, "tabindex": null, "href": null, "type": null, "onclick": "location.href='/photocredits.php'", "aria": "", "text": "Photo Credits", "vis": true, "x": 550, "y": 1157}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "cart.php", "type": null, "onclick": null, "aria": "", "text": "Lookee here! Just in case you didn't notice the 'Cart' link ", "vis": true, "x": 745, "y": 1077}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "support.php", "type": null, "onclick": null, "aria": "", "text": "Get answers to all of your favorite support questions here, ", "vis": true, "x": 940, "y": 1077}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "/", "type": null, "onclick": null, "aria": "", "text": "Gef\u00e4lscht", "vis": true, "x": 423, "y": 1217}
+cursor:pointer non-native:
+{"tag": "SPAN", "id": "", "cls": "pseudolink", "tabindex": null, "text": "Photo Credits", "x": 550, "y": 1157, "w": 81, "h": 15}
+TAB ORDER:
+1 {"tag": "A", "id": "", "cls": "", "text": "Gef\u00e4lscht", "href": "/", "x": 160, "y": 20}
+2 {"tag": "INPUT", "id": "", "cls": "", "text": "", "href": null, "x": 160, "y": 145}
+3 {"tag": "INPUT", "id": "go", "cls": "", "text": "GO", "href": null, "x": 415, "y": 145}
+4 {"tag": "A", "id": "", "cls": "", "text": "Home", "href": "/index.php", "x": 514, "y": 124}
+5 {"tag": "A", "id": "", "cls": "", "text": "Laptops & Notebooks", "href": "/laptopsandnotebooks.php", "x": 592, "y": 124}
+6 {"tag": "A", "id": "", "cls": "", "text": "Desktops", "href": "/desktops.php", "x": 770, "y": 124}
+7 {"tag": "A", "id": "", "cls": "", "text": "Cart", "href": "/cart.php", "x": 871, "y": 124}
+8 {"tag": "A", "id": "", "cls": "", "text": "Support", "href": "/support.php", "x": 938, "y": 124}
+9 {"tag": "A", "id": "", "cls": "", "text": "Contact", "href": "/contact.php", "x": 1030, "y": 124}
+10 {"tag": "A", "id": "", "cls": "", "text": "contact Deque Systems", "href": "http://www.deque.com", "x": 731, "y": 437}
+11 {"tag": "A", "id": "", "cls": "", "text": "Continue Reading \u00bb", "href": "support.php", "x": 160, "y": 767}
+12 {"tag": "A", "id": "", "cls": "", "text": "this page", "href": "contact.php", "x": 575, "y": 651}
+13 {"tag": "A", "id": "", "cls": "", "text": "Continue Reading \u00bb", "href": "contact.php", "x": 495, "y": 783}
+14 {"tag": "A", "id": "", "cls": "", "text": "Continue Reading \u00bb", "href": "support.php", "x": 830, "y": 783}
+15 {"tag": "A", "id": "", "cls": "", "text": "", "href": "desktops.php", "x": 165, "y": 474}
+16 {"tag": "A", "id": "", "cls": "", "text": "", "href": "desktops.php", "x": 359, "y": 474}
+17 {"tag": "A", "id": "", "cls": "", "text": "", "href": "laptopsandnotebooks.php", "x": 553, "y": 474}
+18 {"tag": "A", "id": "", "cls": "", "text": "", "href": "laptopsandnotebooks.php", "x": 747, "y": 474}
+19 {"tag": "A", "id": "", "cls": "", "text": "", "href": "laptopsandnotebooks.php", "x": 941, "y": 474}
+20 {"tag": "A", "id": "", "cls": "", "text": "Fregatte 17", "href": "laptop1.php", "x": 160, "y": 680}
+21 {"tag": "A", "id": "", "cls": "", "text": "Abgenutzt 15", "href": "laptop2.php", "x": 160, "y": 700}
+22 {"tag": "A", "id": "", "cls": "", "text": "Backstein 21", "href": "laptop3.php", "x": 160, "y": 720}
+23 {"tag": "A", "id": "", "cls": "", "text": "Beschissen 750", "href": "desktop1.php", "x": 355, "y": 680}
+24 {"tag": "A", "id": "", "cls": "", "text": "Rindviecher 1000", "href": "desktop2.php", "x": 355, "y": 700}
+25 {"tag": "A", "id": "", "cls": "", "text": "Verrottet 875", "href": "desktop3.php", "x": 355, "y": 720}
+26 {"tag": "A", "id": "", "cls": "", "text": "Dragon Cheat Sheet", "href": "/dragoncheatsheet.php", "x": 550, "y": 680}
+27 {"tag": "A", "id": "", "cls": "", "text": "JAWS Cheat Sheet", "href": "/jawscheatsheet.php", "x": 550, "y": 700}
+28 {"tag": "A", "id": "", "cls": "", "text": "Sample Test Case Template", "href": "/sampletestcasetemplate.php", "x": 550, "y": 720}
+29 {"tag": "A", "id": "", "cls": "", "text": "Sample Issue Template", "href": "/sampleissuetemplate.php", "x": 550, "y": 740}
+30 {"tag": "A", "id": "", "cls": "", "text": "Lookee here! Just in case you didn't not", "href": "cart.php", "x": 745, "y": 680}
+31 {"tag": "A", "id": "", "cls": "", "text": "Get answers to all of your favorite supp", "href": "support.php", "x": 940, "y": 680}
+32 {"tag": "A", "id": "", "cls": "", "text": "Gef\u00e4lscht", "href": "/", "x": 423, "y": 820}
+33 {"tag": "BODY", "id": "top", "cls": "", "text": "Gef\u00e4lscht\n\nGef\u00e4lscht CompuTech\n\n\n\n\nTel: ", "href": null, "x": 0, "y": -397}
+SAFETY LOG: []

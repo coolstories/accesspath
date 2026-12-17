@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Order a team shirt</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.opts{width:16rem;border:1px solid #789}.opts [role=option]{padding:6px 10px;cursor:pointer}
+.opts .active{outline:2px dashed #f80}.opts [aria-selected=true]{background:#036;color:#fff}</style></head>
+<body><main id="main"><h1>Order a team shirt</h1>
+<form id="f">
+ <p id="zl"><b>Shirt size</b></p>
+ <div role="listbox" id="lb" tabindex="0" aria-labelledby="zl" aria-activedescendant="" class="opts">
+  <div role="option" id="sz-s" aria-selected="false">Small</div>
+  <div role="option" id="sz-m" aria-selected="false">Medium</div>
+  <div role="option" id="sz-l" aria-selected="false">Large</div>
+ </div>
+ <button type="submit">Add shirt</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const KEYS_SELECT = true;
+const lb = document.getElementById('lb');
+const opts = [...lb.querySelectorAll('[role=option]')];
+let active = -1;
+function pick(o) { opts.forEach(x => x.setAttribute('aria-selected', x === o ? 'true' : 'false')); }
+function setActive(i) { active = i; opts.forEach((o, j) => o.classList.toggle('active', j === i)); lb.setAttribute('aria-activedescendant', opts[i].id); }
+opts.forEach((o, i) => o.addEventListener('click', () => { pick(o); setActive(i); }));
+lb.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(active + 1, opts.length - 1)); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(active - 1, 0)); }
+  else if ((e.key === 'Enter' || e.key === ' ') && active >= 0) { e.preventDefault(); if (KEYS_SELECT) pick(opts[active]); }
+});
+Bench.wire(document.getElementById('f'), () => {
+  const s = opts.find(o => o.getAttribute('aria-selected') === 'true');
+  return s ? {size: s.textContent} : 'Choose a shirt size.';
+}, 'Your shirt was added');
+</script></body></html>

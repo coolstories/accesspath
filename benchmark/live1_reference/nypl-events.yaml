@@ -1,0 +1,100 @@
+site: nypl-events
+audited_at: 2026-12-10T01:40:00Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+setup: >-
+  Chromium (Playwright for Python), headless, viewport 1366x900, en-US, Chrome 145 UA. Every POST/PUT/PATCH/DELETE
+  aborted and WebSockets not connected. Start URL https://www.nypl.org/events/calendar (the Imperva/Incapsula check
+  passed in the browser; a plain curl gets only the challenge script). No cookie banner appeared. robots.txt for "*"
+  (crawl-delay 10) disallows nothing under /events/calendar; loads were spaced out.
+  IMPORTANT LIMITATION: the event list is fetched by the page with a POST to https://scout.nypl.org/api/graphql
+  (operation "CalendarEventList", a read-only query). The mandatory safety rule aborts every POST, so the page shows
+  "There was an error loading events." after a search (and "No events found" before any search, when no query is
+  made). Event results were therefore never visible to me, for mouse or keyboard. What I could verify: every control
+  is reachable and operable, the chosen values land in the URL (filters apply immediately, e.g. ?audience=kids), and
+  pressing Search issues the CalendarEventList query whose variables contain exactly the chosen keyword / date /
+  filter (captured from the aborted request). Hence mouse = "could not determine" (result not shown) and keyboard =
+  "passable" meaning no keyboard barrier up to and including the submit, which produces the same request as the mouse
+  path. Filters were changed by checkbox only; with no search submitted no events query was issued for filter changes
+  alone (mouse and keyboard alike).
+tasks:
+  - id: keyword-and-date-search
+    task: Search events by keyword ("chess") on or after a chosen date (Jan 5 2027) and run the search.
+    page: /events/calendar
+    controls: '"Search term" text input, "On or after this date" segmented Month/Day/Year inputs, Search submit button'
+    mouse: could not determine
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 25 Tabs from load reach "Search term"; typed "chess". 2 Tabs ("Clear Search term" button, then
+      Month). Tabbing into a date segment selects its content (selection 0-2), so typing "01" replaces the month; the
+      field then auto-advances focus to Day but WITHOUT selecting it (caret at 0, value "09" kept), and typing "05"
+      there is dropped (maxlength 2) - Day stays 09. Recovery by keyboard works: Tab then Shift+Tab re-enters Day with
+      its content selected; "05" replaces it and auto-advances to Year, this time with content selected; "2027"
+      replaces it. Values 01/05/2027; Tab to "Search"; Enter -> URL ?keywords=chess&date=1799136000 (2027-01-05) and
+      the CalendarEventList query was issued with userQueryString "keywords=chess&event_starting_range=1799136000";
+      focus stays on Search. Result list not observable (see setup). Mouse: click Search term, type; double-click
+      each date segment (selects its digits), type 01 / 05 / 2027; click Search -> identical URL and query; results
+      not observable.
+    notes: >-
+      Date-segment quirk: typing a full date straight through (01, 05, 2027) silently leaves the Day unchanged
+      (got 01/09/2027) because the auto-advance into Day does not select the old value. Backspace at the start of a
+      segment jumps back into the previous segment and edits it (a run with Backspace produced 02/02/7). The values
+      are visible and announced by aria-label Month/Day/Year, so a careful user can detect and fix it; not a hard
+      block, but a real trap for errors. Mouse-side the result could not be determined only because of the
+      write-blocking harness, not because of the site.
+  - id: filter-by-borough
+    task: Filter events to a borough (Manhattan) with the Borough filter.
+    page: /events/calendar
+    controls: '"Borough" accordion button (aria-expanded), checkbox group (visually hidden native checkboxes with custom box)'
+    mouse: could not determine
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 30 Tabs from load reach "Borough, 0 items currently selected" (aria-expanded=false); Enter expands
+      it; 2 Tabs to checkbox "Manhattan" (Bronx first); Space checks it (checked=true); URL immediately becomes
+      ?locality=New+York; a "remove 1 item selected from Borough" button appears after the options. Mouse: click
+      Borough, click "Manhattan" label -> checked, same URL. In neither case was an events query issued by the filter
+      change itself; results not observable.
+    notes: >-
+      Once checked, the checkbox's accessible name becomes "utilityCheck iconManhattan" (an SVG icon title leaks into
+      the label) - a labelling defect, not blocking.
+  - id: filter-by-location
+    task: Filter events to one library location (Stephen A. Schwarzman Building) using the Location filter's search box.
+    page: /events/calendar
+    controls: '"Location" accordion button, "Search Location" text input, 132 location checkboxes'
+    mouse: could not determine
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 31 Tabs to "Location, 0 items currently selected"; Enter expands; Tab to "Search Location"; typing
+      "Schwarzman" narrows the list; 2 Tabs to checkbox "Stephen A. Schwarzman Building"; Space checks it -> URL
+      ?location=4; next Tab goes to "Van Cortlandt Library, Arline Schwarzman Building", then "remove 1 item selected
+      from Location". Mouse: click Location, click search box, type Schwarzman, click the label -> checked, ?location=4.
+    notes: Same "utilityCheck icon" name prefix on checked boxes. Results not observable (see setup).
+  - id: filter-by-audience-and-search
+    task: Filter events for an audience (Children) and run the search.
+    page: /events/calendar
+    controls: '"Audience" accordion button, checkboxes Children / Teens/Young Adults / Adults, Search submit button'
+    mouse: could not determine
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 32 Tabs to "Audience, 0 items currently selected"; Enter expands; Tab to "Children"; Space checks it
+      -> URL ?audience=kids, accordion label "Audience, 1 item currently selected". 4 Shift+Tabs (Audience, Location,
+      Borough accordions) back to "Search"; Enter -> URL ?audience=kids&date=1796803200 and the CalendarEventList query
+      was issued with "event_starting_range=1796803200&audience=kids"; filter stays checked. Mouse: click Audience,
+      click "Children" -> ?audience=kids, checked.
+    notes: Results not observable (see setup).
+  - id: filter-by-event-type
+    task: Filter events by type (Book Discussions/Literary Readings) using the Event type filter's search box.
+    page: /events/calendar
+    controls: '"Event type" accordion button, "Search Event type" text input, 22 type checkboxes'
+    mouse: could not determine
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Keyboard: 33 Tabs to "Event type, 0 items currently selected"; Enter expands; Tab to "Search Event type"; type
+      "Book"; 2 Tabs to "Book Discussions/Literary Readings"; Space checks it -> URL ?type=425; following Tabs:
+      "remove 1 item selected from Event type", then the "Event topic" accordion; Shift+Tab back shows "Event type, 1
+      item currently selected". Mouse: click Event type, click search box, type Book, click label -> checked, ?type=425.
+    notes: Results not observable (see setup).

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a coaching session | Kestrel Meadow Sports Club</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f1ec; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #5b1a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; }
+.clubnav { display: flex; align-items: center; }
+.clubnav a { color: #f6e7ea; }
+.dd-wrap { position: relative; color: #f6e7ea; cursor: default; padding: 4px 0; }
+.dd { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0; padding: 6px 0;
+      min-width: 170px; border: 1px solid #ccc; z-index: 40; }
+.dd li a { display: block; color: #5b1a2c; padding: 6px 12px; }
+.dd-wrap:hover .dd { display: block; }
+main { border-radius: 6px; }
+button, .btn { background: #5b1a2c; border-color: #5b1a2c; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #5b1a2c; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tiles a { display: block; padding: 14px; border: 1px solid #d9cfc4; color: #5b1a2c; font-weight: 700; text-decoration: none; }
+.tiles a:hover { background: #faf4ef; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-sportsclub/home">Kestrel Meadow Sports Club</a><nav aria-label="Main" class="clubnav"><a href="/sites/h4-sportsclub/join">Join</a><a href="/sites/h4-sportsclub/teams">Teams</a><a href="/sites/h4-sportsclub/facilities">Facilities</a><a href="/sites/h4-sportsclub/shop">Club shop</a><div class="dd-wrap"><span class="dd-trigger">The club &#9662;</span><ul class="dd"><li><a href="/sites/h4-sportsclub/history">Our history</a></li><li><a href="/sites/h4-sportsclub/honours">Honours board</a></li></ul></div></nav></header>
+<main id="main">
+
+<h1>Book a coaching session</h1>
+<p class="lede">One-to-one and small-group coaching with our qualified coaches.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label" id="co-l">Choose a coach</span><coach-picker id="co-picker"></coach-picker><input type="hidden" id="co-coach"></div>
+  <div class="field"><label for="co-sport">Sport</label>
+    <select id="co-sport"><option value="">Select a sport</option><option>Tennis</option><option>Hockey</option><option>Cricket</option></select></div>
+  <fieldset><legend>Session length</legend>
+    <label><input type="radio" name="co-len" value="30 minutes"> 30 minutes</label>
+    <label><input type="radio" name="co-len" value="60 minutes"> 60 minutes</label></fieldset>
+  <div class="field"><label for="co-name">Your name</label><input type="text" id="co-name"></div>
+  <button type="submit">Request a session</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-sportsclub/volunteer">Volunteer with us</a> <a href="/sites/h4-sportsclub/facilities">Opening hours</a> Kestrel Meadow Sports Club, Meadow Lane pavilion. Registered amateur club.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var COACHES = [['Ines Calloway', 'Tennis, juniors and beginners'], ['Tobias Renn', 'Hockey, goalkeeping'],
+               ['Mara Lindqvist', 'Cricket, batting'], ['Dev Achterberg', 'Tennis, match play']];
+customElements.define('coach-picker', class extends HTMLElement {
+  connectedCallback() {
+    if (this.shadowRoot) return;
+    var root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = '<style>.list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{border:1px solid #d9cfc4;padding:10px;cursor:pointer;display:flex;gap:10px;align-items:center;background:#fff}' +
+      '.card.on{border:2px solid #5b1a2c;background:#f8ecef}.av{width:36px;height:36px;border-radius:50%;background:#5b1a2c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}' +
+      'small{display:block;color:#666}</style><div class="list"></div>';
+    var list = root.querySelector('.list');
+    COACHES.forEach(function (c) {
+      var d = document.createElement('div'); d.className = 'card'; d.setAttribute('data-coach', c[0]);
+      d.innerHTML = '<span class="av"></span><span><strong></strong><small></small></span>';
+      d.querySelector('.av').textContent = c[0].split(' ').map(function (w) { return w[0]; }).join('');
+      d.querySelector('strong').textContent = c[0]; d.querySelector('small').textContent = c[1];
+      list.appendChild(d);
+    });
+    var host = this;
+    root.addEventListener('click', function (e) {
+      var card = e.target.closest('.card'); if (!card) return;
+      root.querySelectorAll('.card').forEach(function (x) { x.classList.toggle('on', x === card); });
+      host.value = card.getAttribute('data-coach');
+      host.dispatchEvent(new CustomEvent('change', { bubbles: true }));
+    });
+  }
+});
+document.getElementById('co-picker').addEventListener('change', function (e) { document.getElementById('co-coach').value = e.target.value; });
+Bench.wire(document.getElementById('f'), function () {
+  var len = document.querySelector('input[name=co-len]:checked');
+  if (!Bench.val('co-coach')) return 'Choose a coach.';
+  if (!Bench.val('co-sport')) return 'Choose a sport.';
+  if (!len) return 'Choose a session length.';
+  if (!Bench.val('co-name')) return 'Enter your name.';
+  return { coach: Bench.val('co-coach'), sport: Bench.val('co-sport'), length: len.value, name: Bench.val('co-name') };
+}, 'Coaching request sent');
+
+</script>
+</body>
+</html>

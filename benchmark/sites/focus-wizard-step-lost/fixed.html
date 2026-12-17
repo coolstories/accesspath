@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Membership application (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Peakline Fitness</span>
+  <nav aria-label="Main"><a href="#classes">Classes</a><a href="#membership">Membership</a><a href="#locations">Locations</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <h1>Membership application</h1>
+  <form id="wiz" novalidate>
+    <section id="s1"><h2>Step 1 of 3: Your details</h2>
+      <div class="field"><label for="wname">Full name</label><input id="wname" type="text" autocomplete="off"></div>
+      <div class="field"><label for="wemail">Email address</label><input id="wemail" type="email" autocomplete="off"></div>
+      <button type="button" data-next="s2">Continue to plan</button></section>
+    <section id="s2" hidden><h2>Step 2 of 3: Plan</h2>
+      <div class="field"><label for="plan">Membership plan</label><select id="plan"><option value="">Select</option><option>Individual</option><option>Family</option><option>Student</option></select></div>
+      <button type="button" data-next="s3">Continue to review</button></section>
+    <section id="s3" hidden><h2>Step 3 of 3: Review</h2>
+      <p>Check your details, then submit.</p>
+      <button type="submit">Submit application</button></section>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => {
+    const cur = b.closest('section'); const next = document.getElementById(b.dataset.next);
+    cur.hidden = true; next.hidden = false;
+    const h = next.querySelector('h2'); h.tabIndex = -1; h.focus();
+  }));
+  Bench.wire(document.getElementById('wiz'), () => {
+    const f = { name: Bench.val('wname'), email: Bench.val('wemail'), plan: Bench.val('plan') };
+    if (!f.name || !f.email || !f.plan) return 'Some details are missing.';
+    return f;
+  }, 'Application submitted');
+</script>
+</body>
+</html>

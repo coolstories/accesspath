@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rent a locker (simple)</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Rent a locker, simple mode (synthetic)</h1>
+<p><label for="l">Locker number</label> <input id="l"></p>
+<p><button type="button" id="rent">Rent locker</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+function go(path){ location.assign(path + location.search); }
+</script>
+<script>document.getElementById('rent').addEventListener('click',()=>{ const locker=document.getElementById('l').value.trim(); if(locker) apSubmit('locker',{locker}); });</script></body></html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Account services (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Lakeside Water</span>
+  <nav aria-label="Main"><a href="/sites/portal-utility/home">Home</a><a href="/sites/portal-utility/help">Help</a></nav>
+</header>
+<main>
+  <h1>Account services</h1>
+  <p>Manage water service for a fictional utility.</p>
+  <button type="button" id="more-btn" aria-expanded="false" aria-controls="more-panel">More help topics</button>
+  <ul id="more-panel" hidden>
+    <li><a href="/sites/portal-utility/assistance">Payment assistance</a></li>
+  </ul>
+<section class="service"><h2>Payments</h2><p>Make a one-time payment of any amount.</p><p><a href="/sites/portal-utility/pay">Make a payment</a></p></section><section class="service"><h2>Automatic payments</h2><p>Enroll in autopay. The full balance is drafted on the due date; partial amounts are not possible.</p><p><a href="/sites/portal-utility/autopay">Set up autopay</a></p></section><section class="service"><h2>Start service</h2><p>Start water service at a new address.</p><p><a href="/sites/portal-utility/start">Start service</a></p></section><section class="service"><h2>Outages</h2><p>Report a problem with your water supply.</p><p><a href="/sites/portal-utility/outage">Report an outage</a></p></section>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const btn = document.getElementById('more-btn');
+  const panel = document.getElementById('more-panel');
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    panel.hidden = open;
+  });
+</script>
+</body>
+</html>

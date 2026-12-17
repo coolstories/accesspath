@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a lesson | Steadyhand Driving School</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f6ef; font-family: Georgia, "Times New Roman", serif; }
+.sh-top { background: #1f5f3a; color: #fff; padding: 0 24px; display: flex; align-items: stretch; gap: 26px; border-bottom: 6px solid #f2c230; }
+.sh-brand { color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; padding: 14px 0; }
+.sh-brand span { background: #fff; color: #c8102e; border: 2px solid #c8102e; padding: 0 5px; margin-right: 8px; font-family: system-ui, sans-serif; }
+.sh-top nav { display: flex; }
+.sh-top nav a { color: #f6f8f1; text-decoration: none; padding: 16px 12px; }
+.sh-top nav a:hover { background: #2a7a4b; }
+main { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+h1 { font-weight: 400; font-size: 26px; color: #1f5f3a; }
+button, .btn { background: #f2c230; color: #1d1f23; border: 1px solid #b38d14; font-family: system-ui, sans-serif; font-weight: 600; border-radius: 0; }
+button.secondary { background: #fff; }
+.promo-card { border: 2px solid #1f5f3a; padding: 14px; margin: 14px 0; cursor: pointer; background: #fbfcf8; }
+.promo-card:hover { background: #eef4ea; }
+.sh-list { list-style: none; padding: 0; }
+.sh-list li { border-left: 4px solid #f2c230; padding: 6px 12px; margin: 8px 0; background: #fafbf6; }
+</style>
+</head>
+<body>
+<header class="sh-top">
+  <a class="sh-brand" href="/sites/h6-driving/home"><span>L</span>Steadyhand</a>
+  <nav aria-label="Site">
+    <a href="/sites/h6-driving/lessons">Lessons</a>
+    <a href="/sites/h6-driving/courses">Courses</a>
+    <a href="/sites/h6-driving/theory-test">Theory practice</a>
+    <a href="/sites/h6-driving/callback">Call me back</a>
+  </nav>
+</header>
+<main>
+<h1>Request a lesson</h1>
+<p class="lede">Tell us when suits you and the office will confirm by text within a working day.</p>
+<form id="lr-form" novalidate>
+  <div class="field"><label for="lr-name">Pupil name</label><input id="lr-name" type="text"></div>
+  <div class="field"><label for="lr-phone">Mobile number</label><input id="lr-phone" type="tel"></div>
+  <div class="field"><label for="lr-day">Day</label><select id="lr-day"><option value="">Choose a day</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option></select></div>
+  <div class="field"><label for="lr-time">Start time</label><select id="lr-time"><option value="">Choose a time</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></div>
+  <fieldset><legend>Lesson length</legend>
+    <label><input type="radio" name="lr-len" value="60 minutes"> 60 minutes</label>
+    <label><input type="radio" name="lr-len" value="90 minutes"> 90 minutes</label>
+    <label><input type="radio" name="lr-len" value="120 minutes"> 120 minutes</label>
+  </fieldset>
+  <button type="submit">Request this lesson</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p>Steadyhand Driving School is a fictional business on a synthetic test site. Instructors named here are invented.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+Bench.wire(document.getElementById('lr-form'), function () {
+  const name = Bench.val('lr-name'), phone = Bench.val('lr-phone'), day = Bench.val('lr-day'), time = Bench.val('lr-time');
+  const len = document.querySelector('input[name=lr-len]:checked');
+  if (!name || !phone) return 'Enter the pupil name and a mobile number.';
+  if (!day || !time) return 'Choose a day and a start time.';
+  if (!len) return 'Choose a lesson length.';
+  return { name: name, phone: phone, day: day, time: time, length: len.value };
+}, 'Lesson request sent');
+</script>
+</body>
+</html>

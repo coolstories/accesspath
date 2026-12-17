@@ -1,0 +1,179 @@
+audit start 2026-12-11T07:45:31Z
+
+=== TASK cookie-banner-reject ===
+-- MOUSE --
+   loaded: https://www.nhs.uk/ title='NHS website for England - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   MOUSE click Reject analytics cookies at (558,264)
+   banner after click: display=none vis=visible h=0 w=0; confirmation: block Change your cookie settings at any time using our cookie settings page.
+-- KEYBOARD (Enter) --
+   loaded: https://www.nhs.uk/ title='NHS website for England - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   Tab #1: <button id=nhsuk-cookie-banner__link_accept_analyti> "Accept analytics cookies"
+   Tab #2: <button id=nhsuk-cookie-banner__link_accept> "Reject analytics cookies"
+   cookie banner handled by keyboard: Tab x2 + Enter -> banner display=none vis=visible h=0 w=0; focus now <p id=nhsuk-success-banner__message> "Change your cookie settings at any time using our cookie set"
+   confirmation: block Change your cookie settings at any time using our cookie settings page.
+   Tab: <a href=/our-policies/choose-your-cookie-settings/> "cookie settings page"
+   Tab: <a href=#maincontent> "Skip to main content"
+-- KEYBOARD (Space) --
+   loaded: https://www.nhs.uk/ title='NHS website for England - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   Tab x2 + Space -> banner display=none vis=visible h=0 w=0
+
+=== TASK search-and-open-result ===
+-- MOUSE --
+   loaded: https://www.nhs.uk/ title='NHS website for England - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   MOUSE click Reject analytics cookies at (558,264)
+   MOUSE click search field at (831,112)
+   autocomplete options: ['asthma']
+   MOUSE click Search button at (971,112)
+   -> URL https://www.nhs.uk/search/results?q=asthma | h1 'Search results for asthma'
+   first result: 'Asthma'
+   MOUSE click first result at (200,486)
+   -> URL https://www.nhs.uk/conditions/asthma/ | h1 'Asthma'
+-- KEYBOARD --
+   loaded: https://www.nhs.uk/ title='NHS website for England - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   Tab #1: <button id=nhsuk-cookie-banner__link_accept_analyti> "Accept analytics cookies"
+   Tab #2: <button id=nhsuk-cookie-banner__link_accept> "Reject analytics cookies"
+   cookie banner handled by keyboard: Tab x2 + Enter -> banner display=none vis=visible h=0 w=0; focus now <p id=nhsuk-success-banner__message> "Change your cookie settings at any time using our cookie set"
+   Tab #1: <a href=/our-policies/choose-your-cookie-settings/> "cookie settings page"
+   Tab #2: <a href=#maincontent> "Skip to main content"
+   Tab #3: <a href=/> "NHS homepage"
+   Tab #4: <input id=search-field role=combobox type=text aria-expanded=false aria-controls=search-field__listbox name=q> ""
+   typed 'asthma'; autocomplete options: ['asthma']
+   ArrowDown: <li id=search-field__option--0 role=option aria-selected=true> "asthma"
+   Escape: BODY; listbox: display=none vis=visible h=0 w=0
+   Shift+Tab back: <input id=search-field role=combobox type=text aria-expanded=false aria-controls=search-field__listbox name=q> "asthma"
+   -> URL https://www.nhs.uk/search/results?q=asthma | h1 'Search results for asthma'
+   focus after results load: BODY
+   Tab #1: <a href=#main-content> "Skip to main content"
+   Tab #2: <a href=/> "NHS homepage"
+   Tab #3: <a href=https://www.nhs.uk/nhs-app/account/> "My account"
+   Tab #4: <a href=/health-a-to-z/> "Health A to Z"
+   Tab #5: <a href=/nhs-services/> "NHS services"
+   Tab #6: <a href=/live-well/> "Healthy living"
+   Tab #7: <a href=/mental-health/> "Mental health"
+   Tab #8: <a href=/social-care-and-support/> "Care and support"
+   Tab #9: <a href=/> "Home"
+   Tab #10: <input id=search-field role=combobox type=text aria-expanded=true aria-controls=search-field__listbox name=q> "asthma"
+   Tab #11: <button type=submit> "Submit"
+   Tab #12: <a href=/search/click?url=%2Fconditions%2Fasthma%2F&pos=1&hash=h3BOU3LaVlCg2V6VSnxXyje5O> "Asthma"
+   -> URL https://www.nhs.uk/conditions/asthma/ | h1 'Asthma'
+   keyboard summary: cookie Tab+Enter, Tab x4 to search, type, Enter, Tab x12 to first result, Enter
+-- KEYBOARD: choose an autocomplete suggestion with arrows --
+   loaded: https://www.nhs.uk/ title='NHS website for England - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   Tab #1: <button id=nhsuk-cookie-banner__link_accept_analyti> "Accept analytics cookies"
+   Tab #2: <button id=nhsuk-cookie-banner__link_accept> "Reject analytics cookies"
+   cookie banner handled by keyboard: Tab x2 + Enter -> banner display=none vis=visible h=0 w=0; focus now <p id=nhsuk-success-banner__message> "Change your cookie settings at any time using our cookie set"
+   options: ['asthma']
+   ArrowDown: <li id=search-field__option--0 role=option aria-selected=true> "asthma"
+   -> URL https://www.nhs.uk/search/results?q=asthma | h1 'Search results for asthma'
+
+=== TASK conditions-a-to-z ===
+-- MOUSE --
+   loaded: https://www.nhs.uk/ title='NHS website for England - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   MOUSE click Reject analytics cookies at (558,264)
+   MOUSE click nav Health A to Z at (212,176)
+   -> URL https://www.nhs.uk/health-a-to-z/ | h1 'Health A to Z'
+   MOUSE click Conditions A to Z at (299,499)
+   -> URL https://www.nhs.uk/health-a-to-z/conditions/ | h1 'Conditions A to Z: common topics'
+   MOUSE click letter M at (572,503)
+   url after M: https://www.nhs.uk/health-a-to-z/conditions/#m; scrollY=10570
+   MOUSE click Migraine at (640,346)
+   -> URL https://www.nhs.uk/conditions/migraine/ | h1 'Migraine'
+-- KEYBOARD --
+   loaded: https://www.nhs.uk/ title='NHS website for England - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   Tab #1: <button id=nhsuk-cookie-banner__link_accept_analyti> "Accept analytics cookies"
+   Tab #2: <button id=nhsuk-cookie-banner__link_accept> "Reject analytics cookies"
+   cookie banner handled by keyboard: Tab x2 + Enter -> banner display=none vis=visible h=0 w=0; focus now <p id=nhsuk-success-banner__message> "Change your cookie settings at any time using our cookie set"
+   Tab x7 -> <a href=/health-a-to-z/> "Health A to Z"
+   -> URL https://www.nhs.uk/health-a-to-z/ | h1 'Health A to Z'
+   Tab x12 -> <a href=https://www.nhs.uk/health-a-to-z/conditions/> "Conditions A to Z"
+   -> URL https://www.nhs.uk/health-a-to-z/conditions/ | h1 'Conditions A to Z: common topics'
+   Tab x25 -> <a href=/health-a-to-z/conditions/#m> "M"
+   Enter on M: url=https://www.nhs.uk/health-a-to-z/conditions/#m scrollY=10570 focus=BODY
+   Tab #1: <a href=https://www.nhs.uk/conditions/measles/> "Measles"
+   Tab #2: <a href=https://www.nhs.uk/conditions/menieres-disease/> "Ménière's disease"
+   Tab #3: <a href=https://www.nhs.uk/conditions/meningitis/> "Meningitis"
+   Tab #4: <a href=https://www.nhs.uk/womens-health/menopause/> "Menopause"
+   Tab #5: <a href=https://www.nhs.uk/conditions/migraine/> "Migraine"
+   Tab x5 after the M jump -> <a href=https://www.nhs.uk/conditions/migraine/> "Migraine" (Tab continues from the #m target)
+   -> URL https://www.nhs.uk/conditions/migraine/ | h1 'Migraine'
+   keyboard summary: cookie, Tab x7+Enter, Tab x12+Enter, Tab x25+Enter (letter M), Tab x5+Enter
+
+=== TASK medicine-dose-expander ===
+-- MOUSE --
+   loaded: https://www.nhs.uk/medicines/paracetamol-for-adults/ title='Paracetamol for adults: painkiller for pain and high temperature - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   MOUSE click Reject analytics cookies at (558,264)
+   before: open=false textVisible=true text=""
+   MOUSE click summary at (475,450)
+   after click: open=true textVisible=true text="Paracetamol tablets and capsules for adults usually contain 500mg of paracetamol.\n\nYou can"
+-- KEYBOARD --
+   loaded: https://www.nhs.uk/medicines/paracetamol-for-adults/ title='Paracetamol for adults: painkiller for pain and high temperature - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   Tab #1: <button id=nhsuk-cookie-banner__link_accept_analyti> "Accept analytics cookies"
+   Tab #2: <button id=nhsuk-cookie-banner__link_accept> "Reject analytics cookies"
+   cookie banner handled by keyboard: Tab x2 + Enter -> banner display=none vis=visible h=0 w=0; focus now <p id=nhsuk-success-banner__message> "Change your cookie settings at any time using our cookie set"
+   Tab x16 -> <summary > "500mg or 1g tablets and capsules"; open=false textVisible=true text=""
+   Enter: open=true textVisible=true text="Paracetamol tablets and capsules for adults usually contain 500mg of paracetamol.\n\nYou can"
+   Space: open=false textVisible=true text=""
+   Space again: open=true textVisible=true text="Paracetamol tablets and capsules for adults usually contain 500mg of paracetamol.\n\nYou can"
+
+=== TASK bmi-calculator ===
+-- MOUSE --
+   loaded: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults title='Calculate your body mass index (BMI) for adults - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   MOUSE click Reject analytics cookies at (558,264)
+   MOUSE click Start now at (222,450)
+   step: 'Are you aged 18 or over?' https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/confirm-consent
+   MOUSE click Yes, I am 18 or over at (265,538)
+   step: 'What is your height?'
+   MOUSE click cm field at (212,338)
+   MOUSE click Continue at (219,462)
+   step: 'How much do you weigh?'
+   MOUSE click kg field at (212,338)
+   MOUSE click Continue at (219,462)
+   step: 'Ethnic background'
+   MOUSE click label 'Prefer not to say' at (287,581)
+   radio checked: True
+   MOUSE click Calculate at (219,661)
+   step after Calculate: 'Sorry, there is a problem with the service' https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/result
+   requests aborted by safety rules during mouse run: ['attempted and aborted POST https://api.nhs.uk/health-assessment-tools/bmit/calculate-body-mass-index']
+-- KEYBOARD --
+   loaded: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults title='Calculate your body mass index (BMI) for adults - NHS'
+   cookie banner: display=block vis=visible h=329 w=1280
+   Tab #1: <button id=nhsuk-cookie-banner__link_accept_analyti> "Accept analytics cookies"
+   Tab #2: <button id=nhsuk-cookie-banner__link_accept> "Reject analytics cookies"
+   cookie banner handled by keyboard: Tab x2 + Enter -> banner display=none vis=visible h=0 w=0; focus now <p id=nhsuk-success-banner__message> "Change your cookie settings at any time using our cookie set"
+   Tab x18 -> <a id=nhsuk-bmit_start-page_start_button role=button href=/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults> "Start now"
+   Enter -> step 'Are you aged 18 or over?'; focus BODY
+   Tab x7 -> <button id=nhsuk-bmit_consent_submit type=button> "Yes, I am 18 or over"
+   Enter -> step 'What is your height?'; focus BODY
+   Tab x6 -> cm field, typed 170
+   Tab #1: <button role=link type=button> "Switch to feet and inches"
+   Tab #2: <button id=nhsuk-bmit_height_submit type=button> "Continue"
+   Tab x2 + Enter -> step 'How much do you weigh?'; focus BODY
+   Tab x6 -> kg field, typed 70
+   Tab #1: <button role=link type=button> "Switch to stone and pounds"
+   Tab #2: <button id=nhsuk-bmit_weight_submit type=button> "Continue"
+   Tab x2 + Enter -> step 'Ethnic background'; focus BODY
+   Tab #1: <a href=/our-policies/choose-your-cookie-settings/> "cookie settings page"
+   Tab #2: <a href=#maincontent> "Skip to main content"
+   Tab #3: <a href=https://www.nhs.uk> "NHS homepage"
+   Tab #4: <a href=/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults> "Calculate your body mass index (BMI) for adults"
+   Tab #5: <a href=#> "Back"
+   Tab #6: <input id=nhsuk-bmit_form-field_select-ethnic-back type=radio name=ethnicBackground> "asianBritish"
+   Tab x6 -> <input id=nhsuk-bmit_form-field_select-ethnic-back type=radio name=ethnicBackground> "asianBritish"
+   ArrowDown x6 -> <input id=nhsuk-bmit_form-field_select-ethnic-back type=radio name=ethnicBackground> "notProvided"; checked=notProvided
+   Tab #1: <button id=nhsuk-bmit_ethnic-background_submit type=button> "Calculate"
+   Tab x1 + Enter (Calculate) -> step 'Sorry, there is a problem with the service' https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/result
+   requests aborted by safety rules during keyboard run: ['attempted and aborted POST https://api.nhs.uk/health-assessment-tools/bmit/calculate-body-mass-index']
+
+=== SAFETY LOG (attempted and aborted) ===
+  2x attempted and aborted POST https://api.nhs.uk/health-assessment-tools/bmit/calculate-body-mass-index

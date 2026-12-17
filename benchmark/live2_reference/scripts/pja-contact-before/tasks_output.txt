@@ -1,0 +1,314 @@
+before submit:
+{
+ "url": "https://pauljadam.com/bootcamp/contact-before.html",
+ "inputs": [
+  "firstName=Test",
+  "lastName=Person",
+  "email=test@example.test",
+  "phone=555-0100",
+  "street=1 Test Street",
+  "apt=Apt 2",
+  "lastName=Testville",
+  "state=CA",
+  "zip=00000",
+  "website=https://example.test",
+  "emailMe:true",
+  "callMe:true",
+  "mailMe:true",
+  "message=Test message, please ignore."
+ ],
+ "errors": 0,
+ "errorAfter": []
+}
+--- submit MOUSE
+{
+ "no_form": true,
+ "url": "chrome-error://chromewebdata/",
+ "title": ""
+}
+{
+ "aborted_requests": [
+  {
+   "method": "POST",
+   "url": "https://pauljadam.com/bootcamp/contact-before.html",
+   "post": "firstName=Test&lastName=Person&email=test%40example.test&phone=555-0100&street=1+Test+Street&apt=Apt+2&lastName=Testville&state=CA&zip=00000&website=https%3A%2F%2Fexample.test&message=Test+message%2C+please+ignore."
+  }
+ ],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+Tabs to firstName: 8
+before submit:
+{
+ "url": "https://pauljadam.com/bootcamp/contact-before.html",
+ "inputs": [
+  "firstName=Test",
+  "lastName=Person",
+  "email=test@example.test",
+  "phone=555-0100",
+  "street=1 Test Street",
+  "apt=Apt 2",
+  "lastName=Testville",
+  "state=CA",
+  "zip=00000",
+  "website=https://example.test",
+  "emailMe:true",
+  "callMe:true",
+  "mailMe:true",
+  "message=Test message, please ignore."
+ ],
+ "errors": 0,
+ "errorAfter": []
+}
+--- submit KEYBOARD
+  1: Tab -> A# name=None type=None role=None text='http://pauljadam.com/bootcamp/contact-before.html' href=http://pauljadam.com/bootcamp/contact-before.html
+  2: Tab -> A# name=None type=None role=None text='Bootcamp' href=http://pauljadam.com/bootcamp/
+  3: Tab -> A# name=None type=None role=None text='Contact' href=http://pauljadam.com/bootcamp/contact-before.html
+  4: Tab -> A# name=None type=None role=None text='Contact After WAI-ARIA' href=http://pauljadam.com/bootcamp/contact-after-aria.html
+  5: Tab -> A# name=None type=None role=None text='Contact After HTML5' href=http://pauljadam.com/bootcamp/contact-after-html5.html
+  6: Tab -> A# name=None type=None role=None text='Collapse' href=http://pauljadam.com/bootcamp/collapse-before.html
+  7: Tab -> A# name=None type=None role=None text='Collapse After' href=http://pauljadam.com/bootcamp/collapse-after.html
+  8: Tab -> INPUT# name=firstName type=None role=None text='' href=None
+  9: type 'Test'
+  10: Tab -> INPUT# name=lastName type=None role=None text='' href=None
+  11: type 'Person'
+  12: Tab -> INPUT# name=email type=None role=None text='' href=None
+  13: type 'test@example.test'
+  14: Tab -> INPUT# name=phone type=None role=None text='' href=None
+  15: type '555-0100'
+  16: Tab -> INPUT# name=street type=None role=None text='' href=None
+  17: type '1 Test Street'
+  18: Tab -> INPUT#apt name=apt type=None role=None text='' href=None
+  19: type 'Apt 2'
+  20: Tab -> INPUT# name=lastName type=None role=None text='' href=None
+  21: type 'Testville'
+  22: Tab -> SELECT#state name=state type=None role=None text='State *\nAlabama\nAlaska\nArizona\nArkansas\nCalifornia\nColorado\n' href=None
+  23: type 'Cal' -> select value CA
+  24: ArrowDown -> SELECT#state name=state type=None role=None text='State *\nAlabama\nAlaska\nArizona\nArkansas\nCalifornia\nColorado\n' href=None
+  25: ArrowDown -> select value CA
+  26: ArrowUp -> SELECT#state name=state type=None role=None text='State *\nAlabama\nAlaska\nArizona\nArkansas\nCalifornia\nColorado\n' href=None
+  27: ArrowUp -> select value CA
+  28: Tab -> INPUT# name=zip type=None role=None text='' href=None
+  29: type '00000'
+  30: Tab -> INPUT# name=website type=None role=None text='' href=None
+  31: type 'https://example.test'
+  32: Tab -> INPUT# name=None type=checkbox role=None text='emailMe' href=None
+  33: Space -> INPUT# name=None type=checkbox role=None text='emailMe' href=None
+  34: checked=True
+  35: Tab -> INPUT# name=None type=checkbox role=None text='callMe' href=None
+  36: Space -> INPUT# name=None type=checkbox role=None text='callMe' href=None
+  37: checked=True
+  38: Tab -> INPUT# name=None type=checkbox role=None text='mailMe' href=None
+  39: Space -> INPUT# name=None type=checkbox role=None text='mailMe' href=None
+  40: checked=True
+  41: Tab -> TEXTAREA# name=message type=None role=None text='' href=None
+  42: type message
+  43: Tab -> BUTTON# name=None type=submit role=None text='Submit Contact Form' href=None
+  44: Enter -> BODY# name=None type=None role=None text='' href=None
+{
+ "no_form": true,
+ "url": "chrome-error://chromewebdata/",
+ "title": ""
+}
+{
+ "aborted_requests": [
+  {
+   "method": "POST",
+   "url": "https://pauljadam.com/bootcamp/contact-before.html",
+   "post": "firstName=Test&lastName=Person&email=test%40example.test&phone=555-0100&street=1+Test+Street&apt=Apt+2&lastName=Testville&state=CA&zip=00000&website=https%3A%2F%2Fexample.test&message=Test+message%2C+please+ignore."
+  }
+ ],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- errors MOUSE after first submit
+{
+ "url": "https://pauljadam.com/bootcamp/contact-before.html",
+ "inputs": [
+  "firstName=Test",
+  "lastName=Person",
+  "email=test@example.test",
+  "phone=",
+  "street=1 Test Street",
+  "apt=Apt 2",
+  "lastName=Testville",
+  "state=CA",
+  "zip=00000",
+  "website=https://example.test",
+  "emailMe:true",
+  "callMe:false",
+  "mailMe:true",
+  "message=Test message, please ignore."
+ ],
+ "errors": 2,
+ "errorAfter": [
+  "phone",
+  "callMe"
+ ]
+}
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+focus after failed submit: BUTTON# name=None type=submit role=None text='Submit Contact Form' href=None
+--- errors MOUSE after correction
+{
+ "no_form": true,
+ "url": "chrome-error://chromewebdata/",
+ "title": ""
+}
+{
+ "aborted_requests": [
+  {
+   "method": "POST",
+   "url": "https://pauljadam.com/bootcamp/contact-before.html",
+   "post": "firstName=Test&lastName=Person&email=test%40example.test&phone=555-0100&street=1+Test+Street&apt=Apt+2&lastName=Testville&state=CA&zip=00000&website=https%3A%2F%2Fexample.test&message=Test+message%2C+please+ignore."
+  }
+ ],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- errors KEYBOARD after first submit
+  1: Tab -> A# name=None type=None role=None text='http://pauljadam.com/bootcamp/contact-before.html' href=http://pauljadam.com/bootcamp/contact-before.html
+  2: Tab -> A# name=None type=None role=None text='Bootcamp' href=http://pauljadam.com/bootcamp/
+  3: Tab -> A# name=None type=None role=None text='Contact' href=http://pauljadam.com/bootcamp/contact-before.html
+  4: Tab -> A# name=None type=None role=None text='Contact After WAI-ARIA' href=http://pauljadam.com/bootcamp/contact-after-aria.html
+  5: Tab -> A# name=None type=None role=None text='Contact After HTML5' href=http://pauljadam.com/bootcamp/contact-after-html5.html
+  6: Tab -> A# name=None type=None role=None text='Collapse' href=http://pauljadam.com/bootcamp/collapse-before.html
+  7: Tab -> A# name=None type=None role=None text='Collapse After' href=http://pauljadam.com/bootcamp/collapse-after.html
+  8: Tab -> INPUT# name=firstName type=None role=None text='' href=None
+  9: type
+  10: Tab -> INPUT# name=lastName type=None role=None text='' href=None
+  11: type
+  12: Tab -> INPUT# name=email type=None role=None text='' href=None
+  13: type
+  14: Tab -> INPUT# name=phone type=None role=None text='' href=None
+  15: Tab -> INPUT# name=street type=None role=None text='' href=None
+  16: type
+  17: Tab -> INPUT#apt name=apt type=None role=None text='' href=None
+  18: type
+  19: Tab -> INPUT# name=lastName type=None role=None text='' href=None
+  20: type
+  21: Tab -> SELECT#state name=state type=None role=None text='State *\nAlabama\nAlaska\nArizona\nArkansas\nCalifornia\nColorado\n' href=None
+  22: type Cal
+  23: Tab -> INPUT# name=zip type=None role=None text='' href=None
+  24: type
+  25: Tab -> INPUT# name=website type=None role=None text='' href=None
+  26: type
+  27: Tab -> INPUT# name=None type=checkbox role=None text='emailMe' href=None
+  28: Space -> INPUT# name=None type=checkbox role=None text='emailMe' href=None
+  29: Tab -> INPUT# name=None type=checkbox role=None text='callMe' href=None
+  30: Tab -> INPUT# name=None type=checkbox role=None text='mailMe' href=None
+  31: Space -> INPUT# name=None type=checkbox role=None text='mailMe' href=None
+  32: Tab -> TEXTAREA# name=message type=None role=None text='' href=None
+  33: type
+  34: Tab -> BUTTON# name=None type=submit role=None text='Submit Contact Form' href=None
+  35: Enter -> BUTTON# name=None type=submit role=None text='Submit Contact Form' href=None
+{
+ "url": "https://pauljadam.com/bootcamp/contact-before.html",
+ "inputs": [
+  "firstName=Test",
+  "lastName=Person",
+  "email=test@example.test",
+  "phone=",
+  "street=1 Test Street",
+  "apt=Apt 2",
+  "lastName=Testville",
+  "state=CA",
+  "zip=00000",
+  "website=https://example.test",
+  "emailMe:true",
+  "callMe:false",
+  "mailMe:true",
+  "message=Test message, please ignore."
+ ],
+ "errors": 2,
+ "errorAfter": [
+  "phone",
+  "callMe"
+ ]
+}
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+focus after failed submit: BUTTON# name=None type=submit role=None text='Submit Contact Form' href=None
+Shift+Tabs from submit to phone: 11
+Tabs from phone to callMe: 8
+Tabs callMe -> submit: 3
+--- errors KEYBOARD after correction
+  1: Shift+Tab -> TEXTAREA# name=message type=None role=None text='Test message, please ignore.' href=None
+  2: Shift+Tab -> INPUT# name=None type=checkbox role=None text='mailMe' href=None
+  3: Shift+Tab -> INPUT# name=None type=checkbox role=None text='callMe' href=None
+  4: Shift+Tab -> INPUT# name=None type=checkbox role=None text='emailMe' href=None
+  5: Shift+Tab -> INPUT# name=website type=None role=None text='https://example.test' href=None
+  6: Shift+Tab -> INPUT# name=zip type=None role=None text='00000' href=None
+  7: Shift+Tab -> SELECT#state name=state type=None role=None text='State *\nAlabama\nAlaska\nArizona\nArkansas\nCalifornia\nColorado\n' href=None
+  8: Shift+Tab -> INPUT# name=lastName type=None role=None text='Testville' href=None
+  9: Shift+Tab -> INPUT#apt name=apt type=None role=None text='Apt 2' href=None
+  10: Shift+Tab -> INPUT# name=street type=None role=None text='1 Test Street' href=None
+  11: Shift+Tab -> INPUT# name=phone type=None role=None text='' href=None
+  12: type phone
+  13: Tab -> INPUT# name=street type=None role=None text='1 Test Street' href=None
+  14: Tab -> INPUT#apt name=apt type=None role=None text='Apt 2' href=None
+  15: Tab -> INPUT# name=lastName type=None role=None text='Testville' href=None
+  16: Tab -> SELECT#state name=state type=None role=None text='State *\nAlabama\nAlaska\nArizona\nArkansas\nCalifornia\nColorado\n' href=None
+  17: Tab -> INPUT# name=zip type=None role=None text='00000' href=None
+  18: Tab -> INPUT# name=website type=None role=None text='https://example.test' href=None
+  19: Tab -> INPUT# name=None type=checkbox role=None text='emailMe' href=None
+  20: Tab -> INPUT# name=None type=checkbox role=None text='callMe' href=None
+  21: Space -> INPUT# name=None type=checkbox role=None text='callMe' href=None
+  22: Tab -> INPUT# name=None type=checkbox role=None text='mailMe' href=None
+  23: Tab -> TEXTAREA# name=message type=None role=None text='Test message, please ignore.' href=None
+  24: Tab -> BUTTON# name=None type=submit role=None text='Submit Contact Form' href=None
+  25: Enter -> BODY# name=None type=None role=None text='' href=None
+{
+ "no_form": true,
+ "url": "chrome-error://chromewebdata/",
+ "title": ""
+}
+{
+ "aborted_requests": [
+  {
+   "method": "POST",
+   "url": "https://pauljadam.com/bootcamp/contact-before.html",
+   "post": "firstName=Test&lastName=Person&email=test%40example.test&phone=555-0100&street=1+Test+Street&apt=Apt+2&lastName=Testville&state=CA&zip=00000&website=https%3A%2F%2Fexample.test&message=Test+message%2C+please+ignore."
+  }
+ ],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}
+--- nav MOUSE
+{
+ "no_form": true,
+ "url": "chrome-error://chromewebdata/",
+ "title": ""
+}
+{
+ "aborted_requests": [],
+ "aborted_navigations": [
+  "http://pauljadam.com/bootcamp/contact-after-aria.html"
+ ],
+ "ws_blocked": []
+}
+Tabs to link: 4
+--- nav KEYBOARD
+  1: Tab -> A# name=None type=None role=None text='http://pauljadam.com/bootcamp/contact-before.html' href=http://pauljadam.com/bootcamp/contact-before.html
+  2: Tab -> A# name=None type=None role=None text='Bootcamp' href=http://pauljadam.com/bootcamp/
+  3: Tab -> A# name=None type=None role=None text='Contact' href=http://pauljadam.com/bootcamp/contact-before.html
+  4: Tab -> A# name=None type=None role=None text='Contact After WAI-ARIA' href=http://pauljadam.com/bootcamp/contact-after-aria.html
+  5: Enter -> BODY# name=None type=None role=None text='' href=None
+{
+ "no_form": true,
+ "url": "chrome-error://chromewebdata/",
+ "title": ""
+}
+{
+ "aborted_requests": [],
+ "aborted_navigations": [
+  "http://pauljadam.com/bootcamp/contact-after-aria.html"
+ ],
+ "ws_blocked": []
+}

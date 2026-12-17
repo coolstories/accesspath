@@ -1,0 +1,120 @@
+[safety] ABORTED POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1052903802&t=pageview&_s=1&dl=https%3A%2F%2Ffakewinebarrel.com%2F&ul=en-us&sr=1280x860&vp=1280x860&_u=IEBAAEABAAAAACAAI~&jid=997781524&gjid=602990541&cid=2029672980.1797090917&tid=UA-XXXXX-X&_gid=2046677531.1797090917&_r=1&_slc=1&z=96399414 postData=None
+status 200 final url https://fakewinebarrel.com/
+title 
+saved: {
+ "https://fakewinebarrel.com/": [
+  "index.html",
+  200,
+  33659
+ ],
+ "https://fakewinebarrel.com//app/themes/wine-barrel/style.css": [
+  "app__themes__wine-barrel__style.css",
+  200,
+  389
+ ],
+ "https://fakewinebarrel.com//app/plugins/cf7-multi-step/assets/frontend/animate/animate.min.css": [
+  "app__plugins__cf7-multi-step__assets__frontend__animate__animate.min.css",
+  200,
+  58129
+ ],
+ "https://fakewinebarrel.com//app/plugins/cf7-multi-step/assets/frontend/css/cf7mls.css": [
+  "app__plugins__cf7-multi-step__assets__frontend__css__cf7mls.css",
+  200,
+  8992
+ ],
+ "https://fakewinebarrel.com//wp/wp-includes/js/jquery/jquery-migrate.min.js": [
+  "wp__wp-includes__js__jquery__jquery-migrate.min.js",
+  200,
+  13577
+ ],
+ "https://fakewinebarrel.com//wp/wp-includes/js/jquery/jquery.min.js": [
+  "wp__wp-includes__js__jquery__jquery.min.js",
+  200,
+  87553
+ ],
+ "https://fakewinebarrel.com//app/plugins/contact-form-7/includes/css/styles.css": [
+  "app__plugins__contact-form-7__includes__css__styles.css",
+  200,
+  2979
+ ],
+ "https://fakewinebarrel.com//app/themes/wine-barrel/styles/style.min.css": [
+  "app__themes__wine-barrel__styles__style.min.css",
+  200,
+  787621
+ ],
+ "https://fakewinebarrel.com//app/themes/wine-barrel/scripts/scripts.min.js": [
+  "app__themes__wine-barrel__scripts__scripts.min.js",
+  200,
+  181113
+ ],
+ "https://fakewinebarrel.com//wp/wp-includes/js/dist/hooks.min.js": [
+  "wp__wp-includes__js__dist__hooks.min.js",
+  200,
+  5050
+ ],
+ "https://fakewinebarrel.com//wp/wp-includes/js/dist/i18n.min.js": [
+  "wp__wp-includes__js__dist__i18n.min.js",
+  200,
+  5732
+ ],
+ "https://fakewinebarrel.com//app/plugins/cf7-multi-step/assets/frontend/js/cf7mls.js": [
+  "app__plugins__cf7-multi-step__assets__frontend__js__cf7mls.js",
+  200,
+  22101
+ ],
+ "https://fakewinebarrel.com//app/plugins/contact-form-7/includes/js/index.js": [
+  "app__plugins__contact-form-7__includes__js__index.js",
+  200,
+  13452
+ ],
+ "https://fakewinebarrel.com//app/plugins/contact-form-7/includes/swv/js/index.js": [
+  "app__plugins__contact-form-7__includes__swv__js__index.js",
+  200,
+  12512
+ ],
+ "https://fakewinebarrel.com//wp/wp-includes/js/wp-emoji-release.min.js": [
+  "wp__wp-includes__js__wp-emoji-release.min.js",
+  200,
+  22752
+ ]
+}
+scripts: ['https://www.google-analytics.com/analytics.js', 'inline:1084', 'https://fakewinebarrel.com//wp/wp-includes/js/jquery/jquery.min.js', 'https://fakewinebarrel.com//wp/wp-includes/js/jquery/jquery-migrate.min.js', 'https://analytics.silktide.com/8ce342e2bf4acbe77998ebb069d4a633.js', 'inline:276', 'https://fakewinebarrel.com//wp/wp-includes/js/wp-emoji-release.min.js', 'https://fakewinebarrel.com//app/themes/wine-barrel/scripts/scripts.min.js', 'https://maps.googleapis.com/maps/api/js', 'inline:365', 'https://fakewinebarrel.com//wp/wp-includes/js/dist/hooks.min.js', 'https://fakewinebarrel.com//wp/wp-includes/js/dist/i18n.min.js', 'inline:99', 'https://fakewinebarrel.com//app/plugins/contact-form-7/includes/swv/js/index.js', 'inline:177', 'https://fakewinebarrel.com//app/plugins/contact-form-7/includes/js/index.js', 'inline:276', 'https://fakewinebarrel.com//app/plugins/cf7-multi-step/assets/frontend/js/cf7mls.js', 'inline:246', 'inline:3062', 'inline:439']
+{"tag": "A", "id": "return-to-top", "cls": "", "role": null, "tabindex": null, "href": "javascript:", "type": null, "onclick": null, "aria": "", "text": "", "vis": true, "x": 1185, "y": 765}
+{"tag": "DIV", "id": "main", "cls": "homepage", "role": null, "tabindex": "-1", "href": null, "type": null, "onclick": null, "aria": "", "text": "ABOUT\nWINES\nVINEYARDS\nBLOG\nCONTACT\nWINE SELECTION\nNew, New Z", "vis": true, "x": 0, "y": 0}
+{"tag": "A", "id": "", "cls": "intro-homepage__logo", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/", "type": null, "onclick": null, "aria": "", "text": "", "vis": true, "x": 598, "y": 25}
+{"tag": "A", "id": "", "cls": "nav-link", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/about/", "type": null, "onclick": null, "aria": "", "text": "ABOUT", "vis": true, "x": 335, "y": 143}
+{"tag": "A", "id": "", "cls": "nav-link", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/wines/", "type": null, "onclick": null, "aria": "", "text": "WINES", "vis": true, "x": 463, "y": 143}
+{"tag": "A", "id": "", "cls": "nav-link", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/vineyards/", "type": null, "onclick": null, "aria": "", "text": "VINEYARDS", "vis": true, "x": 587, "y": 143}
+{"tag": "A", "id": "", "cls": "nav-link", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/blog/", "type": null, "onclick": null, "aria": "", "text": "BLOG", "vis": true, "x": 751, "y": 143}
+{"tag": "A", "id": "", "cls": "nav-link", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/contact-us/", "type": null, "onclick": null, "aria": "", "text": "CONTACT", "vis": true, "x": 866, "y": 143}
+{"tag": "A", "id": "", "cls": "menu-trigger hidden-md-up", "role": null, "tabindex": null, "href": "#0", "type": null, "onclick": null, "aria": "", "text": "", "vis": false, "x": 0, "y": 0}
+{"tag": "A", "id": "", "cls": "wine-barrel-button wine-barrel-button__full-background wine-barrel-button__full-background--white", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/contact-us/", "type": null, "onclick": null, "aria": "", "text": "CONTACT US", "vis": true, "x": 569, "y": 568}
+{"tag": "LABEL", "id": "", "cls": "", "role": null, "tabindex": null, "href": null, "type": null, "onclick": null, "aria": "", "text": "Email", "vis": true, "x": 370, "y": 1036}
+{"tag": "INPUT", "id": "", "cls": "", "role": null, "tabindex": null, "href": null, "type": "email", "onclick": null, "aria": "", "text": "", "vis": true, "x": 373, "y": 1074}
+{"tag": "INPUT", "id": "", "cls": "", "role": null, "tabindex": null, "href": null, "type": "submit", "onclick": null, "aria": "", "text": "Subscribe", "vis": true, "x": 762, "y": 1074}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/contact-us/", "type": null, "onclick": null, "aria": "", "text": "HOW TO CONTACT US", "vis": true, "x": 465, "y": 1272}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "mailto:hello@winebarrel.co", "type": null, "onclick": null, "aria": "", "text": "hello@winebarrel.co", "vis": true, "x": 588, "y": 1307}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "tel:+881000000000", "type": null, "onclick": null, "aria": "", "text": "+88 (0) 100 0000 000", "vis": true, "x": 587, "y": 1335}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://silktide.com/", "type": null, "onclick": null, "aria": "", "text": "Silktide", "vis": true, "x": 872, "y": 1335}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/about/", "type": null, "onclick": null, "aria": "", "text": "About", "vis": false, "x": 0, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/wines/", "type": null, "onclick": null, "aria": "", "text": "Wines", "vis": false, "x": 0, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/vineyards/", "type": null, "onclick": null, "aria": "", "text": "Vineyards", "vis": false, "x": 0, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/blog/", "type": null, "onclick": null, "aria": "", "text": "Blog", "vis": false, "x": 0, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://fakewinebarrel.com/contact-us/", "type": null, "onclick": null, "aria": "", "text": "Contact", "vis": false, "x": 0, "y": 0}
+cursor:pointer non-native:
+TAB ORDER:
+1 {"tag": "A", "id": "", "cls": "intro-homepage__logo", "text": "", "href": "https://fakewinebarrel.com/", "x": 598, "y": 25}
+2 {"tag": "A", "id": "", "cls": "nav-link", "text": "ABOUT", "href": "https://fakewinebarrel.com/about/", "x": 335, "y": 143}
+3 {"tag": "A", "id": "", "cls": "nav-link", "text": "WINES", "href": "https://fakewinebarrel.com/wines/", "x": 463, "y": 143}
+4 {"tag": "A", "id": "", "cls": "nav-link", "text": "VINEYARDS", "href": "https://fakewinebarrel.com/vineyards/", "x": 587, "y": 143}
+5 {"tag": "A", "id": "", "cls": "nav-link", "text": "BLOG", "href": "https://fakewinebarrel.com/blog/", "x": 751, "y": 143}
+6 {"tag": "A", "id": "", "cls": "nav-link", "text": "CONTACT", "href": "https://fakewinebarrel.com/contact-us/", "x": 866, "y": 143}
+7 {"tag": "A", "id": "", "cls": "wine-barrel-button wine-barrel-button__f", "text": "CONTACT US", "href": "https://fakewinebarrel.com/contact-us/", "x": 569, "y": 568}
+8 {"tag": "INPUT", "id": "", "cls": "", "text": "", "href": null, "x": 373, "y": 499}
+9 {"tag": "INPUT", "id": "", "cls": "", "text": "Subscribe", "href": null, "x": 762, "y": 499}
+10 {"tag": "A", "id": "", "cls": "", "text": "HOW TO CONTACT US", "href": "https://fakewinebarrel.com/contact-us/", "x": 465, "y": 697}
+11 {"tag": "A", "id": "", "cls": "", "text": "hello@winebarrel.co", "href": "mailto:hello@winebarrel.co", "x": 588, "y": 732}
+12 {"tag": "A", "id": "", "cls": "", "text": "+88 (0) 100 0000 000", "href": "tel:+881000000000", "x": 587, "y": 760}
+13 {"tag": "A", "id": "", "cls": "", "text": "Silktide", "href": "https://silktide.com/", "x": 872, "y": 760}
+14 {"tag": "BODY", "id": "", "cls": "home wp-singular page-template page-temp", "text": "ABOUT\nWINES\nVINEYARDS\nBLOG\nCONTACT\nWINE ", "href": null, "x": 0, "y": -575}
+SAFETY LOG: ['ABORTED POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1052903802&t=pageview&_s=1&dl=https%3A%2F%2Ffakewinebarrel.com%2F&ul=en-us&sr=1280x860&vp=1280x860&_u=IEBAAEABAAAAACAAI~&jid=997781524&gjid=602990541&cid=2029672980.1797090917&tid=UA-XXXXX-X&_gid=2046677531.1797090917&_r=1&_slc=1&z=96399414 postData=None']

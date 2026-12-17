@@ -1,0 +1,153 @@
+site: uic-automated
+audited_at: "2026-12-11T19:40:05Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright Chromium 145.0.7632.6 (headless), viewport 1280x860, fresh browser context and page
+  for every mouse run and every keyboard run. Start/scope: https://a11y4developers.uic.edu/exercises/automated-issue-investigation/
+  (prefix /exercises/automated-issue-investigation/). Safety router (scripts/uic-automated/safety.py)
+  on every context: all non-GET requests aborted and logged (only third-party analytics/telemetry
+  POSTs: google-analytics.com, google.com/g/collect, bam.nr-data.net, csp.withgoogle.com), WebSockets
+  logged (none), out-of-prefix top-level navigations aborted (none attempted in this audit). No bot
+  challenge on the page. Cookie notice (University of Illinois banner, role=alertdialog, holds Tab
+  focus until dismissed): choice made on every page = "Close Cookie Notice" (mouse: click;
+  keyboard: Tab x4 + Enter). Files read: source/served.html and source/rendered_dom.html (the inline
+  "Hint box script" that toggles .hint-question-box on click of .hint-question-button is in the
+  served HTML) and same-site JS (main.js, quick-escape.js, wp-emoji, gravity forms recaptcha
+  frontend; none touches the exercise widgets). Scripts: scripts/uic-automated/audit.py (+ kit.py,
+  safety.py), raw output audit_output.txt. Task selection is limited to the exercise content in the
+  page article; the site-wide header/sidebar/footer chrome (UIC mega-menu, site search, skip-to menu,
+  cookie banner) is shared template and not part of this demo (judgement). Non-tasks checked: the
+  "Alert the Captain" and "Fire torpedoes" (role=navigation) buttons have no handler and produced no
+  DOM change or navigation when clicked; the empty link to uic.edu and the hint-header / axe / WebAIM
+  links leave scope; copy-link buttons carry the hidden attribute.
+tasks:
+  - id: hint-image-alt-open
+    task: Open the hint box for "What's wrong with this image?" by clicking its question-mark icon.
+    page: /exercises/automated-issue-investigation/
+    controls: >
+      img.hint-question-button (src hint-question-button.svg, alt "question mark icon for code hint",
+      aria-hidden="true", tabindex="-1") inside the h2; inline script adds a click listener that
+      toggles style.display of the following div.hint-question-box (initially display:none).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "the hint icon is an <img> with tabindex=-1 and only a click listener; it never receives focus"
+    keyboard_route: "same control: none; no other route reveals the hint box"
+    evidence: >
+      Mouse: real click at icon centre -> first hint box display none -> block. Keyboard: cookie banner
+      closed (Tab x4, Enter); 200 Tabs and 200 Shift+Tabs over the whole page: icon never focused.
+      Focus stops in main: breadcrumb links, "axe DevTools browser extension", empty uic.edu link,
+      input[name=username], "Alert the Captain", "Fire torpedoes", sidebar links. Box stayed none.
+    judgement: ""
+    notes: >
+      The hint content and its links stay display:none for keyboard users.
+  - id: hint-empty-link-open
+    task: Open the hint box for "Is there a link here?".
+    page: /exercises/automated-issue-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> second box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never
+      focused; no non-link stop in the section; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-contrast-open
+    task: Open the hint box for "Always consider foreground and background".
+    page: /exercises/automated-issue-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> third box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never focused; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-forms-open
+    task: Open the hint box for "The trouble with forms".
+    page: /exercises/automated-issue-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> fourth box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never
+      focused; Enter and Space on the section's input[name=username] did nothing; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-heading-order-open
+    task: Open the hint box for "Logic in heading usage".
+    page: /exercises/automated-issue-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> fifth box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never focused; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-aria-role-open
+    task: Open the hint box for "Another ARIA role issue".
+    page: /exercises/automated-issue-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> sixth box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never
+      focused; Enter and Space on "Alert the Captain" and "Fire torpedoes" (the section's buttons) did
+      nothing; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-bonus-open
+    task: Open the hint box for "Bonus issue".
+    page: /exercises/automated-issue-investigation/
+    controls: >
+      img.hint-question-button (aria-hidden="true", tabindex="-1", click listener) in the h2; toggles the next div.hint-question-box.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint icon img tabindex=-1, never focusable"
+    keyboard_route: "same control: none; no other route"
+    evidence: >
+      Mouse: click -> seventh box none -> block. Keyboard: 200 Tabs / 200 Shift+Tabs, icon never focused; box stayed none.
+    judgement: ""
+    notes: ""
+  - id: hint-close
+    task: Close an open hint box (first hint) by clicking its question-mark icon again.
+    page: /exercises/automated-issue-investigation/
+    controls: >
+      Same img.hint-question-button toggle (tabindex="-1", aria-hidden="true"); second click sets display back to none.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "hint cannot be opened or toggled by keyboard; icon never focusable"
+    keyboard_route: "same control: none"
+    evidence: >
+      Mouse: click -> block, click again -> none. Keyboard: the box cannot be opened (see
+      hint-image-alt-open); the toggle is unreachable; Escape has no effect.
+    judgement: "Closing is judged blocked because the same unfocusable toggle is the only close control; a keyboard user never gets the box open in the first place."
+    notes: ""
+  - id: username-input
+    task: Type a value into the "Username:" text field.
+    page: /exercises/automated-issue-investigation/
+    controls: >
+      <label>Username:</label> (no for) followed by input type=text name=username (no id, no form; input.labels.length = 0).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click input + type "testuser" -> value "testuser". Keyboard: Tab x24 after the cookie
+      banner reached input[name=username]; typed "testuser" -> value set.
+    judgement: ""
+    notes: >
+      The label is not associated with the input (the page's intended issue) - a naming problem, not a keyboard barrier.

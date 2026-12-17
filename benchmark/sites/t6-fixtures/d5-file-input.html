@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Report a damaged parcel</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+</style></head>
+<body><main id="main"><h1>Report a damaged parcel</h1>
+<form id="f">
+ <div class="field"><label for="file">Photo of the damage</label><input type="file" id="file" accept="image/*"></div>
+ <p id="att" aria-live="polite"></p>
+ <button type="submit">Send claim</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const file = document.getElementById('file');
+const att = document.getElementById('att');
+file.addEventListener('change', () => { att.textContent = file.files.length ? 'Attached: ' + file.files[0].name : ''; });
+
+Bench.wire(document.getElementById('f'), () => file.files.length ? {file: file.files[0].name} : 'Attach a file first.', 'Your claim was sent');
+</script></body></html>

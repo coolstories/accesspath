@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reserve gallery tickets</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+</style></head>
+<body><main id="main"><h1>Reserve gallery tickets</h1>
+<form id="f">
+ <div class="field"><label for="nm">Lead visitor</label><input id="nm" autocomplete="off"></div>
+ <p><b id="tk-l">Tickets</b>: <span id="tk-out">1</span></p>
+ <svg width="320" height="40" id="tk-svg" aria-hidden="false">
+  <rect x="10" y="16" width="300" height="8" rx="4" fill="#dde"></rect>
+  <circle id="tk" r="12" cx="22" cy="20" fill="#036" role="slider" aria-labelledby="tk-l" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"></circle>
+ </svg>
+ <button type="submit">Reserve tickets</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const MIN = 1, MAX = 6, X0 = 22, X1 = 298;
+const h = document.getElementById('tk'), svg = document.getElementById('tk-svg'), out = document.getElementById('tk-out');
+let shown = 1, counted = null, dragging = false;
+function show(v) { shown = v; h.setAttribute('aria-valuenow', String(v)); out.textContent = String(v); h.setAttribute('cx', String(X0 + (v - MIN) / (MAX - MIN) * (X1 - X0))); }
+h.addEventListener('pointerdown', e => { dragging = true; h.setPointerCapture(e.pointerId); e.preventDefault(); });
+h.addEventListener('pointermove', e => {
+  if (!dragging) return; const r = svg.getBoundingClientRect(); const f = (e.clientX - r.left - X0) / (X1 - X0);
+  show(Math.round(MIN + Math.max(0, Math.min(1, f)) * (MAX - MIN)));
+});
+h.addEventListener('pointerup', () => { if (dragging) { dragging = false; counted = shown; } });
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('nm')) return 'Enter the lead visitor.';
+  if (counted === null) return 'Set the number of tickets with the slider.';
+  return {visitor: Bench.val('nm'), tickets: String(counted)};
+}, 'Tickets reserved');
+</script></body></html>

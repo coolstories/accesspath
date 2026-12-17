@@ -1,0 +1,321 @@
+site: acquia-keyboard
+audited_at: "2026-12-12T10:38:42Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58.0 (Python), viewport 1280x860. Start page
+  https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard; scope = host
+  docs.acquia.com + path prefix /web-governance/can-all-functionality-be-operated-keyboard (so only
+  in-page functions are tasks; links to other docs pages are out of scope). No bot challenge was shown.
+  Safety routing in every context (scripts/acquia-keyboard/safety.py) aborts and logs any
+  POST/PUT/PATCH/DELETE, WebSocket and out-of-scope top-level navigation. Aborted in the final run:
+  Cloudflare RUM beacons (docs.acquia.com/cdn-cgi/rum and cloudflareinsights.com), Sentry envelope,
+  solve-api.forethought.ai/workflow/widget-config (chat-widget config), and 2 x POST to the page URL
+  ?searchFiltersProducts=Web+Governance&searchQuery=keyboard+trap (the Next.js server action that
+  fetches search results; one from the mouse run, one from the keyboard run). No out-of-scope
+  navigation and no WebSocket occurred.
+  Cookie consent (TrustArc, aria-modal dialog that keeps focus inside itself until a choice is made):
+  choice recorded = "Decline All", made by keyboard (Tab x3, Enter); the page reloads and the banner
+  is gone. The resulting cookie state was reused for every fresh test context, so each test page
+  starts without the banner. Not counted as a task.
+  Task selection (kind demo): the page's article only shows code samples and images of the
+  inaccessible/accessible social buttons (no live demo widget), so tasks are the page's distinct
+  mouse-operable in-page functions. 15-task cap: chosen one control per kind plus closing where
+  relevant. Not included (same kind as an included task or not mouse-operable): Resources /
+  Legal and Security / Support header menus and Releases / Legal guide section menus (same Radix
+  navigation-menu kind as header-menu-open), right-hand "Close sidebar" (same kind as
+  left-sidebar-collapse), search-panel close and notifications close (dialogs, covered by
+  copilot-dialog-close; Escape closed the notifications panel in the final run and the search
+  panel in an exploratory run), heading permalink anchors ("Link to ..."),
+  and "Skip to content" (visually hidden until focused, so not a mouse function).
+  Files read: served HTML and rendered DOM (saved in scripts/acquia-keyboard/source/). Minified
+  Next.js chunks were not needed. Script: scripts/acquia-keyboard/audit.py, final-run output in
+  audit_output.txt (includes the full Tab order: 194 page stops, then the two toasts' LI/Close/Read).
+  Observation (not a task): Tabbing forward past the last toast "Read" link returns focus to the footer
+  "Contact Us" link and cycles footer -> toasts -> footer instead of wrapping to the top (a probe with a
+  focusin listener showed a window blur in between, i.e. focus passes through the third-party
+  forethought chat iframe). This may be an artifact of the safety routing aborting the chat widget's
+  widget-config POST, so it is not reported as a trap; Shift+Tab leaves the loop normally. Keyboard attempts used
+  only page.keyboard; page.evaluate was used only to observe state (activeElement, aria-expanded,
+  visible dialogs/menus, scroll, clipboard) and, in copy-code, to put a sentinel string on the
+  clipboard before the attempt.
+tasks:
+  - id: header-menu-open
+    task: Open the "Product Guides" menu in the top site header to reveal its product links.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      header nav Radix NavigationMenu trigger <button id="radix-...-trigger-..." aria-expanded
+      data-state> "Product Guides" (siblings Resources, Legal and Security, Support); content panel
+      with product links (Source, Source CMS, Campaign Studio, ...).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x3, Enter; then Tab/ArrowDown into the panel)"
+    evidence: >
+      MOUSE: hovering the trigger -> aria-expanded=true, panel links visible (Source, Source CMS,
+      Campaign Studio, Content Optimization, ...); clicking also opens it. KEYBOARD: Tab x3 -> BUTTON
+      "Product Guides" expanded=false, Enter -> expanded=true with the same links visible; Tab -> focus
+      on link "Source" (/source/overview); ArrowDown -> "Source CMS" (/source-cms/overview).
+    judgement: ""
+    notes: >
+      The panel's links lead to other docs sections (out of scope); only opening the menu was judged.
+  - id: header-menu-close
+    task: Close the open "Product Guides" header menu.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      Same Radix NavigationMenu trigger "Product Guides" (toggle) and its content panel.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Escape from inside the panel, or Enter on the trigger again)"
+    evidence: >
+      MOUSE: click trigger -> expanded=true; click trigger again -> expanded=false; hover-open then
+      moving the pointer away -> expanded=false. KEYBOARD: Tab x3, Enter -> expanded=true; Tab into the
+      panel (link Source), Escape -> expanded=false and focus returns to the "Product Guides" trigger;
+      Enter -> expanded=true, Enter again -> expanded=false.
+    judgement: ""
+    notes: ""
+  - id: notifications-open
+    task: Open the Notifications panel from the bell icon in the header.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      <button title="Notifications"> (icon only, no aria-label; name comes from title) opening a
+      dialog "Notifications / List of notifications" with status-page incident items.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x7, Enter)"
+    evidence: >
+      MOUSE: click bell -> dialog "Notifications List of notifications Incident Summary ..." opens.
+      KEYBOARD: Tab x7 -> BUTTON [Notifications], Enter -> same dialog opens and focus moves to the
+      first incident item (LI "Incident Summary No impact Investigating"); Escape -> dialog closes.
+    judgement: ""
+    notes: >
+      After Escape, focus went to BODY instead of returning to the bell button (focus not restored);
+      a keyboard user restarts from the top of the page. Content of the panel is live status-page data.
+  - id: search-panel-open
+    task: Open the documentation search panel from the header search icon and type a query.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      <button aria-label="Search documentation" title="Toggle Search" aria-expanded> opening a
+      dialog "Search" containing a product filter, <input id="search-input" placeholder="Ask a
+      question..."> and a "Close search" button. Typing updates the URL (?searchQuery=...) and calls a
+      Next.js server action (POST to the page URL) for results.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x9, Enter; Tab x3 to the input; type)"
+    evidence: >
+      MOUSE: click search icon -> dialog "Search" opens, URL gains ?searchFiltersProducts=Web+Governance;
+      click the input and type "keyboard trap" -> URL ...&searchQuery=keyboard+trap, results POST
+      aborted by safety routing, panel then no longer visible. KEYBOARD: Tab x9 -> BUTTON
+      "Search documentation", Enter -> same dialog opens with focus on "Close search"; Tab x3 ->
+      INPUT#search-input, typed "keyboard trap" -> identical URL parameters
+      (searchFiltersProducts=Web+Governance&searchQuery=keyboard+trap), identical aborted POST, panel
+      no longer visible.
+    judgement: "Search results themselves could not be observed because they are fetched by POST, which the safety rules abort; the panel disappearing after typing is probably a consequence of that abort and happened identically for mouse and keyboard. Opening the panel and entering the query were judged; the results step is could-not-determine for both input methods."
+    notes: >
+      Mouse and keyboard produced identical query parameters.
+  - id: copilot-dialog-open
+    task: Open the Acquia Copilot ("Help") dialog.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      Section-nav <button aria-haspopup="dialog">Help</button>; also header icon
+      <button title="Acquia Copilot - AI Assistant" aria-haspopup="dialog"> (no aria-label) and the
+      "Ask Acquia Copilot" button at the end of the article (that one verified only in an exploratory
+      run); all open the dialog "Sign-in to use Acquia Copilot".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x17 to Help, Enter); also header icon (Tab x8, Space)"
+    evidence: >
+      MOUSE: click "Help" -> dialog "Sign-in to use Acquia Copilot ..." opens. KEYBOARD: Tab x17 ->
+      BUTTON [Help], Enter -> same dialog, focus on its "Sign In" button. Separate page: Tab x8 ->
+      header icon BUTTON [Acquia Copilot - AI Assistant], Space -> same dialog.
+    judgement: ""
+    notes: >
+      Sign-in was not attempted (no logins).
+  - id: copilot-dialog-close
+    task: Close the Acquia Copilot dialog after opening it.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      Radix dialog "Sign-in to use Acquia Copilot" with a close (X) button (accessible name "Close")
+      and Escape handling.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Escape, or Tab x1 to Close + Enter)"
+    evidence: >
+      MOUSE: open via Help, click the dialog's X -> dialog gone. KEYBOARD: Tab x17, Enter (dialog open,
+      focus on Sign In), Escape -> dialog gone and focus returned to BUTTON [Help]; Enter re-opens,
+      Tab x1 -> BUTTON [Close], Enter -> dialog gone, focus back on Help.
+    judgement: ""
+    notes: ""
+  - id: product-launcher-open
+    task: Open the product launcher menu from the 3x3 grid icon in the header.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      <div id="radix-..." type="button" aria-haspopup="menu" aria-expanded="false"
+      data-slot="dropdown-menu-trigger"> containing an SVG and sr-only text "Open product launcher";
+      it is a DIV with no tabindex and no role (tabIndex -1). Opens role=menu with Multi-Experience
+      Operations, Node JS, Shield, Code Studio, Source, Source CMS, Web Governance, Drupal Starter Kits,
+      Cloud Platform, Cloud IDE, Acquia CLI, Edge (links to cloud.acquia.com etc.).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "never focusable: the trigger is a <div aria-haspopup=menu> with no tabindex/role; Tab goes from 'Search documentation' (stop 9) straight to 'Web Governance' (stop 10)"
+    keyboard_route: "none found (no other control on the page opens this launcher)"
+    evidence: >
+      MOUSE: click grid icon -> role=menu opens with 12 product items. KEYBOARD: Tab x260 (192 distinct
+      stops, the whole page) never focused it and no focus stop had aria-haspopup=menu; Shift+Tab x260
+      (193 distinct stops) likewise. From the neighbouring Search button: Tab -> "Web Governance" link,
+      Shift+Tab -> back to Search, ArrowRight x2 and ArrowDown leave focus on Search, Enter opens the
+      search panel instead. Launcher never opened.
+    judgement: "Most launcher destinations are product apps (cloud.acquia.com, code.acquia.com, source.acquia.com, GitHub); the Product Guides menu links to documentation, not to these apps, so it is not counted as an equivalent route."
+    notes: >
+      Exposed to assistive technology as a menu trigger (aria-haspopup) but not operable by keyboard.
+  - id: user-menu-open
+    task: Open the user/account menu from the person icon in the header.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      <div id="radix-..." type="button" aria-haspopup="menu" aria-expanded="false"
+      data-slot="dropdown-menu-trigger"> with sr-only text "Open user menu"; DIV, no tabindex, no role
+      (tabIndex -1). Opens role=menu with "Sign in", "Employee login", "Acquia Acceptable Use Policy".
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "never focusable: the trigger is a <div aria-haspopup=menu> with no tabindex/role; skipped in both Tab and Shift+Tab order"
+    keyboard_route: "none for the menu itself (a 'Sign In' button exists inside the Copilot dialog, see judgement)"
+    evidence: >
+      MOUSE: click person icon -> role=menu opens with Sign in, Employee login, Acquia Acceptable Use
+      Policy. KEYBOARD: Tab x260 (192 distinct stops) and Shift+Tab x260 (193 distinct stops) never
+      focused it; from the Search button, Tab/Shift+Tab/ArrowRight x2/ArrowDown never reached it; Enter
+      opened the search panel instead. Menu never opened.
+    judgement: "The Copilot dialog (keyboard-reachable) has a 'Sign In' button, which may cover the sign-in item, but 'Employee login' and the Acceptable Use Policy link were not found elsewhere on the page and the menu itself cannot be opened; counted as blocked. Sign-in itself was not attempted (no logins)."
+    notes: ""
+  - id: left-sidebar-collapse
+    task: Hide (and re-show) the left section navigation with the "Close sidebar" toggle.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      Breadcrumb-bar <button> with sr-only text "Close sidebar" (becomes "Open sidebar"), at the left
+      edge (x=8); a second "Close sidebar" button at the right edge controls the Table of Contents
+      sidebar.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x19, Enter)"
+    evidence: >
+      MOUSE: before, the point (100,555) is the nav link "PDF checks" and the content heading
+      "Introduction" is at x=340; click Close sidebar -> nothing of the nav at that point, heading at
+      x=20, the button is now "Open sidebar"; click Open sidebar -> restored (x=340, PDF checks).
+      KEYBOARD: Tab x19 -> BUTTON [Close sidebar], Enter -> heading x=20, nav gone, focus stays on the
+      button now named "Open sidebar"; Enter again -> restored.
+    judgement: ""
+    notes: >
+      Both sidebar toggles have the same accessible name "Close sidebar" (ambiguous for screen-reader
+      users); not a keyboard blocker.
+  - id: nav-submenu-expand
+    task: Expand (and collapse) the "2.1.2 No keyboard trap" submenu in the left navigation.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      <button aria-label="Toggle 2.1.2 No keyboard trap submenu" aria-expanded aria-controls> (Radix
+      Collapsible trigger) next to the link "2.1.2 No keyboard trap".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x84, Enter / Space)"
+    evidence: >
+      MOUSE: click toggle -> aria-expanded=true, child link "Is keyboard focus trapped in any
+      compone..." visible; click again -> collapsed. KEYBOARD: Tab x84 -> toggle button, Enter ->
+      expanded=true with the same child link visible; Space -> collapsed again.
+    judgement: ""
+    notes: >
+      Reaching it takes 84 Tab presses (long navigation list before the content; a "Skip to content"
+      link is the first Tab stop).
+  - id: toc-collapse
+    task: Collapse (and re-expand) the "Table of Contents" accordion in the right sidebar.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      Radix Accordion trigger <button id="radix-..." aria-controls aria-expanded="true">Table of
+      Contents</button> and its region (height 516px when open).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x158, Enter / Space)"
+    evidence: >
+      MOUSE: click -> aria-expanded=false, region removed; click again -> expanded, region 516px.
+      KEYBOARD: Tab x158 -> BUTTON [Table of Contents] expanded=true, Enter -> expanded=false, region
+      removed; Space -> expanded=true, region 516px.
+    judgement: ""
+    notes: >
+      The TOC comes after the whole article in tab order (stop 158) although it is shown at the top
+      right; not a blocker.
+  - id: toc-jump
+    task: Jump to the "How to review it" section using its Table of Contents entry.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      TOC entry <button>How to review it</button> (a button, not a link; scrolls the article).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x170, Enter)"
+    evidence: >
+      MOUSE: before scrollY 0, heading "How to review it" top 3850px; click -> scrollY 3432, heading top
+      418px; URL unchanged. KEYBOARD: Tab x170 -> BUTTON [How to review it], Enter -> scrollY 3432,
+      heading top 418px (identical). Focus stays on the TOC button (next Tab -> "Additional resources"),
+      so focus is not moved to the section.
+    judgement: "Outcome (section scrolled into view) is identical; focus not moving to the target section is a usability issue, not a block."
+    notes: >
+      The heading permalink links ("Link to How to review it", href=#section-how-to-review-it) in the
+      article are a second keyboard route.
+  - id: image-lightbox-open
+    task: Open the user-story image in an enlarged lightbox view and close it again.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      <button aria-haspopup="dialog"> wrapping <img alt="A lady in a wheelchair in a kitchen. She seems
+      to be daydreaming."> (ModalImage); opens a dialog with the image. The button itself has no
+      accessible name other than the image alt.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x142, Enter; Escape to close)"
+    evidence: >
+      MOUSE: click image -> dialog "A lady in a wheelchair in a kitchen..." opens; click on the backdrop
+      -> closes. KEYBOARD: Tab x142 -> BUTTON (image) haspopup=dialog, Enter -> same dialog opens; Escape
+      -> closes, focus returns to the image button.
+    judgement: ""
+    notes: >
+      The two social-icon example images further down are the same kind of lightbox button (Tab stops
+      146 and 149).
+  - id: copy-code
+    task: Copy the first code example (inaccessible social buttons) to the clipboard with its copy button.
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      <button title="Copy to clipboard"> with sr-only text "copy", top-right of the first code block.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x145, Enter)"
+    evidence: >
+      Clipboard pre-set to "SENTINEL" in each run. MOUSE: click copy -> clipboard =
+      "<div style=\"width: 40px; height: 40px; background-image: url('linkedin-icon.png'); ...".
+      KEYBOARD: Tab x145 -> BUTTON [Copy to clipboard], Enter -> clipboard holds the identical code text.
+    judgement: ""
+    notes: >
+      No visible "copied" confirmation was checked; outcome measured via clipboard content.
+  - id: toast-dismiss
+    task: Dismiss the "Service interruption affecting customers" notification toast (bottom right).
+    page: /web-governance/can-all-functionality-be-operated-keyboard
+    controls: >
+      Sonner toaster <section aria-label="Notifications alt+T"> placed after the footer; each toast is
+      <li tabindex="0" data-sonner-toast> with <button aria-label="Close toast"> and a "Read" link.
+      The toasts are live status-page incidents (present in every run on 2026-12-12).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x196 to Close toast, Enter)"
+    evidence: >
+      Before: two toasts ["Service interruption affecting customers", "Incident Summary"]. MOUSE: hover
+      the front toast, click its X -> remaining ["Incident Summary"]. KEYBOARD: Tab x196 (after the
+      footer) -> BUTTON [Close toast], Enter -> remaining ["Incident Summary"]. Also tried the advertised
+      Alt+T hotkey: it moves focus to the toast list (OL), Tab -> first toast LI.
+    judgement: "Toast content depends on live incidents; if no incident is active this task would not exist."
+    notes: >
+      The toasts come last in tab order (196 Tab presses); the advertised Alt+T hotkey jumps to them.

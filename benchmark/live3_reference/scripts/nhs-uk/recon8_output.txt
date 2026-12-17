@@ -1,0 +1,80 @@
+   loaded: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/confirm-consent title='Are you aged 18 or over? - Calculate your body mass index (BMI) for adults - NHS'
+
+--- STEP 0: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/confirm-consent | h1='Are you aged 18 or over?'
+<button class="nhsuk-button nhsuk-tools-button" data-module="nhsuk-button" type="button" id="nhsuk-bmit_consent_submit" data-nhsuk-button-init="">Yes, I am 18 or over</button>
+click Yes, I am 18 or over
+
+--- STEP 1: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/enter-height | h1='What is your height?'
+<input hidden="" type="text" name="height.switcher" value="centimetres">
+<label class="nhsuk-label" id="nhsuk-bmit_form-field_height_display_cm--label" for="nhsuk-bmit_form-field_height_display_cm">Centimetres</label>
+<input class="nhsuk-input nhsuk-input--width-5" type="number" maxlength="4" min="0" id="nhsuk-bmit_form-field_height_display_cm" name="height.display.centimetres" value="">
+<button class="nhsuk-link nhsuk-tools__switcher-link nhsuk-u-font-size-19" role="link" aria-label="Switch to feet and inches" type="button">Switch to feet and inches</button>
+<button class="nhsuk-button nhsuk-tools-button" data-module="nhsuk-button" type="button" id="nhsuk-bmit_height_submit" data-nhsuk-button-init="">Continue</button>
+filled height.display.centimetres 170
+click Continue
+
+--- STEP 2: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/enter-weight | h1='How much do you weigh?'
+<input hidden="" type="text" name="weight.switcher" value="kilograms">
+<label class="nhsuk-label" id="nhsuk-bmit_form-field_weight_display_kg--label" for="nhsuk-bmit_form-field_weight_display_kg">Kilograms</label>
+<input class="nhsuk-input nhsuk-input--width-5" type="number" maxlength="4" min="0" id="nhsuk-bmit_form-field_weight_display_kg" name="weight.display.kilograms" value="">
+<button class="nhsuk-link nhsuk-tools__switcher-link nhsuk-u-font-size-19" role="link" aria-label="Switch to stone and pounds" type="button">Switch to stone and pounds</button>
+<button class="nhsuk-button nhsuk-tools-button" data-module="nhsuk-button" type="button" id="nhsuk-bmit_weight_submit" data-nhsuk-button-init="">Continue</button>
+filled weight.display.kilograms 70
+click Continue
+
+--- STEP 3: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/select-ethnic-background | h1='Ethnic background'
+<legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--m">What is your ethnic background?</legend>
+<input class="nhsuk-radios__input" id="nhsuk-bmit_form-field_select-ethnic-background-1" name="ethnicBackground" type="radio" aria-describedby="nhsuk-bmit_form-field_select-ethnic-background-1--hint" aria-labelledby="nhsuk-bmit_form-field_select-ethnic-backgro
+<label class="nhsuk-label nhsuk-radios__label" id="nhsuk-bmit_form-field_select-ethnic-background-1--label" for="nhsuk-bmit_form-field_select-ethnic-background-1">Asian or Asian British</label>
+<input class="nhsuk-radios__input" id="nhsuk-bmit_form-field_select-ethnic-background-2" name="ethnicBackground" type="radio" aria-describedby="nhsuk-bmit_form-field_select-ethnic-background-2--hint" aria-labelledby="nhsuk-bmit_form-field_select-ethnic-backgro
+<label class="nhsuk-label nhsuk-radios__label" id="nhsuk-bmit_form-field_select-ethnic-background-2--label" for="nhsuk-bmit_form-field_select-ethnic-background-2">Black, African, Caribbean or Black British</label>
+<input class="nhsuk-radios__input" id="nhsuk-bmit_form-field_select-ethnic-background-3" name="ethnicBackground" type="radio" aria-describedby="nhsuk-bmit_form-field_select-ethnic-background-3--hint" aria-labelledby="nhsuk-bmit_form-field_select-ethnic-backgro
+<label class="nhsuk-label nhsuk-radios__label" id="nhsuk-bmit_form-field_select-ethnic-background-3--label" for="nhsuk-bmit_form-field_select-ethnic-background-3">Middle Eastern</label>
+<input class="nhsuk-radios__input" id="nhsuk-bmit_form-field_select-ethnic-background-4" name="ethnicBackground" type="radio" aria-describedby="nhsuk-bmit_form-field_select-ethnic-background-4--hint" aria-labelledby="nhsuk-bmit_form-field_select-ethnic-backgro
+<label class="nhsuk-label nhsuk-radios__label" id="nhsuk-bmit_form-field_select-ethnic-background-4--label" for="nhsuk-bmit_form-field_select-ethnic-background-4">Mixed or multiple ethnicities with an Asian, Black or Middle Eastern background</label>
+<input class="nhsuk-radios__input" id="nhsuk-bmit_form-field_select-ethnic-background-5" name="ethnicBackground" type="radio" aria-describedby="nhsuk-bmit_form-field_select-ethnic-background-5--hint" aria-labelledby="nhsuk-bmit_form-field_select-ethnic-backgro
+<label class="nhsuk-label nhsuk-radios__label" id="nhsuk-bmit_form-field_select-ethnic-background-5--label" for="nhsuk-bmit_form-field_select-ethnic-background-5">White</label>
+<input class="nhsuk-radios__input" id="nhsuk-bmit_form-field_select-ethnic-background-6" name="ethnicBackground" type="radio" aria-describedby="nhsuk-bmit_form-field_select-ethnic-background-6--hint" aria-labelledby="nhsuk-bmit_form-field_select-ethnic-backgro
+<label class="nhsuk-label nhsuk-radios__label" id="nhsuk-bmit_form-field_select-ethnic-background-6--label" for="nhsuk-bmit_form-field_select-ethnic-background-6">Other ethnic group</label>
+<input class="nhsuk-radios__input" id="nhsuk-bmit_form-field_select-ethnic-background-7" name="ethnicBackground" type="radio" aria-labelledby="nhsuk-bmit_form-field_select-ethnic-background-7--label" value="notProvided">
+<label class="nhsuk-label nhsuk-radios__label" id="nhsuk-bmit_form-field_select-ethnic-background-7--label" for="nhsuk-bmit_form-field_select-ethnic-background-7">Prefer not to say</label>
+<button class="nhsuk-button nhsuk-tools-button" data-module="nhsuk-button" type="button" id="nhsuk-bmit_ethnic-background_submit" data-nhsuk-button-init="">Calculate</button>
+checked first radio asianBritish
+click Calculate
+
+--- STEP 4: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/result | h1='Sorry, there is a problem with the service'
+<button class="nhsuk-button nhsuk-tools-button" data-module="nhsuk-button" type="button" data-nhsuk-button-init="">Retry</button>
+<a class="nhsuk-button nhsuk-button--secondary nhsuk-tools-button" data-module="nhsuk-button" role="button" draggable="false" href="/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults" id="nhsuk-bmit_error-page_restart_button" data
+click Retry
+h1 did not change
+Change your cookie settings at any time using our cookie settings page.
+
+Skip to main content
+Calculate your body mass index (BMI) for adults
+Sorry, there is a problem with the service
+What you can do:
+use the retry button, or
+use the start again button to go back to the start page
+
+If you see this message again try and access the tool later.
+
+Retry
+Start again
+Support links
+Terms and ConditionsPrivacy policy
+
+© NHS England
+
+Your BMI result - Calculate your body mass index (BMI) for adults - NHS
+Sorry, there is a problem with the service
+What you can do:
+use the retry button, or
+use the start again button to go back to the start page
+
+If you see this message again try and access the tool later.
+
+Retry
+Start again
+
+=== SAFETY LOG (attempted and aborted) ===
+  2x attempted and aborted POST https://api.nhs.uk/health-assessment-tools/bmit/calculate-body-mass-index

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Book train tickets</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+</style></head>
+<body><main id="main"><h1>Book train tickets</h1>
+<form id="f">
+ <p>Passengers: <span id="plist">none yet</span></p>
+ <button type="button" id="add">Add passenger</button>
+ <input type="hidden" id="ticket" name="ticket">
+ <button type="submit">Save booking</button>
+</form>
+<dialog id="dlg" aria-labelledby="dh">
+ <h2 id="dh">New passenger</h2>
+ <div class="field"><label for="tt">Ticket type</label>
+  <select id="tt"><option value="">Choose</option><option>Adult</option><option>Child</option><option>Senior</option></select></div>
+ <button type="button" id="savep">Save passenger</button>
+</dialog>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const dlg = document.getElementById('dlg');
+document.getElementById('add').addEventListener('click', () => { dlg.showModal(); document.getElementById('tt').focus(); });
+document.getElementById('savep').addEventListener('click', () => {
+  const v = document.getElementById('tt').value; if (!v) return;
+  document.getElementById('ticket').value = v; document.getElementById('plist').textContent = '1 ' + v;
+  dlg.close(); document.getElementById('add').focus();
+});
+Bench.wire(document.getElementById('f'), () => Bench.val('ticket') ? {ticket: Bench.val('ticket')} : 'Add a passenger first.',
+  'Your booking was saved');
+</script></body></html>

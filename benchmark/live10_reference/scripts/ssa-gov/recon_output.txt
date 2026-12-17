@@ -1,0 +1,198 @@
+[safety] NAV: https://www.ssa.gov/robots.txt
+[safety] ROBOTS: status=200 lines=36
+robots status 200
+robots allows start: True
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178080223&_gaz=1&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACAC&are=1&ci body=
+[safety] ABORTED_NON_GET: POST https://stats.g.doubleclick.net/g/collect?v=2&ngs=1&ibt=1&tid=G-REDACTED&cid=530245874.1797178082&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&rcb=7&aip=1&dma=0&gcd=13l3l3l3l3l1&npa=1&frm=0& body=
+start status 200 https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178080223&_gaz=1&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACAC&are=1&cid=5302 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=a2d1ee6272bf9798 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=5706&s=a2d1ee6272bf9798&ref=https://www.ssa.gov/&ptid=33153ce06 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":6}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v9131934939za208zb894706558zd894706558xf1&_p=1797178080223&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&are=1&cid=530245874.1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v9131934939za208zb894706558zd894706558xf1&_p=1797178080223&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&are=1&cid=530245874.1797178082& body=
+{"tag": "a", "vis": true, "y": -34, "text": "Skip to main content", "a": {"class": "usa-sr-only focusable", "href": "#main-content"}}
+{"tag": "button", "vis": true, "y": 6, "text": "Here's how you know", "a": {"class": "usa-accordion__button usa-banner__button", "aria-expanded": "false", "aria-controls": "gov-banner-default"}}
+{"tag": "header", "vis": true, "y": 26, "text": "Social Security's digital-first strategy delivers best perfo", "a": {"id": "header", "class": "usa-header usa-header--basic", "role": "banner", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 45, "text": "Social Security's digital-first strategy delivers best perfo", "a": {"href": "https://www.ssa.gov/wins/"}}
+{"tag": "a", "vis": true, "y": 102, "text": "Social Security", "a": {"class": "usa-logo__text ssa-logo__text", "href": "/", "aria-label": "Home"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Espa\u00f1ol", "a": {"class": "language-link", "href": "/es"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Sign in", "a": {"class": "usa-mobile-header-button ext", "href": "https://secure.ssa.gov/RIL/SiView.action"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Account", "a": {"class": "js-task-link--auth usa-mobile-header-button datalayer-event-click ext hidden", "href": "https://secure.ssa.gov/myssa/myhub"}}
+{"tag": "button", "vis": false, "y": 0, "text": "Menu", "a": {"class": "usa-menu-btn"}}
+{"tag": "button", "vis": false, "y": 0, "text": "", "a": {"class": "usa-nav__close"}}
+{"tag": "button", "vis": true, "y": 87, "text": "Benefits", "a": {"class": "usa-accordion__button usa-nav__link ", "aria-expanded": "false", "aria-controls": "basic-nav-section-1"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Prepare", "a": {"href": "/prepare"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Apply", "a": {"href": "/apply"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Manage benefits", "a": {"href": "/manage-benefits"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Retirement", "a": {"href": "/retirement"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Disability", "a": {"href": "/disability"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Survivor", "a": {"href": "/survivor"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Family", "a": {"href": "/family"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Supplemental Security Income (SSI)", "a": {"href": "/ssi"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Benefits overview", "a": {"href": "/benefits"}}
+{"tag": "button", "vis": true, "y": 87, "text": "Medicare", "a": {"class": "usa-accordion__button usa-nav__link ", "aria-expanded": "false", "aria-controls": "basic-nav-section-2"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Plan for Medicare", "a": {"href": "/medicare"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Sign up for Medicare", "a": {"href": "/medicare/sign-up"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Request to lower IRMAA", "a": {"href": "/medicare/lower-irmaa"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Apply for Part D Extra Help", "a": {"href": "/medicare/part-d-extra-help"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Manage Medicare benefits", "a": {"href": "/medicare/manage"}}
+{"tag": "button", "vis": true, "y": 87, "text": "Card & record", "a": {"class": "usa-accordion__button usa-nav__link ", "aria-expanded": "false", "aria-controls": "basic-nav-section-3"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Number & card", "a": {"href": "/number-card"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Personal record", "a": {"href": "/personal-record"}}
+{"tag": "div", "vis": true, "y": 87, "text": "Search", "a": {"id": "block-ssasearchblock", "class": "block block-ssa-search block-search-block", "tabindex": "-1"}}
+{"tag": "input", "vis": true, "y": 105, "text": "", "a": {"id": "edit-query", "class": "form-search usa-input", "type": "search", "name": "query"}}
+{"tag": "input", "vis": false, "y": 0, "text": "form-Zof6p9hmHB9vWhIPfQhPYZts_pKC_oL9x1NWyRg3fH0", "a": {"class": "usa-input", "type": "hidden", "name": "form_build_id"}}
+{"tag": "input", "vis": false, "y": 0, "text": "ssa_search_block_form", "a": {"class": "usa-input", "type": "hidden", "name": "form_id"}}
+{"tag": "input", "vis": true, "y": 105, "text": "Search", "a": {"id": "edit-submit", "class": "button js-form-submit form-submit usa-button", "type": "submit"}}
+{"tag": "div", "vis": true, "y": 88, "text": "Espa\u00f1ol", "a": {"id": "block-languageswitchercontent", "class": "language-switcher-language-url block block-language block-language-blocklanguage-content", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 88, "text": "Espa\u00f1ol", "a": {"class": "language-link", "href": "/es"}}
+{"tag": "a", "vis": true, "y": 103, "text": "Sign in", "a": {"class": "usa-mobile-header-button js-sign-in usa-nav__link ext datalayer-event-click", "href": "https://secure.ssa.gov/RIL/SiView.action"}}
+{"tag": "button", "vis": false, "y": 0, "text": "My account", "a": {"class": "usa-accordion__button usa-nav__link ", "aria-expanded": "false", "aria-controls": "user-nav-section-2"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Account home", "a": {"class": "js-account-home ext datalayer-event-click", "href": "https://secure.ssa.gov/myssa/myhub"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Sign out", "a": {"class": "js-sign-out ext datalayer-event-click", "href": "https://secure.ssa.gov/RIL/logout"}}
+{"tag": "main", "vis": true, "y": 161, "text": "Your most-needed services, online With a secure my Social Se", "a": {"id": "main-content", "class": "main-content usa-layout-docs ", "role": "main", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 446, "text": "Sign in or create an account", "a": {"class": "usa-button", "href": "https://www.ssa.gov/myaccount/"}}
+{"tag": "a", "vis": true, "y": 632, "text": "Get a benefits estimate", "a": {"class": "basic-card__link", "href": "/prepare/get-benefits-estimate"}}
+{"tag": "a", "vis": true, "y": 632, "text": "Check eligibility", "a": {"class": "basic-card__link", "href": "/prepare/check-eligibility-for-benefits"}}
+{"tag": "a", "vis": true, "y": 632, "text": "Check your status", "a": {"class": "basic-card__link", "href": "/apply/check-application-or-appeal-status"}}
+{"tag": "a", "vis": true, "y": 632, "text": "Replace your card", "a": {"class": "basic-card__link", "href": "/number-card/replace-card"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Get a benefits estimate", "a": {"class": "cta-button__link usa-button", "href": "/prepare/get-benefits-estimate"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Check eligibility", "a": {"class": "cta-button__link usa-button", "href": "/prepare/check-eligibility-for-benefits"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Check your status", "a": {"class": "cta-button__link usa-button", "href": "/apply/check-application-or-appeal-status"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Replace your card", "a": {"class": "cta-button__link usa-button", "href": "/number-card/replace-card"}}
+{"tag": "a", "vis": true, "y": 1148, "text": "Approaching age 65 (Medicare eligibility)", "a": {"href": "/medicare/plan/when-to-sign-up"}}
+{"tag": "a", "vis": true, "y": 1222, "text": "Approaching Retirement", "a": {"href": "/retirement/plan-for-retirement"}}
+{"tag": "a", "vis": true, "y": 1267, "text": "Becoming an adult", "a": {"href": "/life-events/becoming-adult"}}
+{"tag": "a", "vis": true, "y": 1148, "text": "Disability, injury, or illness", "a": {"href": "/disability"}}
+{"tag": "a", "vis": true, "y": 1193, "text": "Staying at a medical facility", "a": {"href": "/life-events/staying-medical-facility"}}
+{"tag": "a", "vis": true, "y": 1238, "text": "Need help managing money", "a": {"href": "/life-events/need-help-managing-money"}}
+{"tag": "a", "vis": true, "y": 1148, "text": "Immigration", "a": {"href": "/personal-record/update-citizenship-or-immigration-status"}}
+{"tag": "a", "vis": true, "y": 1193, "text": "Incarceration", "a": {"href": "/life-events/incarceration"}}
+{"tag": "a", "vis": true, "y": 1177, "text": "Name change", "a": {"href": "/life-events/change-name"}}
+{"tag": "a", "vis": true, "y": 1222, "text": "Contact information change", "a": {"href": "/life-events/update-contact-information"}}
+{"tag": "a", "vis": true, "y": 1267, "text": "Communication preferences", "a": {"href": "/personal-record/communication-preferences"}}
+{"tag": "a", "vis": true, "y": 1467, "text": "Apply for benefits", "a": {"class": "cta-button__link usa-button", "href": "/apply"}}
+{"tag": "a", "vis": true, "y": 1467, "text": "Make an appointment", "a": {"class": "cta-button__link usa-button", "href": "/manage-benefits/make-an-appointment"}}
+{"tag": "a", "vis": true, "y": 1467, "text": "Find an office", "a": {"class": "cta-button__link usa-button", "href": "/locator"}}
+{"tag": "a", "vis": true, "y": 1547, "text": "Continue an application", "a": {"class": "cta-button__link usa-button", "href": "/apply/return-saved-application"}}
+{"tag": "a", "vis": true, "y": 1547, "text": "Appeal a decision", "a": {"class": "cta-button__link usa-button", "href": "/apply/appeal-decision-we-made"}}
+{"tag": "a", "vis": true, "y": 1547, "text": "Protect yourself from scams", "a": {"class": "cta-button__link usa-button", "href": "/scam"}}
+{"tag": "a", "vis": true, "y": 1727, "text": "Get benefit verification letter", "a": {"href": "/manage-benefits/get-benefit-letter"}}
+{"tag": "a", "vis": true, "y": 1772, "text": "Get tax form (1099/1042S)", "a": {"href": "/manage-benefits/get-tax-form-10991042s"}}
+{"tag": "a", "vis": true, "y": 1817, "text": "Submit forms & upload documents", "a": {"href": "/manage-benefits/submit-forms-upload-documents"}}
+{"tag": "a", "vis": true, "y": 1727, "text": "Update direct deposit", "a": {"href": "/manage-benefits/update-direct-deposit"}}
+{"tag": "a", "vis": true, "y": 1772, "text": "Resolve an overpayment", "a": {"href": "/manage-benefits/resolve-overpayment"}}
+{"tag": "a", "vis": true, "y": 1817, "text": "Request to withhold taxes", "a": {"href": "/manage-benefits/request-withhold-taxes"}}
+{"tag": "a", "vis": true, "y": 1862, "text": "View benefit payment schedule", "a": {"href": "/manage-benefits/view-benefit-payment-schedule"}}
+{"tag": "a", "vis": true, "y": 1727, "text": "Replace card", "a": {"href": "/number-card/replace-card"}}
+{"tag": "a", "vis": true, "y": 1772, "text": "Request a number for the first time", "a": {"href": "/number-card/request-number-first-time"}}
+{"tag": "a", "vis": true, "y": 1846, "text": "Report a stolen number", "a": {"href": "/number-card/report-stolen-number"}}
+{"tag": "a", "vis": true, "y": 1727, "text": "Change name", "a": {"href": "/life-events/change-name"}}
+{"tag": "a", "vis": true, "y": 1772, "text": "Update contact information", "a": {"href": "/life-events/update-contact-information"}}
+{"tag": "a", "vis": true, "y": 1817, "text": "Update citizenship or immigration status", "a": {"href": "/personal-record/update-citizenship-or-immigration-status"}}
+{"tag": "a", "vis": true, "y": 1890, "text": "Report a death", "a": {"href": "/personal-record/when-someone-dies"}}
+{"tag": "a", "vis": true, "y": 2125, "text": "Businesses and employers", "a": {"class": "service-card__link usa-link", "href": "/employer"}}
+{"tag": "a", "vis": true, "y": 2125, "text": "Representative payees", "a": {"class": "service-card__link usa-link", "href": "/payee"}}
+{"tag": "a", "vis": true, "y": 2394, "text": "Appointed representatives", "a": {"class": "service-card__link usa-link", "href": "/representation"}}
+{"tag": "a", "vis": true, "y": 2394, "text": "Government services", "a": {"class": "service-card__link usa-link", "href": "/government-services"}}
+{"tag": "a", "vis": true, "y": 2685, "text": "See how we're doing", "a": {"class": "teaser-banner__button usa-button", "href": "/ssa-performance"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Important changes to your online account You need to sign in", "a": {"id": "", "class": "slick__slide slide slide--3 slick-slide slick-cloned", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3008, "text": "Learn more", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/myaccount/account-faqs-and-help.html"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Frequently Asked Questions We have answers for your frequent", "a": {"id": "", "class": "slick__slide slide slide--4 slick-slide slick-cloned", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3008, "text": "Visit our FAQs", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/faqs/en/"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Cost-of-Living Adjustment (COLA) for 2027 Social Security an", "a": {"class": "slick__slide slide slide--0 slick-slide slick-current slick-active", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3023, "text": "Learn more", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/news/en/cola/"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Save time with SSA\u2019s electronic submission service! Sign in ", "a": {"class": "slick__slide slide slide--1 slick-slide slick-active", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3037, "text": "Learn more", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/manage-benefits/upload-documents"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Social Security Fairness Act Social Security Fairness Act: W", "a": {"class": "slick__slide slide slide--2 slick-slide", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3037, "text": "Learn more", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Important changes to your online account You need to sign in", "a": {"class": "slick__slide slide slide--3 slick-slide", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3008, "text": "Learn more", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/myaccount/account-faqs-and-help.html"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Frequently Asked Questions We have answers for your frequent", "a": {"class": "slick__slide slide slide--4 slick-slide", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3008, "text": "Visit our FAQs", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/faqs/en/"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Cost-of-Living Adjustment (COLA) for 2027 Social Security an", "a": {"id": "", "class": "slick__slide slide slide--0 slick-slide slick-cloned", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3023, "text": "Learn more", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/news/en/cola/"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Save time with SSA\u2019s electronic submission service! Sign in ", "a": {"id": "", "class": "slick__slide slide slide--1 slick-slide slick-cloned", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3037, "text": "Learn more", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/manage-benefits/upload-documents"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Social Security Fairness Act Social Security Fairness Act: W", "a": {"id": "", "class": "slick__slide slide slide--2 slick-slide slick-cloned", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3037, "text": "Learn more", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Important changes to your online account You need to sign in", "a": {"id": "", "class": "slick__slide slide slide--3 slick-slide slick-cloned", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3008, "text": "Learn more", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/myaccount/account-faqs-and-help.html"}}
+{"tag": "div", "vis": true, "y": 2792, "text": "Frequently Asked Questions We have answers for your frequent", "a": {"id": "", "class": "slick__slide slide slide--4 slick-slide slick-cloned", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3008, "text": "Visit our FAQs", "a": {"class": "teaser-card__link usa-link", "href": "https://www.ssa.gov/faqs/en/"}}
+{"tag": "button", "vis": true, "y": 3161, "text": "Previous", "a": {"class": "slick-prev slick-arrow", "type": "button", "aria-label": "Previous"}}
+{"tag": "button", "vis": true, "y": 3169, "text": "Slide 1 of 5", "a": {"type": "button", "tabindex": "0"}}
+{"tag": "button", "vis": true, "y": 3169, "text": "Slide 2 of 5", "a": {"type": "button", "tabindex": "0"}}
+{"tag": "button", "vis": true, "y": 3169, "text": "Slide 3 of 5", "a": {"type": "button", "tabindex": "0"}}
+{"tag": "button", "vis": true, "y": 3169, "text": "Slide 4 of 5", "a": {"type": "button", "tabindex": "0"}}
+{"tag": "button", "vis": true, "y": 3169, "text": "Slide 5 of 5", "a": {"type": "button", "tabindex": "0"}}
+{"tag": "button", "vis": true, "y": 3161, "text": "Next", "a": {"class": "slick-next slick-arrow", "type": "button", "aria-label": "Next"}}
+{"tag": "a", "vis": true, "y": 3388, "text": "Social Security Launches Enhanced Digital Forms to Improve O", "a": {"href": "https://www.ssa.gov/news/en/press/releases/2026-12-08.html"}}
+{"tag": "a", "vis": true, "y": 3388, "text": "Visit our Communications Corner", "a": {"href": "https://www.ssa.gov/news/en/"}}
+{"tag": "a", "vis": true, "y": 3741, "text": "", "a": {"class": "social-media-link-icon--facebook", "href": "https://www.facebook.com/socialsecurity", "aria-label": "Social Security on Facebook"}}
+{"tag": "a", "vis": true, "y": 3741, "text": "", "a": {"class": "social-media-link-icon--twitter", "href": "https://x.com/socialsecurity", "aria-label": "Social Security on Twitter"}}
+{"tag": "a", "vis": true, "y": 3741, "text": "", "a": {"class": "social-media-link-icon--youtube", "href": "https://www.youtube.com/user/socialsecurityonline", "aria-label": "Social Security on Youtube"}}
+{"tag": "a", "vis": true, "y": 3741, "text": "", "a": {"class": "social-media-link-icon--instagram", "href": "https://www.instagram.com/socialsecurity", "aria-label": "Social Security on Instagram"}}
+{"tag": "a", "vis": true, "y": 3741, "text": "", "a": {"class": "social-media-link-icon--linkedin", "href": "https://www.linkedin.com/company/ssa", "aria-label": "Social Security on LinkedIn"}}
+{"tag": "footer", "vis": true, "y": 3803, "text": "Support Contact us FAQs Find an office Forms Publications Re", "a": {"id": "footer", "class": "usa-footer usa-footer--big", "role": "contentinfo", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 3894, "text": "Contact us", "a": {"href": "https://www.ssa.gov/agency/contact/"}}
+{"tag": "a", "vis": true, "y": 3931, "text": "FAQs", "a": {"href": "https://www.ssa.gov/faqs/en/"}}
+{"tag": "a", "vis": true, "y": 3969, "text": "Find an office", "a": {"href": "https://www.ssa.gov/locator/"}}
+{"tag": "a", "vis": true, "y": 4007, "text": "Forms", "a": {"href": "https://www.ssa.gov/forms/"}}
+{"tag": "a", "vis": true, "y": 4044, "text": "Publications", "a": {"href": "https://www.ssa.gov/pubs/"}}
+{"tag": "a", "vis": true, "y": 4082, "text": "Report fraud", "a": {"class": "ext", "href": "https://secure.ssa.gov/oig/fraud/"}}
+{"tag": "a", "vis": true, "y": 3894, "text": "Espa\u00f1ol", "a": {"href": "/es"}}
+{"tag": "a", "vis": true, "y": 3931, "text": "Other languages", "a": {"href": "https://www.ssa.gov/multilanguage/"}}
+{"tag": "a", "vis": true, "y": 3969, "text": "Plain language", "a": {"href": "https://www.ssa.gov/agency/plain-language"}}
+{"tag": "a", "vis": true, "y": 3894, "text": "Employers & businesses", "a": {"href": "https://www.ssa.gov/employer/"}}
+{"tag": "a", "vis": true, "y": 3931, "text": "Government agencies", "a": {"href": "/about-ssa/agency-resources#government-agencies"}}
+{"tag": "a", "vis": true, "y": 3969, "text": "Other groups", "a": {"href": "/about-ssa/agency-resources#other-groups"}}
+{"tag": "a", "vis": true, "y": 4007, "text": "Representatives", "a": {"href": "/about-ssa/agency-resources#representatives"}}
+{"tag": "a", "vis": true, "y": 3894, "text": "Careers", "a": {"href": "https://www.ssa.gov/careers/"}}
+{"tag": "a", "vis": true, "y": 3931, "text": "Chief actuary data", "a": {"href": "https://www.ssa.gov/OACT/"}}
+{"tag": "a", "vis": true, "y": 3969, "text": "Communications", "a": {"href": "/about-ssa/agency-resources#communications"}}
+{"tag": "a", "vis": true, "y": 4007, "text": "Financial reports", "a": {"href": "https://www.ssa.gov/finance/"}}
+{"tag": "a", "vis": true, "y": 4044, "text": "Initiatives", "a": {"href": "/about-ssa/agency-resources#initiatives"}}
+{"tag": "a", "vis": true, "y": 4082, "text": "Research & policy", "a": {"href": "/about-ssa/agency-resources#research-policy"}}
+{"tag": "a", "vis": true, "y": 4204, "text": "", "a": {"class": "social-media-link-icon--facebook", "href": "https://www.facebook.com/socialsecurity", "aria-label": "Social Security on Facebook"}}
+{"tag": "a", "vis": true, "y": 4204, "text": "", "a": {"class": "social-media-link-icon--twitter", "href": "https://x.com/socialsecurity", "aria-label": "Social Security on Twitter"}}
+{"tag": "a", "vis": true, "y": 4204, "text": "", "a": {"class": "social-media-link-icon--youtube", "href": "https://www.youtube.com/user/socialsecurityonline", "aria-label": "Social Security on Youtube"}}
+{"tag": "a", "vis": true, "y": 4204, "text": "", "a": {"class": "social-media-link-icon--instagram", "href": "https://www.instagram.com/socialsecurity", "aria-label": "Social Security on Instagram"}}
+{"tag": "a", "vis": true, "y": 4204, "text": "", "a": {"class": "social-media-link-icon--linkedin", "href": "https://www.linkedin.com/company/ssa", "aria-label": "Social Security on LinkedIn"}}
+{"tag": "a", "vis": true, "y": 4271, "text": "", "a": {"class": "usa-identifier__logo", "href": "https://ssa.gov"}}
+{"tag": "a", "vis": true, "y": 4307, "text": "Social Security Administration", "a": {"href": "https://www.ssa.gov"}}
+{"tag": "a", "vis": true, "y": 4402, "text": "About SSA", "a": {"class": "usa-identifier__required-link", "href": "/about-ssa"}}
+{"tag": "a", "vis": true, "y": 4402, "text": "Civil rights and compliance", "a": {"class": "usa-identifier__required-link", "href": "https://www.ssa.gov/eeo"}}
+{"tag": "a", "vis": true, "y": 4402, "text": "Privacy policy", "a": {"class": "usa-identifier__required-link", "href": "https://www.ssa.gov/agency/privacy.html"}}
+{"tag": "a", "vis": true, "y": 4402, "text": "Office of the Inspector General", "a": {"class": "usa-identifier__required-link ext", "href": "https://oig.ssa.gov/"}}
+{"tag": "a", "vis": true, "y": 4447, "text": "Accessibility statement", "a": {"class": "usa-identifier__required-link", "href": "https://www.ssa.gov/accessibility/"}}
+{"tag": "a", "vis": true, "y": 4447, "text": "FOIA requests", "a": {"class": "usa-identifier__required-link", "href": "https://www.ssa.gov/foia/"}}
+{"tag": "a", "vis": true, "y": 4447, "text": "Performance reports", "a": {"class": "usa-identifier__required-link", "href": "https://ssa.gov/agency/performance/"}}
+{"tag": "a", "vis": true, "y": 4447, "text": "System status", "a": {"class": "usa-identifier__required-link ext", "href": "https://status.ssa.gov"}}
+{"tag": "a", "vis": true, "y": 4510, "text": "Visit USA.gov", "a": {"class": "usa-identifier__required-link ext", "href": "https://usa.gov"}}
+{"tag": "div", "vis": false, "y": 375, "text": "", "a": {"class": "multilingual-modal", "tabindex": "-1"}}
+{"tag": "button", "vis": false, "y": 457, "text": "", "a": {"class": "usa-button multilingual-modal-primary-btn", "type": "button"}}
+{"tag": "button", "vis": false, "y": 459, "text": "", "a": {"class": "usa-button usa-button--unstyled padding-105 text-center multilingual-modal-secondary-btn", "type": "button"}}
+{"tag": "button", "vis": false, "y": 375, "text": "", "a": {"class": "usa-button multilingual-modal__close", "type": "button", "aria-label": "Close this window"}}
+SCRIPTS [
+"https://www.googletagmanager.com/gtag/js?id=G-REDACTED&cx=c&gtm=4e6c91",
+"https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js",
+"https://www.googletagmanager.com/gtm.js?id=GTM-REDACTED&gtm=4e6c91",
+"https://www.ssa.gov/sites/default/files/js/js_Y43JQxHcbH4FrOx0YgX-H1xhHsh9qyklUjuksNipk7w.js?scope=header&delta=0&language=en&theme=ssa_core&include=eJx1j2FuwyAMhS_Ewhkm7R7IEJd4dUJkO13T048i1qWV-ufpfc8Y60WG2-7jXV1TnxhUmdQ6c4Gx27XwfiLmP5Qyk2IngVN3PxhXN4IBw47iI05woSLq8GpMy9mPsq3AQ0eXS8mMwSD7XOWVB_iG63M4O6V5rfi4Ekwo53rt3cDVTunsmw6tkyqEVAQ9LMC7UdLwVbfCp9WVeBgLQWCIyHoIVdEOrGQYgFGsZfPGRrVc3oD9a9BeKIKkyf_bnqbt_tvD9lQulDCkCZYF2aPqh-BIgsl-Abfvr6U",
+"https://www.ssa.gov/modules/contrib/google_tag/js/gtag.js?tpvz39",
+"https://www.ssa.gov/modules/contrib/google_tag/js/gtm.js?tpvz39",
+"https://www.googletagmanager.com/gtm.js?id=GTM-REDACTED",
+"https://s.go-mpulse.net/boomerang/LERZW-HECFS-R8H4E-23UQ7-ERMQB",
+"https://dap.digitalgov.gov/web-vitals/dist/web-vitals.attribution.iife.js",
+"https://www.googletagmanager.com/gtag/js?id=G-REDACTED",
+"https://www.ssa.gov/sites/default/files/js/js_u7zQNnWqQmYC_UroObXs1FVIpecuCj-tdZt-RbDO2CA.js?scope=footer&delta=0&language=en&theme=ssa_core&include=eJx1kGFuwzAIhS-U1WeYtHtYLw51WYkdAemanX5u5LVdpf15et8DjPAo-N7CeNNh15AEZsLmnaVi6napsh1Z5Be1zmzUSXHs7ovGZZjgEGykYaQTLlzVBrq6cDmHSdcFcug45FqzUHTkkJu88gGfuP4N58F4Xhret0RXzrlt-68wtJvSOex62G8yQ0xVKaBANudk8aNNxXdvI-NTWRlRMJLYU2hG_sQzuMTS7sxwriUiOV8omsPp0WXsFCGkvmfzKs7tC_IKCa_B3mEETafwsD1N6-21u-2pXjhRTCeUQhLI7E1pYqXkPwOWvt4",
+"https://www.ssa.gov/core/assets/vendor/jquery/jquery.min.js?v=4.0.0",
+"https://www.ssa.gov/sites/default/files/js/js_-ozIUNVT-ZwAxev2wwLXCWFlfZDhKdgXMaxJApGtdiQ.js?scope=footer&delta=2&language=en&theme=ssa_core&include=eJx1kGFuwzAIhS-U1WeYtHtYLw51WYkdAemanX5u5LVdpf15et8DjPAo-N7CeNNh15AEZsLmnaVi6napsh1Z5Be1zmzUSXHs7ovGZZjgEGykYaQTLlzVBrq6cDmHSdcFcug45FqzUHTkkJu88gGfuP4N58F4Xhret0RXzrlt-68wtJvSOex62G8yQ0xVKaBANudk8aNNxXdvI-NTWRlRMJLYU2hG_sQzuMTS7sxwriUiOV8omsPp0WXsFCGkvmfzKs7tC_IKCa_B3mEETafwsD1N6-21u-2pXjhRTCeUQhLI7E1pYqXkPwOWvt4",
+"https://www.ssa.gov/modules/custom/ssa_multilingual/src/js/dist_multilingual/multilingual-modal.js?tpvz39",
+"https://www.ssa.gov/sites/default/files/js/js_UT9gXtYgHcLpF-pRs9_ZJDenBO4cy8tK_4ab3hWYIjc.js?scope=footer&delta=4&language=en&theme=ssa_core&include=eJx1kGFuwzAIhS-U1WeYtHtYLw51WYkdAemanX5u5LVdpf15et8DjPAo-N7CeNNh15AEZsLmnaVi6napsh1Z5Be1zmzUSXHs7ovGZZjgEGykYaQTLlzVBrq6cDmHSdcFcug45FqzUHTkkJu88gGfuP4N58F4Xhret0RXzrlt-68wtJvSOex62G8yQ0xVKaBANudk8aNNxXdvI-NTWRlRMJLYU2hG_sQzuMTS7sxwriUiOV8omsPp0WXsFCGkvmfzKs7tC_IKCa_B3mEETafwsD1N6-21u-2pXjhRTCeUQhLI7E1pYqXkPwOWvt4",
+"https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js",
+"https://www.ssa.gov/sites/default/files/js/js_50ZA1cLXs_EqU0-YB3bBGIe6nyICuPsK8NE1qUDwS-g.js?scope=footer&delta=6&language=en&theme=ssa_core&include=eJx1kGFuwzAIhS-U1WeYtHtYLw51WYkdAemanX5u5LVdpf15et8DjPAo-N7CeNNh15AEZsLmnaVi6napsh1Z5Be1zmzUSXHs7ovGZZjgEGykYaQTLlzVBrq6cDmHSdcFcug45FqzUHTkkJu88gGfuP4N58F4Xhret0RXzrlt-68wtJvSOex62G8yQ0xVKaBANudk8aNNxXdvI-NTWRlRMJLYU2hG_sQzuMTS7sxwriUiOV8omsPp0WXsFCGkvmfzKs7tC_IKCa_B3mEETafwsD1N6-21u-2pXjhRTCeUQhLI7E1pYqXkPwOWvt4"
+]
+EVENTS [('NAV', 'https://www.ssa.gov/robots.txt'), ('ROBOTS', 'status=200 lines=36'), ('NAV', 'https://www.ssa.gov/'), ('ABORTED_NON_GET', 'POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw'), ('ABORTED_NON_GET', 'POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178080223&_gaz=1&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACAC&are=1&ci body='), ('ABORTED_NON_GET', 'POST https://stats.g.doubleclick.net/g/collect?v=2&ngs=1&ibt=1&tid=G-REDACTED&cid=530245874.1797178082&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&rcb=7&aip=1&dma=0&gcd=13l3l3l3l3l1&npa=1&frm=0& body='), ('ABORTED_NON_GET', 'POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178080223&_gaz=1&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACAC&are=1&cid=5302 body='), ('ABORTED_NON_GET', 'POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=a2d1ee6272bf9798 body='), ('ABORTED_NON_GET', 'POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=5706&s=a2d1ee6272bf9798&ref=https://www.ssa.gov/&ptid=33153ce06 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":6}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}'), ('ABORTED_NON_GET', 'POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v9131934939za208zb894706558zd894706558xf1&_p=1797178080223&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&are=1&cid=530245874.1 body='), ('ABORTED_NON_GET', 'POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v9131934939za208zb894706558zd894706558xf1&_p=1797178080223&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&are=1&cid=530245874.1797178082& body=')]

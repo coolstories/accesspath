@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Course picker (mouse-only options)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>[role=listbox]{border:1px solid #888;margin:0;padding:0;list-style:none;max-width:320px}[role=option]{padding:4px 8px;cursor:pointer}</style></head>
+<body><main><h1>Test fixture: combobox whose options only respond to the mouse</h1>
+<form id="f">
+<label for="cname">Course</label>
+<input id="cname" role="combobox" aria-expanded="false" aria-controls="cl" aria-autocomplete="list" autocomplete="off">
+<ul id="cl" role="listbox" aria-label="Courses" hidden>
+<li role="option" id="o1">Introduction to Statistics</li><li role="option" id="o2">Creative Writing Workshop</li></ul>
+<p><button type="submit">Register for course</button></p></form>
+</main>
+<script>
+const i=document.getElementById('cname'),l=document.getElementById('cl');let chosen='';
+i.addEventListener('input',()=>{l.hidden=!i.value;i.setAttribute('aria-expanded',String(!!i.value));});
+l.addEventListener('click',(e)=>{const o=e.target.closest('[role=option]');if(!o)return;i.value=o.textContent;chosen=o.textContent;l.hidden=true;i.setAttribute('aria-expanded','false');});
+document.getElementById('f').addEventListener('submit',async(e)=>{e.preventDefault();if(!chosen)return;
+const run=new URLSearchParams(location.search).get('run')||'';
+await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({run,scenario:'t4-combo',variant:'mouse',fields:{course:chosen}})});
+document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Registered</p>');});
+</script></body></html>

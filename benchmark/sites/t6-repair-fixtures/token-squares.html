@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pick a pitch</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>#field{display:grid;grid-template-columns:repeat(5,44px);grid-auto-rows:36px;gap:2px;width:max-content;background:#9c9}#field div{background:#bdb}
+#tok{width:24px;height:24px;border-radius:50%;background:#c60;cursor:grab;touch-action:none}#tok.held{position:fixed;pointer-events:none}</style></head>
+<body><main id="main"><h1>Choose your tent pitch</h1>
+<p>Drag the marker onto the field.</p><div id="tok" title="Tent marker"></div>
+<div id="field"></div><p id="f-out">No pitch chosen.</p>
+<p><button type="button" id="hold">Hold this pitch</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const field=document.getElementById('field'), tok=document.getElementById('tok'); let pitch='', held=false;
+for(let r=0;r<3;r++) for(let c=0;c<5;c++){ const d=document.createElement('div'); d.dataset.pitch='P'+(r*5+c+1); field.appendChild(d); }
+tok.addEventListener('pointerdown',(e)=>{ e.preventDefault(); held=true; tok.classList.add('held'); tok.style.left=(e.clientX-12)+'px'; tok.style.top=(e.clientY-12)+'px'; });
+document.addEventListener('pointermove',(e)=>{ if(!held) return; tok.style.left=(e.clientX-12)+'px'; tok.style.top=(e.clientY-12)+'px'; });
+document.addEventListener('pointerup',(e)=>{ if(!held) return; held=false; tok.classList.remove('held'); tok.style.left=tok.style.top='';
+  const t=document.elementFromPoint(e.clientX,e.clientY); const sq=t&&t.closest('#field > div'); if(!sq) return; pitch=sq.dataset.pitch;
+  document.getElementById('f-out').textContent='Pitch '+pitch+' chosen'; });
+document.getElementById('hold').addEventListener('click',()=>{ if(pitch) apSubmit('token-squares',{pitch}); });
+</script></body></html>

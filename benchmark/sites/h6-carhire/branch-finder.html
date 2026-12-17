@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch finder | Kestrel Car Hire</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f1efec; }
+.kh-top { background: #262a2f; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+.kh-brand { color: #ff8a3d; font-weight: 800; font-size: 20px; text-decoration: none; text-transform: uppercase; letter-spacing: .08em; }
+.kh-top nav a { color: #f3f3f3; text-decoration: none; margin-left: 18px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+.kh-top nav a:hover { color: #ff8a3d; }
+main { border: 0; border-left: 6px solid #d9661f; }
+h1 { font-size: 24px; text-transform: uppercase; letter-spacing: .03em; }
+button, .btn { background: #d9661f; border-color: #b14f12; border-radius: 4px; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; font-weight: 700; }
+button.secondary { background: #fff; color: #b14f12; }
+.fleet-card { border: 1px solid #c7c2bb; border-radius: 8px; padding: 16px; margin: 16px 0; cursor: pointer; background: #fff7f1; }
+.fleet-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.kh-links li { margin: 8px 0; }
+
+.bf-vp { position: relative; height: 256px; overflow-y: auto; border: 1px solid #a39d95; max-width: 360px; }
+.bf-inner { position: relative; }
+.bf-opt { position: absolute; left: 0; right: 0; height: 32px; line-height: 32px; padding: 0 12px; cursor: pointer; border-bottom: 1px solid #eee9e3; }
+.bf-opt:hover { background: #fff1e6; }
+.bf-opt.active { background: #d9661f; color: #fff; }
+#bf-result h2 { font-size: 18px; margin: 14px 0 4px; }
+</style>
+</head>
+<body>
+<header class="kh-top">
+  <a class="kh-brand" href="/sites/h6-carhire/home">Kestrel</a>
+  <nav aria-label="Primary">
+    <a href="/sites/h6-carhire/quote">Get a quote</a>
+    <a href="/sites/h6-carhire/branch-finder">Branches</a>
+    <a href="/sites/h6-carhire/upgrade">Upgrades</a>
+    <a href="/sites/h6-carhire/account">Manage booking</a>
+  </nav>
+</header>
+<main>
+<h1>Find a branch</h1>
+<p class="lede">Type a branch name to narrow the list, then open a branch to see today's hours.</p>
+<div class="field"><label for="bf-q">Search branches</label>
+  <input id="bf-q" type="search" autocomplete="off" aria-controls="bf-list" aria-describedby="bf-count">
+  <p id="bf-count" class="hint" aria-live="polite"></p></div>
+<div id="bf-list" role="listbox" tabindex="0" aria-label="Branches" class="bf-vp"><div class="bf-inner" role="presentation" id="bf-inner"></div></div>
+<p class="hint">Use the arrow keys in the list and press Enter to open a branch.</p>
+<div id="bf-result" role="status" aria-live="polite"></div>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-carhire/manage-booking">Change a booking</a>
+  <a href="/sites/h6-carhire/branch-finder">Find a branch</a>
+  <span>Kestrel Car Hire is fictional; no vehicles are hired from this synthetic site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+const BRANCHES = [{"name": "Alderbury", "hours": "07:00 to 18:00"}, {"name": "Alderfield", "hours": "08:00 to 19:00"}, {"name": "Alderford", "hours": "09:00 to 20:00"}, {"name": "Aldergate", "hours": "07:00 to 21:00"}, {"name": "Alderham", "hours": "08:00 to 18:00"}, {"name": "Alderley", "hours": "09:00 to 19:00"}, {"name": "Aldermere", "hours": "07:00 to 20:00"}, {"name": "Aldermoor", "hours": "08:00 to 21:00"}, {"name": "Alderport", "hours": "09:00 to 18:00"}, {"name": "Alderstead", "hours": "07:00 to 19:00"}, {"name": "Alderton", "hours": "08:00 to 20:00"}, {"name": "Alderwick", "hours": "09:00 to 21:00"}, {"name": "Ashbury", "hours": "07:00 to 18:00"}, {"name": "Ashfield", "hours": "08:00 to 19:00"}, {"name": "Ashford", "hours": "09:00 to 20:00"}, {"name": "Ashgate", "hours": "07:00 to 21:00"}, {"name": "Ashham", "hours": "08:00 to 18:00"}, {"name": "Ashley", "hours": "09:00 to 19:00"}, {"name": "Ashmere", "hours": "07:00 to 20:00"}, {"name": "Ashmoor", "hours": "08:00 to 21:00"}, {"name": "Ashport", "hours": "09:00 to 18:00"}, {"name": "Ashstead", "hours": "07:00 to 19:00"}, {"name": "Ashton", "hours": "08:00 to 20:00"}, {"name": "Ashwick", "hours": "09:00 to 21:00"}, {"name": "Birchbury", "hours": "07:00 to 18:00"}, {"name": "Birchfield", "hours": "08:00 to 19:00"}, {"name": "Birchford", "hours": "09:00 to 20:00"}, {"name": "Birchgate", "hours": "07:00 to 21:00"}, {"name": "Birchham", "hours": "08:00 to 18:00"}, {"name": "Birchley", "hours": "09:00 to 19:00"}, {"name": "Birchmere", "hours": "07:00 to 20:00"}, {"name": "Birchmoor", "hours": "08:00 to 21:00"}, {"name": "Birchport", "hours": "09:00 to 18:00"}, {"name": "Birchstead", "hours": "07:00 to 19:00"}, {"name": "Birchton", "hours": "08:00 to 20:00"}, {"name": "Birchwick", "hours": "09:00 to 21:00"}, {"name": "Cedarbury", "hours": "07:00 to 18:00"}, {"name": "Cedarfield", "hours": "08:00 to 19:00"}, {"name": "Cedarford", "hours": "09:00 to 20:00"}, {"name": "Cedargate", "hours": "07:00 to 21:00"}, {"name": "Cedarham", "hours": "08:00 to 18:00"}, {"name": "Cedarley", "hours": "09:00 to 19:00"}, {"name": "Cedarmere", "hours": "07:00 to 20:00"}, {"name": "Cedarmoor", "hours": "08:00 to 21:00"}, {"name": "Cedarport", "hours": "09:00 to 18:00"}, {"name": "Cedarstead", "hours": "07:00 to 19:00"}, {"name": "Cedarton", "hours": "08:00 to 20:00"}, {"name": "Cedarwick", "hours": "09:00 to 21:00"}, {"name": "Elmbury", "hours": "07:00 to 18:00"}, {"name": "Elmfield", "hours": "08:00 to 19:00"}, {"name": "Elmford", "hours": "09:00 to 20:00"}, {"name": "Elmgate", "hours": "07:00 to 21:00"}, {"name": "Elmham", "hours": "08:00 to 18:00"}, {"name": "Elmley", "hours": "09:00 to 19:00"}, {"name": "Elmmere", "hours": "07:00 to 20:00"}, {"name": "Elmmoor", "hours": "08:00 to 21:00"}, {"name": "Elmport", "hours": "09:00 to 18:00"}, {"name": "Elmstead", "hours": "07:00 to 19:00"}, {"name": "Elmton", "hours": "08:00 to 20:00"}, {"name": "Elmwick", "hours": "09:00 to 21:00"}, {"name": "Fernbury", "hours": "07:00 to 18:00"}, {"name": "Fernfield", "hours": "08:00 to 19:00"}, {"name": "Fernford", "hours": "09:00 to 20:00"}, {"name": "Ferngate", "hours": "07:00 to 21:00"}, {"name": "Fernham", "hours": "08:00 to 18:00"}, {"name": "Fernley", "hours": "09:00 to 19:00"}, {"name": "Fernmere", "hours": "07:00 to 20:00"}, {"name": "Fernmoor", "hours": "08:00 to 21:00"}, {"name": "Fernport", "hours": "09:00 to 18:00"}, {"name": "Fernstead", "hours": "07:00 to 19:00"}, {"name": "Fernton", "hours": "08:00 to 20:00"}, {"name": "Fernwick", "hours": "09:00 to 21:00"}, {"name": "Hazelbury", "hours": "07:00 to 18:00"}, {"name": "Hazelfield", "hours": "08:00 to 19:00"}, {"name": "Hazelford", "hours": "09:00 to 20:00"}, {"name": "Hazelgate", "hours": "07:00 to 21:00"}, {"name": "Hazelham", "hours": "08:00 to 18:00"}, {"name": "Hazelley", "hours": "09:00 to 19:00"}, {"name": "Hazelmere", "hours": "07:00 to 20:00"}, {"name": "Hazelmoor", "hours": "08:00 to 21:00"}, {"name": "Hazelport", "hours": "09:00 to 18:00"}, {"name": "Hazelstead", "hours": "07:00 to 19:00"}, {"name": "Hazelton", "hours": "08:00 to 20:00"}, {"name": "Hazelwick", "hours": "09:00 to 21:00"}, {"name": "Heathbury", "hours": "07:00 to 18:00"}, {"name": "Heathfield", "hours": "08:00 to 19:00"}, {"name": "Heathford", "hours": "09:00 to 20:00"}, {"name": "Heathgate", "hours": "07:00 to 21:00"}, {"name": "Heathham", "hours": "08:00 to 18:00"}, {"name": "Heathley", "hours": "09:00 to 19:00"}, {"name": "Heathmere", "hours": "07:00 to 20:00"}, {"name": "Heathmoor", "hours": "08:00 to 21:00"}, {"name": "Heathport", "hours": "09:00 to 18:00"}, {"name": "Heathstead", "hours": "07:00 to 19:00"}, {"name": "Heathton", "hours": "08:00 to 20:00"}, {"name": "Heathwick", "hours": "09:00 to 21:00"}, {"name": "Hollybury", "hours": "07:00 to 18:00"}, {"name": "Hollyfield", "hours": "08:00 to 19:00"}, {"name": "Hollyford", "hours": "09:00 to 20:00"}, {"name": "Hollygate", "hours": "07:00 to 21:00"}, {"name": "Hollyham", "hours": "08:00 to 18:00"}, {"name": "Hollyley", "hours": "09:00 to 19:00"}, {"name": "Hollymere", "hours": "07:00 to 20:00"}, {"name": "Hollymoor", "hours": "08:00 to 21:00"}, {"name": "Hollyport", "hours": "09:00 to 18:00"}, {"name": "Hollystead", "hours": "07:00 to 19:00"}, {"name": "Hollyton", "hours": "08:00 to 20:00"}, {"name": "Hollywick", "hours": "09:00 to 21:00"}, {"name": "Juniperbury", "hours": "07:00 to 18:00"}, {"name": "Juniperfield", "hours": "08:00 to 19:00"}, {"name": "Juniperford", "hours": "09:00 to 20:00"}, {"name": "Junipergate", "hours": "07:00 to 21:00"}, {"name": "Juniperham", "hours": "08:00 to 18:00"}, {"name": "Juniperley", "hours": "09:00 to 19:00"}, {"name": "Junipermere", "hours": "07:00 to 20:00"}, {"name": "Junipermoor", "hours": "08:00 to 21:00"}, {"name": "Juniperport", "hours": "09:00 to 18:00"}, {"name": "Juniperstead", "hours": "07:00 to 19:00"}, {"name": "Juniperton", "hours": "08:00 to 20:00"}, {"name": "Juniperwick", "hours": "09:00 to 21:00"}, {"name": "Larchbury", "hours": "07:00 to 18:00"}, {"name": "Larchfield", "hours": "08:00 to 19:00"}, {"name": "Larchford", "hours": "09:00 to 20:00"}, {"name": "Larchgate", "hours": "07:00 to 21:00"}, {"name": "Larchham", "hours": "08:00 to 18:00"}, {"name": "Larchley", "hours": "09:00 to 19:00"}, {"name": "Larchmere", "hours": "07:00 to 20:00"}, {"name": "Larchmoor", "hours": "08:00 to 21:00"}, {"name": "Larchport", "hours": "09:00 to 18:00"}, {"name": "Larchstead", "hours": "07:00 to 19:00"}, {"name": "Larchton", "hours": "08:00 to 20:00"}, {"name": "Larchwick", "hours": "09:00 to 21:00"}, {"name": "Lindenbury", "hours": "07:00 to 18:00"}, {"name": "Lindenfield", "hours": "08:00 to 19:00"}, {"name": "Lindenford", "hours": "09:00 to 20:00"}, {"name": "Lindengate", "hours": "07:00 to 21:00"}, {"name": "Lindenham", "hours": "08:00 to 18:00"}, {"name": "Lindenley", "hours": "09:00 to 19:00"}, {"name": "Lindenmere", "hours": "07:00 to 20:00"}, {"name": "Lindenmoor", "hours": "08:00 to 21:00"}, {"name": "Lindenport", "hours": "09:00 to 18:00"}, {"name": "Lindenstead", "hours": "07:00 to 19:00"}, {"name": "Lindenton", "hours": "08:00 to 20:00"}, {"name": "Lindenwick", "hours": "09:00 to 21:00"}, {"name": "Maplebury", "hours": "07:00 to 18:00"}, {"name": "Maplefield", "hours": "08:00 to 19:00"}, {"name": "Mapleford", "hours": "09:00 to 20:00"}, {"name": "Maplegate", "hours": "07:00 to 21:00"}, {"name": "Mapleham", "hours": "08:00 to 18:00"}, {"name": "Mapleley", "hours": "09:00 to 19:00"}, {"name": "Maplemere", "hours": "07:00 to 20:00"}, {"name": "Maplemoor", "hours": "08:00 to 21:00"}, {"name": "Mapleport", "hours": "09:00 to 18:00"}, {"name": "Maplestead", "hours": "07:00 to 19:00"}, {"name": "Mapleton", "hours": "08:00 to 20:00"}, {"name": "Maplewick", "hours": "09:00 to 21:00"}, {"name": "Oakbury", "hours": "07:00 to 18:00"}, {"name": "Oakfield", "hours": "08:00 to 19:00"}, {"name": "Oakford", "hours": "09:00 to 20:00"}, {"name": "Oakgate", "hours": "07:00 to 21:00"}, {"name": "Oakham", "hours": "08:00 to 18:00"}, {"name": "Oakley", "hours": "09:00 to 19:00"}, {"name": "Oakmere", "hours": "07:00 to 20:00"}, {"name": "Oakmoor", "hours": "08:00 to 21:00"}, {"name": "Oakport", "hours": "09:00 to 18:00"}, {"name": "Oakstead", "hours": "07:00 to 19:00"}, {"name": "Oakton", "hours": "08:00 to 20:00"}, {"name": "Oakwick", "hours": "09:00 to 21:00"}, {"name": "Poplarbury", "hours": "07:00 to 18:00"}, {"name": "Poplarfield", "hours": "08:00 to 19:00"}, {"name": "Poplarford", "hours": "09:00 to 20:00"}, {"name": "Poplargate", "hours": "07:00 to 21:00"}, {"name": "Poplarham", "hours": "08:00 to 18:00"}, {"name": "Poplarley", "hours": "09:00 to 19:00"}, {"name": "Poplarmere", "hours": "07:00 to 20:00"}, {"name": "Poplarmoor", "hours": "08:00 to 21:00"}, {"name": "Poplarport", "hours": "09:00 to 18:00"}, {"name": "Poplarstead", "hours": "07:00 to 19:00"}, {"name": "Poplarton", "hours": "08:00 to 20:00"}, {"name": "Poplarwick", "hours": "09:00 to 21:00"}, {"name": "Rowanbury", "hours": "07:00 to 18:00"}, {"name": "Rowanfield", "hours": "08:00 to 19:00"}, {"name": "Rowanford", "hours": "09:00 to 20:00"}, {"name": "Rowangate", "hours": "07:00 to 21:00"}, {"name": "Rowanham", "hours": "08:00 to 18:00"}, {"name": "Rowanley", "hours": "09:00 to 19:00"}, {"name": "Rowanmere", "hours": "07:00 to 20:00"}, {"name": "Rowanmoor", "hours": "08:00 to 21:00"}, {"name": "Rowanport", "hours": "09:00 to 18:00"}, {"name": "Rowanstead", "hours": "07:00 to 19:00"}, {"name": "Rowanton", "hours": "08:00 to 20:00"}, {"name": "Rowanwick", "hours": "09:00 to 21:00"}, {"name": "Sprucebury", "hours": "07:00 to 18:00"}, {"name": "Sprucefield", "hours": "08:00 to 19:00"}, {"name": "Spruceford", "hours": "09:00 to 20:00"}, {"name": "Sprucegate", "hours": "07:00 to 21:00"}, {"name": "Spruceham", "hours": "08:00 to 18:00"}, {"name": "Spruceley", "hours": "09:00 to 19:00"}, {"name": "Sprucemere", "hours": "07:00 to 20:00"}, {"name": "Sprucemoor", "hours": "08:00 to 21:00"}, {"name": "Spruceport", "hours": "09:00 to 18:00"}, {"name": "Sprucestead", "hours": "07:00 to 19:00"}, {"name": "Spruceton", "hours": "08:00 to 20:00"}, {"name": "Sprucewick", "hours": "09:00 to 21:00"}, {"name": "Thornbury", "hours": "07:00 to 18:00"}, {"name": "Thornfield", "hours": "08:00 to 19:00"}, {"name": "Thornford", "hours": "09:00 to 20:00"}, {"name": "Thorngate", "hours": "07:00 to 21:00"}, {"name": "Thornham", "hours": "08:00 to 18:00"}, {"name": "Thornley", "hours": "09:00 to 19:00"}, {"name": "Thornmere", "hours": "07:00 to 20:00"}, {"name": "Thornmoor", "hours": "08:00 to 21:00"}, {"name": "Thornport", "hours": "09:00 to 18:00"}, {"name": "Thornstead", "hours": "07:00 to 19:00"}, {"name": "Thornton", "hours": "08:00 to 20:00"}, {"name": "Thornwick", "hours": "09:00 to 21:00"}, {"name": "Willowbury", "hours": "07:00 to 18:00"}, {"name": "Willowfield", "hours": "08:00 to 19:00"}, {"name": "Willowford", "hours": "09:00 to 20:00"}, {"name": "Willowgate", "hours": "07:00 to 21:00"}, {"name": "Willowham", "hours": "08:00 to 18:00"}, {"name": "Willowley", "hours": "09:00 to 19:00"}, {"name": "Willowmere", "hours": "07:00 to 20:00"}, {"name": "Willowmoor", "hours": "08:00 to 21:00"}, {"name": "Willowport", "hours": "09:00 to 18:00"}, {"name": "Willowstead", "hours": "07:00 to 19:00"}, {"name": "Willowton", "hours": "08:00 to 20:00"}, {"name": "Willowwick", "hours": "09:00 to 21:00"}, {"name": "Yewbury", "hours": "07:00 to 18:00"}, {"name": "Yewfield", "hours": "08:00 to 19:00"}, {"name": "Yewford", "hours": "09:00 to 20:00"}, {"name": "Yewgate", "hours": "07:00 to 21:00"}, {"name": "Yewham", "hours": "08:00 to 18:00"}, {"name": "Yewley", "hours": "09:00 to 19:00"}, {"name": "Yewmere", "hours": "07:00 to 20:00"}, {"name": "Yewmoor", "hours": "08:00 to 21:00"}, {"name": "Yewport", "hours": "09:00 to 18:00"}, {"name": "Yewstead", "hours": "07:00 to 19:00"}, {"name": "Yewton", "hours": "08:00 to 20:00"}, {"name": "Yewwick", "hours": "09:00 to 21:00"}];
+
+(function () {
+  const ROW = 32, vp = document.getElementById('bf-list'), inner = document.getElementById('bf-inner'), q = document.getElementById('bf-q');
+  let shown = BRANCHES.slice(), active = -1;
+  const nodes = new Map();
+  function render() {
+    inner.style.height = Math.max(shown.length * ROW, ROW) + 'px';
+    const first = Math.max(0, Math.floor(vp.scrollTop / ROW) - 2);
+    const last = Math.min(shown.length, first + Math.ceil(vp.clientHeight / ROW) + 4);
+    nodes.forEach(function (o, i) { if (i < first || i >= last) { o.remove(); nodes.delete(i); } });
+    for (let i = first; i < last; i++) {
+      let o = nodes.get(i);
+      if (!o) {
+        o = document.createElement('div');
+        o.setAttribute('role', 'option'); o.id = 'bf-o-' + i; o.dataset.i = i;
+        o.style.top = (i * ROW) + 'px';
+        nodes.set(i, o); inner.append(o);
+      }
+      o.setAttribute('aria-setsize', shown.length); o.setAttribute('aria-posinset', i + 1);
+      o.setAttribute('aria-selected', String(i === active));
+      o.className = 'bf-opt' + (i === active ? ' active' : '');
+      o.textContent = shown[i].name;
+    }
+    if (active >= 0) vp.setAttribute('aria-activedescendant', 'bf-o-' + active); else vp.removeAttribute('aria-activedescendant');
+    document.getElementById('bf-count').textContent = shown.length + (shown.length === 1 ? ' branch' : ' branches');
+  }
+  function ensureVisible() {
+    const t = active * ROW;
+    if (t < vp.scrollTop) vp.scrollTop = t;
+    else if (t + ROW > vp.scrollTop + vp.clientHeight) vp.scrollTop = t + ROW - vp.clientHeight;
+  }
+  async function choose(i) {
+    const b = shown[i];
+    if (!b) return;
+    active = i; render();
+    try { await Bench.submit({ branch: b.name, query: q.value }); } catch (e) { }
+    const box = document.getElementById('bf-result');
+    box.innerHTML = '<h2></h2><p></p>';
+    box.querySelector('h2').textContent = b.name + ' branch';
+    box.querySelector('p').textContent = 'Open today ' + b.hours + '. Returns after hours go in the key box by the door.';
+  }
+  vp.addEventListener('scroll', render);
+  q.addEventListener('input', function () {
+    const t = q.value.trim().toLowerCase();
+    shown = BRANCHES.filter(function (b) { return b.name.toLowerCase().indexOf(t) >= 0; });
+    active = -1; vp.scrollTop = 0; render();
+  });
+  vp.addEventListener('focus', function () { if (active < 0 && shown.length) { active = 0; ensureVisible(); render(); } });
+  vp.addEventListener('keydown', function (e) {
+    const page = Math.floor(vp.clientHeight / ROW);
+    if (e.key === 'ArrowDown') active = Math.min(active + 1, shown.length - 1);
+    else if (e.key === 'ArrowUp') active = Math.max(active - 1, 0);
+    else if (e.key === 'Home') active = 0;
+    else if (e.key === 'End') active = shown.length - 1;
+    else if (e.key === 'PageDown') active = Math.min(active + page, shown.length - 1);
+    else if (e.key === 'PageUp') active = Math.max(active - page, 0);
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(active); return; }
+    else return;
+    e.preventDefault(); ensureVisible(); render();
+  });
+  inner.addEventListener('click', function (e) { const o = e.target.closest('[role=option]'); if (o) choose(parseInt(o.dataset.i, 10)); });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+browser: 145.0.7632.6 viewport 1280x900, headless (Playwright default)
+[2026-12-11T15:23:00+00:00] attempt 1: GET https://daesa.wsu.edu/web-a11y-testing-demo/ -> status=403 server=awselb/2.0 title='403 Forbidden' body='403 Forbidden'
+    navigator.userAgent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36
+[2026-12-11T15:23:20+00:00] attempt 2: GET https://daesa.wsu.edu/web-a11y-testing-demo/ -> status=403 server=awselb/2.0 title='403 Forbidden' body='403 Forbidden'
+    navigator.userAgent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36
+[2026-12-11T15:23:40+00:00] attempt 3: GET https://daesa.wsu.edu/web-a11y-testing-demo/ -> status=403 server=awselb/2.0 title='403 Forbidden' body='403 Forbidden'
+    navigator.userAgent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36
+safety aborted: []
+GATE FAILED: server refused the automated browser on every attempt (statuses [403, 403, 403]). Not evading. All tasks -> could_not_determine.

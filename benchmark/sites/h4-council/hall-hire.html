@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire a community hall - Wendlemere Town Council</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #ffffff; font-family: Arial, Helvetica, sans-serif; }
+.cn-skip { position: absolute; left: -9999px; top: 0; background: #ffd23f; color: #000; padding: 8px 12px; z-index: 99; }
+.cn-skip:focus { left: 8px; }
+.cn-top { background: #1b2a4a; border-bottom: 8px solid #ffd23f; }
+.cn-inner { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+.cn-brand { color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; line-height: 1.1; font-size: 17px; }
+.cn-top nav a { color: #fff; font-weight: 700; margin-left: 24px; }
+main { max-width: 960px; border: 0; padding: 20px; }
+h1 { font-size: 32px; }
+button, .btn { background: #00703c; border: 0; border-bottom: 3px solid #002d18; border-radius: 0; font-weight: 700; }
+button.secondary { background: #f3f2f1; color: #0b0c0c; border-bottom-color: #929191; }
+:focus-visible { outline: 3px solid #ffd23f; outline-offset: 0; box-shadow: 0 0 0 6px #0b0c0c; }
+input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea { border: 2px solid #0b0c0c; border-radius: 0; }
+.cn-foot { max-width: 960px; border-top: 1px solid #b1b4b6; padding-top: 12px; }
+.cn-foot a { color: #1d70b8; }
+
+.hh-labels, .hh-line { display: grid; grid-template-columns: repeat(14, 1fr); width: 100%; max-width: 700px; }
+.hh-line { grid-template-columns: repeat(28, 1fr); border: 2px solid #0b0c0c; height: 40px; user-select: none; }
+.hh-labels span { font-size: 12px; color: #505a5f; }
+.hh-cell { border-right: 1px dotted #b1b4b6; cursor: col-resize; }
+.hh-cell.hh-hour { border-left: 1px solid #505a5f; }
+.hh-cell:hover { background: #e8f1f8; }
+.hh-cell.hh-on { background: #1d70b8; }
+.hh-range { font-weight: 700; }
+</style>
+</head>
+<body>
+<a class="cn-skip" href="#main">Skip to main content</a>
+<header class="cn-top"><div class="cn-inner">
+  <a class="cn-brand" href="/sites/h4-council/home"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M2 2h26v16c0 8-6 12-13 14C8 30 2 26 2 18z" fill="#ffd23f"/><path d="M8 10h14M8 16h14M15 6v20" stroke="#1b2a4a" stroke-width="2.5"/></svg><span>Wendlemere<br><b>Town Council</b></span></a>
+  <nav aria-label="Main"><a href="/sites/h4-council/services">Services</a><a href="/sites/h4-council/report">Report it</a><a href="/sites/h4-council/your-council">Your council</a></nav>
+</div></header>
+<main id="main">
+<h1>Hire a community hall</h1>
+<p class="lede">&pound;14 an hour for local groups. Drag across the timeline to choose your hours.</p>
+<form id="hh-form" novalidate>
+  <div class="field"><label for="hh-hall">Hall</label>
+    <select id="hh-hall"><option value="">Choose a hall</option><option>Guildhall main hall</option><option>Riverside pavilion</option><option>Hillcrest committee room</option></select></div>
+  <div class="field"><label for="hh-date">Date</label>
+    <select id="hh-date"><option value="">Choose a date</option><option>Saturday 7 November</option><option>Sunday 8 November</option><option>Saturday 14 November</option></select></div>
+  <div class="field"><span class="label">Time</span>
+    <div class="hh-labels"><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span></div>
+    <div class="hh-line" id="hh-line"><div class="hh-cell hh-hour" data-t="08:00"></div><div class="hh-cell" data-t="08:30"></div><div class="hh-cell hh-hour" data-t="09:00"></div><div class="hh-cell" data-t="09:30"></div><div class="hh-cell hh-hour" data-t="10:00"></div><div class="hh-cell" data-t="10:30"></div><div class="hh-cell hh-hour" data-t="11:00"></div><div class="hh-cell" data-t="11:30"></div><div class="hh-cell hh-hour" data-t="12:00"></div><div class="hh-cell" data-t="12:30"></div><div class="hh-cell hh-hour" data-t="13:00"></div><div class="hh-cell" data-t="13:30"></div><div class="hh-cell hh-hour" data-t="14:00"></div><div class="hh-cell" data-t="14:30"></div><div class="hh-cell hh-hour" data-t="15:00"></div><div class="hh-cell" data-t="15:30"></div><div class="hh-cell hh-hour" data-t="16:00"></div><div class="hh-cell" data-t="16:30"></div><div class="hh-cell hh-hour" data-t="17:00"></div><div class="hh-cell" data-t="17:30"></div><div class="hh-cell hh-hour" data-t="18:00"></div><div class="hh-cell" data-t="18:30"></div><div class="hh-cell hh-hour" data-t="19:00"></div><div class="hh-cell" data-t="19:30"></div><div class="hh-cell hh-hour" data-t="20:00"></div><div class="hh-cell" data-t="20:30"></div><div class="hh-cell hh-hour" data-t="21:00"></div><div class="hh-cell" data-t="21:30"></div></div>
+    <p id="hh-range" class="hh-range" aria-live="polite">No time chosen.</p></div>
+  <div class="field"><label for="hh-purpose">What is the booking for?</label><input type="text" id="hh-purpose"></div>
+  <div class="field"><label for="hh-name">Name of group or organiser</label><input type="text" id="hh-name"></div>
+  <div class="field"><label for="hh-email">Email</label><input type="email" id="hh-email"></div>
+  <button type="submit">Request this booking</button>
+</form>
+</main>
+<footer class="site-footer cn-foot"><p>Wendlemere Town Council. A fictional council on a synthetic test site.</p>
+<a href="/sites/h4-council/services">All services</a><a href="/sites/h4-council/report">Report a problem</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('hh-form');
+  const line = document.getElementById('hh-line');
+  const cells = [...line.querySelectorAll('.hh-cell')];
+  let anchor = -1, cur = -1, range = null;
+  const endOf = (i) => { const [h, m] = cells[i].dataset.t.split(':').map(Number); const t = h * 60 + m + 30; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+  function paint(a, b) { const lo = Math.min(a, b), hi = Math.max(a, b); cells.forEach((c, i) => c.classList.toggle('hh-on', i >= lo && i <= hi)); }
+  line.addEventListener('mousedown', (e) => { const c = e.target.closest('.hh-cell'); if (!c) return; e.preventDefault(); anchor = cur = cells.indexOf(c); paint(anchor, cur); });
+  line.addEventListener('mousemove', (e) => { if (anchor < 0 || !(e.buttons & 1)) return; const c = e.target.closest('.hh-cell'); if (!c) return; cur = cells.indexOf(c); paint(anchor, cur); });
+  document.addEventListener('mouseup', () => {
+    if (anchor < 0) return;
+    const lo = Math.min(anchor, cur), hi = Math.max(anchor, cur);
+    range = { start: cells[lo].dataset.t, end: endOf(hi) };
+    document.getElementById('hh-range').textContent = 'Selected: ' + range.start + ' to ' + range.end;
+    anchor = -1;
+  });
+  Bench.wire(form, () => {
+    if (!Bench.val('hh-hall')) return 'Choose a hall.';
+    if (!Bench.val('hh-date')) return 'Choose a date.';
+    if (!range) return 'Drag across the timeline to choose your hours.';
+    if (!Bench.val('hh-purpose') || !Bench.val('hh-name') || !/^[^@\s]+@[^@\s]+$/.test(Bench.val('hh-email'))) return 'Tell us what the booking is for, who you are and your email.';
+    return { hall: Bench.val('hh-hall'), date: Bench.val('hh-date'), start: range.start, end: range.end, purpose: Bench.val('hh-purpose'), name: Bench.val('hh-name'), email: Bench.val('hh-email') };
+  }, 'Booking request sent');
+})();
+</script>
+</body>
+</html>

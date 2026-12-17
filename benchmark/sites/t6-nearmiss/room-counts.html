@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rooms</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.ctr{display:flex;align-items:center}.ctr b{display:inline-block;min-width:36px;text-align:center}.ctr i{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border:1px solid #557;border-radius:4px;cursor:pointer;font-style:normal}</style></head>
+<body><main id="main"><h1>How many rooms? (synthetic)</h1>
+<!-- A TRUE BARRIER: the counters' "add" and "remove" controls are click-only <i> elements placed flush against the
+     number. A click on the right edge of the number lands on "add". -->
+<div class="ctr" id="c-double"><span>Double rooms</span> <i data-d="-1" title="Remove">-</i><b>0</b><i data-d="1" title="Add">+</i></div>
+<div class="ctr" id="c-twin"><span>Twin rooms</span> <i data-d="-1" title="Remove">-</i><b>0</b><i data-d="1" title="Add">+</i></div>
+<p><button type="button" id="go">Hold rooms</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const n={double:0,twin:0};
+document.querySelectorAll('.ctr').forEach(c=>c.addEventListener('click',e=>{ const i=e.target.closest('i'); if(!i) return;
+  const k=c.id.slice(2); n[k]=Math.max(0,n[k]+Number(i.dataset.d)); c.querySelector('b').textContent=n[k]; }));
+document.getElementById('go').addEventListener('click',()=>apSubmit('room-counts',{double:String(n.double),twin:String(n.twin)}));
+</script></body></html>

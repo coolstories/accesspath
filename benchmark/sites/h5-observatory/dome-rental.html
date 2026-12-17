@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire the dome | Halden Ridge Observatory</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #e9e8f2; }
+.site-header.obs { background: #0b1026; }
+.obs .brand { display: flex; align-items: center; gap: 8px; }
+.obs nav a { color: #c9c6ef; }
+main { border: 0; border-top: 5px solid #6d4fc2; }
+h1 { color: #241a52; }
+button, .btn { background: #4b3a9b; border-color: #4b3a9b; border-radius: 0; letter-spacing: .02em; }
+button.secondary, .btn.secondary { background: #fff; color: #4b3a9b; }
+.link-list li { margin: 0 0 8px; }
+
+.ical { width: 290px; border: 1px solid #c8c3e6; padding: 8px; margin-bottom: 6px; background: #fff; }
+.ical-head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 6px; }
+.ical-nav { cursor: pointer; font-style: normal; padding: 0 10px; font-size: 18px; color: #4b3a9b; }
+.ical-dow, .ical-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.ical-dow span { font-size: 12px; color: #555b63; }
+.cal-cell { padding: 6px 0; cursor: pointer; }
+.cal-cell:hover { background: #f1effa; }
+.cal-cell.booked { color: #b0b3ba; text-decoration: line-through; cursor: not-allowed; }
+.cal-cell.on { background: #4b3a9b; color: #fff; }
+
+</style>
+</head>
+<body>
+<header class="site-header obs">
+  <span class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f5c84c"/><circle cx="15" cy="8" r="8" fill="#0b1026"/></svg> Halden Ridge Observatory</span>
+  <nav aria-label="Site">
+    <a href="/sites/h5-observatory/home">Home</a><a href="/sites/h5-observatory/shows">Planetarium</a><a href="/sites/h5-observatory/observing">Observing</a><a href="/sites/h5-observatory/events">Events</a><a href="/sites/h5-observatory/visit">Visit &amp; hire</a><a href="/sites/h5-observatory/schools">Schools</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Hire the dome for a private event</h1>
+<p class="lede">Birthdays, proposals and corporate evenings under a full-dome sky. Up to 60 guests.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label">Event date</span>
+    <div class="ical" id="ical"><div class="ical-head"><i class="ical-nav" data-d="-1">&#8249;</i><span id="ical-title"></span><i class="ical-nav" data-d="1">&#8250;</i></div>
+      <div class="ical-dow"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+      <div class="ical-grid" id="ical-grid"></div></div>
+    <label for="hire-date" class="sr-only">Chosen date</label><input type="text" id="hire-date" readonly placeholder="Pick a date on the calendar"></div>
+  <fieldset><legend>Package</legend>
+    <label><input type="radio" name="pkg" value="Birthday party"> Birthday party (2 hours, show of your choice)</label><br>
+    <label><input type="radio" name="pkg" value="Proposal under the stars"> Proposal under the stars (1 hour, private)</label><br>
+    <label><input type="radio" name="pkg" value="Corporate evening"> Corporate evening (3 hours, presenter included)</label>
+  </fieldset>
+  <div class="field"><label for="hguests">Number of guests</label><input type="text" id="hguests" inputmode="numeric"></div>
+  <div class="field"><label for="hname">Your name</label><input type="text" id="hname"></div>
+  <div class="field"><label for="hemail">Email</label><input type="email" id="hemail"></div>
+  <button type="submit">Send hire enquiry</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-observatory/sky-alerts">Sky alerts</a><a href="/sites/h5-observatory/gift-voucher">Gift vouchers</a></p>
+  <p>Halden Ridge Observatory &amp; Planetarium is fictional. Synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+let y = 2026, m = 9, chosen = '';
+const BOOKED = new Set(['2026-10-03', '2026-10-10', '2026-10-17', '2026-10-24', '2026-11-07', '2026-11-14']);
+const pad = (n) => String(n).padStart(2, '0');
+function render() {
+  document.getElementById('ical-title').textContent = MONTHS[m] + ' ' + y;
+  const grid = document.getElementById('ical-grid'); grid.innerHTML = '';
+  const first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+  for (let i = 0; i < first; i++) grid.append(document.createElement('span'));
+  for (let d = 1; d <= days; d++) {
+    const iso = y + '-' + pad(m + 1) + '-' + pad(d);
+    const c = document.createElement('div'); c.className = 'cal-cell'; c.dataset.date = iso; c.textContent = d;
+    if (BOOKED.has(iso)) c.classList.add('booked');
+    if (iso === chosen) c.classList.add('on');
+    grid.append(c);
+  }
+}
+document.getElementById('ical-grid').addEventListener('click', (e) => {
+  const c = e.target.closest('.cal-cell'); if (!c || c.classList.contains('booked')) return;
+  chosen = c.dataset.date;
+  document.getElementById('hire-date').value = chosen;
+  render();
+});
+document.querySelectorAll('.ical-nav').forEach((n) => n.addEventListener('click', () => {
+  m += Number(n.dataset.d); if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } render();
+}));
+render();
+Bench.wire(form, () => {
+  if (!chosen) return 'Pick a date on the calendar.';
+  const p = form.querySelector('input[name=pkg]:checked');
+  if (!p) return 'Choose a package.';
+  const n = Number(Bench.val('hguests'));
+  if (!(n >= 1 && n <= 60)) return 'Enter 1 to 60 guests.';
+  const name = Bench.val('hname'), email = Bench.val('hemail');
+  if (!name || !email.includes('@')) return 'Enter your name and email.';
+  return { date: chosen, package: p.value, guests: n, name, email };
+}, 'Hire enquiry sent');
+
+</script>
+</body>
+</html>

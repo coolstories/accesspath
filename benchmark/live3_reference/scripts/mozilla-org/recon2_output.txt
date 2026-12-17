@@ -1,0 +1,18 @@
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+consent banner: display=none vis=visible h=0 w=0
+pencil banner: Donate to Mozilla Foundation by Dec 31 – Donate ♥
+
+Close
+about panel:  Close About us menu Our Mission About Mozilla The Mozilla Manifesto Get Involved Blog Our Work Mozilla Foundation Mozilla.ai Mozilla Ventures Mozilla Advertising Mozilla Builders Mozilla New Products 
+about panel links: About Mozilla->/en-US/about/ | The Mozilla Manifesto->/en-US/about/manifesto/ | Get Involved->/en-US/contribute/ | Blog->https://blog.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us | Mozilla Foundation->https://www.mozillafoundation.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us | Mozilla.ai->https://www.mozilla.ai/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us | Mozilla Ventures->https://mozilla.vc/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us | Mozilla Advertising->/en-US/advertising/ | Mozilla Builders->https://builders.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us | Mozilla New Products->https://newproducts.mozilla.org/?utm_source=www.mozilla.org&utm_medium=referral&utm_campaign=nav&utm_content=about-us
+products panel links: Firefox browsers->https://www.firefox.com?utm_source=www.mozilla.org&utm_mediu | Firefox Enterprise->https://www.firefox.com/enterprise/?utm_source=www.mozilla.o | Mozilla VPN->/en-US/products/vpn/ | Mozilla Monitor->/en-US/products/monitor/ | Firefox Relay->https://relay.firefox.com/?utm_source=www.mozilla.org&utm_me | MDN Plus->https://developer.mozilla.org/plus?utm_source=www.mozilla.or | Thunderbird->https://www.thunderbird.net/?utm_source=www.mozilla.org&utm_ | 0DIN->https://0din.ai/?utm_source=www.mozilla.org&utm_medium=refer | Tabstack->https://tabstack.ai/?utm_source=www.mozilla.org&utm_medium=r | Otari->https://otari.ai/?utm_source=www.mozilla.org&utm_medium=refe | All products->/en-US/products/
+   loaded: https://www.mozilla.org/en-US/products/vpn/ title='Get Mozilla VPN — Mozilla (US)'
+
+   loaded: https://www.mozilla.org/en-US/careers/listings/ title='Mozilla Careers — All open positions at Mozilla'
+<select name="location" autocomplete="off" required="" id="id_location"> <option value="" selected="">All Locations</option> <option value="Remote">Remote</option> <option value="Remote Belgium">Remote Belgium</option> <option value="Remote Canada">Remote Cana
+<input type="hidden" id="id_position_type" name="position_type" value="">
+<select name="team" autocomplete="off" required="" id="id_team"> <option value="" selected="">All Teams</option> <option value="Ads">Ads</option> <option value="Core Services">Core Services</option> <option value="Finance">Finance</option> <option value="Firef
+
+=== SAFETY LOG (attempted and aborted) ===
+  2x attempted and aborted POST https://gtm.mozilla.org/g/collect?v=2&tid=G-MQ7767QQQW&gtm=45he6c91v877483787za20kzb71075029zd71075029xf3xg4&_p=17969745
+  1x attempted and aborted POST https://www.googletagmanager.com/td?id=G-MQ7767QQQW&v=3&t=t&pid=1961884146&gtm=45he6c91v877483787za20kzb71075029zd710750

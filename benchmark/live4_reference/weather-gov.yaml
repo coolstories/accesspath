@@ -1,0 +1,173 @@
+site: weather-gov
+audited_at: "2026-12-11T11:25:48Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright 1.58.0 driving Chromium 145.0.7632.6 (headless, macOS build), viewport 1280x900,
+  one fresh browser context per mouse run and per keyboard run. No bot wall: www.weather.gov
+  answered HTTP 200 with its normal page. Safety routing (scripts/weather-gov/safety_weather.py) on
+  every context: aborts and logs every POST/PUT/PATCH/DELETE, blocks every WebSocket
+  (route_web_socket; none were seen), aborts every top-level navigation, including popups, whose
+  host is not www.weather.gov (bare weather.gov counts as the same site), and blocks service
+  workers. Sub-resource GETs are allowed because they are reads, not navigations: the
+  geocode.arcgis.com suggest/find JSONP and the forecast.weather.gov MapClick JSON used by the
+  home-page widget. Aborted attempts in the final run: 3 top-level GET navigations to
+  https://forecast.weather.gov/MapClick.php?lat=39.738453&lon=-104.984853 (the forecast-search
+  outcome; that host is out of scope), 240 Google Analytics POST beacons (/g/collect), and 1
+  googletagmanager /td POST. No form POSTs were made. Synthetic input only: the public place name
+  "Denver, CO" and the public ZIP 80202. Files read (saved in scripts/weather-gov/source/): home.html,
+  /js/ForecastSearch.js, /js/MyForecastWidget.js, /js/topNavMenu.js, /js/nwsexit.js,
+  /js/NidsESRI.js, /js/jquery.hoverIntent.minified.js, govshutdown.js, /css/weatherstyle.css,
+  /css/template.css, /css/myfcst.css, and the served HTML of /forecastmaps/, /alerts, /marine/,
+  /help and /marine/radiofax_charts. Script: scripts/weather-gov/audit.py, raw output in
+  audit_output.txt. Keyboard runs use only page.keyboard (Tab, Shift+Tab, arrows, Enter, Space,
+  Escape, ControlOrMeta+A, typing). Element.focus()/click() are never called;
+  document.activeElement is only read to observe focus. Mouse runs use Playwright
+  locator.click()/hover(), page.mouse.move/click/wheel.
+  The 5 tasks are the most prominent home-page tasks: (1) the "Local forecast by City, St or ZIP"
+  search box, (2) the "Customize Your Weather.gov" forecast widget, (3) a top-navigation drop-down
+  item (FORECAST > Marine), (4) the ACTIVE ALERTS listing, and (5) region selection on the US
+  hazards map.
+tasks:
+  - id: forecast-search
+    task: Look up the forecast for a place (Denver, CO) with the "Local forecast by City, St or ZIP code" search box.
+    page: /
+    controls: >
+      <form id="getForecast" action="https://forecast.weather.gov/zipcity.php" method="get"> with
+      <label for="inputstring">, <input id="inputstring" name="inputstring" value="Enter location ..."
+      onclick="this.value=''">, and <input type="submit" id="btnSearch" value="Go">.
+      ForecastSearch.js attaches a jQuery devbridge autocomplete (ArcGIS suggest, minChars 3). Its
+      handlers: keydown Up/Down moves the selection, Enter selects, Escape hides the list. On select it
+      geocodes with ArcGIS find and sets window.location to
+      https://forecast.weather.gov/MapClick.php?lat=..&lon=... Submitting the form clicks the first
+      suggestion and returns false.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click #inputstring (its onclick clears the prefilled text) and type "Denver, CO". Ten
+      suggestions appear; clicking the first ("Denver, CO, USA (City and County of Denver)") attempts
+      a top-level navigation to https://forecast.weather.gov/MapClick.php?lat=39.738453&lon=-104.984853
+      (recorded and aborted because the host is out of scope).
+      Keyboard (fresh page): 13 x Tab reaches #inputstring, which still holds the value
+      "Enter location ..." (it is cleared only on click). ControlOrMeta+A, then typing "Denver, CO",
+      replaces it and shows the same ten suggestions. ArrowDown highlights the first suggestion and puts
+      its text in the input. Enter attempts navigation to the identical URL
+      (lat=39.738453&lon=-104.984853). Variant: type the place, press Escape, press Enter (form
+      submit), and the identical navigation is attempted.
+    judgement: "The forecast page itself is on forecast.weather.gov, which the scope rules put off-limits, so the observable outcome is the recorded navigation attempt (with lat/lon). Mouse and keyboard produce the identical URL."
+    notes: >
+      The placeholder text is a real value that only a click clears. A keyboard user has to select it
+      and overwrite it (or delete it) before typing. Otherwise the query becomes "Enter location ...Denver".
+      This is friction, not a block.
+  - id: myforecast-widget
+    task: Get a forecast for a place (Denver, CO) shown in the "Customize Your Weather.gov" widget on the home page.
+    page: /
+    controls: >
+      <form id="myfcst-form"> with <input id="myfcst-location-input" value="City, ST"> (cleared on
+      focusin), a label "Enter Your City, ST or ZIP Code", <input type="checkbox" id="myfcst-remember">,
+      and <input type="submit" id="myfcst-submit" value="Get Weather">. On submit, getForecast()
+      hides the form and calls ArcGIS suggest. If more than one distinct match comes back,
+      loadMultipleLocations() builds #myfcst-multi-result with <span class="myfcst-multi"> per match,
+      each with only a jQuery click handler. They have no tabindex, no role and no href
+      (tabIndex -1), and the "Cancel" item is a plain <div id="cancelMulti"> with a click handler.
+      Only a click on a span loads the forecast into #myfcst-fcst.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "The 'More than one location matched your submission' list (#myfcst-multi-result): the matches are <span class=\"myfcst-multi\"> elements with click-only handlers and no tabindex, and Cancel is a click-only <div>. Tab and Shift+Tab never reach them, and the form has been hidden, so focus falls to <body>."
+    keyboard_route: "none found"
+    evidence: >
+      Mouse: click the input, type "Denver, CO", click "Get Weather". The form hides and five matches
+      appear (Denver, CO, USA (City and County of Denver); Denver, CO, USA; Denver, PA, USA; ...).
+      Clicking the first match shows "MY FORECAST Denver CO Partly Cloudy 40°F 4°C ... Today Becoming
+      Sunny High: 60°F Tonight Chance Snow Low: 24°F change location" in the widget.
+      Keyboard (fresh page): 17 x Tab reaches #myfcst-location-input (its value clears on focus). Type
+      "Denver, CO", Tab (checkbox), Tab (#myfcst-submit), Enter. The form hides, the same five
+      matches appear, and activeElement is <body>. ArrowDown, Enter and Space on body do nothing.
+      Twelve Tabs go ACTIVE ALERTS, FORECAST MAPS, RADAR, ... CURRENT, then into the map areas. Twenty
+      Shift+Tabs go back through the map areas, the sub-menu, the top search and the top nav. Focus is
+      never inside #myfcst-multi-result, and the forecast panel stays empty.
+      Alternative inputs from a fresh page each: the ZIP "80202" (Enter in the field) gives five
+      matches (80202, Denver, CO, USA; 80202, Auraria, ...), and "Denver, CO, USA" also gives five,
+      so neither reaches the single-match path that would load the forecast without a click.
+    judgement: "Blocked. A forecast for the place can be reached by keyboard through a different control: the separate search box (task forecast-search). That leads to a full forecast page on forecast.weather.gov, a different page on an out-of-scope host, not this widget's in-page MY FORECAST result, so it was not counted as another route to the same outcome. A query with exactly one geocoder match would skip the list, but realistic city and ZIP queries return five."
+    notes: >
+      Once the list is shown, a keyboard user has no way back to the form either, because Cancel is
+      click-only too; only a page reload helps. The "Remember Me" cookie is written only after a
+      successful load, so it offers no keyboard workaround for a first-time user.
+  - id: forecast-menu-marine
+    task: Open the FORECAST menu in the top navigation and go to its "Marine" page (www.weather.gov/marine/).
+    page: /
+    controls: >
+      ul#topnav > li > div.topMenuNavList > a[href="https://www.weather.gov/forecastmaps/"] "FORECAST",
+      followed by a sibling <div class="sub" style="opacity: 0"> (CSS display:none) holding a list of
+      links, including <a href="https://www.weather.gov/marine/">Marine</a>. topNavMenu.js shows .sub
+      only through jQuery hoverIntent (mouseenter/mouseleave): megaHoverOver sets opacity 1 and .show().
+      There is no focus, keydown or click handler, and no aria-expanded.
+    mouse: completed
+    keyboard: passable
+    blocked_at: "Top-nav FORECAST drop-down: the submenu (.sub, display:none) opens only on mouse hover; focusing FORECAST, ArrowDown or Space leave it hidden, Tab skips from FORECAST to PAST WEATHER, and Enter follows the FORECAST link to /forecastmaps/."
+    keyboard_route: "other route: FORECAST (Enter) -> /forecastmaps/ 'Ocean Maps' link (23 x Tab, Enter) -> /marine/radiofax_charts breadcrumb 'NOAA NWS Marine Weather Services' (14 x Tab, Enter) -> https://www.weather.gov/marine (same Marine page)"
+    evidence: >
+      Mouse: .sub is display:none before hover. Hovering FORECAST makes it display:block; clicking
+      "Marine" arrives at https://www.weather.gov/marine/ (title "NOAA NWS Marine Weather Services").
+      Keyboard on the same control (fresh page): 5 x Tab focuses FORECAST, where .sub is still display:none.
+      ArrowDown and Space leave it display:none and the URL unchanged. Tab goes to PAST WEATHER and then
+      SAFETY; focus never enters the submenu. A full Tab sweep of the home page (332 stops) has no
+      stop with a /marine/ href. Sweeps of /safety/ (96 stops), /informationcenter (63) and /about/ (49)
+      have none either.
+      Other route: Enter on FORECAST loads /forecastmaps/ ("National Forecast Maps"). Its sweep (230
+      stops) has one /marine link, "Ocean Maps" -> /marine/radiofax_charts. Reaching it takes 23 x Tab,
+      then Enter loads "Marine Radiofax Charts". Then 14 x Tab reaches the breadcrumb link
+      a[href="https://www.weather.gov/marine"] "NOAA NWS Marine Weather Services", and Enter arrives at
+      https://www.weather.gov/marine (title "NOAA NWS Marine Weather Services"), the same page the mouse
+      reached.
+    judgement: "The FORECAST drop-down is hover-only, so its items (Marine, Fire Weather, Past Weather's Astronomical Data, Information's sub-pages, etc.) cannot be reached by keyboard through the menu. Judged on the menu control alone, this is blocked. A keyboard route to the same Marine page does exist (FORECAST link, 'Ocean Maps', then the breadcrumb). It was found and walked with keys only, so the verdict is passable through another route. The route is not discoverable: 'Ocean Maps' does not mention Marine, and it takes three page loads."
+    notes: >
+      The same hover-only drop-down pattern repeats on every www.weather.gov page in this template,
+      and also on the home-page sub-menu bar (RADAR's sub-items). weatherstyle.css keeps the
+      placeholder comment "remember to define visible focus styles!" with the :focus rule commented
+      out, so focus visibility depends on browser defaults.
+  - id: active-alerts
+    task: Open the Active Alerts listing from the home page.
+    page: /
+    controls: >
+      ul#subMenuNav > li > div.subMenuNavList > <a href="/alerts">ACTIVE ALERTS</a> (a plain link with
+      no sub-menu).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicking "ACTIVE ALERTS" arrives at https://www.weather.gov/alerts with h1 "Active Alerts".
+      Keyboard (fresh page): 21 x Tab (top nav, forecast search, Location Help, Read More, widget input,
+      checkbox, Get Weather, Privacy Policy), then a[href=/alerts] "ACTIVE ALERTS". Enter arrives at
+      https://www.weather.gov/alerts with h1 "Active Alerts".
+    judgement: ""
+    notes: >
+      The /alerts page is mostly a list of links to other NOAA hosts (excessive rainfall, rivers, SPC
+      outlooks, hurricanes, etc.). Following those was out of scope.
+  - id: hazards-map-region
+    task: Select a region on the home-page US watches/warnings map (Baltimore/Washington) to open that forecast office's page.
+    page: /
+    controls: >
+      <img id="us" usemap="#US_large_imagemap_800_500"> with <map> holding about 250 <area shape="poly">
+      elements. Each has alt/title and an href to a www.weather.gov office page or a shmrn.php marine
+      zone, e.g. <area alt="Baltimore/Washington, DC" href="https://www.weather.gov/lwx/" coords="668,186,...">.
+      Areas with href are in the Tab order. There are also Alaska and Hawaii maps.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: scroll the map into view with the wheel, then move the pointer to the polygon centre
+      (image coordinates 666,196). elementFromPoint reports AREA "Baltimore/Washington, DC". The click
+      arrives at https://www.weather.gov/lwx/ (title "Baltimore/Washington").
+      Keyboard (fresh page): 70 x Tab. After the 27 header, search, widget and sub-menu stops, the Tab
+      order moves through the <area> elements in source order to area[alt="Baltimore/Washington, DC"]
+      (computed outline: auto 1px). Enter arrives at https://www.weather.gov/lwx/ (title
+      "Baltimore/Washington").
+    judgement: "Passable. It is laborious, because the areas follow source order (Florida/Gulf/Atlantic marine zones first), not geography, and there is no other way to pick a region by keyboard. But every area is focusable and Enter activates it."
+    notes: >
+      The legend links under the map (e.g. "Winter Storm Warning") go to forecast.weather.gov, which is
+      outside this audit's scope, so they were not used as the outcome.

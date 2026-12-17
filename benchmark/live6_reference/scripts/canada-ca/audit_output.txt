@@ -1,0 +1,292 @@
+audit start 2026-12-11T19:31:52.992408Z
+chromium 145.0.7632.6
+
+===== search/mouse =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=f218f14d59e94775b383a47576e9119b&version=2.11.4
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   clicked search box, typed 'passport', clicked Search button -> https://www.canada.ca/en/sr/srb.html?q=passport&actionCause=searchFromLink
+  RESULT: {"url": "https://www.canada.ca/en/sr/srb.html?q=passport&actionCause=searchFromLink", "status": 403, "title": "Access Denied", "body_start": "Access Denied You don't have permission to access \"http://www.canada.ca/en/sr/srb.html?\" on this server. Reference #18.510ed217.1797017531.295cdaf7 https://errors.edgesuite.net/18.510ed217.1797017531."}
+
+===== search/keyboard =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=59eddbb0f3ef4e8dab366d6e8acf7ed8&version=2.11.4
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   Tab x5 -> focus input#wb-srch-q.wb-srch-q.form-control "" [aria-expanded=false]
+   typed 'passport', Enter -> https://www.canada.ca/en/sr/srb.html?q=passport&actionCause=searchFromLink
+  RESULT: {"url": "https://www.canada.ca/en/sr/srb.html?q=passport&actionCause=searchFromLink", "status": 403, "title": "Access Denied", "body_start": "Access Denied You don't have permission to access \"http://www.canada.ca/en/sr/srb.html?\" on this server. Reference #18.510ed217.1797017549.295e7cf2 https://errors.edgesuite.net/18.510ed217.1797017549."}
+
+===== search/keyboard-button =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=e7383b82af164881b2f9b2f426996728&version=2.11.4
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   Tab -> focus button#wb-srch-sub.btn.btn-primary "Search"
+   Tab x6 to search box, typed 'passport', Tab to Search button, Enter -> https://www.canada.ca/en/sr/srb.html?q=passport&actionCause=searchFromLink
+  RESULT: {"url": "https://www.canada.ca/en/sr/srb.html?q=passport&actionCause=searchFromLink"}
+
+===== suggestions/mouse =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=5e687fa75f154297bba3b1a07f4371ce&version=2.11.4
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   clicked search box, typed 'passport', waited 3s -> listbox {'hidden': True, 'items': 0, 'expanded': 'false'}
+  RESULT: {"hidden": true, "items": 0, "expanded": "false"}
+
+===== suggestions/keyboard =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=7d1aa555fd5d4a96911ba716cf10b9bb&version=2.11.4
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+[SAFETY] ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ArrowDown -> focus input#wb-srch-q.wb-srch-q.form-control "passport" [aria-expanded=false]
+   Tab x5 to search box, typed 'passport', waited 3s, ArrowDown -> listbox {'hidden': True, 'items': 0, 'expanded': 'false', 'activedesc': None}
+  RESULT: {"hidden": true, "items": 0, "expanded": "false", "activedesc": null}
+
+===== menu-open/mouse =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=729df0e5cbd84908b52e4dafb9a123d1&version=2.11.4
+   clicked MENU button -> {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+  RESULT: {"button_expanded": "true", "menu_visible": true, "benefits_submenu": {"expanded": "false", "visible": false}}
+
+===== menu-open/keyboard-enter =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=0927fcd6f6c24ac4897b05acacb764db&version=2.11.4
+   Tab x7 -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+   Enter -> focus a "Jobs and the workplace" [aria-expanded=true]
+   after Enter: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+  RESULT: {"button_expanded": "true", "menu_visible": true, "benefits_submenu": {"expanded": "false", "visible": false}}
+
+===== menu-open/keyboard-space =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=17bd030dc3d8433c8ba47a3c4217f000&version=2.11.4
+   Tab x7 -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+   Space -> focus a "Jobs and the workplace" [aria-expanded=true]
+   after Space: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+  RESULT: {"button_expanded": "true", "menu_visible": true, "benefits_submenu": {"expanded": "false", "visible": false}}
+
+===== menu-open/keyboard-early-race =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=9980e28736a3462683c535cc677f823e&version=2.11.4
+   menu initialised at start: False
+   Tab x7 -> focus button "MAIN MENU" [aria-expanded=false]
+   Enter -> focus body.home.page-type-nav "Skip to main content Skip to "About government" Sw"
+   +0.5s focus dropped to body.home.page-type-nav "Skip to main content Skip to "About government" Sw" (menu list replaced by ajax); menu {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+   ArrowDown -> focus body.home.page-type-nav "Skip to main content Skip to "About government" Sw"
+   Shift+Tab -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=true]
+   Enter -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+   Enter -> focus a "Jobs and the workplace" [aria-expanded=true]
+   ArrowDown -> focus a "Immigration and citizenship" [aria-expanded=true]
+  RESULT: {"final_focus": "a \"Immigration and citizenship\" [aria-expanded=true]", "menu": {"button_expanded": "true", "menu_visible": true, "benefits_submenu": {"expanded": "false", "visible": false}}}
+
+===== menu-submenu/mouse =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=90e6ae260bf64015bcb81d8f346d3e05&version=2.11.4
+   clicked MENU, hovered 'Benefits' -> {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'true', 'visible': True}}
+  RESULT: {"button_expanded": "true", "menu_visible": true, "benefits_submenu": {"expanded": "true", "visible": true}}
+
+===== menu-submenu/keyboard =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=6b74a951746148f0b9d407f63d988ed3&version=2.11.4
+   Tab x7 -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+   Enter -> focus a "Jobs and the workplace" [aria-expanded=true]
+   ArrowDown -> focus a "Immigration and citizenship" [aria-expanded=true]
+   ArrowDown -> focus a "Travel and tourism" [aria-expanded=true]
+   ArrowDown -> focus a "Business and industry" [aria-expanded=true]
+   ArrowDown -> focus a "Benefits" [aria-expanded=true]
+   focus on Benefits: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'true', 'visible': True}}
+   ArrowRight -> focus a "Benefits"
+   after ArrowRight: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'true', 'visible': True}}
+  RESULT: {"on_benefits": {"button_expanded": "true", "menu_visible": true, "benefits_submenu": {"expanded": "true", "visible": true}}, "after_right": {"button_expanded": "true", "menu_visible": true, "benefits_submenu": {"expanded": "true", "visible": true}}, "focus": "a \"Benefits\""}
+
+===== menu-link/mouse =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=380dfc003ad84069a355323b73758239&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s01746293654898?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A36%3A1%205%20480&mid=9055928675814663
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=380dfc003ad84069a355323b73758239&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s02170042659663
+   MENU click, hover Benefits, click 'Canadian Dental Care Plan (CDCP)' -> https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html (Canadian Dental Care Plan - Canada.ca)
+  RESULT: {"url": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html", "title": "Canadian Dental Care Plan - Canada.ca"}
+
+===== menu-link/keyboard =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=0afaa80bf85a46fa800c93360aa7dcc6&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s05531526476723?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A36%3A30%205%20480&mid=778361489600956
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=0afaa80bf85a46fa800c93360aa7dcc6&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s09092184144604
+   Tab x7 -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+   Enter -> focus a "Jobs and the workplace" [aria-expanded=true]
+   ArrowDown -> focus a "Immigration and citizenship" [aria-expanded=true]
+   ArrowDown -> focus a "Travel and tourism" [aria-expanded=true]
+   ArrowDown -> focus a "Business and industry" [aria-expanded=true]
+   ArrowDown -> focus a "Benefits" [aria-expanded=true]
+   ArrowRight -> focus a "Benefits"
+   ArrowDown -> focus a "Employment Insurance benefits and leave"
+   ArrowDown -> focus a "Canada Groceries and Essentials Benefit (CGEB)"
+   ArrowDown -> focus a "Canadian Dental Care Plan (CDCP)"
+   Enter -> https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html (Canadian Dental Care Plan - Canada.ca)
+  RESULT: {"url": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html", "title": "Canadian Dental Care Plan - Canada.ca"}
+
+===== menu-close/mouse =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=5689d12e0bef4180bd4ee82a436ae7ca&version=2.11.4
+   click MENU -> {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+   click MENU again -> {'button_expanded': 'false', 'menu_visible': False, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+   reopen, then click empty page area (1000,700) -> {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+  RESULT: {"after_button": {"button_expanded": "false", "menu_visible": false, "benefits_submenu": {"expanded": "false", "visible": false}}, "after_outside": {"button_expanded": "true", "menu_visible": true, "benefits_submenu": {"expanded": "false", "visible": false}}}
+
+===== menu-close/keyboard-escape =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=72742c151e6243bd8ed98e810363b1c4&version=2.11.4
+   Tab x7 -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+   Enter -> focus a "Jobs and the workplace" [aria-expanded=true]
+   ArrowDown -> focus a "Immigration and citizenship" [aria-expanded=true]
+   Escape -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=true]
+   after 1st Escape: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+   Escape -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=true]
+   after 2nd Escape: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+  RESULT: {"after_esc1": {"button_expanded": "true", "menu_visible": true, "benefits_submenu": {"expanded": "false", "visible": false}}, "after_esc2": {"button_expanded": "true", "menu_visible": true, "benefits_submenu": {"expanded": "false", "visible": false}}, "focus": "button#mainMenuBtn \"MAIN MENU\" [aria-expanded=true]"}
+
+===== menu-close/keyboard-shifttab =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=bc3913bc0a0a433a804431b595956b62&version=2.11.4
+   Tab x8 -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+   Enter -> focus a "Jobs and the workplace" [aria-expanded=true]
+   Shift+Tab -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+   (alt) Shift+Tab out of menu: {'button_expanded': 'false', 'menu_visible': False, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+  RESULT: {"button_expanded": "false", "menu_visible": false, "benefits_submenu": {"expanded": "false", "visible": false}}
+
+===== language/mouse =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=c10ad1266f3c4b9ea74c370411bdfafa&version=2.11.4
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=c10ad1266f3c4b9ea74c370411bdfafa&version=2.11.4
+   clicked 'Français' -> https://www.canada.ca/fr.html (Accueil - Canada.ca)
+  RESULT: {"url": "https://www.canada.ca/fr.html", "title": "Accueil - Canada.ca"}
+
+===== language/keyboard =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=896f92d107f3468e89f2d6f880ee7adc&version=2.11.4
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=896f92d107f3468e89f2d6f880ee7adc&version=2.11.4
+   Tab x4 -> focus a "Français"
+   Enter on 'Français' -> https://www.canada.ca/fr.html (Accueil - Canada.ca)
+  RESULT: {"url": "https://www.canada.ca/fr.html", "title": "Accueil - Canada.ca", "tabs": 4}
+
+===== signin/mouse =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=fc0dd5c1595340bb9fc69d3155d1c512&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s04317424526968?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A38%3A56%205%20480&mid=783515923307255
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=fc0dd5c1595340bb9fc69d3155d1c512&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s03467079623715
+   clicked 'Sign in' button -> https://www.canada.ca/en/government/sign-in-online-account.html (Sign in to a Government of Canada online account - Canada.ca)
+  RESULT: {"url": "https://www.canada.ca/en/government/sign-in-online-account.html", "title": "Sign in to a Government of Canada online account - Canada.ca"}
+
+===== signin/keyboard =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=b37f4e530e5a41a48df3f2eb6331828b&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s08904523154332?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A39%3A22%205%20480&mid=502590577902420
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=b37f4e530e5a41a48df3f2eb6331828b&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s08123501606505
+   Tab x8 -> focus a.btn.btn-primary "Sign in"
+   Enter on 'Sign in' button -> https://www.canada.ca/en/government/sign-in-online-account.html (Sign in to a Government of Canada online account - Canada.ca)
+  RESULT: {"url": "https://www.canada.ca/en/government/sign-in-online-account.html", "title": "Sign in to a Government of Canada online account - Canada.ca", "tabs": 8}
+
+===== most-requested/mouse =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=c87bbdfa26774623a2a338ff3f2120bf&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s03136177834401?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A39%3A53%205%20480&mid=734299418684792
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=c87bbdfa26774623a2a338ff3f2120bf&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s0459170054700
+[SAFETY] ABORTED POST https://service1.chat.canada.ca/oprCns/getWidgetCfg.php
+[SAFETY] ABORTED POST https://service1.chat.canada.ca/oprCns/ccrBtnAvailability.php
+   clicked 'Get a passport' -> https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html (Canadian passports and other travel documents: Applying in Canada - Canada.ca)
+  RESULT: {"url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html", "title": "Canadian passports and other travel documents: Applying in Canada - Canada.ca"}
+
+===== most-requested/keyboard =====
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=4445792699724d6897388976d503f71b&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s04721091800063?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A40%3A20%205%20480&mid=637163721620544
+[SAFETY] ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=4445792699724d6897388976d503f71b&version=2.11.4
+[SAFETY] ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s06278937055813
+[SAFETY] ABORTED POST https://service1.chat.canada.ca/oprCns/getWidgetCfg.php
+[SAFETY] ABORTED POST https://service1.chat.canada.ca/oprCns/ccrBtnAvailability.php
+   Tab x12 -> focus a "Get a passport"
+   Enter on 'Get a passport' -> https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html (Canadian passports and other travel documents: Applying in Canada - Canada.ca)
+  RESULT: {"url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports.html", "title": "Canadian passports and other travel documents: Applying in Canada - Canada.ca", "tabs": 12}
+
+SAFETY LOG:
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=f218f14d59e94775b383a47576e9119b&version=2.11.4
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=59eddbb0f3ef4e8dab366d6e8acf7ed8&version=2.11.4
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=e7383b82af164881b2f9b2f426996728&version=2.11.4
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=5e687fa75f154297bba3b1a07f4371ce&version=2.11.4
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=7d1aa555fd5d4a96911ba716cf10b9bb&version=2.11.4
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://apps.canada.ca/search/querySuggest?organizationId=employmentandsocialdevelopmentcanadaproduction3vn562uw
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=729df0e5cbd84908b52e4dafb9a123d1&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=0927fcd6f6c24ac4897b05acacb764db&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=17bd030dc3d8433c8ba47a3c4217f000&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=9980e28736a3462683c535cc677f823e&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=90e6ae260bf64015bcb81d8f346d3e05&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=6b74a951746148f0b9d407f63d988ed3&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=380dfc003ad84069a355323b73758239&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s01746293654898?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A36%3A1%205%20480&mid=9055928675814663
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=380dfc003ad84069a355323b73758239&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s02170042659663
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=0afaa80bf85a46fa800c93360aa7dcc6&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s05531526476723?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A36%3A30%205%20480&mid=778361489600956
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=0afaa80bf85a46fa800c93360aa7dcc6&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s09092184144604
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=5689d12e0bef4180bd4ee82a436ae7ca&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=72742c151e6243bd8ed98e810363b1c4&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=bc3913bc0a0a433a804431b595956b62&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=c10ad1266f3c4b9ea74c370411bdfafa&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=c10ad1266f3c4b9ea74c370411bdfafa&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=896f92d107f3468e89f2d6f880ee7adc&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=896f92d107f3468e89f2d6f880ee7adc&version=2.11.4
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=fc0dd5c1595340bb9fc69d3155d1c512&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s04317424526968?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A38%3A56%205%20480&mid=783515923307255
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=fc0dd5c1595340bb9fc69d3155d1c512&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s03467079623715
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=b37f4e530e5a41a48df3f2eb6331828b&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s08904523154332?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A39%3A22%205%20480&mid=502590577902420
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=b37f4e530e5a41a48df3f2eb6331828b&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s08123501606505
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=c87bbdfa26774623a2a338ff3f2120bf&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s03136177834401?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A39%3A53%205%20480&mid=734299418684792
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=c87bbdfa26774623a2a338ff3f2120bf&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s0459170054700
+   ABORTED POST https://service1.chat.canada.ca/oprCns/getWidgetCfg.php
+   ABORTED POST https://service1.chat.canada.ca/oprCns/ccrBtnAvailability.php
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=4445792699724d6897388976d503f71b&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s04721091800063?AQB=1&ndh=1&pf=1&t=11%2F11%2F2026%2011%3A40%3A20%205%20480&mid=637163721620544
+   ABORTED POST https://canada.tt.omtrdc.net/rest/v1/delivery?client=canada&sessionId=4445792699724d6897388976d503f71b&version=2.11.4
+   ABORTED POST https://canada.sc.omtrdc.net/b/ss/canadalivemain/1/JS-2.27.0-LGU4/s06278937055813
+   ABORTED POST https://service1.chat.canada.ca/oprCns/getWidgetCfg.php
+   ABORTED POST https://service1.chat.canada.ca/oprCns/ccrBtnAvailability.php
+audit end 2026-12-11T19:40:30.899462Z

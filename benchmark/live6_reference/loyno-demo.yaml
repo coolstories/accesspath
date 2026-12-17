@@ -1,0 +1,329 @@
+site: loyno-demo
+audited_at: "2026-12-11T19:39:15Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 via Playwright (backend/.venv python), viewport 1280x860. Start
+  https://library.loyno.edu/accessibility-demo (HTTP 200, Drupal 8 page, no bot challenge). Scope = host
+  library.loyno.edu, path prefix /accessibility-demo. Each task ran on a fresh browser context, once by
+  mouse (page.mouse move/click/wheel) and once by keyboard (page.keyboard only). JS evaluation was used
+  only to observe state (activeElement, computed display/visibility/opacity, scrollY).
+  Pages load with domcontentloaded plus a wait, because the 'load' event sometimes hung on third-party
+  trackers.
+  Safety (scripts/loyno-demo/safety.py, own copy): it aborts every non-GET/HEAD/OPTIONS request, any
+  WebSocket, and any top-level or popup navigation leaving the prefix. Aborted in the final run:
+  about 630 analytics/tracker POST beacons (google-analytics, doubleclick, google.com/ccm, snapchat,
+  clarity.ms, go.graduate.loyno.edu Mautic), all page-load telemetry and none caused by my input.
+  Also aborted: 3 out-of-scope site-search navigations (GET /search/site?keys=books) and 2 popup
+  navigations to libraryh3lp.com chat. No WebSocket was seen. Full log in
+  scripts/loyno-demo/safety_log_full.txt.
+  Cookie banner (eu_cookie_compliance, "OK, I agree", fixed at the bottom of the viewport): left
+  untouched, with no consent given, in every run. It is not a task.
+  Files read: served HTML, rendered DOM, /themes/custom/loyola/js/loyola.js (menu, back-to-top and Tab
+  routing code), /themes/custom/loyola/css/loyola.css (dropdown reveal rules), eu_cookie_compliance.js,
+  and Drupal bootstrap theme.js / drupal.bootstrap.js, all saved in scripts/loyno-demo/source/. The
+  third-party libraryh3lp.js was saved for reference only.
+  Script: scripts/loyno-demo/audit.py; raw output in audit_output.txt.
+  Task selection: the page's own demo content has one interactive function, the hover title on "Enter
+  the raffle" (the page says "Move your cursor over the link to see the hover text"). The other
+  content links go off-site. The rest are site-chrome functions on the page: 3 utility dropdowns,
+  5 main-nav mega menus, a second-level flyout, closing a menu of each kind, site search, the Library
+  Chat button and Back to Top. Excluded: following any link, since every link target is outside the
+  /accessibility-demo prefix. Also excluded: the mobile menu button, which is display:none at 1280px,
+  and the skip link, which only appears on keyboard focus. Third-level submenus (for example People
+  and Places > Special Collections > Collections) never open by mouse hover or keyboard focus (they
+  stay display:none), so they are no function for either user.
+tasks:
+  - id: raffle-title-tooltip
+    task: See the hover text (title tooltip) of the "Enter the raffle" link in the Redundant Title Text demo.
+    page: /accessibility-demo
+    controls: >
+      <a href="https://www.louisianalottery.com/" title="The Louisiana Lottery Homepage">Enter the
+      raffle</a>. The text exists only in the native title attribute: no aria-describedby, no CSS or JS
+      tooltip.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "content shown only on hover: the link is focusable, but focusing it shows no tooltip; the title text is never rendered for keyboard focus"
+    keyboard_route: "same control (no other route exists)"
+    evidence: >
+      MOUSE: wheel-scrolled until the link was at y=436, then moved the pointer onto it. The link
+      matched :hover and elementFromPoint returned it. Its title is "The Louisiana Lottery Homepage",
+      which Chromium shows as a native tooltip on mouse hover. That tooltip is browser UI, so it is not
+      in the DOM or the headless screenshot (0 DOM elements contain the text).
+      KEYBOARD: from load, Tab x87 focused the link (:focus-visible true, :hover false). After 1.5s, no
+      DOM element rendered the title text. Shift+F10, ContextMenu and Escape changed nothing. The
+      title text is never shown visually to a keyboard-only user.
+    judgement: "Headless Chromium cannot capture the native tooltip, so mouse 'completed' rests on standard Chromium behaviour (title tooltips show on mouse hover) together with the observed :hover state and title attribute. Chromium does not show title tooltips on keyboard focus, so I judge keyboard as blocked (hover-only content). The text does reach screen readers as an accessible description, but a sighted keyboard-only user cannot see it."
+    notes: >
+      The demo's point is that the title is redundant. Activating the link would leave the site, so I
+      did not follow it.
+  - id: open-utility-apply-menu
+    task: Open the "Apply" dropdown in the top utility bar.
+    page: /accessibility-demo
+    controls: >
+      li.dropdown > a.dropdown-toggle "Apply" (href https://admissions.loyno.edu/, no aria-expanded) and
+      ul.dropdown-menu (5 links). It is revealed by CSS li.dropdown:hover / :focus-within (opacity 0 to 1).
+      There is no JS toggle.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: hovering the toggle at (342,21) changed the menu from opacity 0 to 1. Items: Undergraduate,
+      Graduate, Online Programs, Law, Professional and Continuing Studies.
+      KEYBOARD: Tab x4 focused "Apply" and the menu showed (opacity 1) through :focus-within. The next
+      Tab moved focus to "Undergraduate" with the menu still shown.
+    judgement: ""
+    notes: >
+      While hidden at opacity 0, the submenu links stay in the Tab order, but focusing any of them
+      reveals the menu, so focus is never invisible here. The toggle has no aria-expanded or
+      aria-haspopup.
+  - id: open-utility-resources-menu
+    task: Open the "Resources" dropdown in the top-right utility bar.
+    page: /accessibility-demo
+    controls: >
+      li.dropdown > a.dropdown-toggle "RESOURCES" (href="" which resolves to the current page) and
+      ul.dropdown-menu (5 links). It is revealed by CSS :hover / :focus-within.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: hovering the toggle at (912,0,156x90) showed the menu (opacity 1): Find Faculty/Staff,
+      Find Students, Bulletin, HowlConnect, Bookstore.
+      KEYBOARD: Tab x13 focused RESOURCES and the menu showed. The next Tab focused "Find
+      Faculty/Staff" with the menu still shown.
+    judgement: ""
+    notes: >
+      Pressing Enter on (or clicking) the toggle would reload the page, because href="". I did not use
+      it to open the menu.
+  - id: open-utility-login-menu
+    task: Open the "Log in to" dropdown in the top-right utility bar.
+    page: /accessibility-demo
+    controls: >
+      li.dropdown > a.dropdown-toggle "LOG IN TO" (href="") and ul.dropdown-menu (6 links). It is
+      revealed by CSS :hover / :focus-within.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: hovering at (1068,0) showed the menu: Single Sign On, Gmail, Canvas, Employee Web Services,
+      Zoom, LORA Self-Service.
+      KEYBOARD: Tab x19 focused LOG IN TO and the menu showed. The next Tab focused "Single Sign On"
+      with the menu still shown.
+    judgement: ""
+    notes: >
+      I did not follow any login link (out of scope; no logins).
+  - id: close-utility-menu
+    task: Close an open utility-bar dropdown ("Log in to").
+    page: /accessibility-demo
+    controls: >
+      Same li.dropdown. The menu hides when it loses :hover / :focus-within. No script handles Escape
+      for these menus.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "other route: move focus out of the dropdown (Shift+Tab, or Tab past its last item); Escape does nothing"
+    evidence: >
+      MOUSE: hover opened it, then moving the pointer to (640,500) returned the menu to opacity 0.
+      KEYBOARD: Tab x19 opened it on LOG IN TO. Escape left focus on the toggle with the menu still
+      shown. Shift+Tab moved focus to "Bookstore" (the previous dropdown's last item) and the Log-in
+      menu hid (opacity 0). Separately, Tab back onto the toggle and Tab x7 past the last item moved
+      focus to the next nav link and the menu hid.
+    judgement: "Escape does not close the menu, but moving focus away does, which is enough for a keyboard user to close it. I judge this passable and note the missing Escape handling."
+    notes: >
+      Shift+Tab out of one utility menu lands inside the previous one and opens it. That is normal for
+      a focus-within menu.
+  - id: open-main-resources-menu
+    task: Open the "Resources" mega menu in the main navigation bar.
+    page: /accessibility-demo
+    controls: >
+      li.dropdown.dropdown--main.navlevel--0 > a.parent--anchor "RESOURCES" (href /resources) and
+      div.dropdown-menu, which is display:none until li:hover / :focus-within / .focus-nav. No
+      aria-expanded.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: hovering at (211,90) showed the panel (display block, 1170x292): Online Support, Printing,
+      Library Computer Software, Portable Equipment.
+      KEYBOARD: Tab x28 focused RESOURCES and the panel showed through :focus-within. The next Tab
+      focused "Online Support" inside the panel.
+    judgement: ""
+    notes: >
+      The submenu links are display:none while closed, so they leave the Tab order. Focusing the
+      parent opens the panel and they become reachable. Enter on the parent would go to /resources
+      (out of scope), so I did not press it.
+  - id: open-main-services-menu
+    task: Open the "Services" mega menu in the main navigation bar.
+    page: /accessibility-demo
+    controls: >
+      li.dropdown--main.navlevel--0 > a.parent--anchor "SERVICES" (href /services) and div.dropdown-menu
+      (CSS hover / focus-within).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: hovering at (347,90) showed the panel: Borrowing, Course Materials, Interlibrary Loan,
+      Library Instruction.
+      KEYBOARD: Tab x35 focused SERVICES and the panel showed. The next Tab focused "Borrowing" inside
+      it.
+    judgement: ""
+    notes: ""
+  - id: open-main-people-places-menu
+    task: Open the "People and Places" mega menu in the main navigation bar.
+    page: /accessibility-demo
+    controls: >
+      li.dropdown--main.navlevel--0 > a.parent--anchor "PEOPLE AND PLACES" (href /people-and-places) and
+      div.dropdown-menu (CSS hover / focus-within).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: hovering at (466,90) showed the panel (1170x350) with 7 items, Faculty and Staff ... Rooms.
+      KEYBOARD: Tab x47 focused PEOPLE AND PLACES and the panel showed. The next Tab focused "Faculty
+      and Staff" inside it.
+    judgement: ""
+    notes: >
+      Third-level submenu under Special Collections & Archives > Collections: hovering "Collections"
+      (:hover true) left its .dropdown-menu display:none. By keyboard, Tab on Collections also left it
+      hidden, and the next Tab skipped to "About". No user can open it, so it is not a task.
+  - id: open-main-about-menu
+    task: Open the "About" mega menu in the main navigation bar.
+    page: /accessibility-demo
+    controls: >
+      li.dropdown--main.navlevel--0 > a.parent--anchor "ABOUT" (href /about) and div.dropdown-menu (CSS
+      hover / focus-within).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: hovering at (667,90) showed the panel with 7 items (Principal Library Policies ... Vision
+      and Values).
+      KEYBOARD: Tab x67 focused ABOUT and the panel showed. The next Tab focused "Principal Library
+      Policies" inside it.
+    judgement: ""
+    notes: ""
+  - id: open-main-news-events-menu
+    task: Open the "News & Events" mega menu in the main navigation bar.
+    page: /accessibility-demo
+    controls: >
+      li.dropdown--main.navlevel--0 > a.parent--anchor "NEWS & EVENTS" (href /news-events) and
+      div.dropdown-menu (CSS hover / focus-within).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: hovering at (766,90) showed the panel: News, Events, Leading Toward Justice.
+      KEYBOARD: Tab x75 focused NEWS & EVENTS and the panel showed. The next Tab focused "News" inside
+      it.
+    judgement: ""
+    notes: ""
+  - id: open-secondary-flyout
+    task: Open the second-level flyout "Online Support" inside the main-nav Resources menu.
+    page: /accessibility-demo
+    controls: >
+      li.dropdown.navlevel--1 > a.secondary--anchor "Online Support" and nested div.dropdown-menu
+      (display none, or flex on :hover / :focus-within) with links Off-Campus Access and Online Student
+      Support.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: hovering RESOURCES opened the panel (flyout still hidden). Moving the pointer down onto
+      "Online Support" (55,148) showed the flyout (display flex, 386x292 at x=456): Off-Campus Access,
+      Online Student Support.
+      KEYBOARD: Tab x29 focused "Online Support" and both the panel and the flyout showed. The next Tab
+      focused "Off-Campus Access" in the flyout, which stayed shown.
+    judgement: ""
+    notes: >
+      The same pattern serves the Interlibrary Loan, Library Instruction, Media Services, Special
+      Collections and Centers & Partners flyouts. All were reached in the full Tab walk.
+  - id: close-main-menu
+    task: Close an open main-nav mega menu ("Services").
+    page: /accessibility-demo
+    controls: >
+      Same li.dropdown--main. The menu hides when it loses :hover / :focus-within. loyola.js handles
+      Escape only for the mobile/quicklinks scroll-lock menus, not these.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "other route: move focus out of the menu (Shift+Tab back past the parent, or Tab past the last item); Escape does nothing"
+    evidence: >
+      MOUSE: hovering SERVICES showed it, then moving the pointer to (1000,600) set it to display:none.
+      KEYBOARD: Tab x35 then Tab put focus on "Borrowing" inside the open menu. Escape left focus on
+      Borrowing with the menu still shown. Shift+Tab x2 moved focus to RESOURCES (the previous
+      top-level item) and the Services menu went to display:none.
+    judgement: "Escape does not close it, but moving focus out does. I judge this passable and note the missing Escape handling."
+    notes: >
+      An open mega menu covers the page content below it (y 148 to about 500). A keyboard user can only
+      close it by tabbing through or back out of all its links.
+  - id: site-search
+    task: Search the library site for a word using the header search box.
+    page: /accessibility-demo
+    controls: >
+      form#search-block-form (GET /search/site): input#edit-keys type=search name=keys (sr-only label "I'm
+      looking for..."); button[type=submit] "Search" (icon-only, 12x12 glyph).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: clicked the input, typed "books", clicked the submit icon at (1135,113). Submission =
+      top-level GET https://library.loyno.edu/search/site?keys=books, aborted by safety because it is
+      outside the /accessibility-demo prefix.
+      KEYBOARD: Tab x80 focused input#edit-keys; typed "books", pressed Enter. Same request,
+      https://library.loyno.edu/search/site?keys=books (aborted). Other route: Tab to the Search button
+      and press Space gave the same request. Mouse and keyboard submitted identical parameters
+      (keys=books).
+    judgement: "The results page is outside scope, so I compared the submitted request rather than the results. The parameters were identical."
+    notes: >
+      The search input showed outline-style none on focus (seen in the Tab walk), a possible
+      focus-visibility issue that is visual only.
+  - id: open-library-chat
+    task: Open the "Library Chat" window from the main navigation bar.
+    page: /accessibility-demo
+    controls: >
+      div.libraryh3lp[jid=ajcu-consortium@chat.libraryh3lp.com] (the one shown at test time; libraryh3lp.js
+      picks which of 4 variants to show by online status) > a.btn[href="#"] with
+      onclick="window.open('https://libraryh3lp.com/chat/ajcu-consortium@...','AskUs',...); return false;"
+      "LIBRARY CHAT".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: clicking the button at (917,90,210x45) opened 1 popup window. Its navigation to
+      https://libraryh3lp.com/chat/ajcu-consortium@chat.libraryh3lp.com?skin=30100&profile=cs-loyolano&referer=...
+      was aborted by safety (out of scope). The opener stayed on /accessibility-demo.
+      KEYBOARD: Tab x79 focused "LIBRARY CHAT" (a[href="#"]), and Enter opened 1 popup with the same
+      URL (aborted).
+    judgement: "The chat itself is off-site and was not loaded. The observable outcome is the popup opening, which both methods triggered."
+    notes: >
+      Which chat variant is visible depends on the live status of the libraryh3lp queues. If all are
+      offline, a text-only "chat service is offline" message shows instead.
+  - id: back-to-top
+    task: Return to the top of the page with the "Back to Top" button after scrolling down.
+    page: /accessibility-demo
+    controls: >
+      div.back-to-top > a.back-to-top__button.scroll-link href="#page-top" (text "Back to Top", partly
+      sr-only), sticky at the right edge (1244,480). Smooth scroll comes from CSS (body.smoothscroll).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: at scrollY 0 the button is not shown (an ancestor is hidden). A wheel scroll to scrollY
+      966 showed it, and clicking it scrolled to scrollY 0 (URL #page-top).
+      KEYBOARD: Tab x82 focused the button, which is in the Tab order even while not visibly shown at
+      the top. End scrolled the window to scrollY 966 with focus still on the button, which was now
+      shown. Enter scrolled to scrollY 0 (URL #page-top). Focus then reset to BODY.
+    judgement: "A keyboard user reaches the same outcome with the same control. Its position in the Tab order (after the header, before main content) and the fact that it is invisible when focused at the top are visual or order issues, not blockers."
+    notes: >
+      The Home key reaches the same outcome without the button.

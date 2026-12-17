@@ -1,0 +1,182 @@
+chromium 145.0.7632.6
+status 200
+REQ document https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+REQ script https://www.canada.ca/etc/designs/canada/cdts/gcweb/rn/cdts/compiled/soyutils.js
+REQ script https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js
+REQ script https://www.canada.ca/etc/designs/canada/cdts/gcweb/rn/cdts/compiled/wet-en.js
+REQ script https://bati-itao.github.io/scripts/refTop.min.js
+REQ stylesheet https://bati-itao.github.io/css/a11y-dark.css
+REQ script https://bati-itao.github.io/scripts/highlight.min.js
+REQ stylesheet https://bati-itao.github.io/css/esdc-course.css
+REQ script https://bati-itao.github.io/scripts/appSearch.js
+REQ script https://bati-itao.github.io/scripts/esdc-course.js
+REQ script https://bati-itao.github.io/scripts/preFooter2.min.js
+REQ script https://bati-itao.github.io/scripts/preFooter.min.js
+REQ script https://bati-itao.github.io/scripts/appFooter.min.js
+REQ script https://bati-itao.github.io/scripts/refFooter.min.js
+REQ script https://bati-itao.github.io/scripts/bati-itao.min.js
+REQ stylesheet https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_2/wet-boew/css/theme.min.css
+REQ stylesheet https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_2/cdts/cdtsfixes.css
+REQ stylesheet https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_2/cdts/cdtsapps.css
+REQ script https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_2/wet-boew/js/jquery/2.2.4/jquery.min.js
+REQ script https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_2/wet-boew/js/wet-boew.min.js
+REQ script https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_2/wet-boew/js/theme.min.js
+REQ script https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_2/cdts/cdtscustom.js
+REQ stylesheet https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css
+REQ script https://www.canada.ca/etc/designs/canada/cdts/gcweb/v5_0_2/wet-boew/js/i18n/en.min.js
+{"tag": "A", "id": "", "cls": "wb-sl", "role": null, "tabindex": null, "href": "#wb-cont", "onclick": null, "aria": "", "text": "Skip to main content", "vis": true, "y": 10}
+{"tag": "A", "id": "", "cls": "wb-sl", "role": null, "tabindex": null, "href": "#wb-info", "onclick": null, "aria": "", "text": "Skip to \"About this Web application\"", "vis": true, "y": 10}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "keyboard-input-fr.html", "onclick": null, "aria": "", "text": "Fran\u00e7ais", "vis": true, "y": 10}
+{"tag": "A", "id": "", "cls": "app-name", "role": null, "tabindex": null, "href": "../../../index.html", "onclick": null, "aria": "", "text": "ESDC / IT Accessibility office", "vis": true, "y": 105}
+{"tag": "A", "id": "", "cls": "btn overlay-lnk", "role": "button", "tabindex": null, "href": "#mb-pnl", "onclick": null, "aria": "aria-controls=mb-pnl", "text": "Menu", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "../../../index.html", "onclick": null, "aria": "", "text": "Home", "vis": true, "y": 225}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "../../index.html", "onclick": null, "aria": "", "text": "Learning", "vis": true, "y": 225}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "../index.html", "onclick": null, "aria": "", "text": "Web accessibility course", "vis": true, "y": 225}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "index.html", "onclick": null, "aria": "", "text": "Module 10 - Input modalities", "vis": true, "y": 225}
+{"tag": "FORM", "id": "", "cls": "search-form", "role": "\u201dsearch\u201d", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Search", "vis": false, "y": 267}
+{"tag": "BUTTON", "id": "", "cls": "btn btn-default srchBtn", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Search", "vis": true, "y": 270}
+{"tag": "INPUT", "id": "search", "cls": "search-field", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "aria-label=Search course", "text": "", "vis": true, "y": 267}
+{"tag": "INPUT", "id": "", "cls": "", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "en", "vis": false, "y": 0}
+{"tag": "DETAILS", "id": "", "cls": "mrgn-bttm-lg on", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Table of contents Overview \u2013 Keyboard input Keyboard functio", "vis": true, "y": 411}
+{"tag": "SUMMARY", "id": "", "cls": "bg-info", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Table of contents", "vis": true, "y": 412}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#keyboard-input-overview", "onclick": null, "aria": "", "text": "Overview \u2013 Keyboard input", "vis": true, "y": 479}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#keyboard-functionality", "onclick": null, "aria": "", "text": "Keyboard functionality", "vis": true, "y": 512}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#native-html-links-controls", "onclick": null, "aria": "", "text": "Use native HTML links and controls", "vis": true, "y": 545}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#onclick-event-of-anchors-button", "onclick": null, "aria": "", "text": "Use the onclick event of anchors and buttons", "vis": true, "y": 578}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#mouse-event-handlers-with-keyboard", "onclick": null, "aria": "", "text": "Pair mouse event handlers with keyboard event handlers", "vis": true, "y": 611}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#good-example-pairing-mouse-keyboard", "onclick": null, "aria": "", "text": "Good example: Pairing mouse and keyboard events", "vis": true, "y": 644}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#bad-example-mouse-dependent-links", "onclick": null, "aria": "", "text": "Bad example: Mouse-dependent link", "vis": true, "y": 677}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#good-example-mouse-keyboard-event-handler", "onclick": null, "aria": "", "text": "Good example: Mouse and keyboard event handlers on a custom ", "vis": true, "y": 710}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#keyboard-trap", "onclick": null, "aria": "", "text": "Keyboard trap", "vis": true, "y": 743}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#bad-example-javascript-focus", "onclick": null, "aria": "", "text": "Bad example: JavaScript focus() traps the keyboard user", "vis": true, "y": 776}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#bad-example-javascript-keydown", "onclick": null, "aria": "", "text": "Bad example: JavaScript keydown() and event.preventDefault()", "vis": true, "y": 809}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#focus-management-with-javascript-injected-content", "onclick": null, "aria": "", "text": "Focus management with JavaScript-injected content", "vis": true, "y": 875}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#good-example-focus-mgmt-single-page", "onclick": null, "aria": "", "text": "Good example: Focus management in a single-page web applicat", "vis": true, "y": 908}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#good-example-focus-from-trigger-dialog", "onclick": null, "aria": "", "text": "Good example: Focus moved from trigger to dialog", "vis": true, "y": 941}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#focus-managed-on-dialog-using-keyboard", "onclick": null, "aria": "", "text": "Good example: Focus managed on a dialog using keyboard inter", "vis": true, "y": 974}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#keyboard-input-wcag", "onclick": null, "aria": "", "text": "Related WCAG resources", "vis": true, "y": 1007}
+{"tag": "BUTTON", "id": "expandAllButton", "cls": "btn btn-default wb-toggle wb-init wb-toggle-inited", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "aria-controls=details-1  details-2  details-3  details-4   details-5  details-6 ", "text": "Expand all details", "vis": true, "y": 1099}
+{"tag": "BUTTON", "id": "collapseAllButton", "cls": "btn btn-default wb-toggle wb-init wb-toggle-inited", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "aria-controls=details-1  details-2  details-3  details-4   details-5  details-6  ", "text": "Collapse all details", "vis": true, "y": 1099}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "../module3/navigation.html#focus-order", "onclick": null, "aria": "", "text": "What is focus?", "vis": true, "y": 1457}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "../module3/navigation.html#what-is-focus-order", "onclick": null, "aria": "", "text": "Focus order", "vis": true, "y": 1535}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "../module3/links.html#indicator", "onclick": null, "aria": "", "text": "Visual focus indicator", "vis": true, "y": 1612}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module6/validating-input.html#common-input", "onclick": null, "aria": "", "text": "Validating common input types", "vis": true, "y": 3153}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 3513}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 3676}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 3856}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 4019}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Example begins", "vis": true, "y": 5188}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "", "onclick": null, "aria": "", "text": "", "vis": true, "y": 5222}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Example ends", "vis": true, "y": 5300}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 5379}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 5598}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 5761}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Example begins", "vis": true, "y": 6152}
+{"tag": "IMG", "id": "", "cls": "img-link img-responsive", "role": null, "tabindex": null, "href": null, "onclick": "window.location.href='index.html'", "aria": "", "text": "", "vis": true, "y": 6152}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Example ends", "vis": true, "y": 6315}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 6389}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 6465}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 6500}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 6555}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Example begins", "vis": true, "y": 7018}
+{"tag": "INPUT", "id": "newName", "cls": "", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "", "vis": true, "y": 7018}
+{"tag": "SPAN", "id": "", "cls": "", "role": "button", "tabindex": "0", "href": null, "onclick": "handleCommand(event)", "aria": "", "text": "Add name", "vis": true, "y": 7019}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Example ends", "vis": true, "y": 7071}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 7150}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 7291}
+{"tag": "DETAILS", "id": "details-1", "cls": "grouped on mrgn-tp-md", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "View JavaScript", "vis": true, "y": 7295}
+{"tag": "SUMMARY", "id": "", "cls": "bg-info", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "View JavaScript", "vis": true, "y": 7295}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "DETAILS", "id": "details-2", "cls": "grouped on mrgn-tp-md", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "View CSS", "vis": true, "y": 7355}
+{"tag": "SUMMARY", "id": "", "cls": "bg-info", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "View CSS", "vis": true, "y": 7355}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 7987}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 8063}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 8636}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 8734}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 8769}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 8975}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/ARIA/apg/", "onclick": null, "aria": "", "text": "ARIA Authoring Practices Guide", "vis": true, "y": 9537}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/TR/wai-aria-1.1/#combobox", "onclick": null, "aria": "", "text": "combo box", "vis": true, "y": 9648}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/TR/wai-aria-1.1/#grid", "onclick": null, "aria": "", "text": "grid", "vis": true, "y": 9681}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/TR/wai-aria-1.1/#Listbox", "onclick": null, "aria": "", "text": "listbox", "vis": true, "y": 9714}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/TR/wai-aria-1.1/#menu", "onclick": null, "aria": "", "text": "menu", "vis": true, "y": 9747}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/TR/wai-aria-1.1/#menubar", "onclick": null, "aria": "", "text": "menubar", "vis": true, "y": 9780}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/TR/wai-aria-1.1/#radiobutton", "onclick": null, "aria": "", "text": "radio group", "vis": true, "y": 9813}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/TR/wai-aria-1.1/#tabpanel", "onclick": null, "aria": "", "text": "tabs", "vis": true, "y": 9846}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/TR/wai-aria-1.1/#TreeView", "onclick": null, "aria": "", "text": "tree view", "vis": true, "y": 9879}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/TR/wai-aria-1.1/#treegrid", "onclick": null, "aria": "", "text": "treegrid", "vis": true, "y": 9912}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "../module12/introduction.html", "onclick": null, "aria": "", "text": "module 12", "vis": true, "y": 9989}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 10542}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 10791}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 10826}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 11010}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code begins", "vis": true, "y": 11259}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Code ends", "vis": true, "y": 11314}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Example begins", "vis": true, "y": 11354}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://ableplayer.github.io/ableplayer/demos/video3.html", "onclick": null, "aria": "", "text": "Able Player Video Demo #3", "vis": true, "y": 11810}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Example ends", "vis": true, "y": 11851}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Example begins", "vis": true, "y": 12147}
+{"tag": "BUTTON", "id": "myBtn", "cls": "submit", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Submit", "vis": true, "y": 12147}
+{"tag": "DIV", "id": "myModal", "cls": "modal", "role": "dialog", "tabindex": null, "href": null, "onclick": null, "aria": "aria-labelledby=modal-title", "text": "Your form has been submitted Close", "vis": false, "y": 0}
+{"tag": "BUTTON", "id": "", "cls": "btn-close", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Close", "vis": false, "y": 0}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Example ends", "vis": true, "y": 12200}
+{"tag": "DETAILS", "id": "details-3", "cls": "grouped on mrgn-tp-md", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "View HTML", "vis": true, "y": 12244}
+{"tag": "SUMMARY", "id": "", "cls": "bg-info", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "View HTML", "vis": true, "y": 12244}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "DETAILS", "id": "details-4", "cls": "grouped on mrgn-tp-md", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "View CSS", "vis": true, "y": 12304}
+{"tag": "SUMMARY", "id": "", "cls": "bg-info", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "View CSS", "vis": true, "y": 12304}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "DETAILS", "id": "details-5", "cls": "grouped on mrgn-tp-md", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "View JavaScript", "vis": true, "y": 12364}
+{"tag": "SUMMARY", "id": "", "cls": "bg-info", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "View JavaScript", "vis": true, "y": 12364}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "P", "id": "", "cls": "wb-inv", "role": "separator", "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "DETAILS", "id": "details-6", "cls": "mrgn-tp-lg grouped on", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Related WCAG resources", "vis": true, "y": 12460}
+{"tag": "SUMMARY", "id": "", "cls": "bg-info", "role": null, "tabindex": null, "href": null, "onclick": null, "aria": "", "text": "Related WCAG resources", "vis": true, "y": 12460}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/WCAG21/Understanding/keyboard", "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/WCAG21/Understanding/no-keyboard-trap", "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/WCAG21/Techniques/general/G202", "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/WCAG21/Techniques/general/G90", "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/WCAG21/Techniques/general/G21", "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/WCAG21/Techniques/html/H91", "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/WCAG21/Techniques/client-side-script/SCR20", "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/WCAG21/Techniques/client-side-script/SCR29", "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/WCAG21/Techniques/client-side-script/SCR35", "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/WCAG21/Techniques/failures/F54", "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.w3.org/WAI/WCAG21/Techniques/failures/F42", "onclick": null, "aria": "", "text": "", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "mouse-input.html", "onclick": null, "aria": "", "text": "Previous - Mouse input", "vis": true, "y": 12528}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "touch-input.html", "onclick": null, "aria": "", "text": "Next - Touch/pointer input", "vis": true, "y": 12528}
+{"tag": "A", "id": "topBtn", "cls": "btn btn-primary btn-xs topBtn", "role": null, "tabindex": null, "href": "#wb-tphp", "onclick": null, "aria": "", "text": "Back to top", "vis": false, "y": 0}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "introduction.html", "onclick": null, "aria": "", "text": "Introduction", "vis": true, "y": 393}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "mouse-input.html", "onclick": null, "aria": "", "text": "Mouse input", "vis": true, "y": 437}
+{"tag": "A", "id": "", "cls": "list-group-item active", "role": null, "tabindex": null, "href": "keyboard-input.html", "onclick": null, "aria": "aria-current=page", "text": "Keyboard input", "vis": true, "y": 481}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "touch-input.html", "onclick": null, "aria": "", "text": "Touch/pointer input", "vis": true, "y": 525}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "voice-input.html", "onclick": null, "aria": "", "text": "Voice input", "vis": true, "y": 569}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "motion-actuation.html", "onclick": null, "aria": "", "text": "Motion actuation", "vis": true, "y": 613}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "best-practice-mod-10.html", "onclick": null, "aria": "", "text": "Best practice", "vis": true, "y": 657}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../module1/web-accessibility.html", "onclick": null, "aria": "", "text": "Module 1 - Accessibility fundamentals", "vis": true, "y": 772}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../module2/landmarks.html", "onclick": null, "aria": "", "text": "Module 2 \u2013 Page structure and semantics", "vis": true, "y": 839}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../module3/links.html", "onclick": null, "aria": "", "text": "Module 3 \u2013 Links and navigation", "vis": true, "y": 906}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../module4/tables-concepts.html", "onclick": null, "aria": "", "text": "Module 4 \u2013 Tables", "vis": true, "y": 973}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../module5/text-alternatives.html", "onclick": null, "aria": "", "text": "Module 5 \u2013 Images", "vis": true, "y": 1017}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../module6/forms-concepts.html", "onclick": null, "aria": "", "text": "Module 6 \u2013 Forms", "vis": true, "y": 1061}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../module7/introduction.html", "onclick": null, "aria": "", "text": "Module 7 \u2013 Visual design and colours", "vis": true, "y": 1105}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../module8/introduction.html", "onclick": null, "aria": "", "text": "Module 8 \u2013 Zoom and responsive design", "vis": true, "y": 1172}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../module9/introduction.html", "onclick": null, "aria": "", "text": "Module 9 - Audio, video, animation and motion", "vis": true, "y": 1239}
+{"tag": "A", "id": "", "cls": "list-group-item active", "role": null, "tabindex": null, "href": "introduction.html", "onclick": null, "aria": "", "text": "Module 10 - Input modalities", "vis": true, "y": 1306}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../module11/aria-live.html", "onclick": null, "aria": "", "text": "Module 11 - ARIA live and time limits", "vis": true, "y": 1373}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../sitemap/sitemap.html", "onclick": null, "aria": "", "text": "Site map", "vis": true, "y": 1511}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../best-practice/all-best-practice.html", "onclick": null, "aria": "", "text": "All best practices", "vis": true, "y": 1555}
+{"tag": "A", "id": "", "cls": "list-group-item", "role": null, "tabindex": null, "href": "../wcag/wcag-view.html", "onclick": null, "aria": "", "text": "WCAG view", "vis": true, "y": 1599}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://forms.office.com/Pages/ResponsePage.aspx?id=RljVnoGKRkKs2LGgGr_A0boIkf05d2hMgPf5vS0t1uBURFdNUjdHSVdLM1FITlBHVk1VU0E5OVlWNS4u", "onclick": null, "aria": "", "text": "Provide feedback on this course", "vis": true, "y": 12616}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://github.com/bati-itao/bati-itao.github.io/issues/new", "onclick": null, "aria": "", "text": "Log an issue on GitHub", "vis": true, "y": 12616}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://github.com/bati-itao/bati-itao.github.io", "onclick": null, "aria": "", "text": "Contribute to this project", "vis": true, "y": 12675}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://github.com/bati-itao/bati-itao.github.io/issues/new?title=Problem%20with%20site%3A%0A", "onclick": null, "aria": "", "text": "Report issues on this project", "vis": true, "y": 12675}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://github.com/bati-itao/bati-itao.github.io/issues/new?title=Suggestion%3A%0A", "onclick": null, "aria": "", "text": "Suggest a change on this project", "vis": true, "y": 12675}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.canada.ca/en/transparency/terms.html", "onclick": null, "aria": "", "text": "Terms and conditions", "vis": true, "y": 12754}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "https://www.canada.ca/en/transparency/privacy.html", "onclick": null, "aria": "", "text": "Privacy", "vis": true, "y": 12754}
+{"tag": "A", "id": "", "cls": "", "role": null, "tabindex": null, "href": "#wb-cont", "onclick": null, "aria": "", "text": "Top of Page", "vis": false, "y": 0}

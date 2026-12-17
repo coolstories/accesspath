@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event space · Lanternworks Commons</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f0f8; }
+.site-header { background: #3b2a5a; }
+main { border-radius: 14px; border-color: #d9d0ea; box-shadow: 0 6px 20px rgba(59,42,90,.08); }
+button, .btn { background: #6a4fa3; border-color: #6a4fa3; border-radius: 999px; padding: 8px 20px; }
+input[type=text], input[type=email], select, textarea { border-radius: 8px; }
+.site-footer a { color: #6a4fa3; }
+.aside { margin-top: 18px; font-size: 14px; }
+.avail { width: 100%; max-width: 520px; height: 150px; border: 1px solid #c9bde3; border-radius: 10px; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Lanternworks Commons</span><nav><a href="/sites/portal-cowork/home">Home</a></nav></header>
+<main>
+<h1>Event space enquiry</h1>
+<p class="lede">The ground-floor hall seats up to 120 and comes with a small kitchen.</p>
+<form id="ev" novalidate>
+  <div class="field"><label for="ev-org">Organiser name</label><input type="text" id="ev-org"></div>
+  <div class="field"><span class="label">Date</span>
+    <iframe class="avail" title="Venue availability" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;
+body { font: 14px system-ui, sans-serif; margin: 10px; color: #2b1f44; }
+.days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.days button { padding: 8px 0; border: 1px solid #6a4fa3; background: #fff; color: #2b1f44; border-radius: 8px; cursor: pointer; font: inherit; }
+.days button[aria-pressed=true] { background: #6a4fa3; color: #fff; }
+.days button:focus-visible { outline: 3px solid #c4570c; outline-offset: 1px; }
+p { margin: 0 0 8px; font-weight: 600; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p&gt;Hall availability, October&lt;/p&gt;
+&lt;div class=&quot;days&quot;&gt;
+&lt;button type=&quot;button&quot; data-day=&quot;Mon 5 Oct&quot; aria-pressed=&quot;false&quot;&gt;Mon 5&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-day=&quot;Tue 6 Oct&quot; aria-pressed=&quot;false&quot;&gt;Tue 6&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-day=&quot;Wed 7 Oct&quot; aria-pressed=&quot;false&quot;&gt;Wed 7&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-day=&quot;Thu 8 Oct&quot; aria-pressed=&quot;false&quot;&gt;Thu 8&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-day=&quot;Fri 9 Oct&quot; aria-pressed=&quot;false&quot;&gt;Fri 9&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-day=&quot;Mon 12 Oct&quot; aria-pressed=&quot;false&quot;&gt;Mon 12&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-day=&quot;Tue 13 Oct&quot; aria-pressed=&quot;false&quot;&gt;Tue 13&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-day=&quot;Wed 14 Oct&quot; aria-pressed=&quot;false&quot;&gt;Wed 14&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-day=&quot;Thu 15 Oct&quot; aria-pressed=&quot;false&quot;&gt;Thu 15&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-day=&quot;Fri 16 Oct&quot; aria-pressed=&quot;false&quot;&gt;Fri 16&lt;/button&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(function () {
+  var list = function () { return Array.prototype.slice.call(document.querySelectorAll(&#x27;button&#x27;)); };
+  document.addEventListener(&#x27;keydown&#x27;, function (e) {
+    if (e.key !== &#x27;Tab&#x27;) return;
+    e.preventDefault();
+    var items = list();
+    var i = items.indexOf(document.activeElement);
+    i = e.shiftKey ? (i &lt;= 0 ? items.length - 1 : i - 1) : (i + 1) % items.length;
+    items[i].focus();
+  });
+  document.querySelector(&#x27;.days&#x27;).addEventListener(&#x27;click&#x27;, function (e) {
+    var b = e.target.closest(&#x27;button&#x27;);
+    if (!b) return;
+    list().forEach(function (x) { x.setAttribute(&#x27;aria-pressed&#x27;, String(x === b)); });
+    if (parent &amp;&amp; parent.setVenueDay) parent.setVenueDay(b.getAttribute(&#x27;data-day&#x27;));
+  });
+})();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+    <p id="ev-out" class="hint" aria-live="polite">No date picked.</p></div>
+  <div class="field"><label for="ev-guests">Expected guests</label>
+    <select id="ev-guests"><option value="">Choose&hellip;</option><option>Up to 20</option><option>21&ndash;50</option><option>51&ndash;120</option></select></div>
+  <div class="field"><label for="ev-kind">What kind of event?</label><input type="text" id="ev-kind" placeholder="Workshop, launch, meetup&hellip;"></div>
+  <button type="submit">Send enquiry</button>
+</form>
+</main>
+<footer class="site-footer">Lanternworks Commons member services (fictional). <a href="/sites/portal-cowork/home">Member desk</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  let day = '';
+  window.setVenueDay = (d) => { day = d; document.getElementById('ev-out').textContent = 'Date: ' + d; };
+  Bench.wire(document.getElementById('ev'), () => {
+    if (!Bench.val('ev-org')) return 'Add the organiser name.';
+    if (!day) return 'Pick a date from the availability calendar.';
+    if (!Bench.val('ev-guests')) return 'Choose the expected number of guests.';
+    return { organiser: Bench.val('ev-org'), date: day, guests: Bench.val('ev-guests'), kind: Bench.val('ev-kind') };
+  }, 'Enquiry sent to the events team');
+})();
+</script>
+</body>
+</html>

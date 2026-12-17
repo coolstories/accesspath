@@ -1,0 +1,60 @@
+/* Shared styling for AccessPath synthetic benchmark sites. Visual only; no behaviour. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d1f23; background: #f6f6f4; }
+.site-header { background: #20343f; color: #fff; padding: 10px 24px; display: flex; align-items: center; gap: 24px; }
+.site-header .brand { font-weight: 700; font-size: 17px; }
+.site-header nav a { color: #e6f0f4; margin-right: 14px; text-decoration: none; }
+.site-header nav a:hover { text-decoration: underline; }
+main { max-width: 760px; margin: 24px auto; background: #fff; border: 1px solid #d8d8d4; padding: 24px 28px; }
+h1 { font-size: 22px; margin: 0 0 6px; }
+.lede { color: #4a4f57; margin: 0 0 18px; }
+.field { margin: 0 0 14px; }
+.field label, .field .label { display: block; font-weight: 600; margin-bottom: 4px; }
+.hint { color: #555b63; font-size: 13px; }
+input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea, .input-like {
+  font: inherit; padding: 7px 9px; border: 1px solid #8a8f96; border-radius: 3px; background: #fff; min-width: 260px; color: #1d1f23;
+}
+textarea { min-height: 70px; width: 100%; }
+button, .btn { font: inherit; padding: 8px 16px; border: 1px solid #20343f; background: #20343f; color: #fff; border-radius: 3px; cursor: pointer; display: inline-block; }
+button.secondary, .btn.secondary { background: #fff; color: #20343f; }
+:focus-visible { outline: 3px solid #c4570c; outline-offset: 2px; }
+.row { display: flex; gap: 12px; align-items: flex-end; }
+fieldset { border: 1px solid #c9c9c4; padding: 10px 14px; margin: 0 0 14px; }
+legend { font-weight: 600; padding: 0 4px; }
+.status { margin-top: 16px; padding: 12px 14px; border: 1px solid #2f6b3a; background: #eef7ef; }
+.error { color: #a1260d; font-size: 13px; margin-top: 4px; }
+.site-footer { max-width: 760px; margin: 0 auto 30px; color: #555b63; font-size: 13px; }
+.site-footer a { color: #20343f; margin-right: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* calendars */
+.calendar { position: absolute; z-index: 20; background: #fff; border: 1px solid #8a8f96; padding: 10px; box-shadow: 0 3px 10px rgba(0,0,0,.15); width: 300px; }
+.calendar .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 600; }
+.calendar .cal-nav { cursor: pointer; padding: 2px 10px; border: 1px solid #c9c9c4; background: #fff; color: #20343f; }
+.calendar table { border-collapse: collapse; width: 100%; }
+.calendar th { font-size: 12px; color: #555b63; font-weight: 600; }
+.calendar td { text-align: center; padding: 0; }
+.calendar .day { display: block; padding: 6px 0; cursor: pointer; border: 1px solid transparent; }
+.calendar .day:hover, .calendar td[aria-selected=true] .day, .calendar td.selected { background: #e3edf2; border-color: #20343f; }
+.calendar td.outside { color: #9a9ea5; }
+.calendar td[tabindex] { cursor: pointer; padding: 6px 0; }
+.calendar .cal-actions { margin-top: 8px; text-align: right; }
+/* overlays & dialogs */
+.backdrop { position: fixed; inset: 0; background: rgba(20, 25, 30, .55); z-index: 50; display: flex; align-items: center; justify-content: center; }
+.dialog { background: #fff; padding: 20px 24px; max-width: 520px; width: 92%; border: 1px solid #8a8f96; }
+.dialog h2 { margin-top: 0; font-size: 19px; }
+.dialog .actions { margin-top: 16px; display: flex; gap: 10px; justify-content: flex-end; }
+.listbox { list-style: none; margin: 2px 0 0; padding: 4px 0; border: 1px solid #8a8f96; background: #fff; position: absolute; z-index: 30; min-width: 260px; }
+.listbox li, .listbox [role=option], .menu [role=menuitem] { padding: 6px 10px; cursor: pointer; }
+.listbox li:hover, .listbox li.active, .listbox [aria-selected=true], .menu [role=menuitem]:focus { background: #e3edf2; }
+.menu { list-style: none; margin: 2px 0 0; padding: 4px 0; border: 1px solid #8a8f96; background: #fff; position: absolute; z-index: 30; min-width: 220px; }
+.relative { position: relative; }
+.card-group { display: flex; gap: 10px; flex-wrap: wrap; }
+.card { border: 1px solid #8a8f96; padding: 10px 14px; cursor: pointer; min-width: 150px; background: #fff; }
+.card.selected, .card:has(input:checked) { border: 2px solid #20343f; background: #e3edf2; }
+.slots { display: flex; gap: 8px; flex-wrap: wrap; }
+.slot { border: 1px solid #8a8f96; padding: 6px 12px; cursor: pointer; background: #fff; color: #1d1f23; }
+.slot[aria-checked=true], .slot.selected { background: #20343f; color: #fff; }
+.track { position: relative; height: 40px; background: #e7e9ec; border: 1px solid #8a8f96; width: 320px; user-select: none; }
+.thumb { position: absolute; top: 2px; left: 2px; width: 46px; height: 34px; background: #20343f; color: #fff; text-align: center; line-height: 34px; cursor: grab; }
+.track .track-label { position: absolute; left: 60px; top: 10px; color: #3d434a; font-size: 13px; pointer-events: none; }
+[hidden] { display: none !important; }

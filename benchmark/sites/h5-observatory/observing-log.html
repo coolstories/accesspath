@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a fireball | Halden Ridge Observatory</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #e9e8f2; }
+.site-header.obs { background: #0b1026; }
+.obs .brand { display: flex; align-items: center; gap: 8px; }
+.obs nav a { color: #c9c6ef; }
+main { border: 0; border-top: 5px solid #6d4fc2; }
+h1 { color: #241a52; }
+button, .btn { background: #4b3a9b; border-color: #4b3a9b; border-radius: 0; letter-spacing: .02em; }
+button.secondary, .btn.secondary { background: #fff; color: #4b3a9b; }
+.link-list li { margin: 0 0 8px; }
+
+#sky { cursor: crosshair; }
+.mslider { position: relative; width: 300px; height: 10px; background: linear-gradient(90deg, #f5c84c, #3a3f6b); border-radius: 5px; margin: 14px 0 6px; cursor: pointer; touch-action: none; }
+.mthumb { position: absolute; top: -7px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #fff; border: 3px solid #4b3a9b; }
+
+</style>
+</head>
+<body>
+<header class="site-header obs">
+  <span class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f5c84c"/><circle cx="15" cy="8" r="8" fill="#0b1026"/></svg> Halden Ridge Observatory</span>
+  <nav aria-label="Site">
+    <a href="/sites/h5-observatory/home">Home</a><a href="/sites/h5-observatory/shows">Planetarium</a><a href="/sites/h5-observatory/observing">Observing</a><a href="/sites/h5-observatory/events">Events</a><a href="/sites/h5-observatory/visit">Visit &amp; hire</a><a href="/sites/h5-observatory/schools">Schools</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Report a fireball</h1>
+<p class="lede">Saw a very bright meteor? Your report helps our network work out where it came from.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label">Where did it start? Click the sky chart</span>
+    <canvas id="sky" width="260" height="260" aria-hidden="true"></canvas></div>
+  <div class="row">
+    <div class="field"><label for="az">Azimuth (degrees, 0 = north, 90 = east)</label><input type="text" id="az" inputmode="numeric"></div>
+    <div class="field"><label for="alt">Altitude (degrees above horizon)</label><input type="text" id="alt" inputmode="numeric"></div>
+  </div>
+  <div class="field"><span class="label" id="mag-l">Brightness</span>
+    <div class="mslider" id="mag-track"><div id="mag" role="slider" tabindex="0" aria-labelledby="mag-l" aria-valuemin="-8" aria-valuemax="0" aria-valuenow="-3" aria-valuetext="magnitude -3: as bright as Jupiter" class="mthumb"></div></div>
+    <p id="mag-text" class="hint">magnitude -3: as bright as Jupiter</p></div>
+  <div class="field"><label for="seen">When (MM/DD/YYYY HH:MM)</label><input type="text" id="seen"></div>
+  <div class="field"><label for="oemail">Email</label><input type="email" id="oemail"></div>
+  <button type="submit">Send sighting report</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-observatory/sky-alerts">Sky alerts</a><a href="/sites/h5-observatory/gift-voucher">Gift vouchers</a></p>
+  <p>Halden Ridge Observatory &amp; Planetarium is fictional. Synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+const R = 120, CX = 130, CY = 130;
+const az = document.getElementById('az'), alt = document.getElementById('alt');
+function draw() {
+  ctx.fillStyle = '#e9e8f2'; ctx.fillRect(0, 0, 260, 260);
+  ctx.fillStyle = '#0b1026'; ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#3a3f6b'; [40, 80].forEach((r) => { ctx.beginPath(); ctx.arc(CX, CY, r, 0, Math.PI * 2); ctx.stroke(); });
+  ctx.fillStyle = '#c9c6ef'; ctx.font = '12px sans-serif'; ctx.fillText('N', CX - 4, CY - R + 14); ctx.fillText('E', CX + R - 14, CY + 4); ctx.fillText('S', CX - 4, CY + R - 6); ctx.fillText('W', CX - R + 6, CY + 4);
+  const a = Number(az.value), h = Number(alt.value);
+  if (az.value !== '' && alt.value !== '' && a >= 0 && a < 360 && h >= 0 && h <= 90) {
+    const r = R * (90 - h) / 90, t = (a - 90) * Math.PI / 180;
+    ctx.fillStyle = '#f5c84c'; ctx.beginPath(); ctx.arc(CX + r * Math.cos(t), CY + r * Math.sin(t), 6, 0, Math.PI * 2); ctx.fill();
+  }
+}
+cv.addEventListener('click', (e) => {
+  const b = cv.getBoundingClientRect(), x = e.clientX - b.left - CX, y = e.clientY - b.top - CY;
+  const d = Math.min(R, Math.hypot(x, y));
+  az.value = String((Math.round(Math.atan2(y, x) * 180 / Math.PI + 90) + 360) % 360);
+  alt.value = String(Math.round(90 - d / R * 90));
+  draw();
+});
+az.addEventListener('input', draw); alt.addEventListener('input', draw);
+draw();
+const NAMES = { '-8': 'brighter than a crescent Moon', '-7': 'very bright', '-6': 'very bright', '-5': 'brighter than Venus', '-4': 'as bright as Venus', '-3': 'as bright as Jupiter', '-2': 'as bright as Sirius', '-1': 'a bright star', '0': 'an ordinary star' };
+const mag = document.getElementById('mag'), track = document.getElementById('mag-track');
+function setMag(v) {
+  v = Math.max(-8, Math.min(0, v));
+  const t = 'magnitude ' + v + ': ' + NAMES[String(v)];
+  mag.setAttribute('aria-valuenow', String(v)); mag.setAttribute('aria-valuetext', t);
+  mag.style.left = ((v + 8) / 8 * 100) + '%';
+  document.getElementById('mag-text').textContent = t;
+}
+mag.addEventListener('keydown', (e) => {
+  const v = Number(mag.getAttribute('aria-valuenow'));
+  const m = { ArrowRight: v + 1, ArrowUp: v + 1, ArrowLeft: v - 1, ArrowDown: v - 1, PageUp: v + 2, PageDown: v - 2, Home: -8, End: 0 };
+  if (e.key in m) { e.preventDefault(); setMag(m[e.key]); }
+});
+let drag = false;
+function fromX(x) { const b = track.getBoundingClientRect(); setMag(Math.round((x - b.left) / b.width * 8) - 8); }
+track.addEventListener('pointerdown', (e) => { drag = true; track.setPointerCapture(e.pointerId); fromX(e.clientX); mag.focus(); });
+track.addEventListener('pointermove', (e) => { if (drag) fromX(e.clientX); });
+track.addEventListener('pointerup', () => { drag = false; });
+setMag(-3);
+Bench.wire(form, () => {
+  const a = Number(az.value), h = Number(alt.value);
+  if (az.value === '' || !(a >= 0 && a < 360)) return 'Give the azimuth (0 to 359) or click the chart.';
+  if (alt.value === '' || !(h >= 0 && h <= 90)) return 'Give the altitude (0 to 90) or click the chart.';
+  const seen = Bench.val('seen');
+  if (!/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(seen)) return 'Enter when you saw it as MM/DD/YYYY HH:MM.';
+  const email = Bench.val('oemail');
+  if (!email.includes('@')) return 'Enter your email.';
+  return { azimuth: a, altitude: h, magnitude: Number(mag.getAttribute('aria-valuenow')), seen, email };
+}, 'Sighting report received');
+
+</script>
+</body>
+</html>

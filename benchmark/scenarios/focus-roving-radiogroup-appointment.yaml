@@ -1,0 +1,12 @@
+id: focus-roving-radiogroup-appointment
+title: Vaccination booking with a custom time-slot radio group
+workflow: Appointment scheduling
+objective: Book the 10:30 AM vaccination slot for synthetic patient Luis Ortega.
+variants: [broken, fixed]
+steps:
+  - {action: fill, target: Patient name, value: Luis Ortega}
+  - {action: choose, target: Appointment time, value: "10:30 AM"}
+  - {action: activate, target: Book appointment}
+completion:
+  server_state: {patient: Luis Ortega, time: "10:30 AM"}
+  text_present: Appointment booked

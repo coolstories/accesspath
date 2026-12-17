@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Update your address</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header.bar{position:sticky;top:0;height:170px;background:#036;color:#fff;z-index:5;padding:8px}#topfield{margin-top:900px}</style></head>
+<body><header class="bar"><a href="#main" style="color:#fff">Skip to form</a> <strong>Town services</strong></header><main id="main"><h1>Update your address</h1>
+
+<form id="f">
+ <div id="topfield" class="field"><label for="town">Town</label><input id="town" autocomplete="off"></div>
+ <div id="gap"></div>
+ <div class="field"><label for="street">Street</label><input id="street" autocomplete="off"></div>
+ <div style="height:1400px"></div>
+ <button type="submit">Save address</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+// After a pointer scroll that puts Street a third of the way down the viewport, Town's centre lands about 90px from
+// the top: inside the viewport, under the 170px sticky header.
+(function(){const gap=document.getElementById('gap'); gap.style.height='0px';
+  const town=document.getElementById('town').getBoundingClientRect(), street=document.getElementById('street').getBoundingClientRect();
+  const want=Math.round(window.innerHeight/3) - 90, have=street.top - (town.top + town.height/2);
+  gap.style.height=Math.max(0, want - have)+'px';})();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+  const t=document.getElementById('town').value, s=document.getElementById('street').value; if(!t||!s) return;
+  apSubmit('sticky',{town:t,street:s});});
+</script></body></html>

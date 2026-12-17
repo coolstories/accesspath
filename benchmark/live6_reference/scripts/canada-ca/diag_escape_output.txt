@@ -1,0 +1,38 @@
+=== escape-from-first-item
+   Tab x7 -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+   Enter -> focus a "Jobs and the workplace" [aria-expanded=true]
+   Escape -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=true]
+      state: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+   Escape -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=true]
+      state: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+   Escape -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=true]
+      state: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+      events check: {'cls': 'wb-init wb-data-ajax-replace-inited', 'disp': 'block'}
+   Enter -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+      after Enter on button: {'button_expanded': 'false', 'menu_visible': False, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+=== escape-from-submenu-item
+   Tab x8 -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+   Enter -> focus a "Jobs and the workplace" [aria-expanded=true]
+   ArrowRight -> focus a "Jobs"
+   ArrowDown -> focus a "Job Bank"
+   Escape -> focus a "Jobs and the workplace" [aria-expanded=true]
+      state: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+   Escape -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=true]
+      state: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+   Escape -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=true]
+      state: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+      events check: {'cls': 'wb-init wb-data-ajax-replace-inited', 'disp': 'block'}
+   Enter -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+      after Enter on button: {'button_expanded': 'false', 'menu_visible': False, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+=== escape-from-button-after-shift-tab
+   Tab x8 -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+   Enter -> focus a "Jobs and the workplace" [aria-expanded=true]
+   Escape -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=true]
+      state: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+   Escape -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=true]
+      state: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+   Escape -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=true]
+      state: {'button_expanded': 'true', 'menu_visible': True, 'benefits_submenu': {'expanded': 'false', 'visible': False}}
+      events check: {'cls': 'wb-init wb-data-ajax-replace-inited', 'disp': 'block'}
+   Enter -> focus button#mainMenuBtn "MAIN MENU" [aria-expanded=false]
+      after Enter on button: {'button_expanded': 'false', 'menu_visible': False, 'benefits_submenu': {'expanded': 'false', 'visible': False}}

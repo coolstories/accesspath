@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antifouling | Saltmarsh Reach Marina</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eaf1f4; }
+.site-header { background: #0f2a3d; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .02em; }
+.site-header nav a { color: #cfe6f2; }
+main { border-top: 4px solid #2a8c9c; }
+h1 { color: #0f2a3d; }
+button, .btn { background: #155e75; border-color: #155e75; }
+button.secondary { background: #fff; color: #155e75; }
+.m-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+.m-tile, .m-card-link { display: block; border: 1px solid #9bb7c4; padding: 12px 14px; text-decoration: none; color: #0f2a3d; background: #f7fbfc; }
+.m-tile span, .m-card-link span { display: block; color: #4a6572; font-size: 13px; }
+.m-card-link { cursor: pointer; }
+.m-card-link:hover, .m-tile:hover { background: #e2eff3; }
+.links { padding-left: 18px; } .links li { margin: 6px 0; }
+
+
+.swatches { display: flex; gap: 10px; }
+.sw { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #c9d6db; cursor: pointer; display: inline-block; }
+.sw.on { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #155e75; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-marina/home">Saltmarsh Reach Marina</a><nav aria-label="Main"><a href="/sites/h6-marina/berthing">Berthing</a> <a href="/sites/h6-marina/boatyard">Boatyard</a> <a href="/sites/h6-marina/tides">Tides</a> <a href="/sites/h6-marina/office">Contact</a></nav></header>
+<main id="main">
+
+<h1>Antifouling by the yard team</h1>
+<p class="lede">We apply hard or eroding antifoul while your boat is ashore. Pick a colour from our stock.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="fboat2">Boat name</label><input id="fboat2" type="text"></div>
+  <div class="field"><label for="fband">Hull length</label><select id="fband"><option value="">Choose</option><option>Under 8 m</option><option>8 to 10 m</option><option>10 to 12 m</option><option>Over 12 m</option></select></div>
+  <div class="field"><span class="label">Colour</span><div class="swatches" id="swatches"><span class="sw" id="sw-navy" data-colour="Navy" title="Navy" style="background:#1f2d5c"></span><span class="sw" id="sw-red" data-colour="Signal red" title="Signal red" style="background:#a3241c"></span><span class="sw" id="sw-black" data-colour="Black" title="Black" style="background:#1b1b1b"></span><span class="sw" id="sw-blue" data-colour="Ocean blue" title="Ocean blue" style="background:#1d5f8a"></span><span class="sw" id="sw-green" data-colour="Racing green" title="Racing green" style="background:#1f4d33"></span><span class="sw" id="sw-white" data-colour="White" title="White" style="background:#f4f4f0"></span></div>
+    <p class="hint" id="sw-out">No colour chosen.</p></div>
+  <fieldset><legend>Coats</legend>
+    <label><input type="radio" name="coats" value="1"> One coat</label>
+    <label><input type="radio" name="coats" value="2"> Two coats (recommended)</label></fieldset>
+  <button type="submit" id="afsubmit">Order antifouling</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-marina/berth-visitor">Visitor berths</a> <a href="/sites/h6-marina/fuel">Fuel dock</a> <a href="/sites/h6-marina/office">Marina office</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+let colour = '';
+document.getElementById('swatches').addEventListener('click', e => {
+  const s = e.target.closest('.sw'); if (!s) return;
+  document.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === s));
+  colour = s.dataset.colour; document.getElementById('sw-out').textContent = 'Colour: ' + colour;
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('fboat2') || !Bench.val('fband')) return 'Enter the boat and its length.';
+  if (!colour) return 'Choose a colour.';
+  const c = document.querySelector('input[name=coats]:checked'); if (!c) return 'Choose how many coats.';
+  return { boat: Bench.val('fboat2'), length_band: Bench.val('fband'), colour, coats: c.value };
+}, 'Antifouling ordered');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report damage | Kestrel Car Hire</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f1efec; }
+.kh-top { background: #262a2f; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+.kh-brand { color: #ff8a3d; font-weight: 800; font-size: 20px; text-decoration: none; text-transform: uppercase; letter-spacing: .08em; }
+.kh-top nav a { color: #f3f3f3; text-decoration: none; margin-left: 18px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+.kh-top nav a:hover { color: #ff8a3d; }
+main { border: 0; border-left: 6px solid #d9661f; }
+h1 { font-size: 24px; text-transform: uppercase; letter-spacing: .03em; }
+button, .btn { background: #d9661f; border-color: #b14f12; border-radius: 4px; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; font-weight: 700; }
+button.secondary { background: #fff; color: #b14f12; }
+.fleet-card { border: 1px solid #c7c2bb; border-radius: 8px; padding: 16px; margin: 16px 0; cursor: pointer; background: #fff7f1; }
+.fleet-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.kh-links li { margin: 8px 0; }
+
+#dr-car .panel { fill: #f3efe9; stroke: #262a2f; stroke-width: 2; cursor: pointer; }
+#dr-car .panel:hover { fill: #ffd9bf; }
+#dr-car .panel.hit { fill: #d9661f; }
+.dr-tools { margin-bottom: 4px; }
+.dr-tools button { padding: 2px 10px; }
+.dr-rich { min-height: 80px; border: 1px solid #8a8f96; padding: 8px; background: #fff; }
+</style>
+</head>
+<body>
+<header class="kh-top">
+  <a class="kh-brand" href="/sites/h6-carhire/home">Kestrel</a>
+  <nav aria-label="Primary">
+    <a href="/sites/h6-carhire/quote">Get a quote</a>
+    <a href="/sites/h6-carhire/branch-finder">Branches</a>
+    <a href="/sites/h6-carhire/upgrade">Upgrades</a>
+    <a href="/sites/h6-carhire/account">Manage booking</a>
+  </nav>
+</header>
+<main>
+<h1>Report damage</h1>
+<p class="lede">Tell us about any damage before or after your hire so it is not charged to you by mistake.</p>
+<form id="dr-form" novalidate>
+  <div class="field"><label for="dr-ref">Booking reference</label><input id="dr-ref" type="text" placeholder="KH-"></div>
+  <div class="field"><span class="label">Where is the damage?</span>
+    <p class="hint">Click each damaged panel on the diagram.</p>
+    <svg id="dr-car" viewBox="0 0 300 420" width="240" height="336">
+      <rect class="panel" data-panel="Front bumper" x="60" y="10" width="180" height="40" rx="10"></rect>
+      <rect class="panel" data-panel="Bonnet" x="60" y="55" width="180" height="80" rx="10"></rect>
+      <rect class="panel" data-panel="Roof" x="70" y="140" width="160" height="140" rx="10"></rect>
+      <rect class="panel" data-panel="Boot" x="60" y="285" width="180" height="80" rx="10"></rect>
+      <rect class="panel" data-panel="Rear bumper" x="60" y="370" width="180" height="40" rx="10"></rect>
+      <rect class="panel" data-panel="Left side" x="10" y="60" width="45" height="300" rx="10"></rect>
+      <rect class="panel" data-panel="Right side" x="245" y="60" width="45" height="300" rx="10"></rect>
+    </svg>
+    <p>Marked: <strong id="dr-out">nothing yet</strong></p></div>
+  <div class="field"><span class="label" id="dr-desc-l">What happened?</span>
+    <div class="dr-tools"><button type="button" class="secondary" data-cmd="bold" aria-label="Bold"><b>B</b></button>
+      <button type="button" class="secondary" data-cmd="italic" aria-label="Italic"><i>I</i></button></div>
+    <div id="dr-desc" class="dr-rich" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="dr-desc-l"></div></div>
+  <button type="submit">Send damage report</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-carhire/manage-booking">Change a booking</a>
+  <a href="/sites/h6-carhire/branch-finder">Find a branch</a>
+  <span>Kestrel Car Hire is fictional; no vehicles are hired from this synthetic site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const marked = new Set();
+  const svg = document.getElementById('dr-car');
+  svg.addEventListener('pointerup', function (e) {
+    const p = e.target.closest('.panel');
+    if (!p) return;
+    const n = p.dataset.panel;
+    if (marked.has(n)) marked.delete(n); else marked.add(n);
+    p.classList.toggle('hit', marked.has(n));
+    document.getElementById('dr-out').textContent = marked.size ? Array.from(marked).join(', ') : 'nothing yet';
+  });
+  document.querySelectorAll('.dr-tools button').forEach(function (b) {
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function () { document.getElementById('dr-desc').focus(); document.execCommand(b.dataset.cmd); });
+  });
+  Bench.wire(document.getElementById('dr-form'), function () {
+    const ref = Bench.val('dr-ref'), desc = document.getElementById('dr-desc').innerText.trim();
+    if (!ref) return 'Enter your booking reference.';
+    if (!marked.size) return 'Mark at least one damaged panel.';
+    if (desc.length < 5) return 'Describe what happened.';
+    return { ref: ref, panels: Array.from(marked).join(', '), description: desc };
+  }, 'Damage report received');
+})();
+</script>
+</body>
+</html>

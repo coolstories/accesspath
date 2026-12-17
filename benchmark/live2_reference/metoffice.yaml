@@ -1,0 +1,97 @@
+site: metoffice
+audited_at: 2026-12-10T18:55:22Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900, locale en-GB). Every context aborted POST/PUT/PATCH/DELETE and
+  WebSocket connections (none were attempted on www.metoffice.gov.uk in these runs). After the initial load of
+  https://www.metoffice.gov.uk/, every top-level navigation leaving host www.metoffice.gov.uk was aborted and recorded,
+  including in-scope URLs that redirect off the host (in-scope navigations were fetched without following redirects
+  and the Location checked). Keyboard runs used only page.keyboard and read document.activeElement after each key.
+  Mouse runs used page.mouse.move/click on element centres. Cookie banner: on every load a "This website uses cookies"
+  slide-out appears and the page puts focus inside it (first focused element: the IAB TCF link). Mouse runs clicked
+  "Reject All"; keyboard runs pressed Tab 3 times (cookie policy link, Accept All, Reject All) and Enter, after which
+  the banner closed and focus fell to <body>; all keyboard Tab counts below are counted from that point. Scope note:
+  the forecast pages, the map pages and the units Settings page live on a different host (weather.metoffice.gov.uk;
+  the Settings gear button goes to www.metoffice.gov.uk/settings, which 301-redirects to
+  weather.metoffice.gov.uk/settings). Those navigations were aborted, so tasks that end there are judged by the
+  captured navigation target, and a "change temperature units" task was not included because it cannot be performed
+  inside the scope. Scripts and their printed output are in scripts/metoffice/ (task_*.py, task_*.out).
+tasks:
+  - id: find-forecast-exeter
+    task: Look up the forecast for Exeter with the "Find a forecast" place search, choosing "Exeter (Devon)" from the suggestions.
+    page: /
+    controls: "\"Search for a place\" input #location-search-input (aria-autocomplete=list), suggestion list #suggested-results (ul of li role=menuitem tabindex=-1, each containing a link to weather.metoffice.gov.uk/forecast/<geohash>), search submit button #location-search-submit"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked the place box (612,396) and typed "Exeter"; after 2.5 s five suggestions showed (Exeter Met Office
+      (Devon), Exeter (Devon), Exeter Airport (Devon), Exeter Airport - Climate Station (Devon), Exeter Youth Hostel
+      (Devon)) and the live region read "5 suggested locations listed below. ...". Clicking "Exeter (Devon)" (644,539)
+      captured a navigation to https://weather.metoffice.gov.uk/forecast/gcj2x8gt4 (the Exeter forecast; aborted
+      because it is on another host).
+      Keyboard: Tab 16 (skip link, logo, 5 top links, 6 menu tabs, Settings, search icon) focused the place input.
+      Typed "Exeter": the same five suggestions appeared. ArrowDown 1 moved focus to the link "Exeter Met Office
+      (Devon)", ArrowDown 2 to "Exeter (Devon)", and Enter captured the same navigation to
+      https://weather.metoffice.gov.uk/forecast/gcj2x8gt4. Also checked: typing "Exeter" and pressing Enter in the box
+      without choosing captured a navigation to the first suggestion's forecast (.../forecast/gcj88fw61, Exeter Met
+      Office). Keys: Tab, typing, ArrowDown, Enter.
+    notes: >
+      Works well by keyboard: arrows move real focus into the suggestion links and Enter follows them; results are
+      announced in a polite live region. Minor: the list uses role=menu/menuitem rather than listbox/option, and the
+      input does not expose aria-expanded or aria-activedescendant. The forecast itself is on weather.metoffice.gov.uk
+      (out of scope), so completion is judged by the captured navigation to the Exeter forecast URL. In scope, the
+      site search page /search?query=Exeter also lists the same places under "Looking for a weather forecast?".
+  - id: open-maps-menu
+    task: Open the "Maps & charts" menu in the main navigation and follow its "UK weather map" link.
+    page: /
+    controls: "second-row menu tabs (a.menu-tab with href and aria-controls=menu-panel-...), mega-menu panel with links"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hovering "Maps & charts" did not open anything; clicking it (537,226) opened its panel (UK forecast, UK
+      weather map, Cloud cover map, ...) without navigating. Clicking "UK weather map" (406,390) captured a navigation
+      to https://weather.metoffice.gov.uk/maps-and-charts/uk-weather-map (aborted, other host).
+      Keyboard: Tab 10 focused "Maps & charts" (focus alone opens nothing). Enter opened the same panel and kept focus on
+      the tab (no navigation). 8 more Tabs (Climate, Specialist forecasts, Learn about..., Settings, search icon, the
+      panel heading link "MAPS & CHARTS", UK forecast) reached "UK weather map", and Enter captured the same
+      navigation. Escape with the panel open did nothing (panel stayed open, focus stayed on the tab).
+      Keys: Tab, Enter, Escape.
+    notes: >
+      Not blocking, but: the menu tabs are links that act as disclosure buttons with no aria-expanded state; the panel
+      sits after the remaining tabs, Settings and Search in the Tab order, so 5 unrelated stops come before its links;
+      Escape does not close it.
+  - id: read-long-range-forecast
+    task: Expand "Tuesday 15 Dec - Thursday 24 Dec" in the "UK long range weather forecast" section to read it.
+    page: /
+    controls: "accordion header buttons (<button aria-expanded> inside h3) controlling role=region panels"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Before: aria-expanded=false, panel aria-hidden=true, height 2 px. Mouse: clicking the header (468,450) gave
+      aria-expanded=true, panel 284 px, text "A north-to-south split is likely at the start of the period, with milder
+      conditions across...". Keyboard: Tab 23 (through the header, place box, its Search button, "Use my current
+      location", "updating your preferences", the news card, the map link, the 5-day header) focused the button
+      "Tuesday 15 Dec - Thursday 24 Dec"; Enter expanded it (same text, 284 px). Space collapsed it and Space again
+      expanded it. Keys: Tab, Enter, Space.
+    notes: Native buttons with aria-expanded; no keyboard problem found.
+  - id: site-search-next-page
+    task: Search the site for "climate change" with the header search, then go to the next page of results.
+    page: / then /search?query=climate+change
+    controls: "search icon button #search-button (name from inner span role=img aria-label \"Expand search\"), input #site-search-input-large-screen, submit button (tabindex=-1), results pager link \"Next\""
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked the search icon (1256,226); the input appeared with focus. Typed "climate change" and clicked the
+      submit icon (1180,226): /search?query=climate+change showed "Search results (4380) Page 1 of 438". Clicking
+      "Next" (1103,450) loaded /search?query=climate%20change&page=2 showing "Search results (4369) Page 2 of 437", first
+      result "Climate change in your area".
+      Keyboard: Tab 15 focused the search icon button; Enter revealed the input and moved focus into it. Typed
+      "climate change", Enter: the same results page ("Search results (4380) Page 1 of 438"), focus on <body>. Tab 28
+      reached "Next"; Enter loaded page 2 ("Search results (4369) Page 2 of 437"). Keys: Tab, Enter, typing.
+    notes: >
+      Not blocking: the submit icon in the search field has tabindex=-1 (Enter in the field submits instead). The total
+      changes between pages (4380 vs 4369), a site quirk unrelated to input method.

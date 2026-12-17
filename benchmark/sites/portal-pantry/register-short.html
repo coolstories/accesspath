@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick registration · Hollowbrook Community Pantry</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #fbf5ec; font-size: 16px; }
+.site-header { background: #7a3e12; }
+main { border: 2px dashed #e2c9a6; }
+h1 { color: #7a3e12; }
+button, .btn { background: #b5541b; border-color: #b5541b; border-radius: 6px; }
+.site-footer a { color: #7a3e12; }
+.aside { margin-top: 18px; font-size: 15px; }
+
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Hollowbrook Community Pantry</span><nav><a href="/sites/portal-pantry/home">Home</a></nav></header>
+<main>
+<h1>Quick household registration</h1>
+<p class="lede">The essentials only. You can add more detail at your first visit.</p>
+<form id="rs" novalidate>
+  <div class="field"><label for="rs-name">Main contact</label><input type="text" id="rs-name"></div>
+  <div class="field"><label for="rs-size">People in the household</label>
+    <select id="rs-size"><option value="">Choose&hellip;</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+  <div class="field"><label for="rs-street">Street and number</label><input type="text" id="rs-street"></div>
+  <div class="field"><label for="rs-ward">Ward</label>
+    <select id="rs-ward"><option value="">Choose&hellip;</option><option>North ward</option><option>River ward</option><option>Hill ward</option></select></div>
+  <button type="submit">Send registration</button>
+</form>
+</main>
+<footer class="site-footer">Hollowbrook Community Pantry is a fictional organisation. <a href="/sites/portal-pantry/home">Back to the pantry</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+Bench.wire(document.getElementById('rs'), () => {
+  const f = { contact: Bench.val('rs-name'), size: Bench.val('rs-size'), street: Bench.val('rs-street'), ward: Bench.val('rs-ward') };
+  if (!f.contact || !f.size) return 'Tell us the main contact and household size.';
+  if (!f.street || !f.ward) return 'Tell us where you live.';
+  return f;
+}, 'Registration received');
+</script>
+</body>
+</html>

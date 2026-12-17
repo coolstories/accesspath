@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move-out inventory report | Brightwater Lettings</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f2ef; font-family: Georgia, 'Times New Roman', serif; }
+.site-header { background: #2b2d33; border-bottom: 4px solid #e0674b; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .04em; }
+.site-header nav a { color: #f3d9d2; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+button, .btn { background: #e0674b; border-color: #c3533a; color: #fff; border-radius: 0; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; }
+button.secondary { background: #fff; color: #c3533a; }
+.home-card { border: 1px solid #d9d4cc; padding: 14px; margin: 12px 0; background: #fffdf9; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px dotted #c9c2b6; }
+.links-list a { color: #b4452c; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #555; }
+
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.col { border: 1px dashed #b3aa9c; min-height: 230px; padding: 8px; background: #fbf9f6; }
+.col h3 { margin: 0 0 8px; font-size: 15px; }
+.item { border: 1px solid #8a8f96; background: #fff; padding: 6px 10px; margin-bottom: 6px; cursor: grab; touch-action: none; user-select: none; }
+.item.lift { box-shadow: 0 4px 10px rgba(0,0,0,.25); position: relative; z-index: 5; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-lettings/home">Brightwater Lettings</a><nav aria-label="Main"><a href="/sites/h6-lettings/search">Find a home</a><a href="/sites/h6-lettings/tenants">Tenants</a><a href="/sites/h6-lettings/landlords">Landlords</a></nav></header>
+<main>
+
+<h1>Move-out inventory report</h1><p class="lede">Drag each item into the column that matches its condition. We compare this with the check-in inventory.</p>
+<form id="f" novalidate>
+<div class="board">
+<div class="col" id="col-todo"><h3>To check</h3><div class="item" data-item="Sofa">Sofa</div><div class="item" data-item="Dining table">Dining table</div><div class="item" data-item="Oven">Oven</div><div class="item" data-item="Carpets">Carpets</div><div class="item" data-item="Curtains">Curtains</div><div class="item" data-item="Mattress">Mattress</div></div>
+<div class="col bin" id="bin-good" data-bin="good"><h3>Good condition</h3></div>
+<div class="col bin" id="bin-attn" data-bin="attention"><h3>Needs attention</h3></div>
+</div>
+<div class="field"><label for="mo-date">Move-out date</label><select id="mo-date"><option value="">Choose a date</option><option>Friday 30 October</option><option>Saturday 31 October</option><option>Monday 2 November</option></select></div>
+<div class="field"><label for="mo-addr">Forwarding address</label><textarea id="mo-addr"></textarea></div>
+<button type="submit">Submit move-out report</button>
+</form>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-lettings/repair">Report a repair</a><a href="/sites/h6-lettings/viewing">Book a viewing</a><span>Brightwater Lettings Ltd (synthetic site).</span></footer>
+<script>
+
+let dragging = null, sx = 0, sy = 0;
+document.querySelectorAll('.item').forEach((it) => {
+  it.addEventListener('pointerdown', (e) => { dragging = it; sx = e.clientX; sy = e.clientY; it.classList.add('lift'); e.preventDefault(); });
+});
+document.addEventListener('pointermove', (e) => { if (dragging) dragging.style.transform = 'translate(' + (e.clientX - sx) + 'px,' + (e.clientY - sy) + 'px)'; });
+document.addEventListener('pointerup', (e) => {
+  if (!dragging) return;
+  const bin = document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest('.bin')).find(Boolean);
+  dragging.style.transform = ''; dragging.classList.remove('lift');
+  if (bin) bin.append(dragging);
+  dragging = null;
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (document.querySelectorAll('#col-todo .item').length) return 'Sort every item into a column.';
+  if (!Bench.val('mo-date')) return 'Choose your move-out date.';
+  if (!Bench.val('mo-addr')) return 'Enter a forwarding address.';
+  const names = (id) => Array.from(document.querySelectorAll('#' + id + ' .item')).map((i) => i.dataset.item).join(', ');
+  return { good: names('bin-good'), attention: names('bin-attn'), date: Bench.val('mo-date'), forwarding: Bench.val('mo-addr') };
+}, 'Move-out report submitted');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+[project]
+name = "accesspath"
+version = "0.1.0"
+description = "Differential accessibility testing: can a user actually complete the task?"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi==0.116.1",
+    "uvicorn==0.35.0",
+    "playwright==1.58.0",
+    "pydantic==2.12.5",
+    "pyyaml>=6.0.2",
+    "httpx>=0.28.1",
+    "sse-starlette>=2.2.1",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.70"]
+# Public cloud deployment (deploy/): palette re-encoding of PNG screenshots before they are stored.
+cloud = ["pillow>=11"]
+
+[dependency-groups]
+dev = [
+    "pytest==9.0.2",
+    "pytest-asyncio>=1.0.0",
+]
+
+[project.scripts]
+accesspath = "accesspath.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["accesspath"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+# Import the package from the source tree even when the editable-install .pth file is skipped
+# (macOS can flag it hidden; Python >= 3.11.8 ignores hidden .pth files).
+pythonpath = ["."]
+markers = ["browser: tests that launch a real Chromium browser", "e2e: end-to-end UI tests",
+           "live: makes a real (paid) LLM API call; excluded by default, run with -m live"]
+addopts = "-m 'not live'"

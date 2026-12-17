@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Initial the form</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>#ini{border:1px solid #555;touch-action:none;display:block}</style></head>
+<body><main id="main"><h1>Initial here</h1>
+<canvas id="ini" width="200" height="80"></canvas>
+<p><button type="button" id="wipe">Clear</button> <button type="button" id="file">File the form</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const c=document.getElementById('ini'), g=c.getContext('2d'); let down=false;
+const at=(e)=>{ const r=c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]; };
+c.addEventListener('pointerdown',(e)=>{ down=true; const [x,y]=at(e); g.beginPath(); g.moveTo(x,y); });
+c.addEventListener('pointermove',(e)=>{ if(!down) return; const [x,y]=at(e); g.lineWidth=3; g.lineTo(x,y); g.stroke(); });
+window.addEventListener('pointerup',()=>{ down=false; });
+document.getElementById('wipe').addEventListener('click',()=>g.clearRect(0,0,c.width,c.height));
+document.getElementById('file').addEventListener('click',()=>{ const d=g.getImageData(0,0,c.width,c.height).data; let ink=0; for(let i=3;i<d.length;i+=4) if(d[i]) ink++;
+  if(ink>20) apSubmit('initials-pad',{initialled:'yes'}); });
+</script></body></html>

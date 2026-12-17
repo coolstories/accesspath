@@ -1,0 +1,34 @@
+site: pja-aria-modal-bad
+audited_at: 2026-12-10T19:02:02Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900). Every context aborted POST/PUT/PATCH/DELETE and WebSocket
+  connections. After the initial load, every top-level navigation leaving /demos/aria-modal-bad was to be aborted and
+  recorded (none occurred). Keyboard runs used only page.keyboard and read document.activeElement after each key. Mouse
+  runs used page.mouse at element centres. The page has no scripts at all (document.scripts.length 0; only a jQuery
+  Mobile stylesheet); its HTML was read (scripts/pja-aria-modal-bad/source/page.html). A capturing click listener and
+  a MutationObserver were attached only to observe whether anything happened. Scripts and raw output:
+  scripts/pja-aria-modal-bad/audit.py, audit_output.txt.
+tasks:
+  - id: open-hamburger-menu
+    task: Open the menu with the "Hamburger" button, choose a menu item (Home or Contact), and close the menu.
+    page: /demos/aria-modal-bad.html
+    controls: "<button>Hamburger</button> (no handler); <nav role=\"dialog\" aria-modal=\"true\"> containing <div style=\"display:none\"> with links Home and Contact (href=\"\")"
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    evidence: >
+      Mouse: hovering "Hamburger" changed nothing. Clicking it fired a click event on the button but nothing else
+      happened: no DOM mutation (MutationObserver count 0), the menu <div> stayed display:none, 0 menu links visible,
+      no navigation. A second click: same. The <nav> has height 0.
+      Keyboard: the Tab cycle is 5 stops (< Back to Demos, Learn more at PaulJAdam.com >, Hamburger, Nothing button,
+      Nothing link), then BODY; the hidden Home/Contact links are never in it. Tab 3 focused "Hamburger"; Enter and
+      Space each fired a click event on it (same as the mouse), and ArrowDown, Tab/Shift+Tab and Escape changed
+      nothing: menu still display:none, 0 mutations. Keys: Tab, Shift+Tab, Enter, Space, ArrowDown, Escape.
+    notes: >
+      Verdict could_not_determine because the task cannot be completed by anyone: the page has no script, the
+      Hamburger button does nothing and the menu can never be shown, by mouse or keyboard. There is no
+      keyboard-specific barrier: the keyboard reaches and activates the button exactly as the mouse does (click event
+      fired by Enter and Space). The demo's stated problem (role=dialog with aria-modal=true left in the page while
+      its content is hidden, which can make screen readers treat the rest of the page as inert) is a screen-reader
+      issue, not assessed here. "Nothing button" and "Nothing link" (href="") have no meaningful action either.

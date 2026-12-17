@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pick a colour</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.tile{display:inline-block;cursor:pointer;border:2px solid #ccc;padding:4px}.tile.on{border-color:#036}</style></head>
+<body><main id="main"><h1>Choose a paint colour (synthetic)</h1>
+<!-- BLOCKED: the tiles are plain divs with a click handler only (no role, no tabindex, no keys). -->
+<div id="tiles">
+<div class="tile" data-c="Sage"><svg width="40" height="30"><rect class="sw" width="40" height="30" fill="#9a9"/></svg> Sage</div>
+<div class="tile" data-c="Clay"><svg width="40" height="30"><rect class="sw" width="40" height="30" fill="#b76"/></svg> Clay</div>
+</div>
+<p><button type="button" id="go">Order sample</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+</script>
+<script>
+let pick='';
+document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{ document.querySelectorAll('.tile').forEach(x=>x.classList.remove('on')); t.classList.add('on'); pick=t.dataset.c; }));
+document.getElementById('go').addEventListener('click',()=>{ if(pick) apSubmit('icon-div-only',{colour:pick}); });
+</script></body></html>

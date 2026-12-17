@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose a picnic area</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#map{border:1px solid #889;cursor:crosshair}</style></head>
+<body><main id="main"><h1>Choose a picnic area</h1>
+<form id="f">
+ <p>Click an area on the park plan.</p>
+ <canvas id="map" width="400" height="240" aria-label="Park plan"></canvas>
+ <p id="zone-out">No area chosen.</p>
+ <button type="submit">Book area</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const cv=document.getElementById('map'), g=cv.getContext('2d'); const Z=[['Lakeside',0,0],['Orchard',200,0],['Meadow',0,120],['Woodland',200,120]]; let zone='';
+function draw(){ Z.forEach(([n,x,y])=>{ g.fillStyle=n===zone?'#9cf':'#efe'; g.fillRect(x,y,200,120); g.strokeRect(x,y,200,120); g.fillStyle='#000'; g.font='16px sans-serif'; g.fillText(n,x+60,y+64); }); }
+cv.addEventListener('pointerdown',e=>{ const r=cv.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top; const z=Z.find(([n,zx,zy])=>x>=zx&&x<zx+200&&y>=zy&&y<zy+120);
+  if(z){ zone=z[0]; draw(); document.getElementById('zone-out').textContent='Area: '+zone; } });
+draw();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!zone) return; apSubmit('canvas-zones',{area:zone});});
+</script></body></html>

@@ -1,0 +1,28 @@
+id: focus-offscreen-menu-stops
+title: Contact form on a page with an off-canvas menu
+workflow: Nonprofit contact
+objective: Send a volunteering inquiry for synthetic person Ada Lin.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Your name
+  value: Ada Lin
+- action: fill
+  target: Email address
+  value: ada.lin@example.test
+- action: select
+  target: Topic
+  value: Volunteering
+- action: fill
+  target: Message
+  value: I can help on weekends.
+- action: activate
+  target: Send message
+completion:
+  server_state:
+    name: Ada Lin
+    email: ada.lin@example.test
+    topic: Volunteering
+  text_present: Message sent

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Find your address</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.sugg{list-style:none;padding:0;width:18rem}.sugg li{padding:4px 8px;border:1px solid #ccd;cursor:pointer}</style></head>
+<body><main id="main"><h1>Find your address</h1>
+<form id="f">
+ <div class="field"><label for="st">Street address</label><input id="st" autocomplete="off"></div>
+ <ul id="sugg" class="sugg"></ul>
+ <div class="field"><label for="notes">Delivery notes</label><input id="notes" autocomplete="off"></div>
+ <button type="submit">Use this address</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const ADDRS = ['12 Lantern Row', '3 Mill Lane', '40 Orchard Way', '7 Quarry Close'];
+const st = document.getElementById('st'), ul = document.getElementById('sugg');
+st.addEventListener('input', () => {
+  const q = st.value.trim().toLowerCase(); ul.innerHTML = '';
+  if (q.length < 2) return;
+  for (const a of ADDRS.filter(a => a.toLowerCase().includes(q))) {
+    const li = document.createElement('li'); li.textContent = a;
+    li.addEventListener('click', () => { st.value = a; ul.innerHTML = ''; });
+    ul.appendChild(li);
+  }
+});
+Bench.wire(document.getElementById('f'), () => ADDRS.includes(st.value) ? {address: st.value} : 'Choose an address from the list.',
+  'Address saved');
+</script></body></html>

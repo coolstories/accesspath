@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Alerts</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>#sw{position:relative;width:300px;height:36px;background:#eee;border-radius:18px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;user-select:none}
+#nub{position:absolute;left:126px;top:2px;width:48px;height:32px;border-radius:16px;background:#246;color:#fff;text-align:center;line-height:32px;touch-action:none}</style></head>
+<body><main id="main"><h1>Text alerts</h1>
+<div id="sw"><b>Mute</b><div id="nub" tabindex="0">&#8596;</div><b>Notify</b></div>
+<p id="sw-out">Slide to choose.</p>
+<p><button type="button" id="keep">Keep this choice</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const nub=document.getElementById('nub'); let x0=null, off=0, choice='';
+nub.addEventListener('pointerdown',(e)=>{ x0=e.clientX-off; try{nub.setPointerCapture(e.pointerId);}catch(_){} e.preventDefault(); });
+nub.addEventListener('pointermove',(e)=>{ if(x0===null) return; off=Math.max(-120,Math.min(120,e.clientX-x0)); nub.style.transform='translateX('+off+'px)'; });
+nub.addEventListener('pointerup',()=>{ if(x0===null) return; x0=null; choice=off>90?'notify':off<-90?'mute':''; off=choice==='notify'?120:choice==='mute'?-120:0;
+  nub.style.transform='translateX('+off+'px)'; if(choice) document.getElementById('sw-out').textContent='Alerts: '+choice; });
+document.getElementById('keep').addEventListener('click',()=>{ if(choice) apSubmit('switch-knob',{alerts:choice}); });
+</script></body></html>

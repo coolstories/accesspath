@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Nights</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>How many nights?</h1>
+<div class="field"><span class="label">Nights</span>
+  <div class="stepper" id="nights"><span class="st" data-d="-1">−</span><output id="n">1</output><span class="st" data-d="1">+</span></div></div>
+<div class="field"><span class="label">Rooms</span>
+  <div class="stepper" id="rooms"><span class="st" data-d="-1">−</span><output id="r">1</output><span class="st" data-d="1">+</span></div></div>
+<p><span class="note">Prices include breakfast.</span></p>
+</main>
+<script>
+for (const box of document.querySelectorAll('.stepper')) box.addEventListener('pointerdown', (e) => {
+  const s = e.target.closest('.st'); if (!s) return; const o = box.querySelector('output'); o.textContent = Math.max(1, +o.textContent + +s.dataset.d); });
+</script></body></html>

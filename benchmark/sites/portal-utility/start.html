@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Start service (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Lakeside Water</span>
+  <nav aria-label="Main"><a href="/sites/portal-utility/home">Home</a><a href="/sites/portal-utility/help">Help</a></nav>
+</header>
+<main>
+  <h1>Start service</h1>
+  <form id="st" novalidate>
+    <div class="field"><label for="saddr">Service address</label><input id="saddr" type="text" autocomplete="off"></div>
+    <div class="field"><label for="sdate">Start date</label><input id="sdate" type="date"></div>
+    <div class="field"><label for="stype">Property type</label>
+      <select id="stype"><option value="">Choose…</option><option>House</option><option>Apartment</option><option>Business</option></select></div>
+    <button type="button" id="notes-btn" aria-expanded="false" aria-controls="notes-panel">Add access notes (optional)</button>
+    <div id="notes-panel" hidden><div class="field"><label for="snotes">Access notes</label><input id="snotes" type="text" autocomplete="off"></div></div>
+    <div class="field"><label for="semail">Email</label><input id="semail" type="email" autocomplete="off"></div>
+    <button type="submit">Start service</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const nb = document.getElementById('notes-btn');
+  nb.addEventListener('click', () => {
+    const open = nb.getAttribute('aria-expanded') === 'true';
+    nb.setAttribute('aria-expanded', String(!open));
+    document.getElementById('notes-panel').hidden = open;
+  });
+  Bench.wire(document.getElementById('st'), () => {
+    const f = { address: Bench.val('saddr'), start_date: Bench.val('sdate'), property: Bench.val('stype'), email: Bench.val('semail') };
+    if (Object.values(f).some((v) => !v)) return 'Please complete every required field.';
+    f.notes = Bench.val('snotes');
+    return f;
+  }, 'Service request received');
+</script>
+</body>
+</html>

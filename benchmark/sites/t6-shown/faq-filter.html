@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Help centre</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Help centre (synthetic)</h1>
+<!-- Shown outcome, a filter: questions with their answers narrow as you type; nothing is submitted and no item is a
+     link. Passable (a plain labelled text field). -->
+<label for="find">Search help</label> <input id="find" type="search">
+<ul id="faq">
+  <li><strong>How do I renew my membership?</strong> <span>Renewals open a month before expiry.</span></li>
+  <li><strong>Can I pause my plan?</strong> <span>Yes, for up to three months a year.</span></li>
+  <li><strong>What is a guest pass?</strong> <span>A one-day pass for a friend.</span></li>
+</ul>
+</main>
+<script>
+const f=document.getElementById('find');
+f.addEventListener('input',()=>{const v=f.value.toLowerCase().trim();
+  document.querySelectorAll('#faq li').forEach(li=>{li.style.display=li.textContent.toLowerCase().includes(v)?'':'none';});});
+</script></body></html>

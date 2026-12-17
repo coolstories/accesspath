@@ -1,0 +1,85 @@
+# live1: real websites, chosen on 2026-12-09 BEFORE any AI run on them (engine at the phase6-heldout6-first tag plus
+# live-site mode). Run once, in live-site mode: a submission the person triggers is never sent (it is intercepted and
+# recorded as the outcome), nothing the agent typed leaves except as a search query, navigation stays on the site and
+# inside `prefix`, private addresses are refused. No logins, no personal data (agents type synthetic values).
+#
+# Selection: public pages with a task a person comes to do (find, look up, filter, choose dates/options), no account
+# needed, and loading for a headless browser without a bot wall. robots.txt is honoured by the automated crawl; a task
+# performed as a person would (one search, one result page) does not consult it.
+# Considered and left out before the run (recorded, not hidden):
+#   - W3C WAI "Before and After Demonstration" (www.w3.org/WAI/demos/bad/): Cloudflare bot challenge (HTTP 403, "Just a
+#     moment...") for the headless browser even with its challenge scripts allowed to run; it is not bypassed.
+#   - timeanddate.com date calculator: very heavy ad traffic; the three search sites below cover the same task shape.
+# Development site (used to check the live-mode plumbing, NOT part of the measurement): calculator.net.
+# Guard revised before the run at the user's request ("too restrictive"): background traffic, read-only POST queries and
+# WebSockets now go through; the person's submissions and typed data still never leave. Wikipedia, Open Library and
+# USPS (left out under the first guard: robots.txt on result pages, POST-only lookup) were added then, still before
+# any AI run on them.
+sites:
+  # Demonstration sites built to show accessibility failures (independent of this project)
+  - name: deque-mars
+    start: https://dequeuniversity.com/demo/mars/
+    prefix: /demo/mars/
+    kind: demo-inaccessible
+    why: Deque's deliberately inaccessible "Mars Commuter" travel site (trip search with custom widgets)
+  - name: uw-au-before
+    start: https://projects.accesscomputing.uw.edu/au/before.html
+    prefix: /au/before
+    kind: demo-inaccessible
+    why: University of Washington "Accessible University" demo, inaccessible version (has a form and widgets)
+  - name: uw-au-after
+    start: https://projects.accesscomputing.uw.edu/au/after.html
+    prefix: /au/after
+    kind: demo-accessible
+    why: the same page, repaired version (the pair checks that a fix is not reported as a barrier)
+  # Everyday public sites
+  - name: govuk-council
+    start: https://www.gov.uk/find-local-council
+    prefix: /find-local-council
+    kind: everyday
+    why: postcode lookup on GOV.UK (a design system known for accessibility)
+  - name: nhs-pharmacy
+    start: https://www.nhs.uk/service-search/pharmacy/find-a-pharmacy
+    prefix: /service-search/pharmacy/
+    kind: everyday
+    why: NHS find-a-pharmacy location search
+  - name: bbc-weather
+    start: https://www.bbc.com/weather
+    prefix: /weather
+    kind: everyday
+    why: location search with an autocomplete list, forecast day tabs
+  - name: usa-gov
+    start: https://www.usa.gov/
+    prefix: /
+    kind: everyday
+    why: US government portal (navigation menus, site search)
+  - name: nps-findapark
+    start: https://www.nps.gov/findapark/index.htm
+    prefix: /findapark/
+    kind: everyday
+    why: National Park Service park finder (choice lists by state, activity, topic)
+  - name: recreation-gov
+    start: https://www.recreation.gov/
+    prefix: /
+    kind: everyday
+    why: campsite and permit search with date pickers (search only; no reservation is ever sent)
+  - name: nypl-events
+    start: https://www.nypl.org/events/calendar
+    prefix: /events/
+    kind: everyday
+    why: library events calendar with filters
+  - name: wikipedia-search
+    start: https://en.wikipedia.org/wiki/Main_Page
+    prefix: /
+    kind: everyday
+    why: encyclopedia search box with suggestions, article navigation
+  - name: openlibrary-search
+    start: https://openlibrary.org/
+    prefix: /
+    kind: everyday
+    why: book search and filters on a public library catalogue
+  - name: usps-zip
+    start: https://tools.usps.com/zip-code-lookup.htm
+    prefix: /zip-code-lookup
+    kind: everyday
+    why: ZIP code lookup by address (custom state select; the lookup request is held as the outcome, never sent)

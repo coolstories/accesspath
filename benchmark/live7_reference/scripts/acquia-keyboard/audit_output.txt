@@ -1,0 +1,502 @@
+audit started 2026-12-12T10:38:42.119643Z
+browser: chromium 145.0.7632.6
+
+=== COOKIE BANNER: decline by keyboard ===
+  banner present: 1
+    Tab x3 -> focus: BUTTON#truste-consent-required [Decline All]
+  after Enter on Decline All: banner present: 0 url https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard
+
+=== FULL TAB ORDER (fresh page) ===
+    1 A [Skip to content] href=#skip-to-content
+    2 A [Docs] href=/
+    3 BUTTON#radix-_r_9o_-trigger-radix-_r_9p_ [Product Guides] expanded=false
+    4 BUTTON#radix-_r_9o_-trigger-radix-_r_9q_ [Resources] expanded=false
+    5 BUTTON#radix-_r_9o_-trigger-radix-_r_9r_ [Legal and Security] expanded=false
+    6 BUTTON#radix-_r_9o_-trigger-radix-_r_9s_ [Support] expanded=false
+    7 BUTTON [Notifications]
+    8 BUTTON [Acquia Copilot - AI Assistant] haspopup=dialog expanded=false
+    9 BUTTON [Search documentation] expanded=false
+   10 A [Web Governance] href=/node/58071
+   11 A [Accessibility guide] href=/web-governance/accessibility-guide
+   12 A [Getting started] href=/web-governance/getting-started
+   13 A [Documentation] href=/web-governance/overview
+   14 BUTTON#radix-_r_en_-trigger-radix-_r_er_ [Releases] expanded=false
+   15 A [Developers] href=/web-governance/acquia-web-governance-developers
+   16 BUTTON#radix-_r_en_-trigger-radix-_r_et_ [Legal guide] expanded=false
+   17 BUTTON [Help] haspopup=dialog expanded=false
+   18 A [Subscribe to RSS Feed] href=/rss/9a26ec1a-cd69-42ad-98a4-b556749c73a7
+   19 BUTTON [Close sidebar]
+   20 A [Accessibility guide] href=/web-governance/accessibility-guide
+   21 A [2.1.1 Keyboard] href=/web-governance/211-keyboard
+   22 A [Can all functionality be operated with keyboa] href=/web-governance/can-all-functionality-be-operated-keyboard
+   23 BUTTON [Close sidebar]
+   24 A [The help article for my check is missing] href=/web-governance/help-article-my-check-missing
+   25 A [PDF checks] href=/web-governance/pdf-checks
+   26 BUTTON [Toggle PDF checks submenu] expanded=false
+   27 A [1.1.1 Non-text content] href=/web-governance/111-non-text-content
+   28 BUTTON [Toggle 1.1.1 Non-text content submenu] expanded=false
+   29 A [1.2.1 Audio-only and video-only (prerecorded)] href=/web-governance/121-audio-only-and-video-only-prerecorded
+   30 BUTTON [Toggle 1.2.1 Audio-only and video-only (prerecorded) submenu] expanded=false
+   31 A [1.2.2 Captions (prerecorded)] href=/web-governance/122-captions-prerecorded
+   32 BUTTON [Toggle 1.2.2 Captions (prerecorded) submenu] expanded=false
+   33 A [1.2.3 Audio description or media alternative ] href=/web-governance/123-audio-description-or-media-alternative-prerecorded
+   34 BUTTON [Toggle 1.2.3 Audio description or media alternative (prerecorded) submenu] expanded=false
+   35 A [1.2.4 Captions (live)] href=/web-governance/124-captions-live
+   36 BUTTON [Toggle 1.2.4 Captions (live) submenu] expanded=false
+   37 A [1.2.5 Audio Description (Prerecorded)] href=/web-governance/125-audio-description-prerecorded
+   38 BUTTON [Toggle 1.2.5 Audio Description (Prerecorded) submenu] expanded=false
+   39 A [1.2.6 Sign Language (Prerecorded)] href=/web-governance/126-sign-language-prerecorded
+   40 BUTTON [Toggle 1.2.6 Sign Language (Prerecorded) submenu] expanded=false
+   41 A [1.2.7 Extended audio description] href=/web-governance/127-extended-audio-description
+   42 BUTTON [Toggle 1.2.7 Extended audio description submenu] expanded=false
+   43 A [1.2.8 Media alternative (prerecorded)] href=/web-governance/128-media-alternative-prerecorded
+   44 BUTTON [Toggle 1.2.8 Media alternative (prerecorded) submenu] expanded=false
+   45 A [1.2.9 Audio-only (live)] href=/web-governance/129-audio-only-live
+   46 BUTTON [Toggle 1.2.9 Audio-only (live) submenu] expanded=false
+   47 A [1.3.1 Info and relationships] href=/web-governance/131-info-and-relationships
+   48 BUTTON [Toggle 1.3.1 Info and relationships submenu] expanded=false
+   49 A [1.3.2 Meaningful sequence] href=/web-governance/132-meaningful-sequence
+   50 BUTTON [Toggle 1.3.2 Meaningful sequence submenu] expanded=false
+   51 A [1.3.3 Sensory characteristics] href=/web-governance/133-sensory-characteristics
+   52 BUTTON [Toggle 1.3.3 Sensory characteristics submenu] expanded=false
+   53 A [1.3.4 Orientation] href=/web-governance/134-orientation
+   54 BUTTON [Toggle 1.3.4 Orientation submenu] expanded=false
+   55 A [1.3.5 Identify input purpose] href=/web-governance/135-identify-input-purpose
+   56 BUTTON [Toggle 1.3.5 Identify input purpose submenu] expanded=false
+   57 A [1.4.1 Use of color] href=/web-governance/141-use-color
+   58 BUTTON [Toggle 1.4.1 Use of color submenu] expanded=false
+   59 A [1.4.3 Contrast (Minimum)] href=/web-governance/143-contrast-minimum
+   60 BUTTON [Toggle 1.4.3 Contrast (Minimum) submenu] expanded=false
+   61 A [1.4.4 Resize Text] href=/web-governance/144-resize-text
+   62 BUTTON [Toggle 1.4.4 Resize Text submenu] expanded=false
+   63 A [1.4.5 Images of text] href=/web-governance/145-images-text
+   64 BUTTON [Toggle 1.4.5 Images of text submenu] expanded=false
+   65 A [1.4.6 Contrast (Enhanced)] href=/web-governance/146-contrast-enhanced
+   66 BUTTON [Toggle 1.4.6 Contrast (Enhanced) submenu] expanded=false
+   67 A [1.4.7 Low or no background audio] href=/web-governance/147-low-or-no-background-audio
+   68 BUTTON [Toggle 1.4.7 Low or no background audio submenu] expanded=false
+   69 A [1.4.8 Visual Presentation] href=/web-governance/148-visual-presentation
+   70 BUTTON [Toggle 1.4.8 Visual Presentation submenu] expanded=false
+   71 A [1.4.10 Reflow] href=/web-governance/1410-reflow
+   72 BUTTON [Toggle 1.4.10 Reflow submenu] expanded=false
+   73 A [1.4.11 Non-text contrast] href=/web-governance/1411-non-text-contrast
+   74 BUTTON [Toggle 1.4.11 Non-text contrast submenu] expanded=false
+   75 A [1.4.12 Text Spacing] href=/web-governance/1412-text-spacing
+   76 BUTTON [Toggle 1.4.12 Text Spacing submenu] expanded=false
+   77 A [1.4.13 Content on Hover or Focus] href=/web-governance/1413-content-hover-or-focus
+   78 BUTTON [Toggle 1.4.13 Content on Hover or Focus submenu] expanded=false
+   79 A [2.1.1 Keyboard] href=/web-governance/211-keyboard
+   80 BUTTON [Toggle 2.1.1 Keyboard submenu] expanded=true
+   81 A [Scrollable content is not accessible using th] href=/web-governance/scrollable-content-not-accessible-using-keyboard-no-exception-0
+   82 A [Can all functionality be operated with keyboa] href=/web-governance/can-all-functionality-be-operated-keyboard
+   83 A [2.1.2 No keyboard trap] href=/web-governance/212-no-keyboard-trap
+   84 BUTTON [Toggle 2.1.2 No keyboard trap submenu] expanded=false
+   85 A [2.1.3 Keyboard (No Exception)] href=/web-governance/213-keyboard-no-exception
+   86 BUTTON [Toggle 2.1.3 Keyboard (No Exception) submenu] expanded=false
+   87 A [2.2.1 Timing Adjustable] href=/web-governance/221-timing-adjustable
+   88 BUTTON [Toggle 2.2.1 Timing Adjustable submenu] expanded=false
+   89 A [2.2.2 Pause, Stop, Hide] href=/web-governance/222-pause-stop-hide
+   90 BUTTON [Toggle 2.2.2 Pause, Stop, Hide submenu] expanded=false
+   91 A [2.2.6 Timeouts] href=/web-governance/226-timeouts
+   92 BUTTON [Toggle 2.2.6 Timeouts submenu] expanded=false
+   93 A [2.3.1 Three Flashes or Below Threshold] href=/web-governance/231-three-flashes-or-below-threshold
+   94 BUTTON [Toggle 2.3.1 Three Flashes or Below Threshold submenu] expanded=false
+   95 A [2.3.3 Animation from Interactions] href=/web-governance/233-animation-interactions
+   96 BUTTON [Toggle 2.3.3 Animation from Interactions submenu] expanded=false
+   97 A [2.4.1 Bypass Blocks] href=/web-governance/241-bypass-blocks
+   98 BUTTON [Toggle 2.4.1 Bypass Blocks submenu] expanded=false
+   99 A [2.4.2 Page Titled] href=/web-governance/242-page-titled
+  100 BUTTON [Toggle 2.4.2 Page Titled submenu] expanded=false
+  101 A [2.4.3 Focus order] href=/web-governance/243-focus-order
+  102 BUTTON [Toggle 2.4.3 Focus order submenu] expanded=false
+  103 A [2.4.4 Link Purpose (in context)] href=/web-governance/244-link-purpose-context
+  104 BUTTON [Toggle 2.4.4 Link Purpose (in context) submenu] expanded=false
+  105 A [2.4.6 Headings and labels] href=/web-governance/246-headings-and-labels
+  106 BUTTON [Toggle 2.4.6 Headings and labels submenu] expanded=false
+  107 A [2.4.7 Focus visible] href=/web-governance/247-focus-visible
+  108 BUTTON [Toggle 2.4.7 Focus visible submenu] expanded=false
+  109 A [2.4.9 Link Purpose (Link Only)] href=/web-governance/249-link-purpose-link-only
+  110 BUTTON [Toggle 2.4.9 Link Purpose (Link Only) submenu] expanded=false
+  111 A [2.5.3 Label in Name] href=/web-governance/253-label-name
+  112 BUTTON [Toggle 2.5.3 Label in Name submenu] expanded=false
+  113 A [2.5.5 Target Size (Enhanced)] href=/web-governance/255-target-size-enhanced
+  114 BUTTON [Toggle 2.5.5 Target Size (Enhanced) submenu] expanded=false
+  115 A [3.1.1 Language of Page] href=/web-governance/311-language-page
+  116 BUTTON [Toggle 3.1.1 Language of Page submenu] expanded=false
+  117 A [3.1.2 Language of parts] href=/web-governance/312-language-parts
+  118 BUTTON [Toggle 3.1.2 Language of parts submenu] expanded=false
+  119 A [3.1.4 Abbreviations] href=/web-governance/314-abbreviations
+  120 BUTTON [Toggle 3.1.4 Abbreviations submenu] expanded=false
+  121 A [3.2.5 Change on Request] href=/web-governance/325-change-request
+  122 BUTTON [Toggle 3.2.5 Change on Request submenu] expanded=false
+  123 A [3.3.1 Error identification] href=/web-governance/331-error-identification
+  124 BUTTON [Toggle 3.3.1 Error identification submenu] expanded=false
+  125 A [3.3.2 Labels or instructions] href=/web-governance/332-labels-or-instructions
+  126 BUTTON [Toggle 3.3.2 Labels or instructions submenu] expanded=false
+  127 A [3.3.3 Error Suggestion] href=/web-governance/333-error-suggestion
+  128 BUTTON [Toggle 3.3.3 Error Suggestion submenu] expanded=false
+  129 A [3.3.4 Error Prevention (Legal, Financial, Dat] href=/web-governance/334-error-prevention-legal-financial-data
+  130 BUTTON [Toggle 3.3.4 Error Prevention (Legal, Financial, Data) submenu] expanded=false
+  131 A [3.3.5 Help] href=/web-governance/335-help
+  132 BUTTON [Toggle 3.3.5 Help submenu] expanded=false
+  133 A [4.1.1 Parsing] href=/web-governance/411-parsing
+  134 A [4.1.2 Name, Role, Value] href=/web-governance/412-name-role-value
+  135 BUTTON [Toggle 4.1.2 Name, Role, Value submenu] expanded=false
+  136 A [Link to Introduction] href=#section-introduction
+  137 A [Link to What] href=#section-what
+  138 A [Link to Why] href=#section-why
+  139 A [Link to Who] href=#section-who
+  140 A [Link to This check affects the following users who have] href=#section-this-check-affects-the-following-users-who-have
+  141 A [Link to User story] href=#h_1cb430ec59
+  142 BUTTON [] haspopup=dialog expanded=false
+  143 A [Link to Examples] href=#section-examples
+  144 A [Link to Example: Inaccessible social media buttons] href=#section-example-inaccessible-social-media-buttons
+  145 BUTTON [Copy to clipboard]
+  146 BUTTON [] haspopup=dialog expanded=false
+  147 A [Link to Example: Accessible social media buttons] href=#section-example-accessible-social-media-buttons
+  148 BUTTON [Copy to clipboard]
+  149 BUTTON [] haspopup=dialog expanded=false
+  150 A [Link to How] href=#section-how
+  151 A [Link to How to identify it] href=#section-how-to-identify-it
+  152 A [Link to How to review it] href=#section-how-to-review-it
+  153 A [How to review an accessibility issue] href=/web-governance/how-review-accessibility-issue
+  154 A [Link to Additional resources] href=#section-additional-resources
+  155 A [Link to WCAG success criteria] href=#section-wcag-success-criteria
+  156 A [2.1.1 Keyboard] href=https://www.w3.org/WAI/WCAG21/Understanding/keyboard.html
+  157 BUTTON [Ask Acquia Copilot] haspopup=dialog expanded=false
+  158 BUTTON#radix-_r_e4_ [Table of Contents] expanded=true
+  159 BUTTON [Introduction]
+  160 BUTTON [What]
+  161 BUTTON [Why]
+  162 BUTTON [Who]
+  163 BUTTON [This check affects the following users who ha]
+  164 BUTTON [User story]
+  165 BUTTON [Examples]
+  166 BUTTON [Example: Inaccessible social media buttons]
+  167 BUTTON [Example: Accessible social media buttons]
+  168 BUTTON [How]
+  169 BUTTON [How to identify it]
+  170 BUTTON [How to review it]
+  171 BUTTON [Additional resources]
+  172 BUTTON [WCAG success criteria]
+  173 A [Back to Section navigation] href=#sectionNavigation
+  174 A [Back to Site navigation] href=#siteNavigation
+  175 A [Company] href=https://www.acquia.com
+  176 A [Accessibility Statement] href=https://www.acquia.com/accessibility-statement
+  177 A [About Us] href=https://www.acquia.com/about-us
+  178 A [Leadership] href=https://www.acquia.com/about-us/leadership
+  179 A [Our Commitments] href=https://www.acquia.com/esg
+  180 A [Legal] href=https://www.acquia.com/about-us/legal
+  181 A [Security Issue?] href=https://www.acquia.com/security
+  182 A [Privacy Policy] href=https://www.acquia.com/about-us/legal/privacy-policy
+  183 A [Cookie Preferences] href=https://www.acquia.com#cookie-preferences
+  184 A [Explore] href=https://www.acquia.com
+  185 A [Clickable Demos] href=https://www.acquia.com/request-a-demo/clickable-demo-form
+  186 A [Acquia Comparisons] href=https://www.acquia.com/software-alternatives
+  187 A [Drupal Events] href=https://www.acquia.com/drupalevents
+  188 A [Careers] href=https://www.acquia.com/careers
+  189 A [Support] href=https://www.acquia.com
+  190 A [Support Portal] href=https://acquia.my.site.com/s/
+  191 A [Product Accessibility] href=https://www.acquia.com/product-accessibility
+  192 A [Product Documentation] href=https://docs.acquia.com/
+  193 A [Training & Certifications] href=https://www.acquia.com/support/acquia-training-certification
+  194 A [Contact Us] href=https://www.acquia.com/contact
+  195 LI [Service interruption affecting customers Read]
+  196 BUTTON [Close toast]
+  197 A [Read] href=#289tg0v47fx0
+  198 LI [Incident Summary Read]
+  199 BUTTON [Close toast]
+  200 A [Read] href=#y4by2386v6ht
+  201 A [Contact Us] href=https://www.acquia.com/contact
+  202 LI [Service interruption affecting customers Read]
+  203 BUTTON [Close toast]
+  204 A [Read] href=#289tg0v47fx0
+  205 LI [Incident Summary Read]
+  206 BUTTON [Close toast]
+  207 A [Read] href=#y4by2386v6ht
+  208 A [Contact Us] href=https://www.acquia.com/contact
+  209 LI [Service interruption affecting customers Read]
+  210 BUTTON [Close toast]
+  211 A [Read] href=#289tg0v47fx0
+  212 LI [Incident Summary Read]
+  213 BUTTON [Close toast]
+  214 A [Read] href=#y4by2386v6ht
+  215 A [Contact Us] href=https://www.acquia.com/contact
+  216 LI [Service interruption affecting customers Read]
+  217 BUTTON [Close toast]
+  218 A [Read] href=#289tg0v47fx0
+  219 LI [Incident Summary Read]
+  220 BUTTON [Close toast]
+  221 A [Read] href=#y4by2386v6ht
+  222 A [Contact Us] href=https://www.acquia.com/contact
+  223 LI [Service interruption affecting customers Read]
+  224 BUTTON [Close toast]
+  225 A [Read] href=#289tg0v47fx0
+  226 LI [Incident Summary Read]
+  227 BUTTON [Close toast]
+  228 A [Read] href=#y4by2386v6ht
+  229 A [Contact Us] href=https://www.acquia.com/contact
+  230 LI [Service interruption affecting customers Read]
+  231 BUTTON [Close toast]
+  232 A [Read] href=#289tg0v47fx0
+  233 LI [Incident Summary Read]
+  234 BUTTON [Close toast]
+  235 A [Read] href=#y4by2386v6ht
+  236 A [Contact Us] href=https://www.acquia.com/contact
+  237 LI [Service interruption affecting customers Read]
+  238 BUTTON [Close toast]
+  239 A [Read] href=#289tg0v47fx0
+  240 LI [Incident Summary Read]
+  241 BUTTON [Close toast]
+  242 A [Read] href=#y4by2386v6ht
+  243 A [Contact Us] href=https://www.acquia.com/contact
+  244 LI [Service interruption affecting customers Read]
+  245 BUTTON [Close toast]
+  246 A [Read] href=#289tg0v47fx0
+  247 LI [Incident Summary Read]
+  248 BUTTON [Close toast]
+  249 A [Read] href=#y4by2386v6ht
+  250 A [Contact Us] href=https://www.acquia.com/contact
+  251 LI [Service interruption affecting customers Read]
+  252 BUTTON [Close toast]
+  253 A [Read] href=#289tg0v47fx0
+  254 LI [Incident Summary Read]
+  255 BUTTON [Close toast]
+  256 A [Read] href=#y4by2386v6ht
+  257 A [Contact Us] href=https://www.acquia.com/contact
+  258 LI [Service interruption affecting customers Read]
+  259 BUTTON [Close toast]
+  260 A [Read] href=#289tg0v47fx0
+  261 LI [Incident Summary Read]
+  262 BUTTON [Close toast]
+  263 A [Read] href=#y4by2386v6ht
+  264 A [Contact Us] href=https://www.acquia.com/contact
+  265 LI [Service interruption affecting customers Read]
+  266 BUTTON [Close toast]
+  267 A [Read] href=#289tg0v47fx0
+  268 LI [Incident Summary Read]
+  269 BUTTON [Close toast]
+  270 A [Read] href=#y4by2386v6ht
+  271 A [Contact Us] href=https://www.acquia.com/contact
+  272 LI [Service interruption affecting customers Read]
+  273 BUTTON [Close toast]
+  274 A [Read] href=#289tg0v47fx0
+  275 LI [Incident Summary Read]
+  276 BUTTON [Close toast]
+  277 A [Read] href=#y4by2386v6ht
+  278 A [Contact Us] href=https://www.acquia.com/contact
+  279 LI [Service interruption affecting customers Read]
+  280 BUTTON [Close toast]
+  281 A [Read] href=#289tg0v47fx0
+  282 LI [Incident Summary Read]
+  283 BUTTON [Close toast]
+  284 A [Read] href=#y4by2386v6ht
+  285 A [Contact Us] href=https://www.acquia.com/contact
+  286 LI [Service interruption affecting customers Read]
+  287 BUTTON [Close toast]
+  288 A [Read] href=#289tg0v47fx0
+  289 LI [Incident Summary Read]
+  290 BUTTON [Close toast]
+  291 A [Read] href=#y4by2386v6ht
+  292 A [Contact Us] href=https://www.acquia.com/contact
+  293 LI [Service interruption affecting customers Read]
+  294 BUTTON [Close toast]
+  295 A [Read] href=#289tg0v47fx0
+  296 LI [Incident Summary Read]
+  297 BUTTON [Close toast]
+  298 A [Read] href=#y4by2386v6ht
+  299 A [Contact Us] href=https://www.acquia.com/contact
+  300 LI [Service interruption affecting customers Read]
+  301 BUTTON [Close toast]
+  302 A [Read] href=#289tg0v47fx0
+  303 LI [Incident Summary Read]
+  304 BUTTON [Close toast]
+  305 A [Read] href=#y4by2386v6ht
+  306 A [Contact Us] href=https://www.acquia.com/contact
+  307 LI [Service interruption affecting customers Read]
+  308 BUTTON [Close toast]
+  309 A [Read] href=#289tg0v47fx0
+  310 LI [Incident Summary Read]
+  311 BUTTON [Close toast]
+  312 A [Read] href=#y4by2386v6ht
+  313 A [Contact Us] href=https://www.acquia.com/contact
+  314 LI [Service interruption affecting customers Read]
+  315 BUTTON [Close toast]
+  316 A [Read] href=#289tg0v47fx0
+  317 LI [Incident Summary Read]
+  318 BUTTON [Close toast]
+  319 A [Read] href=#y4by2386v6ht
+  launcher/user-menu trigger elements: ['DIV id=radix-_r_a0_ type=button tabIndex=-1 role=null text=Open product launcher', 'DIV id=radix-_r_a2_ type=button tabIndex=-1 role=null text=Open user menu']
+
+=== A1 header-menu-open: open 'Product Guides' menu in the top header ===
+  MOUSE hover: aria-expanded = true | visible menu links sample: ['Source\n\nYour central command center for digital experiences.', 'Source CMS\n\nThe best AI-Powered Drupal CMS on the planet.', 'Campaign Studio\n\nHomebase to power all your multichannel marketing campaigns.', 'Content Optimization\n\nStreamline content creation and optimize workflows.', 'Conversion Optimization\n\nUnderstand user behaviors, test strategies, and personalize experiences.', 'Acquia CDP\n\nActionable, accessible customer data all in one place.']
+    Tab x3 -> focus: BUTTON#radix-_r_3_-trigger-radix-_r_4_ [Product Guides] expanded=false
+    key Enter -> focus: BUTTON#radix-_r_3_-trigger-radix-_r_4_ [Product Guides] expanded=true
+  KEYBOARD Enter: aria-expanded = true | visible menu links sample: ['Source\n\nYour central command center for digital experiences.', 'Source CMS\n\nThe best AI-Powered Drupal CMS on the planet.', 'Campaign Studio\n\nHomebase to power all your multichannel marketing campaigns.', 'Content Optimization\n\nStreamline content creation and optimize workflows.', 'Conversion Optimization\n\nUnderstand user behaviors, test strategies, and personalize experiences.', 'Acquia CDP\n\nActionable, accessible customer data all in one place.']
+    key Tab -> focus: A [Source Your central command center for digit] href=/source/overview
+    key ArrowDown -> focus: A [Source CMS The best AI-Powered Drupal CMS on] href=/source-cms/overview
+
+=== A2 header-menu-close: close the open 'Product Guides' menu ===
+  MOUSE click trigger: expanded = true
+  MOUSE click trigger again: expanded = false
+  MOUSE hover: expanded = false
+  MOUSE move pointer away: expanded = false
+    Tab x3 -> focus: BUTTON#radix-_r_5_-trigger-radix-_r_6_ [Product Guides] expanded=false
+    key Enter -> focus: BUTTON#radix-_r_5_-trigger-radix-_r_6_ [Product Guides] expanded=true
+    expanded after Enter = true
+    key Tab -> focus: A [Source Your central command center for digit] href=/source/overview
+    key Escape -> focus: BUTTON#radix-_r_5_-trigger-radix-_r_6_ [Product Guides] expanded=false
+  KEYBOARD Escape (focus inside menu): expanded = false
+    key Enter -> focus: BUTTON#radix-_r_5_-trigger-radix-_r_6_ [Product Guides] expanded=true
+    re-opened with Enter: expanded = true
+    key Enter -> focus: BUTTON#radix-_r_5_-trigger-radix-_r_6_ [Product Guides] expanded=false
+  KEYBOARD Enter on trigger again: expanded = false
+
+=== A3 notifications-open: open the Notifications panel (bell) ===
+  MOUSE click bell: open = ['dialog: Notifications List of notifications Incident Summary No impact Inves']
+    Tab x7 -> focus: BUTTON [Notifications]
+    key Enter -> focus: LI#y4by2386v6ht [Incident Summary No impact Investigating 11/2]
+  KEYBOARD Enter: open = ['dialog: Notifications List of notifications Incident Summary No impact Inves']
+    key Escape -> focus: BODY
+  KEYBOARD Escape: open = []
+
+=== A4 search-panel-open: open the search panel and type a query ===
+  MOUSE click search icon: open = ['dialog: Search Search documentation Close search Filter by product: Add filt'] | url https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard?searchFiltersProducts=Web+Governance
+  MOUSE typed query: url https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard?searchFiltersProducts=Web+Governance&searchQuery=keyboard+trap | open = []
+    Tab x9 -> focus: BUTTON [Search documentation] expanded=false
+    key Enter -> focus: BUTTON [Close search]
+  KEYBOARD Enter: open = ['dialog: Search Search documentation Close search Filter by product: Add filt'] | url https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard?searchFiltersProducts=Web+Governance
+    Tab x3 -> focus: INPUT#search-input [Search documentation and help articles]
+  KEYBOARD typed query: url https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard?searchFiltersProducts=Web+Governance&searchQuery=keyboard+trap | open = []
+    key Escape -> focus: BODY
+  KEYBOARD Escape: open = []
+
+=== A5 copilot-dialog-open: open the 'Help' (Acquia Copilot) dialog ===
+  MOUSE click Help: open = ['dialog: Sign-in to use Acquia Copilot Acquia Copilot is an AI-powered assista']
+    Tab x17 -> focus: BUTTON [Help] haspopup=dialog expanded=false
+    key Enter -> focus: BUTTON [Sign In]
+  KEYBOARD Enter on Help: open = ['dialog: Sign-in to use Acquia Copilot Acquia Copilot is an AI-powered assista']
+    Tab x8 -> focus: BUTTON [Acquia Copilot - AI Assistant] haspopup=dialog expanded=false
+    key Space -> focus: BUTTON [Sign In]
+  KEYBOARD Space on header Copilot icon: open = ['dialog: Sign-in to use Acquia Copilot Acquia Copilot is an AI-powered assista']
+
+=== A6 copilot-dialog-close: close the Copilot dialog ===
+  opened: ['dialog: Sign-in to use Acquia Copilot Acquia Copilot is an AI-powered assista']
+    close buttons in dialog: 1
+  MOUSE click dialog close (X): open = []
+    Tab x17 -> focus: BUTTON [Help] haspopup=dialog expanded=false
+    key Enter -> focus: BUTTON [Sign In]
+    opened: ['dialog: Sign-in to use Acquia Copilot Acquia Copilot is an AI-powered assista']
+    key Escape -> focus: BUTTON [Help] haspopup=dialog expanded=false
+  KEYBOARD Escape: open = []
+    key Enter -> focus: BUTTON [Sign In]
+    Tab x1 -> focus: BUTTON [Close]
+    key Enter -> focus: BUTTON [Help] haspopup=dialog expanded=false
+  KEYBOARD Tab to Close + Enter: open = []
+
+=== A7 product-launcher-open: open the 'Open product launcher' menu (header icon) ===
+  MOUSE click: open = ['menu: Multi-Experience Operations Node JS Shield Code Studio Source Source C']
+    menu items: ['Multi-Experience Operations -> https://cloud.acquia.com', 'Node JS -> https://cloud.acquia.com', 'Shield -> https://cloud.acquia.com', 'Code Studio -> https://code.acquia.com', 'Source -> https://source.acquia.com/', 'Source CMS -> https://source.acquia.com', 'Web Governance -> https://new.monsido.com/login', 'Drupal Starter Kits -> https://github.com/acquia/acquia_cms', 'Cloud Platform -> https://cloud.acquia.com', 'Cloud IDE -> https://cloud.acquia.com', 'Acquia CLI -> https://github.com/acquia/cli', 'Edge -> https://cloud.acquia.com']
+    Tab x260: Open product launcher never received focus (192 distinct focus stops seen)
+    focus stops containing 'haspopup=menu': []
+    Shift+Tab x260: Open product launcher never received focus (193 distinct focus stops seen)
+    Tab x9 -> focus: BUTTON [Search documentation] expanded=false
+    key Tab -> focus: A [Web Governance] href=/node/58071
+    key Shift+Tab -> focus: BUTTON [Search documentation] expanded=false
+    key ArrowRight -> focus: BUTTON [Search documentation] expanded=false
+    key ArrowRight -> focus: BUTTON [Search documentation] expanded=false
+    key ArrowDown -> focus: BUTTON [Search documentation] expanded=false
+    key Enter -> focus: BUTTON [Close search]
+  KEYBOARD neighbours/arrows: open = ['dialog: Search Search documentation Close search Filter by product: Add filt']
+
+=== A8 user-menu-open: open the 'Open user menu' menu (header icon) ===
+  MOUSE click: open = ['menu: Sign in Employee login Acquia Acceptable Use Policy']
+    menu items: ['Acquia Acceptable Use Policy -> https://www.acquia.com/about-us/legal/acquia-acceptable-use-policy']
+    Tab x260: Open user menu never received focus (192 distinct focus stops seen)
+    focus stops containing 'haspopup=menu': []
+    Shift+Tab x260: Open user menu never received focus (193 distinct focus stops seen)
+    Tab x9 -> focus: BUTTON [Search documentation] expanded=false
+    key Tab -> focus: A [Web Governance] href=/node/58071
+    key Shift+Tab -> focus: BUTTON [Search documentation] expanded=false
+    key ArrowRight -> focus: BUTTON [Search documentation] expanded=false
+    key ArrowRight -> focus: BUTTON [Search documentation] expanded=false
+    key ArrowDown -> focus: BUTTON [Search documentation] expanded=false
+    key Enter -> focus: BUTTON [Close search]
+  KEYBOARD neighbours/arrows: open = ['dialog: Search Search documentation Close search Filter by product: Add filt']
+
+=== A9 left-sidebar-collapse: hide the left section navigation with 'Close sidebar' ===
+  before: {'contentHeadingX': 340, 'atLeftNavPoint': 'link: PDF checks'}
+  MOUSE click Close sidebar: {'contentHeadingX': 20, 'atLeftNavPoint': 'DIV'} | toggle now labelled: 1 button(s) now labelled 'Open sidebar'
+  MOUSE click Open sidebar: {'contentHeadingX': 340, 'atLeftNavPoint': 'link: PDF checks'}
+    Tab x19 -> focus: BUTTON [Close sidebar]
+    key Enter -> focus: BUTTON [Open sidebar]
+  KEYBOARD Enter: {'contentHeadingX': 20, 'atLeftNavPoint': 'DIV'}
+    key Enter -> focus: BUTTON [Close sidebar]
+  KEYBOARD Enter again: {'contentHeadingX': 340, 'atLeftNavPoint': 'link: PDF checks'}
+
+=== A10 nav-submenu-expand: expand '2.1.2 No keyboard trap' submenu in left nav ===
+  before: {'expanded': 'false', 'children': None}
+  MOUSE click: {'expanded': 'true', 'children': ['Is keyboard focus trapped in any compone']}
+  MOUSE click again (collapse): {'expanded': 'false', 'children': None}
+    Tab x84 -> focus: BUTTON [Toggle 2.1.2 No keyboard trap submenu] expanded=false
+    key Enter -> focus: BUTTON [Toggle 2.1.2 No keyboard trap submenu] expanded=true
+  KEYBOARD Enter: {'expanded': 'true', 'children': ['Is keyboard focus trapped in any compone']}
+    key Space -> focus: BUTTON [Toggle 2.1.2 No keyboard trap submenu] expanded=false
+  KEYBOARD Space (collapse): {'expanded': 'false', 'children': None}
+
+=== A11 toc-collapse: collapse the 'Table of Contents' accordion ===
+  before: {'expanded': 'true', 'regionHeight': 516}
+  MOUSE click: {'expanded': 'false', 'regionHeight': None}
+  MOUSE click again (expand): {'expanded': 'true', 'regionHeight': 516}
+    Tab x158 -> focus: BUTTON#radix-_r_2c1_ [Table of Contents] expanded=true
+    key Enter -> focus: BUTTON#radix-_r_2c1_ [Table of Contents] expanded=false
+  KEYBOARD Enter: {'expanded': 'false', 'regionHeight': None}
+    key Space -> focus: BUTTON#radix-_r_2c1_ [Table of Contents] expanded=true
+  KEYBOARD Space (expand): {'expanded': 'true', 'regionHeight': 516}
+
+=== A12 toc-jump: jump to 'How to review it' via a Table of Contents entry ===
+  before: {'scrollY': 0, 'headingTop': 3850, 'url': 'https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard'}
+  MOUSE click: {'scrollY': 3432, 'headingTop': 418, 'url': 'https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard'}
+    Tab x170 -> focus: BUTTON [How to review it]
+    key Enter -> focus: BUTTON [How to review it]
+  KEYBOARD Enter: {'scrollY': 3432, 'headingTop': 418, 'url': 'https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard'}
+    key Tab -> focus: BUTTON [Additional resources]
+
+=== A13 image-lightbox-open: open the user-story image in a lightbox (and close it) ===
+  MOUSE click image: open = ['dialog: A lady in a wheelchair in a kitchen. She seems to be daydreaming.']
+  MOUSE click on backdrop: open = []
+    Tab x142 -> focus: BUTTON [] haspopup=dialog expanded=false
+    key Enter -> focus: BUTTON []
+  KEYBOARD Enter: open = ['dialog: A lady in a wheelchair in a kitchen. She seems to be daydreaming.']
+    key Escape -> focus: BUTTON [] haspopup=dialog expanded=false
+  KEYBOARD Escape: open = []
+
+=== A14 copy-code: copy the first code example to the clipboard ===
+  MOUSE click copy: clipboard = "<div style=\"width: 40px; height: 40px; background-image: url('linkedin-icon.png'); backgro"
+    Tab x145 -> focus: BUTTON [Copy to clipboard]
+    key Enter -> focus: BUTTON [Copy to clipboard]
+  KEYBOARD Enter: clipboard = "<div style=\"width: 40px; height: 40px; background-image: url('linkedin-icon.png'); backgro"
+
+=== A15 toast-dismiss: dismiss an incident notification toast (bottom right) ===
+  before: ['Service interruption affecting customers Read', 'Incident Summary Read']
+  MOUSE click toast close (x): remaining = ['Incident Summary Read']
+  before: ['Service interruption affecting customers Read', 'Incident Summary Read']
+    Tab x196 -> focus: BUTTON [Close toast]
+    key Enter -> focus: BODY
+  KEYBOARD Enter on Close toast: remaining = ['Incident Summary Read']
+  before: ['Service interruption affecting customers Read', 'Incident Summary Read']
+    key Alt+t -> focus: OL [Service interruption affecting customers Read]
+    after Alt+T (sonner hotkey advertised in region label 'Notifications alt+T')
+    key Tab -> focus: LI [Service interruption affecting customers Read]
+    key Shift+Tab -> focus: A [Contact Us] href=https://www.acquia.com/contact
+
+=== SAFETY LOG (aborted requests / navigations) ===
+   40 x ABORTED POST https://cloudflareinsights.com/cdn-cgi/rum
+   52 x ABORTED POST https://docs.acquia.com/cdn-cgi/rum
+    2 x ABORTED POST https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard
+    1 x ABORTED POST https://o1025743.ingest.us.sentry.io/api/4511518033510401/envelope/
+   39 x ABORTED POST https://solve-api.forethought.ai/workflow/widget-config
+  -- non-telemetry entries in full --
+  [A4-mouse] ABORTED POST https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard?searchFiltersProducts=Web+Governance&searchQuery=keyboard+trap
+  [A4-kbd] ABORTED POST https://docs.acquia.com/web-governance/can-all-functionality-be-operated-keyboard?searchFiltersProducts=Web+Governance&searchQuery=keyboard+trap
+audit finished 2026-12-12T10:45:24.044684Z

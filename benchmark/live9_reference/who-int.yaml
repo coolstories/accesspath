@@ -1,0 +1,217 @@
+site: who-int
+audited_at: "2026-12-12T16:15:43Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright (Python) from
+  backend/.venv, viewport 1280x860, locale en-US. Each mouse attempt and each
+  keyboard attempt ran in a fresh browser context on a fresh load of
+  https://www.who.int/. Mouse attempts used locator.click/hover and
+  page.mouse only. Keyboard attempts used page.keyboard only (Tab, Enter,
+  Space, Escape, typing); no element.focus() and no scripted clicks. After
+  every key press document.activeElement was recorded. Safety routing
+  (scripts/who-int/safety.py) on every context: every POST/PUT/PATCH/DELETE
+  is aborted and logged, every WebSocket is intercepted and never connected
+  to its server, and any top-level navigation leaving www.who.int is aborted.
+  Page loads to www.who.int were spaced at least 2.5 s apart. No HTTP 429 was
+  seen. The final run (scripts/who-int/audit_output.txt) aborted 298
+  third-party analytics/fundraising POSTs (google-analytics, clarity,
+  fndrsp.net). No same-site POST was attempted, no WebSocket was opened, and
+  no out-of-scope navigation was attempted. Every navigation was an in-scope
+  GET. No cookie or consent banner appeared, so no consent choice was made.
+  Files read and saved in scripts/who-int/source/: home_served.html,
+  home_rendered.html, header.min.js (expander/toggle logic: Escape closes
+  and returns focus, Tab loops inside open panels), main-navigation.min.js,
+  main.min.js, geo-navigation.min.js, language-selector.min.js and
+  Search-box.min.js (search navigates by GET on a click of the submit button
+  or on Enter in the input). Scripts: recon.py and recon2.py for element
+  inventory, audit.py for the final run (python audit.py runs every task).
+  The Donate button (Fundraise Up third-party checkout) was left out on
+  purpose because donations are not allowed in this audit.
+tasks:
+  - id: site-search
+    task: Search the site for "malaria" using the header search box.
+    page: /
+    controls: >
+      header div.site-search__wrapper[role=dialog] (visible at desktop width)
+      containing input.site-search__input (aria-label "Search Input") and
+      button.site-search__submit (aria-label "Search"). The Sitefinity
+      search-box script navigates on a click of the submit button or on
+      Enter (keypress/keyup) in the input, to
+      /home/search-results?indexCatalogue=genericsearchindex1&searchQuery=<q>&q=<q>&wordsMode=AllWords
+      (GET).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x5 to the search input, type, Enter; or Tab once more to the Search button and press Enter)"
+    evidence: >
+      Mouse: clicked the input, typed "malaria", clicked the submit button.
+      This navigated to
+      /home/search-results?indexCatalogue=genericsearchindex1&searchQuery=malaria&q=malaria&wordsMode=AllWords
+      with title "Search results" and 61 or more matches for "malaria" on the
+      page. Keyboard route 1: Tab x5 (skip link, logo, Regions, English,
+      then input) focused input.site-search__input. Typing "malaria" and
+      pressing Enter went to the same results URL (a Google CSE hash
+      #gsc.tab=0&gsc.q=malaria was appended). Keyboard route 2: after typing
+      in the input, Tab x1 focused button.site-search__submit, and Enter
+      reached the same results URL. Both routes produced the same query
+      parameters as the mouse attempt.
+    judgement: ""
+    notes: >
+      No autocomplete suggestions appeared for "malar" or "malaria" with
+      either mouse or keyboard, although the page includes a suggestions
+      route (/restapi/search/suggestions). So "choose a suggestion" is not a
+      task. In an exploratory run, pressing Escape in the input after typing
+      cleared the text, and a later submit searched for "*". This affects a
+      user who presses Escape out of habit, but it does not block search.
+  - id: mega-menu-open
+    task: Open the "Health topics" mega menu in the main navigation.
+    page: /
+    controls: >
+      button.main-navigation-red__toggle "Health topics"
+      (type=button, aria-expanded=false, aria-controls=mega-menu-<guid>,
+      data-expander) toggles the mega-menu panel. header.min.js handles a
+      click, Escape (close and return focus to the toggle) and Tab looping
+      inside the open panel.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x8 to Health topics, Enter or Space)"
+    evidence: >
+      Mouse: hovering alone did not open the panel (aria-expanded=false, not
+      visible). A click opened it (aria-expanded=true, panel visible), and a
+      second click closed it. Keyboard: Tab x8 focused the "Health topics"
+      button. Enter opened the panel (aria-expanded=true, visible), and focus
+      moved to its first link "All topics" (/health-topics). The next Tab
+      moved to "Fact sheets" inside the panel. Escape closed the panel and
+      returned focus to the toggle. Space opened it again, and Space closed
+      it.
+    judgement: ""
+    notes: >
+      The other five top-level items (Countries, Newsroom, Emergencies,
+      Data, About WHO) are the same component (same class and data-expander
+      markup). Only Health topics was exercised.
+  - id: mega-menu-link
+    task: Follow the "Fact sheets" link from the Health topics mega menu.
+    page: /
+    controls: >
+      a[href="/news-room/fact-sheets"] "Fact sheets" inside the Health
+      topics mega-menu panel (shown after the toggle is activated).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x8 to Health topics, Enter, Tab x1 to Fact sheets, Enter)"
+    evidence: >
+      Mouse: clicked "Health topics", then clicked "Fact sheets", and landed
+      on https://www.who.int/news-room/fact-sheets (title "Fact sheets").
+      Keyboard: Tab x8, then Enter opened the panel with focus on "All
+      topics". Tab x1 focused "Fact sheets", and Enter navigated to
+      /news-room/fact-sheets (title "Fact sheets").
+    judgement: ""
+    notes: ""
+  - id: regions-selector
+    task: Open the header "Regions" selector and go to the WHO Europe regional site.
+    page: /
+    controls: >
+      button.region-block__toggle "Regions" (aria-expanded,
+      aria-controls=region-selector-redesign) opens
+      div#region-selector-redesign[role=dialog] with links
+      a.region-listing__link (Africa, Americas and Eastern Mediterranean
+      point to other hosts; Europe, South-East Asia and Western Pacific
+      point to www.who.int/...). The Europe link is
+      https://www.who.int/europe/home.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x3 to Regions, Enter, Tab x3 to Europe, Enter)"
+    evidence: >
+      Mouse: a click on Regions set aria-expanded=true and showed the panel.
+      A click on Europe navigated to https://www.who.int/europe/home.
+      Keyboard: Tab x3 focused the Regions button. Enter opened the panel,
+      and focus moved to its first link, "Africa". Tab x3 reached "Europe",
+      and Enter navigated to /europe/home. In a separate fresh page, Enter
+      then Escape closed the panel (aria-expanded=false) and returned focus
+      to the Regions button.
+    judgement: "Europe was chosen because it is the in-scope destination. Links to other hosts were not followed."
+    notes: ""
+  - id: language-selector
+    task: Switch the site language to French with the header language selector.
+    page: /
+    controls: >
+      button.language-selector-red__toggle "English" (aria-expanded,
+      aria-controls=language-selector-redesign-<guid>) opens a
+      [role=dialog] panel with button.language-listing__link items
+      (data-language-button="ar|zh|fr|ru|es").
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x4 to English, Enter, Tab x2 to Français, Enter)"
+    evidence: >
+      Mouse: a click on "English" opened the panel. A click on "Français"
+      navigated to https://www.who.int/fr/home, where html lang=fr.
+      Keyboard: Tab x4 focused the English toggle. Enter opened the panel,
+      and focus moved to the first language button (العربية). Tab x2
+      reached "Français", and Enter navigated to /fr/home with html lang=fr.
+    judgement: ""
+    notes: ""
+  - id: image-credits
+    task: Expand (and collapse) the "Credits" caption on the homepage hero image.
+    page: /
+    controls: >
+      button.sf-image-credit__label "Credits" (type=button,
+      aria-expanded=false, aria-controls=sf-image-credit-<guid>) toggles
+      div.sf-image-credit__content (photographer and caption text).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x15, Enter or Space)"
+    evidence: >
+      Mouse: a click set aria-expanded=true and showed the content ("The
+      Global Fund/Vincent Becker / A mother and her 8-month-old ..."). A
+      second click collapsed it. Keyboard: Tab x15 focused the Credits
+      button. Enter expanded it (aria-expanded=true, content visible). Enter
+      again collapsed it, and Space expanded it again.
+    judgement: ""
+    notes: "This is the only expandable control present in the main content at desktop width. The footer accordion triggers (sf-accordion-footer__trigger-panel) are hidden at 1280px, where the footer lists are always shown."
+  - id: latest-news-card
+    task: Open the first article from the "Latest news" cards.
+    page: /
+    controls: >
+      a.link-container[role=link][href="/news/item/11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-income-countries-new-who-report"]
+      wrapping the image, date and title of the first card.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x17, Enter)"
+    evidence: >
+      Mouse: a click on the card navigated to the news item page (title
+      "High-income countries spend over 300 times more on health per person
+      than low-income countries – new WHO report"). Keyboard: Tab x17
+      focused the card link (a.link-container). Enter opened the same
+      article.
+    judgement: ""
+    notes: "The news items change daily. The first card at audit time is the one recorded above."
+  - id: emergencies-card
+    task: Open the first "Latest on emergencies" card (Ebola outbreak - Read the Disease Outbreak News).
+    page: /
+    controls: >
+      article.card.card--linked with three anchors to the same
+      href=https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632:
+      a.card__link (image, tabindex=0, aria-labelledby title), a.card__link
+      (title, aria-label) and a.card__stretched-link (covers the whole card).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x22 to the card's image link, Enter)"
+    evidence: >
+      Mouse: a page.mouse click at the centre of the card navigated to
+      /emergencies/disease-outbreak-news/item/2026-DON632. Keyboard: Tab x22
+      focused a.card__link (the first anchor of the card), and Enter
+      navigated to the same URL.
+    judgement: ""
+    notes: >
+      The image cards in "Highlights", "Invest in WHO", "Publications",
+      "Videos", "Speeches" and "Campaigns" use the same card markup. In the
+      headless screenshot their images showed as grey placeholders (lazy
+      loading); this is visual only. Each card holds up to three anchors
+      to the same URL. The exact number of tab stops per card was not
+      counted.

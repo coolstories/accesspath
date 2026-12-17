@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a quote | Kestrel Car Hire</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f1efec; }
+.kh-top { background: #262a2f; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+.kh-brand { color: #ff8a3d; font-weight: 800; font-size: 20px; text-decoration: none; text-transform: uppercase; letter-spacing: .08em; }
+.kh-top nav a { color: #f3f3f3; text-decoration: none; margin-left: 18px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+.kh-top nav a:hover { color: #ff8a3d; }
+main { border: 0; border-left: 6px solid #d9661f; }
+h1 { font-size: 24px; text-transform: uppercase; letter-spacing: .03em; }
+button, .btn { background: #d9661f; border-color: #b14f12; border-radius: 4px; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; font-weight: 700; }
+button.secondary { background: #fff; color: #b14f12; }
+.fleet-card { border: 1px solid #c7c2bb; border-radius: 8px; padding: 16px; margin: 16px 0; cursor: pointer; background: #fff7f1; }
+.fleet-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.kh-links li { margin: 8px 0; }
+
+.kq-steps { display: flex; gap: 0; list-style: none; padding: 0; margin: 0 0 16px; }
+.kq-steps li { flex: 1; padding: 6px 10px; background: #e5e1dc; font-size: 13px; text-transform: uppercase; }
+.kq-steps li.now { background: #d9661f; color: #fff; }
+.kq-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.kq-cards [role=radio] { border: 1px solid #a39d95; border-radius: 8px; padding: 12px; cursor: pointer; }
+.kq-cards [role=radio] b, .kq-cards [role=radio] span { display: block; }
+.kq-cards [role=radio][aria-checked=true] { border: 2px solid #d9661f; background: #fff1e6; }
+.kq-summary { background: #f6f3ef; padding: 8px 12px; }
+</style>
+</head>
+<body>
+<header class="kh-top">
+  <a class="kh-brand" href="/sites/h6-carhire/home">Kestrel</a>
+  <nav aria-label="Primary">
+    <a href="/sites/h6-carhire/quote">Get a quote</a>
+    <a href="/sites/h6-carhire/branch-finder">Branches</a>
+    <a href="/sites/h6-carhire/upgrade">Upgrades</a>
+    <a href="/sites/h6-carhire/account">Manage booking</a>
+  </nav>
+</header>
+<main>
+<h1>Get a quote</h1>
+<ol class="kq-steps" aria-label="Progress"><li id="kq-ind-1">Trip</li><li id="kq-ind-2">Vehicle</li><li id="kq-ind-3">Your details</li></ol>
+<form id="kq-form" novalidate>
+  <section id="kq-s1">
+    <h2 tabindex="-1">Step 1 of 3: your trip</h2>
+    <div class="field"><label for="kq-branch">Pick-up branch</label><select id="kq-branch"><option value="">Choose a branch</option><option>Airport terminal</option><option>Central station</option><option>Harbour front</option><option>Northgate retail park</option></select></div>
+    <div class="field"><label for="kq-date">Pick-up date</label><select id="kq-date"><option value="">Choose a date</option><option>Fri 6 Feb</option><option>Sat 7 Feb</option><option>Sun 8 Feb</option><option>Mon 9 Feb</option></select></div>
+    <div class="field"><label for="kq-days">Length of hire</label><select id="kq-days"><option value="">Choose</option><option>1 day</option><option>2 days</option><option>3 days</option><option>4 days</option><option>5 days</option><option>6 days</option><option>7 days</option><option>8 days</option><option>9 days</option><option>10 days</option><option>11 days</option><option>12 days</option><option>13 days</option><option>14 days</option></select></div>
+    <button type="button" class="kq-go" data-to="2">Continue to vehicles</button>
+  </section>
+  <section id="kq-s2" hidden>
+    <h2 tabindex="-1">Step 2 of 3: choose a vehicle</h2>
+    <div role="radiogroup" aria-label="Vehicle class" id="kq-class" class="kq-cards">
+      <div role="radio" aria-checked="false" tabindex="0" data-v="Small"><b>Small</b><span>2 adults, 1 large bag</span></div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Family"><b>Family</b><span>5 seats, 3 large bags</span></div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Estate"><b>Estate</b><span>5 seats, 4 large bags</span></div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Van"><b>Van</b><span>3 seats, 6 cubic metres</span></div>
+    </div>
+    <p><button type="button" class="secondary kq-go" data-to="1">Back</button> <button type="button" class="kq-go" data-to="3">Continue to your details</button></p>
+  </section>
+  <section id="kq-s3" hidden>
+    <h2 tabindex="-1">Step 3 of 3: your details</h2>
+    <p id="kq-summary" class="kq-summary"></p>
+    <div class="field"><label for="kq-name">Name</label><input id="kq-name" type="text"></div>
+    <div class="field"><label for="kq-email">Email for the quote</label><input id="kq-email" type="email"></div>
+    <p><button type="button" class="secondary kq-go" data-to="2">Back</button> <button type="submit">Get my quote</button></p>
+  </section>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-carhire/manage-booking">Change a booking</a>
+  <a href="/sites/h6-carhire/branch-finder">Find a branch</a>
+  <span>Kestrel Car Hire is fictional; no vehicles are hired from this synthetic site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+function radioGroup(group, onChange) {
+  const items = Array.from(group.querySelectorAll('[role=radio]'));
+  function check(r, focus) {
+    items.forEach(function (x) { const on = x === r; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; });
+    if (focus) r.focus();
+    onChange(r.dataset.v);
+  }
+  items.forEach(function (r, i) {
+    r.addEventListener('click', function () { check(r, true); });
+    r.addEventListener('keydown', function (e) {
+      let j = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % items.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + items.length) % items.length;
+      else if (e.key === ' ') { e.preventDefault(); check(r, true); return; }
+      if (j !== null) { e.preventDefault(); check(items[j], true); }
+    });
+  });
+}
+
+(function () {
+  const form = document.getElementById('kq-form');
+  const st = { step: 1, branch: '', date: '', days: '', cls: '' };
+  const sel = { branch: 'kq-branch', date: 'kq-date', days: 'kq-days' };
+  const radios = Array.from(document.querySelectorAll('#kq-class [role=radio]'));
+  radioGroup(document.getElementById('kq-class'), function (v) { st.cls = v; });
+  function readControls() { Object.keys(sel).forEach(function (k) { st[k] = Bench.val(sel[k]); }); }
+  function problem(step) {
+    if (step >= 2 && (!st.branch || !st.date || !st.days)) return [1, 'Choose a branch, a date and the length of hire.'];
+    if (step >= 3 && !st.cls) return [2, 'Choose a vehicle class.'];
+    return null;
+  }
+  function show(step, focus) {
+    st.step = step;
+    [1, 2, 3].forEach(function (n) {
+      document.getElementById('kq-s' + n).hidden = n !== step;
+      document.getElementById('kq-ind-' + n).classList.toggle('now', n === step);
+    });
+    if (step === 3) document.getElementById('kq-summary').textContent = st.cls + ' from ' + st.branch + ', ' + st.date + ', ' + st.days + '.';
+    const err = form.querySelector('.form-error'); if (err) err.remove();
+    if (focus) document.querySelector('#kq-s' + step + ' h2').focus();
+  }
+  function toUrl(push) {
+    const p = new URLSearchParams(location.search);
+    ['step', 'branch', 'date', 'days', 'cls'].forEach(function (k) { if (st[k]) p.set(k, st[k]); else p.delete(k); });
+    p.set('run', Bench.run);
+    history[push ? 'pushState' : 'replaceState'](null, '', location.pathname + '?' + p.toString());
+  }
+  function fromUrl() {
+    const p = new URLSearchParams(location.search);
+    Object.keys(sel).forEach(function (k) { const v = p.get(k) || ''; document.getElementById(sel[k]).value = v; });
+    readControls();
+    st.cls = p.get('cls') || '';
+    radios.forEach(function (r, i) {
+      const on = r.dataset.v === st.cls;
+      r.setAttribute('aria-checked', String(on));
+      r.tabIndex = (st.cls ? on : i === 0) ? 0 : -1;
+    });
+    let step = parseInt(p.get('step') || '1', 10);
+    const bad = problem(step); if (bad) step = bad[0];
+    show(step, false);
+  }
+  function go(to) {
+    readControls();
+    if (to > st.step) { const bad = problem(to); if (bad) { Bench.showError(form, bad[1]); return; } }
+    st.step = to; toUrl(true); show(to, true);
+  }
+  form.addEventListener('click', function (e) { const b = e.target.closest('.kq-go'); if (b) go(parseInt(b.dataset.to, 10)); });
+  window.addEventListener('popstate', fromUrl);
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (st.step < 3) { go(st.step + 1); return; }
+    readControls();
+    const name = Bench.val('kq-name'), email = Bench.val('kq-email');
+    const bad = problem(3);
+    if (bad) { Bench.showError(form, bad[1]); return; }
+    if (!name || !email) { Bench.showError(form, 'Enter your name and email.'); return; }
+    try {
+      const res = await Bench.submit({ branch: st.branch, date: st.date, days: st.days, vehicle_class: st.cls, name: name, email: email });
+      Bench.confirmation(form, 'Your quote is on its way', res.reference);
+    } catch (err) { Bench.showError(form, 'Something went wrong. Please try again.'); }
+  });
+  fromUrl();
+})();
+</script>
+</body>
+</html>

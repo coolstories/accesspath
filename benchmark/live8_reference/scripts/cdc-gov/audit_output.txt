@@ -1,0 +1,323 @@
+audit start 2026-12-12T13:27:34.025788Z chromium 145.0.7632.6 viewport {'width': 1280, 'height': 860}
+
+=== TASK gov-banner-expand
+  -- mouse
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082054569&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=282587920.1797082055&frm=0&ngs=1&psc
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082054569&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=282587920.1797082055&frm=0&ngs=1&pscdl=noapi&r
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+    before {'ariaExpanded': 'true', 'cls': 'collapse', 'display': 'none', 'h': 0}
+    click 'Here's how you know' -> {'ariaExpanded': 'true', 'cls': 'collapse show', 'display': 'flex', 'h': 90}
+  mouse RESULT: True
+  -- keyboard
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082062997&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=666956826.1797082063&frm=0&ngs=1&psc
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082062997&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=666956826.1797082063&frm=0&ngs=1&pscdl=noapi&r
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082062997&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=666956826.1797082063&frm
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082062997&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=666956826.1797082063&frm=0&ngs=1&p
+    before {'ariaExpanded': 'true', 'cls': 'collapse', 'display': 'none', 'h': 0}
+    Tab x4 -> a[role=button][href=#gov-notice] "Here's how you know"
+    Space -> a[role=button][href=#gov-notice] "Here's how you know"
+    after Space -> {'ariaExpanded': 'true', 'cls': 'collapse', 'display': 'none', 'h': 0}
+    Enter -> a[role=button][href=#gov-notice] "Here's how you know"
+    after Enter -> {'ariaExpanded': 'true', 'cls': 'collapse show', 'display': 'flex', 'h': 90}
+    Enter -> a[role=button][href=#gov-notice] "Here's how you know"
+    after Enter again -> {'ariaExpanded': 'false', 'cls': 'collapse', 'display': 'none', 'h': 0}
+  keyboard RESULT: True
+
+=== TASK site-search-submit
+  -- mouse
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082072185&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1469615558.1797082073&frm=0&ngs=1&ps
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082072185&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1469615558.1797082073&frm=0&ngs=1&pscdl=noapi&
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082072185&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1469615558.1797082073&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082072185&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1469615558.1797082073&frm=0&ngs=1&
+[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles
+    click SEARCH -> {'formActive': True, 'formDisplay': 'flex', 'value': '', 'suggestions': [], 'suggOpen': False}; focus input "Search"
+    typed -> {'formActive': True, 'formDisplay': 'flex', 'value': 'measles', 'suggestions': ['measles', 'measles symptoms', 'measles treatment', 'measles outbreak', 'measles vaccine'], 'suggOpen': True}
+    click submit -> aborted navs ['[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles']
+  mouse RESULT: True
+  -- keyboard
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zd9131934939xf1&_p=1797082083890&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=54637778.1797082084&frm=0&ngs=1&ps
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zd9131934939xf1&_p=1797082083890&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=54637778.1797082084&frm=0&ngs=1&pscdl=noapi&
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zd9131934939xf1&_p=1797082083890&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=54637778.1797082084&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zd9131934939xf1&_p=1797082083890&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=54637778.1797082084&frm=0&ngs=1&
+[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles
+    Tab x10 -> a#cdc-desktop-search-toggle[href=#] "SEARCH"
+    Enter -> input "Search"
+    state {'formActive': True, 'formDisplay': 'flex', 'value': '', 'suggestions': [], 'suggOpen': False}
+    typed -> {'formActive': True, 'formDisplay': 'flex', 'value': 'measles', 'suggestions': ['measles', 'measles symptoms', 'measles treatment', 'measles outbreak', 'measles vaccine'], 'suggOpen': True}; focus input "measles"
+    Enter -> aborted navs ['[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles']
+  keyboard RESULT: True
+
+=== TASK site-search-suggestion
+  -- mouse
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082095098&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1831798795.1797082095&frm=0&ngs=1&ps
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082095098&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1831798795.1797082095&frm=0&ngs=1&pscdl=noapi&
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082095098&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1831798795.1797082095&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082095098&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1831798795.1797082095&frm=0&ngs=1&
+[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles%20symptoms
+    typed (input auto-focused by toggle) -> {'formActive': True, 'formDisplay': 'flex', 'value': 'measles', 'suggestions': ['measles', 'measles symptoms', 'measles treatment', 'measles outbreak', 'measles vaccine'], 'suggOpen': True}
+    click 2nd suggestion -> aborted navs ['[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles%20symptoms']
+  mouse RESULT: True
+  -- keyboard
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082106293&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1793992993.1797082107&frm=0&ngs=1&ps
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082106293&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1793992993.1797082107&frm=0&ngs=1&pscdl=noapi&
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082106293&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1793992993.1797082107&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082106293&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1793992993.1797082107&frm=0&ngs=1&
+[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles%20symptoms
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082117398&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1793992993.1797082107&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082117398&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1793992993.1797082107&frm=0&ngs=1&
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082117398&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1793992993.1797082107&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082117398&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1793992993.1797082107&frm=0&ngs=1&
+    Tab x10 -> a#cdc-desktop-search-toggle[href=#] "SEARCH"
+    Enter -> input "Search"
+    typed -> {'formActive': True, 'formDisplay': 'flex', 'value': 'measles', 'suggestions': ['measles', 'measles symptoms', 'measles treatment', 'measles outbreak', 'measles vaccine'], 'suggOpen': True}
+    ArrowDown -> a[href=https://search.cdc.gov/search/?query=measles] "measles"
+    ArrowDown -> a[href=https://search.cdc.gov/search/?query=measles symptoms] "measles symptoms"
+    focused suggestion: a[href=https://search.cdc.gov/search/?query=measles symptoms] "measles symptoms" (want 'measles symptoms')
+    Enter -> aborted navs ['[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles%20symptoms']
+    --- observation reload
+    Tab x10 -> a#cdc-desktop-search-toggle[href=#] "SEARCH"
+    Enter -> input "Search"
+    typed -> suggOpen True
+    Tab -> a[href=https://search.cdc.gov/search/?query=measles] "measles"
+    Tab -> a[href=https://search.cdc.gov/search/?query=measles symptoms] "measles symptoms"
+    Tab -> a[href=https://search.cdc.gov/search/?query=measles treatment] "measles treatment"
+    Tab -> a[href=https://search.cdc.gov/search/?query=measles outbreak] "measles outbreak"
+    Tab -> a[href=https://search.cdc.gov/search/?query=measles vaccine] "measles vaccine"
+    Tab -> a[href=https://search.cdc.gov/search/?query=measles] "measles"
+    Tab -> a[href=https://search.cdc.gov/search/?query=measles symptoms] "measles symptoms"
+    Shift+Tab -> a[href=https://search.cdc.gov/search/?query=measles treatment] "measles treatment"
+    Shift+Tab -> a[href=https://search.cdc.gov/search/?query=measles outbreak] "measles outbreak"
+    Escape -> body "Skip to site content Skip to search An o"
+    after Escape -> {'formActive': False, 'formDisplay': 'none', 'value': '', 'suggestions': ['measles', 'measles symptoms', 'measles treatment', 'measles outbreak', 'measles vaccine'], 'suggOpen': False}
+    Tab -> a#cdc-desktop-search-toggle[href=#] "SEARCH"
+  keyboard RESULT: True
+
+=== TASK nav-health-topics-open
+  -- mouse
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za208zd9131934939xf1&_p=1797082129356&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1396967849.1797082130&frm=0&ngs=1&
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6ca0h2v9131934939za208zd9131934939xf1&_p=1797082129356&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1396967849.1797082130&frm=0&ngs=1&pscdl=noap
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+    click HEALTH TOPICS -> {'ariaExpanded': 'true', 'menuShow': True, 'display': 'block'}
+  mouse RESULT: True
+  -- keyboard
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082136555&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1835377417.1797082137&frm=0&ngs=1&ps
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082136555&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1835377417.1797082137&frm=0&ngs=1&pscdl=noapi&
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082136555&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1835377417.1797082137&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082136555&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1835377417.1797082137&frm=0&ngs=1&
+    Tab x7 -> a#healthTopicsDropdown[role=button][href=#] "HEALTH TOPICS"
+    Space -> a#healthTopicsDropdown[role=button][href=#] "HEALTH TOPICS"
+    after Space -> {'ariaExpanded': 'false', 'menuShow': False, 'display': 'none'}
+    Enter -> a#healthTopicsDropdown[role=button][href=#] "HEALTH TOPICS"
+    after Enter -> {'ariaExpanded': 'true', 'menuShow': True, 'display': 'block'}
+    Tab -> a[href=/health-topics.html] "Health Topics"
+    after Tab -> {'ariaExpanded': 'true', 'menuShow': True, 'display': 'block'}
+  keyboard RESULT: True
+
+=== TASK nav-health-topics-follow-link
+  -- mouse
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082144970&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=505762846.1797082145&frm=0&ngs=1&psc
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082144970&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=505762846.1797082145&frm=0&ngs=1&pscdl=noapi&r
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082144970&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=505762846.1797082145&frm
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082144970&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=505762846.1797082145&frm
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082144970&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=505762846.1797082145&frm
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082144970&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=505762846.1797082145&frm=0&ngs=1&p
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082144970&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=505762846.1797082145&frm=0&ngs=1&p
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082144970&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=505762846.1797082145&frm=0&ngs=1&p
+    open HEALTH TOPICS, click Measles -> url https://www.cdc.gov/measles/about/index.html title 'About Measles | Measles (Rubeola) | CDC'
+  mouse RESULT: True
+  -- keyboard
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zd9131934939xf1&_p=1797082154368&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=392949489.1797082155&frm=0&ngs=1&p
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za208zd9131934939xf1&_p=1797082154368&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=392949489.1797082155&frm=0&ngs=1&pscdl=noapi
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zd9131934939xf1&_p=1797082154368&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=392949489.1797082155&f
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zd9131934939xf1&_p=1797082154368&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=392949489.1797082155&f
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zd9131934939xf1&_p=1797082154368&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=392949489.1797082155&f
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zd9131934939xf1&_p=1797082154368&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=392949489.1797082155&frm=0&ngs=1
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zd9131934939xf1&_p=1797082154368&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=392949489.1797082155&frm=0&ngs=1
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91h1v9131934939za200zd9131934939xf1&_p=1797082154368&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=392949489.1797082155&frm=0&ngs=1
+    Tab x7 -> a#healthTopicsDropdown[role=button][href=#] "HEALTH TOPICS"
+    Enter -> a#healthTopicsDropdown[role=button][href=#] "HEALTH TOPICS"
+    Tab x13 -> a[href=/measles/about/index.html] "Measles"
+    dropdown state {'ariaExpanded': 'true', 'menuShow': True, 'display': 'block'}
+    Enter -> url https://www.cdc.gov/measles/about/index.html title 'About Measles | Measles (Rubeola) | CDC'
+  keyboard RESULT: True
+
+=== TASK nav-health-topics-close
+  -- mouse
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082163987&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=379931811.1797082164&frm=0&ngs=1&psc
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082163987&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=379931811.1797082164&frm=0&ngs=1&pscdl=noapi&r
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082163987&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=379931811.1797082164&frm
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082163987&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=379931811.1797082164&frm=0&ngs=1&p
+    open -> {'ariaExpanded': 'true', 'menuShow': True, 'display': 'block'}
+    click toggle again -> {'ariaExpanded': 'false', 'menuShow': False, 'display': 'none'}
+    reopen, click outside (20,8) -> {'ariaExpanded': 'false', 'menuShow': False, 'display': 'none'}
+  mouse RESULT: True
+  -- keyboard
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082173208&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1914452179.1797082174&frm=0&ngs=1&ps
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082173208&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1914452179.1797082174&frm=0&ngs=1&pscdl=noapi&
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082173208&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1914452179.1797082174&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082173208&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1914452179.1797082174&frm=0&ngs=1&
+    Tab x7 -> a#healthTopicsDropdown[role=button][href=#] "HEALTH TOPICS"
+    Enter -> a#healthTopicsDropdown[role=button][href=#] "HEALTH TOPICS"
+    Escape -> a#healthTopicsDropdown[role=button][href=#] "HEALTH TOPICS"
+    Escape (focus on toggle) -> {'ariaExpanded': 'false', 'menuShow': False, 'display': 'none'}
+    Enter -> a#healthTopicsDropdown[role=button][href=#] "HEALTH TOPICS"
+    Tab -> a[href=/health-topics.html] "Health Topics"
+    Tab -> a[href=/vaccines-adults/recommended-vaccines/index.html] "Adult Vaccinations"
+    Escape -> a#healthTopicsDropdown[role=button][href=#] "HEALTH TOPICS"
+    reopen, Tab x2 into menu, Escape -> {'ariaExpanded': 'false', 'menuShow': False, 'display': 'none'}
+  keyboard RESULT: True
+
+=== TASK carousel-pause
+  -- mouse
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082184818&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1032171056.1797082186&frm=0&ngs=1&ps
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082184818&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1032171056.1797082186&frm=0&ngs=1&pscdl=noapi&
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082184818&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1032171056.1797082186&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082184818&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1032171056.1797082186&frm=0&ngs=1&
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082184818&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1032171056.1797082186&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082184818&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1032171056.1797082186&frm=0&ngs=1&
+    before {'active': 0, 'title': 'Ebola Situation Summary', 'pressed': 'false', 'bodyDisableAnim': False}
+    slides seen over 4s: [0, 1]
+    click pause button -> {'active': 2, 'title': 'About Adenovirus', 'pressed': 'true', 'bodyDisableAnim': True}
+    slides seen over 8s: [2]
+  mouse RESULT: True
+  -- keyboard
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082204816&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=12059351.1797082205&frm=0&ngs=1&pscd
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082204816&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=12059351.1797082205&frm=0&ngs=1&pscdl=noapi&rc
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082204816&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=12059351.1797082205&frm=
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082204816&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=12059351.1797082205&frm=0&ngs=1&ps
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082204816&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=12059351.1797082205&frm=
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082204816&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=12059351.1797082205&frm=0&ngs=1&ps
+    before {'active': 0, 'title': 'Ebola Situation Summary', 'pressed': 'false', 'bodyDisableAnim': False}
+    slides seen over 4s: [0, 1]
+    Tab x3 -> button#animation-toggle "Pause carousel"
+    Enter -> button#animation-toggle "Pause carousel"
+    Enter -> {'active': 2, 'title': 'About Adenovirus', 'pressed': 'true', 'bodyDisableAnim': True}
+    Tab -> a[role=button][href=#gov-notice] "Here's how you know"
+    slides seen over 8s: [2]
+    Shift+Tab -> button#animation-toggle "Pause carousel"
+    Space -> button#animation-toggle "Pause carousel"
+    observation: Shift+Tab back, Space -> {'active': 2, 'title': 'About Adenovirus', 'pressed': 'false', 'bodyDisableAnim': False} (toggles play again)
+    Tab -> a[role=button][href=#gov-notice] "Here's how you know"
+    slides seen over 5s: [0, 2]
+  keyboard RESULT: True
+
+=== TASK carousel-select-slide
+  -- mouse
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082230129&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=463017839.1797082230&frm=0&ngs=1&psc
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082230129&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=463017839.1797082230&frm=0&ngs=1&pscdl=noapi&r
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082230129&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=463017839.1797082230&frm
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082230129&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=463017839.1797082230&frm=0&ngs=1&p
+    before {'active': 0, 'title': 'Ebola Situation Summary', 'pressed': 'false', 'bodyDisableAnim': False}
+    click indicator TEXT link of slide 1 -> {'active': 1, 'title': 'Lead in Toys', 'pressed': 'false', 'bodyDisableAnim': False}; url https://www.cdc.gov/index.html
+    click indicator box (left edge) of slide 2 -> {'active': 2, 'title': 'About Adenovirus', 'pressed': 'true', 'bodyDisableAnim': False}
+  mouse RESULT: True
+  -- keyboard
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082238546&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1294790759.1797082239&frm=0&ngs=1&ps
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082238546&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=1294790759.1797082239&frm=0&ngs=1&pscdl=noapi&
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082238546&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1294790759.1797082239&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082238546&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=1294790759.1797082239&frm=0&ngs=1&
+    before {'active': 0, 'title': 'Ebola Situation Summary', 'pressed': 'false', 'bodyDisableAnim': False}
+    Tab x13 -> span "Ebola Situation Summary"
+    focus on first indicator -> {'active': 1, 'title': 'Lead in Toys', 'pressed': 'false', 'bodyDisableAnim': False}
+    target slide 0, state {'active': 1, 'title': 'Lead in Toys', 'pressed': 'false', 'bodyDisableAnim': False}
+    Enter -> span "Ebola Situation Summary"
+    Enter on indicator -> {'active': 1, 'title': 'Lead in Toys', 'pressed': 'false', 'bodyDisableAnim': False}
+    Space -> span "Ebola Situation Summary"
+    Space on indicator -> {'active': 1, 'title': 'Lead in Toys', 'pressed': 'false', 'bodyDisableAnim': False}
+    Tab -> a[href=/ebola/situation-summary/index.html] "Ebola Situation Summary"
+    Enter -> a[href=/ebola/situation-summary/index.html] "Ebola Situation Summary"
+    Enter on indicator's inner link -> {'active': 0, 'title': 'Ebola Situation Summary', 'pressed': 'false', 'bodyDisableAnim': False}; url https://www.cdc.gov/index.html
+    ArrowRight -> a[href=/ebola/situation-summary/index.html] "Ebola Situation Summary"
+    ArrowRight -> {'active': 1, 'title': 'Lead in Toys', 'pressed': 'false', 'bodyDisableAnim': False}
+    ArrowLeft -> a[href=/ebola/situation-summary/index.html] "Ebola Situation Summary"
+    ArrowLeft -> {'active': 0, 'title': 'Ebola Situation Summary', 'pressed': 'false', 'bodyDisableAnim': False}
+    same-control Enter/Space worked: False; arrows worked: True
+  keyboard RESULT: True
+
+=== TASK carousel-open-slide-page
+  -- mouse
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082252155&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=2103319885.1797082253&frm=0&ngs=1&ps
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082252155&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=2103319885.1797082253&frm=0&ngs=1&pscdl=noapi&
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082252155&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=2103319885.1797082253&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082252155&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=2103319885.1797082253&frm=0&ngs=1&
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082252155&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=2103319885.1797082253&fr
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082252155&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=2103319885.1797082253&fr
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082252155&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=2103319885.1797082253&fr
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082252155&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=2103319885.1797082253&frm=0&ngs=1&
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082252155&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=2103319885.1797082253&frm=0&ngs=1&
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082252155&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=2103319885.1797082253&frm=0&ngs=1&
+    active slide 'Ebola Situation Summary', click Learn More (href /ebola/situation-summary/index.html) -> url https://www.cdc.gov/ebola/situation-summary/index.html title 'Ebola Outbreak: Current Situation | Ebola | CDC'
+  mouse RESULT: True
+  -- keyboard
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082269246&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=314923472.1797082270&frm=0&ngs=1&psc
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082269246&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=314923472.1797082270&frm=0&ngs=1&pscdl=noapi&r
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082269246&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=314923472.1797082270&frm
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082269246&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=314923472.1797082270&frm
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082269246&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=314923472.1797082270&frm
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082269246&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=314923472.1797082270&frm=0&ngs=1&p
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082269246&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=314923472.1797082270&frm=0&ngs=1&p
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082269246&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=314923472.1797082270&frm=0&ngs=1&p
+    Tab x11 -> a[href=/ebola/situation-summary/index.html] "Learn More"
+    state {'active': 0, 'title': 'Ebola Situation Summary', 'pressed': 'false', 'bodyDisableAnim': False}
+    Enter on Learn More (href /ebola/situation-summary/index.html) -> url https://www.cdc.gov/ebola/situation-summary/index.html title 'Ebola Outbreak: Current Situation | Ebola | CDC'
+  keyboard RESULT: True
+
+=== TASK footer-contact-us-expand
+  -- mouse
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082278213&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=2090122420.1797082278&frm=0&ngs=1&ps
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082278213&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=2090122420.1797082278&frm=0&ngs=1&pscdl=noapi&
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+    before {'ariaExpanded': 'false', 'cls': 'cdc-footer__subnav collapse', 'visibility': 'hidden', 'opacity': '0'}
+    click 'Contact Us' -> {'ariaExpanded': 'true', 'cls': 'cdc-footer__subnav collapse show', 'visibility': 'visible', 'opacity': '1'}
+  mouse RESULT: True
+  -- keyboard
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082286493&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=487939792.1797082287&frm=0&ngs=1&psc
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za208zd9131934939xf1&_p=1797082286493&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=487939792.1797082287&frm=0&ngs=1&pscdl=noapi&r
+    load 200 https://www.cdc.gov/index.html title='Centers for Disease Control and Prevention | CDC'
+[safety] ABORTED POST https://www.google-analytics.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082286493&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=487939792.1797082287&frm
+[safety] ABORTED POST https://www.google.com/g/collect?v=2&tid=G-CSLL4ZEK4L&gtm=45je6c91v9131934939za200zd9131934939xf1&_p=1797082286493&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&are=1&cid=487939792.1797082287&frm=0&ngs=1&p
+    Tab x35 -> a#contactUs-btn[role=button][href=#contactUs] "Contact Us"
+    Enter -> a#contactUs-btn[role=button][href=#contactUs] "Contact Us"
+    Enter -> {'ariaExpanded': 'true', 'cls': 'cdc-footer__subnav collapse show', 'visibility': 'visible', 'opacity': '1'}
+    Tab -> a[href=https://www.cdc.gov/cdc-info/index.html] "Contact Us"
+    Shift+Tab -> a#contactUs-btn[role=button][href=#contactUs] "Contact Us"
+    Enter -> a#contactUs-btn[role=button][href=#contactUs] "Contact Us"
+    Shift+Tab, Enter (collapse) -> {'ariaExpanded': 'false', 'cls': 'cdc-footer__subnav collapse', 'visibility': 'hidden', 'opacity': '0'}
+  keyboard RESULT: True
+
+=== SUMMARY
+gov-banner-expand: {'mouse': True, 'keyboard': True}
+site-search-submit: {'mouse': True, 'keyboard': True}
+site-search-suggestion: {'mouse': True, 'keyboard': True}
+nav-health-topics-open: {'mouse': True, 'keyboard': True}
+nav-health-topics-follow-link: {'mouse': True, 'keyboard': True}
+nav-health-topics-close: {'mouse': True, 'keyboard': True}
+carousel-pause: {'mouse': True, 'keyboard': True}
+_select_detail: {'enter_space': False, 'arrows': True}
+carousel-select-slide: {'mouse': True, 'keyboard': True}
+carousel-open-slide-page: {'mouse': True, 'keyboard': True}
+footer-contact-us-expand: {'mouse': True, 'keyboard': True}
+
+=== SAFETY LOG (non-analytics entries)
+[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles
+[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles
+[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles%20symptoms
+[safety] ABORTED out-of-scope navigation https://search.cdc.gov/search/?query=measles%20symptoms
+(plus 100 aborted analytics POSTs to google-analytics.com / google.com)
+audit end 2026-12-12T13:31:34.518507Z

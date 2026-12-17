@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skate and hire bundle | Frostgate Ice Rink</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: linear-gradient(#e8f3fb, #f7fbfe); }
+.fr-top { background: #0f3d63; color: #fff; padding: 12px 26px; }
+.fr-brand { color: #fff; font: 800 22px system-ui, sans-serif; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; }
+.fr-top nav { margin-top: 6px; }
+.fr-top nav a { color: #bfe3ff; margin-right: 16px; text-decoration: none; font-weight: 600; }
+.fr-top nav a:hover { color: #fff; }
+main { border: 1px solid #c4dbea; border-radius: 4px; max-width: 800px; }
+h1 { color: #0f3d63; }
+button, .btn { background: #1b78b8; border-color: #1b78b8; border-radius: 4px; }
+button.secondary { background: #fff; color: #0f3d63; border-color: #1b78b8; }
+.fr-foot { max-width: 800px; margin: 0 auto 30px; font-size: 13px; color: #4b6476; }
+.fr-foot a { color: #0f3d63; margin-right: 14px; cursor: pointer; text-decoration: underline; }
+
+
+.sizes { display: grid; grid-template-columns: repeat(5, 90px); gap: 6px; }
+.size { border: 1px solid #1b78b8; text-align: center; padding: 6px 0; cursor: pointer; border-radius: 4px; background: #fff; }
+.size[aria-pressed=true] { background: #0f3d63; color: #fff; }</style>
+</head>
+<body>
+<header class="fr-top">
+  <a class="fr-brand" href="/sites/h6-icerink/home">Frostgate Ice Rink</a>
+  <nav aria-label="Site">
+    <a href="/sites/h6-icerink/skating">Skating</a>
+    <a href="/sites/h6-icerink/sessions">Session times</a>
+    <a href="/sites/h6-icerink/lessons">Lessons</a>
+    <a href="/sites/h6-icerink/hockey-hub">Hockey</a>
+    <a href="/sites/h6-icerink/party">Parties</a>
+    <a href="/sites/h6-icerink/season-pass">Memberships</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Skate and hire bundle</h1>
+<p class="lede">One skater, one session, skates waiting for you at the hire desk.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="sh-session">Session</label><select id="sh-session"><option value="">Choose a session</option><option>Thursday 18:00 Family skate</option><option>Thursday 20:00 Disco on ice</option><option>Friday 19:30 Disco on ice</option><option>Saturday 10:00 Family skate</option><option>Saturday 14:00 General skate</option><option>Sunday 11:00 Family skate</option></select></div>
+  <fieldset><legend>Skater</legend>
+    <label><input type="radio" name="skater" value="Adult" checked> Adult (&pound;11.50)</label>
+    <label><input type="radio" name="skater" value="Child"> Child under 16 (&pound;9.00)</label></fieldset>
+  <div class="field"><span class="label">Boot size (UK)</span><div class="sizes" id="sh-sizes"><div role="button" tabindex="0" class="size" aria-pressed="false" data-size="Child 10">Child 10</div><div role="button" tabindex="0" class="size" aria-pressed="false" data-size="Child 12">Child 12</div><div role="button" tabindex="0" class="size" aria-pressed="false" data-size="Adult 1">Adult 1</div><div role="button" tabindex="0" class="size" aria-pressed="false" data-size="Adult 3">Adult 3</div><div role="button" tabindex="0" class="size" aria-pressed="false" data-size="Adult 5">Adult 5</div><div role="button" tabindex="0" class="size" aria-pressed="false" data-size="Adult 7">Adult 7</div><div role="button" tabindex="0" class="size" aria-pressed="false" data-size="Adult 9">Adult 9</div><div role="button" tabindex="0" class="size" aria-pressed="false" data-size="Adult 11">Adult 11</div><div role="button" tabindex="0" class="size" aria-pressed="false" data-size="Adult 13">Adult 13</div></div></div>
+  <div class="field"><label for="sh-name">Name</label><input type="text" id="sh-name"></div>
+  <div class="field"><label for="sh-email">Email</label><input type="email" id="sh-email"></div>
+  <button type="submit">Reserve skates and entry</button>
+</form>
+</main>
+<footer class="fr-foot">
+  <p><a id="cafe-link">Rinkside caf&eacute; menu</a> <a href="/sites/h6-icerink/skating">Skate hire</a> <a href="/sites/h6-icerink/home">Home</a></p>
+  <p>Frostgate Ice Rink is a fictional venue on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+document.getElementById('cafe-link').addEventListener('click', function () { location.href = '/sites/h6-icerink/cafe'; });
+
+var size = '';
+document.getElementById('sh-sizes').addEventListener('click', function (e) {
+  var c = e.target.closest('.size'); if (!c) return;
+  document.querySelectorAll('.size').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+  size = c.dataset.size;
+});
+Bench.wire(document.getElementById('f'), function () {
+  var f = {session: Bench.val('sh-session'), skater: document.querySelector('input[name=skater]:checked').value, size: size, name: Bench.val('sh-name'), email: Bench.val('sh-email')};
+  if (!f.session) return 'Choose a session.';
+  if (!f.size) return 'Choose a boot size.';
+  if (!f.name || !/.+@.+/.test(f.email)) return 'Please enter your name and email.';
+  return f;
+}, 'Your skates and entry are reserved');
+</script>
+</body>
+</html>

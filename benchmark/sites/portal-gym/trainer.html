@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plan with a trainer (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Northside Leisure Centre (fictional)</span>
+  <nav aria-label="Main"><a href="/sites/portal-gym/home">Home</a><a href="/sites/portal-gym/times">Opening times</a></nav>
+</header>
+<main>
+  <h1>Plan with a trainer</h1>
+  <form id="tr" novalidate>
+    <div class="field"><label for="tname">Member name</label><input id="tname" type="text" autocomplete="off"></div>
+    <p id="tr-help">Pick up an exercise (Space or Enter, or drag it), then drop it on the plan.</p>
+    <div style="display:flex;gap:24px">
+      <div>
+        <button type="button" class="ex" aria-pressed="false" draggable="true" aria-describedby="tr-help">Stretching</button>
+        <button type="button" class="ex" aria-pressed="false" draggable="true" aria-describedby="tr-help">Core work</button>
+      </div>
+      <button type="button" id="plan" style="min-width:200px;min-height:80px">Trainer plan (drop here)</button>
+    </div>
+    <p class="small">In the plan: <span id="plan-out">nothing yet</span></p>
+    <button type="submit">Send plan</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  let held = null;
+  const chosen = [];
+  const put = () => { if (!held) return; chosen.push(held.textContent.trim()); held.setAttribute('aria-pressed', 'false'); held.disabled = true; held = null;
+    document.getElementById('plan-out').textContent = chosen.join(', '); };
+  document.querySelectorAll('.ex').forEach((b) => {
+    b.addEventListener('click', () => { document.querySelectorAll('.ex').forEach((o) => o.setAttribute('aria-pressed', 'false')); held = b; b.setAttribute('aria-pressed', 'true'); });
+    b.addEventListener('dragstart', () => { held = b; });
+  });
+  const plan = document.getElementById('plan');
+  plan.addEventListener('click', put);
+  plan.addEventListener('dragover', (e) => e.preventDefault());
+  plan.addEventListener('drop', (e) => { e.preventDefault(); put(); });
+  Bench.wire(document.getElementById('tr'), () => {
+    const f = { name: Bench.val('tname'), exercises: chosen.join(', ') };
+    if (!f.name || !chosen.length) return 'Enter your name and add at least one exercise.';
+    return f;
+  }, 'Plan sent');
+</script>
+</body>
+</html>

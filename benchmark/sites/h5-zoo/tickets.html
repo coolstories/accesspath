@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day tickets | Fernhollow City Zoo</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+.site-header.zoo { background: #1f4d2b; flex-wrap: wrap; }
+.zoo nav { display: flex; align-items: center; flex-wrap: wrap; }
+.zoo nav a { color: #f3f7e9; }
+.mega { position: relative; display: inline-block; margin-right: 14px; color: #f3f7e9; cursor: default; }
+.mega-trigger { display: inline-block; padding: 4px 0; }
+.mega-panel { display: none; position: absolute; left: 0; top: 100%; background: #fff; border: 1px solid #9bb38f; padding: 10px 14px; min-width: 220px; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.mega:hover .mega-panel { display: block; }
+.mega-panel a { display: block; color: #1f4d2b !important; padding: 4px 0; }
+.mega-panel span { display: block; color: #6b6f66; padding: 4px 0; }
+main { border-top: 4px solid #e08a1e; }
+button, .btn { background: #2f6b3a; border-color: #2f6b3a; border-radius: 18px; }
+.promo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 18px; }
+.promo a { display: block; padding: 16px; border: 1px solid #cfd9c8; background: #f4f8ef; color: #1f4d2b; text-decoration: none; font-weight: 600; border-radius: 6px; }
+.link-list li { margin: 0 0 8px; }
+
+.seg { display: inline-flex; border: 1px solid #2f6b3a; border-radius: 18px; overflow: hidden; }
+.seg [role=radio] { padding: 8px 14px; cursor: pointer; border-right: 1px solid #2f6b3a; }
+.seg [role=radio]:last-child { border-right: 0; }
+.seg [role=radio][aria-checked=true] { background: #2f6b3a; color: #fff; }
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button { width: 34px; padding: 6px 0; }
+.stepper [role=spinbutton] { min-width: 48px; text-align: center; border: 1px solid #8a8f96; padding: 6px; border-radius: 4px; }
+
+</style>
+</head>
+<body>
+<header class="site-header zoo">
+  <span class="brand">Fernhollow City Zoo</span>
+  <nav aria-label="Main">
+    <a href="/sites/h5-zoo/home">Home</a>
+    <a href="/sites/h5-zoo/visit">Plan your visit</a>
+    <div class="mega"><span class="mega-trigger">Animals &#9662;</span>
+      <div class="mega-panel">
+        <a href="/sites/h5-zoo/keeper-diaries">Keeper diaries</a>
+        <span>Animal A&ndash;Z (coming soon)</span>
+        <span>Conservation projects (coming soon)</span>
+      </div>
+    </div>
+    <a href="/sites/h5-zoo/support">Support us</a>
+    <a href="/sites/h5-zoo/learn">Learning</a>
+    <a href="/sites/h5-zoo/tickets">Buy tickets</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Day tickets</h1>
+<p class="lede">Pick a day and a session. Under-3s go free and do not need a ticket.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="tday">Visit day</label>
+    <select id="tday"><option value="">Choose a day</option><option>Friday 11 September 2026</option><option>Saturday 12 September 2026</option><option>Sunday 13 September 2026</option><option>Monday 14 September 2026</option></select></div>
+  <div class="field"><span class="label" id="sess-l">Entry session</span>
+    <div role="radiogroup" aria-labelledby="sess-l" class="seg" id="sess">
+      <div role="radio" aria-checked="false" tabindex="0" data-v="Morning">Morning <small>9:00&ndash;13:00</small></div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Afternoon">Afternoon <small>13:00&ndash;17:00</small></div>
+      <div role="radio" aria-checked="false" tabindex="-1" data-v="Twilight">Twilight <small>17:00&ndash;20:00</small></div>
+    </div></div>
+  <div class="field"><span class="label" id="ad-l">Adults (16+), $24 each</span>
+    <div class="stepper"><button type="button" tabindex="-1" aria-hidden="true" data-step="-1" data-for="adults">&minus;</button><div role="spinbutton" id="adults" tabindex="0" aria-labelledby="ad-l" aria-valuenow="0" aria-valuemin="0" aria-valuemax="10">0</div><button type="button" tabindex="-1" aria-hidden="true" data-step="1" data-for="adults">+</button></div></div>
+  <div class="field"><span class="label" id="ch-l">Children (3&ndash;15), $15 each</span>
+    <div class="stepper"><button type="button" tabindex="-1" aria-hidden="true" data-step="-1" data-for="children">&minus;</button><div role="spinbutton" id="children" tabindex="0" aria-labelledby="ch-l" aria-valuenow="0" aria-valuemin="0" aria-valuemax="10">0</div><button type="button" tabindex="-1" aria-hidden="true" data-step="1" data-for="children">+</button></div></div>
+  <p id="total" class="hint">Total: $0</p>
+  <button type="submit">Reserve tickets</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-zoo/encounter-list">Animal encounters: full list</a><a href="/sites/h5-zoo/feedback">Rate your visit</a><a href="/sites/h5-zoo/support">Ways to give</a></p>
+  <p>Fernhollow City Zoo is a fictional organisation on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const radios = Array.from(document.querySelectorAll('#sess [role=radio]'));
+function check(r) {
+  radios.forEach((x) => { x.setAttribute('aria-checked', String(x === r)); x.tabIndex = x === r ? 0 : -1; });
+  r.focus();
+}
+radios.forEach((r, i) => {
+  r.addEventListener('click', () => check(r));
+  r.addEventListener('keydown', (e) => {
+    let n = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = radios[(i + 1) % radios.length];
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = radios[(i - 1 + radios.length) % radios.length];
+    else if (e.key === ' ') { e.preventDefault(); check(r); return; }
+    if (n) { e.preventDefault(); check(n); }
+  });
+});
+function total() {
+  const a = +document.getElementById('adults').getAttribute('aria-valuenow');
+  const c = +document.getElementById('children').getAttribute('aria-valuenow');
+  document.getElementById('total').textContent = 'Total: $' + (a * 24 + c * 15);
+}
+function setSpin(el, v) {
+  v = Math.max(+el.getAttribute('aria-valuemin'), Math.min(+el.getAttribute('aria-valuemax'), v));
+  el.setAttribute('aria-valuenow', String(v)); el.textContent = v; total();
+}
+document.querySelectorAll('[role=spinbutton]').forEach((el) => el.addEventListener('keydown', (e) => {
+  const v = +el.getAttribute('aria-valuenow');
+  if (e.key === 'ArrowUp') { e.preventDefault(); setSpin(el, v + 1); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); setSpin(el, v - 1); }
+  else if (e.key === 'Home') { e.preventDefault(); setSpin(el, 0); }
+  else if (e.key === 'End') { e.preventDefault(); setSpin(el, 10); }
+}));
+document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+  const el = document.getElementById(b.dataset.for);
+  setSpin(el, +el.getAttribute('aria-valuenow') + Number(b.dataset.step));
+}));
+Bench.wire(form, () => {
+  const day = Bench.val('tday');
+  if (!day) return 'Choose a visit day.';
+  const s = radios.find((r) => r.getAttribute('aria-checked') === 'true');
+  if (!s) return 'Choose an entry session.';
+  const a = +document.getElementById('adults').getAttribute('aria-valuenow');
+  const c = +document.getElementById('children').getAttribute('aria-valuenow');
+  if (a + c < 1) return 'Add at least one ticket.';
+  if (c > 0 && a < 1) return 'Children must visit with an adult.';
+  return { day, session: s.dataset.v, adults: a, children: c };
+}, 'Your tickets are reserved');
+
+</script>
+</body>
+</html>

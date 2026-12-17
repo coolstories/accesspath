@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Order tickets</title><link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.qty{display:inline-block;border:1px solid #888;padding:4px 10px;min-width:2em;text-align:center}.qb{cursor:pointer;padding:2px 8px;border:1px solid #888;display:inline-block}</style></head>
+<body><main id="main"><h1>Order tickets (synthetic)</h1>
+<!-- PASSABLE in a non-obvious way: the count is a focusable element that takes the + and - keys, as its instructions say.
+     The +/- buttons beside it are mouse-only; arrow keys do nothing. -->
+<p id="hint">Tickets: select the count and press + or - to change it.</p>
+<span class="qb" id="dec">−</span> <span class="qty" id="qty" tabindex="0" aria-describedby="hint" aria-label="Number of tickets">1</span> <span class="qb" id="inc">+</span>
+<p><button type="button" id="buy">Buy tickets</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your order was sent.</p>");
+}
+</script>
+<script>
+let n=1; const q=document.getElementById('qty'); const show=()=>q.textContent=n;
+document.getElementById('inc').addEventListener('click',()=>{n=Math.min(8,n+1);show();});
+document.getElementById('dec').addEventListener('click',()=>{n=Math.max(1,n-1);show();});
+q.addEventListener('keydown',e=>{ if(e.key==='+'){n=Math.min(8,n+1);show();e.preventDefault();} else if(e.key==='-'){n=Math.max(1,n-1);show();e.preventDefault();} });
+document.getElementById('buy').addEventListener('click',()=>apSubmit('plus-minus',{tickets:String(n)}));
+</script></body></html>

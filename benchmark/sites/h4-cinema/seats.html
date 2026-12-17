@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose seats | The Lantern Picturehouse</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#141210;color:#f1e7d3}
+.lt-top{background:#0b0a09;border-bottom:1px solid #3a3226;padding:14px 30px;display:flex;align-items:center;gap:30px}
+.lt-brand{color:#f0b54a;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:17px}
+.lt-top nav{display:flex;gap:18px;align-items:center}
+.lt-top nav a,.lt-more{color:#e9dcc2;text-decoration:none;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.lt-top nav a:hover{color:#f0b54a}
+.lt-more{position:relative;cursor:default}
+.lt-more-menu{display:none;position:absolute;top:100%;left:0;background:#1f1b16;border:1px solid #3a3226;padding:8px 0;min-width:170px;z-index:40}
+.lt-more:hover .lt-more-menu{display:block}
+.lt-more-menu a{display:block;padding:6px 14px}
+main{background:#1d1a16;border-color:#3a3226;color:#f1e7d3}
+h1,h2{color:#f0b54a}
+.lede,.hint{color:#c9bca3}
+input[type=text],input[type=email],input[type=tel],select,textarea{background:#2a251e;color:#f1e7d3;border-color:#6d604b}
+button,.btn{background:#f0b54a;border-color:#f0b54a;color:#1a140b;font-weight:700;text-decoration:none}
+button.secondary{background:transparent;color:#f0b54a}
+fieldset{border-color:#4a4034}
+.status{background:#203222;border-color:#4b8a58;color:#e8f6ea}
+.error{color:#ff9d84}
+a{color:#f0b54a}
+.lt-foot{max-width:760px;margin:0 auto 30px;font-size:13px;color:#a8997f;display:flex;gap:16px}
+.section-links{list-style:none;padding:0}.section-links li{padding:10px 0;border-bottom:1px solid #3a3226}.section-links a{font-weight:700}
+
+.screen{margin:0 auto 14px;width:70%;text-align:center;border-top:4px solid #f0b54a;color:#c9bca3;font-size:11px;letter-spacing:.4em;padding-top:4px}
+.seatmap{display:flex;flex-direction:column;gap:6px;align-items:center}
+.srow{display:flex;gap:5px;align-items:center}.srow .rl{width:16px;color:#a8997f;font-size:12px}
+.seat{width:34px;height:28px;padding:0;font-size:11px;border-radius:6px 6px 3px 3px;border:1px solid #6d604b;background:#3a3226;color:#f1e7d3;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-weight:400}
+.seat.rec{width:46px;background:#4b2c2c;border-color:#a35a5a}
+.seat.wc{background:#24384b;border-color:#5f8fbf}
+.seat.taken{background:#1a1714;color:#4a4034;cursor:not-allowed}
+.seat.on{background:#f0b54a;color:#1a140b;border-color:#f0b54a}
+.legend .k{display:inline-block;width:14px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:middle}
+.k.std{background:#3a3226}.k.rec{background:#4b2c2c}.k.wc{background:#24384b}.k.taken{background:#1a1714;border:1px solid #4a4034}
+</style>
+</head>
+<body>
+<header class="lt-top"><a class="lt-brand" href="/sites/h4-cinema/home">The Lantern</a>
+<nav aria-label="Main"><a href="/sites/h4-cinema/whats-on">What's on</a><a href="/sites/h4-cinema/showtimes">Showtimes</a><a href="/sites/h4-cinema/membership">Membership</a><a href="/sites/h4-cinema/visit">Visit us</a><a href="/sites/h4-cinema/events">Events</a>
+<span class="lt-more">More &#9662;<span class="lt-more-menu"><a href="/sites/h4-cinema/private-hire">Private hire</a><a href="/sites/h4-cinema/gifts">Gift vouchers</a></span></span></nav></header>
+<main id="main">
+
+<h1>Tidewater &middot; Fri 8 Jan 19:30 &middot; Screen 1</h1>
+<p class="lede">Choose up to 4 seats. Recliners $16, standard $11, wheelchair spaces $11 with a free companion seat.</p>
+<form id="f" novalidate>
+  <div class="screen">SCREEN</div>
+  <div id="seatmap" class="seatmap"></div>
+  <p class="legend"><span class="k std"></span> Standard <span class="k rec"></span> Recliner <span class="k wc"></span> Wheelchair space <span class="k taken"></span> Taken</p>
+  <p id="seat-out" aria-live="polite">No seats selected.</p>
+  <div class="field"><label for="se-name">Name</label><input id="se-name" type="text"></div>
+  <div class="field"><label for="se-email">Email for your tickets</label><input id="se-email" type="email"></div>
+  <button type="submit">Book these seats</button>
+  <p class="hint">Rather not use the map? <a href="/sites/h4-cinema/best-available">Book best available</a>.</p>
+</form>
+</main>
+<footer class="lt-foot"><a href="/sites/h4-cinema/manage">My booking</a><a href="/sites/h4-cinema/gifts">Gift vouchers</a><a href="/sites/h4-cinema/access">Access bookings</a><span>The Lantern Picturehouse is fictional; this is a synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const map = document.getElementById('seatmap');
+const TAKEN = new Set(['A2', 'B5', 'C4', 'C5', 'D7', 'E1', 'E2', 'F9', 'G3', 'H6']);
+const chosen = [];
+function row(letter) { const r = document.createElement('div'); r.className = 'srow'; r.innerHTML = '<span class="rl">' + letter + '</span>'; map.appendChild(r); return r; }
+function standardRows() {
+  ['C', 'D', 'E', 'F', 'G', 'H'].forEach((L) => {
+    const r = row(L);
+    for (let n = L === 'H' ? 3 : 1; n <= 10; n++) {
+      const id = L + n, b = document.createElement('button');
+      b.type = 'button'; b.className = 'seat'; b.dataset.seat = id; b.textContent = id;
+      b.setAttribute('aria-label', 'Row ' + L + ' seat ' + n + ', standard');
+      if (TAKEN.has(id)) { b.disabled = true; b.classList.add('taken'); }
+      r.appendChild(b);
+    }
+  });
+}
+function premiumLayer() {
+  ['A', 'B'].forEach((L, i) => {
+    const r = row(L); map.insertBefore(r, map.children[i]);
+    for (let n = 1; n <= 7; n++) {
+      const id = L + n, d = document.createElement('div');
+      d.className = 'seat rec' + (TAKEN.has(id) ? ' taken' : ''); d.dataset.seat = id; d.textContent = id; d.title = 'Recliner ' + id;
+      r.appendChild(d);
+    }
+  });
+  const h = map.lastElementChild;
+  ['H2', 'H1'].forEach((id) => {
+    const d = document.createElement('div');
+    d.className = 'seat wc'; d.dataset.seat = id; d.textContent = id; d.title = 'Wheelchair space ' + id;
+    h.insertBefore(d, h.children[1]);
+  });
+}
+standardRows(); premiumLayer();
+map.addEventListener('click', (e) => {
+  const s = e.target.closest('.seat'); if (!s || s.classList.contains('taken')) return;
+  const id = s.dataset.seat, i = chosen.indexOf(id);
+  if (i >= 0) chosen.splice(i, 1); else if (chosen.length < 4) chosen.push(id); else return;
+  s.classList.toggle('on', i < 0);
+  if (s.tagName === 'BUTTON') s.setAttribute('aria-pressed', String(i < 0));
+  document.getElementById('seat-out').textContent = chosen.length ? 'Your seats: ' + chosen.join(', ') : 'No seats selected.';
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!chosen.length) return 'Please choose at least one seat.';
+  if (!Bench.val('se-name') || !Bench.val('se-email').includes('@')) return 'Please enter your name and email.';
+  return { seats: chosen.slice().sort().join(', '), name: Bench.val('se-name'), email: Bench.val('se-email') };
+}, 'Your seats are booked. Enjoy the film.');
+
+</script>
+</body>
+</html>

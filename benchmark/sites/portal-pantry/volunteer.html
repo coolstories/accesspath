@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer · Hollowbrook Community Pantry</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #fbf5ec; font-size: 16px; }
+.site-header { background: #7a3e12; }
+main { border: 2px dashed #e2c9a6; }
+h1 { color: #7a3e12; }
+button, .btn { background: #b5541b; border-color: #b5541b; border-radius: 6px; }
+.site-footer a { color: #7a3e12; }
+.aside { margin-top: 18px; font-size: 15px; }
+.steps { color: #7a3e12; font-size: 14px; margin-bottom: 10px; }
+section h2 { font-size: 18px; margin: 4px 0 12px; }
+section h2:focus { outline: none; }
+.nav-btns { display: flex; gap: 10px; margin-top: 8px; }
+.review dt { font-weight: 600; }
+.review dd { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Hollowbrook Community Pantry</span><nav><a href="/sites/portal-pantry/home">Home</a></nav></header>
+<main>
+<h1>Volunteer with us</h1>
+<p class="lede">Four quick steps. You can change anything before you confirm.</p>
+<form id="vol" novalidate>
+  <p class="steps" id="v-progress" aria-live="polite">Step 1 of 4</p>
+  <section data-route="#/role">
+    <h2 tabindex="-1">What would you like to help with?</h2>
+    <fieldset><legend>Role</legend>
+      <label><input type="radio" name="role" value="Sorting donations"> Sorting donations</label><br>
+      <label><input type="radio" name="role" value="Packing grocery bags"> Packing grocery bags</label><br>
+      <label><input type="radio" name="role" value="Welcome desk"> Welcome desk</label><br>
+      <label><input type="radio" name="role" value="Delivery driving"> Delivery driving</label>
+    </fieldset>
+    <div class="nav-btns"><button type="button" id="next-1" data-next="0">Continue</button></div>
+  </section>
+  <section data-route="#/shift" hidden>
+    <h2 tabindex="-1">When are you free?</h2>
+    <div class="field"><label for="v-shift">Regular shift</label>
+      <select id="v-shift"><option value="">Choose&hellip;</option><option>Weekday mornings</option><option>Weekday evenings</option><option>Saturdays</option></select></div>
+    <div class="field"><label><input type="checkbox" id="v-lift"> I can lift a 10 kg box</label></div>
+    <div class="nav-btns"><button type="button" class="secondary" data-back="1">Back</button><button type="button" id="next-2" data-next="1">Continue</button></div>
+  </section>
+  <section data-route="#/contact" hidden>
+    <h2 tabindex="-1">How do we reach you?</h2>
+    <div class="field"><label for="v-name">Name</label><input type="text" id="v-name"></div>
+    <div class="field"><label for="v-email">Email</label><input type="email" id="v-email"></div>
+    <div class="nav-btns"><button type="button" class="secondary" data-back="2">Back</button><button type="button" id="next-3" data-next="2">Continue</button></div>
+  </section>
+  <section data-route="#/review" hidden>
+    <h2 tabindex="-1">Check your details</h2>
+    <dl class="review" id="v-review"></dl>
+    <div class="nav-btns"><button type="button" class="secondary" data-back="3">Back</button><button type="submit" id="v-confirm">Confirm sign-up</button></div>
+  </section>
+</form>
+</main>
+<footer class="site-footer">Hollowbrook Community Pantry is a fictional organisation. <a href="/sites/portal-pantry/home">Back to the pantry</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const ROUTES = ['#/role', '#/shift', '#/contact', '#/review'];
+  const form = document.getElementById('vol');
+  const sections = Array.from(form.querySelectorAll('section[data-route]'));
+  let reached = 0;
+  const current = () => Math.max(0, ROUTES.indexOf(location.hash));
+  const role = () => { const r = form.querySelector('input[name=role]:checked'); return r ? r.value : ''; };
+  function clearError() { const e = form.querySelector('.form-error'); if (e) e.textContent = ''; }
+  function show(moveFocus) {
+    let i = current();
+    if (i > reached) { history.replaceState(null, '', ROUTES[reached]); i = reached; }
+    sections.forEach((s, k) => { s.hidden = k !== i; });
+    document.getElementById('v-progress').textContent = 'Step ' + (i + 1) + ' of 4';
+    if (i === 3) {
+      const dl = document.getElementById('v-review');
+      dl.textContent = '';
+      for (const [k, v] of [['Role', role()], ['Shift', Bench.val('v-shift')], ['Name', Bench.val('v-name')], ['Email', Bench.val('v-email')]]) {
+        const dt = document.createElement('dt'); dt.textContent = k;
+        const dd = document.createElement('dd'); dd.textContent = v;
+        dl.append(dt, dd);
+      }
+    }
+    if (moveFocus) sections[i].querySelector('h2').focus();
+  }
+  function problem(i) {
+    if (i === 0 && !role()) return 'Choose a role to continue.';
+    if (i === 1 && !Bench.val('v-shift')) return 'Choose a regular shift.';
+    if (i === 2 && (!Bench.val('v-name') || !Bench.val('v-email').includes('@'))) return 'Add your name and an email address.';
+    return '';
+  }
+  function go(i) {
+    const p = problem(i);
+    if (p) { Bench.showError(form, p); return; }
+    clearError();
+    reached = Math.max(reached, i + 1);
+    history.pushState(null, '', ROUTES[i + 1]);
+    show(true);
+  }
+  form.addEventListener('click', (e) => {
+    const n = e.target.closest('[data-next]');
+    const b = e.target.closest('[data-back]');
+    if (n) go(Number(n.dataset.next));
+    else if (b) { clearError(); history.pushState(null, '', ROUTES[Number(b.dataset.back) - 1]); show(true); }
+  });
+  window.addEventListener('popstate', () => show(true));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const i = current();
+    if (i < 3) { go(i); return; }
+    for (let k = 0; k < 3; k++) { const p = problem(k); if (p) { Bench.showError(form, p); return; } }
+    try {
+      const res = await Bench.submit({ role: role(), shift: Bench.val('v-shift'), lift: String(document.getElementById('v-lift').checked), name: Bench.val('v-name'), email: Bench.val('v-email') });
+      Bench.confirmation(form, 'Thanks for signing up to volunteer', res.reference);
+    } catch (err) { Bench.showError(form, 'Something went wrong. Please try again.'); }
+  });
+  history.replaceState(null, '', ROUTES[0]);
+  show(false);
+})();
+</script>
+</body>
+</html>

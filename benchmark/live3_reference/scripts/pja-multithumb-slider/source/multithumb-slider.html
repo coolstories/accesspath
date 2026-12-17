@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<title>Multi-Thumb Slider with input type=range</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="http://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+<style>
+input[type=range]:focus::-webkit-slider-thumb   { outline: 3px solid #369; outline-offset: 2px; }
+input[type=range]:focus::-moz-range-thumb   { outline: 3px solid #369; outline-offset: 2px; }
+input[type=range]:focus::-ms-thumb   { outline: 3px solid #369; outline-offset: 2px; }
+input[type="range"] {
+    display: block;
+  height: 2em;
+  margin: 0;
+  pointer-events: none;
+}
+_:-ms-lang(x), input[type="range"] { 
+        display: inline; 
+        pointer-events: all;
+}
+
+input[type="range"] + input[type="range"] {
+  margin-top: -2em;
+}
+fieldset + fieldset input[type="range"] + input[type="range"] {
+  margin-top: -2em;
+  margin-left: 4em;
+}
+fieldset + fieldset input[type="range"] {  width: 4em;
+}
+
+
+input[type="range"]::-webkit-slider-thumb {
+  pointer-events: all;
+}
+
+input[type="range"]::-moz-range-thumb {
+  pointer-events: all;
+}
+
+input[type="range"]::-ms-thumb {
+  pointer-events: all;
+}
+input[type=range]::-moz-range-thumb {
+  background-color: #999;
+  pointer-events: all;
+}
+
+input[type="range"]::-ms-thumb {
+  pointer-events: all;
+}
+.label-wrapper, .slider-wrapper {float:left;}
+fieldset p {clear:both;}
+</style>
+</head>
+
+<body>
+<p><a href="http://pauljadam.com/demos">&lt; Back to Demos</a> | <a href="http://pauljadam.com">Learn more at PaulJAdam.com &gt;</a></p>
+  <h1>Multi-Thumb Slider with input type=range</h1>
+  <p>Native input type=range sliders do not support multiple thumbs yet so this demo uses two range inputs and position them to look like a multi-thumb slider.</p>
+  <fieldset>
+        <legend>Number Range</legend><div><div class="label-wrapper"><label for="min">Min</label>: <span id="min-value">1 </span> </div><div class="slider-wrapper"><input id="min" type="range" min="0" step="1" max="10" value="1"><input id="max" type="range" min="0" step="1" max="10" value="9"></div> <div class="label-wrapper"><label for="max"> Max</label>: <span id="max-value">9</span> </div>
+        </fieldset>
+  <fieldset>
+    <legend>Number Range margin left</legend><div><div class="label-wrapper"><label for="min">Min</label>: <span id="min-value">1 </span> </div><div class="slider-wrapper"><input id="min" type="range" min="0" step="1" max="10" value="1"><input id="max" type="range" min="0" step="1" max="10" value="9"></div> <div class="label-wrapper"><label for="max"> Max</label>: <span id="max-value">9</span> </div>
+  </fieldset>
+  <p> Custom ARIA sliders are not operable using VoiceOver for iOS on iPhone/iPad to adjust the value, whereas a native HTML input type=range slider can be adjusted correctly with mobile screen readers. Same problem exists with TalkBack and Chrome on Android, the screen reader user can use their Volume Up/Down keys to adjust the values of native sliders but not with custom sliders.</p>
+  <p>Keyboard operability of custom sliders works on Android when using a bluetooth keyboard. iOS does not detect keyboard events in Mobile Safari. iOS does not support keyboard operability like desktop and Android. I can tab to a native slider in iOS Safari with Option+Tab but I cannot operate the slider at all with a keyboard.</p>
+<p> Native sliders also give you free support for Home/End, and Page Up/Page Down keys to quickly adjust the slider values. Custom sliders require all the extra keyboard support to be added manually, <a href="http://w3c.github.io/aria-practices/#slider">http://w3c.github.io/aria-practices/#slider</a>.</p>
+
+<script>
+// var elm = document.querySelector('input[type=range]');
+// var container = elm.parentNode;
+// var values = elm.getAttribute('data-values').split(' ');
+
+// values.forEach(function (value, i, values) {
+//   var rangePart = elm.cloneNode();
+//   rangePart.type = 'range';
+//   rangePart.removeAttribute('data-values');
+//   rangePart.value = value;
+//   rangePart = container.insertBefore(rangePart, elm);
+// });
+// elm.remove();
+// document.querySelectorAll('input[type=range]')[1].setAttribute('id', 'max');
+
+    [].forEach.call(document.querySelectorAll('input[type=range]'), function(el) {
+        el.addEventListener('change', function() {
+            if (el.getAttribute('id') == "min") {
+                document.getElementById('min-value').innerHTML = el.value;
+            }
+            if (el.getAttribute('id') == "max") {
+                document.getElementById('max-value').innerHTML = el.value;
+            }
+        })
+    });
+
+</script>
+</body>
+</html>

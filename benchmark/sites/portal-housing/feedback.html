@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Give feedback (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Willow Court Housing (fictional)</span>
+  <nav aria-label="Main"><a href="/sites/portal-housing/home">Home</a><a href="/sites/portal-housing/contact">Contact</a></nav>
+</header>
+<main>
+  <h1>Give feedback</h1>
+  <form id="fb" novalidate>
+    <div class="field"><label for="fflat">Flat number</label><input id="fflat" type="text" autocomplete="off"></div>
+    <div class="field"><label for="ftopic">Topic</label>
+      <select id="ftopic"><option value="">Choose…</option><option>Noise</option><option>Cleaning</option><option>Other</option></select></div>
+    <div class="field"><label for="flevel">How much does it affect you? (0-10)</label><input id="flevel" type="range" min="0" max="10" value="0"></div>
+    <button type="submit">Send feedback</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  Bench.wire(document.getElementById('fb'), () => {
+    const f = { flat: Bench.val('fflat'), topic: Bench.val('ftopic'), level: Bench.val('flevel') };
+    if (!f.flat || !f.topic || f.level === '0') return 'Enter your flat, a topic and how much it affects you.';
+    return f;
+  }, 'Feedback received');
+</script>
+</body>
+</html>

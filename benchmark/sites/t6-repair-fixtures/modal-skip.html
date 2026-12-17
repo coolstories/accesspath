@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Add a guest</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>#veil{position:fixed;inset:0;background:rgba(0,0,0,.3)}#veil[hidden]{display:none}.box{background:#fff;margin:80px auto;width:340px;padding:16px}.act{display:inline-block;padding:6px 12px;border:1px solid #333;cursor:pointer}</style></head>
+<body><main id="main"><h1>Guest list</h1>
+<p><button type="button" id="add">Add a guest</button></p><ul id="guests"></ul>
+<p><button type="button" id="done">Confirm guests</button></p>
+<div id="veil" hidden><div class="box" role="dialog" aria-modal="true" aria-label="New guest">
+  <p><label for="gname">Guest name</label> <input id="gname"></p>
+  <p><label for="meal">Meal</label> <select id="meal"><option>Standard</option><option>Vegetarian</option></select></p>
+  <p><span class="act" id="g-cancel">Cancel</span> <span class="act" id="g-ok">Add to list</span></p>
+</div></div></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const veil=document.getElementById('veil'), guests=[];
+document.getElementById('add').addEventListener('click',()=>{ veil.hidden=false; document.getElementById('gname').focus(); });
+veil.addEventListener('keydown',(e)=>{ if(e.key!=='Tab') return; const f=[...veil.querySelectorAll('input,select,button')]; const i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();} else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();} });
+const shut=()=>{ veil.hidden=true; document.getElementById('add').focus(); };
+document.getElementById('g-cancel').addEventListener('click',shut);
+document.getElementById('g-ok').addEventListener('click',()=>{ const n=document.getElementById('gname').value.trim(); if(!n) return;
+  guests.push(n+' ('+document.getElementById('meal').value+')'); document.getElementById('guests').insertAdjacentHTML('beforeend','<li>'+guests[guests.length-1]+'</li>'); shut(); });
+document.getElementById('done').addEventListener('click',()=>{ if(guests.length) apSubmit('modal-skip',{guests:guests.join('; ')}); });
+</script></body></html>

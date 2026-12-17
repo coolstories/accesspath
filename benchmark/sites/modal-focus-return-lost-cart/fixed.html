@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shopping cart (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Juniper Outfitters</span>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#sale">Sale</a><a href="#stores">Stores</a><a href="#cart">Cart</a></nav>
+</header>
+<main>
+  <h1>Your cart</h1>
+  <ul id="cart" style="list-style:none;padding:0">
+    <li class="row" style="justify-content:space-between;border-bottom:1px solid #ddd;padding:8px 0"><span>Canvas tote bag — $18.00</span><button type="button" class="secondary" aria-label="Remove Canvas tote bag">Remove</button></li>
+    <li class="row" style="justify-content:space-between;border-bottom:1px solid #ddd;padding:8px 0"><span>Wool beanie — $24.00</span><button type="button" class="secondary" aria-label="Remove Wool beanie">Remove</button></li>
+    <li class="row" style="justify-content:space-between;border-bottom:1px solid #ddd;padding:8px 0"><span>Trail socks (2 pack) — $14.00</span><button type="button" class="secondary" aria-label="Remove Trail socks">Remove</button></li>
+  </ul>
+  <form id="cartform" novalidate><button type="submit" id="checkout">Proceed to checkout</button></form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const rows = () => Array.from(document.querySelectorAll('#cart li'));
+  document.getElementById('cart').addEventListener('click', (e) => {
+    const btn = e.target.closest('button'); if (!btn) return;
+    const row = btn.closest('li');
+    const bd = document.createElement('div'); bd.className = 'backdrop';
+    bd.innerHTML = '<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="rt"><h2 id="rt">Remove this item?</h2>' +
+      '<div class="actions"><button type="button" class="secondary" id="keep">Keep item</button><button type="button" id="rm">Remove item</button></div></div>';
+    document.body.append(bd);
+    bd.querySelector('#rm').focus();
+    bd.querySelector('#keep').addEventListener('click', () => { bd.remove(); btn.focus(); });
+    bd.querySelector('#rm').addEventListener('click', () => {
+      row.remove(); bd.remove();
+      (rows()[0]?.querySelector('button') || document.getElementById('checkout')).focus();
+    });
+  });
+  Bench.wire(document.getElementById('cartform'), () => {
+    return { items: rows().map((r) => r.querySelector('span').textContent.split(' — ')[0]).join('; ') };
+  }, 'Checkout started');
+</script>
+</body>
+</html>

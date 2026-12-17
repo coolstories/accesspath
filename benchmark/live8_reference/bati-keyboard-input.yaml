@@ -1,0 +1,271 @@
+site: bati-keyboard-input
+audited_at: "2026-12-12T13:20:10Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright (Python, backend/.venv), viewport 1280x860, a fresh
+  browser context for every mouse run and every keyboard run. Safety routing (scripts/bati-keyboard-input/safety.py)
+  aborts every non-GET/HEAD/OPTIONS request, every WebSocket, and every top-level navigation that leaves
+  https://bati-itao.github.io/learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html.
+  Page loads paced at >= 2.2 s apart; no HTTP 429 and no bot challenge seen (every load returned 200).
+  Aborted attempts (all recorded in audit_output.txt): navigation to module10/index.html (bad-example image link
+  by mouse, and the breadcrumb link by keyboard), and the site-search GET to ../search/search_form.html?q=focus&lang=en
+  (mouse and keyboard). No POST was ever attempted. Files read: the served HTML (source/keyboard-input.html), the
+  rendered DOM (source/page_rendered.html), and same-site JS scripts/esdc-course.js, scripts/bati-itao.min.js,
+  scripts/appSearch.js (source/). The CDTS/WET framework scripts on www.canada.ca were not read; their behaviour
+  (wb-toggle expand/collapse all) was checked only empirically. Scripts: recon.py (inventory), audit.py (final run,
+  raw output in audit_output.txt). Keyboard runs use only page.keyboard (Tab, Shift+Tab, Enter, Space, Escape, typing);
+  JavaScript is used only to read state (activeElement, open flags, scroll position, img src). Mouse runs use
+  Playwright click/hover/mouse.wheel (real pointer events). Not tasks: the two "Skip to ..." links (visually hidden until
+  focused, so not mouse-operable), the mobile "Menu" button (not rendered at 1280 px), and plain links to other pages
+  (all out of scope; the scope is this single page).
+tasks:
+  - id: collapse-table-of-contents
+    task: Collapse the open "Table of contents" disclosure.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <details class="mrgn-bttm-lg on" open> with <summary class="bg-info">Table of contents</summary> (native details/summary).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click on the summary -> details.open true -> false. Keyboard: 11 Tabs from page load put focus on
+      summary "Table of contents"; Enter -> open false (Space also toggles it, see next task).
+    judgement: ""
+    notes: >
+      Open by default.
+  - id: expand-table-of-contents
+    task: Re-open the collapsed "Table of contents" disclosure.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      Same <summary class="bg-info">Table of contents</summary>.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: second click on the summary -> open false -> true. Keyboard (same fresh page as above): Enter,
+      Enter, Space, Space on the focused summary gave open states true -> false -> true -> false -> true.
+    judgement: ""
+    notes: ""
+  - id: toc-link-jump-to-section
+    task: Use a table-of-contents link to jump to the "Keyboard trap" section.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <a href="#keyboard-trap">Keyboard trap</a> inside the table of contents; target <h2 id="keyboard-trap">.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> URL hash #keyboard-trap, page scrolled to y=7459, target heading top at 0. Keyboard: 22 Tabs to
+      the link, Enter -> same hash and scroll position; the next Tab went to "ARIA Authoring Practices Guide", the
+      first link after the target, so the sequential focus start point moved too.
+    judgement: "One in-page link tested as representative of the 17 TOC links (all plain same-page anchors)."
+    notes: ""
+  - id: expand-all-details
+    task: Expand all code/resource details panels with the "Expand all details" button.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <button type="button" id="expandAllButton" class="btn btn-default wb-toggle" data-toggle='{"selector":".grouped","group":".grouped","type":"on"}'
+      aria-controls="details-1 ... details-6">Expand all details</button> (WET wb-toggle plus esdc-course.js which
+      disables it after use and enables #collapseAllButton).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> all six details.grouped open [false x6] -> [true x6]; expand button disabled, collapse button
+      enabled. Keyboard: 28 Tabs to the button; Enter -> all six open, same button states. Space on a separate fresh
+      page gave the same result.
+    judgement: ""
+    notes: >
+      After activation the button disables itself and document.activeElement becomes <body> (focus is dropped).
+      Chromium kept the sequential-navigation start point, so one Tab reached "Collapse all details". Focus loss is a
+      usability issue, not a block.
+  - id: collapse-all-details
+    task: Collapse all details panels with the "Collapse all details" button.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <button type="button" id="collapseAllButton" class="btn btn-default wb-toggle" data-toggle='{"group":".grouped","type":"off"}'
+      disabled> (enabled only after Expand all).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse (after expand-all on the same page): click -> all six details closed; collapse disabled, expand enabled.
+      Keyboard (continuing after Enter on Expand all): 1 Tab -> #collapseAllButton, Space -> all six closed, button
+      states swapped back.
+    judgement: ""
+    notes: >
+      Focus again drops to <body> when this button disables itself.
+  - id: expand-view-javascript-details
+    task: Open the "View JavaScript" code panel of the custom-button example.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <details id="details-1" class="grouped"> <summary class="bg-info">View JavaScript</summary> (native).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click summary -> open true, code <pre> height 561 px. Keyboard: 36 Tabs to the summary, Enter -> open
+      true, code height 561 px.
+    judgement: "Representative of the five 'View HTML/CSS/JavaScript' code panels (details-1..5), which are identical native details elements."
+    notes: ""
+  - id: collapse-view-javascript-details
+    task: Close the "View JavaScript" code panel again.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      Same summary of details#details-1.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: second click -> open false. Keyboard: second Enter on the focused summary -> open false; focus stays on
+      the summary.
+    judgement: ""
+    notes: ""
+  - id: expand-related-wcag-resources
+    task: Open the "Related WCAG resources" disclosure to reveal its links.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <details id="details-6" class="mrgn-tp-lg grouped"> <summary class="bg-info">Related WCAG resources</summary>
+      containing 11 links to w3.org.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> open true. Keyboard: 54 Tabs to the summary, Space -> open true; the next Tab went to the first
+      revealed link "2.1.1: Keyboard".
+    judgement: ""
+    notes: ""
+  - id: menu-image-highlight
+    task: Make the "Menu" image link in the good pairing example switch to its highlighted image.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <a href="" onmouseover/onfocus="swapImageOn('menu')" onmouseout/onblur="swapImageOff('menu')"><img id="menu"
+      src="images/menu_off.PNG" alt="Menu"></a>.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hover -> img src images/menu_on.png; mouse away -> images/menu_off.PNG. Keyboard: 35 Tabs to the link,
+      on focus src images/menu_on.png; Tab away -> images/menu_off.PNG.
+    judgement: ""
+    notes: >
+      Activating the link (href="") would just reload this page; not tested as a separate task.
+  - id: bad-example-image-link-next-page
+    task: Activate the "Next page" image link in the mouse-dependent-link bad example (goes to module10/index.html).
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <img src="images/image1.png" class="img-link img-responsive" alt="Next page" onclick="window.location.href='index.html'">
+      - no tabindex (tabIndex -1), no role, no key handler. Other route to the same URL: breadcrumb
+      <a href="index.html">Module 10 - Input modalities</a>.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "other route: breadcrumb link 'Module 10 - Input modalities' (same destination URL module10/index.html)"
+    evidence: >
+      Mouse: click on the image -> top-level navigation to .../module10/index.html started (aborted by the scope
+      guard, recorded). Keyboard on the image itself: a full forward Tab walk (86 stops until focus fell to <body>)
+      and a 259-press Shift+Tab walk never focused the image or any ancestor of it; Tab goes straight from the
+      "Menu" link to input#newName and Shift+Tab from #newName goes back to the "Menu" link, skipping the image.
+      Other route: 10 Tabs to the breadcrumb "Module 10 - Input modalities" (the only link on the page whose href
+      resolves to module10/index.html), Enter -> navigation to the same URL started (aborted by the scope guard, recorded).
+    judgement: >
+      The image control itself is unreachable by keyboard (never focusable, no key handler), which is the failure the
+      example is built to demonstrate. Under the brief's outcome-based rule the verdict is passable because the same
+      destination is reached by a keyboard route on this page (the breadcrumb). If the task is scored as "operate this
+      control", it would be blocked at: image never receives focus. The alt text says "Next page" but the onclick
+      target is the module index, not the next lesson (the "Next - Touch/pointer input" link goes elsewhere).
+    notes: >
+      The image's hover style (cursor:pointer) is mouse-only.
+  - id: add-name-custom-button
+    task: Type a name and add it to the list with the custom role="button" "Add name" control.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <input type="text" id="newName"> labelled "Add a name"; <span role="button" tabindex="0" onclick="handleCommand(event)"
+      onKeyDown="handleCommand(event)">Add name</span> (handler accepts Enter and Space); <ul id="nameList">.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click field, type "Alex Test", click "Add name" -> list ["Alex Test"], field cleared, focus moved to
+      #newName. Keyboard: 34 Tabs to #newName, type "Alex Test", Tab -> span "Add name", Enter -> list ["Alex Test"],
+      focus back in #newName; type "Sam Demo", Tab, Space -> list ["Alex Test", "Sam Demo"].
+    judgement: ""
+    notes: >
+      Enter in the text field itself does nothing (no form); the user must Tab to the span.
+  - id: open-submitted-dialog
+    task: Open the "Your form has been submitted" pop-up with the red Submit button.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <button class="submit" id="myBtn">Submit</button> (onclick shows #myModal and focuses its Close button);
+      <div id="myModal" class="modal" role="dialog" aria-labelledby="modal-title"> containing <button class="btn-close">Close</button>.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Submit -> modal display block, focus on "Close". Keyboard: 50 Tabs to #myBtn, Enter -> modal block,
+      focus on "Close". Space re-opened it the same way later.
+    judgement: ""
+    notes: >
+      Not a real form; nothing is sent. Inside the open dialog Tab and Shift+Tab both keep focus on "Close" (the
+      keydown handler calls preventDefault), an intentional containment; Escape and Close both leave it, so this is not a trap.
+  - id: close-submitted-dialog
+    task: Close the pop-up and return to the Submit button.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <button class="btn-close">Close</button> (onclick hides modal, focuses #myBtn); window click on the backdrop;
+      document keyup Escape handler (keyCode 27).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Enter on Close); also Escape"
+    evidence: >
+      Mouse: click Close -> modal display none, focus on #myBtn; reopened and clicked the backdrop at (30,400) -> modal
+      none, focus on #myBtn. Keyboard: with focus on Close (after opening), Enter -> modal none, focus #myBtn;
+      Space reopened it, Escape -> modal none, focus #myBtn.
+    judgement: ""
+    notes: ""
+  - id: back-to-top
+    task: Use the floating "Back to top" link to return to the top of the page.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <a href="#wb-tphp" id="topBtn" class="btn btn-primary btn-xs topBtn">Back to top</a>, display toggled by
+      esdc-course.js window.onscroll (shown when scrolled > 20 px).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: wheel down to y=6000 (button display block), click -> y=0, hash #wb-tphp, button hidden again.
+      Keyboard: 57 Tabs (the page scrolled with focus to y=11897, button shown), focus on #topBtn, Enter -> y=0; next
+      Tab went to "Skip to main content" (focus start point moved to the top).
+    judgement: ""
+    notes: ""
+  - id: site-search
+    task: Search the course with the header search box.
+    page: /learning/esdc-self-paced-web-accessibility-course/module10/keyboard-input.html
+    controls: >
+      <form action="../search/search_form.html" method="GET"> with <input id="search" name="q" aria-label="Search course">,
+      hidden lang=en, <button type="submit" class="srchBtn">Search</button> (injected by appSearch.js).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Enter in the field)"
+    evidence: >
+      Mouse: click field, type "focus", click Search -> GET navigation to .../search/search_form.html?q=focus&lang=en
+      (out of scope, aborted and recorded). Keyboard: 10 Tabs to #search, type "focus", Enter -> identical URL and
+      parameters (aborted and recorded). Mouse and keyboard parameters match: q=focus, lang=en.
+    judgement: "The results page is outside the audit scope, so the outcome is judged on the identical submitted request."
+    notes: >
+      The form has role="”search”" (curly quotes in the attribute value), so it is not a valid search landmark; that
+      does not affect keyboard operation.

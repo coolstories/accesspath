@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storm damage claim | Harbourline</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef2f5;font-family:"Segoe UI",system-ui,sans-serif}
+.site-header{background:#14365a;border-bottom:4px solid #0f7c80}
+main{border:0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{color:#14365a}
+button,.btn{background:#0f7c80;border-color:#0f7c80;border-radius:0;text-transform:none;font-weight:600}
+button.secondary{background:#fff;color:#0f7c80}
+main a{color:#0d5f63}
+.tools{position:relative;color:#e6f0f4;cursor:default;display:inline-block;padding:0 4px}
+.tools-menu{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid #8a8f96;padding:6px 0;min-width:210px;z-index:40}
+.tools:hover .tools-menu{display:block}
+.tools-menu a{display:block;color:#14365a !important;padding:6px 12px;margin:0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cards3 > div{border-top:4px solid #0f7c80;background:#f6f9fb;padding:12px}
+.hublist{list-style:none;padding:0}.hublist li{padding:10px 0;border-bottom:1px solid #dde3e8}
+.hublist li span{display:block;color:#555b63;font-size:13px}
+.addr-list{list-style:none;margin:2px 0 0;padding:4px 0;border:1px solid #8a8f96;background:#fff;position:absolute;z-index:30;min-width:320px}
+.addr-list li{padding:6px 10px;cursor:pointer}.addr-list li:hover{background:#e3f1f1}
+.room-row{display:grid;grid-template-columns:130px 300px 130px;align-items:center;gap:12px;margin:10px 0}
+.bar{position:relative;width:300px;height:22px;background:#dde3e8;cursor:pointer;touch-action:none}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:#0f7c80;width:0}
+.room-row input{min-width:0;width:120px}
+.plan{display:block;border:1px solid #8a8f96;background:#fff}
+.plan .room rect{fill:#f6f9fb;stroke:#14365a;stroke-width:2;cursor:pointer}
+.plan .room.sel rect{fill:#9fd3d4}
+.plan text{font-size:13px;pointer-events:none;fill:#14365a}
+.dlist{list-style:none;padding:0;max-width:440px}
+.dlist li{display:flex;align-items:center;gap:8px;border:1px solid #c5ced6;background:#fff;padding:6px 8px;margin:4px 0}
+.dlist li.dragging{opacity:.6;border-style:dashed}
+.dlist .grip{cursor:grab;color:#8a8f96;user-select:none;touch-action:none;padding:0 4px}
+.dlist .iname{flex:1}
+.dlist .mv{padding:2px 8px;background:#fff;color:#0f7c80}
+.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.ph{border:2px solid #dde3e8;padding:6px;text-align:center;cursor:pointer;font-size:13px}
+.ph.on{border-color:#0f7c80;background:#e3f1f1}
+.daygrid{border-collapse:collapse;margin:8px 0}
+.daygrid td{width:42px;height:36px;text-align:center;border:1px solid #c5ced6;cursor:pointer;background:#fff}
+.daygrid td.on{background:#0f7c80;color:#fff}
+.docs{list-style:none;padding:0}
+.doc{display:flex;align-items:center;gap:12px;border-bottom:1px solid #dde3e8;padding:10px 4px}
+.doc div{flex:1}.doc span.meta{display:block;color:#555b63;font-size:13px}
+.kebab{cursor:pointer;font-size:20px;padding:0 10px;color:#14365a;user-select:none}
+.ctx [role=menuitem]{padding:7px 12px;cursor:pointer}.ctx [role=menuitem]:hover{background:#e3f1f1}
+.segmented{display:inline-flex;border:1px solid #0f7c80}
+.segmented [role=radio]{background:#fff;color:#0f7c80;border:0;border-right:1px solid #0f7c80;border-radius:0}
+.segmented [role=radio]:last-child{border-right:0}
+.segmented [role=radio][aria-checked=true]{background:#0f7c80;color:#fff}
+.tabs{display:flex;gap:2px;border-bottom:2px solid #0f7c80}
+.tabs [role=tab]{background:#e3e9ee;color:#14365a;border:0}
+.tabs [role=tab][aria-selected=true]{background:#0f7c80;color:#fff}
+[role=tabpanel]{padding:12px 4px}
+.calendar td[tabindex]{border-radius:3px}
+.calendar td:focus{outline:3px solid #c4570c}
+.muted{color:#6a7079}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand">Harbourline Home Insurance</span><nav aria-label="Main"><a href="/sites/h5-insurer/home">Home</a><a href="/sites/h5-insurer/quotes">Quotes</a><a href="/sites/h5-insurer/claims">Claims</a><a href="/sites/h5-insurer/policy">Your policy</a><a href="/sites/h5-insurer/help">Help</a><span class="tools">Tools &#9662;<span class="tools-menu"><a href="/sites/h5-insurer/flood-map">Flood risk explorer</a><a href="/sites/h5-insurer/help">Jargon buster</a></span></span></nav></header>
+<main>
+
+<h1>Report storm damage</h1>
+<form id="cs" novalidate>
+<p><strong>Put the repairs in the order you need them.</strong> Drag the handles, or use the arrow buttons.</p>
+<ol class="dlist" id="prio"><li data-v="Roof tiles"><span class="grip" aria-hidden="true">&#8942;&#8942;</span><span class="iname">Roof tiles</span><button type="button" class="mv" data-d="-1" aria-label="Move Roof tiles up">&uarr;</button><button type="button" class="mv" data-d="1" aria-label="Move Roof tiles down">&darr;</button></li><li data-v="Fence panels"><span class="grip" aria-hidden="true">&#8942;&#8942;</span><span class="iname">Fence panels</span><button type="button" class="mv" data-d="-1" aria-label="Move Fence panels up">&uarr;</button><button type="button" class="mv" data-d="1" aria-label="Move Fence panels down">&darr;</button></li><li data-v="Garden shed"><span class="grip" aria-hidden="true">&#8942;&#8942;</span><span class="iname">Garden shed</span><button type="button" class="mv" data-d="-1" aria-label="Move Garden shed up">&uarr;</button><button type="button" class="mv" data-d="1" aria-label="Move Garden shed down">&darr;</button></li><li data-v="Gutters"><span class="grip" aria-hidden="true">&#8942;&#8942;</span><span class="iname">Gutters</span><button type="button" class="mv" data-d="-1" aria-label="Move Gutters up">&uarr;</button><button type="button" class="mv" data-d="1" aria-label="Move Gutters down">&darr;</button></li><li data-v="Conservatory glass"><span class="grip" aria-hidden="true">&#8942;&#8942;</span><span class="iname">Conservatory glass</span><button type="button" class="mv" data-d="-1" aria-label="Move Conservatory glass up">&uarr;</button><button type="button" class="mv" data-d="1" aria-label="Move Conservatory glass down">&darr;</button></li></ol>
+<p id="prio-live" class="sr-only" aria-live="polite"></p>
+<fieldset><legend>Is your home safe to live in?</legend>
+<label><input type="radio" name="safe" value="Yes"> Yes</label> <label><input type="radio" name="safe" value="No"> No, we have had to move out</label></fieldset>
+<div class="field"><label for="cs-when">When did the storm damage happen?</label><select id="cs-when"><option value="">Choose&hellip;</option><option>Today</option><option>Yesterday</option><option>Earlier this week</option><option>Last week</option></select></div>
+<button type="submit">Send storm claim</button>
+</form>
+</main>
+<footer class="site-footer">Harbourline Home Insurance is a fictional insurer on a synthetic test site. <a href="/sites/h5-insurer/help">Help and contact</a></footer>
+<script>
+
+var list = document.getElementById('prio'), live = document.getElementById('prio-live');
+function order() { return Array.prototype.map.call(list.children, function (li) { return li.dataset.v; }); }
+function announce(li) { live.textContent = li.dataset.v + ' is now number ' + (order().indexOf(li.dataset.v) + 1) + ' of ' + list.children.length; }
+list.addEventListener('click', function (e) {
+  var b = e.target.closest('.mv'); if (!b) return;
+  var li = b.closest('li');
+  if (b.dataset.d === '-1' && li.previousElementSibling) list.insertBefore(li, li.previousElementSibling);
+  else if (b.dataset.d === '1' && li.nextElementSibling) list.insertBefore(li.nextElementSibling, li);
+  b.focus(); announce(li);
+});
+var dragEl = null;
+list.addEventListener('pointerdown', function (e) {
+  var g = e.target.closest('.grip'); if (!g) return;
+  dragEl = g.closest('li'); dragEl.classList.add('dragging'); g.setPointerCapture(e.pointerId); e.preventDefault();
+});
+list.addEventListener('pointermove', function (e) {
+  if (!dragEl) return;
+  var others = Array.prototype.filter.call(list.children, function (li) { return li !== dragEl; });
+  var after = others.find(function (li) { var r = li.getBoundingClientRect(); return e.clientY < r.top + r.height / 2; });
+  list.insertBefore(dragEl, after || null);
+});
+list.addEventListener('pointerup', function () { if (!dragEl) return; dragEl.classList.remove('dragging'); announce(dragEl); dragEl = null; });
+Bench.wire(document.getElementById('cs'), function () {
+  var s = document.querySelector('input[name=safe]:checked');
+  if (!s || !Bench.val('cs-when')) return 'Tell us whether your home is safe and when the damage happened.';
+  return { priority: order().join(' > '), safe: s.value, when: Bench.val('cs-when') };
+}, 'Your storm claim has been sent');
+</script>
+</body>
+</html>

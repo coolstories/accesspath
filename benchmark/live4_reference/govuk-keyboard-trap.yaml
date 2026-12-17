@@ -1,0 +1,43 @@
+site: govuk-keyboard-trap
+audited_at: "2026-12-11T11:16:49Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58.0 (Python), viewport 1280x800, a fresh
+  browser context and page for every mouse run and every keyboard run. Safety routing (private
+  helper scripts/govuk-keyboard-trap/safety.py) on every context: POST/PUT/PATCH/DELETE aborted and
+  logged, WebSockets intercepted and closed, top-level navigations whose URL minus fragment differs
+  from the test page URL aborted and logged. Aborted attempts: 2 navigations to
+  https://alphagov.github.io/accessibility-tool-audit/example-pages/keyboardtrap.html (one mouse,
+  one keyboard). No POSTs, no WebSockets. Files read in full and saved under
+  scripts/govuk-keyboard-trap/source/: the served test page HTML, ../assets/javascript/main.js,
+  ../assets/stylesheets/tests.css, and (for context only, not audited because it is a different
+  page outside scope) ../example-pages/keyboardtrap.html. The test page contains only an h1 and one
+  link; the only jQuery handler bound on it is window keyup (Escape closes .lightbox elements, none
+  exist here). main.js's 'a.trap' keydown handler matches nothing on this page. Script:
+  scripts/govuk-keyboard-trap/audit.py; raw output: scripts/govuk-keyboard-trap/audit_output.txt.
+  Keyboard runs used only page.keyboard.press.
+tasks:
+  - id: follow-example-trap-page-link
+    task: Follow the 'Example page that contains a keyboard trap' link.
+    page: /accessibility-tool-audit/tests/keyboard-access-keyboard-trap
+    controls: >
+      a href="../example-pages/keyboardtrap.html" 'Example page that contains a keyboard trap'
+      (plain link, no class, natively focusable, no script handlers).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Tab, Enter"
+    evidence: >
+      Mouse: click the link -> top-level navigation to
+      https://alphagov.github.io/accessibility-tool-audit/example-pages/keyboardtrap.html attempted
+      (aborted and logged by safety router). Keyboard (fresh page): initial focus body; Tab -> the
+      link; Enter -> identical navigation attempt (aborted and logged). Separate run: Tab, Tab, Tab,
+      Tab, Shift+Tab x4 -> focus alternates link <-> body in both directions, no navigation, no popup:
+      there is no keyboard trap on this test page.
+    judgement: "Outcome measured as the navigation attempt; the destination is a different page (outside this page's path scope) and was not loaded per the safety rules."
+    notes: >
+      The keyboard trap this test is named after lives on the linked example page, not on the audited
+      page. From its source (not executed): a.trap 'trap' link has a jQuery keydown handler that
+      calls preventDefault and window.open(href) on any keydown, so Tab cannot move off it and a
+      second link 'honey' is unreachable by keyboard. That page is out of scope here and no verdict
+      is given for it.

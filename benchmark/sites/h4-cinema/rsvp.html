@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members&#x27; screening | The Lantern Picturehouse</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#141210;color:#f1e7d3}
+.lt-top{background:#0b0a09;border-bottom:1px solid #3a3226;padding:14px 30px;display:flex;align-items:center;gap:30px}
+.lt-brand{color:#f0b54a;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:17px}
+.lt-top nav{display:flex;gap:18px;align-items:center}
+.lt-top nav a,.lt-more{color:#e9dcc2;text-decoration:none;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.lt-top nav a:hover{color:#f0b54a}
+.lt-more{position:relative;cursor:default}
+.lt-more-menu{display:none;position:absolute;top:100%;left:0;background:#1f1b16;border:1px solid #3a3226;padding:8px 0;min-width:170px;z-index:40}
+.lt-more:hover .lt-more-menu{display:block}
+.lt-more-menu a{display:block;padding:6px 14px}
+main{background:#1d1a16;border-color:#3a3226;color:#f1e7d3}
+h1,h2{color:#f0b54a}
+.lede,.hint{color:#c9bca3}
+input[type=text],input[type=email],input[type=tel],select,textarea{background:#2a251e;color:#f1e7d3;border-color:#6d604b}
+button,.btn{background:#f0b54a;border-color:#f0b54a;color:#1a140b;font-weight:700;text-decoration:none}
+button.secondary{background:transparent;color:#f0b54a}
+fieldset{border-color:#4a4034}
+.status{background:#203222;border-color:#4b8a58;color:#e8f6ea}
+.error{color:#ff9d84}
+a{color:#f0b54a}
+.lt-foot{max-width:760px;margin:0 auto 30px;font-size:13px;color:#a8997f;display:flex;gap:16px}
+.section-links{list-style:none;padding:0}.section-links li{padding:10px 0;border-bottom:1px solid #3a3226}.section-links a{font-weight:700}
+
+.lb{list-style:none;margin:0;padding:4px;border:1px solid #6d604b;border-radius:8px;background:#2a251e;max-width:520px}
+.lb li{padding:7px 10px;border-radius:5px;cursor:pointer}
+.lb li[aria-selected=true]{background:#f0b54a;color:#1a140b}
+.lb:focus-visible li[aria-selected=true]{outline:2px solid #fff}
+</style>
+</head>
+<body>
+<header class="lt-top"><a class="lt-brand" href="/sites/h4-cinema/home">The Lantern</a>
+<nav aria-label="Main"><a href="/sites/h4-cinema/whats-on">What's on</a><a href="/sites/h4-cinema/showtimes">Showtimes</a><a href="/sites/h4-cinema/membership">Membership</a><a href="/sites/h4-cinema/visit">Visit us</a><a href="/sites/h4-cinema/events">Events</a>
+<span class="lt-more">More &#9662;<span class="lt-more-menu"><a href="/sites/h4-cinema/private-hire">Private hire</a><a href="/sites/h4-cinema/gifts">Gift vouchers</a></span></span></nav></header>
+<main id="main">
+
+<h1>Reserve a place at a members' screening</h1>
+<form id="f" novalidate>
+  <div class="field"><span class="label" id="scr-lbl">Choose a screening</span>
+    <ul id="scr" role="listbox" tabindex="0" aria-labelledby="scr-lbl" class="lb">
+      <li role="option" id="scr-0" aria-selected="false">Preview: The Glass Orchard &middot; Tue 12 Jan 18:30</li>
+      <li role="option" id="scr-1" aria-selected="false">Silent film with live piano &middot; Thu 14 Jan 19:00</li>
+      <li role="option" id="scr-2" aria-selected="false">Director's cut: Tidewater &middot; Sat 16 Jan 14:00</li>
+      <li role="option" id="scr-3" aria-selected="false">Classic matinee: Harbour Lights &middot; Sun 17 Jan 11:00</li>
+      <li role="option" id="scr-4" aria-selected="false">Late show: Paper Moons &middot; Fri 22 Jan 22:15</li></ul></div>
+  <div class="field"><label for="rv-guests">Guests</label><select id="rv-guests"><option>0</option><option>1</option><option>2</option></select></div>
+  <div class="field"><label for="rv-member">Member number</label><input id="rv-member" type="text"></div>
+  <button type="submit">Reserve my place</button>
+</form>
+</main>
+<footer class="lt-foot"><a href="/sites/h4-cinema/manage">My booking</a><a href="/sites/h4-cinema/gifts">Gift vouchers</a><a href="/sites/h4-cinema/access">Access bookings</a><span>The Lantern Picturehouse is fictional; this is a synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const lb = document.getElementById('scr'), opts = Array.from(lb.querySelectorAll('[role=option]'));
+let idx = -1;
+function sel(i) {
+  idx = i;
+  opts.forEach((o, j) => o.setAttribute('aria-selected', String(j === i)));
+  lb.setAttribute('aria-activedescendant', opts[i].id);
+  opts[i].scrollIntoView({ block: 'nearest' });
+}
+lb.addEventListener('keydown', (e) => {
+  let n = null;
+  if (e.key === 'ArrowDown') n = Math.min(opts.length - 1, idx + 1);
+  else if (e.key === 'ArrowUp') n = Math.max(0, idx - 1);
+  else if (e.key === 'Home') n = 0;
+  else if (e.key === 'End') n = opts.length - 1;
+  else if (e.key.length === 1 && /\S/.test(e.key)) {
+    const k = e.key.toLowerCase();
+    for (let s = 1; s <= opts.length; s++) { const j = (idx + s + opts.length) % opts.length; if (opts[j].textContent.trim().toLowerCase().startsWith(k)) { n = j; break; } }
+  }
+  if (n !== null) { e.preventDefault(); sel(n); }
+});
+lb.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) { sel(opts.indexOf(o)); lb.focus(); } });
+Bench.wire(document.getElementById('f'), () => {
+  if (idx < 0) return 'Please choose a screening.';
+  if (!/^\d{6}$/.test(Bench.val('rv-member'))) return 'Please enter your 6-digit member number.';
+  return { screening: opts[idx].textContent.trim(), guests: Bench.val('rv-guests'), member: Bench.val('rv-member') };
+}, 'Your place is reserved. See you there.');
+
+</script>
+</body>
+</html>

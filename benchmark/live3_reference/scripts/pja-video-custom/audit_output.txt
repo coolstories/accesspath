@@ -1,0 +1,297 @@
+audit run at 2026-12-11T07:43:37.810455+00:00
+Browser: Chromium 145.0.7632.6 headless, viewport 1280x900
+
+======================================================================
+Full keyboard tab order from fresh load (25 Tabs)
+======================================================================
+    initial state {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    Tab #1: a "< Back to Demos" controlsHidden=True volumeHidden=True
+    Tab #2: a "Learn more at PaulJAdam.com >" controlsHidden=True volumeHidden=True
+    Tab #3: video#video[tabindex=0] controlsHidden=False volumeHidden=True
+    Tab #4: input#seekbar "Current Time" controlsHidden=False volumeHidden=True
+    Tab #5: button#play "Play" controlsHidden=False volumeHidden=True
+    Tab #6: button#mute "Mute" controlsHidden=False volumeHidden=False
+    Tab #7: input#volume "Volume" controlsHidden=False volumeHidden=False
+    Tab #8: button#captions controlsHidden=False volumeHidden=True
+    Tab #9: button#fullscreen "Fullscreen" controlsHidden=False volumeHidden=True
+    Tab #10: button#pip "Picture in Picture" controlsHidden=False volumeHidden=True
+    Tab #11: select#speed ".5 Normal 1.5 2" controlsHidden=False volumeHidden=True
+    Tab #12: body "< Back to Demos | Learn more at PaulJAdam.com > Vi" controlsHidden=True volumeHidden=True
+    Tab #13: a "< Back to Demos" controlsHidden=True volumeHidden=True
+    Tab #14: a "Learn more at PaulJAdam.com >" controlsHidden=True volumeHidden=True
+    Tab #15: video#video[tabindex=0] controlsHidden=False volumeHidden=True
+    Tab #16: input#seekbar "Current Time" controlsHidden=False volumeHidden=True
+    Tab #17: button#play "Play" controlsHidden=False volumeHidden=True
+    Tab #18: button#mute "Mute" controlsHidden=False volumeHidden=False
+    Tab #19: input#volume "Volume" controlsHidden=False volumeHidden=False
+    Tab #20: button#captions controlsHidden=False volumeHidden=True
+    Tab #21: button#fullscreen "Fullscreen" controlsHidden=False volumeHidden=True
+    Tab #22: button#pip "Picture in Picture" controlsHidden=False volumeHidden=True
+    Tab #23: select#speed ".5 Normal 1.5 2" controlsHidden=False volumeHidden=True
+    Tab #24: body "< Back to Demos | Learn more at PaulJAdam.com > Vi" controlsHidden=True volumeHidden=True
+    Tab #25: a "< Back to Demos" controlsHidden=True volumeHidden=True
+
+======================================================================
+TASK play-pause: MOUSE
+======================================================================
+    initial {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    after hovering video: {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    mouse click Play button at (23,692) -> {'paused': False, 'muted': False, 'volume': 1, 't': 0.49, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Pause', 'muteLabel': 'Mute'}
+    after 1.5s: {'paused': False, 'muted': False, 'volume': 1, 't': 2, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Pause', 'muteLabel': 'Mute'}
+    mouse click Pause button at (23,692) -> {'paused': True, 'muted': False, 'volume': 1, 't': 2.49, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    mouse click on video surface -> {'paused': False, 'muted': False, 'volume': 1, 't': 3.21, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Pause', 'muteLabel': 'Mute'}
+    mouse click on video surface again -> {'paused': True, 'muted': False, 'volume': 1, 't': 3.21, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK play-pause: KEYBOARD (route A: Play button)
+======================================================================
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    Tab #5: button#play "Play"
+    reached #play with 5 Tabs
+    key Enter x1 -> active=button#play "Pause" state={'paused': False, 'muted': False, 'volume': 1, 't': 1.1, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Pause', 'muteLabel': 'Mute'}
+    key Enter x1 -> active=button#play "Play" state={'paused': True, 'muted': False, 'volume': 1, 't': 1.1, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Space x1 -> active=button#play "Pause" state={'paused': False, 'muted': False, 'volume': 1, 't': 2.31, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Pause', 'muteLabel': 'Mute'}
+    key Space x1 -> active=button#play "Play" state={'paused': True, 'muted': False, 'volume': 1, 't': 2.31, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK play-pause: KEYBOARD (route B: focus the <video> element)
+======================================================================
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    reached #video with 3 Tabs
+    key Space x1 -> active=video#video[tabindex=0] state={'paused': False, 'muted': False, 'volume': 1, 't': 1.1, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Pause', 'muteLabel': 'Mute'}
+    key Space x1 -> active=video#video[tabindex=0] state={'paused': True, 'muted': False, 'volume': 1, 't': 1.1, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Enter x1 -> active=video#video[tabindex=0] state={'paused': False, 'muted': False, 'volume': 1, 't': 2.33, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Pause', 'muteLabel': 'Mute'}
+    key Enter x1 -> active=video#video[tabindex=0] state={'paused': True, 'muted': False, 'volume': 1, 't': 2.33, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Escape x1 -> active=video#video[tabindex=0] state={'paused': True, 'muted': False, 'volume': 1, 't': 2.33, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK seek: MOUSE
+======================================================================
+    seekbar box {'x': 10, 'y': 653.859375, 'width': 320, 'height': 15}
+    mouse click seekbar at 50% -> {'paused': True, 'muted': False, 'volume': 1, 't': 59.57, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    mouse drag seekbar thumb to 25% -> {'paused': True, 'muted': False, 'volume': 1, 't': 27.26, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK seek: KEYBOARD
+======================================================================
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    reached #seekbar with 4 Tabs
+    key ArrowRight x5 -> active=input#seekbar "Current Time" state={'paused': True, 'muted': False, 'volume': 1, 't': 0.05, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key PageUp x1 -> active=input#seekbar "Current Time" state={'paused': True, 'muted': False, 'volume': 1, 't': 11.96, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key PageUp x4 -> active=input#seekbar "Current Time" state={'paused': True, 'muted': False, 'volume': 1, 't': 59.6, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key PageDown x1 -> active=input#seekbar "Current Time" state={'paused': True, 'muted': False, 'volume': 1, 't': 47.69, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key End x1 -> active=input#seekbar "Current Time" state={'paused': True, 'muted': False, 'volume': 1, 't': 119.14, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Home x1 -> active=input#seekbar "Current Time" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    aria-valuetext: 00:00 time text: 00:00
+
+======================================================================
+TASK mute-unmute: MOUSE
+======================================================================
+    mouse click Mute button at (151,695) -> {'paused': True, 'muted': True, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Unmute'}
+    mouse click Unmute button at (151,695) -> {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK mute-unmute: KEYBOARD
+======================================================================
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    Tab #5: button#play "Play"
+    Tab #6: button#mute "Mute"
+    reached #mute with 6 Tabs
+    key Enter x1 -> active=button#mute "Unmute" state={'paused': True, 'muted': True, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Unmute'}
+    active after Enter (mute innerHTML replaced): button#mute "Unmute"
+    key Enter x1 -> active=button#mute "Mute" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Space x1 -> active=button#mute "Unmute" state={'paused': True, 'muted': True, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Unmute'}
+    key Space x1 -> active=button#mute "Mute" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK adjust-volume: MOUSE
+======================================================================
+    volume slider box before hovering mute icon: None
+    after hovering mute icon: state {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'} volume box {'x': 163.34375, 'y': 689.65625, 'width': 129, 'height': 15}
+    mouse click volume slider at 50% -> {'paused': True, 'muted': False, 'volume': 0.5, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    mouse drag volume thumb to ~20% -> {'paused': True, 'muted': False, 'volume': 0.13, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK adjust-volume: KEYBOARD
+======================================================================
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    Tab #5: button#play "Play"
+    Tab #6: button#mute "Mute"
+    Tab #7: input#volume "Volume"
+    reached #volume with 7 Tabs
+    key ArrowLeft x10 -> active=input#volume "Volume" state={'paused': True, 'muted': False, 'volume': 0.9, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key ArrowDown x5 -> active=input#volume "Volume" state={'paused': True, 'muted': False, 'volume': 0.85, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key PageDown x1 -> active=input#volume "Volume" state={'paused': True, 'muted': False, 'volume': 0.75, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key ArrowRight x3 -> active=input#volume "Volume" state={'paused': True, 'muted': False, 'volume': 0.78, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Home x1 -> active=input#volume "Volume" state={'paused': True, 'muted': True, 'volume': 0, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Unmute'}
+    key End x1 -> active=input#volume "Volume" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': False, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Escape x1 -> active=body "< Back to Demos | Learn more at PaulJAdam.com > Vi" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK toggle-captions: MOUSE
+======================================================================
+    initial {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    mouse click Captions button at (178,699) -> {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'hidden', 'ccPressed': 'false', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    mouse click Captions button again at (178,698) -> {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK toggle-captions: KEYBOARD
+======================================================================
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    Tab #5: button#play "Play"
+    Tab #6: button#mute "Mute"
+    Tab #7: input#volume "Volume"
+    Tab #8: button#captions
+    reached #captions with 8 Tabs
+    key Enter x1 -> active=button#captions state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'hidden', 'ccPressed': 'false', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Enter x1 -> active=button#captions state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Space x1 -> active=button#captions state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'hidden', 'ccPressed': 'false', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Space x1 -> active=button#captions state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK fullscreen: MOUSE
+======================================================================
+    mouse click Fullscreen button at (209,692) -> {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': True, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    fullscreenElement: video
+
+======================================================================
+TASK fullscreen: KEYBOARD
+======================================================================
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    Tab #5: button#play "Play"
+    Tab #6: button#mute "Mute"
+    Tab #7: input#volume "Volume"
+    Tab #8: button#captions
+    Tab #9: button#fullscreen "Fullscreen"
+    reached #fullscreen with 9 Tabs
+    key Enter x1 -> active=body state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': True, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    fullscreenElement: video active: body
+    in fullscreen, focus is on body (button was hidden by makeVideoModal); next keys:
+    key Tab x1 -> active=body state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': True, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Space x1 -> active=body state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': True, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Space x1 -> active=body state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': True, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Escape x1 -> active=body state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': True, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    fullscreenElement after Escape: video
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    Tab #5: button#play "Play"
+    Tab #6: button#mute "Mute"
+    Tab #7: input#volume "Volume"
+    Tab #8: button#captions
+    Tab #9: button#fullscreen "Fullscreen"
+    key Space x1 -> active=body state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': True, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    Space on Fullscreen button: fullscreenElement: video
+
+======================================================================
+TASK picture-in-picture: MOUSE
+======================================================================
+    mouse click Picture in Picture button at (241,695) -> {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': True, 'pipPressed': 'true', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    after wait: {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': True, 'pipPressed': 'true', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK picture-in-picture: KEYBOARD
+======================================================================
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    Tab #5: button#play "Play"
+    Tab #6: button#mute "Mute"
+    Tab #7: input#volume "Volume"
+    Tab #8: button#captions
+    Tab #9: button#fullscreen "Fullscreen"
+    Tab #10: button#pip "Picture in Picture"
+    reached #pip with 10 Tabs
+    key Enter x1 -> active=button#pip "Picture in Picture" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': True, 'pipPressed': 'true', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    Tab #5: button#play "Play"
+    Tab #6: button#mute "Mute"
+    Tab #7: input#volume "Volume"
+    Tab #8: button#captions
+    Tab #9: button#fullscreen "Fullscreen"
+    Tab #10: button#pip "Picture in Picture"
+    key Space x1 -> active=button#pip "Picture in Picture" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': True, 'pipPressed': 'true', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK change-speed: MOUSE
+======================================================================
+    mouse click Speed select (opens native popup) at (345,700) -> {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    active after click: select#speed ".5 Normal 1.5 2"
+    mouse click below select where option '1.5' would be listed -> {'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': True, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+======================================================================
+TASK change-speed: KEYBOARD
+======================================================================
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    Tab #5: button#play "Play"
+    Tab #6: button#mute "Mute"
+    Tab #7: input#volume "Volume"
+    Tab #8: button#captions
+    Tab #9: button#fullscreen "Fullscreen"
+    Tab #10: button#pip "Picture in Picture"
+    Tab #11: select#speed ".5 Normal 1.5 2"
+    reached #speed with 11 Tabs
+    key ArrowDown x1 -> active=select#speed ".5 Normal 1.5 2" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key ArrowDown x1 -> active=select#speed ".5 Normal 1.5 2" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key ArrowUp x3 -> active=select#speed ".5 Normal 1.5 2" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    Tab #5: button#play "Play"
+    Tab #6: button#mute "Mute"
+    Tab #7: input#volume "Volume"
+    Tab #8: button#captions
+    Tab #9: button#fullscreen "Fullscreen"
+    Tab #10: button#pip "Picture in Picture"
+    Tab #11: select#speed ".5 Normal 1.5 2"
+    key Space x1 -> active=select#speed ".5 Normal 1.5 2" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key ArrowDown x1 -> active=select#speed ".5 Normal 1.5 2" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key Enter x1 -> active=select#speed ".5 Normal 1.5 2" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    -- type-ahead on the focused select (native <select> behaviour) --
+    Tab #1: a "< Back to Demos"
+    Tab #2: a "Learn more at PaulJAdam.com >"
+    Tab #3: video#video[tabindex=0]
+    Tab #4: input#seekbar "Current Time"
+    Tab #5: button#play "Play"
+    Tab #6: button#mute "Mute"
+    Tab #7: input#volume "Volume"
+    Tab #8: button#captions
+    Tab #9: button#fullscreen "Fullscreen"
+    Tab #10: button#pip "Picture in Picture"
+    Tab #11: select#speed ".5 Normal 1.5 2"
+    reached #speed with 11 Tabs
+    key 2 x1 -> active=select#speed ".5 Normal 1.5 2" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 2, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '2', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key . x1 -> active=select#speed ".5 Normal 1.5 2" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 0.5, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '.5', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key 1 x1 -> active=select#speed ".5 Normal 1.5 2" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1.5, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1.5', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+    key N x1 -> active=select#speed ".5 Normal 1.5 2" state={'paused': True, 'muted': False, 'volume': 1, 't': 0, 'rate': 1, 'captions': 'showing', 'ccPressed': 'true', 'controlsHidden': False, 'volumeHidden': True, 'fullscreen': False, 'pip': False, 'pipPressed': 'false', 'speed': '1', 'playLabel': 'Play', 'muteLabel': 'Mute'}
+
+SAFETY LOG (attempted and aborted): none

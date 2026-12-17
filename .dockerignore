@@ -1,0 +1,15 @@
+# Only backend/ and web/ go into the image; never secrets, data or reports.
+**
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/accesspath/**
+!web/package.json
+!web/package-lock.json
+!web/index.html
+!web/tsconfig.json
+!web/vite.config.ts
+!web/src/**
+**/__pycache__
+**/.env
+**/*.pyc
+web/src/__tests__

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Course registration (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Northwind Community College</span>
+  <nav aria-label="Main"><a href="#programs">Programs</a><a href="#admissions">Admissions</a><a href="#library">Library</a><a href="#student-services">Student services</a></nav>
+</header>
+<main>
+  <h1>Add a course</h1>
+  <form id="course" novalidate>
+    <div class="field relative"><label for="cname">Course</label><input id="cname" type="text" aria-describedby="c-hint"><div class="hint" id="c-hint">Start typing, then choose a course from the list.</div></div>
+    <div class="field"><label for="term">Term</label><select id="term"><option value="">Select</option><option>Fall 2026</option><option>Spring 2027</option></select></div>
+    <div class="field"><input type="checkbox" id="audit"> <label for="audit" style="display:inline">Audit only (no credit)</label></div>
+    <button type="submit">Register for course</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const COURSES = ['Introduction to Statistics', 'Introduction to Sociology', 'Organic Chemistry I', 'World History to 1500', 'Linear Algebra', 'Creative Writing Workshop'];
+  Widgets.combobox({ input: document.getElementById('cname'), options: COURSES, mode: 'apg', label: 'Courses' });
+  Bench.wire(document.getElementById('course'), () => {
+    const c = document.getElementById('cname');
+    const f = { course: c.dataset.selected || '', term: Bench.val('term'), audit: String(document.getElementById('audit').checked) };
+    if (!f.course || !f.term) return 'Choose a course from the list and a term.';
+    return f;
+  }, 'Course added');
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training sessions | Kestrel Meadow Sports Club</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f1ec; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #5b1a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; }
+.clubnav { display: flex; align-items: center; }
+.clubnav a { color: #f6e7ea; }
+.dd-wrap { position: relative; color: #f6e7ea; cursor: default; padding: 4px 0; }
+.dd { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0; padding: 6px 0;
+      min-width: 170px; border: 1px solid #ccc; z-index: 40; }
+.dd li a { display: block; color: #5b1a2c; padding: 6px 12px; }
+.dd-wrap:hover .dd { display: block; }
+main { border-radius: 6px; }
+button, .btn { background: #5b1a2c; border-color: #5b1a2c; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #5b1a2c; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tiles a { display: block; padding: 14px; border: 1px solid #d9cfc4; color: #5b1a2c; font-weight: 700; text-decoration: none; }
+.tiles a:hover { background: #faf4ef; }
+
+.sessions { list-style: none; padding: 0; }
+.sessions li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #e6ddd3; }
+.going { background: #fff; color: #5b1a2c; min-width: 110px; }
+.going[aria-checked=true] { background: #2e7d32; border-color: #2e7d32; color: #fff; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-sportsclub/home">Kestrel Meadow Sports Club</a><nav aria-label="Main" class="clubnav"><a href="/sites/h4-sportsclub/join">Join</a><a href="/sites/h4-sportsclub/teams">Teams</a><a href="/sites/h4-sportsclub/facilities">Facilities</a><a href="/sites/h4-sportsclub/shop">Club shop</a><div class="dd-wrap"><span class="dd-trigger">The club &#9662;</span><ul class="dd"><li><a href="/sites/h4-sportsclub/history">Our history</a></li><li><a href="/sites/h4-sportsclub/honours">Honours board</a></li></ul></div></nav></header>
+<main id="main">
+
+<h1>Training sessions</h1>
+<p class="lede">Let your coach know which sessions you will attend this fortnight.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="tr-team">Squad</label>
+    <select id="tr-team"><option value="">Select your squad</option><option>Under-12s hockey</option><option>Under-16s hockey</option><option>Women's first team</option><option>Men's first team</option><option>Veterans cricket</option></select>
+    <button type="button" class="secondary" id="tr-load">Show sessions</button></div>
+  <div id="tr-list" aria-live="polite"></div>
+  <button type="submit">Save my attendance</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-sportsclub/volunteer">Volunteer with us</a> <a href="/sites/h4-sportsclub/facilities">Opening hours</a> Kestrel Meadow Sports Club, Meadow Lane pavilion. Registered amateur club.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var SESS = {
+  "Under-12s hockey": ['Tue 12 Jan 17:30, astro pitch', 'Thu 14 Jan 17:30, astro pitch', 'Sat 16 Jan 09:30, astro pitch'],
+  "Under-16s hockey": ['Tue 12 Jan 18:30, astro pitch', 'Thu 14 Jan 18:30, astro pitch', 'Sun 17 Jan 10:00, astro pitch'],
+  "Women's first team": ['Tue 12 Jan 19:30, astro pitch', 'Thu 14 Jan 19:30, gym', 'Sat 16 Jan 11:00, astro pitch'],
+  "Men's first team": ['Wed 13 Jan 19:30, astro pitch', 'Fri 15 Jan 19:00, gym', 'Sat 16 Jan 12:30, astro pitch'],
+  "Veterans cricket": ['Wed 13 Jan 18:00, indoor nets', 'Sun 17 Jan 09:00, indoor nets', 'Sun 24 Jan 09:00, indoor nets']
+};
+var box = document.getElementById('tr-list');
+document.getElementById('tr-load').addEventListener('click', function () {
+  var team = Bench.val('tr-team');
+  if (!team) { box.innerHTML = '<p class="error">Choose your squad first.</p>'; return; }
+  box.innerHTML = '<p class="hint">Loading sessions...</p>';
+  setTimeout(function () {
+    box.innerHTML = '<ul class="sessions"></ul>';
+    SESS[team].forEach(function (s) {
+      var li = document.createElement('li');
+      var span = document.createElement('span'); span.textContent = s;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'going'; b.setAttribute('role', 'switch');
+      b.setAttribute('aria-checked', 'false'); b.setAttribute('aria-label', 'Going to ' + s); b.setAttribute('data-s', s); b.textContent = 'Not going';
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(on)); b.textContent = on ? 'Going' : 'Not going';
+      });
+      li.appendChild(span); li.appendChild(b); box.firstChild.appendChild(li);
+    });
+  }, 400);
+});
+Bench.wire(document.getElementById('f'), function () {
+  var on = Array.prototype.slice.call(document.querySelectorAll('.going[aria-checked=true]')).map(function (b) { return b.getAttribute('data-s'); });
+  if (!Bench.val('tr-team')) return 'Choose your squad.';
+  if (!on.length) return 'Mark at least one session you will attend.';
+  return { squad: Bench.val('tr-team'), sessions: on.join('; ') };
+}, 'Attendance saved');
+
+</script>
+</body>
+</html>

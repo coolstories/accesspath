@@ -1,0 +1,89 @@
+{
+ "title": "aria-modal=true bad demo",
+ "url": "https://pauljadam.com/demos/aria-modal-bad.html",
+ "scripts": [],
+ "elements": [
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "< Back to Demos",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Learn more at PaulJAdam.com >",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "BUTTON",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Hamburger",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "NAV",
+   "id": "",
+   "role": "dialog",
+   "tabindex": null,
+   "tabIndex": -1,
+   "text": "",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Home",
+   "onclick": null,
+   "visible": false
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Contact",
+   "onclick": null,
+   "visible": false
+  },
+  {
+   "tag": "BUTTON",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Nothing button",
+   "onclick": null,
+   "visible": true
+  },
+  {
+   "tag": "A",
+   "id": "",
+   "role": null,
+   "tabindex": null,
+   "tabIndex": 0,
+   "text": "Nothing link",
+   "onclick": null,
+   "visible": true
+  }
+ ],
+ "aborted": [],
+ "navs": []
+}

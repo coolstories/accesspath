@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packing shop | Kestrel &amp; Lane Removals</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#fbf7f2;font-family:"Trebuchet MS",system-ui,sans-serif}
+.site-header{background:#0f5257;border-bottom:4px solid #e0a458}
+.site-header .brand{display:flex;align-items:center;gap:8px}
+.site-header nav a{color:#f1ece4}
+main{border-color:#e6dccf;border-top:4px solid #0f5257}
+button,.btn{background:#0f5257;border-color:#0f5257;border-radius:2px}
+button.secondary{background:#fff;color:#0f5257}
+:focus-visible{outline-color:#d9480f}
+.site-footer a{color:#0f5257}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+.svc li{border:1px solid #e6dccf;padding:12px;background:#fffdf9}
+
+
+[role=tablist]{display:flex;gap:2px;border-bottom:2px solid #0f5257}
+[role=tab]{background:#f1ece4;color:#0f5257;border:1px solid #c9bba6;border-bottom:none}[role=tab][aria-selected=true]{background:#0f5257;color:#fff}
+[role=tabpanel]{border:1px solid #c9bba6;border-top:none;padding:12px;margin-bottom:14px}.qrow input{min-width:80px;width:80px}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="4" width="20" height="12" fill="#e0a458"/><path d="M21 8h7l4 5v3H21z" fill="#f3d9b1"/><circle cx="8" cy="18" r="3" fill="#222"/><circle cx="26" cy="18" r="3" fill="#222"/></svg>Kestrel &amp; Lane Removals</span><nav aria-label="Main"><a href="/sites/h5-removals/home">Home</a><a href="/sites/h5-removals/quote">Get a quote</a><a href="/sites/h5-removals/services">Services</a><a href="/sites/h5-removals/packing" aria-current="page">Packing shop</a><a href="/sites/h5-removals/after-move">After your move</a></nav></header>
+<main>
+<h1>Packing materials</h1>
+<p class="lede">Strong double-wall boxes, delivered free with any booked move.</p>
+<form id="f" novalidate>
+  <div class="tabs"><div role="tablist" aria-label="Packing materials"><button type="button" role="tab" id="t-boxes" aria-controls="p-boxes" aria-selected="true" tabindex="0">Boxes</button><button type="button" role="tab" id="t-tape" aria-controls="p-tape" aria-selected="false" tabindex="-1">Tape and wrap</button><button type="button" role="tab" id="t-ward" aria-controls="p-ward" aria-selected="false" tabindex="-1">Wardrobe boxes</button></div><div role="tabpanel" id="p-boxes" aria-labelledby="t-boxes"><div class="field qrow"><label for="q-small">Small box</label><input type="number" min="0" max="99" id="q-small" data-name="Small box"></div><div class="field qrow"><label for="q-medium">Medium box</label><input type="number" min="0" max="99" id="q-medium" data-name="Medium box"></div><div class="field qrow"><label for="q-large">Large box</label><input type="number" min="0" max="99" id="q-large" data-name="Large box"></div></div><div role="tabpanel" id="p-tape" aria-labelledby="t-tape" hidden><div class="field qrow"><label for="q-tape">Packing tape roll</label><input type="number" min="0" max="99" id="q-tape" data-name="Packing tape roll"></div><div class="field qrow"><label for="q-bubble">Bubble wrap roll</label><input type="number" min="0" max="99" id="q-bubble" data-name="Bubble wrap roll"></div></div><div role="tabpanel" id="p-ward" aria-labelledby="t-ward" hidden><div class="field qrow"><label for="q-wardrobe">Hanging wardrobe box</label><input type="number" min="0" max="99" id="q-wardrobe" data-name="Hanging wardrobe box"></div></div></div>
+  <div class="field"><label for="deliv">Deliver</label>
+    <select id="deliv"><option value="">Choose</option><option>Tomorrow</option><option>Within 3 days</option><option>Next week</option></select></div>
+  <button type="submit">Order materials</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-removals/review">Leave a review</a> <a href="/sites/h5-removals/services">All services</a> <a href="/sites/h5-removals/quote">Free quote</a></p><p>&copy; 2027 Kestrel &amp; Lane Removals. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+  function activate(t) { tabs.forEach(function (x) { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); t.focus(); }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { activate(t); });
+    t.addEventListener('keydown', function (e) {
+      let j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length; else if (e.key === 'ArrowLeft') j = (i + tabs.length - 1) % tabs.length;
+      else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); activate(tabs[j]); }
+    });
+  });
+  Bench.wire(document.getElementById('f'), function () {
+    const items = Array.from(document.querySelectorAll('[role=tabpanel] input')).filter(function (i) { return parseInt(i.value, 10) > 0; })
+      .map(function (i) { return i.dataset.name + ' x' + parseInt(i.value, 10); });
+    if (!items.length) return 'Add at least one item.';
+    if (!Bench.val('deliv')) return 'Choose when to deliver.';
+    return { items: items.join(', '), delivery: Bench.val('deliv') };
+  }, 'Your packing materials are ordered');
+})();
+</script>
+</body>
+</html>

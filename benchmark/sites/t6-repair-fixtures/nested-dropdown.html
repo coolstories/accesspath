@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Renewal month</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.dd{display:inline-block;position:relative;border:1px solid #556;padding:4px 10px;cursor:pointer;min-width:120px}.dd ul{position:absolute;left:0;top:100%;background:#fff;list-style:none;margin:0;padding:0;border:1px solid #889}.dd li{padding:3px 10px}</style></head>
+<body><main id="main"><h1>Choose a renewal month (synthetic)</h1>
+<!-- The dropdown's list lives INSIDE its trigger (a focusable div that opens and picks on click only). -->
+<div>Renewal month: <div class="dd" id="month" tabindex="0"><span class="val">Month</span><ul hidden><li>January</li><li>February</li><li>March</li><li>April</li></ul></div></div>
+<p><button type="button" id="save">Save renewal</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+</script>
+<script>
+const dd=document.getElementById('month'), ul=dd.querySelector('ul'); let month='';
+dd.addEventListener('click',e=>{ const li=e.target.closest('li'); if(li){ month=li.textContent; dd.querySelector('.val').textContent=month; ul.hidden=true; e.stopPropagation(); return; } ul.hidden=!ul.hidden; });
+document.getElementById('save').addEventListener('click',()=>{ if(month) apSubmit('nested-dropdown',{month}); });
+</script></body></html>

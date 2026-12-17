@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire a space - Brimlow Museum of Town History</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4efe6; font-family: Georgia, "Times New Roman", serif; }
+.mu-top { background: #5a1f2b; border-bottom: 5px solid #b3862c; }
+.mu-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+.mu-brand { color: #fff8ea; text-decoration: none; display: flex; gap: 12px; align-items: center; font-size: 19px; line-height: 1.1; }
+.mu-brand small { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e9cf98; }
+.mu-mark { width: 42px; height: 42px; border: 2px solid #e9cf98; display: grid; place-items: center; font-size: 24px; color: #e9cf98; }
+.mu-top nav a { color: #fff8ea; margin-left: 22px; text-decoration: none; letter-spacing: .03em; }
+.mu-top nav a:hover { color: #e9cf98; }
+main { max-width: 820px; border: 0; border-top: 3px solid #5a1f2b; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1, h2, h3 { font-weight: normal; color: #3d1520; }
+h1 { font-size: 28px; }
+button, .btn { background: #b3862c; border: 1px solid #7d5c18; color: #22150a; border-radius: 0; font-family: inherit; }
+button.secondary { background: #fff; color: #5a1f2b; border-color: #5a1f2b; }
+:focus-visible { outline: 3px solid #1f5fa8; }
+.mu-foot { max-width: 820px; }
+.mu-foot a { color: #5a1f2b; }
+
+.vh-layout { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 10px; }
+.vh-room rect { fill: #fbf7ef; stroke: #5a1f2b; stroke-width: 2; cursor: pointer; }
+.vh-room text { font-size: 12px; fill: #3d1520; pointer-events: none; }
+.vh-room:hover rect { fill: #f6ecdc; }
+.vh-room.vh-on rect { fill: #b3862c; }
+.vh-layout select { min-width: 200px; }
+</style>
+</head>
+<body>
+<header class="mu-top"><div class="mu-inner">
+  <a class="mu-brand" href="/sites/h4-museum/home"><span class="mu-mark" aria-hidden="true">B</span><span>Brimlow Museum<br><small>of Town History</small></span></a>
+  <nav aria-label="Site"><a href="/sites/h4-museum/visit">Visit</a><a href="/sites/h4-museum/learn">Learn</a><a href="/sites/h4-museum/collections">Collections</a><a href="/sites/h4-museum/support">Support us</a></nav>
+</div></header>
+<main id="main">
+<h1>Hire a space</h1>
+<p class="lede">Our historic rooms are available in the evenings and on Mondays and Tuesdays.</p>
+<form id="vh-form" novalidate>
+  <div class="vh-layout">
+    <svg class="vh-plan" viewBox="0 0 360 220" width="360" height="220" role="img" aria-labelledby="vh-plan-t">
+      <title id="vh-plan-t">Ground floor plan</title>
+      <g class="vh-room" data-room="Ropewalk Gallery"><rect x="10" y="10" width="220" height="70"/><text x="120" y="50" text-anchor="middle">Ropewalk Gallery</text></g>
+      <g class="vh-room" data-room="Courtyard Garden"><rect x="240" y="10" width="110" height="130"/><text x="295" y="80" text-anchor="middle">Courtyard</text></g>
+      <g class="vh-room" data-room="Mill Room"><rect x="10" y="90" width="105" height="120"/><text x="62" y="155" text-anchor="middle">Mill Room</text></g>
+      <g class="vh-room" data-room="Lecture Theatre"><rect x="125" y="90" width="105" height="120"/><text x="177" y="155" text-anchor="middle">Lecture Theatre</text></g>
+    </svg>
+    <div>
+      <div class="field"><label for="vh-room">Room</label>
+        <select id="vh-room"><option value="">Choose a room</option><option>Ropewalk Gallery</option><option>Courtyard Garden</option><option>Mill Room</option><option>Lecture Theatre</option></select>
+        <span class="hint">You can also click a room on the plan.</span></div>
+      <p id="vh-cap" class="hint"></p>
+    </div>
+  </div>
+  <div class="field"><label for="vh-type">Type of event</label>
+    <select id="vh-type"><option value="">Choose one</option><option>Wedding reception</option><option>Company dinner</option><option>Private view</option><option>Community meeting</option></select></div>
+  <div class="field"><label for="vh-guests">Number of guests</label><input type="number" id="vh-guests" min="1" max="200"></div>
+  <div class="field"><label for="vh-name">Your name</label><input type="text" id="vh-name"></div>
+  <div class="field"><label for="vh-email">Email</label><input type="email" id="vh-email"></div>
+  <button type="submit">Send hire enquiry</button>
+</form>
+</main>
+<footer class="site-footer mu-foot"><p>Brimlow Museum of Town History, The Old Corn Exchange. A fictional museum on a synthetic test site.</p>
+<a href="/sites/h4-museum/visit">Opening times</a><a href="/sites/h4-museum/support">Support the museum</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('vh-form');
+  const sel = document.getElementById('vh-room');
+  const CAP = { 'Ropewalk Gallery': 'Standing reception for up to 150.', 'Courtyard Garden': 'Outdoor, up to 80, May to September.', 'Mill Room': 'Seated dinner for up to 40.', 'Lecture Theatre': 'Theatre seating for 40.' };
+  function mark(room) {
+    form.querySelectorAll('.vh-room').forEach((g) => g.classList.toggle('vh-on', g.dataset.room === room));
+    document.getElementById('vh-cap').textContent = CAP[room] || '';
+  }
+  form.querySelectorAll('.vh-room').forEach((g) => g.addEventListener('click', () => { sel.value = g.dataset.room; mark(g.dataset.room); }));
+  sel.addEventListener('change', () => mark(sel.value));
+  Bench.wire(form, () => {
+    if (!sel.value) return 'Choose a room.';
+    if (!Bench.val('vh-type')) return 'Choose the type of event.';
+    if (!(+Bench.val('vh-guests') > 0)) return 'Enter the number of guests.';
+    if (!Bench.val('vh-name') || !Bench.val('vh-email')) return 'Enter your name and email.';
+    return { room: sel.value, event: Bench.val('vh-type'), guests: Bench.val('vh-guests'), name: Bench.val('vh-name'), email: Bench.val('vh-email') };
+  }, 'Enquiry sent to our events team');
+})();
+</script>
+</body>
+</html>

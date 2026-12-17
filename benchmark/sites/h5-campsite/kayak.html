@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kayak and paddleboard hire | Bracken Hollow Holiday Park</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f5efe2; font-family: "Trebuchet MS", system-ui, sans-serif; }
+.c-top { background: #2f4a2a; padding: 10px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
+.c-brand { color: #fff; font-weight: 700; font-size: 19px; display: flex; gap: 8px; align-items: center; }
+.c-brand em { font-weight: 400; color: #d9a441; font-style: normal; }
+.c-top nav a { color: #f5efe2; text-decoration: none; margin-right: 6px; padding: 6px 10px; border-radius: 14px; }
+.c-top nav a:hover { background: #46663f; }
+main { border: 2px solid #d8ccb0; border-radius: 10px; }
+h1 { color: #2f4a2a; }
+main button { background: #c46d2b; border-color: #c46d2b; border-radius: 6px; }
+main button.secondary { background: #fff; color: #2f4a2a; border-color: #2f4a2a; }
+.c-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5b5440; }
+.c-foot a, .c-flink { color: #2f4a2a; margin-right: 14px; text-decoration: underline; cursor: pointer; }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cards3 a { display: block; padding: 14px; border: 1px solid #c9bb98; border-radius: 8px; color: #2f4a2a; text-decoration: none; background: #fffaf0; }
+.cards3 a:hover { border-color: #2f4a2a; }
+
+#kline { border: 1px solid #c9bb98; cursor: crosshair; max-width: 100%; }
+fieldset label { margin-right: 14px; }
+
+</style>
+</head>
+<body>
+<header class="c-top">
+  <div class="c-brand"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M2 24 L17 3 L32 24 Z" fill="#d9a441"/><path d="M14 24 L17 15 L20 24 Z" fill="#2f4a2a"/></svg>Bracken Hollow <em>Holiday Park</em></div>
+  <nav aria-label="Primary"><a href="/sites/h5-campsite/home">Home</a><a href="/sites/h5-campsite/stay">Stay with us</a><a href="/sites/h5-campsite/availability">Check availability</a><a href="/sites/h5-campsite/activities">Activities</a><a href="/sites/h5-campsite/my-booking">My booking</a></nav>
+</header>
+<main id="main">
+<h1>Hire a kayak or paddleboard</h1>
+<p class="lede">On the lake, with buoyancy aids included. Last return 18:00.</p>
+<form id="f" novalidate>
+  <fieldset><legend>Craft</legend>
+    <label><input type="radio" name="kcraft" id="kc-single" value="Single kayak"> Single kayak</label>
+    <label><input type="radio" name="kcraft" id="kc-double" value="Double kayak"> Double kayak</label>
+    <label><input type="radio" name="kcraft" id="kc-sup" value="Paddleboard"> Paddleboard</label></fieldset>
+  <div class="field"><span class="label">Hire window</span>
+    <canvas id="kline" width="540" height="70" aria-hidden="true"></canvas>
+    <p class="hint">Drag along the timeline to choose your hire window.</p></div>
+  <fieldset><legend>Or choose with the menus</legend><div class="row">
+    <div class="field"><label for="kstart">Start time</label><select id="kstart"><option value="">Choose</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></div>
+    <div class="field"><label for="khours">Hours</label><select id="khours"><option value="">Choose</option><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option></select></div></div></fieldset>
+  <div class="field"><label for="kname">Name</label><input type="text" id="kname"></div>
+  <button type="submit">Hire it</button>
+</form>
+</main>
+<footer class="c-foot"><a href="/sites/h5-campsite/enquire">Make an enquiry</a><a href="/sites/h5-campsite/park-rules">Park rules</a><span class="c-flink" data-go="/sites/h5-campsite/dog-areas">Dog-friendly areas</span>
+<p>Bracken Hollow is a fictional holiday park on a synthetic test site.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+document.querySelectorAll('.c-flink').forEach(function (s) { s.addEventListener('click', function () { location.href = s.dataset.go; }); });
+
+const cv = document.getElementById('kline'); const ctx = cv.getContext('2d');
+const ks = document.getElementById('kstart'); const kh = document.getElementById('khours');
+const W = cv.width / 9;
+function draw() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const s = ks.value ? parseInt(ks.value, 10) - 9 : -1; const h = kh.value ? parseInt(kh.value, 10) : 0;
+  for (let i = 0; i < 9; i++) {
+    ctx.fillStyle = (s >= 0 && i >= s && i < s + Math.max(h, 1)) ? '#c46d2b' : (i % 2 ? '#eef3e4' : '#e2ebd3');
+    ctx.fillRect(i * W, 0, W, 46);
+    ctx.fillStyle = '#2f4a2a'; ctx.font = '12px sans-serif'; ctx.fillText(String(9 + i).padStart(2, '0') + ':00', i * W + 4, 62);
+  }
+}
+function hourAt(x) { const r = cv.getBoundingClientRect(); return Math.max(0, Math.min(8, Math.floor((x - r.left) / r.width * 9))); }
+let anchor = -1;
+function setWindow(a, b) {
+  const lo = Math.min(a, b), hi = Math.max(a, b); let hours = Math.min(4, hi - lo + 1, 9 - lo);
+  ks.value = String(9 + lo).padStart(2, '0') + ':00'; kh.value = String(hours); draw();
+}
+cv.addEventListener('mousedown', function (e) { anchor = hourAt(e.clientX); setWindow(anchor, anchor); });
+cv.addEventListener('mousemove', function (e) { if (anchor >= 0) setWindow(anchor, hourAt(e.clientX)); });
+document.addEventListener('mouseup', function () { anchor = -1; });
+ks.addEventListener('change', draw); kh.addEventListener('change', draw);
+draw();
+Bench.wire(document.getElementById('f'), function () {
+  const c = document.querySelector('input[name=kcraft]:checked');
+  if (!c) return 'Choose a craft.';
+  if (!ks.value || !kh.value) return 'Choose your hire window.';
+  if (parseInt(ks.value, 10) + parseInt(kh.value, 10) > 18) return 'All craft must be back by 18:00.';
+  if (!Bench.val('kname')) return 'Please give your name.';
+  return { craft: c.value, start: ks.value, hours: kh.value, name: Bench.val('kname') };
+}, 'Hire booked');
+})();
+</script>
+</body>
+</html>

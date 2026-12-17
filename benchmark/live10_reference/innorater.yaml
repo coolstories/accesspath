@@ -1,0 +1,309 @@
+site: innorater
+audited_at: "2026-12-13T16:14:30Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright 1.58.0 driving headless Chromium 145.0.7632.6, viewport 1280x720 (desktop layout: the
+  hamburger .mobile-nav-toggle is display:none above 991px, so it is not a task here). Start page
+  https://work.innorater.com/ (HTTP 200, no bot challenge, no 429). robots.txt is not a robots file (the
+  host answers every unknown path with the home page HTML), so nothing is disallowed. Every (task, mode)
+  pair ran on a fresh browser context and page; main-document loads to the host were paced at least 2 s
+  apart by the route handler. Safety helper scripts/innorater/safety.py (own copy) aborted and logged every
+  non-GET request, intercepted every WebSocket without connecting it, and aborted top-level navigation out
+  of scope (prefix /). Aborted attempts in the final run: two POSTs to /forms/contact.php (mouse and
+  keyboard contact-form submissions, synthetic values only); no WebSocket, no out-of-scope navigation, no
+  HTTP 429. Keyboard mode used only page.keyboard (Tab, Shift+Tab, Enter, Space, arrows, Home, End,
+  Escape, typing); page.evaluate was used only to observe document.activeElement and DOM state, never to
+  focus or click. Mouse mode used locator.click/hover and page.mouse (move, wheel). Files read and saved
+  under scripts/innorater/source/: index.html (served HTML + headers), js/main.js, js/validate.js,
+  css/style.css. The page is the FlexStart Bootstrap 5 template (Swiper with its A11y module, Isotope,
+  GLightbox, AOS, PureCounter) plus a third-party "wally" script from an S3 host that, in a preliminary
+  exploration run (same safety routing), only logged "Wally Script Loaded" and injected no element into
+  the body. In-scope pages one link away (blog.html,
+  portfolio-details.html, blog-single.html) 301-redirect to /blog/, /portfolio-details/, /blog-single/,
+  which answer HTTP 404 with a copy of the home page HTML (relative CSS/JS then fail to load). Not made
+  tasks: the newsletter Subscribe form (POST to the same page; excluded by the no-newsletter-sign-up rule,
+  it is an ordinary email input + submit button, both in the Tab order); href="#" placeholders (About
+  "Read More", six Services "Read More", four pricing "Buy Now", footer link lists and footer social
+  icons) which only jump to the top; team-member social icons (href="" = reload of the same page); the
+  Cloudflare email-protection links (mailto, out of scope); hero/header "Get Started" (same scroll-to-
+  section function as task nav-scroll-to-section, same markup class .scrollto, also keyboard reachable as
+  Tab stops 10 and 11); blog-card "Read More" stretched links (same kind as task blog-nav-link). Scripts:
+  scripts/innorater/audit.py, raw output scripts/innorater/audit_output.txt.
+tasks:
+  - id: nav-scroll-to-section
+    task: Use the header navigation link "About" to scroll the page to the About section.
+    page: /
+    controls: >
+      header nav#navbar > ul > li > a.nav-link.scrollto[href="#about"]; main.js click handler on .scrollto
+      calls preventDefault and window.scrollTo({behavior:"smooth"}) to the section minus the header height.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click "About" -> scrollY 0 -> 646, #about top at 74 px (just below the fixed header). Keyboard:
+      fresh page, Tab x3 reaches a.nav-link "About" (href #about); Enter -> scrollY 646, #about top 74,
+      link gets class "active"; same outcome as the mouse.
+    judgement: ""
+    notes: >
+      Focus stays on the header link after the scroll (focus is not moved into the section), so the next Tab
+      continues in the header; not a blocker.
+  - id: dropdown-open
+    task: Open the header "Drop Down" menu to reveal its items (Drop Down 1-4, Deep Drop Down).
+    page: /
+    controls: >
+      nav#navbar li.dropdown > a[href="#"] "Drop Down" with nested ul; CSS .navbar .dropdown ul
+      {visibility:hidden; opacity:0} and only .navbar .dropdown:hover > ul {visibility:visible; opacity:1};
+      no :focus-within rule, no JS for desktop (main.js toggles .dropdown-active only in mobile mode); no
+      aria-expanded / aria-haspopup.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Submenu shown only on hover: focusing or activating the 'Drop Down' link never makes the submenu visible, and its links (visibility:hidden) are skipped by Tab"
+    keyboard_route: "none found"
+    evidence: >
+      Mouse: hover "Drop Down" -> level-1 submenu visibility hidden/opacity 0 -> visible/1, "Drop Down 1"
+      visible; moving the pointer away (640,600) closes it again (hidden/0), which is the mouse "close".
+      Keyboard: fresh page, Tab x8 focuses the "Drop Down" link; submenu stays hidden/op0. ArrowDown,
+      Space (scrolls page), ArrowRight, Enter (navigates to "#", URL becomes /#) -> submenu still hidden.
+      Next Tab goes straight to "Contact"; Shift+Tab x2 goes to "Blog". A sweep of 110 further Tabs never
+      put focus inside any submenu (0 hits).
+    judgement: "The submenu items are href=\"#\" placeholders, but opening the menu is the observable function a mouse user has and a keyboard user cannot get; no other route on the page shows these items."
+    notes: >
+      Closing the menu is pointer-leave only; for keyboard users there is nothing to close because it never
+      opens.
+  - id: deep-dropdown-open
+    task: Open the nested "Deep Drop Down" submenu (Deep Drop Down 1-5) inside the header "Drop Down" menu.
+    page: /
+    controls: >
+      nav#navbar li.dropdown li.dropdown > a[href="#"] "Deep Drop Down" with nested ul; CSS
+      .navbar .dropdown .dropdown:hover > ul {visibility:visible; opacity:1}; hidden otherwise.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "The parent submenu never opens by keyboard, so the 'Deep Drop Down' link (inside a visibility:hidden list) is never focusable; its own submenu is also hover-only"
+    keyboard_route: "none found"
+    evidence: >
+      Mouse: hover "Drop Down", then hover "Deep Drop Down" -> level-2 list visible/op1, "Deep Drop Down 3"
+      visible; pointer away -> both levels hidden. Keyboard: as in dropdown-open, the Tab sequence goes
+      "Drop Down" -> "Contact"; a 110-Tab sweep never focused anything inside either submenu level.
+    judgement: ""
+    notes: >
+      Consequence of the same hover-only CSS as dropdown-open.
+  - id: blog-nav-link
+    task: Follow the header "Blog" link to the blog page.
+    page: /
+    controls: >
+      nav#navbar a[href="blog.html"] (no .scrollto class, plain link).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click "Blog" -> navigates to blog.html, 301 to https://work.innorater.com/blog/ (HTTP 404 that
+      serves a copy of the home page HTML, title "Innorater"). Keyboard: fresh page, Tab x7 focuses "Blog";
+      Enter -> same navigation, URL https://work.innorater.com/blog/.
+    judgement: "Counted as completed for both modes because the navigation itself happens; the destination being a 404 is a site defect equal for mouse and keyboard."
+    notes: >
+      The destination is broken for everyone (404, unstyled because relative CSS paths resolve under /blog/).
+  - id: features-tab-switch
+    task: Switch the Features tab set from "Saepe fuga" to "Voluptates" (and "Corrupti").
+    page: /
+    controls: >
+      ul.nav.nav-pills > li > a.nav-link[data-bs-toggle="pill"][href="#tab1|#tab2|#tab3"]; Bootstrap 5 tab
+      plugin adds role="tab", aria-selected and roving tabindex (inactive tabs tabindex="-1") and handles
+      ArrowLeft/ArrowRight; panes div.tab-pane#tab1..#tab3.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab to the active tab, then ArrowRight)"
+    evidence: >
+      Mouse: click "Voluptates" -> #tab2 active, aria-selected true; click "Corrupti" -> #tab3 active.
+      Keyboard: fresh page, Tab x13 focuses the active tab "SAEPE FUGA" (role=tab). One more Tab leaves the
+      tab list (to a services "Read More"), confirming roving tabindex; Shift+Tab back; ArrowRight -> focus
+      and selection move to "VOLUPTATES", pane #tab2 active; ArrowRight again -> "CORRUPTI", #tab3 active.
+    judgement: "Arrow keys are the standard (ARIA tabs) way to change tabs; a competent keyboard user is expected to try them, so passable."
+    notes: >
+      Home key did not move to the first tab (it scrolled the page instead), a minor deviation from the ARIA
+      tabs pattern; not needed for the task.
+  - id: faq-expand
+    task: Expand the first F.A.Q. question to show its answer.
+    page: /
+    controls: >
+      button.accordion-button.collapsed[type=button][data-bs-toggle="collapse"][data-bs-target="#faq-content-1"]
+      controlling div#faq-content-1.accordion-collapse.collapse (Bootstrap collapse; sets aria-expanded).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click question 1 -> #faq-content-1 gets class "show", height 0 -> 97 px, aria-expanded true.
+      Keyboard: fresh page, Tab x24 focuses the question-1 button; Enter -> class "show", height 97,
+      aria-expanded true. Space works the same (tested after a collapse).
+    judgement: ""
+    notes: >
+      All six FAQ buttons are native buttons in the Tab order (stops 24-29).
+  - id: faq-collapse
+    task: Collapse an expanded F.A.Q. answer again.
+    page: /
+    controls: >
+      Same button.accordion-button[data-bs-target="#faq-content-1"] (toggle) and div#faq-content-1.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: second click on question 1 -> class "show" removed, height 0, aria-expanded false. Keyboard:
+      after expanding with Enter, Enter again -> collapsed (height 0, aria-expanded false); Space then
+      expanded and Space again collapsed it.
+    judgement: ""
+    notes: ""
+  - id: portfolio-filter
+    task: Filter the Portfolio grid to show only "App" items (and back to "All").
+    page: /
+    controls: >
+      ul#portfolio-flters > li[data-filter="*|.filter-app|.filter-card|.filter-web"] (plain li, no
+      tabindex, no role, no href); main.js attaches a click listener that calls Isotope arrange({filter}).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Filter items are plain <li> elements with a click handler only: never focusable, skipped by Tab"
+    keyboard_route: "none found"
+    evidence: >
+      Mouse: click "App" -> filter-active moves to App, visible items 9 -> 3 (App 1, App 2, App 3); click
+      "All" -> all 9 visible again. Keyboard: 120 Tabs from page start never focused anything inside
+      #portfolio-flters (tabIndex -1 by default for li). From the last FAQ button the next Tab lands on the
+      first portfolio "+" lightbox link, skipping the filter bar; Shift+Tab, ArrowRight, ArrowDown change
+      nothing; grid stays at 9 items with "All" active.
+    judgement: ""
+    notes: >
+      No other control on the page filters the portfolio.
+  - id: portfolio-lightbox-open
+    task: Open a portfolio item's image in the lightbox via its "+" button.
+    page: /
+    controls: >
+      .portfolio-wrap .portfolio-info .portfolio-links a.portfokio-lightbox[href="assets/img/portfolio/portfolio-N.jpg"][data-gallery][title]
+      (GLightbox selector .portfokio-lightbox); the overlay .portfolio-info has opacity:0 and becomes
+      opacity:1 only on .portfolio-wrap:hover (no :focus-within).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hover first item -> .portfolio-info opacity 1, the "+" icon appears; click it -> GLightbox
+      .glightbox-container opens. Keyboard: fresh page, Tab x30 focuses a.portfokio-lightbox (portfolio-1)
+      even though it is invisible (effective opacity 0, .portfolio-info opacity stays 0 while focused);
+      Enter -> .glightbox-container opens; Tab inside goes to the lightbox "Next" button.
+    judgement: "Passable because the focused link works with Enter, but the control is invisible while focused (hover-only reveal); a sighted keyboard user only discovers it by tabbing blind. Visual problem, recorded here rather than as blocked."
+    notes: >
+      The lightbox shows no image in either mode: the href path assets/img/portfolio/portfolio-1.jpg answers
+      404 (images live under images/). The link has no text, only an icon and a title attribute.
+  - id: portfolio-lightbox-close
+    task: Close the open portfolio lightbox.
+    page: /
+    controls: >
+      GLightbox container with button.gclose.gbtn[aria-label="Close"], button.gnext / .gprev; Escape key
+      handled by GLightbox.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Escape, or Tab to the Close button and Enter)"
+    evidence: >
+      Mouse: open the lightbox, click the X (.gclose) -> container removed. Keyboard: after opening with
+      Enter, Escape -> container removed. Second route: reopen with Enter on the (Shift+Tab-reached)
+      portfolio-9 "+" link, Tab x2 reaches button.gclose (aria-label Close), Enter -> closed.
+    judgement: ""
+    notes: >
+      After Escape focus falls back to <body> rather than returning to the "+" trigger, so a keyboard user
+      restarts from the top of the page; inconvenient but not blocking.
+  - id: portfolio-details-link
+    task: Open a portfolio item's detail page via its link icon.
+    page: /
+    controls: >
+      .portfolio-links a[href="portfolio-details.html"][title="More Details"] (icon only), inside the
+      hover-revealed .portfolio-info overlay (opacity 0 unless hovered).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hover first item, click the link icon -> navigates to /portfolio-details/ (301 from
+      portfolio-details.html; 404 page with home HTML). Keyboard: fresh page, Tab x31 focuses the invisible
+      link (effective opacity 0); Enter -> same URL https://work.innorater.com/portfolio-details/.
+    judgement: "Same as lightbox-open: works by keyboard, but the focused control is invisible; visual issue, not a block. Destination 404 is equal for both modes."
+    notes: ""
+  - id: testimonials-slide-select
+    task: Move the Testimonials carousel to slide 3 with its pagination bullets.
+    page: /
+    controls: >
+      .testimonials-slider.swiper .swiper-pagination > span.swiper-pagination-bullet (Swiper A11y module adds
+      tabindex="0", role="button", aria-label="Go to slide N" and Enter/Space handling); autoplay every 5 s,
+      loop.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click bullet 3 -> swiper realIndex 0 -> 2, active bullet "Go to slide 3". Keyboard: fresh page,
+      Tab x50 focuses span[role=button][aria-label="Go to slide 3"]; Enter -> realIndex 2, active bullet 3;
+      Shift+Tab to bullet 2 and Space -> realIndex 1.
+    judgement: ""
+    notes: >
+      Autoplay keeps running (autoplay.running true after interaction; disableOnInteraction false) and there
+      is no pause control (WCAG 2.2.2 concern, not a keyboard block). No previous/next arrows exist.
+  - id: clients-slide-select
+    task: Move the Our Clients logo carousel to slide 4 with its pagination bullets.
+    page: /
+    controls: >
+      .clients-slider.swiper .swiper-pagination > span.swiper-pagination-bullet x8 (tabindex="0",
+      role="button", aria-label="Go to slide N" from the Swiper A11y module); autoplay 5 s, loop.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click bullet 4 -> realIndex 0 -> 3, active bullet "Go to slide 4". Keyboard: fresh page, Tab x72
+      focuses bullet "Go to slide 4"; Enter -> realIndex 3; Shift+Tab to bullet 3, Space -> realIndex 2.
+    judgement: ""
+    notes: >
+      Same autoplay-without-pause note as the testimonials carousel. Client logos have empty alt.
+  - id: contact-form-submit
+    task: Fill in and submit the Contact form (Your Name, Your Email, Subject, Message, Send Message).
+    page: /
+    controls: >
+      form.php-email-form[action="forms/contact.php"][method=post]: input[name=name][required],
+      input[type=email][name=email][required], input[name=subject][required], textarea[name=message][required]
+      (placeholders only, no labels), button[type=submit] "Send Message"; validate.js intercepts submit and
+      sends fetch POST with FormData.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click each field and type synthetic values (Test Person / test.person@example.com / Hello /
+      Synthetic test message), click "Send Message" -> fetch POST https://work.innorater.com/forms/contact.php
+      (multipart: name, email, subject, message) aborted by the safety router; the form then shows the error
+      text "TypeError: Failed to fetch". Keyboard: fresh page, Tab x80 to the name input, type, Tab to email,
+      subject, textarea (typing each), Tab to "Send Message", Enter -> identical POST with identical
+      parameters (name=Test Person, email=test.person@example.com, subject=Hello, message=Synthetic test
+      message), aborted; same error message shown.
+    judgement: "Outcome judged on the submission attempt (identical request built by both modes); the error text is caused by our abort, not by the site."
+    notes: >
+      Fields have placeholder text only, no <label> (screen-reader / visual issue, not keyboard).
+  - id: back-to-top
+    task: Use the floating back-to-top button to return to the top of the page.
+    page: /
+    controls: >
+      a.back-to-top[href="#"] (icon only, no text); CSS visibility:hidden/opacity:0 until main.js adds class
+      "active" when scrollY > 100; native href="#" jump to top.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: wheel-scroll down (scrollY 10535) -> button active/visible; click -> scrollY 0, URL /#.
+      Keyboard: fresh page, End -> scrollY 10535, button visible; Tab x102 (after the last footer link
+      "Graphic Design") focuses a.back-to-top; Enter -> scrollY 0. Route 2: Tab x101 to "Graphic Design",
+      Tab -> back-to-top, Enter -> scrollY 0.
+    judgement: ""
+    notes: >
+      While the page is at the top the button is visibility:hidden and therefore not a Tab stop; it becomes
+      one once any scrolling (including focus-driven scrolling) passes 100 px. The link has no accessible
+      name.

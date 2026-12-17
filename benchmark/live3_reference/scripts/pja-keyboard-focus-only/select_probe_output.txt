@@ -1,0 +1,28 @@
+
+##### headless-shell (default)  version=145.0.7632.6
+  Tab x8 then typeahead 'Option 2'               -> value='Option 2' change events=1 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then typeahead 'o' 'o'                  -> value='Option 1' change events=2 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then ArrowDown, ArrowDown, Enter        -> value='Option 1' change events=0 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then Alt+ArrowDown, ArrowDown, Enter    -> value='Option 1' change events=0 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then Space, ArrowDown, Space            -> value='Option 1' change events=0 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then ArrowRight                         -> value='Option 1' change events=0 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then PageDown                           -> value='Option 1' change events=0 active=select#select[type=select-one] "Option 1 Option 2"
+  mouse: click select then click at y+1.5h -> value='Option 1'
+  mouse: click select then click at y+2.0h -> value='Option 1'
+  mouse: click select then click at y+2.5h -> value='Option 1'
+  mouse: click select then click at y+3.0h -> value='Option 1'
+  mouse click to open, then ArrowDown+Enter -> value='Option 1'
+
+##### new headless (channel=chromium)  version=145.0.7632.6
+  Tab x8 then typeahead 'Option 2'               -> value='Option 2' change events=1 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then typeahead 'o' 'o'                  -> value='Option 1' change events=2 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then ArrowDown, ArrowDown, Enter        -> value='Option 1' change events=0 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then Alt+ArrowDown, ArrowDown, Enter    -> value='Option 1' change events=0 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then Space, ArrowDown, Space            -> value='Option 1' change events=0 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then ArrowRight                         -> value='Option 1' change events=0 active=select#select[type=select-one] "Option 1 Option 2"
+  Tab x8 then PageDown                           -> value='Option 1' change events=0 active=select#select[type=select-one] "Option 1 Option 2"
+  mouse: click select then click at y+1.5h -> value='Option 1'
+  mouse: click select then click at y+2.0h -> value='Option 1'
+  mouse: click select then click at y+2.5h -> value='Option 1'
+  mouse: click select then click at y+3.0h -> value='Option 1'
+  mouse click to open, then ArrowDown+Enter -> value='Option 1'

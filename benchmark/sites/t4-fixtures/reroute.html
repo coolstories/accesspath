@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Request</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><script src="/sites/_shared/bench.js"></script></head>
+<body><main><h1>Test fixture: request with an alternative form</h1>
+<form id="f"><label>Name <input name="name"></label>
+<p>Pick a side on the drawing: <span id="side" aria-live="polite">none</span></p>
+<div id="pad" style="width:200px;height:80px;background:#ddd"></div>
+<button type="submit">Send request</button></form>
+<p><a href="/sites/t4-fixtures/reroute-alt">Use the plain form instead</a></p>
+<button type="button" id="go">Switch to the plain form</button></main>
+<script>
+let side='';
+document.getElementById('pad').addEventListener('pointerdown',(e)=>{side=e.offsetX<100?'West':'East';document.getElementById('side').textContent=side;});
+document.getElementById('go').addEventListener('click',()=>{location.href='/sites/t4-fixtures/reroute-alt';});
+Bench.wire(document.getElementById('f'),()=>side?{name:'x',side}:'Pick a side.','Request sent');
+</script></body></html>

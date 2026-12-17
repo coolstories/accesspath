@@ -1,0 +1,87 @@
+site: uw-au-after
+audited_at: 2026-12-10T00:43:19Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900). Every context aborted POST/PUT/PATCH/DELETE and WebSocket
+  connections. After the initial load, every top-level navigation was aborted and recorded. Keyboard runs used only
+  page.keyboard and read document.activeElement after each key. Mouse runs used page.mouse.click on element centres.
+  The page's own scripts (scripts/after-*.js) were read to understand behaviour. I used the same five tasks as for
+  uw-au-before so the two can be compared.
+tasks:
+  - id: open-nav-submenu
+    task: Open the "Admissions" dropdown in the main navigation and follow its "Financial Aid" link.
+    page: /au/after.html
+    controls: disclosure buttons About/Academics/Admissions/Visitors (<button aria-expanded>) controlling submenu lists
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking the "Admissions" button showed its submenu, and clicking "Financial Aid" captured a navigation to
+      /au/somepage.html?ref=Financial%20Aid (aborted; outside scope, noted only).
+      Keyboard: Tab 8 focused the Admissions button (after the skip link, Home, Before, After, Info and the About and
+      Academics buttons). Focus alone did not open the menu. Enter set aria-expanded=true and showed the submenu. 4 Tabs
+      (Undergraduate, Graduate, Tuition) reached "Financial Aid", and Enter captured a navigation to
+      /au/somepage.html?ref=Financial%20Aid. Keys: Tab, Enter.
+    notes: The script also supports ArrowDown into the open menu, Home/End and Escape (APG disclosure navigation pattern). I did not need them.
+  - id: browse-slideshow
+    task: Move the image slideshow ("A modern school" carousel) to other slides with its previous/next buttons or slide dots.
+    page: /au/after.html
+    controls: "#btn-prev / #btn-next (div role=button tabindex=0, aria-label Previous/Next), slide dots (span role=button tabindex=0, aria-label \"Slide n\")"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking Next twice changed the caption "A modern school" -> "rooted in its history" -> "with opportunities
+      to learn". Clicking the 4th dot gave "and grow.", and clicking Prev gave "rooted in its history".
+      Keyboard: in a full Tab cycle (47 Tabs) focus landed on Previous (Tab 10), Next (11) and Slide 1-4 (12-15). In a
+      fresh load, Tab 11 reached Next, and Enter changed the caption from "A modern school" straight to "with opportunities
+      to learn" (2 slides). Space then went to "A modern school" (2 more, wrapping). 4 more Tabs reached the "Slide 4" dot,
+      and Enter showed "and grow.". Keys: Tab, Enter, Space.
+    notes: >
+      Not blocking, because the dots reach every slide by keyboard. But one Enter or Space on Next/Previous moves 2 slides
+      by keyboard, against 1 slide per mouse click. With 4 slides, Next by keyboard alone only ever shows slides 1 and 3.
+      This looks like a double-handled keydown (the activation handler running twice). It is a functional bug for
+      keyboard users, not a block.
+  - id: submit-application
+    task: Fill the "Apply Now!" form (name, email, country, a desired major, the security question) and press Submit.
+    page: /au/after.html
+    controls: labelled inputs #name, #email, #country, major checkboxes, text security question #captcha_answer, Submit (#submit)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked each field and typed "Test Person", "test@example.com", "Testland", clicked the Computer Science
+      checkbox, answered the random security question ("If a cow is purple, what color is it?" -> "purple") and clicked
+      Submit. #feedback showed "Thank you! Your application has been received.", and the title changed to "Success!
+      Accessible University". The handler uses preventDefault, so no request was sent (nothing aborted, no navigation).
+      Keyboard: Tab 33 went to #name, then 1 Tab each to #email and #country (typing each). 1 Tab went to the CS checkbox,
+      where Space checked it, then 6 Tabs to #captcha_answer, where I typed "pizza" for "Cow, pizza, car. Which of these
+      has more than three letters?". 1 Tab went to Submit, and Enter gave the same "Thank you! Your application has been
+      received." Keys: Tab, Space, Enter, typing.
+    notes: The security question is chosen at random on each load. I read the answer from its visible label.
+  - id: open-close-issues-dialog
+    task: Open the "Short list of accessibility issues" dialog and close it again.
+    page: /au/after.html
+    controls: "#openDialog button, native <dialog id=modalContent> with #modalClose (aria-label \"Close dialog\") and #modalOk"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking the "Short list of accessibility issues" button opened the dialog, and clicking OK closed it.
+      Keyboard: Tab 18 focused #openDialog, and Enter opened the dialog with focus moved to #modalClose ("Close dialog").
+      Escape closed it, and focus went back to #openDialog. On a second load, Tab moved focus between OK and Close dialog
+      only (4 Tabs: OK, Close, OK, Close, so the focus is contained). Enter on "Close dialog" closed it and returned focus
+      to #openDialog. Keys: Tab, Enter, Escape.
+    notes: ""
+  - id: play-video
+    task: Start the "AU Video" playing.
+    page: /au/after.html
+    controls: Able Player controls (div role=button "Play" tabindex=0, plus restart/rewind/forward/captions/descriptions/transcript/speed/preferences/fullscreen/volume buttons)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking the Able Player "Play" control started playback (video.paused false, currentTime about 2.9 s after
+      2.5 s). Keyboard: Tab 21 focused the Play control (div role=button, name "Play"), and Enter started playback
+      (paused false, currentTime about 2.5 s). Keys: Tab, Enter.
+    notes: Captions, audio descriptions and a transcript are available through the player. I did not exercise them.

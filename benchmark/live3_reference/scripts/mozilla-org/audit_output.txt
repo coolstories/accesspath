@@ -1,0 +1,160 @@
+audit start 2026-12-11T07:42:48Z
+
+=== TASK products-menu-vpn ===
+-- MOUSE --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   after hover: panel display=block h=500 aria-expanded=true
+   MOUSE click '/en-US/products/vpn/'
+   [framenavigated main] https://www.mozilla.org/en-US/products/vpn/
+   -> URL https://www.mozilla.org/en-US/products/vpn/ | h1 'Powerful privacy for peace of mind'
+-- KEYBOARD --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   Tab #1: <a href=https://www.mozillafoundation.org/?form=26-eoy-org-gen> "Donate ♥"
+   Tab #2: <button type=button> "Close"
+   Tab #3: <a href=/en-US/> ""
+   Tab #4: <a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-products href=/en-US/products/> "Products"
+   on focus: panel display=none h=0 aria-expanded=false
+   ArrowDown: focus=<a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-products href=/en-US/products/> "Products" panel display=none h=0 aria-expanded=false url=https://www.mozilla.org/en-US/ scrollY=40
+   Space: focus=<a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-products href=/en-US/products/> "Products" panel display=none h=0 aria-expanded=false url=https://www.mozilla.org/en-US/ scrollY=900
+   Enter: stayed on page; panel display=block h=500 aria-expanded=true; focus=<a aria-expanded=true aria-haspopup=true aria-controls=m24-c-menu-panel-products href=/en-US/products/> "Products"
+   Tab #1: <button type=button aria-controls=m24-c-menu-panel-products> "Close Products menu"
+   Tab #2: <a href=https://www.firefox.com?utm_source=www.mozilla.org&utm_medium=referral&utm_campa> "Firefox browsers"
+   Tab #3: <a href=https://www.firefox.com/enterprise/?utm_source=www.mozilla.org&utm_medium=referr> "Firefox Enterprise"
+   Tab #4: <a href=/en-US/products/vpn/> "Mozilla VPN"
+   [framenavigated main] https://www.mozilla.org/en-US/products/vpn/
+   keyboard summary: Tab x4, Enter (opens panel), Tab x4, Enter
+   -> URL https://www.mozilla.org/en-US/products/vpn/ | h1 'Powerful privacy for peace of mind'
+-- KEYBOARD: does focus open the panel when tabbing past? (fresh page) --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   next Tab after 'Products': <a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-about href=/en-US/about/> "About us"; panel display=none h=0 aria-expanded=false
+
+=== TASK about-menu-manifesto ===
+-- MOUSE --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   after hover: panel display=block h=339 aria-expanded=true
+   MOUSE click '/en-US/about/manifesto/'
+   [framenavigated main] https://www.mozilla.org/en-US/about/manifesto/
+   -> URL https://www.mozilla.org/en-US/about/manifesto/ | h1 'The Mozilla Manifesto'
+-- KEYBOARD --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   Tab #1: <a href=https://www.mozillafoundation.org/?form=26-eoy-org-gen> "Donate ♥"
+   Tab #2: <button type=button> "Close"
+   Tab #3: <a href=/en-US/> ""
+   Tab #4: <a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-products href=/en-US/products/> "Products"
+   Tab #5: <a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-about href=/en-US/about/> "About us"
+   on focus: panel display=none h=0 aria-expanded=false
+   ArrowDown: focus=<a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-about href=/en-US/about/> "About us" panel display=none h=0 aria-expanded=false url=https://www.mozilla.org/en-US/ scrollY=40
+   Space: focus=<a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-about href=/en-US/about/> "About us" panel display=none h=0 aria-expanded=false url=https://www.mozilla.org/en-US/ scrollY=900
+   Enter: stayed on page; panel display=block h=339 aria-expanded=true; focus=<a aria-expanded=true aria-haspopup=true aria-controls=m24-c-menu-panel-about href=/en-US/about/> "About us"
+   Tab #1: <button type=button aria-controls=m24-c-menu-panel-about> "Close About us menu"
+   Tab #2: <a href=/en-US/about/> "About Mozilla"
+   Tab #3: <a href=/en-US/about/manifesto/> "The Mozilla Manifesto"
+   [framenavigated main] https://www.mozilla.org/en-US/about/manifesto/
+   keyboard summary: Tab x5, Enter (opens panel), Tab x3, Enter
+   -> URL https://www.mozilla.org/en-US/about/manifesto/ | h1 'The Mozilla Manifesto'
+-- KEYBOARD: does focus open the panel when tabbing past? (fresh page) --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   next Tab after 'About us': <button > "Pause animation"; panel display=none h=0 aria-expanded=false
+
+=== TASK pause-hero-animation ===
+-- MOUSE --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   before: button="Pause animation" class= runningAnimations=12 pausedAnimations=0
+   MOUSE click Pause animation at (1188,188)
+   after click: button="Play animation" class= runningAnimations=0 pausedAnimations=0
+-- KEYBOARD --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   Tab #1: <a href=https://www.mozillafoundation.org/?form=26-eoy-org-gen> "Donate ♥"
+   Tab #2: <button type=button> "Close"
+   Tab #3: <a href=/en-US/> ""
+   Tab #4: <a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-products href=/en-US/products/> "Products"
+   Tab #5: <a aria-expanded=false aria-haspopup=true aria-controls=m24-c-menu-panel-about href=/en-US/about/> "About us"
+   Tab #6: <button > "Pause animation"
+   before: button="Pause animation" class= runningAnimations=17 pausedAnimations=0
+   Enter: button="Play animation" class= runningAnimations=0 pausedAnimations=0 focus=<button > "Play animation"
+   Space: button="Pause animation" class= runningAnimations=12 pausedAnimations=0 focus=<button > "Pause animation"
+   keyboard summary: Tab x6, Enter
+
+=== TASK careers-filter-by-location ===
+-- MOUSE --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   MOUSE click footer Careers at (55,450)
+   [framenavigated main] https://www.mozilla.org/en-US/careers/
+   -> URL https://www.mozilla.org/en-US/careers/ | h1 'Feel good about your work'
+   listings links: ['Job Listings->/en-US/careers/listings/', 'Find your next role at Mozilla->/en-US/careers/listings/', 'Find your role->/en-US/careers/listings/', 'Find your next role at Mozilla->/en-US/careers/listings/']
+   MOUSE click open positions link at (1174,83)
+   [framenavigated main] https://www.mozilla.org/en-US/careers/listings/
+   [framenavigated main] https://www.mozilla.org/en-US/careers/listings/
+   -> URL https://www.mozilla.org/en-US/careers/listings/ | h1 'Feel good about your work again'
+   location options: ['', 'Remote', 'Remote Belgium', 'Remote Canada', 'Remote Denmark', 'Remote Finland', 'Remote France', 'Remote Germany', 'Remote Japan', 'Remote Netherlands', 'Remote Poland', 'Remote Spain', 'Remote Sweden', 'Remote UK', 'Remote US']
+   chosen location: 'Remote Belgium'; before: rows total=45 visible=44 firstVisible="Staff Data Scientist, Ads Remote US Core Services"
+   MOUSE click Location select (opens native popup) at (824,626)
+   [framenavigated main] https://www.mozilla.org/en-US/careers/listings/?location=Remote%20Belgium
+   after choosing 'Remote Belgium' (popup choice emulated with select_option): rows total=45 visible=10 firstVisible="Contract Senior Software Engineer, Firefox Remote France, Remote Germany, Remote" url=https://www.mozilla.org/en-US/careers/listings/?location=Remote%20Belgium
+-- KEYBOARD --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   Tab x41 -> <a href=/en-US/careers/> "Careers"
+   [framenavigated main] https://www.mozilla.org/en-US/careers/
+   -> URL https://www.mozilla.org/en-US/careers/ | h1 'Feel good about your work'
+   Tab x9 -> <a href=/en-US/careers/listings/> "Job Listings"
+   [framenavigated main] https://www.mozilla.org/en-US/careers/listings/
+   [framenavigated main] https://www.mozilla.org/en-US/careers/listings/
+   -> URL https://www.mozilla.org/en-US/careers/listings/ | h1 'Feel good about your work again'
+   Tab x10 -> <select id=id_location name=location> "All Locations Remote Remote Belgium Remote Canada Remote Den"; before: rows total=45 visible=44 firstVisible="Staff Data Scientist, Ads Remote US Core Services"
+   [framenavigated main] https://www.mozilla.org/en-US/careers/listings/?location=Remote
+   [framenavigated main] https://www.mozilla.org/en-US/careers/listings/?location=Remote%20Belgium
+   typed 'Remote Be' on the closed select: value='Remote Belgium'; rows total=45 visible=10 firstVisible="Contract Senior Software Engineer, Firefox Remote France, Remote Germany, Remote"
+   Tab #1: <select id=id_team name=team> "All Teams Ads Core Services Finance Firefox IT Infrastructur"
+   Tab #2: <a href=/en-US/careers/position/gh/8287979/> "Contract Senior Software Engineer, Firefox"
+   Tab x2 reaches first visible listing link: <a href=/en-US/careers/position/gh/8287979/> "Contract Senior Software Engineer, Firefox"
+   keyboard summary: Tab x41+Enter (footer Careers), Tab x9+Enter, Tab x10, type option name
+
+=== TASK change-language ===
+-- MOUSE --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   MOUSE click footer language select (opens native popup) at (1128,450)
+   [SAFETY] aborted out-of-scope navigation -> https://www.mozilla.org/fr/
+   [framenavigated main] chrome-error://chromewebdata/
+   after choosing Français (popup choice emulated): url=chrome-error://chromewebdata/
+   navigations aborted (out of scope): ['attempted and aborted out-of-scope navigation https://www.mozilla.org/fr/']
+-- KEYBOARD --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   Tab x64 -> <select id=page-language-select name=lang> "aragonés عربي Asturianu Azərbaycanca Беларуская Български বা"
+   [SAFETY] aborted out-of-scope navigation -> https://www.mozilla.org/fr/
+   [framenavigated main] chrome-error://chromewebdata/
+   typed 'Fran': value='(page changed)' url=chrome-error://chromewebdata/
+   navigations aborted (out of scope): ['attempted and aborted out-of-scope navigation https://www.mozilla.org/fr/']
+-- KEYBOARD: single ArrowDown on the closed select (does it switch language immediately?) --
+   [framenavigated main] https://www.mozilla.org/en-US/
+   loaded: https://www.mozilla.org/en-US/ title='Mozilla - Internet for people, not profit (US)'
+   consent banner: display=none vis=visible h=0 w=0
+   ArrowDown: value='en-US' url=https://www.mozilla.org/en-US/
+   navigations aborted: []
+
+=== SAFETY LOG (attempted and aborted) ===
+  1x attempted and aborted POST https://gtm.mozilla.org/g/collect?v=2&tid=G-MQ7767QQQW&gtm=45he6ca0h2v877483787za20kzb71075029zd71075029xf3xg4&_p=179697
+  2x attempted and aborted out-of-scope navigation https://www.mozilla.org/fr/

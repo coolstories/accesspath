@@ -1,0 +1,212 @@
+site: arizona-keyboard
+audited_at: "2026-12-12T13:26:29Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright (Python, backend/.venv), viewport 1280x860, a fresh
+  browser context for every mouse run and every keyboard run. Safety routing (scripts/arizona-keyboard/safety.py)
+  aborts every non-GET/HEAD/OPTIONS request (same-host POSTs logged with their body; third-party analytics/ad
+  POSTs to google.com, doubleclick.net, snapchat.com etc. counted, about 400 in the final run, all aborted), every
+  WebSocket, and every top-level navigation outside https://accessibility.arizona.edu/web-apps/keyboard-accessibility.
+  Page loads paced at >= 2.2 s apart; no HTTP 429 and no bot challenge seen (every load returned 200).
+  Aborted attempts recorded in audit_output.txt: search GET /search/node?keys=focus+order (mouse, keyboard Enter,
+  keyboard Space on button); audience menu navigation to /i-am/developer (mouse and keyboard); feedback-form AJAX
+  POST /web-apps/keyboard-accessibility?ajax_form=1&_wrapper_format=drupal_ajax (mouse and keyboard). In an earlier,
+  discarded run a mis-aimed "click outside" landed on the open Web & Apps menu and a stray Enter landed on the
+  WebAIM link; both navigations were aborted by the scope guard, and the script was fixed before the final run.
+  Files read: served HTML (source/keyboard-accessibility.html), rendered DOM (source/page_rendered.html), and the
+  seven same-site Drupal JS aggregates (source/js_1..7.js: antibot, az select menu, back-to-top, bootstrap_barrio,
+  gtag). The Arizona Bootstrap bundle on cdn.digital.arizona.edu was not read; the dropdown behaviour was checked
+  only empirically. Scripts: recon.py, explore.py (exploration), audit.py (final run, raw output in audit_output.txt).
+  Keyboard runs use only page.keyboard; JavaScript is used only to read state. One exception in a MOUSE run: the
+  native <select> popup cannot be clicked in headless Chromium, and Playwright's select_option refuses this select
+  because the site sets aria-disabled="true" on it, so the option choice was made by setting the value and firing
+  input/change events, which is what the native popup does. The main content has no live demo widgets (code
+  samples only). Not tasks: the "Skip to main content" link (visually hidden until focused, not mouse-operable),
+  the mobile Search/Menu off-canvas buttons (not rendered at 1280 px), the "Please make a selection" popover on the
+  Go button (a mouse cannot hover the disabled-looking Go button: .disabled has pointer-events:none, the container
+  intercepts the pointer), and plain links to other pages (out of scope).
+tasks:
+  - id: site-search
+    task: Search the site from the header search box.
+    page: /web-apps/keyboard-accessibility
+    controls: >
+      <form id="search-block-form" action="/search/node" method="get"> with <input id="edit-keys" name="keys"
+      aria-label="Search"> and <button id="edit-submit" type="submit" aria-label="Submit search">.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click field, type "focus order", click Search -> GET navigation /search/node?keys=focus+order (out of
+      scope, aborted and recorded). Keyboard: 4 Tabs to #edit-keys, type, Enter -> identical URL; second fresh page:
+      type, Tab to the Search button, Space -> identical URL. Mouse and keyboard parameters match (keys=focus order).
+    judgement: "The results page is outside the audit scope, so the outcome is judged on the identical submitted request."
+    notes: ""
+  - id: audience-select-go
+    task: Choose an audience in the "I am a" menu and press Go to visit that group's page.
+    page: /web-apps/keyboard-accessibility
+    controls: >
+      <select id="az-persona-menu-select"> (options carry data-href, e.g. Developer -> /i-am/developer) and
+      <button id="az-persona-menu-button" class="btn ... js_select_menu_button disabled" aria-disabled="true" role="button"
+      type="button" tabindex="0">Go</button>; Drupal.azSelectMenu enables the button on change and sets
+      window.location on click.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the select, choose "Developer" (see method_notes) -> value Developer, Go loses .disabled and
+      aria-disabled=false; click Go -> navigation to /i-am/developer (out of scope, aborted and recorded).
+      Keyboard: 9 Tabs to the select, type "Dev" (type-ahead on the closed select) -> value Developer, Go enabled;
+      Tab -> Go button, Enter -> navigation to /i-am/developer (aborted and recorded). Same request as the mouse.
+    judgement: >
+      On a third fresh page, four ArrowDown presses on the focused select opened the native popup without changing the
+      value (macOS Chromium behaviour), and Escape closed it unchanged. Type-ahead is the standard keyboard way to
+      choose on a closed select, so the task counts as passable.
+    notes: >
+      The site sets aria-disabled="true" on the <select> itself while nothing is chosen, which may make assistive
+      technology announce the menu as disabled. Go is focusable while "disabled".
+  - id: open-web-apps-submenu
+    task: Open the "Web & Apps" dropdown in the main navigation.
+    page: /web-apps/keyboard-accessibility
+    controls: >
+      Split dropdown: <a href="/web-apps" class="nav-link">Web & Apps</a> + <button type="button" class="btn dropdown-toggle
+      dropdown-toggle-split" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><span class="visually-hidden">Submenu
+      for Web & Apps</span></button> + <ul class="dropdown-menu"> (Arizona Bootstrap 5).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the toggle -> menu .show, visible, aria-expanded=true. Hover also works: hovering the toggle opens
+      it, moving away closes it (hovering the parent "Web & Apps" link does not open it). Keyboard: 39 Tabs to the toggle;
+      the menu was already shown when the toggle took focus (show true, aria-expanded true), and after Enter it was shown
+      with focus on the toggle; ArrowDown -> "Keyboard Accessibility", ArrowDown -> "Heading Structure".
+    judgement: ""
+    notes: >
+      Submenu items stay in the Tab order while the menu is closed. Tabbing from the toggle walks through them, and the
+      menu opens on focus, so each focused item was visible and on top. One Tab past the last item closes it.
+  - id: close-web-apps-submenu
+    task: Close the open "Web & Apps" dropdown.
+    page: /web-apps/keyboard-accessibility
+    controls: >
+      Same toggle button; Bootstrap Escape handling; click outside (auto-close "outside").
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Escape; Space on toggle also toggles)"
+    evidence: >
+      Mouse: second click on the toggle -> closed (show false, aria-expanded false); reopened, clicked an empty spot of
+      <main> at (1150,380) -> closed. Keyboard: with the menu open and focus inside it, Escape -> closed, aria-expanded
+      false, focus back on the toggle. Tabbing on past the menu also closes it (Web & Apps show false once focus reached
+      "Teaching & Learning").
+    judgement: ""
+    notes: >
+      Odd but harmless: after Escape, the first Space on the toggle left it closed and the second Space opened it.
+  - id: follow-submenu-link
+    task: Follow a link from the Web & Apps dropdown (Keyboard Accessibility, the in-scope page).
+    page: /web-apps/keyboard-accessibility
+    controls: >
+      <a href="/web-apps/keyboard-accessibility" class="dropdown-item is-active" aria-current="page">Keyboard Accessibility</a>
+      inside the Web & Apps dropdown.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click toggle, click "Keyboard Accessibility" -> navigation to /web-apps/keyboard-accessibility, HTTP 200.
+      Keyboard: 39 Tabs to the toggle, Enter, ArrowDown (focus on "Keyboard Accessibility"), Enter -> navigation to the
+      same URL, HTTP 200.
+    judgement: "The only dropdown destination inside the scope prefix is this page itself, so it was used as the in-scope link."
+    notes: ""
+  - id: expand-interactive-tools-submenu
+    task: Inside the "Tools & Checklists" dropdown, expand the nested "Interactive Tools" submenu.
+    page: /web-apps/keyboard-accessibility
+    controls: >
+      In the Tools & Checklists dropdown: <a href="/tools-checklists/interactive-tools" class="dropdown-item">Interactive Tools</a>
+      + <button class="btn dropdown-toggle dropdown-toggle-split" data-bs-toggle="collapse" data-bs-target="#tertiary-interactive-tools"
+      aria-controls="tertiary-interactive-tools" aria-expanded="false">Submenu for Interactive Tools</button> and
+      <ul class="collapse" id="tertiary-interactive-tools"> (4 links).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the Tools & Checklists toggle, click "Submenu for Interactive Tools" -> list .show, height 0 -> 168 px,
+      aria-expanded true; parent dropdown stays open. Keyboard: 66 Tabs to the Tools & Checklists toggle, Enter
+      (menu shown), ArrowDown x5 -> "Interactive Tools" link (arrow keys skip the nested toggle), Tab -> nested toggle,
+      Enter -> list shown (168 px, aria-expanded true); next Tab -> "Keyboard Simulator".
+    judgement: ""
+    notes: >
+      Arrow-key menu navigation does not reach the nested toggle button; Tab does.
+  - id: collapse-interactive-tools-submenu
+    task: Collapse the nested "Interactive Tools" submenu again.
+    page: /web-apps/keyboard-accessibility
+    controls: >
+      Same nested toggle button.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: second click -> collapsed (height 0, aria-expanded false), parent dropdown still open. Keyboard: from
+      "Keyboard Simulator", Shift+Tab -> nested toggle, Enter -> collapsed, parent still open; Space then re-expanded
+      and Space collapsed it again.
+    judgement: ""
+    notes: ""
+  - id: answer-was-this-helpful
+    task: Answer the "Was this page helpful?" question with Yes or No.
+    page: /web-apps/keyboard-accessibility
+    controls: >
+      <fieldset> with <input type="radio" id="edit-helpful-yes" name="helpful" value="yes" required> and
+      <input type="radio" id="edit-helpful-no" value="no" required>, each with a <label>.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click label "Yes" -> yes checked; click the No radio -> no checked. Keyboard: 89 Tabs to #edit-helpful-yes,
+      Space -> yes checked; ArrowRight -> no checked (focus moves to No); ArrowLeft -> yes checked.
+    judgement: ""
+    notes: ""
+  - id: send-page-feedback
+    task: Fill in the page-feedback form (answer plus comment) and press "Send feedback".
+    page: /web-apps/keyboard-accessibility
+    controls: >
+      <form id="webform-submission-page-feedback-node-110-add-form" class="... antibot" method="post" action="/antibot"
+      (Antibot swaps it to /web-apps/keyboard-accessibility on mousemove, touchmove, or a Tab/Enter keydown)>, radios
+      "helpful", <textarea id="edit-comments" name="comments">, <button type="submit" id="edit-actions-submit">Send feedback</button>
+      (Drupal AJAX submit).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click "No", type "Synthetic audit text" in the comment, click Send feedback -> AJAX POST
+      /web-apps/keyboard-accessibility?ajax_form=1&_wrapper_format=drupal_ajax (aborted and recorded). Form action was
+      /antibot before any interaction and /web-apps/keyboard-accessibility at the end. Keyboard: 89 Tabs to the radio group,
+      ArrowRight (No), Tab -> textarea, type the same text, Tab -> "Report an accessibility barrier" link, Tab -> Send
+      feedback, Enter -> same AJAX POST URL (aborted). Action was already /web-apps/keyboard-accessibility before submit
+      (the Tab keydowns had unlocked Antibot). The POST bodies match: helpful=no, comments=Synthetic+audit+text,
+      page_url, page_title, form_id, antibot_key, url= (empty honeypot), _triggering_element_value=Send+feedback.
+      Only the per-load tokens form_build_id and honeypot_time differ.
+    judgement: "Submission was aborted by the safety rule; the outcome is judged on the identical request the keyboard produced."
+    notes: >
+      The honeypot text field (name="url") is not in the Tab order. No server response was received because the POST was aborted.
+  - id: back-to-top
+    task: Use the floating "Back to top" button to return to the top of the page.
+    page: /web-apps/keyboard-accessibility
+    controls: >
+      <button type="button" id="az-js-back-to-top" class="btn ... position-fixed ... invisible">Back to top</button>;
+      azBackToTop toggles .invisible when scrollY <= 750 and calls window.scrollTo({top:0}) on click.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: wheel to y=3000 (button visible), click -> y=0, button hidden again. Keyboard: 118 Tabs (it is last in the
+      Tab order; the page had scrolled to y=5699 so it was visible), Enter -> y=0, button hidden. Home also scrolls to y=0.
+    judgement: ""
+    notes: >
+      After activation the button hides itself and focus drops to <body>; the next Tab goes to "Skip to main content"
+      at the top. This is a focus-management issue only.

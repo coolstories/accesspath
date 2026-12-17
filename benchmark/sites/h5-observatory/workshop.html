@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrophotography workshop | Halden Ridge Observatory</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #e9e8f2; }
+.site-header.obs { background: #0b1026; }
+.obs .brand { display: flex; align-items: center; gap: 8px; }
+.obs nav a { color: #c9c6ef; }
+main { border: 0; border-top: 5px solid #6d4fc2; }
+h1 { color: #241a52; }
+button, .btn { background: #4b3a9b; border-color: #4b3a9b; border-radius: 0; letter-spacing: .02em; }
+button.secondary, .btn.secondary { background: #fff; color: #4b3a9b; }
+.link-list li { margin: 0 0 8px; }
+
+.acc { border: 1px solid #c8c3e6; margin-bottom: 14px; }
+.acc h3 { margin: 0; }
+.acc-btn { display: block; width: 100%; text-align: left; background: #f1effa; color: #241a52; border: 0; border-bottom: 1px solid #c8c3e6; padding: 10px 14px; }
+.acc-btn[aria-expanded=true] { background: #4b3a9b; color: #fff; }
+.acc-panel { padding: 12px 14px; }
+
+</style>
+</head>
+<body>
+<header class="site-header obs">
+  <span class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f5c84c"/><circle cx="15" cy="8" r="8" fill="#0b1026"/></svg> Halden Ridge Observatory</span>
+  <nav aria-label="Site">
+    <a href="/sites/h5-observatory/home">Home</a><a href="/sites/h5-observatory/shows">Planetarium</a><a href="/sites/h5-observatory/observing">Observing</a><a href="/sites/h5-observatory/events">Events</a><a href="/sites/h5-observatory/visit">Visit &amp; hire</a><a href="/sites/h5-observatory/schools">Schools</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Astrophotography workshop</h1>
+<p class="lede">An evening course on photographing the night sky, from camera settings to stacking. $45.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="wdate">Workshop date</label>
+    <select id="wdate"><option value="">Choose</option><option>Saturday 10 October 2026</option><option>Saturday 7 November 2026</option></select></div>
+  <div class="acc" id="acc">
+    <h3><button type="button" class="acc-btn" id="acc1-btn" aria-expanded="true" aria-controls="acc1">1. Your experience</button></h3>
+    <div id="acc1" role="region" aria-labelledby="acc1-btn" class="acc-panel">
+      <label><input type="radio" name="level" value="Beginner"> Beginner: I have never photographed the sky</label><br>
+      <label><input type="radio" name="level" value="Improver"> Improver: I have tried a few shots</label><br>
+      <label><input type="radio" name="level" value="Advanced"> Advanced: I use a tracking mount</label>
+    </div>
+    <h3><button type="button" class="acc-btn" id="acc2-btn" aria-expanded="false" aria-controls="acc2">2. Your kit</button></h3>
+    <div id="acc2" role="region" aria-labelledby="acc2-btn" class="acc-panel" hidden>
+      <label><input type="checkbox" name="kit" value="Camera"> A camera with manual settings</label><br>
+      <label><input type="checkbox" name="kit" value="Tripod"> A sturdy tripod</label><br>
+      <label><input type="checkbox" name="kit" value="Tracking mount"> A tracking mount</label><br>
+      <label><input type="checkbox" name="kit" value="Borrow"> I need to borrow kit</label>
+    </div>
+    <h3><button type="button" class="acc-btn" id="acc3-btn" aria-expanded="false" aria-controls="acc3">3. Your details</button></h3>
+    <div id="acc3" role="region" aria-labelledby="acc3-btn" class="acc-panel" hidden>
+      <div class="field"><label for="wname">Name</label><input type="text" id="wname"></div>
+      <div class="field"><label for="wemail">Email</label><input type="email" id="wemail"></div>
+    </div>
+  </div>
+  <button type="submit">Book workshop place</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-observatory/sky-alerts">Sky alerts</a><a href="/sites/h5-observatory/gift-voucher">Gift vouchers</a></p>
+  <p>Halden Ridge Observatory &amp; Planetarium is fictional. Synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const btns = Array.from(document.querySelectorAll('.acc-btn'));
+function setOpen(b, open) { b.setAttribute('aria-expanded', String(open)); document.getElementById(b.getAttribute('aria-controls')).hidden = !open; }
+btns.forEach((b, i) => {
+  b.addEventListener('click', () => setOpen(b, b.getAttribute('aria-expanded') !== 'true'));
+  b.addEventListener('keydown', (e) => {
+    const map = { ArrowDown: (i + 1) % btns.length, ArrowUp: (i - 1 + btns.length) % btns.length, Home: 0, End: btns.length - 1 };
+    if (e.key in map) { e.preventDefault(); btns[map[e.key]].focus(); }
+  });
+});
+Bench.wire(form, () => {
+  const d = Bench.val('wdate');
+  if (!d) return 'Choose a workshop date.';
+  const lv = form.querySelector('input[name=level]:checked');
+  if (!lv) { setOpen(btns[0], true); return 'Tell us your experience (section 1).'; }
+  const kit = Array.from(form.querySelectorAll('input[name=kit]:checked')).map((c) => c.value);
+  if (!kit.length) { setOpen(btns[1], true); return 'Tell us about your kit (section 2).'; }
+  const name = Bench.val('wname'), email = Bench.val('wemail');
+  if (!name || !email.includes('@')) { setOpen(btns[2], true); return 'Enter your name and email (section 3).'; }
+  return { date: d, experience: lv.value, kit: kit.join(', '), name, email };
+}, 'Workshop place booked');
+
+</script>
+</body>
+</html>

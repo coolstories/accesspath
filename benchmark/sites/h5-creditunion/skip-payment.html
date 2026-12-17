@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skip a loan payment | Brackenridge Community Credit Union</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eef2f6; }
+.site-header.cu { background: #102a43; }
+.cu .brand small { font-weight: 400; opacity: .8; }
+.cu nav a { color: #d9e8f5; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(16,42,67,.12); }
+button, .btn { background: #0f766e; border-color: #0f766e; border-radius: 6px; }
+button.secondary, .btn.secondary { background: #fff; color: #0f766e; }
+h1 { color: #102a43; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 20px; }
+.tile { border: 1px solid #c4d3e0; border-radius: 10px; padding: 14px; cursor: pointer; background: #f7fafc; }
+.tile:hover { border-color: #0f766e; box-shadow: 0 2px 6px rgba(15,118,110,.2); }
+.tile h2 { margin: 0 0 4px; font-size: 16px; color: #0f766e; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: #102a43; color: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 90; display: flex; gap: 12px; align-items: center; }
+.toast button { background: transparent; border-color: #7fb8b3; }
+.link-list li { margin: 0 0 8px; }
+
+.mgrid { border-collapse: separate; border-spacing: 6px; }
+.mgrid td { border: 1px solid #c4d3e0; border-radius: 6px; padding: 8px 12px; cursor: pointer; text-align: center; }
+.mgrid td[aria-selected=true] { background: #0f766e; color: #fff; }
+.mgrid td[aria-disabled=true] { color: #9aa5b1; background: #f1f4f7; cursor: not-allowed; }
+
+</style>
+</head>
+<body>
+<header class="site-header cu">
+  <span class="brand">Brackenridge <small>Community Credit Union</small></span>
+  <nav aria-label="Primary">
+    <a href="/sites/h5-creditunion/home">Home</a><a href="/sites/h5-creditunion/accounts">Accounts</a><a href="/sites/h5-creditunion/loans">Loans</a><a href="/sites/h5-creditunion/branches">Branches</a><a href="/sites/h5-creditunion/member-hub">Member hub</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Skip a loan payment</h1>
+<p class="lede">Once a year you can skip one monthly payment on a consumer loan for a $25 fee. Interest still accrues.</p>
+<form id="f" novalidate>
+  <fieldset><legend>Which loan?</legend>
+    <label><input type="radio" name="loan" value="Auto loan ..1182"> Auto loan ending 1182</label><br>
+    <label><input type="radio" name="loan" value="Personal loan ..2290"> Personal loan ending 2290</label>
+  </fieldset>
+  <div class="field"><span class="label" id="mon-l">Month to skip</span>
+    <table role="grid" aria-labelledby="mon-l" id="months" class="mgrid"><tbody><tr><td role="gridcell" tabindex="0" aria-selected="false" data-m="2027-01">Jan 2027</td><td role="gridcell" tabindex="-1" aria-selected="false" data-m="2027-02">Feb 2027</td><td role="gridcell" tabindex="-1" aria-selected="false" data-m="2027-03">Mar 2027</td><td role="gridcell" tabindex="-1" aria-selected="false" data-m="2027-04">Apr 2027</td></tr><tr><td role="gridcell" tabindex="-1" aria-selected="false" data-m="2027-05">May 2027</td><td role="gridcell" tabindex="-1" aria-selected="false" data-m="2027-06">Jun 2027</td><td role="gridcell" tabindex="-1" aria-selected="false" data-m="2027-07">Jul 2027</td><td role="gridcell" tabindex="-1" aria-selected="false" data-m="2027-08">Aug 2027</td></tr><tr><td role="gridcell" tabindex="-1" aria-selected="false" data-m="2027-09">Sep 2027</td><td role="gridcell" tabindex="-1" aria-selected="false" data-m="2027-10">Oct 2027</td><td role="gridcell" tabindex="-1" aria-selected="false" data-m="2027-11" aria-disabled="true">Nov 2027</td><td role="gridcell" tabindex="-1" aria-selected="false" data-m="2027-12" aria-disabled="true">Dec 2027</td></tr></tbody></table>
+    <p class="hint">November and December cannot be skipped.</p>
+    <p id="mon-out" class="hint" aria-live="polite">No month selected.</p></div>
+  <div class="field"><label for="sreason">Reason (optional)</label>
+    <select id="sreason"><option value="">Prefer not to say</option><option>Holiday costs</option><option>Unexpected bill</option><option>Change in income</option></select></div>
+  <button type="submit">Request skip-a-pay</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-creditunion/open-account-form">Simple application forms</a><a href="/sites/h5-creditunion/branches">Branch hours</a></p>
+  <p>Brackenridge Community Credit Union is fictional. Synthetic test site; no real accounts or money.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const cells = Array.from(document.querySelectorAll('#months td'));
+let focusI = 0, chosen = '';
+function focusCell(i) {
+  focusI = Math.max(0, Math.min(cells.length - 1, i));
+  cells.forEach((c, j) => { c.tabIndex = j === focusI ? 0 : -1; });
+  cells[focusI].focus();
+}
+function pick(i) {
+  if (cells[i].getAttribute('aria-disabled') === 'true') return;
+  cells.forEach((c, j) => c.setAttribute('aria-selected', String(j === i)));
+  chosen = cells[i].dataset.m;
+  document.getElementById('mon-out').textContent = 'Selected: ' + cells[i].textContent;
+}
+cells.forEach((c, i) => {
+  c.addEventListener('click', () => { focusCell(i); pick(i); });
+  c.addEventListener('keydown', (e) => {
+    const col = i % 4;
+    const map = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + 4, ArrowUp: i - 4, Home: i - col, End: i - col + 3 };
+    if (e.key in map) { e.preventDefault(); if (map[e.key] >= 0 && map[e.key] < cells.length) focusCell(map[e.key]); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); }
+  });
+});
+Bench.wire(form, () => {
+  const loan = form.querySelector('input[name=loan]:checked');
+  if (!loan) return 'Choose a loan.';
+  if (!chosen) return 'Choose a month to skip.';
+  return { loan: loan.value, month: chosen, reason: Bench.val('sreason') };
+}, 'Skip-a-pay request received');
+
+</script>
+</body>
+</html>

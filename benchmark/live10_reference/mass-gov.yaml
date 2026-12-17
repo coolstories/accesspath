@@ -1,0 +1,176 @@
+site: mass-gov
+audited_at: "2026-12-13T16:22:08Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58.0 (async API) from
+  /Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/bin/python, viewport 1280x900 (desktop layout,
+  wide header with horizontal main nav), locale en-US. Every context goes through scripts/mass-gov/safety.py: all
+  POST/PUT/PATCH/DELETE requests aborted and logged (final run: 206 aborted, analytics/New Relic/maze.co beacons,
+  Google Translate logging, and 2 translate-pa.googleapis.com/v1/translateHtml requests, see
+  translate-page-spanish); WebSockets closed (none seen); top-level navigation outside www.mass.gov or disallowed
+  by robots.txt aborted (3 attempts, all the site-search submissions to https://search.mass.gov/?q=parking...);
+  document loads paced >= 2.2 s apart; HTTP 429 logged (none). robots.txt (user agent "*") read through the browser
+  (curl gets a 403 page) allows every page loaded: /, /topics/health-social-services,
+  /how-to/apply-for-unemployment-insurance-benefits, /real-id, /massachusetts-state-organizations. No bot challenge;
+  no cookie banner. Files read: served and rendered start-page HTML and all same-site JS the page loaded (Mayflower
+  bundle incl. main-nav, modal, translate and search modules), saved redacted under scripts/mass-gov/source/.
+  Scripts: recon.py, save_js.py, check_banner_visibility.py (supplementary keyboard-only visibility check),
+  audit.py (final run, output in audit_output.txt; includes a 40-stop Tab-order survey). Keyboard runs use only
+  page.keyboard; page.evaluate only reads state. Fresh page per mouse run and per keyboard run; cookies cleared
+  after each translate run.
+tasks:
+  - id: state-banner-expand
+    task: Open (and close) the "Here's how you know" official-website banner.
+    page: /
+    controls: >
+      details.mds-state-banner__details > summary.mds-state-banner__summary; panel div#mds-state-banner-panel
+      (role=region aria-label="Official website indicators").
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click summary -> details.open=true; click again -> open=false. Keyboard: Tab x1 -> summary (first Tab
+      stop); Enter -> open=true; Space -> open=false. check_banner_visibility.py: panel checkVisibility() false when
+      closed, true after Tab, Enter, and elementFromPoint inside the panel.
+    judgement: ""
+    notes: >
+      Native details/summary.
+  - id: main-nav-living-menu
+    task: Open the LIVING dropdown of the main navigation (one of five identical dropdowns).
+    page: /
+    controls: >
+      button#button1.ma__main-nav__top-link "LIVING" aria-haspopup="true" aria-expanded; sibling
+      .js-main-nav-content (class is-open). Script: click/mouseenter on the button open (click toggles),
+      mouseleave closes; keydown Escape closes, ArrowUp/Down open and move through links, ArrowLeft/Right move
+      between top items, Tab past the last link closes.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hover -> aria-expanded=true, panel 549 px; moving the pointer away closes it. Keyboard: Tab x6 ->
+      button LIVING; Enter -> aria-expanded=true, is-open, 549 px; Escape -> closed, focus on button; Space ->
+      open; Space -> closed; ArrowDown -> opens and focuses the first link "Health & Social Services".
+    judgement: ""
+    notes: >
+      Mouse quirk (not a keyboard issue): because hover already opens the menu, a click while hovering toggles it
+      closed (second click re-opens).
+  - id: main-nav-follow-health
+    task: Follow "Health & Social Services" from the LIVING dropdown.
+    page: /
+    controls: >
+      a.ma__main-nav__link href="/topics/health-social-services" inside the LIVING .js-main-nav-content.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: hover LIVING, move to and click the link -> https://www.mass.gov/topics/health-social-services
+      ("Health & Social Services | Mass.gov"). Keyboard: Tab x6 -> LIVING, Enter (opens), Tab x1 -> the link,
+      Enter -> same URL and title.
+    judgement: ""
+    notes: ""
+  - id: site-search
+    task: Search Mass.gov for "parking" from the homepage search banner.
+    page: /
+    controls: >
+      form.ma__search-banner__form role=search action="https://search.mass.gov/" (GET); input#banner-search
+      type=search name=q aria-label="search the site" autocomplete=off; button.ma__search-banner__button
+      type=submit "Search".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click input, type "parking", click SEARCH -> top-level GET to https://search.mass.gov/?q=parking&_gl=...
+      (aborted: search.mass.gov is outside the www.mass.gov scope). Keyboard: Tab x11 -> input#banner-search, type
+      "parking", Enter -> GET https://search.mass.gov/?q=parking&_gl=... (aborted). Also Tab to SEARCH and Enter ->
+      the same request.
+    judgement: "The results page is on another host (search.mass.gov), so the submission was aborted for both modalities. Outcome compared = the submitted request; q=parking is identical (the _gl value is a Google Analytics cross-domain linker added per click and differs every run), so passable."
+    notes: >
+      No autocomplete widget on this input (no data-suggest attribute).
+  - id: language-dialog-open-close
+    task: Open the Language dialog from the utility bar and close it again.
+    page: /
+    controls: >
+      button.ma__modal-trigger.ma__utility-nav__translate "Language" aria-haspopup="dialog"
+      aria-controls="ma__translate"; div#ma__translate.ma__modal role=dialog aria-modal=true
+      aria-labelledby=ma__translate-title (class ma__active when open); button.ma__modal-close aria-label="Close
+      dialog"; select#ma__translate-select; buttons #ma__translate-apply "Translate", #ma__translate-reset "Show
+      original".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Language -> dialog active and visible, body.ma__modal-open; click X -> closed. Keyboard: Tab x3
+      -> Language; Enter -> dialog open, focus moved to "Close dialog"; Tab cycles Close -> select -> Translate ->
+      Show original -> (one stop with focus on body) -> Close, dialog stays open; Escape -> closed, focus returned
+      to Language; Enter re-opens; Enter on the focused X -> closed, focus back on Language.
+    judgement: ""
+    notes: >
+      Focus containment has one stop where document.activeElement is <body> (no visible focus) before wrapping to
+      the close button; minor, not a block.
+  - id: translate-page-spanish
+    task: Choose Spanish in the Language dialog and apply Translate.
+    page: /
+    controls: >
+      select#ma__translate-select (88 options, value "es" = "Spanish - Español"); button#ma__translate-apply;
+      site script sets html lang, the googtrans=/en/es cookie, reloads, and the Google Translate element then
+      requests POST translate-pa.googleapis.com/v1/translateHtml.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Language, click the select, choose "es" (select_option stands in for the native option list),
+      click Translate -> page reloads, html lang=es, cookie googtrans=/en/es, one translateHtml POST with the page
+      text issued (aborted by safety); h1 stays "Welcome to Massachusetts". Keyboard: Tab x3 -> Language, Enter,
+      Tab x1 -> select, type "Spanish" -> value es (button label becomes "Traducir"), Tab -> Translate, Enter ->
+      the same reload, lang=es, googtrans=/en/es, one translateHtml POST (aborted); h1 unchanged.
+    judgement: "The final text translation needs a POST to Google's translate service, which the safety rule aborts in both modalities, so translated text was seen by neither. Outcome compared = everything up to that request (language applied, cookie, reload, translation request); identical for mouse and keyboard, so passable. A native <select> popup cannot be clicked in headless Chromium, so the mouse run used select_option for the option pick."
+    notes: ""
+  - id: popular-search-unemployment
+    task: Follow the "Apply for unemployment benefits" popular-search link.
+    page: /
+    controls: >
+      a.js-clickable-link href="/how-to/apply-for-unemployment-insurance-benefits" in the POPULAR SEARCHES list.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> https://www.mass.gov/how-to/apply-for-unemployment-insurance-benefits ("Apply for
+      unemployment insurance benefits | Mass.gov"). Keyboard: Tab x13 -> the link; Enter -> same URL and title.
+    judgement: ""
+    notes: ""
+  - id: featured-real-id
+    task: Open the "REAL ID" callout in the Featured section.
+    page: /
+    controls: >
+      a.ma__callout-link href="/real-id".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> https://www.mass.gov/real-id ("REAL ID | Mass.gov"). Keyboard: Tab x20 -> a "REAL ID";
+      Enter -> same URL.
+    judgement: ""
+    notes: ""
+  - id: utility-state-organizations
+    task: Open "State Organizations" from the utility bar.
+    page: /
+    controls: >
+      a.ma__utility-nav__link.direct-link href="/massachusetts-state-organizations" in the wide utility nav.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> https://www.mass.gov/massachusetts-state-organizations ("Massachusetts State Organizations |
+      Mass.gov"). Keyboard: Tab x4 -> the link; Enter -> same URL.
+    judgement: ""
+    notes: >
+      "Skip to main content" is Tab stop 2 (after the banner summary).

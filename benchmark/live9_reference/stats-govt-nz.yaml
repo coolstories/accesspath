@@ -1,0 +1,204 @@
+site: stats-govt-nz
+audited_at: "2026-12-12T16:15:43Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright (Python) from
+  backend/.venv, viewport 1280x860, locale en-US. Each mouse attempt and each
+  keyboard attempt ran in a fresh browser context on a fresh load of
+  https://www.stats.govt.nz/. Mouse attempts used locator.click/hover and
+  page.mouse only. Keyboard attempts used page.keyboard only (Tab, Enter,
+  Space, Escape, arrow keys, typing); no element.focus() and no scripted
+  clicks. After every key press document.activeElement was recorded. Safety
+  routing (scripts/stats-govt-nz/safety.py) on every context: every
+  POST/PUT/PATCH/DELETE is aborted and logged, every WebSocket is
+  intercepted and never connected to its server, and any top-level
+  navigation leaving www.stats.govt.nz is aborted. The first version of the
+  helper called ws.close() inside the WebSocket handler, which hung the
+  Playwright sync driver. It was replaced by a handler that never connects
+  the socket (no traffic reaches the server in either version). Page loads
+  to www.stats.govt.nz were spaced at least 2.5 s apart. No HTTP 429 and no
+  bot challenge was seen (Incapsula and Cloudflare scripts are present but
+  served the page normally). The final run
+  (scripts/stats-govt-nz/audit_output.txt) aborted 314 third-party POSTs
+  (Google Analytics, doubleclick, hotjar, optimalworkshop, raygun CSP
+  reports) and blocked the LiveChat WebSocket
+  (wss://api.livechatinc.com/...) once per context. No same-site POST was
+  attempted, and no out-of-scope navigation was attempted. No cookie or
+  consent banner appeared, so no consent choice was made. Files read and
+  saved in scripts/stats-govt-nz/source/: home_served.html,
+  home_rendered.html, app.js (React bundle: mega-menu controller with
+  Enter/Space/ArrowDown open, Escape close, arrow-key movement, close on
+  focusout; thumbnail cards with role=button, tabindex=0 and onKeyDown for
+  Enter/Space; search form handlers) and main.js. Scripts: recon.py and
+  recon2.py for element inventory, audit.py for the final run (python
+  audit.py runs every task).
+tasks:
+  - id: site-search
+    task: Search the site for "population" using the header search.
+    page: /
+    controls: >
+      header form.search-form: input#MiniSearch_Form[type=search] (label
+      "Search site", collapsed to about 30px wide until it gets focus or the
+      icon is clicked), button.search-form__btn-close (aria-label "Close
+      search menu") and button.search-form__btn--search (aria-label
+      "Search"). The first click on the icon expands and focuses the input.
+      Enter in the input, or a click on the icon while expanded, does a
+      client-side route push to /search?Search=<q>. There is also the skip
+      link a.skippy__link "Go to search form" (#MiniSearch_Form).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x11 to the input, type, Enter); also skip link 'Go to search form' (Tab x2, Enter), type, Tab x2 to the Search icon button, Enter"
+    evidence: >
+      Mouse: a click on the search icon expanded the field (input width
+      29 -> 633 px, wrapper active) and focused the input. After typing
+      "population", a click on the icon changed the URL to
+      /search?Search=population with h1 "Search results for population" and
+      16 links in main. Keyboard route 1: Tab x11 (two skip links, logo,
+      seven nav buttons, then input) focused input#MiniSearch_Form, which
+      activated the search wrapper. Typing "population" and pressing Enter
+      reached the same URL and the same results (h1 "Search results for
+      population"). Keyboard route 2: Tab x2 reached the "Go to search form"
+      skip link. Enter moved focus to the input and expanded it. After
+      typing, Tab x2 (close button, then search icon button) and Enter
+      reached /search?Search=population. Query parameters were the same for
+      mouse and keyboard.
+    judgement: ""
+    notes: >
+      The search is a client-side route change (no top-level document
+      request was logged). Results loaded without any same-site POST being
+      aborted. The page title stays "Home | Stats NZ" on the results view.
+      The search buttons contain only icon-font glyphs but have aria-labels.
+  - id: mega-menu-open
+    task: Open the "Statistics" mega menu in the header navigation.
+    page: /
+    controls: >
+      nav.header__nav > li.header__nav-item > button "Statistics"
+      (aria-haspopup=true, aria-controls=mega-menu-0, aria-expanded) and
+      div#mega-menu-0.navhidden (aria-hidden; its links have tabindex=-1
+      while closed and 0 while open; it sits offscreen at about y=-9800 when
+      closed).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x4 to STATISTICS, Enter or Space; ArrowDown also opens)"
+    evidence: >
+      Mouse: hovering the button showed the panel on screen through CSS
+      (top=161) while it stayed aria-expanded=false and aria-hidden=true
+      with 0 tabbable links. A click set aria-expanded=true and
+      aria-hidden=false with 29 tabbable links, and it stayed open after the
+      pointer moved away. A second click closed it. Keyboard: Tab x4 focused
+      the STATISTICS button. Enter opened the panel (aria-expanded=true, 29
+      tabbable links), and focus moved to its first link "Publications".
+      ArrowDown moved to "Insights" and Tab to "- News". Escape closed the
+      menu (moved back offscreen, aria-hidden=true) and returned focus to
+      the trigger. Space reopened it with focus on "Publications", and
+      Escape closed it again. ArrowRight on the trigger moved focus to the
+      next top-level button, "TOOLS".
+    judgement: ""
+    notes: >
+      The other six top-level buttons (Tools, Services and support,
+      Integrated data, Census, Wellbeing indicators, About us) are the same
+      controller. The menu also closes when focus leaves the list item
+      (focusout handler).
+  - id: mega-menu-link
+    task: Follow the "Release calendar" link from the Statistics mega menu.
+    page: /
+    controls: >
+      a[href="/release-calendar/"] "Release calendar" inside div#mega-menu-0
+      (tabindex -1 until the menu is opened, then 0).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x4 to STATISTICS, Enter, Tab x8 to Release calendar, Enter)"
+    evidence: >
+      Mouse: clicked STATISTICS, then "Release calendar", and landed on
+      https://www.stats.govt.nz/release-calendar/ (title "Release calendar |
+      Stats NZ"). Keyboard: Tab x4, then Enter opened the menu with focus on
+      "Publications". Tab x8 reached "Release calendar", and Enter navigated
+      to /release-calendar/ (same title).
+    judgement: ""
+    notes: ""
+  - id: news-card
+    task: Open the first story in the homepage "News" card grid.
+    page: /
+    controls: >
+      div.thumbnail.thumbnail--clickable[role=button][tabindex=0]
+      [aria-label="Link to: Increased ethnic diversity projected for all regions"]
+      (no anchor). React onClick and onKeyDown (Enter or Space) call
+      window.open(url, target) to the story.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x29, Enter or Space)"
+    evidence: >
+      Mouse: a click on the card navigated (same tab, 1 page) to
+      /news/increased-ethnic-diversity-projected-for-all-regions/ (title
+      "Increased ethnic diversity projected for all regions | Stats NZ").
+      Keyboard: Tab x29 focused the card div (role=button). Enter navigated
+      to the same story. In a fresh page, Space on the same card also
+      navigated there.
+    judgement: ""
+    notes: >
+      The card is exposed as role=button although it navigates, and it has
+      no href, so a user cannot open it in a new tab. This is a semantics
+      issue, not a keyboard block.
+  - id: release-card
+    task: Open the first card in "Latest information releases".
+    page: /
+    controls: >
+      div.thumbnail.thumbnail--clickable[role=button][tabindex=0]
+      [aria-label="Link to: Subnational ethnic population projections: 2023(base)–2048"]
+      (same card component as the News cards, in the Latest information
+      releases block).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x36, Enter or Space)"
+    evidence: >
+      Mouse: a click navigated to
+      /information-releases/subnational-ethnic-population-projections-2023base2048/
+      (title "Subnational ethnic population projections: 2023(base)–2048 |
+      Stats NZ"). Keyboard: Tab x36 focused the card. Enter navigated to the
+      same page, and Space (in a fresh page) did too.
+    judgement: "This is a second section using the same card component as news-card. It is kept as its own task because it is a separate, prominent homepage block."
+    notes: ""
+  - id: indicator-tile
+    task: Open the "Estimated population of NZ" key-indicator tile.
+    page: /
+    controls: >
+      a.miniIndicator.thumbnail[href="/indicators/population-of-nz/"] (one
+      of four headline indicator tiles: population, GDP, CPI,
+      unemployment).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x14, Enter)"
+    evidence: >
+      Mouse: a click navigated to /indicators/population-of-nz/ (title
+      "Estimated population of NZ | Stats NZ"). Keyboard: Tab x14 focused
+      the tile link, and Enter opened the same page.
+    judgement: ""
+    notes: ""
+  - id: topic-button
+    task: Open the "Population" topic from the homepage Statistics topic buttons.
+    page: /
+    controls: >
+      a.block-links-buttons__btn[href="https://www.stats.govt.nz/topics/population"]
+      "Population" (one of six topic buttons, plus the "Statistics by topic"
+      button).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x18, Enter)"
+    evidence: >
+      Mouse: a click navigated to /topics/population/ (title "Population |
+      Stats NZ"). Keyboard: Tab x18 focused the POPULATION link, and Enter
+      opened the same page.
+    judgement: ""
+    notes: >
+      No carousel, tab or accordion widget is present on the desktop
+      homepage. The LiveChat widget (iframe#chat-widget) stayed hidden in
+      every run, probably because its WebSocket was blocked. It was
+      therefore not audited, and whether its chat is keyboard-operable was
+      not determined.

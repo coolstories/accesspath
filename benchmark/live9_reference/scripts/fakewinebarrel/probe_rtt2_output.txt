@@ -1,0 +1,6 @@
+errors: [
+ "pageerror: Bootstrap tooltips require Tether (http://github.hubspot.com/tether/)",
+ "warning: Google Maps JavaScript API has been loaded directly without loading=async. This can result in suboptimal performance. For best-practice loading patterns please see https://goo.gle/js-api-loading",
+ "error: Failed to load resource: net::ERR_FAILED"
+]
+handlers: {'window': ['load:2'], 'rtt': None, 'document': ['click:13', 'focusout:1', 'focusin:1', 'keydown:3', 'wpcf7mailsent:1'], 'jquery': '3.7.1'}

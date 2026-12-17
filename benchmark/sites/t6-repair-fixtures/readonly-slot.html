@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Book a fitting</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.slots{border:1px solid #889;position:absolute;background:#fff}.slots div{padding:4px 10px;cursor:pointer}.slots div:hover{background:#eef}</style></head>
+<body><main id="main"><h1>Book a fitting</h1>
+<form id="f">
+ <label for="slot">Fitting time</label> <input id="slot" readonly placeholder="Select a time">
+ <div class="slots" id="slots" hidden><div data-v="09:15">09:15</div><div data-v="11:45">11:45</div><div data-v="15:30">15:30</div></div>
+ <label for="who">Your name</label> <input id="who">
+ <button type="submit">Book fitting</button>
+</form></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const slot=document.getElementById('slot'), box=document.getElementById('slots');
+slot.addEventListener('mousedown',()=>{ box.hidden=!box.hidden; });
+box.querySelectorAll('div').forEach(d=>d.addEventListener('click',()=>{ slot.value=d.dataset.v; box.hidden=true; }));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!slot.value) return;
+  apSubmit('readonly-slot',{slot:slot.value, name:document.getElementById('who').value});});
+</script></body></html>

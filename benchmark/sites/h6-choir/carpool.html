@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehearsal carpool | Wrenhollow Community Choir</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f6f1f8; }
+.site-header { background: #4a2559; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #ead7f2; }
+main { border-color: #dccbe4; }
+button, .btn { background: #6b3a80; border-color: #4a2559; border-radius: 4px; }
+.links-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.links-list li { border: 1px solid #dccbe4; padding: 10px 12px; background: #fcf9fd; }
+.links-list a { color: #4a2559; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #5b4c61; }
+.about { position: relative; color: #ead7f2; margin-left: auto; cursor: default; }
+.about-panel { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #b89cc5; padding: 6px 0; min-width: 180px; z-index: 40; }
+.about-panel a { display: block; padding: 6px 12px; color: #4a2559; }
+
+#cp-map { border: 1px solid #b89cc5; cursor: pointer; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-choir/home">Wrenhollow Community Choir</a><nav aria-label="Main"><a href="/sites/h6-choir/concerts">Concerts</a><a href="/sites/h6-choir/sing">Sing with us</a><a href="/sites/h6-choir/members">Members</a><a href="/sites/h6-choir/support">Support</a></nav></header>
+<main>
+
+<h1>Rehearsal carpool</h1><p class="lede">Offer a lift or ask for one. We match drivers and passengers each Monday.</p>
+<form id="f" novalidate>
+<div class="field"><span class="label">Pickup point</span><canvas id="cp-map" width="420" height="250"></canvas>
+<p>Selected: <strong id="cp-out">none</strong></p>
+<label for="cp-point">Or choose a pickup point</label><select id="cp-point"><option value="">Choose a pickup point</option><option>Mill Green</option><option>Station Road</option><option>Orchard Close</option><option>Church Square</option><option>Riverside car park</option></select></div>
+<fieldset><legend>I am</legend>
+<label><input type="radio" name="role" id="rl-driver" value="Driver"> offering a lift</label><br>
+<label><input type="radio" name="role" id="rl-pass" value="Passenger"> looking for a lift</label></fieldset>
+<div class="field"><label for="cp-name">Name</label><input type="text" id="cp-name"></div>
+<div class="field"><label for="cp-email">Email</label><input type="email" id="cp-email"></div>
+<button type="submit">Join the carpool</button>
+</form>
+
+</main>
+<footer class="site-footer"><span>Wrenhollow Community Choir, rehearsing on Tuesdays (synthetic site).</span></footer>
+<script>
+const PTS = [{name:"Mill Green",x:70,y:60},{name:"Station Road",x:210,y:40},{name:"Orchard Close",x:350,y:95},{name:"Church Square",x:130,y:190},{name:"Riverside car park",x:300,y:205}];
+
+const cv = document.getElementById('cp-map');
+const ctx = cv.getContext('2d');
+const selEl = document.getElementById('cp-point');
+let point = '';
+function draw() {
+  ctx.fillStyle = '#eef2e6'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.strokeStyle = '#c9c2b6'; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(0, 120); ctx.lineTo(420, 140); ctx.moveTo(200, 0); ctx.lineTo(220, 250); ctx.stroke();
+  ctx.fillStyle = '#b7d3e8'; ctx.fillRect(0, 225, 420, 25);
+  PTS.forEach((p) => {
+    ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, Math.PI * 2);
+    ctx.fillStyle = p.name === point ? '#6b3a80' : '#fff'; ctx.fill();
+    ctx.strokeStyle = '#4a2559'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#2d1f33'; ctx.font = '12px system-ui'; ctx.fillText(p.name, p.x + 14, p.y + 4);
+  });
+}
+function setPoint(n) { point = n; selEl.value = n; document.getElementById('cp-out').textContent = n || 'none'; draw(); }
+cv.addEventListener('click', (e) => {
+  const r = cv.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top;
+  const hit = PTS.find((p) => Math.hypot(p.x - x, p.y - y) < 18);
+  if (hit) setPoint(hit.name);
+});
+selEl.addEventListener('change', () => setPoint(selEl.value));
+draw();
+const form = document.getElementById('f');
+Bench.wire(form, () => {
+  if (!point) return 'Choose a pickup point.';
+  const role = form.querySelector('input[name=role]:checked');
+  if (!role) return 'Tell us whether you are offering or looking for a lift.';
+  if (!Bench.val('cp-name') || !Bench.val('cp-email').includes('@')) return 'Enter your name and email.';
+  return { pickup: point, role: role.value, name: Bench.val('cp-name'), email: Bench.val('cp-email') };
+}, 'You are on the carpool list');
+
+</script>
+</body>
+</html>

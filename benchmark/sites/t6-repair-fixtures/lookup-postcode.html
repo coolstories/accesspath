@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Register a pickup address</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#addr li span{display:block;padding:4px;cursor:pointer}</style></head>
+<body><main id="main"><h1>Register a pickup address</h1>
+<form id="f">
+ <fieldset><legend>Address lookup</legend>
+ <label for="pc">Postcode</label> <input id="pc" autocomplete="off"> <span id="pc-msg" aria-live="polite"></span>
+ <ul id="addr"></ul></fieldset>
+ <input type="hidden" id="addr-v">
+ <label for="contact">Contact name</label> <input id="contact">
+ <button type="submit">Register pickup</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const BOOK={'FB1':['1 Kiln Row','3 Kiln Row','5 Kiln Row'],'AV2':['10 Weir Street','12 Weir Street']};
+const pc=document.getElementById('pc'), ul=document.getElementById('addr');
+let open=false;
+pc.addEventListener('input',()=>{ const k=pc.value.replace(/\s+/g,'').toUpperCase(); ul.innerHTML='';
+  document.getElementById('addr-v').value=''; const list=BOOK[k]||[];
+  list.forEach(a=>{ const li=document.createElement('li'); li.innerHTML='<span>'+a+'</span>'; ul.appendChild(li); });
+  open=list.length>0; document.getElementById('pc-msg').textContent=open?list.length+' addresses found':''; });
+ul.addEventListener('click',e=>{ const s=e.target.closest('li'); if(!s) return;
+  document.getElementById('addr-v').value=s.textContent; ul.innerHTML='<li>Chosen: '+s.textContent+'</li>'; open=false; });
+pc.addEventListener('focusout',()=>{ if(open) requestAnimationFrame(()=>pc.focus()); });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const a=document.getElementById('addr-v').value; if(!a) return;
+  apSubmit('lookup-postcode',{address:a, contact:document.getElementById('contact').value});});
+</script></body></html>

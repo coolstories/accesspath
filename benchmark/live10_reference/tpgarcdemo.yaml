@@ -1,0 +1,295 @@
+site: tpgarcdemo
+audited_at: "2026-12-13T16:43:16Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright 1.58.0 (Python) driving headless Chromium 145.0.7632.6, viewport 1280x900, one browser context per run
+  with a site-local safety helper (scripts/tpgarcdemo/safety.py): every POST/PUT/PATCH/DELETE aborted and logged,
+  WebSockets closed, top-level navigations off www.tpgarcdemo.com aborted. The page is a Wix site, and it sends many
+  POSTs: in the final run 1787 telemetry/beacon POSTs (frog.wix.com, panorama, sentry, cdn-cgi/rum) were aborted, plus
+  the site's own same-host data POSTs (/_api/search-services-sitesearch trending/suggest/autocomplete,
+  /_api/wix-ecommerce-graphql-web), the Wix Chat backend (engage.wixapps.net) and the third-party Currency Converter
+  backend (app.thecurrencyconverter.app, including a Cloudflare challenge-platform POST, which was aborted and not
+  answered). No off-scope navigation was attempted and no WebSocket was seen. No form data left the browser. Page loads
+  paced at least 2.2 s apart; no HTTP 429. robots.txt (user agent *) allows / and disallows only *?lightbox=; no
+  lightbox URL was loaded. Each task page is given 6.5 s to hydrate before input: in a run with a 4 s wait, some
+  keyboard sequences ran before Wix finished wiring the page (different Tab counts, one missed cart link, one Submit
+  that did not open the verification dialog), so the final run uses the longer wait. Files read and saved under
+  scripts/tpgarcdemo/source/: index.html (served HTML, 1.5 MB) and robots.txt. The page's JavaScript is all served
+  from Wix's CDN (static.parastorage.com), not from this host, so no same-site JS was saved; the controls were
+  understood from the rendered DOM. Scripts: fetch_sources.py, recon.py (element inventory and Tab order),
+  probe1-5.py (exploration: hover menus, mouse effects, slider and form behaviour), audit.py (the audit; raw
+  output of the final run in audit_output.txt); screenshots in shots/. Start page only, plus the in-scope pages
+  that its links open. Not made into tasks: the "Let's Chat!" Wix Chat widget (third-party iframe from
+  engage.wixapps.net whose backend POSTs are aborted; a mouse click opened its panel; left out because of the
+  15-task cap and because the widget is served from another host); the red "Shop Now" button under the products
+  (a real mouse click did nothing observable in 2.5 s); the WOMEN COLLECTION gallery items (div role=link
+  aria-label="image"; a mouse click did nothing); the newsletter "Subscribe Now" form (newsletter sign-ups are
+  forbidden); social and mailto links (off-site); the "Skip to Main Content" button (a skip control for keyboard
+  users, second stop in the Tab order; not visible as a mouse control in the screenshots); the Currency Converter iframe (third-party, rendered blank under the
+  safety routing); the SHOP NOW, SHOP SALE and logo links (plain same-site links of the same kind as
+  nav-about-link and product-link; left out because of the cap).
+tasks:
+  - id: shop-submenu-open
+    task: Open the "Shop" dropdown in the main navigation to show its sub-pages.
+    page: /
+    controls: >
+      wix-dropdown-menu > nav[aria-label=Site] > li: <div role="button" tabindex="0" aria-haspopup="true"
+      aria-expanded="false">Shop</div> followed by <button aria-label="More Shop pages"> (chevron) and a nested
+      <ul aria-hidden="true" style="display:none"> of links (Shop, Women, Men, Fashion, Health, Gadgets, Sale,
+      JI Sample, Form Sample, Image Sample) with tabindex=-1 while closed.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "other route: the adjacent 'More Shop pages' button (Tab x7, Enter or Space); the 'Shop' div itself ignores Enter and Space"
+    evidence: >
+      MOUSE: hovering "Shop" (574,38) showed the 10 sub-links and set aria-expanded=true. KEYBOARD: Tab x6 focused
+      DIV[role=button] "Shop"; Enter did nothing (submenu hidden, aria-expanded false); Space did nothing to the menu
+      and scrolled the page (scrollY 0 -> 860). On a fresh page, Tab x7 focused BUTTON "More Shop pages"; Enter
+      showed all 10 sub-links and set aria-expanded=true (Space works too, seen in exploration probe4).
+    judgement: "The element announced as a button (div role=button 'Shop') does not respond to Enter or Space, but the chevron button right after it in the Tab order opens the same submenu, so the outcome is reachable."
+    notes: >
+      A keyboard user who presses Enter on "Shop" gets nothing and Space scrolls the page away; this is a
+      usability problem on the role=button div, not a blocker.
+  - id: shop-submenu-link
+    task: Follow the "Women" link from the Shop dropdown.
+    page: /
+    controls: >
+      <a href="https://www.tpgarcdemo.com/women"> inside the Shop submenu (wix-dropdown-menu nested ul).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (submenu opened with the 'More Shop pages' button)"
+    evidence: >
+      MOUSE: hover "Shop", click "Women" (544,103) -> https://www.tpgarcdemo.com/women, title "Women | ARC Demo Site".
+      KEYBOARD: Tab to "More Shop pages", Enter, Tab x2 (A /shop "Shop", A /women "Women"), Enter ->
+      https://www.tpgarcdemo.com/women, same title.
+    judgement: ""
+    notes: >
+      Once opened, the submenu links get tabindex removed and follow in DOM order.
+  - id: shop-submenu-close
+    task: Close the open Shop dropdown again.
+    page: /
+    controls: >
+      Same Shop menu item; closes on pointer leave, on Escape, on a second activation of the "More Shop pages"
+      button, and when focus leaves the submenu.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control: Escape (focus returns to 'More Shop pages'), or Enter again on the button, or Tab out"
+    evidence: >
+      MOUSE: hover opened it (10 links); moving the pointer to (300,600) closed it (aria-expanded false). KEYBOARD:
+      opened with "More Shop pages" + Enter; Escape closed it (0 links, aria-expanded false, focus stayed on the
+      button); Enter reopened, Enter again closed (toggle); reopened and Tab x12 went through the 10 links,
+      "About AS" and "More", after which the submenu was closed.
+    judgement: ""
+    notes: >
+  - id: more-submenu-open
+    task: Open the "More" dropdown in the main navigation to show its sub-pages.
+    page: /
+    controls: >
+      Last li of the menu (id i946csa1__more__, data-dropdown="false"): <div data-testid="linkElement"
+      tabindex="0" aria-haspopup="true">More</div>, with no role, no aria-expanded, no chevron button and no
+      submenu in the DOM until the pointer hovers it. The hover submenu lists Customer Service, Delivery, Services,
+      News, Team, Blog, Plans & Pricing.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "'More' div is focusable (Tab x9) but Enter, Space and arrow keys do nothing; the submenu appears only on mouse hover and there is no companion button."
+    keyboard_route: "same control: focusable but no key handler; no other route"
+    evidence: >
+      MOUSE: hover "More" (769,38) showed the 7 links; a click kept it open. KEYBOARD: Tab x9 focused DIV "More";
+      Enter, Space, ArrowDown, ArrowRight, ArrowUp each left the submenu hidden (0 visible links) with focus on More
+      and the URL unchanged; the next Tabs went to the header icon links (/, /shop, /about-as) and "Log In",
+      never into a submenu.
+    judgement: "Unlike 'Shop', the 'More' item has no 'More ... pages' chevron button, so there is no keyboard alternative on this item."
+    notes: >
+      The More item is announced as having a popup (aria-haspopup) but has no role.
+  - id: more-submenu-link
+    task: Follow the "Customer Service" link from the More dropdown.
+    page: /
+    controls: >
+      <a href="https://www.tpgarcdemo.com/customer-service"> rendered in the More hover submenu. One more copy
+      exists in the DOM inside an aria-hidden overflow container (height 0) and is never reached by Tab.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "The link exists only in the hover-only More submenu; a full Tab pass never reaches a Customer Service link, and Enter on More does not open it."
+    keyboard_route: "none found: no other link to /customer-service (or Delivery, Services, News, Team, Blog, Plans & Pricing) in the start page's Tab order"
+    evidence: >
+      MOUSE: hover More, click "Customer Service" (727,73) -> https://www.tpgarcdemo.com/customer-service, title
+      "Customer Service | ARC Demo Site". KEYBOARD: 70 Tab presses (a full cycle of the page) never focused a
+      Customer Service link; Tab to More, Enter, Tab went to the next header icon link (/) with the URL unchanged.
+    judgement: "Typing the URL by hand, or site search (which needs the aborted search API), are not counted as routes from this page."
+    notes: >
+  - id: nav-about-link
+    task: Go to the "About AS" page from the main navigation.
+    page: /
+    controls: >
+      <a href="https://www.tpgarcdemo.com/about-as">About AS</a> in wix-dropdown-menu (an icon link to the same
+      page also sits behind it).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click "About AS" (672,38) -> https://www.tpgarcdemo.com/about-as, "About AS | ARC Demo Site".
+      KEYBOARD: Tab x8 focused A /about-as "About AS"; Enter -> same URL and title.
+    judgement: ""
+    notes: >
+      The header also has three unnamed icon links (/, /shop, /about-as) in the Tab order after "More"
+      (no accessible name; not a keyboard barrier).
+  - id: login-dialog-open
+    task: Open the Log In / Sign Up dialog from the header "Log In" button.
+    page: /
+    controls: >
+      <button>Log In</button> in the header (Wix members login bar); opens div#SM_ROOT_COMP985 role=dialog
+      "Sign Up". No credentials were entered.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click "Log In" (882,35) -> role=dialog "Sign Up | Already a member? Log In | Sign up with Google |
+      ..." opened with focus on the dialog. KEYBOARD: Tab x13 focused BUTTON "Log In"; Enter -> same dialog
+      opened, focus moved into the dialog; Tab cycled Log In, Sign up with Google, Sign up with Facebook, Sign up
+      with email, checkbox, Read more, Close, then (browser chrome/BODY) back into the dialog.
+    judgement: ""
+    notes: >
+  - id: login-dialog-close
+    task: Close the Log In / Sign Up dialog.
+    page: /
+    controls: >
+      <button data-testid="xButton" aria-label="Close" tabindex="0"> in the dialog; Escape is also handled.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Close button by Shift+Tab x2 then Enter) or Escape"
+    evidence: >
+      MOUSE: click X (1252,30) -> dialog gone. KEYBOARD: with the dialog open, Escape closed it and focus returned to
+      "Log In"; on a fresh page, open, Shift+Tab x2 to BUTTON "Close", Enter closed it, focus back on "Log In".
+    judgement: ""
+    notes: >
+  - id: cart-panel-open
+    task: Open the side cart from the header cart icon.
+    page: /
+    controls: >
+      <a data-hook="cart-icon-button" role="button" aria-label="Cart with 0 items"
+      href="https://www.tpgarcdemo.com/cart-page"> opens div#popups-wrapper role=dialog "Side Cart".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click cart icon (974,30) -> "Side Cart: Cart (0 items) Your cart is empty." opened, URL unchanged.
+      KEYBOARD: Tab x14 focused A[role=button][href=/cart-page]; Enter -> same side cart, focus in the dialog;
+      Tab alternated between "Close cart" and browser chrome/BODY (focus kept in the panel).
+    judgement: ""
+    notes: >
+  - id: cart-panel-close
+    task: Close the side cart.
+    page: /
+    controls: >
+      <button data-hook="Header.closeButton" aria-label="Close cart"> in the side cart; Escape is also handled.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Tab x1 to Close cart, Enter) or Escape"
+    evidence: >
+      MOUSE: click "Close cart" (1248,34) -> panel gone. KEYBOARD: Escape closed it and focus returned to the cart
+      icon; on a fresh page, open, Tab x1 to BUTTON "Close cart", Enter closed it, focus back on the cart icon.
+    judgement: ""
+    notes: >
+  - id: site-search
+    task: Search the site for "shoe" with the header search box.
+    page: /
+    controls: >
+      <input type="search" name="q" aria-label="Search..."> with a "Clear search" button and
+      <button type="submit" aria-label="Search...">; submitting routes to /search?q=<term>.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Enter in the field, or Tab x2 to the search button and Enter)"
+    evidence: >
+      MOUSE: click box (1150,30), type "shoe", click search button (1092,30) ->
+      https://www.tpgarcdemo.com/search?q=shoe, title "Search Results: 'shoe' - ARC Demo Site". KEYBOARD: Tab x15
+      focused the search input; typed "shoe"; Enter -> the same URL and title. Route 2: typed, Tab x2 (Clear
+      search, Search...), Enter -> /search?q=shoe. Submitted parameter is q=shoe for both mouse and keyboard.
+    judgement: "Search results and type-ahead suggestions load via same-host POST APIs that the safety routing aborts, so the results list itself was not checked; the submission (GET /search?q=shoe) is identical for mouse and keyboard."
+    notes: >
+  - id: products-carousel-next
+    task: Move the "Our Top Products" slider forward with its next arrow.
+    page: /
+    controls: >
+      Wix Stores slider: div role=group tabindex=0 holding product cards, <button aria-label="Next Product"
+      tabindex="0"> and <button aria-label="Previous Product" tabindex="0">. Cards off-screen get tabindex=-1
+      on their links, except the last five product-name links, which keep no tabindex and stay focusable.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Next Product button, Enter or Space); also ArrowRight on the focused slider group"
+    evidence: >
+      MOUSE: click Next Product -> visible cards changed from [palo-santo, recycled-ocean, new-shaping-legging,
+      v5-training-shoe] to [recycled-ocean, new-shaping-legging, v5-training-shoe, i-m-a-product-16]. KEYBOARD:
+      Shift+Tab x25 from page start reached BUTTON "Next Product"; Enter moved the slider one card
+      ([new-shaping-legging ... i-m-a-product-15]); Space moved it another card. Tab x20 to DIV[role=group], then
+      ArrowRight also moved it one card. Forward Tab x35 also reaches Next Product, but tabbing through the five
+      off-screen focusable product links on the way scrolls the strip to its end first, so Next then has nothing
+      left to show.
+    judgement: ""
+    notes: >
+      Off-screen product links in the Tab order (the last five name links) are a focus-order oddity, not a
+      blocker.
+  - id: products-carousel-previous
+    task: Move the "Our Top Products" slider back with its previous arrow.
+    page: /
+    controls: >
+      <button aria-label="Previous Product" tabindex="0"> in the same slider; ArrowLeft on the slider group.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Previous Product button, Enter); also ArrowLeft on the focused slider group"
+    evidence: >
+      MOUSE: after Next, click Previous Product -> back to [palo-santo, recycled-ocean, new-shaping-legging,
+      v5-training-shoe]. KEYBOARD: after two Next steps, Shift+Tab x9 reached BUTTON "Previous Product"; Enter
+      moved back one card ([recycled-ocean ... i-m-a-product-16]); Enter again back to the start [palo-santo ...].
+      ArrowLeft on the focused group also moved back one card.
+    judgement: ""
+    notes: >
+  - id: product-link
+    task: Open a product page from the "Our Top Products" slider.
+    page: /
+    controls: >
+      <a data-hook="product-item-product-details-link" tabindex="0"
+      href="https://www.tpgarcdemo.com/product-page/recycled-ocean-plastic-transparent-phone-case"> (product name
+      link; an image link to the same page precedes it).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click the product name (493,450) -> /product-page/recycled-ocean-plastic-transparent-phone-case, title
+      "Recycled Ocean Plastic Transparent Phone Case | ARC Demo Site". KEYBOARD: Tab x25 focused that name link;
+      Enter -> same URL and title.
+    judgement: ""
+    notes: >
+      The product image links before each name link have no accessible name.
+  - id: contact-form-submit
+    task: Fill in the footer contact form (Name, Email, Phone, Message) with synthetic values and submit it.
+    page: /
+    controls: >
+      Wix form "Contact" in the footer: input name=name, input type=email name=email, input type=tel name=phone,
+      textarea, <button aria-label="Submit">. Pressing Submit opens a role=dialog "reCAPTCHA: Verification
+      - Please confirm you're human." with a Google reCAPTCHA iframe before any submission request.
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: "Both routes stop at the site's reCAPTCHA verification dialog (bot protection); it was not solved, as the brief requires."
+    keyboard_route: "same control up to the CAPTCHA (Tab through the four fields, Enter or Space on Submit)"
+    evidence: >
+      MOUSE: clicked and typed Test User / test.user@example.com / 5550100 / Synthetic test message (all accepted,
+      aria-invalid false); click Submit (496,572) -> the reCAPTCHA Verification dialog opened and took focus; the
+      only request was a form-builder telemetry beacon (evid 900, form_name Contact; aborted). No submission
+      request was sent. KEYBOARD: Tab x50 to the Name input, typed the same values with Tab between them (order
+      Name, Email, Phone, Message, then Submit); Enter on Submit -> the same Verification dialog (at +300 ms,
+      +1 s and +1.7 s) with focus in it, the same evid-900 beacon (aborted); repeated with Enter and with Space on
+      fresh pages, same result each time.
+    judgement: "The form's outcome is gated by a CAPTCHA, so neither route can be completed without defeating bot protection; up to that gate, keyboard and mouse behave the same. Recorded as could_not_determine per the brief; mouse marked failed because the submission was not completed."
+    notes: >
+      No form data left the browser; the newsletter form next to it was not touched.

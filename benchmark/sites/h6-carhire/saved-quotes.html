@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved quotes | Kestrel Car Hire</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f1efec; }
+.kh-top { background: #262a2f; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+.kh-brand { color: #ff8a3d; font-weight: 800; font-size: 20px; text-decoration: none; text-transform: uppercase; letter-spacing: .08em; }
+.kh-top nav a { color: #f3f3f3; text-decoration: none; margin-left: 18px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+.kh-top nav a:hover { color: #ff8a3d; }
+main { border: 0; border-left: 6px solid #d9661f; }
+h1 { font-size: 24px; text-transform: uppercase; letter-spacing: .03em; }
+button, .btn { background: #d9661f; border-color: #b14f12; border-radius: 4px; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; font-weight: 700; }
+button.secondary { background: #fff; color: #b14f12; }
+.fleet-card { border: 1px solid #c7c2bb; border-radius: 8px; padding: 16px; margin: 16px 0; cursor: pointer; background: #fff7f1; }
+.fleet-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.kh-links li { margin: 8px 0; }
+
+#sq-h { font-size: 16px; }
+.sq-list { list-style: none; padding: 0; }
+.sq-list li { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e1dc; padding: 8px 0; }
+.sq-toast { min-height: 40px; margin: 10px 0; padding: 0 12px; display: flex; align-items: center; gap: 10px; }
+.sq-toast.up { background: #262a2f; color: #fff; border-radius: 6px; }
+.sq-toast button { background: transparent; border-color: #ff8a3d; color: #ff8a3d; }
+</style>
+</head>
+<body>
+<header class="kh-top">
+  <a class="kh-brand" href="/sites/h6-carhire/home">Kestrel</a>
+  <nav aria-label="Primary">
+    <a href="/sites/h6-carhire/quote">Get a quote</a>
+    <a href="/sites/h6-carhire/branch-finder">Branches</a>
+    <a href="/sites/h6-carhire/upgrade">Upgrades</a>
+    <a href="/sites/h6-carhire/account">Manage booking</a>
+  </nav>
+</header>
+<main>
+<h1>Your saved quotes</h1>
+<p class="lede">Quotes are held for 30 days. Remove the ones you no longer need.</p>
+<form id="sq-form" novalidate>
+  <h2 id="sq-h" tabindex="-1">Saved quotes</h2>
+  <ul class="sq-list" id="sq-list">
+    <li data-q="Q-1042"><span><b>Q-1042</b> &middot; Family car, 3 days from Airport terminal</span><button type="button" class="secondary sq-rm" aria-label="Remove quote Q-1042">Remove</button></li>
+    <li data-q="Q-1987"><span><b>Q-1987</b> &middot; Van, 1 day from Harbour front</span><button type="button" class="secondary sq-rm" aria-label="Remove quote Q-1987">Remove</button></li>
+    <li data-q="Q-2210"><span><b>Q-2210</b> &middot; Estate, 7 days from Central station</span><button type="button" class="secondary sq-rm" aria-label="Remove quote Q-2210">Remove</button></li>
+    <li data-q="Q-2305"><span><b>Q-2305</b> &middot; Small car, 2 days from Northgate retail park</span><button type="button" class="secondary sq-rm" aria-label="Remove quote Q-2305">Remove</button></li>
+  </ul>
+  <div class="sq-toast" id="sq-toast" aria-live="polite"><span id="sq-msg"></span> <button type="button" id="sq-undo" hidden>Undo</button></div>
+  <button type="submit">Update saved quotes</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h6-carhire/manage-booking">Change a booking</a>
+  <a href="/sites/h6-carhire/branch-finder">Find a branch</a>
+  <span>Kestrel Car Hire is fictional; no vehicles are hired from this synthetic site.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const removed = [];
+  let timer = null;
+  const toast = document.getElementById('sq-toast'), msg = document.getElementById('sq-msg'), undo = document.getElementById('sq-undo');
+  function showToast(text, withUndo) {
+    msg.textContent = text; undo.hidden = !withUndo; toast.classList.add('up');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('up'); undo.hidden = true; msg.textContent = ''; }, 15000);
+  }
+  document.getElementById('sq-list').addEventListener('click', function (e) {
+    const b = e.target.closest('.sq-rm');
+    if (!b) return;
+    const li = b.closest('li');
+    li.hidden = true; removed.push(li.dataset.q);
+    document.getElementById('sq-h').focus();
+    showToast('Quote ' + li.dataset.q + ' removed.', true);
+  });
+  undo.addEventListener('click', function () {
+    const q = removed.pop();
+    if (!q) return;
+    const li = document.querySelector('#sq-list li[data-q="' + q + '"]');
+    li.hidden = false;
+    showToast('Quote ' + q + ' restored.', false);
+    li.querySelector('.sq-rm').focus();
+  });
+  Bench.wire(document.getElementById('sq-form'), function () {
+    if (!removed.length) return 'Remove at least one quote before updating.';
+    const kept = Array.from(document.querySelectorAll('#sq-list li')).filter(function (l) { return !l.hidden; }).map(function (l) { return l.dataset.q; });
+    return { removed: removed.slice().sort().join(', '), kept: kept.join(', ') };
+  }, 'Saved quotes updated');
+})();
+</script>
+</body>
+</html>

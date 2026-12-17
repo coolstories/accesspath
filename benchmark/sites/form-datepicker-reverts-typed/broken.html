@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flight search (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Bluewater Air</span>
+  <nav aria-label="Main"><a href="#book">Book</a><a href="#manage-trips">Manage trips</a><a href="#check-in">Check in</a><a href="#deals">Deals</a></nav>
+</header>
+<main>
+  <h1>Search flights</h1>
+  <form id="fl" novalidate>
+    <div class="field"><label for="from">From</label><input id="from" type="text" autocomplete="off"></div>
+    <div class="field"><label for="to">To</label><select id="to"><option value="">Select a destination</option><option>Denver (DEN)</option><option>Portland (PDX)</option><option>Austin (AUS)</option></select></div>
+    <div class="field relative"><label for="dep">Departure date</label>
+      <input id="dep" type="text" autocomplete="off" placeholder="MM/DD/YYYY" aria-describedby="dep-hint">
+      <div class="hint" id="dep-hint">Pick a date from the calendar.</div></div>
+    <button type="submit">Search flights</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const dep = document.getElementById('dep');
+  Widgets.datePicker({ input: dep, mode: 'pointer', openOn: 'focus', initialMonth: '2026-09', revertTypedOnBlur: true });
+  Bench.wire(document.getElementById('fl'), () => {
+    const f = { from: Bench.val('from'), to: Bench.val('to'), date: Bench.isoFromUS(Bench.val('dep')) };
+    if (!f.from || !f.to || !f.date) return 'Please complete every field.';
+    return f;
+  }, 'Flights found');
+</script>
+</body>
+</html>

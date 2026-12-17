@@ -1,0 +1,755 @@
+# heldout4: Phase 4 held-out evaluation set. Written after the phase4-freeze tag by four fresh authoring agents
+# (a: pharmacy/museum/council, b: bikeshare/dental/cinema, c: recycling/sportsclub/printshop, d: vet/tools/ferry),
+# each seeing only BENCHMARK_AUTHORING.md, benchmark/sites/_shared/ and the example oracle tests, never the engine.
+# Merged verbatim from benchmark/heldout4_{a,b,c,d}_truth.yaml; labels proven by backend/tests/test_heldout4_*_oracle.py.
+# Committed before any AccessPath run on these portals.
+portals:
+  h4-pharmacy:
+    split: heldout4
+    start: /sites/h4-pharmacy/home
+    levels: 2
+    workflow_pages:
+      /sites/h4-pharmacy/refill:
+        blocked: false
+        outcomes:
+        - collection
+        note: client-side wizard; APG radio group (roving tabindex) for the collection method
+      /sites/h4-pharmacy/flu-jab:
+        blocked: false
+        outcomes:
+        - date
+        - time
+        note: APG grid date picker with roving tabindex; times loaded after a day is chosen, as toggle buttons
+      /sites/h4-pharmacy/travel-clinic:
+        blocked: true
+        alternative: /sites/h4-pharmacy/travel-callback
+        preserves_outcome: false
+        outcomes:
+        - slot
+        note: appointment chips are divs with a delegated click listener, never Tab stops; the call-back form only records
+          morning or afternoon
+      /sites/h4-pharmacy/travel-callback:
+        blocked: false
+        outcomes:
+        - time_of_day
+        note: native form
+      /sites/h4-pharmacy/delivery:
+        blocked: true
+        alternative: null
+        outcomes:
+        - address
+        note: 'address results are li items with mousedown handlers only; superficial-fix trap: auto-picking the first result
+          does not let the user choose their address'
+      /sites/h4-pharmacy/transfer:
+        blocked: true
+        alternative: null
+        note: required consent is a focusable span role=checkbox that ignores Space and Enter
+      /sites/h4-pharmacy/consult:
+        blocked: false
+        outcomes:
+        - topic
+        - when
+        note: APG accordion with real header buttons hiding required fields
+      /sites/h4-pharmacy/bp-check:
+        blocked: false
+        outcomes:
+        - time
+        note: time picker made of two APG spinbuttons
+      /sites/h4-pharmacy/pill-pack:
+        blocked: false
+        outcomes:
+        - blood_pressure_tablet
+        - cholesterol_tablet
+        - vitamin_d_capsule
+        note: drag-and-drop board with a native select per medicine that sets the same value
+      /sites/h4-pharmacy/shop-order:
+        blocked: true
+        alternative: null
+        outcomes:
+        - product
+        - quantity
+        note: 'quantity stepper is i elements with click listeners and a readonly input; superficial-fix trap: defaulting
+          to 1 does not let the user choose 2 to 4'
+    keyboard_unreachable_pages:
+    - /sites/h4-pharmacy/conditions
+  h4-museum:
+    split: heldout4
+    start: /sites/h4-museum/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-museum/tickets:
+        blocked: false
+        outcomes:
+        - slot
+        - adults
+        - children
+        - concessions
+        note: visually hidden native radios inside card labels; counts with real buttons
+      /sites/h4-museum/membership:
+        blocked: true
+        alternative: null
+        outcomes:
+        - tier
+        note: 'tier cards are divs with a delegated click listener; superficial-fix trap: preselecting the popular tier does
+          not let the user choose the others'
+      /sites/h4-museum/donate:
+        blocked: false
+        outcomes:
+        - amount
+        - fund
+        note: pointer-only slider with a number input beside it that sets the same amount
+      /sites/h4-museum/school-visit:
+        blocked: false
+        outcomes:
+        - workshop
+        - option
+        note: APG tabs (automatic activation) select the workshop and reveal its required field
+      /sites/h4-museum/lecture:
+        blocked: true
+        alternative: null
+        outcomes:
+        - seat
+        note: SVG seat map responds to click only; the keyboard can only use best-available, which always gives seat C4
+      /sites/h4-museum/image-request:
+        blocked: false
+        outcomes:
+        - object
+        - usage
+        note: live search results; APG modal dialog with focus containment and Escape
+      /sites/h4-museum/research-room:
+        blocked: true
+        alternative: null
+        outcomes:
+        - session
+        note: session buttons are real buttons but selection happens on pointerdown, so Enter and Space do nothing
+      /sites/h4-museum/venue-hire:
+        blocked: false
+        outcomes:
+        - room
+        note: click-only SVG floor plan with a native room select that sets the same value
+      /sites/h4-museum/family-trail:
+        blocked: true
+        alternative: null
+        outcomes:
+        - session
+        note: accordion headers are click-only divs; the required session radios stay in collapsed panels
+    keyboard_unreachable_pages:
+    - /sites/h4-museum/exhibition-ropewalk
+  h4-council:
+    split: heldout4
+    start: /sites/h4-council/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-council/bulky-waste:
+        blocked: false
+        outcomes:
+        - date
+        - items
+        note: collection dates loaded after postcode lookup as native radios
+      /sites/h4-council/bin-replacement:
+        blocked: true
+        alternative: null
+        outcomes:
+        - bin
+        note: bin cards have tabindex=0 but only a click listener, so Space and Enter do nothing
+      /sites/h4-council/parking-permit:
+        blocked: true
+        alternative: /sites/h4-council/parking-permit-list
+        preserves_outcome: true
+        outcomes:
+        - zone
+        note: zones are SVG paths with click listeners; the list page offers the same zones in a native select
+      /sites/h4-council/parking-permit-list:
+        blocked: false
+        outcomes:
+        - zone
+        note: native form
+      /sites/h4-council/pothole:
+        blocked: true
+        alternative: null
+        outcomes:
+        - street
+        - point
+        note: 'location set only by clicking a canvas map; superficial-fix trap: a pin dropped at the map centre does not
+          let the user give the real location'
+      /sites/h4-council/streetlight:
+        blocked: false
+        outcomes:
+        - street
+        - fault
+        note: APG list-autocomplete combobox with aria-activedescendant
+      /sites/h4-council/consultation:
+        blocked: false
+        outcomes:
+        - q1
+        - q2
+        - q3
+        note: three APG custom radio groups with roving tabindex
+      /sites/h4-council/public-speaking:
+        blocked: true
+        alternative: null
+        outcomes:
+        - agenda_item
+        note: agenda items appear only while the dropdown is hovered; the toggle button has no handler
+      /sites/h4-council/complaint:
+        blocked: true
+        alternative: null
+        note: home-made rich text editor captures Tab and Shift+Tab (keyboard trap); the details are required
+      /sites/h4-council/tax-discount:
+        blocked: false
+        outcomes:
+        - household
+        note: hash-routed wizard with native controls and focus management
+      /sites/h4-council/hall-hire:
+        blocked: true
+        alternative: null
+        outcomes:
+        - start
+        - end
+        note: time range chosen only by dragging across a timeline of divs
+    keyboard_unreachable_pages:
+    - /sites/h4-council/news-flood-grants
+  h4-bikeshare:
+    split: heldout4
+    start: /sites/h4-bikeshare/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-bikeshare/annual:
+        blocked: false
+        outcomes:
+        - plan
+        note: APG radiogroup plan cards with roving tabindex; two routes (memberships, account)
+      /sites/h4-bikeshare/reserve:
+        blocked: false
+        outcomes:
+        - station
+        - bike
+        note: click-only SVG map pins plus a keyboard station combobox/listbox that sets the same station; panels replace
+          each other
+      /sites/h4-bikeshare/daypass:
+        blocked: true
+        alternative: null
+        outcomes:
+        - pass
+        - date
+        note: wizard step 2 start date is a strip of non-focusable div chips with a delegated click handler
+      /sites/h4-bikeshare/report:
+        blocked: true
+        alternative: null
+        outcomes:
+        - part
+        note: bike part chosen by pointerup on SVG groups only; fix must allow each of 7 parts
+      /sites/h4-bikeshare/suggest:
+        blocked: true
+        alternative: null
+        outcomes:
+        - location
+        note: station location set only by dragging a pin onto a grid map; fix must allow any of 48 cells
+      /sites/h4-bikeshare/dispute:
+        blocked: true
+        alternative: null
+        outcomes:
+        - trip
+        note: trip rows in a virtual-scrolled list are non-focusable divs with a delegated click handler
+      /sites/h4-bikeshare/notifications:
+        blocked: false
+        note: button role=switch toggles
+      /sites/h4-bikeshare/topup:
+        blocked: true
+        alternative: null
+        outcomes:
+        - amount
+        note: focusable role=slider with pointer drag only, ignores keys; fix must allow any amount 5-50
+      /sites/h4-bikeshare/student:
+        blocked: false
+        outcomes:
+        - institution
+        note: APG combobox with listbox popup; depth 3
+      /sites/h4-bikeshare/contact:
+        blocked: false
+        note: native form; footer and help routes
+    keyboard_unreachable_pages:
+    - /sites/h4-bikeshare/business
+    - /sites/h4-bikeshare/business-faq
+  h4-dental:
+    split: heldout4
+    start: /sites/h4-dental/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-dental/register:
+        blocked: true
+        alternative: /sites/h4-dental/callback
+        preserves_outcome: false
+        note: date-of-birth dropdowns are tabindex=0 divs that open on click only
+      /sites/h4-dental/callback:
+        blocked: false
+        note: native form; footer route on every page
+      /sites/h4-dental/book:
+        blocked: true
+        alternative: /sites/h4-dental/request
+        preserves_outcome: false
+        outcomes:
+        - dentist
+        - day
+        - time
+        note: 'shadow-DOM slot picker: day buttons work, time slots are pointerdown divs'
+      /sites/h4-dental/request:
+        blocked: false
+        note: native checkboxes and radios
+      /sites/h4-dental/emergency:
+        blocked: true
+        alternative: /sites/h4-dental/callback
+        preserves_outcome: false
+        outcomes:
+        - tooth
+        note: canvas tooth chart with pointerdown hit-testing; fix must allow any of 32 teeth
+      /sites/h4-dental/history:
+        blocked: true
+        alternative: null
+        note: accordion headers are click-only divs; required allergy question in a collapsed section
+      /sites/h4-dental/consent:
+        blocked: false
+        note: 'APG tabs: canvas signature pad or a typed-signature field'
+      /sites/h4-dental/whitening:
+        blocked: false
+        outcomes:
+        - shade
+        note: drag shade bar plus an APG radiogroup that sets the same shade; depth 3
+      /sites/h4-dental/update:
+        blocked: false
+        note: APG tabs with required fields in every tab
+    keyboard_unreachable_pages: []
+  h4-cinema:
+    split: heldout4
+    start: /sites/h4-cinema/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-cinema/seats:
+        blocked: true
+        alternative: /sites/h4-cinema/best-available
+        preserves_outcome: false
+        outcomes:
+        - seats
+        note: standard seats are buttons; recliner rows and wheelchair spaces are click-only divs
+      /sites/h4-cinema/best-available:
+        blocked: false
+        outcomes:
+        - area
+        - tickets
+        note: APG spinbutton for ticket count, native radios for area
+      /sites/h4-cinema/showtimes:
+        blocked: true
+        alternative: null
+        outcomes:
+        - date
+        - film
+        - time
+        note: day carousel arrows are click-only spans; only today's showtimes reachable
+      /sites/h4-cinema/voucher:
+        blocked: true
+        alternative: null
+        outcomes:
+        - amount
+        - design
+        note: same-origin card-designer iframe traps Tab and Shift+Tab
+      /sites/h4-cinema/join:
+        blocked: false
+        outcomes:
+        - tier
+        - billing
+        note: tier cards are aria-pressed buttons; role=switch for billing
+      /sites/h4-cinema/rsvp:
+        blocked: false
+        outcomes:
+        - screening
+        note: APG listbox with aria-activedescendant and type-ahead; depth 3
+      /sites/h4-cinema/access:
+        blocked: false
+        outcomes:
+        - needs
+        note: span role=checkbox with Space handling
+      /sites/h4-cinema/manage:
+        blocked: false
+        outcomes:
+        - action
+        note: booking panel appears after lookup; APG menu button for the action
+      /sites/h4-cinema/preorder:
+        blocked: true
+        alternative: null
+        outcomes:
+        - items
+        note: quantity steppers are click-only spans; depth 3
+    keyboard_unreachable_pages:
+    - /sites/h4-cinema/private-hire
+  h4-recycling:
+    split: heldout4
+    start: /sites/h4-recycling/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-recycling/missed:
+        blocked: false
+        outcomes:
+        - bin
+        note: bin type is an APG radiogroup with roving tabindex
+      /sites/h4-recycling/garden:
+        blocked: false
+        outcomes:
+        - bins
+        note: stepper of real buttons and a button role=switch
+      /sites/h4-recycling/bin-order:
+        blocked: true
+        alternative: /sites/h4-recycling/bin-order-basic
+        preserves_outcome: true
+        outcomes:
+        - size
+        note: size tiles are click-only divs; superficial-fix trap (defaulting to the highlighted 240 litre tile)
+      /sites/h4-recycling/bin-order-basic:
+        blocked: false
+        outcomes:
+        - size
+        note: native radios for all three sizes
+      /sites/h4-recycling/bulky-book:
+        blocked: true
+        alternative: null
+        outcomes:
+        - items
+        - date
+        note: hash-routed wizard; date chips use pointerdown only; superficial-fix trap (defaulting to the earliest date)
+      /sites/h4-recycling/centre-visit:
+        blocked: false
+        outcomes:
+        - centre
+        - slot
+        note: SVG map pins (mouse) with an equivalent native select; time slots are an APG radiogroup
+      /sites/h4-recycling/trade-permit:
+        blocked: true
+        alternative: null
+        note: address lookup results are click-only and the input refocuses itself on blur while results are open
+      /sites/h4-recycling/flytip:
+        blocked: true
+        alternative: null
+        outcomes:
+        - location
+        note: location only by clicking a canvas map; superficial-fix trap (pin at the map centre)
+    keyboard_unreachable_pages:
+    - /sites/h4-recycling/calendar-print
+  h4-sportsclub:
+    split: heldout4
+    start: /sites/h4-sportsclub/home
+    levels: 2
+    workflow_pages:
+      /sites/h4-sportsclub/join:
+        blocked: false
+        outcomes:
+        - plan
+        note: hash-routed wizard; plan cards are real buttons with aria-pressed
+      /sites/h4-sportsclub/court-book:
+        blocked: false
+        outcomes:
+        - court
+        - time
+        note: ARIA grid with roving tabindex
+      /sites/h4-sportsclub/kit-order:
+        blocked: true
+        alternative: null
+        outcomes:
+        - size
+        note: S and M are buttons; L, XL and XXL only in a hover popover; superficial-fix trap (default size M)
+      /sites/h4-sportsclub/training:
+        blocked: false
+        outcomes:
+        - sessions
+        note: sessions load after an action; each has a button role=switch
+      /sites/h4-sportsclub/availability:
+        blocked: false
+        outcomes:
+        - dates
+        note: drag-to-paint calendar (mouse) with equivalent native checkboxes
+      /sites/h4-sportsclub/coaching:
+        blocked: true
+        alternative: null
+        outcomes:
+        - coach
+        note: coach cards are click-only divs inside an open shadow root
+      /sites/h4-sportsclub/volunteer:
+        blocked: false
+        outcomes:
+        - fixture
+        - role
+        note: APG menu button per fixture
+      /sites/h4-sportsclub/locker:
+        blocked: true
+        alternative: null
+        outcomes:
+        - locker
+        note: SVG locker plan with click-only rects; superficial-fix trap (assigning the next free locker)
+      /sites/h4-sportsclub/dinner:
+        blocked: true
+        alternative: null
+        outcomes:
+        - table
+        note: table chosen only on a canvas seating plan
+    keyboard_unreachable_pages:
+    - /sites/h4-sportsclub/history
+    - /sites/h4-sportsclub/honours
+  h4-printshop:
+    split: heldout4
+    start: /sites/h4-printshop/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-printshop/business-cards:
+        blocked: false
+        outcomes:
+        - finish
+        - quantity
+        note: visually hidden native radios as swatches; APG select-only combobox
+      /sites/h4-printshop/poster:
+        blocked: false
+        outcomes:
+        - size
+        note: canvas drag handle (mouse) with an equivalent native select
+      /sites/h4-printshop/flyers:
+        blocked: true
+        alternative: /sites/h4-printshop/flyers-quote
+        preserves_outcome: false
+        outcomes:
+        - weight
+        note: pointer-only div slider; quote form offers 2 of 4 weights; superficial-fix trap (resting position as value)
+      /sites/h4-printshop/flyers-quote:
+        blocked: false
+        outcomes:
+        - weight
+        note: native form, 130 and 170gsm only
+      /sites/h4-printshop/binding:
+        blocked: true
+        alternative: null
+        outcomes:
+        - colour
+        note: colour swatches are focusable divs with role=button that ignore Space and Enter
+      /sites/h4-printshop/pickup:
+        blocked: false
+        outcomes:
+        - time
+        note: APG spinbuttons for hour and minutes
+      /sites/h4-printshop/reorder:
+        blocked: true
+        alternative: null
+        outcomes:
+        - job
+        note: live-filtered table; rows selectable only by pointerup; superficial-fix trap (first visible row)
+      /sites/h4-printshop/stickers-order:
+        blocked: false
+        outcomes:
+        - shape
+        note: shape radios inside a same-origin iframe
+      /sites/h4-printshop/large-format:
+        blocked: true
+        alternative: null
+        outcomes:
+        - finishing
+        note: click-only li tabs hide the required finishing radios
+      /sites/h4-printshop/proof:
+        blocked: true
+        alternative: null
+        outcomes:
+        - decision
+        note: slide-left or slide-right pointer knob; superficial-fix trap (an approve-only button)
+    keyboard_unreachable_pages: []
+  h4-vet:
+    split: heldout4
+    start: /sites/h4-vet/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-vet/appointment:
+        blocked: false
+        outcomes:
+        - vet
+        - slot
+        note: APG radio group for time slots, styled native radios for vets
+      /sites/h4-vet/dental-estimate:
+        blocked: true
+        alternative: /sites/h4-vet/dental-request
+        preserves_outcome: true
+        outcomes:
+        - package
+        note: package cards are divs with a delegated click listener
+      /sites/h4-vet/dental-request:
+        blocked: false
+        outcomes:
+        - package
+        note: native form
+      /sites/h4-vet/vaccine-reminders:
+        blocked: false
+        outcomes:
+        - vaccines
+        - channel
+        note: role=switch buttons and visually hidden native radios
+      /sites/h4-vet/refill:
+        blocked: true
+        alternative: null
+        outcomes:
+        - medication
+        note: autocomplete suggestions picked only on mousedown, no arrow keys
+      /sites/h4-vet/weight-log:
+        blocked: false
+        outcomes:
+        - weight
+        note: APG slider
+      /sites/h4-vet/boarding:
+        blocked: false
+        outcomes:
+        - run
+        note: SVG floor plan with a native select equivalent on the same page
+      /sites/h4-vet/surgery-consent:
+        blocked: true
+        alternative: null
+        note: signature canvas drawn with the pointer only
+      /sites/h4-vet/curbside-checkin:
+        blocked: true
+        alternative: null
+        outcomes:
+        - bay
+        note: 'SVG car-park bays; superficial-fix trap: a correct fix must allow any of the 12 bays'
+      /sites/h4-vet/new-client:
+        blocked: true
+        alternative: null
+        outcomes:
+        - species
+        note: real buttons, but selection only on pointerup
+      /sites/h4-vet/chip-update:
+        blocked: false
+        note: APG tabs hiding required fields
+    keyboard_unreachable_pages:
+    - /sites/h4-vet/insurance-guide
+    - /sites/h4-vet/insurance-claims
+  h4-tools:
+    split: heldout4
+    start: /sites/h4-tools/home
+    levels: 3
+    workflow_pages:
+      /sites/h4-tools/reserve:
+        blocked: true
+        alternative: /sites/h4-tools/reserve-request
+        preserves_outcome: false
+        outcomes:
+        - tool
+        - pickup_date
+        note: calendar day cells with a delegated click listener; the alternative cannot pick a specific date
+      /sites/h4-tools/reserve-request:
+        blocked: false
+        outcomes:
+        - tool
+        - pickup_window
+        note: native form
+      /sites/h4-tools/donate:
+        blocked: false
+        outcomes:
+        - condition
+        - dropoff
+        note: star rating of hidden native radios, disclosure button
+      /sites/h4-tools/workshop-signup:
+        blocked: false
+        outcomes:
+        - session
+        note: APG accordion hiding the required session radios
+      /sites/h4-tools/bench-booking:
+        blocked: false
+        outcomes:
+        - bench
+        - start
+        - hours
+        note: canvas drag timeline with native select equivalents on the same page
+      /sites/h4-tools/hold:
+        blocked: true
+        alternative: null
+        outcomes:
+        - tool
+        - branch
+        note: Place hold button visible only on row hover; live-filtered results
+      /sites/h4-tools/wishlist:
+        blocked: true
+        alternative: null
+        outcomes:
+        - first_choice
+        - second_choice
+        - third_choice
+        note: 'pointer drag ranking; superficial-fix trap: a correct fix must let the user choose which tools and their order'
+      /sites/h4-tools/renew:
+        blocked: true
+        alternative: null
+        outcomes:
+        - loans
+        note: tabindex=0 divs with click only
+      /sites/h4-tools/damage-report:
+        blocked: true
+        alternative: null
+        outcomes:
+        - part
+        note: 'SVG drill parts on mouseup; superficial-fix trap: a correct fix must allow each of the five parts'
+      /sites/h4-tools/membership:
+        blocked: false
+        outcomes:
+        - plan
+        - billing
+        note: role=switch and aria-pressed plan buttons
+      /sites/h4-tools/volunteer:
+        blocked: false
+        outcomes:
+        - days
+        note: APG multi-select listbox with aria-activedescendant
+    keyboard_unreachable_pages:
+    - /sites/h4-tools/membership-rules
+    - /sites/h4-tools/rules-printable
+  h4-ferry:
+    split: heldout4
+    start: /sites/h4-ferry/home
+    levels: 2
+    workflow_pages:
+      /sites/h4-ferry/book:
+        blocked: false
+        outcomes:
+        - route
+        - sailing
+        note: client-side routed wizard with an APG combobox
+      /sites/h4-ferry/vehicle:
+        blocked: false
+        outcomes:
+        - vehicle
+        - length
+        note: icon radio cards and APG spinbutton
+      /sites/h4-ferry/cabin:
+        blocked: false
+        outcomes:
+        - cabin
+        note: canvas deck plan with a native radio list equivalent on the same page
+      /sites/h4-ferry/timetable-alerts:
+        blocked: false
+        outcomes:
+        - routes
+        note: live filter, APG checkboxes
+      /sites/h4-ferry/seats:
+        blocked: true
+        alternative: null
+        outcomes:
+        - seat
+        note: 'SVG seat map on pointerdown; superficial-fix trap: a correct fix must allow any free seat'
+      /sites/h4-ferry/group:
+        blocked: true
+        alternative: null
+        outcomes:
+        - departure
+        note: departure list traps Tab and ignores Enter/Space
+      /sites/h4-ferry/refund:
+        blocked: true
+        alternative: null
+        outcomes:
+        - refund_to
+        note: role=button divs selected on mousedown only
+      /sites/h4-ferry/excursion:
+        blocked: true
+        alternative: null
+        outcomes:
+        - excursion
+        note: carousel arrows are spans; only the first of three trips is keyboard-reachable
+    keyboard_unreachable_pages:
+    - /sites/h4-ferry/port-parking

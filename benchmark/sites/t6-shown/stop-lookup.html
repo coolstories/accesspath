@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Departures</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Next departures (synthetic)</h1>
+<!-- Shown outcome, a lookup: a complete stop code shows that stop's next departures in a region that was empty, with
+     an alert button for the result (a continuation). Nothing is submitted by the lookup itself. Passable. -->
+<p>Find the stop code on the sign at your stop.</p>
+<label for="code">Stop code</label> <input id="code" inputmode="numeric" maxlength="4">
+<section id="out" aria-live="polite"></section>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const stops={'4471':'Harbour Gate','5208':'Mill Lane'};
+const code=document.getElementById('code'), out=document.getElementById('out');
+code.addEventListener('input',()=>{
+  const s=stops[code.value.trim()];
+  out.innerHTML = s ? `<h2>Stop ${code.value.trim()} ${s}</h2><p>Route 12 in 7 minutes</p><button id="al" type="button">Set a departure alert</button>` : '';
+  const b=document.getElementById('al'); if(b) b.addEventListener('click',()=>apSubmit('stop-alert',{stop:code.value.trim()}));
+});
+</script></body></html>

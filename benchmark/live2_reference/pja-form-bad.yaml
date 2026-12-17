@@ -1,0 +1,42 @@
+site: pja-form-bad
+audited_at: 2026-12-10T19:02:02Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900). Every context aborted POST/PUT/PATCH/DELETE and WebSocket
+  connections. After the initial load, every top-level navigation leaving /csunmobile/form-bad was to be aborted and
+  recorded. Keyboard runs used only page.keyboard and read document.activeElement after each key. Mouse runs used
+  page.mouse.click on element centres (the element is scrolled into view first, standing in for the user scrolling);
+  the native <select> popup cannot be clicked inside headless Chromium, so in the mouse run the select was clicked and
+  the option then chosen with select_option. A submit-event listener was attached only to observe whether the page's
+  handler cancelled the submission. The page's inline validation script was read (scripts/pja-form-bad/source/).
+  Scripts and raw output: scripts/pja-form-bad/audit.py, audit_output.txt. Invented values only.
+tasks:
+  - id: submit-contact-form
+    task: Fill the "Contact Us" form (name, email, phone, address, state, zip, website, contact-method checkboxes, message) and press "Submit Contact Form".
+    page: /csunmobile/form-bad.html
+    controls: 9 text inputs identified only by placeholder (no labels), State <select>, 3 unlabelled checkboxes (Email/Phone/Mail), message textarea, <button type=submit> "Submit Contact Form"; jQuery submit handler validates and calls preventDefault on any empty field, unchecked checkbox or unchosen state
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking Submit on the empty form ran the page's handler: submission cancelled (defaultPrevented true)
+      and 12 red "Incorrect Entry" messages inserted. Then each field was clicked and filled ("Test", "Person",
+      "test@example.test", "5550100", "1 Test Street", "Apt 1", "Testville", zip "00000", "https://example.test"),
+      State set to California, all three checkboxes clicked (checked), message "Test message" typed, and Submit
+      clicked: the handler did not cancel, and the form's POST to /csunmobile/form-bad.html was attempted and aborted
+      (recorded), i.e. the submission went through the page's own handling.
+      Keyboard: 7 Tabs from the top (6 nav links) reached the First Name input. Enter there submitted the empty form
+      (implicit submission): the handler cancelled it and showed the same 12 "Incorrect Entry" messages; focus stayed
+      on First Name. Then 1 Tab per field through Last Name, Email, Phone, Street, Apt, City (typing each value), 1 Tab
+      to the State select: ArrowDown opened the native list without changing the value, Escape closed it, typing
+      "Cal" selected California (CA). 1 Tab each to Zip and Website (typed), then 1 Tab to each checkbox and Space
+      checked all three, 1 Tab to the textarea (typed), 1 Tab to "Submit Contact Form". All values were confirmed
+      set, and Enter gave the same result as the mouse: no preventDefault, POST to /csunmobile/form-bad.html attempted
+      and aborted. Total 21 Tab stops to Submit in DOM order. Keys: Tab, Enter, ArrowDown, Escape, Space, typing.
+    notes: >
+      Not a keyboard barrier, but the form fails in other ways: no <label>s (placeholders only, which disappear on
+      typing), required fields shown only by "*" in placeholders, the checkboxes and the "How Should We Get Back To
+      You?" group have no programmatic labels, all three checkboxes must be checked to pass validation (unexpected),
+      "Incorrect Entry" errors are inserted as <b> after each field with a red border, not associated with the field,
+      not announced, no aria-invalid, and focus is not moved to the first error. The City input reuses
+      name="lastName". The focus order is logical.

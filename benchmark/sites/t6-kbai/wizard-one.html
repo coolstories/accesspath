@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Register: step 1</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Register, step 1 of 2 (synthetic)</h1>
+<!-- PASSABLE: a two-page wizard. The mouse user goes to step 2 too, so a keyboard user may. -->
+<p><label for="n">Your name</label> <input id="n"></p>
+<p><button type="button" id="next">Next</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+function go(path){ location.assign(path + location.search); }
+</script>
+<script>document.getElementById('next').addEventListener('click',()=>{ sessionStorage.setItem('wiz-name', document.getElementById('n').value); go('wizard-two'); });</script></body></html>

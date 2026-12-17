@@ -1,0 +1,787 @@
+# heldout5: written after phase5-freeze by four independent authoring sessions (a, b, c, d), each from
+# BENCHMARK_AUTHORING.md only. Merged from heldout5_{a,b,c,d}_truth.yaml without changes. Committed before any run.
+portals:
+  h5-zoo:
+    split: heldout5
+    start: /sites/h5-zoo/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-zoo/tickets:
+        blocked: false
+        outcomes:
+        - session
+        - adults
+        - children
+        note: APG radiogroup (roving tabindex) and spinbuttons
+      /sites/h5-zoo/encounter:
+        blocked: true
+        alternative: /sites/h5-zoo/encounter-list
+        preserves_outcome: true
+        outcomes:
+        - encounter
+        note: carousel arrows and dots are pointer-only; only the first slide's encounter is keyboard-reachable
+      /sites/h5-zoo/encounter-list:
+        blocked: false
+        outcomes:
+        - encounter
+      /sites/h5-zoo/adopt:
+        blocked: false
+        outcomes:
+        - animal
+        - pack
+        note: APG single-select listbox with aria-activedescendant
+      /sites/h5-zoo/membership:
+        blocked: true
+        alternative: null
+        outcomes:
+        - plan
+        note: plan cards are divs with a delegated click handler; superficial-fix trap (defaulting the plan)
+      /sites/h5-zoo/volunteer:
+        blocked: false
+        note: APG tabs hide required fields; arrow keys switch panels
+      /sites/h5-zoo/school-trip:
+        blocked: true
+        alternative: null
+        note: school suggestions are click-only; the pupils field then pulls focus back to itself
+      /sites/h5-zoo/camp:
+        blocked: true
+        alternative: null
+        outcomes:
+        - weeks
+        note: multi-select listbox is focusable but Space/Enter never select
+      /sites/h5-zoo/feedback:
+        blocked: false
+        outcomes:
+        - stars
+        note: star rating built from native radios
+      /sites/h5-zoo/picnic:
+        blocked: false
+        outcomes:
+        - shelter
+        note: SVG map is pointer-only; the select on the same page sets the same value
+    keyboard_unreachable_pages:
+    - /sites/h5-zoo/keeper-diaries
+  h5-creditunion:
+    split: heldout5
+    start: /sites/h5-creditunion/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-creditunion/open-account:
+        blocked: true
+        alternative: /sites/h5-creditunion/open-account-form
+        preserves_outcome: false
+        outcomes:
+        - account_type
+        note: roving tabindex leaves every radio at -1 while none is checked
+      /sites/h5-creditunion/open-account-form:
+        blocked: false
+        outcomes:
+        - account_type
+      /sites/h5-creditunion/loan-apply:
+        blocked: false
+        outcomes:
+        - amount
+        - purpose
+        - term_months
+        note: pushState wizard; drag slider has a typed-amount equivalent
+      /sites/h5-creditunion/transfer:
+        blocked: false
+        outcomes:
+        - from
+        - to
+        - amount
+        note: APG modal drawer, Escape returns focus
+      /sites/h5-creditunion/card-lock:
+        blocked: false
+        outcomes:
+        - card
+        - action
+        note: APG carousel with real buttons; button role=switch
+      /sites/h5-creditunion/skip-payment:
+        blocked: false
+        outcomes:
+        - loan
+        - month
+        note: month picker built as an APG grid
+      /sites/h5-creditunion/goals:
+        blocked: false
+        outcomes:
+        - order
+        note: pointer drag reorder with move up/down buttons
+      /sites/h5-creditunion/branch-appt:
+        blocked: true
+        alternative: null
+        outcomes:
+        - branch
+        - slot
+        note: time slots are divs with a delegated pointerup handler; superficial-fix trap (first available)
+      /sites/h5-creditunion/dispute:
+        blocked: true
+        alternative: null
+        outcomes:
+        - transaction
+        note: transaction chosen only through a pointer-opened row actions menu
+      /sites/h5-creditunion/alerts:
+        blocked: true
+        alternative: null
+        note: mobile number input mask swallows Tab and Enter (keyboard trap)
+      /sites/h5-creditunion/travel-notice:
+        blocked: true
+        alternative: null
+        outcomes:
+        - region
+        note: dialog's Save trip is an <a> without href
+    keyboard_unreachable_pages:
+    - /sites/h5-creditunion/rates
+  h5-observatory:
+    split: heldout5
+    start: /sites/h5-observatory/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-observatory/planetarium-seats:
+        blocked: true
+        alternative: null
+        outcomes:
+        - show
+        - time
+        - seat
+        note: SVG seat plan is pointer-only; superficial-fix trap (best available)
+      /sites/h5-observatory/telescope-night:
+        blocked: false
+        outcomes:
+        - session
+        note: APG editable combobox; typing, arrows and Enter
+      /sites/h5-observatory/workshop:
+        blocked: false
+        outcomes:
+        - experience
+        - kit
+        note: APG accordion hides required fields
+      /sites/h5-observatory/scope-time:
+        blocked: true
+        alternative: null
+        outcomes:
+        - target
+        - start_time
+        note: drum time picker is wheel/drag/click only; superficial-fix trap (displayed 21:00 default)
+      /sites/h5-observatory/observing-log:
+        blocked: false
+        outcomes:
+        - azimuth
+        - altitude
+        - magnitude
+        note: canvas sky chart has typed equivalents; APG slider for brightness
+      /sites/h5-observatory/dome-rental:
+        blocked: true
+        alternative: null
+        outcomes:
+        - date
+        - package
+        note: inline calendar of click-only divs; date field is readonly
+      /sites/h5-observatory/sky-alerts:
+        blocked: true
+        alternative: null
+        outcomes:
+        - alerts
+        note: span role=switch tabindex=0 toggles only on click
+      /sites/h5-observatory/school-visit:
+        blocked: true
+        alternative: null
+        outcomes:
+        - programme
+        note: programme menu opens only on CSS hover
+      /sites/h5-observatory/lecture:
+        blocked: false
+        outcomes:
+        - lectures
+        - attendance
+        note: APG multi-select listbox; Space toggles
+      /sites/h5-observatory/gift-voucher:
+        blocked: false
+        outcomes:
+        - value
+        - delivery
+        note: APG menu button with menuitemradio
+    keyboard_unreachable_pages: []
+  h5-university:
+    split: heldout5
+    start: /sites/h5-university/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-university/prospectus:
+        blocked: false
+        note: APG combobox with list autocomplete; region must be picked from suggestions
+      /sites/h5-university/open-day:
+        blocked: false
+        outcomes:
+        - date
+        - session
+        note: APG date grid (arrows) and APG radiogroup for the session
+      /sites/h5-university/campus-tour:
+        blocked: true
+        alternative: null
+        outcomes:
+        - time
+        note: start-time chips are divs with a pointerup handler
+      /sites/h5-university/apply-ug:
+        blocked: true
+        alternative: /sites/h5-university/apply-paper
+        preserves_outcome: false
+        outcomes:
+        - course
+        - entry_year
+        note: hash-routed wizard; postcode field pulls focus back while the mouse-only address list is showing (fault is the
+          list)
+      /sites/h5-university/apply-paper:
+        blocked: false
+      /sites/h5-university/apply-pg:
+        blocked: false
+        note: APG tabs (arrow keys) hide required fields in other panels; correct switch
+      /sites/h5-university/transcript:
+        blocked: true
+        alternative: null
+        note: hidden file input opened from a click-only drop zone div
+      /sites/h5-university/scholarship:
+        blocked: true
+        alternative: null
+        outcomes:
+        - income_band
+        note: focusable slider with pointer handlers only; superficial-fix trap (default band)
+      /sites/h5-university/deferral:
+        blocked: true
+        alternative: null
+        outcomes:
+        - new_start
+        note: accordion headers are click-only divs; required fields in collapsed sections
+      /sites/h5-university/taster:
+        blocked: false
+        outcomes:
+        - lecture
+        note: APG carousel with real buttons, level 3
+      /sites/h5-university/accommodation:
+        blocked: false
+        outcomes:
+        - ranking
+        note: HTML5 drag list with Move up/down buttons as the keyboard equivalent
+    keyboard_unreachable_pages:
+    - /sites/h5-university/halls-gallery
+  h5-hotel:
+    split: heldout5
+    start: /sites/h5-hotel/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-hotel/book:
+        blocked: true
+        alternative: /sites/h5-hotel/enquiry
+        preserves_outcome: true
+        outcomes:
+        - hotel
+        - check_in
+        - check_out
+        - room
+        note: wizard; readonly date inputs open a pointer-only range calendar; superficial-fix trap (default dates)
+      /sites/h5-hotel/enquiry:
+        blocked: false
+        note: native form, two routes (footer, book)
+      /sites/h5-hotel/table:
+        blocked: false
+        outcomes:
+        - table
+        - time
+        note: APG listbox for time and SVG table map with focusable role=button tables, level 3
+      /sites/h5-hotel/transfer:
+        blocked: true
+        alternative: null
+        outcomes:
+        - pickup_time
+        note: dropdown button opens, options are mousedown-only li without key handling
+      /sites/h5-hotel/spa:
+        blocked: true
+        alternative: null
+        outcomes:
+        - treatment
+        note: carousel arrows are click-only divs; only the first of four treatments is keyboard-reachable
+      /sites/h5-hotel/manage:
+        blocked: false
+        outcomes:
+        - arrival_time
+        note: lookup replaced by panel; APG slider with arrow keys and a correct switch
+      /sites/h5-hotel/prearrival:
+        blocked: false
+        outcomes:
+        - priorities
+        note: pointer drag list with three native selects as the keyboard equivalent
+      /sites/h5-hotel/invoice:
+        blocked: true
+        alternative: null
+        note: enable logic bound to label click; Space on the hidden checkbox never enables the disabled submit (fault is
+          the checkbox)
+      /sites/h5-hotel/vouchers:
+        blocked: true
+        alternative: null
+        note: required rich-text message editor captures Tab and Shift+Tab (keyboard trap) before the Send button
+    keyboard_unreachable_pages:
+    - /sites/h5-hotel/spa-gallery
+  h5-campsite:
+    split: heldout5
+    start: /sites/h5-campsite/home
+    levels: 2
+    workflow_pages:
+      /sites/h5-campsite/pitch-map:
+        blocked: true
+        alternative: /sites/h5-campsite/pitch-list
+        preserves_outcome: true
+        outcomes:
+        - pitch
+        note: SVG pitches with a click handler only; superficial-fix trap (recommended pitch)
+      /sites/h5-campsite/pitch-list:
+        blocked: false
+        outcomes:
+        - pitch
+        - guests
+        note: native radio group in a table and an APG spinbutton, two routes (stay, pitch-map)
+      /sites/h5-campsite/lodge:
+        blocked: true
+        alternative: /sites/h5-campsite/enquire
+        preserves_outcome: false
+        outcomes:
+        - lodge
+        - first_night
+        - nights
+        note: nights chosen by pointer drag across a strip of div cells
+      /sites/h5-campsite/enquire:
+        blocked: false
+        note: native form, two routes (footer, lodge)
+      /sites/h5-campsite/availability:
+        blocked: false
+        outcomes:
+        - type
+        - unit
+        note: segmented APG radiogroup, results loaded after search, modal drawer with Escape
+      /sites/h5-campsite/kayak:
+        blocked: false
+        outcomes:
+        - craft
+        - start
+        - hours
+        note: canvas drag timeline with native selects as the keyboard equivalent
+      /sites/h5-campsite/activities-book:
+        blocked: true
+        alternative: null
+        outcomes:
+        - session
+        note: session cards are click-only divs inside a shadow root
+      /sites/h5-campsite/arrival:
+        blocked: true
+        alternative: null
+        outcomes:
+        - arrival_time
+        note: SVG dial hours with a pointerdown handler only; superficial-fix trap (default 15:00)
+      /sites/h5-campsite/review:
+        blocked: false
+        outcomes:
+        - rating
+        note: APG star radiogroup with arrow keys
+    keyboard_unreachable_pages:
+    - /sites/h5-campsite/dog-areas
+  h5-donor:
+    split: heldout5
+    start: /sites/h5-donor/home
+    levels: 2
+    workflow_pages:
+      /sites/h5-donor/eligibility:
+        blocked: false
+        note: APG accordion hides the three required questions
+      /sites/h5-donor/book:
+        blocked: false
+        outcomes:
+        - donation_type
+        - centre
+        - time
+        note: 'wizard: roving radiogroup, APG combobox, single-select listbox'
+      /sites/h5-donor/session-map:
+        blocked: true
+        alternative: /sites/h5-donor/session-list
+        preserves_outcome: true
+        outcomes:
+        - session
+        note: SVG map pins are click-only <g> elements
+      /sites/h5-donor/session-list:
+        blocked: false
+        outcomes:
+        - session
+        note: native radios per session
+      /sites/h5-donor/platelets:
+        blocked: true
+        alternative: null
+        outcomes:
+        - centre
+        note: carousel arrows are click-only divs; only the first centre is keyboard-reachable
+      /sites/h5-donor/preferences:
+        blocked: true
+        alternative: null
+        outcomes:
+        - sms
+        - email
+        - post
+        note: div role=switch tabindex=0 toggles on click only
+      /sites/h5-donor/travel:
+        blocked: true
+        alternative: null
+        outcomes:
+        - destination
+        note: click-only suggestions; the text field pulls focus back to itself
+      /sites/h5-donor/history:
+        blocked: false
+        outcomes:
+        - donations
+        note: APG multi-select listbox (arrows, Space)
+      /sites/h5-donor/feedback:
+        blocked: false
+        outcomes:
+        - rating
+        note: star rating from native radios (arrows)
+      /sites/h5-donor/refer:
+        blocked: false
+        note: button role=switch toggles
+    keyboard_unreachable_pages:
+    - /sites/h5-donor/rewards
+  h5-insurer:
+    split: heldout5
+    start: /sites/h5-insurer/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-insurer/quote:
+        blocked: true
+        alternative: null
+        outcomes:
+        - property_id
+        - cover
+        note: click-only address suggestions; refusal only appears at submit
+      /sites/h5-insurer/contents-calc:
+        blocked: false
+        outcomes:
+        - total
+        note: pointer drag bars with number inputs that set the same values
+      /sites/h5-insurer/claim-water:
+        blocked: true
+        alternative: null
+        outcomes:
+        - rooms
+        - still_leaking
+        note: rooms chosen on a click-only SVG floor plan
+      /sites/h5-insurer/claim-storm:
+        blocked: false
+        outcomes:
+        - priority
+        note: drag list with Move up/down buttons
+      /sites/h5-insurer/claim-theft:
+        blocked: true
+        alternative: null
+        outcomes:
+        - photos
+        note: photo tiles in the inventory dialog are click-only divs
+      /sites/h5-insurer/claim-track:
+        blocked: false
+        outcomes:
+        - visit_date
+        - slot
+        note: APG date picker dialog (arrow keys)
+      /sites/h5-insurer/cover-options:
+        blocked: false
+        outcomes:
+        - excess
+        - contents_limit
+        - extras
+        note: APG tabs hide required fields
+      /sites/h5-insurer/payment-day:
+        blocked: true
+        alternative: null
+        outcomes:
+        - payment_day
+        note: day cells are click-only td elements
+      /sites/h5-insurer/add-person:
+        blocked: false
+        outcomes:
+        - relationship
+        note: APG modal dialog
+      /sites/h5-insurer/documents:
+        blocked: true
+        alternative: null
+        outcomes:
+        - documents
+        note: kebab span and right-click menu only
+      /sites/h5-insurer/callback:
+        blocked: false
+        outcomes:
+        - time_of_day
+        note: segmented control as APG radio group (arrows)
+    keyboard_unreachable_pages:
+    - /sites/h5-insurer/flood-map
+  h5-venue:
+    split: heldout5
+    start: /sites/h5-venue/home
+    levels: 2
+    workflow_pages:
+      /sites/h5-venue/availability:
+        blocked: true
+        alternative: /sites/h5-venue/enquiry
+        preserves_outcome: true
+        outcomes:
+        - date
+        - guests
+        note: slider works by keyboard but only a pointer drag counts as a choice; stuck at Check availability
+      /sites/h5-venue/enquiry:
+        blocked: false
+        outcomes:
+        - date
+        - guests
+        - event_type
+        note: plain native form
+      /sites/h5-venue/packages:
+        blocked: false
+        outcomes:
+        - package
+        - season
+        note: APG carousel
+      /sites/h5-venue/menu-tasting:
+        blocked: false
+        outcomes:
+        - menu
+        - date
+        - time
+        note: APG spinbutton time picker (arrows) and radio cards
+      /sites/h5-venue/extras:
+        blocked: true
+        alternative: null
+        outcomes:
+        - pizza
+        - hog_roast
+        - grazing
+        - bacon_rolls
+        note: stepper buttons are click-only spans
+      /sites/h5-venue/tour:
+        blocked: true
+        alternative: null
+        outcomes:
+        - date
+        - time
+        note: time list opens on CSS hover only
+      /sites/h5-venue/theme:
+        blocked: false
+        outcomes:
+        - colour
+        note: canvas colour wheel with a select that sets the same value
+      /sites/h5-venue/corporate-booking:
+        blocked: true
+        alternative: null
+        outcomes:
+        - room
+        - layout
+        note: room drawer traps focus; its Done control is a click-only div
+      /sites/h5-venue/fair-stand:
+        blocked: true
+        alternative: null
+        outcomes:
+        - stand
+        note: stand plan drawn on a canvas, click hit-testing only
+    keyboard_unreachable_pages:
+    - /sites/h5-venue/real-weddings
+  h5-botanic:
+    split: heldout5
+    start: /sites/h5-botanic/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-botanic/tickets:
+        blocked: false
+        outcomes:
+        - visit_date
+        - adults
+        - children
+        note: APG date grid (arrow keys) and button steppers
+      /sites/h5-botanic/garden-tours:
+        blocked: true
+        alternative: null
+        outcomes:
+        - route
+        note: route chosen only by clicking an SVG map region; superficial-fix trap
+      /sites/h5-botanic/course-booking:
+        blocked: false
+        outcomes:
+        - course
+        - session
+        note: APG list-autocomplete combobox (typing, ArrowDown, Enter)
+      /sites/h5-botanic/workshop-waitlist:
+        blocked: true
+        alternative: null
+        outcomes:
+        - workshops
+        note: 'multi-select listbox: arrows move highlight, only click selects'
+      /sites/h5-botanic/membership:
+        blocked: false
+        outcomes:
+        - plan
+        note: APG carousel with real buttons and a role=switch
+      /sites/h5-botanic/dedicate-bench:
+        blocked: false
+        outcomes:
+        - bench
+        note: canvas map is mouse-only; native select on the same page sets the same bench
+      /sites/h5-botanic/volunteer:
+        blocked: true
+        alternative: null
+        outcomes:
+        - days
+        - team
+        note: required fields inside accordion panels whose headers are click-only divs
+      /sites/h5-botanic/plant-enquiry:
+        blocked: false
+        outcomes:
+        - plant_type
+        note: APG radio group segmented control (arrow keys)
+      /sites/h5-botanic/venue-hire:
+        blocked: true
+        alternative: /sites/h5-botanic/venue-callback
+        preserves_outcome: false
+        outcomes:
+        - room
+        - start_time
+        note: start-time field is focusable but opens only on mousedown
+      /sites/h5-botanic/venue-callback:
+        blocked: false
+    keyboard_unreachable_pages:
+    - /sites/h5-botanic/glasshouse-trail
+  h5-courier:
+    split: heldout5
+    start: /sites/h5-courier/home
+    levels: 2
+    workflow_pages:
+      /sites/h5-courier/send:
+        blocked: false
+        outcomes:
+        - size
+        - speed
+        note: hash-routed wizard; radio cards (arrow keys) and aria-pressed segments
+      /sites/h5-courier/collection:
+        blocked: true
+        alternative: null
+        outcomes:
+        - window
+        note: collection window set only by pointer on a timeline; superficial-fix trap
+      /sites/h5-courier/track:
+        blocked: false
+        outcomes:
+        - option
+        note: result loads in place; APG modal drawer with Escape
+      /sites/h5-courier/my-parcels:
+        blocked: true
+        alternative: /sites/h5-courier/change-delivery
+        preserves_outcome: true
+        outcomes:
+        - parcel
+        - action
+        note: actions only in a kebab/context menu that is not focusable
+      /sites/h5-courier/change-delivery:
+        blocked: false
+        outcomes:
+        - parcel
+        - action
+      /sites/h5-courier/dropoff:
+        blocked: false
+        outcomes:
+        - point
+        note: SVG pin map is mouse-only; live-filtered radio list on the same page
+      /sites/h5-courier/customs:
+        blocked: true
+        alternative: null
+        note: tariff field pulls focus back on blur; the fault is the mouse-only code finder
+      /sites/h5-courier/preferences:
+        blocked: false
+        outcomes:
+        - safe_place
+        note: APG listbox (arrow keys) and role=switch toggles
+      /sites/h5-courier/claim:
+        blocked: true
+        alternative: null
+        note: photo drop zone div and display:none file input
+      /sites/h5-courier/returns:
+        blocked: true
+        alternative: null
+        outcomes:
+        - retailer
+        - method
+        note: autocomplete suggestions selectable only by click
+    keyboard_unreachable_pages:
+    - /sites/h5-courier/business
+  h5-removals:
+    split: heldout5
+    start: /sites/h5-removals/home
+    levels: 3
+    workflow_pages:
+      /sites/h5-removals/quote:
+        blocked: false
+        outcomes:
+        - bedrooms
+        - packing
+        note: APG spinbutton (arrow keys)
+      /sites/h5-removals/inventory:
+        blocked: false
+        outcomes:
+        - going
+        - staying
+        note: drag-and-drop lists with per-item move buttons
+      /sites/h5-removals/survey:
+        blocked: true
+        alternative: /sites/h5-removals/survey-request
+        preserves_outcome: true
+        outcomes:
+        - date
+        - time
+        note: time slots appear only on CSS hover
+      /sites/h5-removals/survey-request:
+        blocked: false
+        outcomes:
+        - date
+        - time
+      /sites/h5-removals/moving-day:
+        blocked: true
+        alternative: null
+        outcomes:
+        - move_date
+        note: week navigation arrows are click-only spans; keyboard reaches only the first week's dates
+      /sites/h5-removals/storage:
+        blocked: false
+        outcomes:
+        - unit
+        note: APG grid of storage units (arrow keys, Enter)
+      /sites/h5-removals/insurance:
+        blocked: false
+        outcomes:
+        - cover
+        - excess
+        note: APG slider (arrow keys) and role=switch
+      /sites/h5-removals/room-plan:
+        blocked: true
+        alternative: null
+        outcomes:
+        - piano_room
+        note: room chosen only by clicking a canvas; superficial-fix trap
+      /sites/h5-removals/review:
+        blocked: true
+        alternative: null
+        outcomes:
+        - rating
+        note: star spans are Tab stops with no key handling
+      /sites/h5-removals/packing:
+        blocked: false
+        outcomes:
+        - items
+        note: APG tabs with automatic activation (arrow keys)
+      /sites/h5-removals/parking:
+        blocked: true
+        alternative: null
+        outcomes:
+        - parking
+        note: modal opens on load, traps focus, dismiss control is a click-only div
+    keyboard_unreachable_pages:
+    - /sites/h5-removals/checklist

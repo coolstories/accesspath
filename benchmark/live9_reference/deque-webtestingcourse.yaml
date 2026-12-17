@@ -1,0 +1,244 @@
+site: deque-webtestingcourse
+audited_at: "2026-12-12T16:04:27Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58 (Python) from backend/.venv, viewport 1280x860.
+  Each mouse attempt and each keyboard attempt ran in its own fresh browser context loaded from
+  http://webtestingcourse.dequecloud.com/. Safety routing (scripts/deque-webtestingcourse/safety.py) aborts and logs
+  every POST/PUT/PATCH/DELETE, every WebSocket (context.route_web_socket) and every top-level navigation off
+  host webtestingcourse.dequecloud.com. Page loads were spaced at least 2.2 s apart. Nothing was aborted in the
+  final run (SAFETY LOG empty). There was no HTTP 429 and no bot challenge. The only form, the site search, is a GET to search.php in
+  scope (the brief allows this). It was submitted with the generic word "laptop", and mouse and keyboard sent the same
+  parameters (q=laptop&go=GO). Keyboard attempts used only page.keyboard.press/type (Tab, Shift+Tab, Enter, Space).
+  document.activeElement was read by script for inspection only, never used to act. Files read: served index.html,
+  desktops.php (saved by a plain same-site GET), styles/*.css, rendered DOM (all under
+  scripts/deque-webtestingcourse/source/). The only page script is an inline jQuery row-striping snippet; jQuery comes
+  from code.jquery.com. Scripts: recon.py (inventory and Tab order, recon_output.txt) and audit.py (all tasks,
+  raw output in audit_output.txt, structured results in results.json).
+  Task selection: the start page has 30 in-scope links, a search form and one non-link clickable span. Many links lead to the same page,
+  so the 15 tasks cover the search, the six top-navigation links, the image-strip image link, one laptop and one desktop footer
+  link, the four "Test Course Materials" links and the "Photo Credits" span. Not made separate tasks: the logo and copyright "Gefälscht" links
+  (to /), the three "Continue Reading" links, the inline "this page" link, the other image links, laptop2/3 and desktop2/3, and the long footer
+  Cart and Support links. The script checked that all 30 start-page anchors are reached by Tab (tab coverage 30/30). The
+  "contact Deque Systems" link (www.deque.com, target=_blank) is out of scope and was not followed.
+tasks:
+  - id: site-search
+    task: Search the site for a generic word using the top search box.
+    page: /
+    controls: >
+      form[action="search.php"][method=get] > input[type=text][name=q] (no label element, only a fieldset legend
+      "Site Search"; default value "Search the site…" cleared by an inline onfocus handler) and input#go[type=submit][value=GO].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: clicked the field (value cleared from "Search the site…" to ""), typed "laptop" and clicked GO. The page went to
+      /search.php?q=laptop&go=GO, which shows "You searched for: laptop". Keyboard: Tab x2 focused the input. Its value was
+      cleared on focus. Typed "laptop" and pressed Enter, giving /search.php?q=laptop&go=GO. Second keyboard route: Tab from the field
+      focused input#go, and Space submitted to the same URL. Mouse and keyboard sent identical parameters (q=laptop, go=GO).
+    judgement: ""
+    notes: >
+      The input has no programmatic label (it relies on a prefilled value and a legend). This does not stop keyboard use.
+  - id: nav-home
+    task: Open Home from the top navigation bar.
+    page: /
+    controls: >
+      #topnav ul li.active > a[href="/index.php"] "Home"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /index.php ("Welcome to Gefälscht CompuTech"). Keyboard: Tab x4 focused a[href="/index.php"], and Enter
+      led to /index.php.
+    judgement: ""
+    notes: ""
+  - id: nav-laptops
+    task: Open Laptops & Notebooks from the top navigation bar.
+    page: /
+    controls: >
+      #topnav a[href="/laptopsandnotebooks.php"] "Laptops & Notebooks"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /laptopsandnotebooks.php (h1 "Laptops & Notebooks"). Keyboard: Tab x5 focused the link, and Enter led to the
+      same page.
+    judgement: ""
+    notes: ""
+  - id: nav-desktops
+    task: Open Desktops from the top navigation bar.
+    page: /
+    controls: >
+      #topnav a[href="/desktops.php"] "Desktops"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /desktops.php (h1 "Desktops"). Keyboard: Tab x6 focused the link, and Enter led to /desktops.php.
+    judgement: ""
+    notes: ""
+  - id: nav-cart
+    task: Open Cart from the top navigation bar.
+    page: /
+    controls: >
+      #topnav a[href="/cart.php"] "Cart"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /cart.php. Keyboard: Tab x7 focused the link, and Enter led to /cart.php.
+    judgement: ""
+    notes: ""
+  - id: nav-support
+    task: Open Support from the top navigation bar.
+    page: /
+    controls: >
+      #topnav a[href="/support.php"] "Support"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /support.php. Keyboard: Tab x8 focused the link, and Enter led to /support.php.
+    judgement: ""
+    notes: ""
+  - id: nav-contact
+    task: Open Contact from the top navigation bar.
+    page: /
+    controls: >
+      #topnav li.last > a[href="/contact.php"] "Contact"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /contact.php. Keyboard: Tab x9 focused the link, and Enter led to /contact.php.
+    judgement: ""
+    notes: ""
+  - id: image-link-desktops
+    task: Open the Desktops page via the first picture in the image strip.
+    page: /
+    controls: >
+      #imageline li:first-child > a[href="desktops.php"] wrapping img[src="images/site/small174-1.jpg"] with no alt
+      (the link has no accessible name).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /desktops.php. Keyboard: Tab x15 focused the image link (activeElement
+      <a href="desktops.php"><img ...></a>), and Enter led to /desktops.php.
+    judgement: ""
+    notes: >
+      The link has no accessible name because the img has no alt. This is a screen-reader problem, not a keyboard block. The
+      Tab order also visits the image strip (tab stops 15-19) after the "Continue Reading" links.
+  - id: footer-laptop1
+    task: Open the Fregatte 17 laptop product page from the footer.
+    page: /
+    controls: >
+      #footer .footbox a[href="laptop1.php"] "Fregatte 17"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /laptop1.php. Keyboard: Tab x20 focused the link, and Enter led to /laptop1.php.
+    judgement: ""
+    notes: "Abgenutzt 15 and Backstein 21 (laptop2/3.php) are the same kind of link; both are in the Tab order (stops 21-22)."
+  - id: footer-desktop1
+    task: Open the Beschissen 750 desktop product page from the footer.
+    page: /
+    controls: >
+      #footer .footbox a[href="desktop1.php"] "Beschissen 750"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /desktop1.php. Keyboard: Tab x23 focused the link, and Enter led to /desktop1.php.
+    judgement: ""
+    notes: "Rindviecher 1000 and Verrottet 875 (desktop2/3.php) are the same kind of link; both are in the Tab order (stops 24-25)."
+  - id: footer-dragon-cheat-sheet
+    task: Open the Dragon Cheat Sheet from the footer Test Course Materials list.
+    page: /
+    controls: >
+      #footer a[href="/dragoncheatsheet.php"] "Dragon Cheat Sheet"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /dragoncheatsheet.php. Keyboard: Tab x26 focused the link, and Enter led to /dragoncheatsheet.php.
+    judgement: ""
+    notes: ""
+  - id: footer-jaws-cheat-sheet
+    task: Open the JAWS Cheat Sheet from the footer Test Course Materials list.
+    page: /
+    controls: >
+      #footer a[href="/jawscheatsheet.php"] "JAWS Cheat Sheet"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /jawscheatsheet.php. Keyboard: Tab x27 focused the link, and Enter led to /jawscheatsheet.php.
+    judgement: ""
+    notes: ""
+  - id: footer-sample-test-case-template
+    task: Open the Sample Test Case Template from the footer Test Course Materials list.
+    page: /
+    controls: >
+      #footer a[href="/sampletestcasetemplate.php"] "Sample Test Case Template"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /sampletestcasetemplate.php. Keyboard: Tab x28 focused the link, and Enter led to /sampletestcasetemplate.php.
+    judgement: ""
+    notes: ""
+  - id: footer-sample-issue-template
+    task: Open the Sample Issue Template from the footer Test Course Materials list.
+    page: /
+    controls: >
+      #footer a[href="/sampleissuetemplate.php"] "Sample Issue Template"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse click led to /sampleissuetemplate.php. Keyboard: Tab x29 focused the link, and Enter led to /sampleissuetemplate.php.
+    judgement: ""
+    notes: ""
+  - id: footer-photo-credits
+    task: Open the Photo Credits page from the footer Test Course Materials list.
+    page: /
+    controls: >
+      #footer li > span.pseudolink[onclick="location.href='/photocredits.php'"] "Photo Credits". It is a span with no href,
+      no tabindex (tabIndex -1 by default), no role and no key handler, styled with cursor:pointer to look like a link.
+    mouse: completed
+    keyboard: passable
+    blocked_at: "Same control: the span is never focusable. Forward Tab goes from 'Sample Issue Template' (stop 29) straight to the footer Cart link (stop 30); a full forward and backward Tab cycle never focuses it."
+    keyboard_route: "other route: Desktops page (one link away) has a real <a href=\"/photocredits.php\"> in its #column 'Test Course Materials' sidebar"
+    evidence: >
+      Mouse: clicked the span, and the inline onclick set location.href, which led to /photocredits.php. Keyboard, same control: a full forward Tab
+      cycle (33 stops: the logo, the search input, GO, the six nav links, ..., 'Sample Issue Template', then the footer Cart and Support links, the
+      copyright link and BODY) never reached the span. A Shift+Tab cycle never reached it either. After focusing 'Sample Issue Template', Tab
+      moves to a[href="cart.php"], and the URL stays /. So the footer control cannot be used from the keyboard. Keyboard, other
+      route: from /, Tab x6 focused the Desktops nav link, and Enter led to /desktops.php. Then Tab x25 focused
+      #column a[href="/photocredits.php"] "Photo Credits", and Enter led to /photocredits.php. The outcome was reached by keyboard only.
+      Other pages checked for a real link: support.php, contact.php, laptopsandnotebooks.php, cart.php and the search results have only
+      the span; desktops.php has the real link (plus the span in its footer). The photocredits.php page itself has no
+      a[href*=photocredits].
+    judgement: >
+      Marked passable because the brief counts another in-scope route to the same outcome. The footer control is
+      not keyboard-operable (a non-focusable span with an onclick). A keyboard-only user on the start page cannot activate it and has to
+      know or find that the Desktops page sidebar links to the same page. If scoring considers only the control on the start page,
+      this task is blocked at "never focusable".
+    notes: >
+      This is the only non-link click target on the start page (the only non-native element with cursor:pointer).

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clinic appointment request (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Harbor Health Network</span>
+  <nav aria-label="Main"><a href="#find-care">Find care</a><a href="#locations">Locations</a><a href="#billing">Billing</a><a href="#sign-in">Sign in</a></nav>
+</header>
+<main>
+  <h1>Request a clinic appointment</h1>
+  <form id="appt" novalidate>
+    <div class="field"><label for="patient">Patient name</label><input id="patient" type="text" autocomplete="off"></div>
+    <div class="field"><label for="visit">Visit type</label>
+      <select id="visit"><option value="">Select</option><option>Annual check-up</option><option>Vaccination</option><option>Follow-up visit</option></select></div>
+    <div class="field relative"><label for="adate">Appointment date</label>
+      <input id="adate" type="text" readonly aria-describedby="adate-hint" placeholder="No date chosen">
+      <button type="button" id="adate-btn" class="secondary">Choose appointment date</button>
+      <div class="hint" id="adate-hint">Use the button to pick a date.</div></div>
+    <button type="submit">Request appointment</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  Widgets.datePicker({ input: document.getElementById('adate'), button: document.getElementById('adate-btn'), mode: 'apg', initialMonth: '2026-08' });
+  Bench.wire(document.getElementById('appt'), () => {
+    const f = { patient: Bench.val('patient'), visit_type: Bench.val('visit'), date: Bench.isoFromUS(Bench.val('adate')) };
+    if (!f.patient || !f.visit_type || !f.date) return 'Please complete every field.';
+    return f;
+  }, 'Appointment requested');
+</script>
+</body>
+</html>

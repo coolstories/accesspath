@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Newsletter (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body>
+<div id="consent" role="region" aria-label="Cookie consent"><p>This site uses cookies.</p>
+<button type="button" id="accept">Accept all cookies</button></div>
+<main><h1>Newsletter</h1>
+<p>Test fixture for outcome rules: a consent click and a draft save send requests, but neither is the task's outcome.</p>
+<label for="name">Name</label> <input id="name" autocomplete="off">
+<button type="button" id="draft">Save draft</button>
+<button type="button" id="tips">Show tips</button>
+<p id="tip" hidden>Tip: drafts are kept for a week.</p>
+<form method="post" action="/sites/api/submit"><input type="hidden" name="list" value="weekly">
+<button type="submit">Join the waiting list</button></form>
+</main>
+<script>
+document.getElementById('accept').addEventListener('click', () => {
+  fetch('/sites/api/submit', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({consent: 'all'})}).catch(() => {});
+  document.getElementById('consent').hidden = true; });
+document.getElementById('draft').addEventListener('click', () => {
+  fetch('/sites/api/submit', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({draft: document.getElementById('name').value})}).catch(() => {}); });
+document.getElementById('tips').addEventListener('click', () => { document.getElementById('tip').hidden = false; });
+</script></body></html>

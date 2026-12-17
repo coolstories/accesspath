@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a concert robe | Wrenhollow Community Choir</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f6f1f8; }
+.site-header { background: #4a2559; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #ead7f2; }
+main { border-color: #dccbe4; }
+button, .btn { background: #6b3a80; border-color: #4a2559; border-radius: 4px; }
+.links-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.links-list li { border: 1px solid #dccbe4; padding: 10px 12px; background: #fcf9fd; }
+.links-list a { color: #4a2559; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #5b4c61; }
+.about { position: relative; color: #ead7f2; margin-left: auto; cursor: default; }
+.about-panel { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #b89cc5; padding: 6px 0; min-width: 180px; z-index: 40; }
+.about-panel a { display: block; padding: 6px 12px; color: #4a2559; }
+
+.swatches { display: flex; gap: 12px; margin-top: 6px; }
+.swatch { width: 44px; height: 44px; border-radius: 50%; cursor: pointer; border: 3px solid #fff; box-shadow: 0 0 0 1px #8a8f96; }
+.swatch.on { box-shadow: 0 0 0 3px #c4570c; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-choir/home">Wrenhollow Community Choir</a><nav aria-label="Main"><a href="/sites/h6-choir/concerts">Concerts</a><a href="/sites/h6-choir/sing">Sing with us</a><a href="/sites/h6-choir/members">Members</a><a href="/sites/h6-choir/support">Support</a></nav></header>
+<main>
+
+<h1>Order a concert robe</h1><p class="lede">Robes are made to order by a local seamstress. Allow four weeks.</p>
+<form id="f" novalidate>
+<div class="field"><span class="label">Colour: <span id="sw-name">Midnight</span></span>
+<div class="swatches"><span class="swatch" data-colour="Midnight" title="Midnight" style="background:#1d2a4a"></span><span class="swatch" data-colour="Burgundy" title="Burgundy" style="background:#6e1f33"></span><span class="swatch" data-colour="Forest" title="Forest" style="background:#1f4d34"></span></div></div>
+<div class="field"><label for="rb-size">Size</label><select id="rb-size"><option value="">Choose a size</option><option>Small</option><option>Medium</option><option>Large</option><option>Extra large</option></select></div>
+<div class="field"><label for="rb-name">Name</label><input type="text" id="rb-name"></div>
+<button type="submit">Order my robe</button>
+</form>
+
+</main>
+<footer class="site-footer"><span>Wrenhollow Community Choir, rehearsing on Tuesdays (synthetic site).</span></footer>
+<script>
+
+let colour = 'Midnight';
+function setColour(n) {
+  colour = n; document.getElementById('sw-name').textContent = n;
+  document.querySelectorAll('.swatch').forEach((s) => s.classList.toggle('on', s.dataset.colour === n));
+}
+document.querySelectorAll('.swatch').forEach((s) => s.addEventListener('click', () => setColour(s.dataset.colour)));
+setColour('Midnight');
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('rb-size')) return 'Choose a size.';
+  if (!Bench.val('rb-name')) return 'Enter your name.';
+  return { colour, size: Bench.val('rb-size'), name: Bench.val('rb-name') };
+}, 'Robe ordered');
+
+</script>
+</body>
+</html>

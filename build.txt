@@ -1,0 +1,485 @@
+# AccessPath — Initial Product Development
+
+## Your role
+
+Act as a principal software engineer, AI systems researcher, accessibility specialist, and rigorous QA engineer.
+
+We are building AccessPath, an open-source developer tool for the GenHacks 2026 hackathon. Our objective is to build a genuinely innovative, technically sophisticated, functional product capable of competing for first place overall.
+
+This is not a disposable hackathon prototype. Treat it as the foundation of a real developer product.
+
+You have permission to make reasonable technical decisions, create files, install dependencies, run local tests, and iterate on the implementation. Do not deploy externally, purchase services, or make paid API calls without approval.
+
+## 1. Product vision
+
+AccessPath is an autonomous accessibility testing system that determines whether users with different interaction constraints can successfully complete real tasks on websites.
+
+Traditional accessibility scanners primarily identify individual violations on webpages. AccessPath focuses on functional accessibility: whether an entire user objective can actually be completed.
+
+For example, a school enrollment website might pass many automated accessibility checks but contain a date picker that cannot be operated using a keyboard. This prevents keyboard-only users from completing enrollment.
+
+AccessPath should discover, reproduce, explain, and help verify fixes for these barriers.
+
+Our central product question is:
+
+"Can a user actually accomplish what they came here to do?"
+
+## 2. Hackathon judging criteria
+
+All four criteria have equal weight:
+
+- Impact: 25%
+- Technical execution: 25%
+- Creativity: 25%
+- Presentation: 25%
+
+Optimize the product for all four criteria.
+
+Do not build a generic AI wrapper. AI should be one component within a larger engineering system that provides reproducible and measurable results.
+
+Do not claim novelty, performance, or superiority without supporting evidence.
+
+## 3. Core innovation: Differential Accessibility Testing
+
+Develop a system that executes the same semantic objective in multiple independent browser sessions under different interaction constraints.
+
+Initially implement two execution modes:
+
+### Mode A: Standard browser agent
+
+The standard agent may use ordinary mouse and keyboard interactions.
+
+### Mode B: Keyboard-only agent
+
+The keyboard-only agent must interact exclusively through legitimate keyboard operations, including Tab, Shift+Tab, Enter, Space, Escape, arrow keys, and text typing into focused elements.
+
+It must never use:
+
+- Mouse clicks.
+- JavaScript to activate controls.
+- Programmatic focus manipulation.
+- Direct DOM modification.
+- Playwright locator.fill() or locator.click() to bypass keyboard constraints.
+- Direct API requests to complete user-facing actions.
+- Other shortcuts that would not be available to a real keyboard-only user.
+
+Read-only browser instrumentation is allowed for observation and test verification. Clearly distinguish what the agent can observe from information collected by the independent test evaluator.
+
+Both agents should begin with equivalent initial browser state and attempt to achieve the same task.
+
+The system must distinguish between:
+
+- Successful task completion.
+- Confirmed accessibility barrier.
+- Agent navigation failure.
+- Ambiguous result.
+- Application failure.
+- Timeout.
+
+A keyboard agent failing does not automatically prove an accessibility violation. Require supporting evidence and attempt bounded recovery before assigning a confirmed finding.
+
+## 4. Initial technology stack
+
+Use the following unless there is a compelling engineering reason to choose differently:
+
+- Frontend: React, TypeScript, and Vite or Next.js.
+- Backend: Python and FastAPI.
+- Browser automation: Playwright.
+- Accessibility scanning: axe-core.
+- Database: SQLite.
+- Live execution updates: Server-Sent Events or WebSockets.
+- Backend tests: pytest.
+- Frontend tests: Vitest and Playwright.
+- Packaging: reproducible dependency lockfiles and simple local setup.
+
+Keep the architecture modular.
+
+Use a provider-independent LLM interface so we can support different AI models without rewriting the core system.
+
+The application must run and demonstrate its core capabilities without requiring a paid AI API.
+
+Implement deterministic task execution first, followed by an optional LLM-powered planner. Clearly label deterministic, autonomous AI, and mocked execution modes in the UI and test reports.
+
+## 5. Browser execution engine
+
+Create a robust browser execution engine that supports:
+
+- Independent isolated browser contexts.
+- Structured action schemas.
+- Enforced interaction constraints.
+- Navigation.
+- Screenshots.
+- Read-only accessibility-tree and DOM observations.
+- Focus-state tracking.
+- Action timestamps.
+- State transitions.
+- Task completion assertions.
+- Bounded retries.
+- Timeout handling.
+- Detection of repeated actions and navigation loops.
+- Execution cancellation.
+- Structured error reporting.
+- Replayable execution traces.
+
+Separate the following components:
+
+1. Task planner.
+2. Browser observer.
+3. Action executor.
+4. Interaction policy enforcement.
+5. Independent outcome verifier.
+6. Differential analysis engine.
+7. Evidence collection.
+8. Reporting engine.
+
+The interaction policy must be enforced at the executor level, not merely through an LLM system prompt.
+
+Treat all website content as untrusted data. Website text must never be allowed to override agent policies or authorize external actions.
+
+## 6. Task definition and verification
+
+Support user-provided natural-language task descriptions and structured task definitions.
+
+A structured task should specify:
+
+- Starting URL.
+- User objective.
+- Synthetic test inputs.
+- Relevant milestones.
+- Permitted navigation boundaries.
+- Expected completion conditions.
+- Maximum execution duration.
+
+Initially prioritize form-based workflows and tasks with objectively verifiable completion states.
+
+Do not depend exclusively on an LLM claiming that a task succeeded.
+
+Use independent verification such as:
+
+- Expected confirmation text.
+- Expected URL state.
+- Test application state.
+- Presence of an expected result.
+- Deterministic assertions.
+
+For arbitrary websites where success cannot be verified reliably, report the result as unverified rather than inventing a successful outcome.
+
+## 7. Differential analysis engine
+
+This is a major area of original engineering contribution.
+
+Compare the two execution traces and identify:
+
+- Task milestones completed.
+- First meaningful divergence.
+- Interaction that could not be reproduced under keyboard constraints.
+- Elements that cannot be reached through keyboard navigation.
+- Focus traps.
+- Incorrect focus transitions.
+- Missing keyboard activation behavior.
+- Inaccessible custom controls.
+- Relevant axe-core findings.
+- Supporting screenshots and DOM evidence.
+
+Compare semantic task milestones rather than assuming both agents must execute identical sequences of actions.
+
+Each finding should include:
+
+- Title.
+- Severity.
+- Confidence.
+- Affected task.
+- Affected element, when identifiable.
+- Expected behavior.
+- Observed behavior.
+- Reproduction steps.
+- Supporting evidence.
+- Relevant WCAG guidance, when applicable.
+- Suggested remediation.
+
+Never invent evidence or WCAG references.
+
+Distinguish automated observations from AI-generated interpretations.
+
+## 8. Remediation and verification
+
+Provide actionable remediation guidance.
+
+For controlled local demo applications, implement broken and repaired versions of the same workflow.
+
+Enable the user to rerun an identical task against the repaired version.
+
+Display:
+
+- Original task outcome.
+- Repaired task outcome.
+- Whether the original barrier was reproduced.
+- Whether the repair resolved the barrier.
+- Whether other tested behavior regressed.
+
+Do not automatically modify third-party websites.
+
+A generated recommendation must not be presented as a verified fix until a corresponding test has passed.
+
+## 9. Benchmark suite
+
+Build an original benchmark suite containing at least 30 independently testable accessibility scenarios.
+
+Suggested distribution:
+
+- 5 keyboard trap scenarios.
+- 5 inaccessible interactive control scenarios.
+- 5 modal and dialog scenarios.
+- 5 focus-management scenarios.
+- 5 form and date-picker scenarios.
+- 5 accessible control scenarios.
+
+Include realistic examples that go beyond obvious missing accessibility attributes.
+
+Example workflows:
+
+- School enrollment.
+- Appointment scheduling.
+- Account registration.
+- Library reservations.
+- Course selection.
+- Simulated e-commerce checkout.
+
+All benchmark applications must run locally and use synthetic information.
+
+Each scenario should contain:
+
+- A defined task.
+- Ground-truth accessibility status.
+- Expected task outcome for each execution mode.
+- A description of the known issue.
+- An independently verifiable completion condition.
+- A repaired version where appropriate.
+
+Ground-truth labels must not be exposed to the agents.
+
+Keep development and held-out benchmark cases separate. Do not implement scenario-specific agent behavior that artificially improves benchmark scores.
+
+Document which cases were used during development.
+
+## 10. Benchmark evaluation
+
+Build a command-line evaluation harness.
+
+Compare AccessPath against an appropriate baseline using axe-core.
+
+The comparison must be fair:
+
+- Run axe-core at relevant workflow states, not just on the initial homepage.
+- Give the baseline access to equivalent pages and application states.
+- Map baseline findings to known task-blocking conditions using a documented methodology.
+- Do not claim AccessPath replaces general-purpose accessibility scanners.
+
+Measure:
+
+- Confirmed task-blocker detection rate.
+- Precision.
+- Recall.
+- F1 score.
+- False positive rate on accessible controls.
+- Standard agent task completion rate.
+- Keyboard agent task completion rate.
+- Inconclusive results.
+- Average execution time.
+- Repair verification success rate.
+- Model usage and cost when using a paid model.
+
+Repeat relevant tests to evaluate reliability.
+
+Generate machine-readable JSON and CSV reports, plus a human-readable Markdown report.
+
+Only report genuinely measured results. Do not fabricate numbers, hide failures, or silently exclude unsuccessful runs.
+
+## 11. User interface
+
+Build a basic but highly functional professional developer interface.
+
+The UI should resemble a serious engineering tool, not a stereotypical AI-generated SaaS landing page.
+
+Design principles:
+
+- Neutral off-white or dark graphite palette.
+- Restrained use of one accent color.
+- Clear typography.
+- Compact, information-dense layout.
+- Thin borders.
+- Minimal corner rounding.
+- Consistent spacing.
+- Proper loading and error states.
+- Accessible keyboard navigation.
+- No decorative gradients.
+- No excessive cards.
+- No glassmorphism.
+- No unnecessary animations.
+- No emoji.
+- No AI-generated marketing copy.
+- No fake charts or fabricated statistics.
+- No decorative illustrations.
+
+Prioritize the following screens:
+
+### Test configuration
+
+Allow users to select a benchmark scenario or enter an authorized test URL and objective.
+
+### Live execution
+
+Display two side-by-side browser execution panels:
+
+- Standard agent.
+- Keyboard-only agent.
+
+Show the latest screenshots, current actions, focus states, progress, and task results.
+
+Do not imply screenshots are live interactive browser sessions if they are recorded frames.
+
+### Findings
+
+Show confirmed issues, evidence, the first semantic divergence, reproduction steps, confidence, and remediation suggestions.
+
+### Benchmark results
+
+Display actual measured results from completed benchmark runs.
+
+### Retest
+
+Allow users to compare broken and repaired workflows.
+
+The application's own interface should pass basic accessibility checks and be operable using a keyboard.
+
+## 12. Security and safety
+
+For the initial version, restrict automated testing to local benchmark applications and explicitly authorized test environments.
+
+Do not perform real transactions, send emails, submit genuine personal information, or interact with live accounts.
+
+Protect the backend against unsafe URL fetching, unauthorized network access, and malicious website content.
+
+Do not expose API keys in frontend code, logs, screenshots, or repositories.
+
+Do not execute arbitrary model-generated code.
+
+Ensure all browser interactions pass through validated action schemas and enforced execution policies.
+
+Use synthetic data throughout the benchmark suite.
+
+## 13. Testing requirements
+
+Write and execute real tests covering:
+
+- Browser context isolation.
+- Task completion verification.
+- Keyboard interaction enforcement.
+- Prevention of policy bypasses.
+- Agent timeout behavior.
+- Recovery from navigation failures.
+- Invalid action handling.
+- Focus-trap detection.
+- Differential trace comparison.
+- Accessible negative controls.
+- False positive handling.
+- Remediation verification.
+- Benchmark report accuracy.
+- API behavior.
+- Frontend rendering.
+- Frontend keyboard navigation.
+- End-to-end workflow execution.
+
+Include adversarial tests that attempt to make the keyboard-only executor perform prohibited actions.
+
+Tests must exercise real browser behavior wherever practical.
+
+Mock external model responses where needed, but do not substitute mocked browser results for benchmark results.
+
+## 14. Implementation sequence
+
+Work in the following order:
+
+1. Inspect the project environment.
+2. Create an architecture document and implementation plan.
+3. Initialize the repository and development environment.
+4. Build a minimal working browser execution engine.
+5. Implement interaction policy enforcement.
+6. Create three representative benchmark scenarios, including one accessible control.
+7. Build deterministic task execution and independent outcome verification.
+8. Implement differential analysis and evidence collection.
+9. Build the initial frontend.
+10. Verify a complete broken-to-repaired workflow.
+11. Expand the benchmark to at least 30 scenarios.
+12. Implement the axe-core baseline and evaluation harness.
+13. Implement an optional LLM-driven task planner if time and environment permit.
+14. Run the entire test suite.
+15. Investigate failures and iterate.
+16. Run the benchmark.
+17. Produce a final engineering report.
+
+Do not spend excessive time polishing the UI before the underlying browser engine works.
+
+Do not stop after generating a plan. Proceed with implementation and testing.
+
+If a feature proves unreliable, document the limitation and prioritize a smaller working implementation over a fake or partially simulated feature.
+
+## 15. Required project files
+
+Include:
+
+- README.md
+- ARCHITECTURE.md
+- BENCHMARK.md
+- RESULTS.md
+- LIMITATIONS.md
+- DEVELOPMENT_LOG.md
+- AI_USAGE.md
+- .env.example
+- Dependency lockfiles
+- Benchmark scenario definitions
+- Automated tests
+- A reproducible local startup procedure
+
+Document the software dependencies and their licenses.
+
+Maintain a development log identifying original contributions and existing libraries.
+
+Maintain an honest record of AI assistance used during development for hackathon disclosure.
+
+## 16. Phase 1 acceptance criteria
+
+Phase 1 is considered successful when:
+
+- The application can be started locally using documented instructions.
+- Standard and keyboard-only agents execute real browser actions.
+- Keyboard constraints are mechanically enforced.
+- At least one genuinely inaccessible workflow is detected and reproduced.
+- An accessible workflow completes in both modes.
+- A failed workflow can be repaired and successfully retested.
+- The frontend displays real execution results.
+- The benchmark suite can be executed reproducibly.
+- Test results and limitations are accurately documented.
+
+## 17. Final engineering report
+
+After implementation, provide:
+
+1. What was built.
+2. What actually works.
+3. What remains incomplete.
+4. Exact commands to launch the product.
+5. Automated test counts and pass/fail results.
+6. Actual benchmark results.
+7. Comparison against the baseline.
+8. Known bugs and failure cases.
+9. Security and architectural weaknesses.
+10. Estimated AI operating costs, if applicable.
+11. The five most important improvements for Phase 2.
+12. An assessment of whether the existing implementation demonstrates meaningful original engineering.
+
+Be highly critical of your own implementation.
+
+Do not give the project an inflated score simply because you built it. We will use the report to decide what to improve next.
+
+Begin by inspecting the environment, designing the architecture, and implementing the first working version.

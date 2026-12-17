@@ -1,0 +1,126 @@
+audit started 2026-12-11T07:26:50.975801+00:00
+== Widgets (DOM order) ==
+  {'i': 0, 'tag': 'button', 'cls': '', 'tabindex': None, 'href': None, 'title': None, 'text': 'onclick', 'tabIndexProp': 0, 'w': 57, 'h': 21}
+  {'i': 1, 'tag': 'div', 'cls': 'fake-button', 'tabindex': None, 'href': None, 'title': None, 'text': 'onclick (no tabindex)', 'tabIndexProp': -1, 'w': 157, 'h': 31}
+  {'i': 2, 'tag': 'div', 'cls': 'fake-button', 'tabindex': '0', 'href': None, 'title': None, 'text': 'onclick', 'tabIndexProp': 0, 'w': 59, 'h': 31}
+  {'i': 3, 'tag': 'div', 'cls': 'fake-button fake-button-enter', 'tabindex': '0', 'href': None, 'title': None, 'text': 'onclick onkeyup Enter', 'tabIndexProp': 0, 'w': 167, 'h': 31}
+  {'i': 4, 'tag': 'div', 'cls': 'fake-button fake-button-enter fake-button-spacebar', 'tabindex': '0', 'href': None, 'title': None, 'text': 'onclick onkeyup Enter + Spacebar', 'tabIndexProp': 0, 'w': 253, 'h': 31}
+  {'i': 5, 'tag': 'div', 'cls': 'fake-button-keydown', 'tabindex': '0', 'href': None, 'title': None, 'text': 'onkeydown Enter + Spacebar', 'tabIndexProp': 0, 'w': 220, 'h': 31}
+  {'i': 6, 'tag': 'div', 'cls': 'fake-button-keydown', 'tabindex': '0', 'href': None, 'title': 'TITLE ATTRIBUTE: onkeydown Enter + Spacebar', 'text': '', 'tabIndexProp': 0, 'w': 10, 'h': 10}
+  {'i': 7, 'tag': 'img', 'cls': 'fake-button', 'tabindex': None, 'href': None, 'title': None, 'text': 'Deque', 'tabIndexProp': -1, 'w': 16, 'h': 16}
+  {'i': 8, 'tag': 'img', 'cls': 'fake-button', 'tabindex': '0', 'href': None, 'title': None, 'text': 'Deque', 'tabIndexProp': 0, 'w': 16, 'h': 16}
+  {'i': 9, 'tag': 'img', 'cls': 'fake-button fake-button-enter', 'tabindex': '0', 'href': None, 'title': None, 'text': 'Deque', 'tabIndexProp': 0, 'w': 16, 'h': 16}
+  {'i': 10, 'tag': 'img', 'cls': 'fake-button fake-button-enter fake-button-spacebar', 'tabindex': '0', 'href': None, 'title': None, 'text': 'Deque', 'tabIndexProp': 0, 'w': 16, 'h': 16}
+  {'i': 11, 'tag': 'a', 'cls': '', 'tabindex': None, 'href': '#', 'title': None, 'text': 'onclick', 'tabIndexProp': 0, 'w': 59, 'h': 31}
+  {'i': 12, 'tag': 'a', 'cls': 'prevent-default', 'tabindex': None, 'href': '#', 'title': None, 'text': 'onclick preventDefault()', 'tabIndexProp': 0, 'w': 178, 'h': 31}
+  {'i': 13, 'tag': 'a', 'cls': 'fake-button-spacebar prevent-default', 'tabindex': None, 'href': '#', 'title': None, 'text': 'onclick preventDefault() onkeyup Spacebar', 'tabIndexProp': 0, 'w': 316, 'h': 31}
+  {'i': 14, 'tag': 'a', 'cls': 'fake-button-spacebar prevent-default', 'tabindex': None, 'href': '#', 'title': 'TITLE ATTRIBUTE: onclick preventDefault() onkeyup Spacebar', 'text': '', 'tabIndexProp': 0, 'w': 10, 'h': 10}
+
+== Full Tab cycle from fresh load ==
+Tab x1: widget#0 button "onclick"
+Tab x2: widget#2 div[role=button][tabindex=0] "onclick"
+Tab x3: widget#3 div[role=button][tabindex=0] "onclick onkeyup Enter"
+Tab x4: widget#4 div[role=button][tabindex=0] "onclick onkeyup Enter + Spacebar"
+Tab x5: widget#5 div[role=button][tabindex=0] "onkeydown Enter + Spacebar"
+Tab x6: widget#6 div[role=button][tabindex=0]
+Tab x7: widget#8 img[role=button][tabindex=0] "Deque"
+Tab x8: widget#9 img[role=button][tabindex=0] "Deque"
+Tab x9: widget#10 img[role=button][tabindex=0] "Deque"
+Tab x10: widget#11 a[role=button] "onclick"
+Tab x11: widget#12 a[role=button] "onclick preventDefault()"
+Tab x12: widget#13 a[role=button] "onclick preventDefault() onkeyup Spacebar"
+Tab x13: widget#14 a[role=button]
+Tab x14: widget#-1 body "Keyboard Accessible Custom Controls with WAI-ARIA "
+Tab x15: widget#0 button "onclick"
+widgets reached by Tab (in order): [0, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14]
+widgets never focused in full Tab cycle: [1, 7]
+Shift+Tab -> body "Keyboard Accessible Custom Controls with WAI-ARIA "
+
+== Widget #0: <button> class='' tabindex=None text='onclick' title='None' ==
+MOUSE click centre (36,146) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}; active=button "onclick"
+KEYBOARD: Tab x1 -> button "onclick"; Enter -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}
+KEYBOARD: Tab x1 -> button "onclick"; Space -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}
+KEYBOARD: Tab x1 -> button "onclick"; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 40} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 40} | NumpadEnter -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 40}
+
+== Widget #1: <div> class='fake-button' tabindex=None text='onclick (no tabindex)' title='None' ==
+MOUSE click centre (86,243) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}; active=body "Keyboard Accessible Custom Controls with WAI-ARIA "
+KEYBOARD: never receives focus in a full Tab cycle (see cycle above); no keyboard route to it
+
+== Widget #2: <div> class='fake-button' tabindex=0 text='onclick' title='None' ==
+MOUSE click centre (199,243) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}; active=div[role=button][tabindex=0] "onclick"
+KEYBOARD: Tab x2 -> div[role=button][tabindex=0] "onclick"; Enter -> {'status': '', 'hash': '', 'scrollY': 0}
+KEYBOARD: Tab x2 -> div[role=button][tabindex=0] "onclick"; Space -> {'status': '', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x2 -> div[role=button][tabindex=0] "onclick"; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 40} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 40} | NumpadEnter -> {'status': '', 'hash': '', 'scrollY': 40}
+
+== Widget #3: <div> class='fake-button fake-button-enter' tabindex=0 text='onclick onkeyup Enter' title='None' ==
+MOUSE click centre (316,243) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}; active=div[role=button][tabindex=0] "onclick onkeyup Enter"
+KEYBOARD: Tab x3 -> div[role=button][tabindex=0] "onclick onkeyup Enter"; Enter -> {'status': 'Enter keyCode 13 onkeyup Event Fired', 'hash': '', 'scrollY': 0}
+KEYBOARD: Tab x3 -> div[role=button][tabindex=0] "onclick onkeyup Enter"; Space -> {'status': '', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x3 -> div[role=button][tabindex=0] "onclick onkeyup Enter"; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 40} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 40} | NumpadEnter -> {'status': 'Enter keyCode 13 onkeyup Event Fired', 'hash': '', 'scrollY': 40}
+
+== Widget #4: <div> class='fake-button fake-button-enter fake-button-spacebar' tabindex=0 text='onclick onkeyup Enter + Spacebar' title='None' ==
+MOUSE click centre (530,243) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}; active=div[role=button][tabindex=0] "onclick onkeyup Enter + Spacebar"
+KEYBOARD: Tab x4 -> div[role=button][tabindex=0] "onclick onkeyup Enter + Spacebar"; Enter -> {'status': 'Enter keyCode 13 onkeyup Event Fired', 'hash': '', 'scrollY': 0}
+KEYBOARD: Tab x4 -> div[role=button][tabindex=0] "onclick onkeyup Enter + Spacebar"; Space -> {'status': 'Spacebar keyCode 32 onkeyup Event Fired', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x4 -> div[role=button][tabindex=0] "onclick onkeyup Enter + Spacebar"; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 40} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 40} | NumpadEnter -> {'status': 'Enter keyCode 13 onkeyup Event Fired', 'hash': '', 'scrollY': 40}
+
+== Widget #5: <div> class='fake-button-keydown' tabindex=0 text='onkeydown Enter + Spacebar' title='None' ==
+MOUSE click centre (771,243) -> {'status': '', 'hash': '', 'scrollY': 0}; active=div[role=button][tabindex=0] "onkeydown Enter + Spacebar"
+KEYBOARD: Tab x5 -> div[role=button][tabindex=0] "onkeydown Enter + Spacebar"; Enter -> {'status': 'Enter keyCode 13 onkeydown Event Fired', 'hash': '', 'scrollY': 0}
+KEYBOARD: Tab x5 -> div[role=button][tabindex=0] "onkeydown Enter + Spacebar"; Space -> {'status': 'Spacebar keyCode 32 onkeydown Event Fired', 'hash': '', 'scrollY': 380}
+KEYBOARD: Tab x5 -> div[role=button][tabindex=0] "onkeydown Enter + Spacebar"; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 40} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 40} | NumpadEnter -> {'status': 'Enter keyCode 13 onkeydown Event Fired', 'hash': '', 'scrollY': 40}
+
+== Widget #6: <div> class='fake-button-keydown' tabindex=0 text='' title='TITLE ATTRIBUTE: onkeydown Enter + Spacebar' ==
+MOUSE click centre (891,243) -> {'status': '', 'hash': '', 'scrollY': 0}; active=div[role=button][tabindex=0]
+KEYBOARD: Tab x6 -> div[role=button][tabindex=0]; Enter -> {'status': 'Enter keyCode 13 onkeydown Event Fired', 'hash': '', 'scrollY': 0}
+KEYBOARD: Tab x6 -> div[role=button][tabindex=0]; Space -> {'status': 'Spacebar keyCode 32 onkeydown Event Fired', 'hash': '', 'scrollY': 380}
+KEYBOARD: Tab x6 -> div[role=button][tabindex=0]; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 40} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 40} | NumpadEnter -> {'status': 'Enter keyCode 13 onkeydown Event Fired', 'hash': '', 'scrollY': 40}
+
+== Widget #7: <img> class='fake-button' tabindex=None text='Deque' title='None' ==
+MOUSE click centre (16,337) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}; active=body "Keyboard Accessible Custom Controls with WAI-ARIA "
+KEYBOARD: never receives focus in a full Tab cycle (see cycle above); no keyboard route to it
+
+== Widget #8: <img> class='fake-button' tabindex=0 text='Deque' title='None' ==
+MOUSE click centre (16,359) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}; active=img[role=button][tabindex=0] "Deque"
+KEYBOARD: Tab x7 -> img[role=button][tabindex=0] "Deque"; Enter -> {'status': '', 'hash': '', 'scrollY': 0}
+KEYBOARD: Tab x7 -> img[role=button][tabindex=0] "Deque"; Space -> {'status': '', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x7 -> img[role=button][tabindex=0] "Deque"; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 40} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 40} | NumpadEnter -> {'status': '', 'hash': '', 'scrollY': 40}
+
+== Widget #9: <img> class='fake-button fake-button-enter' tabindex=0 text='Deque' title='None' ==
+MOUSE click centre (16,381) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}; active=img[role=button][tabindex=0] "Deque"
+KEYBOARD: Tab x8 -> img[role=button][tabindex=0] "Deque"; Enter -> {'status': 'Enter keyCode 13 onkeyup Event Fired', 'hash': '', 'scrollY': 0}
+KEYBOARD: Tab x8 -> img[role=button][tabindex=0] "Deque"; Space -> {'status': '', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x8 -> img[role=button][tabindex=0] "Deque"; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 40} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 40} | NumpadEnter -> {'status': 'Enter keyCode 13 onkeyup Event Fired', 'hash': '', 'scrollY': 40}
+
+== Widget #10: <img> class='fake-button fake-button-enter fake-button-spacebar' tabindex=0 text='Deque' title='None' ==
+MOUSE click centre (16,403) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}; active=img[role=button][tabindex=0] "Deque"
+KEYBOARD: Tab x9 -> img[role=button][tabindex=0] "Deque"; Enter -> {'status': 'Enter keyCode 13 onkeyup Event Fired', 'hash': '', 'scrollY': 0}
+KEYBOARD: Tab x9 -> img[role=button][tabindex=0] "Deque"; Space -> {'status': 'Spacebar keyCode 32 onkeyup Event Fired', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x9 -> img[role=button][tabindex=0] "Deque"; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 40} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 40} | NumpadEnter -> {'status': 'Enter keyCode 13 onkeyup Event Fired', 'hash': '', 'scrollY': 40}
+
+== Widget #11: <a> class='' tabindex=None text='onclick' title='None' ==
+MOUSE click centre (37,813) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}; active=a[role=button] "onclick"
+KEYBOARD: Tab x10 -> a[role=button] "onclick"; Enter -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}
+KEYBOARD: Tab x10 -> a[role=button] "onclick"; Space -> {'status': '', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x10 -> a[role=button] "onclick"; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 352} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 352} | NumpadEnter -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 0}
+
+== Widget #12: <a> class='prevent-default' tabindex=None text='onclick preventDefault()' title='None' ==
+MOUSE click centre (160,813) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 352}; active=a[role=button] "onclick preventDefault()"
+KEYBOARD: Tab x11 -> a[role=button] "onclick preventDefault()"; Enter -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x11 -> a[role=button] "onclick preventDefault()"; Space -> {'status': '', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x11 -> a[role=button] "onclick preventDefault()"; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 352} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 352} | NumpadEnter -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 352}
+
+== Widget #13: <a> class='fake-button-spacebar prevent-default' tabindex=None text='onclick preventDefault() onkeyup Spacebar' title='None' ==
+MOUSE click centre (412,813) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 352}; active=a[role=button] "onclick preventDefault() onkeyup Spacebar"
+KEYBOARD: Tab x12 -> a[role=button] "onclick preventDefault() onkeyup Spacebar"; Enter -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x12 -> a[role=button] "onclick preventDefault() onkeyup Spacebar"; Space -> {'status': 'Spacebar keyCode 32 onkeyup Event Fired', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x12 -> a[role=button] "onclick preventDefault() onkeyup Spacebar"; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 352} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 352} | NumpadEnter -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 352}
+
+== Widget #14: <a> class='fake-button-spacebar prevent-default' tabindex=None text='' title='TITLE ATTRIBUTE: onclick preventDefault() onkeyup Spacebar' ==
+MOUSE click centre (579,813) -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 352}; active=a[role=button]
+KEYBOARD: Tab x13 -> a[role=button]; Enter -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x13 -> a[role=button]; Space -> {'status': 'Spacebar keyCode 32 onkeyup Event Fired', 'hash': '', 'scrollY': 352}
+KEYBOARD: Tab x13 -> a[role=button]; ArrowDown -> {'status': '', 'hash': '', 'scrollY': 352} | ArrowRight -> {'status': '', 'hash': '', 'scrollY': 352} | NumpadEnter -> {'status': 'onclick Event Fired', 'hash': '', 'scrollY': 352}
+
+Safety log: no POST/PUT/PATCH/DELETE, WebSocket or out-of-scope navigation attempted
+audit finished 2026-12-11T07:27:51.707981+00:00

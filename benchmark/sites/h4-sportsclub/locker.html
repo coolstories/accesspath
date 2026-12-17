@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire a locker | Kestrel Meadow Sports Club</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f1ec; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #5b1a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 18px; letter-spacing: .3px; }
+.clubnav { display: flex; align-items: center; }
+.clubnav a { color: #f6e7ea; }
+.dd-wrap { position: relative; color: #f6e7ea; cursor: default; padding: 4px 0; }
+.dd { display: none; position: absolute; top: 100%; left: 0; background: #fff; list-style: none; margin: 0; padding: 6px 0;
+      min-width: 170px; border: 1px solid #ccc; z-index: 40; }
+.dd li a { display: block; color: #5b1a2c; padding: 6px 12px; }
+.dd-wrap:hover .dd { display: block; }
+main { border-radius: 6px; }
+button, .btn { background: #5b1a2c; border-color: #5b1a2c; border-radius: 18px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #5b1a2c; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tiles a { display: block; padding: 14px; border: 1px solid #d9cfc4; color: #5b1a2c; font-weight: 700; text-decoration: none; }
+.tiles a:hover { background: #faf4ef; }
+
+#lk-plan { background: #faf7f2; border: 1px solid #d9cfc4; }
+.locker.free { fill: #7cb87e; cursor: pointer; } .locker.taken { fill: #c9c9c9; } .locker.on { fill: #5b1a2c; }
+#lk-plan text { font-size: 12px; pointer-events: none; fill: #1d1f23; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-sportsclub/home">Kestrel Meadow Sports Club</a><nav aria-label="Main" class="clubnav"><a href="/sites/h4-sportsclub/join">Join</a><a href="/sites/h4-sportsclub/teams">Teams</a><a href="/sites/h4-sportsclub/facilities">Facilities</a><a href="/sites/h4-sportsclub/shop">Club shop</a><div class="dd-wrap"><span class="dd-trigger">The club &#9662;</span><ul class="dd"><li><a href="/sites/h4-sportsclub/history">Our history</a></li><li><a href="/sites/h4-sportsclub/honours">Honours board</a></li></ul></div></nav></header>
+<main id="main">
+
+<h1>Hire a locker</h1>
+<p class="lede">Lockers in the main changing room, hired by term or for the whole season.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="lk-member">Membership number</label><input type="text" id="lk-member"></div>
+  <div class="field"><span class="label">Choose a locker</span>
+    <p class="hint">Green lockers are free. Click one to choose it. The door is on the left.</p>
+    <svg id="lk-plan" width="520" height="210" viewBox="0 0 520 210"><rect class="locker free" data-locker="A1" x="20" y="30" width="40" height="70" rx="3"/><text x="40" y="70" text-anchor="middle">A1</text><rect class="locker taken" data-locker="A2" x="68" y="30" width="40" height="70" rx="3"/><text x="88" y="70" text-anchor="middle">A2</text><rect class="locker free" data-locker="A3" x="116" y="30" width="40" height="70" rx="3"/><text x="136" y="70" text-anchor="middle">A3</text><rect class="locker free" data-locker="A4" x="164" y="30" width="40" height="70" rx="3"/><text x="184" y="70" text-anchor="middle">A4</text><rect class="locker taken" data-locker="A5" x="212" y="30" width="40" height="70" rx="3"/><text x="232" y="70" text-anchor="middle">A5</text><rect class="locker taken" data-locker="A6" x="260" y="30" width="40" height="70" rx="3"/><text x="280" y="70" text-anchor="middle">A6</text><rect class="locker free" data-locker="A7" x="308" y="30" width="40" height="70" rx="3"/><text x="328" y="70" text-anchor="middle">A7</text><rect class="locker free" data-locker="A8" x="356" y="30" width="40" height="70" rx="3"/><text x="376" y="70" text-anchor="middle">A8</text><rect class="locker free" data-locker="A9" x="404" y="30" width="40" height="70" rx="3"/><text x="424" y="70" text-anchor="middle">A9</text><rect class="locker free" data-locker="A10" x="452" y="30" width="40" height="70" rx="3"/><text x="472" y="70" text-anchor="middle">A10</text><rect class="locker taken" data-locker="B1" x="20" y="120" width="40" height="70" rx="3"/><text x="40" y="160" text-anchor="middle">B1</text><rect class="locker free" data-locker="B2" x="68" y="120" width="40" height="70" rx="3"/><text x="88" y="160" text-anchor="middle">B2</text><rect class="locker free" data-locker="B3" x="116" y="120" width="40" height="70" rx="3"/><text x="136" y="160" text-anchor="middle">B3</text><rect class="locker taken" data-locker="B4" x="164" y="120" width="40" height="70" rx="3"/><text x="184" y="160" text-anchor="middle">B4</text><rect class="locker free" data-locker="B5" x="212" y="120" width="40" height="70" rx="3"/><text x="232" y="160" text-anchor="middle">B5</text><rect class="locker free" data-locker="B6" x="260" y="120" width="40" height="70" rx="3"/><text x="280" y="160" text-anchor="middle">B6</text><rect class="locker free" data-locker="B7" x="308" y="120" width="40" height="70" rx="3"/><text x="328" y="160" text-anchor="middle">B7</text><rect class="locker free" data-locker="B8" x="356" y="120" width="40" height="70" rx="3"/><text x="376" y="160" text-anchor="middle">B8</text><rect class="locker taken" data-locker="B9" x="404" y="120" width="40" height="70" rx="3"/><text x="424" y="160" text-anchor="middle">B9</text><rect class="locker free" data-locker="B10" x="452" y="120" width="40" height="70" rx="3"/><text x="472" y="160" text-anchor="middle">B10</text></svg>
+    <p id="lk-chosen">No locker chosen.</p><input type="hidden" id="lk-locker"></div>
+  <fieldset><legend>Hire period</legend>
+    <label><input type="radio" name="lk-period" value="Winter term"> Winter term (25.00)</label>
+    <label><input type="radio" name="lk-period" value="Summer term"> Summer term (25.00)</label>
+    <label><input type="radio" name="lk-period" value="Full season"> Full season (45.00)</label></fieldset>
+  <button type="submit">Hire this locker</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-sportsclub/volunteer">Volunteer with us</a> <a href="/sites/h4-sportsclub/facilities">Opening hours</a> Kestrel Meadow Sports Club, Meadow Lane pavilion. Registered amateur club.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+document.getElementById('lk-plan').addEventListener('click', function (e) {
+  var r = e.target.closest('rect.free'); if (!r) return;
+  document.querySelectorAll('rect.locker').forEach(function (x) { x.classList.toggle('on', x === r); });
+  document.getElementById('lk-locker').value = r.getAttribute('data-locker');
+  document.getElementById('lk-chosen').textContent = 'Locker ' + r.getAttribute('data-locker') + ' chosen.';
+});
+Bench.wire(document.getElementById('f'), function () {
+  var p = document.querySelector('input[name=lk-period]:checked');
+  if (!Bench.val('lk-member')) return 'Enter your membership number.';
+  if (!Bench.val('lk-locker')) return 'Choose a locker on the plan.';
+  if (!p) return 'Choose a hire period.';
+  return { member: Bench.val('lk-member'), locker: Bench.val('lk-locker'), period: p.value };
+}, 'Locker hired');
+
+</script>
+</body>
+</html>

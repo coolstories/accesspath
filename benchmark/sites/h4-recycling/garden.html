@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden waste subscription | Fernbrook Valley Waste &amp; Recycling</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eef3ee; }
+.site-header { background: #1e4a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
+.site-header nav a { color: #e3f1e6; }
+main { border-top: 4px solid #4f9a3a; }
+button, .btn { background: #1e4a2c; border-color: #1e4a2c; }
+button.secondary { background: #fff; color: #1e4a2c; }
+.linklist { list-style: none; padding: 0; }
+.linklist li { padding: 8px 0; border-bottom: 1px solid #dfe6df; }
+.linklist a { font-weight: 600; color: #1e4a2c; }
+
+.stepper { display: flex; align-items: center; gap: 8px; }
+.stepper button { width: 38px; padding: 6px 0; font-size: 18px; }
+.stepper output { min-width: 30px; text-align: center; font-size: 18px; font-weight: 700; }
+.switch { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #1e4a2c; border-radius: 20px; padding: 4px 12px 4px 4px; }
+.switch .knob { width: 22px; height: 22px; border-radius: 50%; background: #b0b5ba; }
+.switch[aria-checked=true] .knob { background: #4f9a3a; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-recycling/home">Fernbrook Valley Waste &amp; Recycling</a><nav aria-label="Main"><a href="/sites/h4-recycling/bins">Bins &amp; collections</a><a href="/sites/h4-recycling/bulky">Bulky waste</a><a href="/sites/h4-recycling/centres">Recycling centres</a><a href="/sites/h4-recycling/report">Report a problem</a></nav></header>
+<main id="main">
+
+<h1>Garden waste subscription</h1>
+<p class="lede">Fortnightly collections of grass, leaves and hedge cuttings from March to November. Each bin costs 48.00 a year.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="g-street">Collection address</label><input type="text" id="g-street"></div>
+  <div class="field"><span class="label" id="g-n-l">Number of garden bins</span>
+    <div class="stepper" role="group" aria-labelledby="g-n-l">
+      <button type="button" id="g-minus" aria-label="Remove a bin" class="secondary">&minus;</button>
+      <output id="g-count" aria-live="polite">0</output>
+      <button type="button" id="g-plus" aria-label="Add a bin" class="secondary">+</button>
+    </div><p class="hint">Up to four bins per household.</p></div>
+  <div class="field"><span class="label" id="g-dd-l">Pay by annual direct debit</span>
+    <button type="button" role="switch" aria-checked="false" id="g-dd" aria-labelledby="g-dd-l" class="switch"><span class="knob"></span><span class="sw-text">Off</span></button></div>
+  <button type="submit">Start my subscription</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-recycling/a-z">A to Z of services</a> Fernbrook Valley Waste Partnership. Collections Monday to Friday, 6:30 to 16:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var n = 0;
+var out = document.getElementById('g-count');
+document.getElementById('g-minus').addEventListener('click', function () { n = Math.max(0, n - 1); out.textContent = n; });
+document.getElementById('g-plus').addEventListener('click', function () { n = Math.min(4, n + 1); out.textContent = n; });
+var sw = document.getElementById('g-dd');
+sw.addEventListener('click', function () {
+  var on = sw.getAttribute('aria-checked') !== 'true';
+  sw.setAttribute('aria-checked', String(on));
+  sw.querySelector('.sw-text').textContent = on ? 'On' : 'Off';
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('g-street')) return 'Enter your collection address.';
+  if (n < 1) return 'Choose how many garden bins you need.';
+  return { address: Bench.val('g-street'), bins: String(n), direct_debit: sw.getAttribute('aria-checked') === 'true' ? 'yes' : 'no' };
+}, 'Garden waste subscription started');
+
+</script>
+</body>
+</html>

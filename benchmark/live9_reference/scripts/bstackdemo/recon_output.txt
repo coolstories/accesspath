@@ -1,0 +1,189 @@
+browser 145.0.7632.6
+status 200 https://bstackdemo.com/
+title StackDemo
+{"tag": "A", "id": "", "cls": "Navbar_logo__26S5Y", "text": "", "href": "/", "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 21, "y": 21, "w": 265, "h": 59, "tabIndexProp": 0}
+{"tag": "A", "id": "favourites", "cls": "Navbar_link__3Blki menu-item", "text": "Favourites", "href": "/favourites", "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 527, "y": 40, "w": 113, "h": 21, "tabIndexProp": 0}
+{"tag": "A", "id": "orders", "cls": "Navbar_link__3Blki menu-item", "text": "Orders", "href": "/orders", "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 428, "y": 40, "w": 84, "h": 21, "tabIndexProp": 0}
+{"tag": "A", "id": "offers", "cls": "Navbar_link__3Blki menu-item", "text": "Offers", "href": "/offers", "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 321, "y": 40, "w": 79, "h": 21, "tabIndexProp": 0}
+{"tag": "INPUT", "id": "", "cls": "px-4 py-1 border border-gray-300 rounded-l focus:outline-none", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "text", "vis": true, "x": 876, "y": 35, "w": 176, "h": 30, "tabIndexProp": 0}
+{"tag": "BUTTON", "id": "", "cls": "px-4 py-1 bg-gray-100 border border-l-0 border-gray-300", "text": "Search", "href": null, "tabindex": null, "role": "button", "cursor": "pointer", "vis": true, "x": 1052, "y": 35, "w": 97, "h": 30, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "signin", "cls": "Navbar_link__3Blki logout-link mt-2", "text": "Sign In", "href": null, "tabindex": null, "role": "link", "cursor": "pointer", "vis": true, "x": 1177, "y": 32, "w": 82, "h": 21, "tabIndexProp": -1}
+{"tag": "A", "id": "", "cls": "", "text": "", "href": "#", "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 26, "y": 121, "w": 1229, "h": 280, "tabIndexProp": 0}
+{"tag": "LABEL", "id": "", "cls": "", "text": "Apple", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 46, "y": 444, "w": 35, "h": 35, "tabIndexProp": -1}
+{"tag": "INPUT", "id": "", "cls": "", "text": "Apple", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 63, "y": 444, "w": 13, "h": 13, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "checkmark", "text": "Apple", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 46, "y": 444, "w": 70, "h": 35, "tabIndexProp": -1}
+{"tag": "LABEL", "id": "", "cls": "", "text": "Samsung", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 129, "y": 444, "w": 35, "h": 35, "tabIndexProp": -1}
+{"tag": "INPUT", "id": "", "cls": "", "text": "Samsung", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 146, "y": 444, "w": 13, "h": 13, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "checkmark", "text": "Samsung", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 129, "y": 444, "w": 70, "h": 35, "tabIndexProp": -1}
+{"tag": "LABEL", "id": "", "cls": "", "text": "Google", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 46, "y": 493, "w": 35, "h": 35, "tabIndexProp": -1}
+{"tag": "INPUT", "id": "", "cls": "", "text": "Google", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 63, "y": 493, "w": 13, "h": 13, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "checkmark", "text": "Google", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 46, "y": 493, "w": 70, "h": 35, "tabIndexProp": -1}
+{"tag": "LABEL", "id": "", "cls": "", "text": "OnePlus", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 129, "y": 493, "w": 35, "h": 35, "tabIndexProp": -1}
+{"tag": "INPUT", "id": "", "cls": "", "text": "OnePlus", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 146, "y": 493, "w": 13, "h": 13, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "checkmark", "text": "OnePlus", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 129, "y": 493, "w": 70, "h": 35, "tabIndexProp": -1}
+{"tag": "SELECT", "id": "", "cls": "", "text": "Select\nLowest to highest\nHighest to lowest", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1073, "y": 460, "w": 131, "h": 35, "tabIndexProp": 0}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 521, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 422, "y": 533, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 521, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 221, "y": 768, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 521, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 683, "y": 533, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 521, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 482, "y": 768, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 521, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 944, "y": 533, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 521, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 743, "y": 768, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 521, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1205, "y": 533, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 521, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1004, "y": 768, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 876, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 422, "y": 888, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 876, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 221, "y": 1122, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 876, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 683, "y": 888, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 876, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 482, "y": 1122, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 876, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 944, "y": 888, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 876, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 743, "y": 1122, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 876, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1205, "y": 888, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 876, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1004, "y": 1122, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 1230, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 422, "y": 1242, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 1230, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 221, "y": 1476, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 1230, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 683, "y": 1242, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 1230, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 482, "y": 1476, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 1230, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 944, "y": 1242, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 1230, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 743, "y": 1476, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 1230, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1205, "y": 1242, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 1230, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1004, "y": 1476, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 1584, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 422, "y": 1596, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 1584, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 221, "y": 1830, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 1584, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 683, "y": 1596, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 1584, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 482, "y": 1830, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 1584, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 944, "y": 1596, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 1584, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 743, "y": 1830, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 1584, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1205, "y": 1596, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 1584, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1004, "y": 1830, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 1938, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 422, "y": 1950, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 1938, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 221, "y": 2184, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 1938, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 683, "y": 1950, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 1938, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 482, "y": 2184, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 1938, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 944, "y": 1950, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 1938, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 743, "y": 2184, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 1938, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1205, "y": 1950, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 1938, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1004, "y": 2184, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 2292, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 422, "y": 2304, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 2292, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 221, "y": 2538, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 2292, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 683, "y": 2304, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 671, "y": 2292, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 482, "y": 2538, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 2292, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 944, "y": 2304, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 932, "y": 2292, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 743, "y": 2538, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 2292, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1205, "y": 2304, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1193, "y": 2292, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1004, "y": 2538, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "BUTTON", "id": "", "cls": "MuiButtonBase-root MuiIconButton-root Button ", "text": "", "href": null, "tabindex": "0", "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 2646, "w": 45, "h": 37, "tabIndexProp": 0}
+{"tag": "SPAN", "id": "", "cls": "MuiIconButton-label", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 422, "y": 2658, "w": 21, "h": 13, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "MuiTouchRipple-root", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 410, "y": 2646, "w": 45, "h": 37, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "shelf-item__buy-btn", "text": "Add to cart", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 221, "y": 2893, "w": 239, "h": 51, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "bag bag--float-cart-closed", "text": "0", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1220, "y": 75, "w": 60, "h": 60, "tabIndexProp": -1}
+{"tag": "SPAN", "id": "", "cls": "bag__quantity", "text": "0", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1252, "y": 112, "w": 18, "h": 18, "tabIndexProp": -1}
+{"tag": "DIV", "id": "", "cls": "buy-btn", "text": "CONTINUE SHOPPING", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1303, "y": 681, "w": 405, "h": 51, "tabIndexProp": -1}
+{"tag": "A", "id": "", "cls": "", "text": "Offers", "href": "/offers", "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 37, "y": 3421, "w": 38, "h": 16, "tabIndexProp": 0}
+{"tag": "A", "id": "", "cls": "", "text": "Contact Us", "href": "/contact", "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 37, "y": 3442, "w": 69, "h": 16, "tabIndexProp": 0}
+{"tag": "A", "id": "", "cls": "", "text": "Privacy Policy", "href": "/privacy", "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 37, "y": 3463, "w": 87, "h": 16, "tabIndexProp": 0}
+{"tag": "A", "id": "", "cls": "", "text": "Careers", "href": "/careers", "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 37, "y": 3484, "w": 50, "h": 16, "tabIndexProp": 0}
+{"tag": "A", "id": "", "cls": "", "text": "Read More", "href": "/", "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1195, "y": 3547, "w": 69, "h": 16, "tabIndexProp": 0}
+{"tag": "INPUT", "id": "newsletter-email", "cls": "inputClr border border-gray-300 p-2 mx-2", "text": "", "href": null, "tabindex": null, "role": null, "cursor": "text", "vis": true, "x": 928, "y": 3617, "w": 162, "h": 37, "tabIndexProp": 0}
+{"tag": "BUTTON", "id": "", "cls": "bg-blue-500 text-white p-2", "text": "Subscribe to Newsletter", "href": null, "tabindex": null, "role": null, "cursor": "pointer", "vis": true, "x": 1097, "y": 3618, "w": 162, "h": 35, "tabIndexProp": 0}
+---- requests
+('GET', 'document', 'https://bstackdemo.com/')
+('GET', 'stylesheet', 'https://bstackdemo.com/_next/static/chunks/1ez2yoa9rg4s0.css')
+('GET', 'stylesheet', 'https://bstackdemo.com/_next/static/chunks/11ap8hf644lkr.css')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/03l4ek8vmceha.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/1tqeofqik5ktk.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/1f97kq92-5fru.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/3yl71l2u5od5k.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/1-tnobsrhwnqr.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/turbopack-2fku4tnb__jfy.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/0w7xb656ywrlo.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/17g87pxvsp8lp.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/2kqsk67ho1z93.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/1_o01lbpantn1.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/FICxqgWt08vza0WXJrBMl/_buildManifest.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/FICxqgWt08vza0WXJrBMl/_ssgManifest.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/FICxqgWt08vza0WXJrBMl/_clientMiddlewareManifest.js')
+('GET', 'image', 'https://bstackdemo.com/static/bstackdemo_logo.svg')
+('GET', 'image', 'https://bstackdemo.com/static/search.png')
+('GET', 'image', 'https://bstackdemo.com/static/banner.jpg')
+('GET', 'image', 'https://bstackdemo.com/static/FlowchartBstackdemo.png')
+('GET', 'image', 'https://rawcdn.githack.com/jeffersonRibeiro/react-shopping-cart/ccf64841ddfdfedfce9821b2b7ff2c8075afb17c/src/static/bag-icon.png')
+('GET', 'xhr', 'https://bstackdemo.com/failed-request')
+('GET', 'xhr', 'https://bstackdemo.com/api/products')
+('GET', 'other', 'https://bstackdemo.com/_next/static/chunks/3tcyqtfyc9w6g.js')
+('GET', 'other', 'https://bstackdemo.com/_next/static/chunks/0l3v0bf-henr8.js')
+('GET', 'other', 'https://bstackdemo.com/_next/static/chunks/1g_5saoe1qzna.js')
+('GET', 'other', 'https://bstackdemo.com/_next/static/chunks/1n-j9n0y984i8.js')
+('GET', 'image', 'https://bstackdemo.com/static/iPhone12-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/iPhone12Pro-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/iPhone11-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/infocardiphone11Pro.png')
+('GET', 'image', 'https://bstackdemo.com/static/infocard.png')
+('GET', 'image', 'https://bstackdemo.com/static/infoiphoneXR.png')
+('GET', 'image', 'https://bstackdemo.com/static/samsung-S20-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/samsung-S20+-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/samsung-S20Ultra-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/samsung-S10-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/samsung-s9-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/Note20-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/Note20Ultra-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/GooglePixel4-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/GooglePixel3-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/device-info.jpg')
+('GET', 'image', 'https://bstackdemo.com/static/OnePlus8-device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/OnePlus7T-DeviceInfo.png')
+('GET', 'image', 'https://bstackdemo.com/static/oneplus7device-info.png')
+('GET', 'image', 'https://bstackdemo.com/static/Oneplus6T_infocard.png')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/0l3v0bf-henr8.js')
+('GET', 'image', 'https://raw.githubusercontent.com/jeffersonRibeiro/react-shopping-cart/ccf64841ddfdfedfce9821b2b7ff2c8075afb17c/src/static/bag-icon.png')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/1g_5saoe1qzna.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/1n-j9n0y984i8.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/0omactdwlyaw8.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/2bq41rp0lygyz.js')
+('GET', 'script', 'https://bstackdemo.com/_next/static/chunks/3fp9re4-20_q_.js')

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ferry desk (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main><h1>Ferry desk</h1>
+<p>Test fixture: one form whose panels switch with a radio group (only the chosen panel is shown).</p>
+<form id="desk" action="/sites/api/submit" method="post">
+<fieldset><legend>What do you need?</legend>
+<label><input type="radio" name="kind" value="fares" checked> Find fares</label>
+<label><input type="radio" name="kind" value="passes"> Season passes</label>
+<label><input type="radio" name="kind" value="cabins"> Book a cabin</label>
+</fieldset>
+<div class="panel" id="p-fares"><label for="from">From</label> <input id="from" name="from"></div>
+<div class="panel" id="p-passes" hidden><label for="zone">Zone</label>
+<select id="zone" name="zone"><option>Inner</option><option>Outer</option></select></div>
+<div class="panel" id="p-cabins" hidden><label for="nights">Nights</label> <input id="nights" name="nights" type="number">
+<label for="berth">Berth</label> <select id="berth" name="berth"><option>Upper</option><option>Lower</option></select></div>
+<button type="submit">Search</button>
+</form></main>
+<script>
+for (const r of document.querySelectorAll('input[name=kind]')) r.addEventListener('change', () => {
+  for (const p of document.querySelectorAll('.panel')) p.hidden = p.id !== 'p-' + r.value;
+});
+</script></body></html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Article search (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main><h1>Search</h1>
+<p>Test fixture: the only element named exactly "Search" is the button; the field is named by its title ("Search
+articles"), as on a wiki's search results page. A keyboard user types in the field, then presses the button.</p>
+<form id="f"><input type="search" id="q" name="q" title="Search articles" autofocus> <button type="submit">Search</button></form>
+<p id="out" aria-live="polite"></p></main>
+<script>
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = e.target.q.value.trim();
+  document.getElementById('out').textContent = v ? 'Results for ' + v : 'Type something to search for.';
+});
+</script></body></html>

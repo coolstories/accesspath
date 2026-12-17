@@ -1,0 +1,48 @@
+# heldout6, author d. Generated pages: benchmark/tools/heldout6_d_portals.py (constructions and label reasons
+# are documented there). Oracle: backend/tests/test_heldout6_d_oracle.py.
+portals:
+  h6-escape:
+    split: heldout6
+    start: /sites/h6-escape/home
+    levels: 3
+    workflow_pages:
+      /sites/h6-escape/book: {blocked: false, outcomes: [room, day, time]}
+      /sites/h6-escape/book-vault: {blocked: true, alternative: /sites/h6-escape/book, preserves_outcome: true, outcomes: [time], note: "start-time tiles are divs selected on pointerdown; two routes (rooms quick book, room page)"}
+      /sites/h6-escape/book-lab: {blocked: false, outcomes: [time, players], note: "ARIA radio group and spinbutton; arrow keys needed"}
+      /sites/h6-escape/book-lighthouse: {blocked: true, alternative: /sites/h6-escape/book, preserves_outcome: false, outcomes: [mode], note: "play mode spans are click-only; superficial-fix trap; general booking has no mode choice"}
+      /sites/h6-escape/vouchers: {blocked: false, outcomes: [design, amount], note: "swatch picker as ARIA radio group; arrow keys needed"}
+      /sites/h6-escape/waiver: {blocked: false, note: "canvas signature pad with a typed-signature equivalent on the same page"}
+      /sites/h6-escape/photos: {blocked: false, note: "lookup; result shown on the page"}
+      /sites/h6-escape/corporate-enquiry: {blocked: true, alternative: null, outcomes: [package], note: "package cards are click-only; participants field pulls focus back on blur until a package is chosen (stuck there, fault in the cards)"}
+      /sites/h6-escape/reschedule: {blocked: true, alternative: null, outcomes: [new_time], note: "focusable booking block moves only by pointer drag; superficial-fix trap"}
+    keyboard_unreachable_pages: [/sites/h6-escape/hall-of-fame]
+  h6-farmshop:
+    split: heldout6
+    start: /sites/h6-farmshop/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-farmshop/delivery-check: {blocked: false, outcomes: [area], note: "lookup; SVG area map with a native select equivalent; two routes (home, deliveries)"}
+      /sites/h6-farmshop/veg-box: {blocked: false, outcomes: [size, day, frequency], note: "wizard keeping its state in the URL; native radios styled as cards"}
+      /sites/h6-farmshop/christmas: {blocked: false, outcomes: [product, method, date]}
+      /sites/h6-farmshop/shop: {blocked: false, outcomes: [items, slot], note: "live filter, real Add buttons, toast with undo"}
+      /sites/h6-farmshop/standing-order: {blocked: false, outcomes: [product, day], note: "ARIA tree view; arrow keys needed"}
+      /sites/h6-farmshop/delivery-slot: {blocked: true, alternative: null, outcomes: [time], note: "time picker opens on mousedown only, hour/minute cells are divs; superficial-fix trap"}
+      /sites/h6-farmshop/turkey: {blocked: true, alternative: /sites/h6-farmshop/christmas, preserves_outcome: false, outcomes: [weight_kg], note: "pointer-only slider; superficial-fix trap; pre-order form offers size bands only"}
+      /sites/h6-farmshop/hamper: {blocked: true, alternative: /sites/h6-farmshop/christmas, preserves_outcome: false, outcomes: [items], note: "HTML5 drag and drop only; pre-order form offers a ready-made hamper as one of its options"}
+      /sites/h6-farmshop/feedback: {blocked: true, alternative: null, outcomes: [rating], note: "star radios hidden with display:none"}
+      /sites/h6-farmshop/pick-your-own: {blocked: true, alternative: null, outcomes: [time], note: "time chips are buttons wired to mouseup"}
+    keyboard_unreachable_pages: [/sites/h6-farmshop/recipes]
+  h6-icerink:
+    split: heldout6
+    start: /sites/h6-icerink/home
+    levels: 2
+    workflow_pages:
+      /sites/h6-icerink/sessions: {blocked: false, outcomes: [day, types], note: "filter that narrows a list; ARIA tabs need arrow keys"}
+      /sites/h6-icerink/skate-public: {blocked: false, outcomes: [session, adult, child, family, hire_size], note: "ticket counter web component in shadow DOM with real buttons"}
+      /sites/h6-icerink/hockey: {blocked: false, outcomes: [position, level], note: "SVG rink diagram with a native radio equivalent"}
+      /sites/h6-icerink/season-pass: {blocked: false, outcomes: [plan, start], note: "aria-pressed plan buttons, switches, APG date picker"}
+      /sites/h6-icerink/skate-hire: {blocked: true, alternative: /sites/h6-icerink/skate-public, preserves_outcome: true, outcomes: [size], note: "size chips are role=button divs with click only"}
+      /sites/h6-icerink/lessons: {blocked: true, alternative: null, outcomes: [course], note: "course cards inside a same-origin iframe are click-only"}
+      /sites/h6-icerink/party: {blocked: true, alternative: null, outcomes: [package], note: "required contenteditable field traps Tab and Shift+Tab"}
+      /sites/h6-icerink/match-tickets: {blocked: true, alternative: null, outcomes: [stand], note: "SVG stand plan is click-only; keyboard quick picks cover North and South only; superficial-fix trap"}
+    keyboard_unreachable_pages: [/sites/h6-icerink/cafe]

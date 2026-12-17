@@ -1,0 +1,130 @@
+audit start 2026-12-11T07:29:44.683638Z  url=https://pauljadam.com/demos/keyboard-focus-only.html
+  initial: {'text': '', 'checkbox': False, 'radio': False, 'select': 'Option 1', 'htmlClass': '', 'url': 'https://pauljadam.com/demos/keyboard-focus-only.html', 'mutations': []}
+
+=== MOUSE task follow-pauljadam-link ===
+  mouse.click(66,320) on #keyboard-only a
+  new safety-log entries: ['ABORTED top-level navigation to http://www.pauljadam.com/ (out of scope)']  url now=chrome-error://chromewebdata/
+  (aborted navigation leaves an error page; reloading a fresh page for the next tasks)
+
+=== MOUSE task press-open-button ===
+  mouse.click(36,360) on #keyboard-only button
+  state: {'text': '', 'checkbox': False, 'radio': False, 'select': 'Option 1', 'htmlClass': 'as-mouseuser', 'url': 'https://pauljadam.com/demos/keyboard-focus-only.html', 'mutations': []}  active=button "Open"  BUTTON outline: none 0px rgb(0, 0, 0)
+  click log: ['button "Open" trusted=true detail=1']
+  button attrs: {'type': 'submit', 'onclick': None, 'form': False}
+
+=== MOUSE task type-in-text-field ===
+  mouse.click(95,403) on #keyboard-only input[type=text]
+  state: {'text': 'Test Person', 'checkbox': False, 'radio': False, 'select': 'Option 1', 'htmlClass': 'as-keyboarduser', 'url': 'https://pauljadam.com/demos/keyboard-focus-only.html', 'mutations': []}  INPUT outline: solid 3px rgb(0, 0, 255)
+
+=== MOUSE task toggle-checkbox ===
+  mouse.click(18,442) on #checkbox
+  click box -> checkbox=True  INPUT outline: none 0px rgb(0, 0, 0)
+  mouse.click(68,443) on label[for=checkbox]
+  click label -> checkbox=False
+
+=== MOUSE task select-radio-button ===
+  mouse.click(20,480) on #radio
+  radio=True  INPUT outline: none 0px rgb(0, 0, 0)
+
+=== MOUSE task choose-select-option ===
+  mouse.click(98,519) on #select
+  select box: {'x': 56.921875, 'y': 508.03125, 'width': 83, 'height': 22}; active=select#select[type=select-one] "Option 1 Option 2"
+  after clicking below select (popup Option 2 position): select=Option 1
+
+=== KEYBOARD: full Tab cycle from fresh load (includes iframe) ===
+  start active: body "< Back to Demos | Learn more at PaulJAdam.com"
+  Tab  1 -> a "< Back to Demos"
+  Tab  2 -> a "Learn more at PaulJAdam.com >"
+  Tab  3 -> a "PaulJAdam.com"
+  Tab  4 -> button "Open"
+  Tab  5 -> input[type=text]
+  Tab  6 -> input#checkbox[type=checkbox] "on"
+  Tab  7 -> input#radio[type=radio] "radio"
+  Tab  8 -> select#select[type=select-one] "Option 1 Option 2"
+  Tab  9 -> iframe >> a "Force Show Focus"
+  Tab 10 -> iframe >> a "PaulJAdam.com"
+  Tab 11 -> iframe >> a "W3C"
+  Tab 12 -> iframe >> button "Open"
+  Tab 13 -> iframe >> button "Close"
+  Tab 14 -> iframe >> input[type=text]
+  Tab 15 -> iframe >> input#checkbox[type=checkbox] "on"
+  Tab 16 -> iframe >> input#radio[type=radio] "radio"
+  Tab 17 -> iframe >> select#select[type=select-one]
+  Tab 18 -> iframe >> a "PaulJAdam.com"
+  Tab 19 -> iframe >> a "W3C"
+  Tab 20 -> iframe >> button "Open"
+  Tab 21 -> iframe >> button "Close"
+  Tab 22 -> iframe >> input[type=text]
+  Tab 23 -> iframe >> input#checkbox2[type=checkbox] "on"
+  Tab 24 -> iframe >> input#radio2[type=radio] "radio2"
+  Tab 25 -> iframe >> select#select2[type=select-one]
+  Tab 26 -> iframe >> a "PaulJAdam.com"
+  Tab 27 -> iframe >> a "W3C"
+  Tab 28 -> iframe >> button "Open"
+  Tab 29 -> iframe >> button "Close"
+  Tab 30 -> iframe >> input[type=text]
+  Tab 31 -> iframe >> input#checkbox3[type=checkbox] "on"
+  Tab 32 -> iframe >> input#radio3[type=radio] "radio3"
+  Tab 33 -> iframe >> select#select3[type=select-one]
+  Tab 34 -> body "< Back to Demos | Learn more at PaulJAdam.com"
+
+=== KEYBOARD task follow-pauljadam-link ===
+  Tab  1 -> a "< Back to Demos"
+  Tab  2 -> a "Learn more at PaulJAdam.com >"
+  Tab  3 -> a "PaulJAdam.com"
+  Tabs: 3  A outline: solid 3px rgb(0, 0, 255)  htmlClass=as-keyboarduser
+  Enter -> new safety-log entries: ['ABORTED top-level navigation to http://www.pauljadam.com/ (out of scope)'] url now=chrome-error://chromewebdata/
+
+=== KEYBOARD task press-open-button ===
+  Tab  1 -> a "< Back to Demos"
+  Tab  2 -> a "Learn more at PaulJAdam.com >"
+  Tab  3 -> a "PaulJAdam.com"
+  Tab  4 -> button "Open"
+  Tabs: 4  BUTTON outline: solid 3px rgb(0, 0, 255)
+  key Enter        -> button "Open"
+  key Space        -> button "Open"
+  state after Enter+Space: {'text': '', 'checkbox': False, 'radio': False, 'select': 'Option 1', 'htmlClass': 'as-keyboarduser', 'url': 'https://pauljadam.com/demos/keyboard-focus-only.html', 'mutations': []}  clicks=['button "Open" trusted=true detail=0', 'button "Open" trusted=true detail=0']
+
+=== KEYBOARD task type-in-text-field ===
+  key Tab          -> input[type=text]
+  typed 'Test Person': 'Test Person'  INPUT outline: solid 3px rgb(0, 0, 255)
+
+=== KEYBOARD task toggle-checkbox ===
+  key Tab          -> input#checkbox[type=checkbox] "on"
+  INPUT outline: solid 3px rgb(0, 0, 255)
+  key Space        -> input#checkbox[type=checkbox] "on"
+  Space -> checkbox=True
+  key Enter        -> input#checkbox[type=checkbox] "on"
+  Enter -> checkbox=True (Enter does not toggle native checkboxes)
+
+=== KEYBOARD task select-radio-button ===
+  key Tab          -> input#radio[type=radio] "radio"
+  INPUT outline: solid 3px rgb(0, 0, 255)
+  radio checked on focus (single radio, focus alone does not check): False
+  key Space        -> input#radio[type=radio] "radio"
+  Space -> radio=True
+
+=== KEYBOARD task choose-select-option ===
+  key Tab          -> select#select[type=select-one] "Option 1 Option 2"
+  SELECT outline: solid 3px rgb(0, 0, 255)
+  key ArrowDown    -> select#select[type=select-one] "Option 1 Option 2"
+  ArrowDown -> select=Option 1
+  key ArrowUp      -> select#select[type=select-one] "Option 1 Option 2"
+  ArrowUp -> select=Option 1
+  key End          -> select#select[type=select-one] "Option 1 Option 2"
+  End -> select=Option 1
+  key Home         -> select#select[type=select-one] "Option 1 Option 2"
+  Home -> select=Option 1
+
+  -- select: alternative Space to open + ArrowDown + Enter, fresh page --
+  Tabs to select: 8 -> select#select[type=select-one] "Option 1 Option 2"
+  key Space        -> select#select[type=select-one] "Option 1 Option 2"
+  key ArrowDown    -> select#select[type=select-one] "Option 1 Option 2"
+  key Enter        -> select#select[type=select-one] "Option 1 Option 2"
+  Space, ArrowDown, Enter -> select=Option 1
+  final state: {'text': '', 'checkbox': False, 'radio': False, 'select': 'Option 1', 'htmlClass': 'as-keyboarduser', 'url': 'https://pauljadam.com/demos/keyboard-focus-only.html', 'mutations': []}
+
+SAFETY LOG (aborted requests/navigations):
+  ABORTED top-level navigation to http://www.pauljadam.com/ (out of scope)
+  ABORTED top-level navigation to http://www.pauljadam.com/ (out of scope)
+audit end 2026-12-11T07:29:59.700896Z

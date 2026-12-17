@@ -1,0 +1,160 @@
+site: abs-gov-au
+audited_at: "2026-12-12T10:39:24Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 driven by Playwright 1.58.0 (Python), viewport 1280x860,
+  locale en-AU, start https://www.abs.gov.au/, scope host www.abs.gov.au prefix /. Every attempt
+  (mouse and keyboard) ran in a fresh browser context. Safety routing
+  (scripts/abs-gov-au/safety.py, private to this folder) aborted and logged every
+  POST/PUT/PATCH/DELETE, every WebSocket and every top-level navigation leaving scope. Aborted in
+  the final run: 30 google-analytics collect POSTs, 2 metrics.hotjar.io POSTs, and 4 out-of-scope
+  navigations to https://search.abs.gov.au/s/search.html (the site search form submits to that
+  separate host). No WebSockets seen. No cookie/consent banner was shown. Bot protection: the
+  www.abs.gov.au pages loaded normally, but the search autocomplete endpoint
+  https://search.abs.gov.au/s/suggest.json fails in the automated browser (net::ERR_FAILED, CORS
+  error); a plain GET of the same URL returned HTTP 403 with "cf-mitigated: challenge"
+  (Cloudflare challenge). Not evaded; the affected task is could_not_determine. Files read:
+  served HTML (source/home.html) and the same-site JS it loads (source/*.js), in particular the
+  toggleSearch behaviour (agg17: click handler on a.search-toggle slideToggles #search-container
+  and focuses the search input), the Drupal quicktabs script (agg30: click handler plus
+  ArrowLeft/Right/Up/Down keydown handler that clicks and focuses the adjacent tab), and
+  anchor-navigation.js (#back-to-top shown when scrollTop>0). Scripts: scripts/abs-gov-au/audit.py
+  (final run output in audit_output.txt); exploratory probes in scripts/abs-gov-au/exploration/.
+  The header main menu (Statistics, Census, Participating in a survey, About) is plain links at
+  this viewport: hovering each produced no dropdown, and the "Open main menu" toggle is 0x0
+  (mobile only), so there is no dropdown-menu task. Keyboard attempts used only page.keyboard;
+  page.evaluate was used only to read state.
+tasks:
+  - id: search-toggle-open-close
+    task: Open the site search panel from the header search icon and close it again.
+    page: /
+    controls: >
+      a#search-placeholder-icon.search-toggle[href="#"][role=button][aria-expanded][aria-controls=search-container]
+      ("Toggle site search"), region div#search-container[role=region] containing the search form.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click icon -> aria-expanded=true, region display block (168px), focus moved into
+      INPUT#funnelback-search-query; second click -> collapsed. KEYBOARD: Tab x7 to
+      A#search-placeholder-icon; Space -> nothing toggled, page scrolled (scrollY 820); Enter ->
+      opened, focus in the search input; Escape -> panel stays open; Shift+Tab x1 back to the toggle,
+      Enter -> closed, focus on toggle.
+    judgement: "Space does not activate this role=button link (it scrolls the page) and Escape does not close the panel, but Enter on the same control opens and closes it, so passable."
+    notes: >
+      role=button on an <a> without a Space key handler is an ARIA pattern deviation.
+  - id: site-search-submit
+    task: Search the site for a word using the header search form.
+    page: /
+    controls: >
+      form#funnelback-search-form[action="https://search.abs.gov.au/s/search.html"][method=get]
+      with hidden form=simple, collection=abs~sp-search, input#funnelback-search-query[name=query]
+      [type=search][role=combobox], and a visually hidden input[type=submit][value=Search] wrapped in
+      label.form-submit.button showing a magnifier icon.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: open panel, click input, type "population", click the magnifier label (1168,172 72x52)
+      -> aborted out-of-scope navigation
+      https://search.abs.gov.au/s/search.html?form=simple&collection=abs%7Esp-search&query=population.
+      KEYBOARD: Tab x7 to toggle, Enter (focus lands in the input), type "population", Enter ->
+      identical aborted navigation. Second keyboard route: Tab x1 from the input to INPUT "Search"
+      (the visually hidden submit), Enter -> identical aborted navigation.
+      Parameters identical for mouse and keyboard (form=simple, collection=abs~sp-search, query=population).
+    judgement: "Results page is on search.abs.gov.au (out of scope, and behind a Cloudflare challenge for automated clients); the outcome judged is the submitted GET with identical parameters."
+    notes: >
+      Pressing Escape in the field clears it (native type=search behaviour) — in an earlier
+      exploratory run Escape then Enter submitted an empty query. Not a block.
+  - id: search-suggestion-select
+    task: Pick a search suggestion from the autocomplete list under the search box.
+    page: /
+    controls: >
+      twitter-typeahead combobox on input#funnelback-search-query[aria-controls=funnelback-search-query_listbox],
+      listbox div.tt-menu[role=listbox]; suggestions fetched by XHR GET from
+      https://search.abs.gov.au/s/suggest.json?...&partial_query=...
+    mouse: failed
+    keyboard: could_not_determine
+    blocked_at: ""
+    keyboard_route: ""
+    evidence: >
+      MOUSE: typed "popul" -> the suggest.json GET failed (net::ERR_FAILED; console shows a CORS
+      error), the listbox stayed "tt-empty" with no options and the live region read "0 results are
+      available, use up and down arrow keys to navigate." Nothing to click. KEYBOARD: typed "popul",
+      ArrowDown, ArrowDown, ArrowUp -> no options, no aria-activedescendant; Enter submitted the
+      typed text (aborted navigation to search.abs.gov.au ...&query=popul).
+    judgement: "could_not_determine: suggestions never render in the automated browser because search.abs.gov.au answers with a Cloudflare challenge (plain GET: HTTP 403, cf-mitigated: challenge). The mouse failure is caused by bot protection, not by the page design; bot protection was not evaded."
+    notes: >
+      Whether suggestions are keyboard-selectable for a real user could not be observed.
+  - id: main-nav-link
+    task: Follow a main navigation link (Statistics).
+    page: /
+    controls: >
+      nav#block-system-menu-block-abs-main-menu ul.menu a[href="/statistics"] (plain link, no dropdown at this viewport).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click "Statistics" -> https://www.abs.gov.au/statistics ("Statistics | Australian
+      Bureau of Statistics"). KEYBOARD: Tab x3 (skip link, logo, Statistics), Enter -> same URL.
+      Hover check: hovering each of the four menu items changed nothing (6 visible header links before and after).
+    judgement: ""
+    notes: >
+      No dropdown/mega menu exists in the header at 1280px.
+  - id: release-calendar-tabs
+    task: Switch the release calendar box from "Latest releases" to "Future releases" (and back).
+    page: /
+    controls: >
+      Drupal quicktabs: a#quicktabs-tab-homepage_release_calendar-0 / -1 [role=tab]
+      [href=/quicktabs/nojs/...] with roving tabindex (active 0, inactive -1) and aria-selected;
+      panels div#quicktabs-tabpage-homepage_release_calendar-0/-1 [role=tabpanel][tabindex=0].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click "Future releases" -> aria-selected moves, Future panel visible, Latest hidden, URL
+      unchanged; click "Latest releases" -> back. KEYBOARD: Tab x13 to the active tab "Latest
+      releases"; Tab once more goes to the panel (inactive tab is tabindex -1); Shift+Tab back;
+      ArrowRight -> "Future releases" selected, panel shown, focus on that tab; ArrowLeft -> back to
+      Latest; ArrowRight again -> Future; Tab x8 through the Future panel to "View more future releases".
+    judgement: ""
+    notes: >
+      Standard ARIA tabs pattern with arrow-key switching; works as designed.
+  - id: key-statistic-card
+    task: Open a headline key-statistic card (Population).
+    page: /
+    controls: >
+      a.home-stat[href="/statistics/people/population/national-state-and-territory-population/latest-release"]
+      (whole card is a link; five such cards).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click Population card -> .../national-state-and-territory-population/latest-release
+      ("National, state and territory population, March 2026"). KEYBOARD: Tab x8 to the card, Enter -> same URL.
+    judgement: ""
+    notes: >
+      The other four cards and the feature/CTA cards are the same kind of plain link (not separately tested).
+  - id: back-to-top
+    task: After scrolling down, use the floating "Back to top" button to return to the top.
+    page: /
+    controls: >
+      a#back-to-top[href="#"][title="Back to top"] with visually hidden text "Back to top of the
+      page"; display:none at scrollTop 0, faded in (display:flex, 40x40 at bottom right) when scrolled.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: mouse-wheel down to scrollY 1578 -> button shown at (1208,788); click -> scrollY 0,
+      URL https://www.abs.gov.au/#, button hidden. KEYBOARD: PageDown x3 -> scrollY 1578, button
+      shown; Tab x34 (from the top of the tab order) to A#back-to-top, which sits after "View all
+      articles" in DOM order (scrollY 1421 at that moment, still shown); Enter -> scrollY 0, URL /#.
+    judgement: ""
+    notes: >
+      After activation focus falls to BODY rather than to the top of the page content.

@@ -1,0 +1,37 @@
+1 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Skip to main content', 'href': '#wb-cont', 'outline': 'auto 5px', 'vis': True}
+2 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Skip to "About this site"', 'href': '#wb-info', 'outline': 'auto 5px', 'vis': True}
+3 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Switch to basic HTML version', 'href': '?wbdisable=true', 'outline': 'auto 5px', 'vis': True}
+4 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Français', 'href': 'tabs-fr.html', 'outline': 'auto 5px', 'vis': True}
+5 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Web Experience Toolkit , Collaborative open source', 'href': '../../index-en.html', 'outline': 'auto 5px', 'vis': True}
+6 {'tag': 'INPUT', 'id': 'wb-srch-q', 'role': None, 'sel': None, 'text': '', 'href': None, 'outline': 'none 0px', 'vis': True}
+7 {'tag': 'BUTTON', 'id': 'wb-srch-sub', 'role': None, 'sel': None, 'text': 'Search', 'href': None, 'outline': 'auto 5px', 'vis': True}
+8 {'tag': 'SUMMARY', 'id': '', 'role': None, 'sel': None, 'text': 'WET project', 'href': None, 'outline': 'auto 1px', 'vis': True}
+9 {'tag': 'SUMMARY', 'id': '', 'role': None, 'sel': None, 'text': 'Implement WET', 'href': None, 'outline': 'auto 1px', 'vis': True}
+10 {'tag': 'SUMMARY', 'id': '', 'role': None, 'sel': None, 'text': 'Contribute to WET', 'href': None, 'outline': 'auto 1px', 'vis': True}
+11 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Home', 'href': '../../index-en.html', 'outline': 'auto 5px', 'vis': True}
+12 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Working examples', 'href': '../../demos/index-en.html', 'outline': 'auto 5px', 'vis': True}
+13 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Documentation', 'href': '../../docs/ref/tabs/tabs-en.html', 'outline': 'auto 5px', 'vis': True}
+14 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Questions or comments?', 'href': 'https://github.com/wet-boew/wet-boew/issues/new?title=Tabbed%20Interface:%20', 'outline': 'auto 5px', 'vis': True}
+15 {'tag': 'A', 'id': 'details-panel2-lnk', 'role': 'tab', 'sel': 'true', 'text': 'Example 2', 'href': '#details-panel2', 'outline': 'auto 5px', 'vis': True}
+16 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Show the third panel', 'href': '#details-panel3', 'outline': 'auto 5px', 'vis': True}
+17 {'tag': 'SUMMARY', 'id': '', 'role': None, 'sel': None, 'text': 'View code', 'href': None, 'outline': 'dotted 1px', 'vis': True}
+18 {'tag': 'A', 'id': 'details-panel10-lnk', 'role': 'tab', 'sel': 'true', 'text': 'Example 1', 'href': '#details-panel10', 'outline': 'auto 5px', 'vis': True}
+19 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Example 3', 'href': '#details-panel30', 'outline': 'auto 5px', 'vis': True}
+20 {'tag': 'SUMMARY', 'id': '', 'role': None, 'sel': None, 'text': 'View code', 'href': None, 'outline': 'dotted 1px', 'vis': True}
+21 {'tag': 'A', 'id': 'details-panel100-lnk', 'role': 'tab', 'sel': 'true', 'text': 'Example 1', 'href': '#details-panel100', 'outline': 'auto 5px', 'vis': True}
+22 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Example 3', 'href': '#details-panel300', 'outline': 'auto 5px', 'vis': True}
+23 {'tag': 'SUMMARY', 'id': '', 'role': None, 'sel': None, 'text': 'View code', 'href': None, 'outline': 'dotted 1px', 'vis': True}
+24 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Questions or comments?', 'href': 'https://github.com/wet-boew/wet-boew/issues/new', 'outline': 'auto 5px', 'vis': True}
+25 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'About the Web Experience Toolkit', 'href': '../../index-en.html#about', 'outline': 'auto 5px', 'vis': True}
+26 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'About the Web Standards', 'href': 'https://www.canada.ca/en/government/system/digital-government/policies-standards.html', 'outline': 'auto 5px', 'vis': True}
+27 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Recent project activity', 'href': 'https://github.com/wet-boew/wet-boew/pulse', 'outline': 'auto 5px', 'vis': True}
+28 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Project statistics', 'href': 'https://github.com/wet-boew/wet-boew/graphs', 'outline': 'auto 5px', 'vis': True}
+29 {'tag': 'A', 'id': '', 'role': None, 'sel': None, 'text': 'Twitter', 'href': 'https://twitter.com/WebExpToolkit', 'outline': 'auto 5px', 'vis': True}
+30 {'tag': 'BODY', 'id': '', 'role': None, 'sel': None, 'text': 'Skip to main content Skip to "About this site" Swi', 'href': None, 'outline': 'none 0px', 'vis': True}
+visible header search: True
+visible topics menu: True
+{
+ "aborted_requests": [],
+ "aborted_navigations": [],
+ "ws_blocked": []
+}

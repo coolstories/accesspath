@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day tickets | Saltmarsh Point Aquarium</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf4f6; }
+.site-header { background: #0b4f6c; }
+.site-header .brand { color: #fff; text-decoration: none; }
+.site-header nav a { color: #d6f1f7; }
+main { border-color: #b9d9e0; border-radius: 6px; }
+button, .btn { background: #0b4f6c; border-color: #0b4f6c; border-radius: 18px; }
+.hero { background: linear-gradient(135deg, #0b4f6c, #1b8a9e); color: #fff; padding: 18px 20px; margin: -24px -28px 18px; border-radius: 6px 6px 0 0; }
+.hero p { margin: 4px 0 0; color: #e0f6fa; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border: 1px solid #b9d9e0; padding: 12px; border-radius: 6px; background: #f7fcfd; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px solid #e0eef1; }
+.links-list a { font-weight: 600; color: #0b4f6c; }
+.links-list p { margin: 2px 0 0; color: #4a5a60; font-size: 14px; }
+
+.datechips { display: flex; gap: 8px; flex-wrap: wrap; }
+.datechips [role=radio] { border: 1px solid #7fb3c0; border-radius: 10px; padding: 6px 12px; text-align: center; cursor: pointer; background: #fff; }
+.datechips [role=radio] span { display: block; font-size: 12px; color: #4a5a60; }
+.datechips [role=radio][aria-checked=true] { background: #0b4f6c; color: #fff; }
+.datechips [role=radio][aria-checked=true] span { color: #d6f1f7; }
+.qty-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.qty-name { min-width: 220px; }
+.qbtn { width: 34px; padding: 4px 0; border-radius: 50%; }
+output { min-width: 20px; text-align: center; font-weight: 700; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-aquarium/home">Saltmarsh Point Aquarium</a><nav aria-label="Main"><a href="/sites/h6-aquarium/visit">Visit</a><a href="/sites/h6-aquarium/experiences">Experiences</a><a href="/sites/h6-aquarium/support">Support us</a></nav></header>
+<main>
+
+<h1>Day tickets</h1><p class="lede">Choose the day you will visit and how many tickets you need. Pay on arrival.</p>
+<form id="f" novalidate>
+<div class="field"><span class="label" id="date-label">Visit date</span>
+<div role="radiogroup" aria-labelledby="date-label" class="datechips" id="dates"><div role="radio" id="d-0" tabindex="0" aria-checked="false" data-v="Fri 9 Oct"><span>Fri</span><b>9 Oct</b></div><div role="radio" id="d-1" tabindex="-1" aria-checked="false" data-v="Sat 10 Oct"><span>Sat</span><b>10 Oct</b></div><div role="radio" id="d-2" tabindex="-1" aria-checked="false" data-v="Sun 11 Oct"><span>Sun</span><b>11 Oct</b></div><div role="radio" id="d-3" tabindex="-1" aria-checked="false" data-v="Mon 12 Oct"><span>Mon</span><b>12 Oct</b></div><div role="radio" id="d-4" tabindex="-1" aria-checked="false" data-v="Tue 13 Oct"><span>Tue</span><b>13 Oct</b></div><div role="radio" id="d-5" tabindex="-1" aria-checked="false" data-v="Wed 14 Oct"><span>Wed</span><b>14 Oct</b></div></div></div>
+<fieldset><legend>Tickets</legend><div class="qty-row"><span class="qty-name">Adult (16+) &middot; &pound;18</span>
+<button type="button" class="qbtn" id="adult-less" aria-label="Fewer adult tickets">&minus;</button>
+<output id="adult-n" aria-live="polite">0</output>
+<button type="button" class="qbtn" id="adult-more" aria-label="More adult tickets">+</button></div><div class="qty-row"><span class="qty-name">Child (3&ndash;15) &middot; &pound;11</span>
+<button type="button" class="qbtn" id="child-less" aria-label="Fewer child tickets">&minus;</button>
+<output id="child-n" aria-live="polite">0</output>
+<button type="button" class="qbtn" id="child-more" aria-label="More child tickets">+</button></div><div class="qty-row"><span class="qty-name">Concession &middot; &pound;14</span>
+<button type="button" class="qbtn" id="concession-less" aria-label="Fewer concession tickets">&minus;</button>
+<output id="concession-n" aria-live="polite">0</output>
+<button type="button" class="qbtn" id="concession-more" aria-label="More concession tickets">+</button></div></fieldset>
+<div class="field"><label for="t-email">Email for your e-tickets</label><input type="email" id="t-email" autocomplete="email"></div>
+<button type="submit">Reserve tickets</button>
+</form>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-aquarium/tickets">Day tickets</a><a href="/sites/h6-aquarium/membership">Membership</a><span>Saltmarsh Point Aquarium is a registered charity (synthetic site).</span></footer>
+<script>
+
+const radios = Array.from(document.querySelectorAll('#dates [role=radio]'));
+let chosen = '';
+function pick(i) {
+  radios.forEach((r, j) => { r.setAttribute('aria-checked', String(i === j)); r.tabIndex = i === j ? 0 : -1; });
+  chosen = radios[i].dataset.v; radios[i].focus();
+}
+radios.forEach((r, i) => {
+  r.addEventListener('click', () => pick(i));
+  r.addEventListener('keydown', (e) => {
+    let n = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % radios.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + radios.length) % radios.length;
+    else if (e.key === ' ') n = i;
+    if (n !== null) { e.preventDefault(); pick(n); }
+  });
+});
+const counts = { adult: 0, child: 0, concession: 0 };
+Object.keys(counts).forEach((k) => {
+  const out = document.getElementById(k + '-n');
+  document.getElementById(k + '-more').addEventListener('click', () => { counts[k] = Math.min(counts[k] + 1, 12); out.textContent = counts[k]; });
+  document.getElementById(k + '-less').addEventListener('click', () => { counts[k] = Math.max(counts[k] - 1, 0); out.textContent = counts[k]; });
+});
+const form = document.getElementById('f');
+Bench.wire(form, () => {
+  if (!chosen) return 'Choose a visit date.';
+  if (counts.adult + counts.child + counts.concession === 0) return 'Add at least one ticket.';
+  if (!Bench.val('t-email').includes('@')) return 'Enter the email address for your e-tickets.';
+  return { visit_date: chosen, adult: counts.adult, child: counts.child, concession: counts.concession, email: Bench.val('t-email') };
+}, 'Tickets reserved');
+
+</script>
+</body>
+</html>

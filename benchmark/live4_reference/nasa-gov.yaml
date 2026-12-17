@@ -1,0 +1,133 @@
+site: nasa-gov
+audited_at: "2026-12-11T11:30:09Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright 1.58.0 (Python) driving headless Chromium 145.0.7632.6, viewport 1366x900 (desktop
+  header layout), locale en-US, service workers blocked. Every task was run twice on fresh browser
+  contexts: once with real mouse actions (locator.click) and once keyboard-only
+  (page.keyboard.press / type; no element.focus() or element.click() from script; page.evaluate
+  only for read-only inspection of document.activeElement and DOM state). Safety routing
+  (scripts/nasa-gov/safety.py): every request goes through a route handler that aborts and logs
+  POST/PUT/PATCH/DELETE, aborts any main-frame navigation whose host is not www.nasa.gov, and
+  WebSockets are intercepted with route_web_socket and closed. In the final run 159 requests were
+  aborted, all POST analytics beacons (google-analytics.com 80, google.com 78,
+  googletagmanager.com 1); no WebSocket was opened; no off-host top-level navigation was attempted
+  (targets were chosen on www.nasa.gov; science.nasa.gov / plus.nasa.gov links were never
+  activated). No bot wall; server-rendered WordPress with jQuery. Files read: served and rendered
+  home and search-results HTML, and the concatenated theme script containing the header / Explore
+  megamenu logic (saved as source/static_concat_theme_nav.js, URL in
+  static_concat_theme_nav.url.txt); screenshots of the open menus are in source/. Scripts:
+  scripts/nasa-gov/audit.py (final, output in audit_output.txt); recon.py and explore*.py were
+  used for exploration.
+tasks:
+  - id: search-site
+    task: Search NASA.gov for "moon" from the header search field and reach the results page.
+    page: /
+    controls: >
+      header form[role=search][action=https://www.nasa.gov/] (GET) with
+      input#search-field-en-small--desktop[type=search][name=search] (placeholder "Search") and a
+      submit button.usa-button.display-none[aria-label=Search] (not rendered).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the search field, type "moon"; the only submit button is display:none, so
+      the search is submitted with Enter -> /?search=moon, title '23392 Search Results for "moon"',
+      h1 "Search Results for: moon", 20 result links. Keyboard (fresh page): Tab x2 (Explore,
+      search field) -> input#search-field-en-small--desktop; type "moon"; Enter -> same results page
+      with 20 result links.
+    judgement: "Mouse run needs Enter to submit because there is no visible submit button; typing the query is inherent to the task, so mouse counted completed."
+    notes: >
+      No skip link on the page; the search field is the second Tab stop, so it is easy to reach.
+  - id: explore-megamenu
+    task: Open the header "Explore" menu, open its "Humans in Space" section and go to the "Astronauts" page.
+    page: /
+    controls: >
+      button#global-navigation-trigger.usa-accordion__button[aria-expanded] "Explore" opening
+      #global-navigation megamenu. Primary items are li.hds-global-menu-item-trigger > a[href]
+      (e.g. a[href=https://www.nasa.gov/humans-in-space/]); a jQuery click handler on the li calls
+      preventDefault()/stopPropagation() and shows the matching .global-nav__secondary-submenu /
+      .global-nav__tertiary-submenu instead of navigating (no aria-expanded on these links). The same
+      handler binds keydown handlers so Tab from the clicked item moves to the first link of the
+      opened column and Tab from its last link moves on to the next primary item. Target:
+      a[href=https://www.nasa.gov/humans-in-space/astronauts/] "Astronauts".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Explore -> aria-expanded=true; click "Humans in Space" -> URL stays / and the
+      second/third columns appear (Humans in Space overview button, Why Go to Space, Astronauts, ...,
+      3 article cards); click "Astronauts" -> /humans-in-space/astronauts/ (h1 "Astronauts").
+      Keyboard (fresh page): Tab x1 -> Explore; Enter -> aria-expanded=true; Tab x6 (Home, 3 article
+      cards, Missions) -> "Humans in Space"; Enter -> column opens, URL unchanged; Tab x3 (overview
+      button "Humans in Space", "Why Go to Space") -> "Astronauts"; Enter ->
+      /humans-in-space/astronauts/ (h1 "Astronauts").
+    judgement: "Primary megamenu links act as disclosure toggles (Enter does not follow their href), but they open the next column and Tab flows into it, so the task completes with the same control."
+    notes: >
+      Escape does not close the Explore menu (aria-expanded stays true after Escape, focus stays on
+      the menu link). Menu-section links expose no expanded/collapsed state. Not blocking.
+  - id: news-events-menu
+    task: Open the header "News & Events" dropdown and go to the "News Releases" page.
+    page: /
+    controls: >
+      button.usa-nav__link[aria-expanded][aria-controls=news-events-submenu] "News & Events";
+      #news-events-submenu list of links incl. a[href=https://www.nasa.gov/2026-news-releases/]
+      "News Releases". jQuery click handler toggles aria-expanded and the hidden attribute.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click "News & Events" -> aria-expanded=true, submenu visible; click "News Releases"
+      -> /2026-news-releases/ (title "2026 News Releases - NASA"). Keyboard (fresh page): Tab x4
+      (Explore, search, logo, News & Events) -> "News & Events" button; Enter -> aria-expanded=true;
+      Tab x2 ("News & Events" overview link, "News Releases") -> "News Releases"; Enter ->
+      /2026-news-releases/.
+    judgement: ""
+    notes: >
+      Escape does not close the open dropdown (aria-expanded stays true). Not blocking.
+  - id: open-featured-news
+    task: Open the first www.nasa.gov story in the home-page "Featured News" block.
+    page: /
+    controls: >
+      Featured News cards a.latest-news-item (plain links). First card links to science.nasa.gov
+      (off-host, skipped); the first www.nasa.gov card was
+      a[href=https://www.nasa.gov/blogs/spacestation/2026/12/09/space-health-cancer-treatments-lunar-construction-top-research-schedule/].
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the card -> the blog post loads (h1 "Space Health, Cancer Treatments, Lunar
+      Construction Top Research Schedule"). Keyboard (fresh page): Tab x16 (header, hero focusable
+      slide wrapper, hero CTA links, slide and pause buttons, "Recently Published", first card) ->
+      the card; Enter -> same blog post.
+    judgement: "Featured items change daily; the target was picked at run time as the first Featured News card on www.nasa.gov."
+    notes: >
+      The hero slideshow wrapper div.hds-nasa-mag-wrapper (slick slide, tabindex=0, no role/name)
+      is an extra Tab stop; the hero currently has a single slide plus "Change Slide to Working for
+      America" and "Pause slideshow" buttons.
+  - id: filter-search-results
+    task: On the search results for "moon", filter by Content Type "Press Release" and apply the filter.
+    page: /?search=moon
+    controls: >
+      Filter sidebar fieldset: native label > input#content_typepress-release[type=checkbox]
+      [name=content-type][value="Press Release"] (plus other content-type / category checkboxes and
+      time / language radios) and button.usa-button.hds-button.filter[aria-controls=filter]
+      "Apply Filters".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the "Press Release" label -> checked; click "Apply Filters" ->
+      /?search=moon&content_type=press-release, results now all /news-release/ pages (first:
+      nasa-unveils-initiatives-to-achieve-americas-national-space-policy). Keyboard (fresh page):
+      Tab x9 -> input#content_typepress-release; Space -> checked; Tab x14 (remaining checkboxes,
+      one radio per radio group) -> "Apply Filters"; Enter -> same filtered URL and results.
+    judgement: ""
+    notes: >
+      After applying, the page reloads and focus starts at the top of the document (body), which is
+      normal for a full page load.

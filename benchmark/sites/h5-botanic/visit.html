@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan your visit | Larchmere Botanic Garden</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f1ea;font-family:Georgia,"Times New Roman",serif}
+.site-header{background:#2f4a2a;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:8px;font-size:19px}
+.site-header nav a{color:#eef3e6}
+h1,h2,h3{color:#24381f}
+main{border-radius:6px;border-color:#cfd6c2}
+button,.btn{background:#3d6b34;border-color:#3d6b34;border-radius:18px}
+button.secondary{background:#fff;color:#3d6b34}
+:focus-visible{outline-color:#b5502a}
+.site-footer a{color:#2f4a2a}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 18px}
+.tile{display:block;border:1px solid #cfd6c2;padding:14px;text-decoration:none;color:inherit;background:#f8faf4;border-radius:6px}
+.tile b{display:block;color:#2f4a2a;font-size:17px}.tile span{color:#555}
+.link-list li{margin:6px 0}
+
+
+.promo-card{display:flex;gap:14px;align-items:center;border:1px solid #cfd6c2;background:#f8faf4;padding:12px;border-radius:6px;cursor:pointer}
+.promo-card:hover{background:#eef5e8}.promo-card h3{margin:0 0 4px}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22C4 10 12 4 23 3c0 11-6 19-18 19z" fill="#9cc58a"/><path d="M5 21 17 9" stroke="#2f4a2a" stroke-width="1.6"/></svg>Larchmere Botanic Garden</span><nav aria-label="Main"><a href="/sites/h5-botanic/home">Home</a><a href="/sites/h5-botanic/visit" aria-current="page">Visit</a><a href="/sites/h5-botanic/learn">Learn</a><a href="/sites/h5-botanic/membership">Membership</a><a href="/sites/h5-botanic/support">Support us</a><a href="/sites/h5-botanic/plant-enquiry">Ask a botanist</a></nav></header>
+<main>
+<h1>Plan your visit</h1>
+<p class="lede">Open 10:00 to 18:00, Tuesday to Sunday. Last entry one hour before closing.</p>
+<ul class="link-list">
+  <li><a href="/sites/h5-botanic/tickets">Book day tickets</a>: save 10% when you book ahead.</li>
+  <li><a href="/sites/h5-botanic/garden-tours">Guided garden tours</a>: ninety minutes with one of our curators.</li>
+</ul>
+<h2>Explore</h2>
+<div class="promo-card" data-href="/sites/h5-botanic/glasshouse-trail">
+  <svg width="64" height="48" viewBox="0 0 64 48" aria-hidden="true"><path d="M4 44 32 6l28 38z" fill="#cfe5c4" stroke="#2f4a2a"/></svg>
+  <div><h3>Glasshouse trail map</h3><p>Follow the twelve-stop trail through the tropical and arid houses.</p></div>
+</div>
+<h2>Getting here</h2>
+<p>The main gate is on the north side of the garden. Bicycle racks are by the visitor centre.</p>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-botanic/tickets">Buy tickets</a> <a href="/sites/h5-botanic/visit">Opening times</a> <a href="/sites/h5-botanic/support">Ways to give</a></p><p>&copy; 2027 Larchmere Botanic Garden. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+document.querySelectorAll('.promo-card').forEach(function (c) {
+  c.addEventListener('click', function () { location.href = c.dataset.href; });
+});
+</script>
+</body>
+</html>

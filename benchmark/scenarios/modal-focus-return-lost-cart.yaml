@@ -1,0 +1,18 @@
+id: modal-focus-return-lost-cart
+title: Cart item removal with a confirmation dialog
+workflow: E-commerce cart
+objective: Remove the canvas tote bag from the synthetic cart and proceed to checkout.
+variants:
+- broken
+- fixed
+steps:
+- action: activate
+  target: Remove Canvas tote bag
+- action: activate
+  target: Remove item
+- action: activate
+  target: Proceed to checkout
+completion:
+  server_state:
+    items: Wool beanie; Trail socks (2 pack)
+  text_present: Checkout started

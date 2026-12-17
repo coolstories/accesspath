@@ -1,0 +1,433 @@
+audit start 2026-12-13T16:22:08.978908+00:00
+browser 145.0.7632.6 viewport 1280x900
+[safety] NAV: https://www.ssa.gov/robots.txt
+[safety] ROBOTS: status=200 lines=36
+  robots allows / True
+  robots allows /retirement True
+  robots allows /es True
+  robots allows /prepare/get-benefits-estimate True
+  robots allows /news/en/cola/ True
+
+=== tab order survey of the start page (first 75 stops) ===
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178931844&_gaz=1&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACAC&are=1&ci body=
+[safety] ABORTED_NON_GET: POST https://stats.g.doubleclick.net/g/collect?v=2&ngs=1&ibt=1&tid=G-REDACTED&cid=1096144261.1797178932&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&rcb=3&aip=1&dma=0&gcd=13l3l3l3l3l1&npa=1&frm=0 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178931844&_gaz=1&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACAC&are=1&cid=1096 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=2916&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=eed5bc5ee body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":3}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178931844&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&are=1&cid=1096144261.17 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178931844&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&are=1&cid=1096144261.1797178932&f body=
+  loaded https://www.ssa.gov/ status=200
+     1: a "Skip to main content" class=usa-sr-only focusable href=#main-content
+     2: button "Here's how you know" class=usa-accordion__button usa-banner__button aria-expanded=false aria-controls=gov-banner-default
+     3: a "Social Security's digital-first strategy delivers " href=https://www.ssa.gov/wins/
+     4: a "Social Security" class=usa-logo__text ssa-logo__text href=/
+     5: button "Benefits" class=usa-accordion__button usa-nav__link  aria-expanded=false aria-controls=basic-nav-section-1
+     6: button "Medicare" class=usa-accordion__button usa-nav__link  aria-expanded=false aria-controls=basic-nav-section-2
+     7: button "Card & record" class=usa-accordion__button usa-nav__link  aria-expanded=false aria-controls=basic-nav-section-3
+     8: input "" id=edit-query class=form-search usa-input type=search name=query
+     9: input "Search" id=edit-submit class=button js-form-submit form-submit usa-button type=submit
+    10: a "Español" class=language-link href=/es
+    11: a "Sign in" class=usa-mobile-header-button js-sign-in usa-nav__link ext datala href=https://secure.ssa.gov/RIL/SiView.action
+    12: a "Sign in or create an account" class=usa-button href=https://www.ssa.gov/myaccount/
+    13: a "Get a benefits estimate" class=basic-card__link href=/prepare/get-benefits-estimate
+    14: a "Check eligibility" class=basic-card__link href=/prepare/check-eligibility-for-benefits
+    15: a "Check your status" class=basic-card__link href=/apply/check-application-or-appeal-status
+    16: a "Replace your card" class=basic-card__link href=/number-card/replace-card
+    17: a "Approaching age 65 (Medicare eligibility)" href=/medicare/plan/when-to-sign-up
+    18: a "Approaching Retirement" href=/retirement/plan-for-retirement
+    19: a "Becoming an adult" href=/life-events/becoming-adult
+    20: a "Disability, injury, or illness" href=/disability
+    21: a "Staying at a medical facility" href=/life-events/staying-medical-facility
+    22: a "Need help managing money" href=/life-events/need-help-managing-money
+    23: a "Immigration" href=/personal-record/update-citizenship-or-immigration-status
+    24: a "Incarceration" href=/life-events/incarceration
+    25: a "Name change" href=/life-events/change-name
+    26: a "Contact information change" href=/life-events/update-contact-information
+    27: a "Communication preferences" href=/personal-record/communication-preferences
+    28: a "Apply for benefits" class=cta-button__link usa-button href=/apply
+    29: a "Make an appointment" class=cta-button__link usa-button href=/manage-benefits/make-an-appointment
+    30: a "Find an office" class=cta-button__link usa-button href=/locator
+    31: a "Continue an application" class=cta-button__link usa-button href=/apply/return-saved-application
+    32: a "Appeal a decision" class=cta-button__link usa-button href=/apply/appeal-decision-we-made
+    33: a "Protect yourself from scams" class=cta-button__link usa-button href=/scam
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178931844&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=2220&ep.metric_id=v4-17971789
+    34: a "Get benefit verification letter" href=/manage-benefits/get-benefit-letter
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178931844&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=2220&ep.metric_id=v4-17971789
+    35: a "Get tax form (1099/1042S)" href=/manage-benefits/get-tax-form-10991042s
+    36: a "Submit forms & upload documents" href=/manage-benefits/submit-forms-upload-documents
+    37: a "Update direct deposit" href=/manage-benefits/update-direct-deposit
+    38: a "Resolve an overpayment" href=/manage-benefits/resolve-overpayment
+    39: a "Request to withhold taxes" href=/manage-benefits/request-withhold-taxes
+    40: a "View benefit payment schedule" href=/manage-benefits/view-benefit-payment-schedule
+    41: a "Replace card" href=/number-card/replace-card
+    42: a "Request a number for the first time" href=/number-card/request-number-first-time
+    43: a "Report a stolen number" href=/number-card/report-stolen-number
+    44: a "Change name" href=/life-events/change-name
+    45: a "Update contact information" href=/life-events/update-contact-information
+    46: a "Update citizenship or immigration status" href=/personal-record/update-citizenship-or-immigration-status
+    47: a "Report a death" href=/personal-record/when-someone-dies
+    48: a "Businesses and employers" class=service-card__link usa-link href=/employer
+    49: a "Representative payees" class=service-card__link usa-link href=/payee
+    50: a "Appointed representatives" class=service-card__link usa-link href=/representation
+    51: a "Government services" class=service-card__link usa-link href=/government-services
+    52: a "See how we're doing" class=teaser-banner__button usa-button href=/ssa-performance
+    53: a "Learn more" class=teaser-card__link usa-link href=https://www.ssa.gov/myaccount/account-faqs-and-help.html
+    54: a "Visit our FAQs" class=teaser-card__link usa-link href=https://www.ssa.gov/faqs/en/
+    55: a "Learn more" class=teaser-card__link usa-link href=https://www.ssa.gov/news/en/cola/
+    56: a "Learn more" class=teaser-card__link usa-link href=https://www.ssa.gov/manage-benefits/upload-documents
+    57: a "Learn more" class=teaser-card__link usa-link href=https://www.ssa.gov/benefits/retirement/social-security-fair
+    58: a "Learn more" class=teaser-card__link usa-link href=https://www.ssa.gov/myaccount/account-faqs-and-help.html
+    59: a "Visit our FAQs" class=teaser-card__link usa-link href=https://www.ssa.gov/faqs/en/
+    60: a "Learn more" class=teaser-card__link usa-link href=https://www.ssa.gov/news/en/cola/
+    61: a "Learn more" class=teaser-card__link usa-link href=https://www.ssa.gov/manage-benefits/upload-documents
+    62: a "Learn more" class=teaser-card__link usa-link href=https://www.ssa.gov/benefits/retirement/social-security-fair
+    63: a "Learn more" class=teaser-card__link usa-link href=https://www.ssa.gov/myaccount/account-faqs-and-help.html
+    64: a "Visit our FAQs" class=teaser-card__link usa-link href=https://www.ssa.gov/faqs/en/
+    65: button "Previous" class=slick-prev slick-arrow type=button
+    66: button "Slide 1 of 5" type=button
+    67: button "Slide 2 of 5" type=button
+    68: button "Slide 3 of 5" type=button
+    69: button "Slide 4 of 5" type=button
+    70: button "Slide 5 of 5" type=button
+    71: button "Next" class=slick-next slick-arrow type=button
+    72: a "Social Security Launches Enhanced Digital Forms to" href=https://www.ssa.gov/news/en/press/releases/2026-12-08.html
+    73: a "Visit our Communications Corner" href=https://www.ssa.gov/news/en/
+    74: a "Social Security on Facebook" class=social-media-link-icon--facebook href=https://www.facebook.com/socialsecurity
+    75: a "Social Security on Twitter" class=social-media-link-icon--twitter href=https://x.com/socialsecurity
+
+=== gov-banner-expand: open the 'Here's how you know' official-site banner ===
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v9131934939za208zb894706558zd894706558xf1&_p=1797178941633&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v9131934939za208zb894706558zd894706558xf1&_p=1797178941633&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=109614426 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=1493&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=261c31dbf body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":4}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+  loaded https://www.ssa.gov/ status=200
+  MOUSE: state before ['false', False, 0]
+  MOUSE: after click ['true', True, 144.25]
+  MOUSE: after second click ['false', False, 0]
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=1203&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=336531148 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":7}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178946284&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178946284&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+    Tab x2 -> focus: button "Here's how you know" class=usa-accordion__button usa-banner__button aria-expanded=false aria-controls=gov-banner-default  [banner button]
+    key Enter      -> focus: button "Here's how you know" class=usa-accordion__button usa-banner__button aria-expanded=true aria-controls=gov-banner-default
+  KEY: after Enter ['true', True, 144.25]
+    key Space      -> focus: button "Here's how you know" class=usa-accordion__button usa-banner__button aria-expanded=false aria-controls=gov-banner-default
+  KEY: after Space ['false', False, 0]
+  RESULT gov-banner-expand: {'mouse_open': ['true', True, 144.25], 'mouse_close': ['false', False, 0], 'tabs': 2, 'key_open': ['true', True, 144.25], 'key_close': ['false', False, 0]}
+
+=== main-nav-benefits-menu: open the Benefits dropdown in the main navigation ===
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=654&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=f59b3fca84 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":3}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178950359&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178950359&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+  MOUSE: before ['false', False, 0]
+  MOUSE: hover only ['false', False, 0]
+  MOUSE: after click ['true', True, 312]
+  MOUSE: after click elsewhere ['false', False, 0]
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=617&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=81e9986c1b body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":2}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178955130&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178955130&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+    Tab x5 -> focus: button "Benefits" class=usa-accordion__button usa-nav__link  aria-expanded=false aria-controls=basic-nav-section-1  [Benefits]
+    key Enter      -> focus: button "Benefits" class=usa-accordion__button usa-nav__link  aria-expanded=true aria-controls=basic-nav-section-1
+  KEY: after Enter ['true', True, 312]
+    key Escape     -> focus: button "Benefits" class=usa-accordion__button usa-nav__link  aria-expanded=false aria-controls=basic-nav-section-1
+  KEY: after Escape ['false', False, 0]
+    key Space      -> focus: button "Benefits" class=usa-accordion__button usa-nav__link  aria-expanded=true aria-controls=basic-nav-section-1
+  KEY: after Space (reopen) ['true', True, 312]
+  RESULT main-nav-benefits-menu: {'mouse_open': ['true', True, 312], 'mouse_close': ['false', False, 0], 'tabs': 5, 'key_open': ['true', True, 312], 'key_escape': ['false', False, 0], 'key_space': ['true', True, 312]}
+
+=== main-nav-follow-retirement: follow 'Retirement' from the Benefits dropdown ===
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=1375&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=2439214c4 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":3}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+  MOUSE: link box {'x': 666.15625, 'y': 226.203125, 'width': 270.859375, 'height': 22.390625}
+[safety] NAV: https://www.ssa.gov/retirement
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=528&ep.metric_id=v4-179717896
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178959983&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=528&ep.metric_id=v4-179717896
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJx1kH1uwyAMxS_Ewhkm7R7IAQ-88hHZJmlvP1K1S9Zp_1jPP8PzkwMoZLgh2xkTrNRYDF41U73YwH2BPD1aE1uLGZ1CtHGU136CL7j-hsUswBAZliRPt4NMvS59ziQJgxEqy_gXnnGcMsU4Yv03MNI8QXYFA4HbA4r9iyZNWNCIgPON
+  MOUSE: landed https://www.ssa.gov/retirement Retirement benefits | SSA
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=2310&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=76a1785d7 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":3}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v9131934939za208zb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v9131934939za208zb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=109614426 body=
+  loaded https://www.ssa.gov/ status=200
+    Tab x5 -> focus: button "Benefits" class=usa-accordion__button usa-nav__link  aria-expanded=false aria-controls=basic-nav-section-1  [Benefits]
+    key Enter      -> focus: button "Benefits" class=usa-accordion__button usa-nav__link  aria-expanded=true aria-controls=basic-nav-section-1
+    Tab x4 -> focus: a "Retirement" href=/retirement  [Retirement link]
+[safety] NAV: https://www.ssa.gov/retirement
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20ozb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=109 body=
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20gzb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=109 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v9131934939za200zb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=1948&ep.metric_id=v4-17971789
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v9131934939za200zb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v9131934939za200zb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20gzb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=109614426 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v9131934939za200zb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=109614426 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20ozb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=109614426 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v9131934939za200zb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=109614426 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6ca0h2v9131934939za200zb894706558zd894706558xf1&_p=1797178966207&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=109614426 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=1948&ep.metric_id=v4-17971789
+    key Enter      -> focus: body "Skip to main content An official website of the Un" 
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJx1kH1uwyAMxS_Ewhkm7R7IAQ-88hHZJmlvP1K1S9Zp_1jPP8PzkwMoZLgh2xkTrNRYDF41U73YwH2BPD1aE1uLGZ1CtHGU136CL7j-hsUswBAZliRPt4NMvS59ziQJgxEqy_gXnnGcMsU4Yv03MNI8QXYFA4HbA4r9iyZNWNCIgPON
+  KEY: landed https://www.ssa.gov/retirement Retirement benefits | SSA
+  RESULT main-nav-follow-retirement: {'mouse_url': 'https://www.ssa.gov/retirement', 'mouse_title': 'Retirement benefits | SSA', 'tabs_in_menu': 4, 'key_url': 'https://www.ssa.gov/retirement', 'key_title': 'Retirement benefits | SSA'}
+
+=== site-search: search the site for 'retirement' (header search form, method=post target=_blank) ===
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=2317&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=3eba4d092 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":3}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178972876&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178972876&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ body=query=retirement&form_build_id=form-Zof6p9hmHB9vWhIPfQhPYZts_pKC_oL9x1NWyRg3fH0&form_id=ssa_search_block_form
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178972876&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=en=page_view&ep.gtm_settings=GTM-REDACTED%7C97&ep.page_cms=drupal&ep.page_language=en&ep.page_name=homepage_new&ep.page_section=homepage&ep.page_template=landing_page&ep.search_term=&ep.time_zone=-08%3A00&ep.gtm_tag_name=GA4%20%7C%20wcms&ep.navigation_type=direct
+en=click&ep.gtm_settings=GTM-REDACTED
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178972876&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=en=page_view&ep.gtm_settings=GTM-REDACTED%7C97&ep.page_cms=drupal&ep.page_language=en&ep.page_name=homepage_new&ep.page_section=homepage&ep.page_template=landing_page&ep.search_term=&ep.time_zone=-08%3A00&ep.gtm_tag_name=GA4%20%7C%20wcms&ep.navigation_type=direct
+en=click&ep.gtm_settings=GTM-REDACTED
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178972876&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=1984&ep.metric_id=v4-17971789
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178972876&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=1984&ep.metric_id=v4-17971789
+  MOUSE: search POSTs aborted: ['POST https://www.ssa.gov/ body=query=retirement&form_build_id=form-Zof6p9hmHB9vWhIPfQhPYZts_pKC_oL9x1NWyRg3fH0&form_id=ssa_search_block_form']
+  MOUSE: popup pages: ['chrome-error://chromewebdata/']  page url: https://www.ssa.gov/
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=2482&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=81b3d8435 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":4}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178980240&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178980240&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+    Tab x8 -> focus: input "" id=edit-query class=form-search usa-input type=search name=query  [search input]
+    typed 'retirement'
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ body=query=retirement&form_build_id=form-Zof6p9hmHB9vWhIPfQhPYZts_pKC_oL9x1NWyRg3fH0&form_id=ssa_search_block_form
+    key Enter      -> focus: input "retirement" id=edit-query class=form-search usa-input type=search name=query
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178980240&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=en=page_view&ep.gtm_settings=GTM-REDACTED%7C97&ep.page_cms=drupal&ep.page_language=en&ep.page_name=homepage_new&ep.page_section=homepage&ep.page_template=landing_page&ep.search_term=&ep.time_zone=-08%3A00&ep.gtm_tag_name=GA4%20%7C%20wcms&ep.navigation_type=direct
+en=click&ep.gtm_settings=GTM-REDACTED
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797178980240&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=en=page_view&ep.gtm_settings=GTM-REDACTED%7C97&ep.page_cms=drupal&ep.page_language=en&ep.page_name=homepage_new&ep.page_section=homepage&ep.page_template=landing_page&ep.search_term=&ep.time_zone=-08%3A00&ep.gtm_tag_name=GA4%20%7C%20wcms&ep.navigation_type=direct
+en=click&ep.gtm_settings=GTM-REDACTED
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178980240&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=1444&ep.metric_id=v4-17971789
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797178980240&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=1444&ep.metric_id=v4-17971789
+  KEY (Enter in field): search POSTs aborted: ['POST https://www.ssa.gov/ body=query=retirement&form_build_id=form-Zof6p9hmHB9vWhIPfQhPYZts_pKC_oL9x1NWyRg3fH0&form_id=ssa_search_block_form'] popups: ['chrome-error://chromewebdata/']
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=860&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=e14c36ba47 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":4}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v9131934939za208zb894706558zd894706558xf1&_p=1797178988343&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v9131934939za208zb894706558zd894706558xf1&_p=1797178988343&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=109614426 body=
+  loaded https://www.ssa.gov/ status=200
+    Tab x8 -> focus: input "" id=edit-query class=form-search usa-input type=search name=query  [search input]
+    key Tab        -> focus: input "Search" id=edit-submit class=button js-form-submit form-submit usa-button type=submit
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20ozb894706558zd894706558xf1&_p=1797178988343&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=109 body=
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20ozb894706558zd894706558xf1&_p=1797178988343&_gaz=1&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1& body=
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ body=query=retirement&form_build_id=form-Zof6p9hmHB9vWhIPfQhPYZts_pKC_oL9x1NWyRg3fH0&form_id=ssa_search_block_form
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20ozb894706558zd894706558xf1&_p=1797178988343&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=109614426 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20ozb894706558zd894706558xf1&_p=1797178988343&_gaz=1&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10 body=
+    key Enter      -> focus: input "Search" id=edit-submit class=button js-form-submit form-submit usa-button type=submit
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v9131934939za200zb894706558zd894706558xf1&_p=1797178988343&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=284&ep.metric_id=v4-179717898
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91h1v9131934939za200zb894706558zd894706558xf1&_p=1797178988343&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=109614426 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=284&ep.metric_id=v4-179717898
+  KEY (Tab to Search button, Enter): search POSTs aborted: ['POST https://www.ssa.gov/ body=query=retirement&form_build_id=form-Zof6p9hmHB9vWhIPfQhPYZts_pKC_oL9x1NWyRg3fH0&form_id=ssa_search_block_form']
+  RESULT site-search: {'mouse_posts': 1, 'key_posts': 1, 'key_button_posts': 1, 'tabs': 8}
+
+=== promo-carousel-next: advance the promo-card carousel with Next ===
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=2319&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=42c30047e body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":2}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178997222&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797178997222&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+  MOUSE: before {'current': '0', 'dots': [1, 0, 0, 0, 0], 'visible': ['Cost-of-Living Adjustment (COLA) for 202', 'Save time with SSA’s electronic submissi']}
+  MOUSE: after Next {'current': '1', 'dots': [0, 1, 0, 0, 0], 'visible': ['Save time with SSA’s electronic submissi', 'Social Security Fairness Act']}
+  MOUSE: after Previous {'current': '0', 'dots': [1, 0, 0, 0, 0], 'visible': ['Cost-of-Living Adjustment (COLA) for 202', 'Save time with SSA’s electronic submissi']}
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=647&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=e88a1cb907 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":3}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179002910&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179002910&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+  KEY: before {'current': '0', 'dots': [1, 0, 0, 0, 0], 'visible': ['Cost-of-Living Adjustment (COLA) for 202', 'Save time with SSA’s electronic submissi']}
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179002910&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179002910&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179002910&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=256&ep.metric_id=v4-179717900
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179002910&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=256&ep.metric_id=v4-179717900
+    Tab x71 -> focus: button "Next" class=slick-next slick-arrow type=button  [Next button]
+    key Enter      -> focus: button "Next" class=slick-next slick-arrow type=button
+  KEY: after Enter on Next {'current': '1', 'dots': [0, 1, 0, 0, 0], 'visible': ['Save time with SSA’s electronic submissi', 'Social Security Fairness Act']}
+    key Space      -> focus: button "Next" class=slick-next slick-arrow type=button
+  KEY: after Space on Next {'current': '2', 'dots': [0, 0, 1, 0, 0], 'visible': ['Social Security Fairness Act', 'Important changes to your online account']}
+    key ArrowLeft  -> focus: button "Next" class=slick-next slick-arrow type=button
+  KEY: after ArrowLeft (slick accessibility:false) {'current': '2', 'dots': [0, 0, 1, 0, 0], 'visible': ['Social Security Fairness Act', 'Important changes to your online account']}
+    Shift+Tab x6 -> focus: button "Previous" class=slick-prev slick-arrow type=button  [Previous button]
+    key Enter      -> focus: button "Previous" class=slick-prev slick-arrow type=button
+  KEY: after Enter on Previous {'current': '1', 'dots': [0, 1, 0, 0, 0], 'visible': ['Save time with SSA’s electronic submissi', 'Social Security Fairness Act']}
+  RESULT promo-carousel-next: {'mouse': [{'current': '0', 'dots': [1, 0, 0, 0, 0], 'visible': ['Cost-of-Living Adjustment (COLA) for 202', 'Save time with SSA’s electronic submissi']}, {'current': '1', 'dots': [0, 1, 0, 0, 0], 'visible': ['Save time with SSA’s electronic submissi', 'Social Security Fairness Act']}, {'current': '0', 'dots': [1, 0, 0, 0, 0], 'visible': ['Cost-of-Living Adjustment (COLA) for 202', 'Save time with SSA’s electronic submissi']}], 'key': [{'current': '0', 'dots': [1, 0, 0, 0, 0], 'visible': ['Cost-of-Living Adjustment (COLA) for 202', 'Save time with SSA’s electronic submissi']}, {'current': '1', 'dots': [0, 1, 0, 0, 0], 'visible': ['Save time with SSA’s electronic submissi', 'Social Security Fairness Act']}, {'current': '2', 'dots': [0, 0, 1, 0, 0], 'visible': ['Social Security Fairness Act', 'Important changes to your online account']}, {'current': '1', 'dots': [0, 1, 0, 0, 0], 'visible': ['Save time with SSA’s electronic submissi', 'Social Security Fairness Act']}], 'tabs': 71}
+
+=== promo-carousel-dot-and-link: jump to slide 3 with its dot, then follow that slide's 'Learn more' link ===
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=592&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=1bec34bb58 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":3}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+  MOUSE: after dot 3 {'current': '2', 'dots': [0, 0, 1, 0, 0], 'visible': ['Social Security Fairness Act', 'Important changes to your online account']}
+[safety] NAV: https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=224&ep.metric_id=v4-179717902
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=224&ep.metric_id=v4-179717902
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179019617&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+  MOUSE: followed https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html -> https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=2881&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=9b220db53 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":8}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=2080&ep.metric_id=v4-17971790
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=2080&ep.metric_id=v4-17971790
+    Tab x68 -> focus: button "Slide 3 of 5" type=button  [dot 'Slide 3 of 5']
+    key Enter      -> focus: button "Slide 3 of 5" type=button
+  KEY: after Enter on dot 3 {'current': '2', 'dots': [0, 0, 1, 0, 0], 'visible': ['Social Security Fairness Act', 'Important changes to your online account']}
+  KEY: slide links [index, aria-hidden, tabindex, href]: [["-2", "true", null, "https://www.ssa.gov/myaccount/account-faqs-and-help.html"], ["-1", "true", null, "https://www.ssa.gov/faqs/en/"], ["0", "true", null, "https://www.ssa.gov/news/en/cola/"], ["1", "true", null, "https://www.ssa.gov/manage-benefits/upload-documents"], ["2", "false", null, "https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html"], ["3", "false", null, "https://www.ssa.gov/myaccount/account-faqs-and-help.html"], ["4", "true", null, "https://www.ssa.gov/faqs/en/"], ["5", "true", null, "https://www.ssa.gov/news/en/cola/"], ["6", "true", null, "https://www.ssa.gov/manage-benefits/upload-documents"], ["7", "true", null, "https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html"], ["8", "true", null, "https://www.ssa.gov/myaccount/account-faqs-and-help.html"], ["9", "true", null, "https://www.ssa.gov/faqs/en/"]]
+    Shift+Tab x11 -> focus: a "Learn more" class=teaser-card__link usa-link href=https://www.ssa.gov/benefits/retirement/social-security-fair  [link in current slide 2]
+[safety] NAV: https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179025854&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+    key Enter      -> focus: body "Skip to main content An official website of the Un" 
+  KEY: followed a "Learn more" class=teaser-card__link usa-link href=https://www.ssa.gov/benefits/retirement/social-security-fair -> https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html
+  RESULT promo-carousel-dot-and-link: {'mouse_after_dot': {'current': '2', 'dots': [0, 0, 1, 0, 0], 'visible': ['Social Security Fairness Act', 'Important changes to your online account']}, 'mouse_url': 'https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html', 'key_tabs': 68, 'key_after_dot': {'current': '2', 'dots': [0, 0, 1, 0, 0], 'visible': ['Social Security Fairness Act', 'Important changes to your online account']}, 'key_url': 'https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html'}
+
+=== hero-card-benefits-estimate: open 'Get a benefits estimate' from the hero task cards ===
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=2622&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=690e1345d body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":3}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+[safety] NAV: https://www.ssa.gov/prepare/get-benefits-estimate
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20ozb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=109 body=
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20gzb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=109 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=2144&ep.metric_id=v4-17971790
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=2144&ep.metric_id=v4-17971790
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20ozb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=109614426 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91h1v895500989za20gzb894706558zd894706558xf1&_p=1797179042566&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=109614426 body=
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJx1kG1uwzAIhi_kxGeYtHtYxGY2qz8iwG1z-zlV23Sd9gfBg_3ygm-M1reytopVZRYB5webJumlAG_T0q4mgEKGDdkumOBMjcXgVTPVkw3cV8jzvTSxtZjRKUQbR3ivZ_iG629YzAoMkWFN8lA7yNzr2pdMkjAYobKOf087TpliHLb-
+  MOUSE: click on card body -> https://www.ssa.gov/prepare/get-benefits-estimate
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=4152&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=a6252b43b body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":3}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179048582&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179048582&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+    Tab x13 -> focus: a "Get a benefits estimate" class=basic-card__link href=/prepare/get-benefits-estimate  [card link]
+[safety] NAV: https://www.ssa.gov/prepare/get-benefits-estimate
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179048582&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797179048582&_gaz=1&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&ci body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179048582&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=2200&ep.metric_id=v4-17971790
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179048582&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179048582&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179048582&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797179048582&_gaz=1&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179048582&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179048582&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=2200&ep.metric_id=v4-17971790
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179048582&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+    key Enter      -> focus: body "Skip to main content An official website of the Un" 
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJx1kG1uwzAIhi_kxGeYtHtYxGY2qz8iwG1z-zlV23Sd9gfBg_3ygm-M1reytopVZRYB5webJumlAG_T0q4mgEKGDdkumOBMjcXgVTPVkw3cV8jzvTSxtZjRKUQbR3ivZ_iG629YzAoMkWFN8lA7yNzr2pdMkjAYobKOf087TpliHLb-
+  KEY: -> https://www.ssa.gov/prepare/get-benefits-estimate Get a benefits estimate | SSA
+  RESULT hero-card-benefits-estimate: {'mouse_url': 'https://www.ssa.gov/prepare/get-benefits-estimate', 'key_url': 'https://www.ssa.gov/prepare/get-benefits-estimate', 'tabs': 13}
+
+=== language-espanol: switch to the Spanish site with the header 'Español' link ===
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=2669&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=77452149b body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":3}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+[safety] NAV: https://www.ssa.gov/es
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=1988&ep.metric_id=v4-17971790
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=1988&ep.metric_id=v4-17971790
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179057149&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVFGS2yAMvRCYM3Sm92BkUDCNAA-Sk01PX3CdjbPtxvnRSE8P-UkIjwS_b2bsVq3WOAJmiixbTAX85s6FbqdIdA9rSZFxiyqcNu-K46xcqWhcSXPJmIUHZrAd03oEjk47qP4tkl61fM90AnpcREp-i3RU7oQgS0WvGZ3El0WnknCG
+  MOUSE: -> https://www.ssa.gov/es lang= es
+[safety] NAV: https://www.ssa.gov/
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVG2y2yAMvBCYM3Sm92BkkDGNAA-C5LmnL7jOi_PaF-ePRrtaNCu-RoLfqxp7FFtUhoCZPJcdUwK7p0uidfJEd5hT8Iw7yjDt2Q3HRZiUUZkUlhQxFh6YQXdOyhHYG2kg27dEcvPyvdIUkGMtJcW3RGftJoRSM1rJaIp_2XROARdw
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/browser/connect/2/NRJS-REDACTED?a=1222707131&v=1.324.1&s=749b447d08c9d777 body=
+[safety] ABORTED_NON_GET: POST https://bam.nr-data.net/jserrors/1/NRJS-REDACTED?a=1222707131&v=1.324.1&to=YVMHNRAAVxICUkcKXFgZJAIWCFYPTEFSBFZpVQQCCgQ%3D&rst=2758&s=749b447d08c9d777&ref=https://www.ssa.gov/&ptid=4c9840311 body={"sm":[{"params":{"name":"BCS/Error/0"},"stats":{"c":1}},{"params":{"name":"BCS/Error/Duration/Ms"},"stats":{"c":1,"t":3}},{"params":{"name":"BCS/Error/Dropped/Bytes"},"stats":{"c":1,"t":0}}]}
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za208zb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+  loaded https://www.ssa.gov/ status=200
+    Tab x10 -> focus: a "Español" class=language-link href=/es  [Español]
+[safety] NAV: https://www.ssa.gov/es
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://analytics.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=10961 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=1604&ep.metric_id=v4-17971790
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1 body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20gzb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45He6c91v895500989za20ozb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l3l1&npa=1&dma=0&gdid=dMDhkMT&_eu=AAAAACQC&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9131934939za200zb894706558zd894706558xf1&_p=1797179062811&gcd=13l3l3l3l1l1&npa=0&dma=0&gdid=dMDhkMT&_eu=AAAAAAQ&are=1&cid=1096144261. body=en=FCP&_ee=1&ep.agency=SSA&ep.subagency=SSA.GOV&ep.site_topic=unspecified%3Assa.gov&ep.site_platform=unspecified%3Assa.gov&ep.script_source=gtm&ep.version=20260107%20v8.8%20-%20ga4&ep.protocol=https%3A&ep.using_parallel_tracker=no&ep.hostname_dimension=ssa.gov&epn.value=1604&ep.metric_id=v4-17971790
+    key Enter      -> focus: null
+[safety] ABORTED_NON_GET: POST https://www.ssa.gov/ssa-secure/post-sign-in?_wrapper_format=drupal_ajax body=js=true&_drupal_ajax=1&ajax_page_state%5Btheme%5D=ssa_core&ajax_page_state%5Btheme_token%5D=&ajax_page_state%5Blibraries%5D=eJyNVFGS2yAMvRCYM3Sm92BkUDCNAA-Sk01PX3CdjbPtxvnRSE8P-UkIjwS_b2bsVq3WOAJmiixbTAX85s6FbqdIdA9rSZFxiyqcNu-K46xcqWhcSXPJmIUHZrAd03oEjk47qP4tkl61fM90AnpcREp-i3RU7oQgS0WvGZ3El0WnknCG
+  KEY: -> https://www.ssa.gov/es lang= es
+  RESULT language-espanol: {'mouse_url': 'https://www.ssa.gov/es', 'mouse_lang': 'es', 'key_url': 'https://www.ssa.gov/es', 'key_lang': 'es', 'tabs': 10}
+
+=== safety events summary ===
+{"NAV": 27, "ROBOTS": 1, "ABORTED_NON_GET": 204}
+audit end 2026-12-13T16:24:28.068581+00:00

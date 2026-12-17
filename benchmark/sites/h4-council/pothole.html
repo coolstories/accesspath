@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a pothole - Wendlemere Town Council</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #ffffff; font-family: Arial, Helvetica, sans-serif; }
+.cn-skip { position: absolute; left: -9999px; top: 0; background: #ffd23f; color: #000; padding: 8px 12px; z-index: 99; }
+.cn-skip:focus { left: 8px; }
+.cn-top { background: #1b2a4a; border-bottom: 8px solid #ffd23f; }
+.cn-inner { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+.cn-brand { color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; line-height: 1.1; font-size: 17px; }
+.cn-top nav a { color: #fff; font-weight: 700; margin-left: 24px; }
+main { max-width: 960px; border: 0; padding: 20px; }
+h1 { font-size: 32px; }
+button, .btn { background: #00703c; border: 0; border-bottom: 3px solid #002d18; border-radius: 0; font-weight: 700; }
+button.secondary { background: #f3f2f1; color: #0b0c0c; border-bottom-color: #929191; }
+:focus-visible { outline: 3px solid #ffd23f; outline-offset: 0; box-shadow: 0 0 0 6px #0b0c0c; }
+input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea { border: 2px solid #0b0c0c; border-radius: 0; }
+.cn-foot { max-width: 960px; border-top: 1px solid #b1b4b6; padding-top: 12px; }
+.cn-foot a { color: #1d70b8; }
+
+#ph-map { border: 2px solid #0b0c0c; cursor: crosshair; display: block; max-width: 100%; }
+.ph-where { font-weight: 700; }
+</style>
+</head>
+<body>
+<a class="cn-skip" href="#main">Skip to main content</a>
+<header class="cn-top"><div class="cn-inner">
+  <a class="cn-brand" href="/sites/h4-council/home"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M2 2h26v16c0 8-6 12-13 14C8 30 2 26 2 18z" fill="#ffd23f"/><path d="M8 10h14M8 16h14M15 6v20" stroke="#1b2a4a" stroke-width="2.5"/></svg><span>Wendlemere<br><b>Town Council</b></span></a>
+  <nav aria-label="Main"><a href="/sites/h4-council/services">Services</a><a href="/sites/h4-council/report">Report it</a><a href="/sites/h4-council/your-council">Your council</a></nav>
+</div></header>
+<main id="main">
+<h1>Report a pothole</h1>
+<p class="lede">Click the map to show us where the pothole is. We inspect reports within five working days.</p>
+<form id="ph-form" novalidate>
+  <canvas id="ph-map" width="520" height="300" aria-label="Street map"></canvas>
+  <p id="ph-where" class="ph-where" aria-live="polite">No location chosen.</p>
+  <fieldset><legend>How big is it?</legend>
+    <div><input type="radio" name="ph-size" id="ph-z1" value="Smaller than a dinner plate"><label for="ph-z1"> Smaller than a dinner plate</label></div>
+    <div><input type="radio" name="ph-size" id="ph-z2" value="About the size of a dinner plate"><label for="ph-z2"> About the size of a dinner plate</label></div>
+    <div><input type="radio" name="ph-size" id="ph-z3" value="Larger than a dinner plate"><label for="ph-z3"> Larger than a dinner plate</label></div>
+  </fieldset>
+  <div class="field"><label for="ph-desc">Anything else we should know?</label><textarea id="ph-desc"></textarea></div>
+  <div class="field"><label for="ph-email">Email for updates</label><input type="email" id="ph-email"></div>
+  <button type="submit">Send pothole report</button>
+</form>
+</main>
+<footer class="site-footer cn-foot"><p>Wendlemere Town Council. A fictional council on a synthetic test site.</p>
+<a href="/sites/h4-council/services">All services</a><a href="/sites/h4-council/report">Report a problem</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('ph-form');
+  const cv = document.getElementById('ph-map'), ctx = cv.getContext('2d');
+  const STREETS = [
+    { name: 'High Street', x1: 0, y1: 150, x2: 520, y2: 150 },
+    { name: 'Church Lane', x1: 140, y1: 0, x2: 140, y2: 300 },
+    { name: 'Mill Road', x1: 380, y1: 0, x2: 380, y2: 300 },
+    { name: 'Orchard Way', x1: 0, y1: 60, x2: 380, y2: 60 },
+    { name: 'Station Approach', x1: 140, y1: 240, x2: 520, y2: 240 },
+  ];
+  let pin = null;
+  function draw() {
+    ctx.fillStyle = '#eef1e6'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#cfe3c1'; ctx.fillRect(20, 80, 100, 55); ctx.fillRect(400, 170, 100, 55);
+    STREETS.forEach((s) => {
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+      ctx.strokeStyle = '#b8b8b8'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#333'; ctx.font = '12px Arial';
+      if (s.y1 === s.y2) ctx.fillText(s.name, s.x1 + 20, s.y1 - 10); else { ctx.save(); ctx.translate(s.x1 + 12, 120); ctx.rotate(Math.PI / 2); ctx.fillText(s.name, 0, 0); ctx.restore(); }
+    });
+    if (pin) {
+      ctx.fillStyle = '#d4351c'; ctx.beginPath(); ctx.arc(pin.x, pin.y - 12, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(pin.x - 6, pin.y - 8); ctx.lineTo(pin.x, pin.y); ctx.lineTo(pin.x + 6, pin.y - 8); ctx.fill();
+    }
+  }
+  function nearest(x, y) {
+    let best = null, bd = Infinity;
+    STREETS.forEach((s) => {
+      const d = s.y1 === s.y2 ? (x >= Math.min(s.x1, s.x2) && x <= Math.max(s.x1, s.x2) ? Math.abs(y - s.y1) : Infinity)
+                              : (y >= Math.min(s.y1, s.y2) && y <= Math.max(s.y1, s.y2) ? Math.abs(x - s.x1) : Infinity);
+      if (d < bd) { bd = d; best = s.name; }
+    });
+    return best;
+  }
+  cv.addEventListener('click', (e) => {
+    const r = cv.getBoundingClientRect();
+    const x = Math.round((e.clientX - r.left) * cv.width / r.width), y = Math.round((e.clientY - r.top) * cv.height / r.height);
+    pin = { x, y, street: nearest(x, y) };
+    draw();
+    document.getElementById('ph-where').textContent = 'Pin placed near ' + pin.street + '.';
+  });
+  draw();
+  Bench.wire(form, () => {
+    const size = form.querySelector('input[name=ph-size]:checked');
+    if (!pin) return 'Click the map to show where the pothole is.';
+    if (!size) return 'Tell us how big the pothole is.';
+    if (!/^[^@\s]+@[^@\s]+$/.test(Bench.val('ph-email'))) return 'Enter an email address.';
+    return { street: pin.street, point: pin.x + ',' + pin.y, size: size.value, details: Bench.val('ph-desc'), email: Bench.val('ph-email') };
+  }, 'Pothole reported');
+})();
+</script>
+</body>
+</html>

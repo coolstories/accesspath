@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts order · SPOKESHAVE CYCLE WORKS</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #e9eef0; }
+.site-header { background: #0f4c5c; }
+.site-header .brand { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; }
+main { border-left: 6px solid #e36414; }
+h1 { font-family: ui-monospace, Menlo, Consolas, monospace; }
+button, .btn { background: #0f4c5c; border-color: #0f4c5c; text-transform: uppercase; letter-spacing: .05em; font-size: 13px; }
+.site-footer a { color: #0f4c5c; }
+.aside { margin-top: 18px; font-size: 14px; }
+.parts { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+.parts td { padding: 8px 4px; border-bottom: 1px solid #c8d4d8; }
+.qbtn { width: 34px; padding: 4px 0; text-align: center; font-size: 16px; }
+.qty { display: inline-block; min-width: 28px; text-align: center; font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">SPOKESHAVE CYCLE WORKS</span><nav><a href="/sites/portal-repair/home">Home</a></nav></header>
+<main>
+<h1>Order parts for collection</h1>
+<p class="lede">We hold parts for seven days.</p>
+<form id="pt" novalidate>
+  <div class="field"><label for="pt-name">Name</label><input type="text" id="pt-name"></div>
+  <table class="parts"><tbody>
+    <tr><td>Inner tube, 700c</td><td><button type="button" class="qbtn" id="less-tube" aria-label="Remove one inner tube" data-part="tube" data-d="-1">&minus;</button> <span class="qty" id="q-tube" aria-live="polite">0</span> <button type="button" class="qbtn" id="more-tube" aria-label="Add one inner tube" data-part="tube" data-d="1">+</button></td></tr>
+    <tr><td>Brake pads (pair)</td><td><button type="button" class="qbtn" id="less-pads" aria-label="Remove one pair of brake pads" data-part="pads" data-d="-1">&minus;</button> <span class="qty" id="q-pads" aria-live="polite">0</span> <button type="button" class="qbtn" id="more-pads" aria-label="Add one pair of brake pads" data-part="pads" data-d="1">+</button></td></tr>
+    <tr><td>Chain, 11-speed</td><td><button type="button" class="qbtn" id="less-chain" aria-label="Remove one chain" data-part="chain" data-d="-1">&minus;</button> <span class="qty" id="q-chain" aria-live="polite">0</span> <button type="button" class="qbtn" id="more-chain" aria-label="Add one chain" data-part="chain" data-d="1">+</button></td></tr>
+  </tbody></table>
+  <div class="field"><label for="pt-collect">Collection</label>
+    <select id="pt-collect"><option value="">Choose&hellip;</option><option>At the counter</option><option>Parcel locker by the door</option></select></div>
+  <button type="submit">Place order</button>
+</form>
+</main>
+<footer class="site-footer">Spokeshave Cycle Works (fictional shop). <a href="/sites/portal-repair/home">Workshop home</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const q = { tube: 0, pads: 0, chain: 0 };
+  document.querySelectorAll('.qbtn').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.part;
+    q[p] = Math.max(0, Math.min(9, q[p] + Number(b.dataset.d)));
+    document.getElementById('q-' + p).textContent = String(q[p]);
+  }));
+  Bench.wire(document.getElementById('pt'), () => {
+    if (!Bench.val('pt-name')) return 'Add your name.';
+    if (q.tube + q.pads + q.chain < 1) return 'Add at least one part.';
+    if (!Bench.val('pt-collect')) return 'Choose how you will collect the order.';
+    return { name: Bench.val('pt-name'), tubes: String(q.tube), pads: String(q.pads), chains: String(q.chain), collect: Bench.val('pt-collect') };
+  }, 'Parts order placed');
+})();
+</script>
+</body>
+</html>

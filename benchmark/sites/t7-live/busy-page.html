@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Busy travel page (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><nav id="nav"></nav>
+<main><h1>Plan a journey</h1>
+<p>Test fixture: 120 links come before the form, so its controls are far down a list in page order.</p>
+<div id="people"><p>Passenger: <select><option>Adult</option><option>Child</option></select></p></div>
+<a class="add-person" style="cursor:pointer;color:#06c;text-decoration:underline">Add a passenger</a>
+<span class="tip" style="cursor:pointer">Show fare rules</span>
+</main>
+<script>
+const nav = document.getElementById('nav');
+for (let i = 1; i <= 120; i++) { const a = document.createElement('a'); a.href = '#s' + i; a.textContent = 'Section ' + i + ' ';
+  nav.appendChild(a); }
+document.querySelector('.add-person').addEventListener('click', () => {
+  const p = document.createElement('p'); p.innerHTML = 'Passenger: <select><option>Adult</option><option>Child</option></select>';
+  document.getElementById('people').appendChild(p); });
+document.querySelector('.tip').addEventListener('click', () => { document.querySelector('main').insertAdjacentHTML('beforeend', '<p>Fares can be changed.</p>'); });
+</script></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parks and recreation (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Meadowvale Parks & Recreation</span>
+  <nav aria-label="Main"><a href="/sites/portal-parks/home">Home</a><a href="/sites/portal-parks/facilities">Facilities</a></nav>
+</header>
+<main>
+  <h1>Parks and recreation</h1>
+  <div id="info-menu" style="display:inline-block;position:relative">
+    <span style="color:#1f4fb5;cursor:default">Visitor info ▾</span>
+    <ul id="info-list" hidden style="position:absolute;background:#fff;border:1px solid #888;margin:0;padding:6px 14px;min-width:140px">
+      <li><a href="/sites/portal-parks/rules">Park rules</a></li>
+    </ul>
+  </div>
+<section class="service"><h2>Campsites</h2><p>Pick a campsite on the map.</p><p><a href="/sites/portal-parks/campsite">Book a campsite</a></p></section><section class="service"><h2>Campsite list</h2><p>First-come sites only (sites 1 and 2). Lakeside sites cannot be booked from the list.</p><p><a href="/sites/portal-parks/campsite-list">Book from the campsite list</a></p></section><section class="service"><h2>Swim lessons</h2><p>Register a child for swim lessons.</p><p><a href="/sites/portal-parks/swim">Register for swim lessons</a></p></section><section class="service"><h2>Picnic shelters</h2><p>Rent a picnic shelter for an afternoon.</p><p><a href="/sites/portal-parks/shelter">Rent a picnic shelter</a></p></section>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  const m = document.getElementById('info-menu');
+  const list = document.getElementById('info-list');
+  m.addEventListener('mouseenter', () => { list.hidden = false; });
+  m.addEventListener('mouseleave', () => { list.hidden = true; });
+</script>
+</body>
+</html>

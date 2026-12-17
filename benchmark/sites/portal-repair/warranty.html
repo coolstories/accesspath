@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warranty claim · SPOKESHAVE CYCLE WORKS</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #e9eef0; }
+.site-header { background: #0f4c5c; }
+.site-header .brand { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; }
+main { border-left: 6px solid #e36414; }
+h1 { font-family: ui-monospace, Menlo, Consolas, monospace; }
+button, .btn { background: #0f4c5c; border-color: #0f4c5c; text-transform: uppercase; letter-spacing: .05em; font-size: 13px; }
+.site-footer a { color: #0f4c5c; }
+.aside { margin-top: 18px; font-size: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { border: 1px solid #9fb2b8; padding: 12px; background: #f7fafb; min-height: 120px; position: relative; }
+.tile h3 { margin: 0 0 4px; font-size: 15px; }
+.tile p { margin: 0 0 10px; font-size: 13px; color: #4d5c61; }
+.tile .pick { visibility: hidden; }
+.tile:hover { border-color: #0f4c5c; }
+.tile:hover .pick { visibility: visible; }
+.tile.on { border: 2px solid #e36414; background: #fff3ea; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">SPOKESHAVE CYCLE WORKS</span><nav><a href="/sites/portal-repair/home">Home</a></nav></header>
+<main>
+<h1>Warranty claim</h1>
+<p class="lede">Frames carry a lifetime warranty; components are covered for two years.</p>
+<form id="wa" novalidate>
+  <div class="field"><label for="wa-order">Order number</label><input type="text" id="wa-order" placeholder="SCW-00000"></div>
+  <div class="field"><span class="label">What went wrong?</span>
+    <div class="tiles">
+      <div class="tile"><h3>Frame or fork</h3><p>Cracks, bent dropouts, paint lifting.</p><button type="button" class="pick" data-kind="Frame or fork">Select</button></div>
+      <div class="tile"><h3>Wheels</h3><p>Rims, hubs and spokes.</p><button type="button" class="pick" data-kind="Wheels">Select</button></div>
+      <div class="tile"><h3>Drivetrain</h3><p>Gears, chainrings, bottom bracket.</p><button type="button" class="pick" data-kind="Drivetrain">Select</button></div>
+    </div>
+    <p id="wa-out" class="hint" aria-live="polite">Nothing selected.</p></div>
+  <div class="field"><label for="wa-desc">Describe the problem</label><textarea id="wa-desc"></textarea></div>
+  <button type="submit">File claim</button>
+</form>
+</main>
+<footer class="site-footer">Spokeshave Cycle Works (fictional shop). <a href="/sites/portal-repair/home">Workshop home</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  let kind = '';
+  document.querySelectorAll('.pick').forEach((b) => b.addEventListener('click', () => {
+    kind = b.dataset.kind;
+    document.querySelectorAll('.tile').forEach((t) => t.classList.toggle('on', t.contains(b)));
+    document.getElementById('wa-out').textContent = 'Claim type: ' + kind;
+  }));
+  Bench.wire(document.getElementById('wa'), () => {
+    if (!Bench.val('wa-order')) return 'Enter the order number.';
+    if (!kind) return 'Select what went wrong.';
+    if (!Bench.val('wa-desc')) return 'Describe the problem.';
+    return { order: Bench.val('wa-order'), kind, description: Bench.val('wa-desc') };
+  }, 'Warranty claim filed');
+})();
+</script>
+</body>
+</html>

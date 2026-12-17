@@ -1,0 +1,24 @@
+id: focus-popover-closes-on-blur
+title: Store search with a filters popover
+workflow: Store finder
+objective: Search for hardware stores that are open now.
+variants:
+- broken
+- fixed
+steps:
+- action: fill
+  target: Search stores
+  value: hardware
+- action: activate
+  target: Filters
+- action: check
+  target: Open now
+- action: activate
+  target: Apply filters
+- action: activate
+  target: Search
+completion:
+  server_state:
+    query: hardware
+    open_now: 'true'
+  text_present: Search results ready

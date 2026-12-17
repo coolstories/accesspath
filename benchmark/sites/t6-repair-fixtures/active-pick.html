@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pick a colour</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><style>#pal div{padding:4px 8px;cursor:pointer}#pal div.cur{outline:2px solid #36c}#pal div[aria-selected=true]{background:#cde}</style></head>
+<body><main id="main"><h1>Bike frame colour</h1>
+<p id="pal-l">Frame colour</p>
+<div id="pal" role="listbox" tabindex="0" aria-labelledby="pal-l">
+  <div role="option" id="c-a" aria-selected="false">Slate</div><div role="option" id="c-b" aria-selected="false">Moss</div>
+  <div role="option" id="c-c" aria-selected="false">Rust</div><div role="option" id="c-d" aria-selected="false">Sand</div></div>
+<p><button type="button" id="order">Order frame</button></p></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const pal=document.getElementById('pal'), ops=[...pal.querySelectorAll('[role=option]')]; let cur=-1;
+const show=()=>{ ops.forEach((o,i)=>o.classList.toggle('cur',i===cur)); if(cur>=0) pal.setAttribute('aria-activedescendant',ops[cur].id); };
+pal.addEventListener('focus',()=>{ if(cur<0){cur=0;show();} });
+pal.addEventListener('keydown',(e)=>{ if(e.key==='ArrowDown'){e.preventDefault();cur=Math.min(cur+1,ops.length-1);show();} if(e.key==='ArrowUp'){e.preventDefault();cur=Math.max(cur-1,0);show();} });
+ops.forEach((o,i)=>o.addEventListener('click',()=>{ ops.forEach((x)=>x.setAttribute('aria-selected',String(x===o))); cur=i; show(); }));
+document.getElementById('order').addEventListener('click',()=>{ const s=ops.find((o)=>o.getAttribute('aria-selected')==='true'); if(s) apSubmit('active-pick',{colour:s.textContent}); });
+</script></body></html>

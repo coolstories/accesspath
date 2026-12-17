@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a problem | Furrowbank Allotment Society</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f3f0e6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #2f4a1d; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #e9f1df; }
+main { border: 1px solid #c8bfa4; border-radius: 6px; }
+h1 { color: #2f4a1d; font-weight: 600; }
+button, .btn { background: #4d6b2c; border-color: #4d6b2c; border-radius: 16px; }
+.sites-menu { position: relative; display: inline-block; color: #e9f1df; cursor: default; margin-left: 6px; }
+.sites-menu .sites-list { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #6b7f4a; padding: 6px 0; min-width: 210px; z-index: 40; }
+.sites-menu:hover .sites-list { display: block; }
+.site-header .sites-list a { display: block; color: #2f4a1d; padding: 6px 12px; margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.cards a { display: block; border: 1px solid #b6c29a; border-radius: 6px; padding: 12px; text-decoration: none; color: #2f4a1d; background: #fbfaf4; }
+.cards a span { display: block; color: #5b5f4b; font-size: 13px; }
+
+
+#iplan { border: 1px solid #8a8f96; cursor: crosshair; display: block; width: 420px; height: 240px; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-allotments/home">Furrowbank Allotment Society</a><nav aria-label="Main"><a href="/sites/h6-allotments/apply">Apply for a plot</a> <a href="/sites/h6-allotments/members">Members' area</a> <a href="/sites/h6-allotments/shop-order">Society shop</a><span class="sites-menu">Our sites &#9662;<span class="sites-list"><a href="/sites/h6-allotments/site-map">Site maps and gate codes</a></span></span></nav></header>
+<main id="main">
+
+<h1>Report a problem on site</h1>
+<p class="lede">Tap the place on the plan, or choose it from the list.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label">Site plan</span><canvas id="iplan" width="420" height="240" aria-hidden="true"></canvas></div>
+  <div class="field"><label for="iloc">Where</label><select id="iloc"><option value="">Choose a place</option><option>Main gate</option><option>Car park</option><option>Compost bays</option><option>Plots 1 to 12</option><option>Plots 13 to 24</option><option>Water trough</option><option>Tool shed</option><option>Pond and wild area</option></select></div>
+  <fieldset><legend>Problem</legend>
+    <label><input type="radio" name="problem" value="Fly-tipping"> Fly-tipping</label><br>
+    <label><input type="radio" name="problem" value="Broken fence or gate"> Broken fence or gate</label><br>
+    <label><input type="radio" name="problem" value="Water leak"> Water leak</label><br>
+    <label><input type="radio" name="problem" value="Something else"> Something else</label></fieldset>
+  <div class="field"><label for="idesc">What did you see?</label><textarea id="idesc"></textarea></div>
+  <button type="submit" id="isubmit">Send report</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-allotments/waitlist-check">Waiting list position</a> <a href="/sites/h6-allotments/members">Members' area</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+const zones = [{"name": "Main gate", "x": 10, "y": 10, "w": 100, "h": 60}, {"name": "Car park", "x": 120, "y": 10, "w": 140, "h": 60}, {"name": "Compost bays", "x": 270, "y": 10, "w": 140, "h": 60}, {"name": "Plots 1 to 12", "x": 10, "y": 80, "w": 195, "h": 90}, {"name": "Plots 13 to 24", "x": 215, "y": 80, "w": 195, "h": 90}, {"name": "Water trough", "x": 10, "y": 180, "w": 140, "h": 50}, {"name": "Tool shed", "x": 160, "y": 180, "w": 120, "h": 50}, {"name": "Pond and wild area", "x": 290, "y": 180, "w": 120, "h": 50}];
+const cv = document.getElementById('iplan'), ctx = cv.getContext('2d'), sel = document.getElementById('iloc');
+function draw() {
+  ctx.fillStyle = '#e8e4d4'; ctx.fillRect(0, 0, cv.width, cv.height);
+  zones.forEach(z => {
+    ctx.fillStyle = z.name === sel.value ? '#4d6b2c' : '#cfdcb8'; ctx.fillRect(z.x, z.y, z.w, z.h);
+    ctx.fillStyle = z.name === sel.value ? '#fff' : '#2f4a1d'; ctx.font = '13px Georgia'; ctx.fillText(z.name, z.x + 6, z.y + 20);
+  });
+}
+cv.addEventListener('click', e => {
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * cv.width / r.width, y = (e.clientY - r.top) * cv.height / r.height;
+  const z = zones.find(z => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
+  if (z) { sel.value = z.name; draw(); }
+});
+sel.addEventListener('change', draw);
+draw();
+Bench.wire(document.getElementById('f'), () => {
+  if (!sel.value) return 'Choose where the problem is.';
+  const p = document.querySelector('input[name=problem]:checked'); if (!p) return 'Choose the kind of problem.';
+  if (!Bench.val('idesc')) return 'Describe what you saw.';
+  return { location: sel.value, problem: p.value, description: Bench.val('idesc') };
+}, 'Report sent to the site warden');
+
+</script>
+</body>
+</html>

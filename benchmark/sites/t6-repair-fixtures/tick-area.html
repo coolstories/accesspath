@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Confirm a meter reading</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>#area{width:260px;height:90px;border:1px solid #557;position:relative;user-select:none}#area i{position:absolute;width:3px;height:3px;background:#000}</style></head>
+<body><main id="main"><h1>Confirm a meter reading</h1>
+<form id="f">
+ <label for="reading">Meter reading</label> <input id="reading">
+ <p>Draw a mark in the box to confirm the reading is yours.</p>
+ <div id="area"></div>
+ <button type="submit">Send reading</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t6-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+const area=document.getElementById('area'); let pts=0;
+area.addEventListener('mousemove',e=>{ if(!(e.buttons&1)) return; const r=area.getBoundingClientRect(); const i=document.createElement('i');
+  i.style.left=(e.clientX-r.left)+'px'; i.style.top=(e.clientY-r.top)+'px'; area.appendChild(i); pts++; });
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(pts<8) return; apSubmit('tick-area',{reading:document.getElementById('reading').value, marked:'yes'});});
+</script></body></html>

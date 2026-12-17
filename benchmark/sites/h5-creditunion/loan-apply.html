@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal loan application | Brackenridge Community Credit Union</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eef2f6; }
+.site-header.cu { background: #102a43; }
+.cu .brand small { font-weight: 400; opacity: .8; }
+.cu nav a { color: #d9e8f5; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(16,42,67,.12); }
+button, .btn { background: #0f766e; border-color: #0f766e; border-radius: 6px; }
+button.secondary, .btn.secondary { background: #fff; color: #0f766e; }
+h1 { color: #102a43; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 20px; }
+.tile { border: 1px solid #c4d3e0; border-radius: 10px; padding: 14px; cursor: pointer; background: #f7fafc; }
+.tile:hover { border-color: #0f766e; box-shadow: 0 2px 6px rgba(15,118,110,.2); }
+.tile h2 { margin: 0 0 4px; font-size: 16px; color: #0f766e; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: #102a43; color: #fff; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 90; display: flex; gap: 12px; align-items: center; }
+.toast button { background: transparent; border-color: #7fb8b3; }
+.link-list li { margin: 0 0 8px; }
+
+.slider { position: relative; height: 28px; width: 360px; cursor: pointer; touch-action: none; }
+.slider .rail { position: absolute; left: 0; right: 0; top: 12px; height: 4px; background: #c4d3e0; border-radius: 2px; }
+.slider .fill { position: absolute; left: 0; top: 12px; height: 4px; width: 0; background: #0f766e; border-radius: 2px; }
+.slider .knob { position: absolute; top: 3px; left: -11px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #0f766e; }
+.scale { display: flex; justify-content: space-between; width: 360px; font-size: 13px; color: #555b63; }
+.segs label { display: inline-block; } .segs input { position: absolute; opacity: 0; }
+.segs span { display: inline-block; padding: 8px 14px; border: 1px solid #0f766e; margin-right: -1px; cursor: pointer; }
+.segs input:checked + span { background: #0f766e; color: #fff; }
+.segs input:focus-visible + span { outline: 3px solid #c4570c; outline-offset: 2px; }
+
+</style>
+</head>
+<body>
+<header class="site-header cu">
+  <span class="brand">Brackenridge <small>Community Credit Union</small></span>
+  <nav aria-label="Primary">
+    <a href="/sites/h5-creditunion/home">Home</a><a href="/sites/h5-creditunion/accounts">Accounts</a><a href="/sites/h5-creditunion/loans">Loans</a><a href="/sites/h5-creditunion/branches">Branches</a><a href="/sites/h5-creditunion/member-hub">Member hub</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Personal loan application</h1>
+<form id="f" novalidate>
+  <section id="step1" class="step">
+    <h2 tabindex="-1">Step 1 of 3: How much?</h2>
+    <div class="field"><span class="label">Loan amount</span>
+      <div class="slider" id="amt-slider" aria-hidden="true"><div class="rail"></div><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+      <div class="scale"><span>$1,000</span><span id="amt-show">&mdash;</span><span>$25,000</span></div></div>
+    <div class="field"><label for="amount">Or type an amount (USD)</label><input type="text" id="amount" inputmode="numeric" placeholder="e.g. 8000"></div>
+    <div class="field"><label for="purpose">What is the loan for?</label>
+      <select id="purpose"><option value="">Choose</option><option>Car or vehicle</option><option>Home improvement</option><option>Debt consolidation</option><option>Wedding or event</option></select></div>
+    <button type="button" id="to2">Continue to term</button>
+  </section>
+  <section id="step2" class="step" hidden>
+    <h2 tabindex="-1">Step 2 of 3: Repayment term</h2>
+    <fieldset class="segs"><legend>Term</legend>
+      <label><input type="radio" name="term" value="12"><span>12 months</span></label><label><input type="radio" name="term" value="24"><span>24 months</span></label><label><input type="radio" name="term" value="36"><span>36 months</span></label><label><input type="radio" name="term" value="60"><span>60 months</span></label>
+    </fieldset>
+    <p id="est" class="hint" aria-live="polite"></p>
+    <button type="button" class="secondary" id="back1">Back</button> <button type="button" id="to3">Continue to your details</button>
+  </section>
+  <section id="step3" class="step" hidden>
+    <h2 tabindex="-1">Step 3 of 3: Your details</h2>
+    <div class="field"><label for="lname">Full name</label><input type="text" id="lname"></div>
+    <div class="field"><label for="lemail">Email</label><input type="email" id="lemail"></div>
+    <div class="field"><label><input type="checkbox" id="lconsent"> I agree to a soft credit check</label></div>
+    <button type="button" class="secondary" id="back2">Back</button> <button type="submit">Submit application</button>
+  </section>
+  <p id="werr" class="error" role="alert"></p>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-creditunion/open-account-form">Simple application forms</a><a href="/sites/h5-creditunion/branches">Branch hours</a></p>
+  <p>Brackenridge Community Credit Union is fictional. Synthetic test site; no real accounts or money.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const MIN = 1000, MAX = 25000;
+const amount = document.getElementById('amount');
+const slider = document.getElementById('amt-slider');
+function paint(v) {
+  const p = v ? (v - MIN) / (MAX - MIN) : 0;
+  document.getElementById('knob').style.left = 'calc(' + (p * 100) + '% - 11px)';
+  document.getElementById('fill').style.width = (p * 100) + '%';
+  document.getElementById('amt-show').textContent = v ? '$' + v.toLocaleString() : '\u2014';
+}
+function fromX(x) {
+  const r = slider.getBoundingClientRect();
+  const p = Math.max(0, Math.min(1, (x - r.left) / r.width));
+  const v = Math.round((MIN + p * (MAX - MIN)) / 500) * 500;
+  amount.value = String(v); paint(v);
+}
+let dragging = false;
+slider.addEventListener('pointerdown', (e) => { dragging = true; slider.setPointerCapture(e.pointerId); fromX(e.clientX); });
+slider.addEventListener('pointermove', (e) => { if (dragging) fromX(e.clientX); });
+slider.addEventListener('pointerup', () => { dragging = false; });
+amount.addEventListener('input', () => { const v = Number(amount.value.replace(/[^0-9]/g, '')); paint(v >= MIN && v <= MAX ? v : 0); });
+const steps = [null, 'step1', 'step2', 'step3'];
+function show(n, push) {
+  for (let i = 1; i <= 3; i++) document.getElementById(steps[i]).hidden = i !== n;
+  document.getElementById('werr').textContent = '';
+  if (push) history.pushState({ step: n }, '', '#step-' + n);
+  document.querySelector('#' + steps[n] + ' h2').focus();
+}
+window.addEventListener('popstate', (e) => show((e.state && e.state.step) || 1, false));
+function amt() { return Number(amount.value.replace(/[^0-9]/g, '')); }
+document.getElementById('to2').addEventListener('click', () => {
+  const v = amt();
+  if (!(v >= MIN && v <= MAX)) { document.getElementById('werr').textContent = 'Choose an amount from $1,000 to $25,000.'; return; }
+  if (!Bench.val('purpose')) { document.getElementById('werr').textContent = 'Tell us what the loan is for.'; return; }
+  show(2, true);
+});
+form.querySelectorAll('input[name=term]').forEach((r) => r.addEventListener('change', () => {
+  const n = Number(r.value), i = 0.0899 / 12, p = amt() * i / (1 - Math.pow(1 + i, -n));
+  document.getElementById('est').textContent = 'Estimated monthly payment: $' + p.toFixed(2);
+}));
+document.getElementById('to3').addEventListener('click', () => {
+  if (!form.querySelector('input[name=term]:checked')) { document.getElementById('werr').textContent = 'Choose a repayment term.'; return; }
+  show(3, true);
+});
+document.getElementById('back1').addEventListener('click', () => show(1, true));
+document.getElementById('back2').addEventListener('click', () => show(2, true));
+Bench.wire(form, () => {
+  const v = amt(), t = form.querySelector('input[name=term]:checked');
+  if (!(v >= MIN && v <= MAX) || !Bench.val('purpose') || !t) return 'Some earlier steps are incomplete.';
+  const name = Bench.val('lname'), email = Bench.val('lemail');
+  if (!name || !email.includes('@')) return 'Enter your name and email.';
+  if (!document.getElementById('lconsent').checked) return 'We need your agreement to a soft credit check.';
+  return { amount: v, purpose: Bench.val('purpose'), term_months: Number(t.value), name, email };
+}, 'Loan application submitted');
+
+</script>
+</body>
+</html>

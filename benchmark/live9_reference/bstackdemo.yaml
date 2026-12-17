@@ -1,0 +1,251 @@
+site: bstackdemo
+audited_at: "2026-12-12T16:20:00Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 via Playwright (Python, backend/.venv), viewport 1280x860.
+  Every attempt ran in a fresh browser context (empty cart/localStorage, not signed in) with an own safety helper
+  (scripts/bstackdemo/safety.py) that aborts and logs any POST/PUT/PATCH/DELETE, blocks WebSockets and aborts
+  top-level navigation leaving host bstackdemo.com; page loads paced >= 2.5 s apart. In addition the newsletter
+  form submission (a GET navigation to /?email-addr=...) was aborted and logged for every attempt (3 aborted
+  attempts in the final run: 1 mouse, 2 keyboard). No POST was attempted, no WebSocket, no out-of-scope navigation,
+  no HTTP 429, no bot challenge. No sign-in, no checkout (the cart "Checkout" button was never pressed).
+  Files read: served HTML (source/served_start.html), rendered DOM (source/rendered_start.html), Next.js chunks
+  source/chunk_17g87pxvsp8lp.js (navbar, search, sign-in, newsletter, footer) and source/chunk_1_o01lbpantn1.js
+  (shelf, product card, filters, sort, float cart). Scripts: recon.py, probe_cart.py (why the cart X click missed at
+  its centre), probe_nav.py (redirect timing of header links), audit.py (final evidence run; raw output
+  audit_output.txt). Mouse attempts use page.mouse.click at the element centre, or, if the centre is covered by
+  another element, at the first uncovered point of the element (logged). Keyboard attempts use page.keyboard only
+  (Tab/Shift+Tab/Enter/Space/Escape/arrows/typing), never the mouse or element.focus()/click() via script; Tab and
+  Shift+Tab were each pressed up to 150 times when searching for a control (a full Tab cycle of the start page has 44
+  stops). Where a panel could only be opened by mouse, an extra keyboard "diagnostic" (opened by mouse, then keys
+  only) shows whether controls inside it work; such diagnostics do not change the verdict.
+  Not tasks: the logo link (href=/, reloads the same page), the banner image link (href="#", no observable effect),
+  the cart "Checkout" button (not pressed, checkout forbidden), footer links other than one representative.
+tasks:
+  - id: filter-vendor
+    task: Filter the product list by a vendor (Samsung) with the Vendors filter, and clear it again.
+    page: /
+    controls: >
+      .filters label > input[type=checkbox][value=Samsung] (native, tabindex 0, opacity 0) + span.checkmark "Samsung"
+      (the visible button-like box); onChange refetches GET /api/products and filters.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the "Samsung" box -> "25 Product(s) found." becomes "7 Product(s) found.", first products Galaxy S20,
+      S20+, S20 Ultra (GET /api/products). Keyboard: fresh page, Tab x9 (logo, Favourites, Orders, Offers, search input,
+      Search button, banner link, Apple, Samsung) -> focus on the Samsung checkbox, Space -> checked, 7 products;
+      Space again -> 25 products.
+    judgement: ""
+    notes: >
+      The real checkbox has opacity 0; whether a focus indicator is visible on the styled box was not judged (visual).
+  - id: sort-products
+    task: Sort products with "Order by" (Highest to lowest).
+    page: /
+    controls: >
+      .sort select (native, options "Select" "", "Lowest to highest" lowestprice, "Highest to lowest" highestprice).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the select, choose "Highest to lowest" -> first prices 799 699 1099 999 become 1399 1299 1199 1099.
+      Keyboard: Tab x12 to the select; typing "h" -> value highestprice, prices 1399 1299 1199 1099. ArrowDown x2,
+      Alt+ArrowDown+ArrowDown x2+Enter and Space+ArrowDown x2+Enter left the value unchanged in this headless macOS
+      Chromium (platform behaviour of a closed native select), typeahead worked.
+    judgement: "Mouse choice of the option in the native popup was made with select_option after a real mouse click on the select, because headless Chromium's native popup cannot be clicked; arrow-key failure is attributed to the platform's native select, not the page."
+    notes: ""
+  - id: add-to-cart
+    task: Add a product to the cart with its "Add to cart" button.
+    page: /
+    controls: >
+      div.shelf-item__buy-btn "Add to cart" (div, no tabindex, no role, onClick only) in each .shelf-item; adding
+      also opens the float cart.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Never focusable: the 'Add to cart' div is not in the Tab order (tabIndex -1, no role, click handler only); no other route adds to the cart."
+    keyboard_route: "same control (not reachable); other routes: none found"
+    evidence: >
+      Mouse: click "Add to cart" on iPhone 12 -> cart opens, badge 0 -> 1, item "iPhone 12 Quantity: 1".
+      Keyboard: Tab x150 and Shift+Tab x150 on a fresh page never focused any .shelf-item__buy-btn; the only focus stop
+      inside each product card is the favourite (heart) button; cart badge stayed 0. Source: div {onClick: addProduct,
+      className: "shelf-item__buy-btn"} with no tabIndex/key handler. No product detail page or other add route exists
+      on the start page.
+    judgement: ""
+    notes: ""
+  - id: open-cart
+    task: Open the shopping bag (float cart) with the bag icon at the top right.
+    page: /
+    controls: >
+      span.bag.bag--float-cart-closed (span, onClick openFloatCart, no tabindex, no role) containing span.bag__quantity.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Never focusable: the bag icon span is not in the Tab order; the only other opener (Add to cart) is also not keyboard reachable."
+    keyboard_route: "same control (not reachable); other route (Add to cart auto-opens cart) also not reachable"
+    evidence: >
+      Mouse: click the bag icon -> .float-cart gets float-cart--open, panel "Bag / Add some products in the bag".
+      Keyboard: Tab x150 and Shift+Tab x150 never focused the bag or anything inside .float-cart; cart stayed closed.
+    judgement: ""
+    notes: ""
+  - id: close-cart-x
+    task: Close the open float cart with its "X" button.
+    page: /
+    controls: >
+      div.float-cart__close-btn "X" (div, onClick closeFloatCart, no tabindex, position absolute; its centre is covered
+      by the site header, only its lower part is clickable).
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Cart cannot be opened by keyboard; diagnostic: even when opened by mouse the X div is never focusable and Escape does nothing."
+    keyboard_route: "none available"
+    evidence: >
+      Mouse: open cart, click the uncovered part of X at (785,105) (centre is under the header) -> cart closed.
+      Keyboard: the cart cannot be opened (see open-cart). Diagnostic (cart opened by mouse, then keys only): Escape ->
+      still open; Tab x150 -> X never focused, no focus stop inside the empty cart at all.
+    judgement: ""
+    notes: >
+      A mouse click at the X's geometric centre hits the header and does nothing (partially covered control).
+  - id: cart-continue-shopping
+    task: Close the empty cart with its "Continue Shopping" button.
+    page: /
+    controls: >
+      div.buy-btn "Continue Shopping" (div, onClick: closeFloatCart when cart is empty / proceedToCheckout otherwise,
+      no tabindex, no role) in .float-cart__footer.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "Cart cannot be opened by keyboard; diagnostic: the 'Continue Shopping' div is never focusable even with the cart open."
+    keyboard_route: "none available"
+    evidence: >
+      Mouse: open empty cart, click "CONTINUE SHOPPING" -> cart closed, URL unchanged. Keyboard: cart cannot be opened.
+      Diagnostic (cart opened by mouse): Tab x150 never focused div.buy-btn.
+    judgement: ""
+    notes: >
+      With items in the cart the same div becomes "Checkout"; it was not pressed.
+  - id: cart-change-quantity
+    task: Increase and decrease the quantity of a cart item with its "+" and "-" buttons.
+    page: /
+    controls: >
+      button.change-product-button "+" and "-" (native buttons; "-" disabled at quantity 1) in each float-cart item.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "No item can be put in the cart by keyboard (Add to cart not focusable), so there is never a quantity to change."
+    keyboard_route: "none available"
+    evidence: >
+      Mouse: add iPhone 12 (cart opens, Quantity 1), click "+" -> Quantity 2, badge 2; click "-" -> Quantity 1.
+      Keyboard: blocked at add-to-cart. Diagnostic (item added by mouse): Tab x25 reaches "+", Enter -> Quantity 2;
+      "+" and "-" are the only focus stops in the cart.
+    judgement: "Blocked because the precondition (an item in the cart) is unreachable by keyboard; the +/- buttons themselves work by keyboard."
+    notes: ""
+  - id: cart-remove-item
+    task: Remove an item from the cart with its remove (x) control.
+    page: /
+    controls: >
+      div.shelf-item__del (div, onClick removeProduct, onMouseOver/onMouseOut, no tabindex, no role, no text) in each
+      float-cart item.
+    mouse: completed
+    keyboard: blocked
+    blocked_at: "No item can be added by keyboard; diagnostic: even with an item present the remove div is never focusable and '-' is disabled at quantity 1."
+    keyboard_route: "none available"
+    evidence: >
+      Mouse: add iPhone 12, click the remove control -> cart empty, badge 0. Keyboard: blocked at add-to-cart.
+      Diagnostic (item added by mouse): Tab x150 never focused .shelf-item__del; the "-" button is disabled at
+      quantity 1, so it cannot remove the item either.
+    judgement: ""
+    notes: ""
+  - id: favourite-product
+    task: Mark a product as favourite with its heart button (as a visitor this leads to sign-in).
+    page: /
+    controls: >
+      .shelf-stopper button.MuiIconButton-root (native button, tabindex 0, aria-label "delete"); onClick: if no
+      username in session -> router.push("/signin").
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click the heart on iPhone 12 -> URL /signin. Keyboard: Tab x13 -> heart button of iPhone 12
+      (accessible name "delete"), Enter -> /signin; Space -> /signin.
+    judgement: ""
+    notes: >
+      Heart button's accessible name is "delete" (wrong name, not a keyboard barrier). Sign-in not performed.
+  - id: search
+    task: Use the header search box and Search button.
+    page: /
+    controls: >
+      input[type=text][aria-label=Search] (not in a form) and button[role=button] "Search" (onClick
+      window.location.reload()).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Search button)"
+    evidence: >
+      Mouse: click the field, type "iPhone", click Search -> full page reload to /, field emptied, still 25 products
+      (the search does not filter; reload is the only outcome). Keyboard: Tab x5 to the field, type "iPhone", Enter ->
+      nothing happens (no form); Tab to the Search button, Enter -> same reload to /.
+    judgement: "The page's search has no filtering effect for anyone; the observable outcome (reload) is reachable by keyboard."
+    notes: ""
+  - id: sign-in-link
+    task: Go to the sign-in page with "Sign In" in the header.
+    page: /
+    controls: >
+      span#signin.Navbar_link__3Blki[role=link] "Sign In" (span, no tabindex, onClick router.replace("/signin")).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "other route: header 'Favourites' (or 'Orders'/'Offers') link, which redirects a signed-out visitor to /signin?favourites=true with the same login form"
+    evidence: >
+      Mouse: click "Sign In" -> /signin with username/password login form. Keyboard, same control: Tab x150 and
+      Shift+Tab x150 never focused span#signin (role=link but no tabindex). Other route: Tab x2 to "Favourites",
+      Enter -> /signin?favourites=true showing the same login form; likewise the heart buttons lead to /signin.
+    judgement: "Counted passable via another route because the outcome (reaching the sign-in form) is achievable; the Sign In control itself is not keyboard focusable. Would be blocked if only the same control counted."
+    notes: >
+      Signing in itself was not attempted (forbidden).
+  - id: header-nav-links
+    task: Follow the header navigation links Offers, Orders and Favourites.
+    page: /
+    controls: >
+      Next.js links a#offers[href=/offers], a#orders[href=/orders], a#favourites[href=/favourites]; for a signed-out
+      visitor each page redirects to /signin?<name>=true.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click Offers -> /offers then /signin?offers=true; Orders -> /signin?orders=true; Favourites -> /favourites
+      then /signin?favourites=true (redirect settles within 1-3 s; probe_nav.py traced it). Keyboard: Tab to each link
+      (Favourites 2, Orders 3, Offers 4 Tabs; DOM order differs from visual order), Enter -> identical final URLs.
+    judgement: ""
+    notes: >
+      Visual order is Offers, Orders, Favourites but Tab order is Favourites, Orders, Offers (CSS order).
+  - id: footer-link
+    task: Follow a footer link (Contact Us).
+    page: /
+    controls: >
+      .footer-links a[href=/contact] "Contact Us" (also Offers, Privacy Policy, Careers, Read More).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click "Contact Us" -> /contact, title "404: This page could not be found". Keyboard: Tab x39 to
+      "Contact Us", Enter -> /contact (same 404 page).
+    judgement: ""
+    notes: >
+      The target page is a 404 for everyone.
+  - id: newsletter-form
+    task: Fill in the footer newsletter e-mail field and press "Subscribe to Newsletter" (submission aborted).
+    page: /
+    controls: >
+      form (no action, method GET) with input#newsletter-email[type=email][name=email-addr][required] and
+      button[type=submit] "Subscribe to Newsletter".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Enter in the field or Enter on the button)"
+    evidence: >
+      Mouse: click the field, type synthetic "audit.synthetic@example.invalid", click Subscribe -> GET
+      /?email-addr=audit.synthetic%40example.invalid issued and aborted by the safety layer. Keyboard: Tab x43 to the
+      field, type the same value, Enter -> identical GET with email-addr=audit.synthetic@example.invalid (aborted);
+      fresh page, field + Tab to button + Enter -> identical GET (aborted). Mouse and keyboard parameters identical.
+    judgement: "Submission counted as completed at the point the request is issued; it was aborted so no sign-up happened."
+    notes: ""

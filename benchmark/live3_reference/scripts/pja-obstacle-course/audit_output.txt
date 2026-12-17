@@ -1,0 +1,224 @@
+audit start 2026-12-11T07:28:00.901439Z  url=https://pauljadam.com/demos/obstacle-course.html
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/obstacle-course.html' was loaded over HTTPS, but requested an insecure stylesheet 'h
+  console[error]: Failed to load resource: net::ERR_FAILED
+
+=== MOUSE task skip-to-magic-phrase ===
+  mouse.click(75,227) on #skip-link
+  url=https://pauljadam.com/demos/obstacle-course.html#magic-phrase active=div#magic-phrase[role=presentation][tabindex=-1] "Lucky Charms" scrollY=1345 magicTop=818.8125
+  mouse.click(66,862) on a[href='#skip-link']
+  Back to Skip Link: url=https://pauljadam.com/demos/obstacle-course.html#skip-link active=a#skip-link "Skip to magic phrase" scrollY=218
+
+=== MOUSE task answer-obstacle-questions ===
+  mouse.click(547,44) on input[name=obstacle1]
+  mouse.click(528,285) on input[name=obstacle2]
+  mouse.click(471,413) on input[name=obstacle3]
+  mouse.click(565,846) on input[name=obstacle4]
+  mouse.click(527,450) on input[name=obstacle5]
+  mouse.click(425,623) on input[name=obstacle6]
+  mouse.click(866,848) on input[name=obstacle7]
+  mouse.click(657,650) on input[name=obstacle8]
+  mouse.click(670,792) on input[name=obstacle9]
+  values: {'obstacle1': 'Lucky Charms', 'obstacle2': 'Monday, March 2015', 'obstacle3': '5', 'obstacle4': 'Shipping Address', 'obstacle5': 'Portfolio', 'obstacle6': 'Name & Email', 'obstacle7': 'Test answer', 'obstacle8': 'Graphical User Interface', 'obstacle9': 'DANGER WILL ROBINSON!, DANGER!'}
+
+=== MOUSE task fill-demo-forms (Obstacle 4 + Obstacle 6) ===
+  mouse.click(100,450) on fieldset input, form[name=task-validation] input >> nth=0
+  mouse.click(100,489) on fieldset input, form[name=task-validation] input >> nth=1
+  mouse.click(100,528) on fieldset input, form[name=task-validation] input >> nth=2
+  mouse.click(100,567) on fieldset input, form[name=task-validation] input >> nth=3
+  mouse.click(100,641) on fieldset input, form[name=task-validation] input >> nth=4
+  mouse.click(100,680) on fieldset input, form[name=task-validation] input >> nth=5
+  mouse.click(100,719) on fieldset input, form[name=task-validation] input >> nth=6
+  mouse.click(127,450) on fieldset input, form[name=task-validation] input >> nth=7
+  mouse.click(128,471) on fieldset input, form[name=task-validation] input >> nth=8
+  mouse.click(127,492) on fieldset input, form[name=task-validation] input >> nth=9
+  mouse.click(115,513) on fieldset input, form[name=task-validation] input >> nth=10
+  Shipping Address / Name = "Test Person"
+  Shipping Address / Address = "1 Test Street"
+  Shipping Address / Suite = "12"
+  Shipping Address / Zip = "12345"
+  Billing Address / Name = "Test Person"
+  Billing Address / Address = "1 Test Street"
+  Billing Address / Zip = "12345"
+  Obstacle 6 form / Name = "Test Person" [required, valid]
+  Obstacle 6 form / Phone = "5550100"
+  Obstacle 6 form / Email = "test@example.test" [required, valid]
+  Obstacle 6 form / Age = "30"
+
+=== MOUSE task use-menu-links (Obstacle 5 menu) ===
+  #show-menu checkbox display=none label display=none #menu display=block
+  mouse.click(360,326) on #menu a:has-text('Portfolio')
+  url=https://pauljadam.com/demos/obstacle-course.html# last click=a "Portfolio" trusted=true detail=1
+
+=== MOUSE task trigger-aria-alert ===
+  mouse.click(98,771) on #trigger-alert
+  alert region text: 'DANGER WILL ROBINSON!, DANGER!'
+
+=== MOUSE task check-answers ===
+  DIALOG alert: O1 Value: Lucky Charms | O1 Answer: Lucky Charms | O2 Value: Monday, March 2015 | O2 Answer: Monday, March 2015 | O3 Value: 5 | O3 Answer: 5 | O4 Value: Shipping Address | O4 Answer: Shipping Address | O5 Value: Portfolio | O5 Answer: Portfolio | O6 Value: Name & Email | O6 Answer: Name & Email | O7 Value: Test answer | O7 Answer: Works in iOS/VoiceOver | O8 Value: Graphical User Interface | O8 Answer: GUI Graphical User Interface, JPEG Joint Photographic Experts Group, GIF Graphics Interchange Format | O9 Value: DANGER WILL ROBINSON!, DANGER! | O9 Answer: DANGER WILL ROBINSON!, DANGER! | 
+  mouse.click(77,881) on #check-answers
+  dialogs raised: 1
+
+=== KEYBOARD: full Tab cycle from fresh load ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/obstacle-course.html' was loaded over HTTPS, but requested an insecure stylesheet 'h
+  console[error]: Failed to load resource: net::ERR_FAILED
+  start active: body "HTML Accessibility Obstacle Course http://pau"
+  Tab  1 -> a "http://pauljadam.com/demos/obstacle-course.ht"
+  Tab  2 -> a#skip-link "Skip to magic phrase"
+  Tab  3 -> input[type=text]
+  Tab  4 -> a "1"
+  Tab  5 -> a "2"
+  Tab  6 -> a "3"
+  Tab  7 -> a "4"
+  Tab  8 -> a "5"
+  Tab  9 -> a "6"
+  Tab 10 -> a "7"
+  Tab 11 -> a "8"
+  Tab 12 -> a "9"
+  Tab 13 -> a "10"
+  Tab 14 -> a "11"
+  Tab 15 -> a "12"
+  Tab 16 -> a "13"
+  Tab 17 -> a "14"
+  Tab 18 -> a "15"
+  Tab 19 -> a "16"
+  Tab 20 -> a "17"
+  Tab 21 -> a "18"
+  Tab 22 -> a "19"
+  Tab 23 -> a "20"
+  Tab 24 -> a "21"
+  Tab 25 -> a "22"
+  Tab 26 -> a "23"
+  Tab 27 -> a "24"
+  Tab 28 -> a "25"
+  Tab 29 -> a "26"
+  Tab 30 -> a "27"
+  Tab 31 -> a "28"
+  Tab 32 -> a "29"
+  Tab 33 -> a "30"
+  Tab 34 -> a "31"
+  Tab 35 -> input[type=text]
+  Tab 36 -> input[type=text]
+  Tab 37 -> input[type=text]
+  Tab 38 -> input[type=text]
+  Tab 39 -> input[type=number]
+  Tab 40 -> input[type=number]
+  Tab 41 -> input[type=text]
+  Tab 42 -> input[type=text]
+  Tab 43 -> input[type=number]
+  Tab 44 -> input[type=text]
+  Tab 45 -> a "Home"
+  Tab 46 -> a "About"
+  Tab 47 -> a "Portfolio"
+  Tab 48 -> a "News"
+  Tab 49 -> a "Contact"
+  Tab 50 -> input[type=text]
+  Tab 51 -> input[type=text]
+  Tab 52 -> input[type=tel]
+  Tab 53 -> input[type=email]
+  Tab 54 -> input[type=number]
+  Tab 55 -> input[type=text]
+  Tab 56 -> input[type=text]
+  Tab 57 -> input[type=text]
+  Tab 58 -> button#trigger-alert "Trigger ARIA Alert Message"
+  Tab 59 -> input[type=text]
+  Tab 60 -> a "Back to Skip Link"
+  Tab 61 -> button#check-answers "Check Your Answers"
+  Tab 62 -> body "HTML Accessibility Obstacle Course http://pau"
+
+=== KEYBOARD task skip-to-magic-phrase ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/obstacle-course.html' was loaded over HTTPS, but requested an insecure stylesheet 'h
+  console[error]: Failed to load resource: net::ERR_FAILED
+  Tab  1 -> a "http://pauljadam.com/demos/obstacle-course.ht"
+  Tab  2 -> a#skip-link "Skip to magic phrase"
+  Tabs to skip link: 2
+  key Enter        -> div#magic-phrase[role=presentation][tabindex=-1] "Lucky Charms"
+  after Enter: url=https://pauljadam.com/demos/obstacle-course.html#magic-phrase scrollY=1345 magic phrase visible text='Lucky Charms' rectTop=818.8125
+  key Tab          -> a "Back to Skip Link"
+  (next Tab from the magic phrase moves on to 'Back to Skip Link')
+  key Enter        -> a#skip-link "Skip to magic phrase"
+  after Enter on Back to Skip Link: url=https://pauljadam.com/demos/obstacle-course.html#skip-link scrollY=218
+  key Tab          -> input[type=text]
+  typing the magic phrase into the focused Obstacle 1 field:
+  obstacle1 value='Lucky Charms'
+
+=== KEYBOARD task answer-obstacle-questions (Tab + type) ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/obstacle-course.html' was loaded over HTTPS, but requested an insecure stylesheet 'h
+  console[error]: Failed to load resource: net::ERR_FAILED
+  Tab x3 -> input[type=text]; type 'Lucky Charms'
+  Tab x32 -> input[type=text]; type 'Monday, March 2015'
+  Tab x1 -> input[type=text]; type '5'
+  Tab x8 -> input[type=text]; type 'Shipping Address'
+  Tab x6 -> input[type=text]; type 'Portfolio'
+  Tab x5 -> input[type=text]; type 'Name & Email'
+  Tab x1 -> input[type=text]; type 'Test answer'
+  Tab x1 -> input[type=text]; type 'Graphical User Interface'
+  Tab x2 -> input[type=text]; type 'DANGER WILL ROBINSON!, DANGER!'
+  total Tabs: 59
+  values: {'obstacle1': 'Lucky Charms', 'obstacle2': 'Monday, March 2015', 'obstacle3': '5', 'obstacle4': 'Shipping Address', 'obstacle5': 'Portfolio', 'obstacle6': 'Name & Email', 'obstacle7': 'Test answer', 'obstacle8': 'Graphical User Interface', 'obstacle9': 'DANGER WILL ROBINSON!, DANGER!'}
+
+=== KEYBOARD task fill-demo-forms (Tab + type) ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/obstacle-course.html' was loaded over HTTPS, but requested an insecure stylesheet 'h
+  console[error]: Failed to load resource: net::ERR_FAILED
+  Tab x37 to first Shipping field -> input[type=text]
+  focused input[type=text]; type 'Test Person'
+  focused input[type=text]; type '1 Test Street'
+  focused input[type=number]; type '12'
+  focused input[type=number]; type '12345'
+  focused input[type=text]; type 'Test Person'
+  focused input[type=text]; type '1 Test Street'
+  focused input[type=number]; type '12345'
+  Tab x8 to Obstacle 6 Name -> input[type=text]
+  focused input[type=text]; type 'Test Person'
+  focused input[type=tel]; type '5550100'
+  focused input[type=email]; type 'test@example.test'
+  focused input[type=number]; type '30'
+  total Tabs: 54
+  Shipping Address / Name = "Test Person"
+  Shipping Address / Address = "1 Test Street"
+  Shipping Address / Suite = "12"
+  Shipping Address / Zip = "12345"
+  Billing Address / Name = "Test Person"
+  Billing Address / Address = "1 Test Street"
+  Billing Address / Zip = "12345"
+  Obstacle 6 form / Name = "Test Person" [required, valid]
+  Obstacle 6 form / Phone = "5550100"
+  Obstacle 6 form / Email = "test@example.test" [required, valid]
+  Obstacle 6 form / Age = "30"
+
+=== KEYBOARD task use-menu-links ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/obstacle-course.html' was loaded over HTTPS, but requested an insecure stylesheet 'h
+  console[error]: Failed to load resource: net::ERR_FAILED
+  Tab x47 -> a "Portfolio"
+  focused style: rgb(25, 197, 137) / outline rgb(34, 119, 187) solid 3px
+  key Enter        -> a "Portfolio"
+  url=https://pauljadam.com/demos/obstacle-course.html# last click=a "Portfolio" trusted=true detail=0
+
+=== KEYBOARD task trigger-aria-alert ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/obstacle-course.html' was loaded over HTTPS, but requested an insecure stylesheet 'h
+  console[error]: Failed to load resource: net::ERR_FAILED
+  Tab x58 -> button#trigger-alert "Trigger ARIA Alert Message"
+  key Enter        -> button#trigger-alert "Trigger ARIA Alert Message"
+  after Enter alert text: 'DANGER WILL ROBINSON!, DANGER!'
+  (alert region cleared by script to test Space separately)
+  key Space        -> button#trigger-alert "Trigger ARIA Alert Message"
+  after Space alert text: 'DANGER WILL ROBINSON!, DANGER!'
+
+=== KEYBOARD task check-answers ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/obstacle-course.html' was loaded over HTTPS, but requested an insecure stylesheet 'h
+  console[error]: Failed to load resource: net::ERR_FAILED
+  Tab x61 -> button#check-answers "Check Your Answers"
+  DIALOG alert: O1 Value:  | O1 Answer: Lucky Charms | O2 Value:  | O2 Answer: Monday, March 2015 | O3 Value:  | O3 Answer: 5 | O4 Value:  | O4 Answer: Shipping Address | O5 Value:  | O5 Answer: Portfolio | O6 Value:  | O6 Answer: Name & Email | O7 Value:  | O7 Answer: Works in iOS/VoiceOver | O8 Value:  | O8 Answer: GUI Graphical User Interface, JPEG Joint Photographic Experts Group, GIF Graphics Interchange Format | O9 Value:  | O9 Answer: DANGER WILL ROBINSON!, DANGER! | 
+  dialogs raised by Enter: 1
+  DIALOG alert: O1 Value:  | O1 Answer: Lucky Charms | O2 Value:  | O2 Answer: Monday, March 2015 | O3 Value:  | O3 Answer: 5 | O4 Value:  | O4 Answer: Shipping Address | O5 Value:  | O5 Answer: Portfolio | O6 Value:  | O6 Answer: Name & Email | O7 Value:  | O7 Answer: Works in iOS/VoiceOver | O8 Value:  | O8 Answer: GUI Graphical User Interface, JPEG Joint Photographic Experts Group, GIF Graphics Interchange Format | O9 Value:  | O9 Answer: DANGER WILL ROBINSON!, DANGER! | 
+  dialogs raised by Space: 1
+
+SAFETY LOG (aborted requests/navigations):
+  ABORTED POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1839022168&t=pageview&_s=1&dl=https%3A%2F%2Fpauljadam.com%2Fdem (attempted and aborted)
+  ABORTED POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=322113242&t=pageview&_s=1&dl=https%3A%2F%2Fpauljadam.com%2Fdemo (attempted and aborted)
+  ABORTED POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=319283863&t=pageview&_s=1&dl=https%3A%2F%2Fpauljadam.com%2Fdemo (attempted and aborted)
+  ABORTED POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1340862921&t=pageview&_s=1&dl=https%3A%2F%2Fpauljadam.com%2Fdem (attempted and aborted)
+  ABORTED POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1693809876&t=pageview&_s=1&dl=https%3A%2F%2Fpauljadam.com%2Fdem (attempted and aborted)
+  ABORTED POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=534684691&t=pageview&_s=1&dl=https%3A%2F%2Fpauljadam.com%2Fdemo (attempted and aborted)
+  ABORTED POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=880483266&t=pageview&_s=1&dl=https%3A%2F%2Fpauljadam.com%2Fdemo (attempted and aborted)
+  ABORTED POST https://www.google-analytics.com/j/collect?v=1&_v=j102&a=1556437112&t=pageview&_s=1&dl=https%3A%2F%2Fpauljadam.com%2Fdem (attempted and aborted)
+audit end 2026-12-11T07:28:34.924756Z

@@ -1,0 +1,165 @@
+site: usa-gov
+audited_at: "2026-12-12T10:30:40Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Headless Chromium 145.0.7632.6 via Playwright (backend/.venv python), viewport 1280x860. Start page
+  https://www.usa.gov/, scope host www.usa.gov path prefix "/", start page plus pages one link away. Safety router
+  (scripts/usa-gov/safety.py) aborts and logs POST/PUT/PATCH/DELETE, replaces window.WebSocket, and aborts
+  out-of-scope main-frame navigations. Aborted attempts recorded in the final run: 181 POST analytics/survey
+  beacons (google-analytics.com, google.com, googletagmanager.com, gov1.siteintercept.qualtrics.com) and 3
+  out-of-scope navigations, all the site-search submission
+  https://search.usa.gov/search?affiliate=usagov_en_internal&query=passport (mouse, keyboard Enter, keyboard
+  button). No WebSocket seen. No cookie/consent banner and no survey/intercept dialog appeared in any run, so no
+  consent choice was needed. Every attempt ran in a fresh browser context. Files read: served HTML
+  (source/page_served.html), rendered DOM (source/page_rendered.html), same-site JS newFooter.js, uswds_accordion.js,
+  modifyMobileNav.js and the Drupal footer bundle (source/footer_bundle.js), plus the inline back-to-top and
+  accordion scripts in the page. Scripts: explore.py (inventory), probe.py and probe_backtotop.py (exploration),
+  audit.py (final run; raw output audit_output.txt). Keyboard runs used only page.keyboard (Tab, Enter, Space,
+  Escape, Home, End, typing); state was only read through page.evaluate. Mouse runs used Playwright mouse clicks
+  and wheel. Task selection: at 1280px the primary navigation is seven plain links (no dropdown menus; the mobile
+  "Menu" drawer is hidden), so one nav link was followed; the only expandable control on the start page is the
+  "Here's how you know" gov banner (footer sections become collapsible only below 480px); no tabs or carousel.
+  The search field has class ui-autocomplete-input but no suggestion list appeared after typing (no autocomplete
+  task). The "Skip to main content" link is usa-sr-only (off-screen until focused), so it is not something a
+  mouse user can operate and is not a task; it was the first Tab stop.
+tasks:
+  - id: site-search
+    task: Search the site for "passport" with the header search box.
+    page: /
+    controls: >
+      form#usagov_all_gov-desktop action="https://search.usa.gov/search" method="get" role="search";
+      input#search-field-small type="search" name="query" (label.usa-sr-only "Search"); hidden input
+      affiliate=usagov_en_internal; button.usa-button type="submit" with img alt="Search".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Enter in the field, or Tab to the search button + Enter)"
+    evidence: >
+      Mouse: clicked the field, typed "passport", clicked the search button -> GET navigation to
+      https://search.usa.gov/search?affiliate=usagov_en_internal&query=passport (aborted: other host, out of scope).
+      Keyboard: Tab x5 to INPUT#search-field-small, typed "passport", Enter -> same navigation attempt. Alternative:
+      Tab from the field focuses the search button, Enter -> same. Submitted parameters identical in all three runs
+      (affiliate=usagov_en_internal, query=passport).
+    judgement: "Results page is on search.usa.gov (outside scope), so completion is judged by the submitted request, which was aborted and recorded."
+    notes: "No autocomplete suggestions appeared after typing in either run."
+  - id: expand-gov-banner
+    task: Expand the "Here's how you know" official-website banner.
+    page: /
+    controls: >
+      button.usa-accordion__button.usa-banner__button type="button" aria-expanded="false"
+      aria-controls="gov-banner-default"; div#gov-banner-default.usa-banner__content hidden="until-found"
+      (USWDS accordion behaviour).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> aria-expanded "true", hidden attribute removed, content 144px tall. Keyboard: Tab x2 (after the
+      skip link) to the button, Enter -> same result; on a fresh page Space also expands it.
+    judgement: ""
+    notes: ""
+  - id: collapse-gov-banner
+    task: Collapse the "Here's how you know" banner after opening it.
+    page: /
+    controls: >
+      Same button.usa-banner__button (toggle).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Enter or Space); Escape does not close it"
+    evidence: >
+      Mouse: click opens, click again -> aria-expanded "false", hidden restored, content height 0. Keyboard: Tab x2,
+      Enter opens, Enter again -> collapsed with focus staying on the button; Space re-opens; Escape while open ->
+      no change.
+    judgement: "Escape not closing a disclosure is normal and not required; the toggle works with Enter/Space."
+    notes: ""
+  - id: main-nav-government-benefits
+    task: Follow the "Government benefits" link in the main navigation.
+    page: /
+    controls: >
+      nav.usa-nav[aria-label="Primary navigation"] a.usa-nav__link href="/benefits" (plain link, no submenu).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> https://www.usa.gov/benefits, h1 "Government benefits". Keyboard: Tab x9 to the link, Enter ->
+      same page loaded.
+    judgement: ""
+    notes: "All seven primary nav items are plain links in the tab order (Tab stops 6-12)."
+  - id: how-do-i-renew-passport
+    task: Use the "How do I ..." quick link "Get or renew a passport".
+    page: /
+    controls: >
+      .how-box ul.how-button-list li.how-button a href="/passport".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> https://www.usa.gov/passport, h1 "U.S. passports". Keyboard: Tab x15, Enter -> same page.
+    judgement: ""
+    notes: ""
+  - id: find-benefits-button
+    task: Open the benefit finder with the "Find benefits" button.
+    page: /
+    controls: >
+      a.usa-button.benefits-link role="button" href="/benefit-finder".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> https://www.usa.gov/benefit-finder, h1 "Find government benefits and financial help".
+      Keyboard: Tab x19, Enter -> same page.
+    judgement: ""
+    notes: "Link with role=button: Enter works (tested); Space was not needed and not tested."
+  - id: topic-card-disability-services
+    task: Open the "Disability services" topic from the all-topics card grid.
+    page: /
+    controls: >
+      main card link a href="/disability-services" wrapping the whole card (271x285 px) with title and description.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click at the card centre -> https://www.usa.gov/disability-services, h1 "Disability services".
+      Keyboard: Tab x21, Enter -> same page.
+    judgement: ""
+    notes: ""
+  - id: jump-to-all-topics
+    task: Use "Jump to all topics and services" to move down to the topics section.
+    page: /
+    controls: >
+      main a href="#all-topics-header" "Jump to all topics and services" (with a chevron icon below).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      Mouse: click -> URL https://www.usa.gov/#all-topics-header, scrollY 923, #all-topics-header 10px from the
+      viewport top. Keyboard: Tab x18, Enter -> identical result; the next Tab focused the first topic card
+      ("The U.S. and its government"), so the sequential focus point moved too.
+    judgement: ""
+    notes: ""
+  - id: back-to-top
+    task: Return to the top of the page with the floating "Top" button after scrolling down.
+    page: /
+    controls: >
+      a#back-to-top href="#main-content" aria-label="Back to top", position fixed; inline script adds class "stuck"
+      when scrollY > 500, which slides it in from off-screen (x 1290 -> 1190, CSS transition right 0.5s).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (also Home key)"
+    evidence: >
+      Mouse: wheel-scrolled to scrollY 2200 -> button visible at (1190,730) with class stuck; click -> URL
+      #main-content, scrollY 226 (top of main content). Keyboard: Tab x39 reaches A#back-to-top (Tabbing scrolls the
+      page past 500px so the button slides in; 1.5 s after focus it is fully in the viewport at x 1190); Enter ->
+      URL #main-content, scrollY 226; the next Tab focused "Complete the FAFSA", the first link in main content.
+      Alternative: End then Home keys scroll to bottom and back to scrollY 0.
+    judgement: ""
+    notes: >
+      At the instant focus arrives the button is still mid-slide and partly off-screen (x 1285), becoming fully
+      visible within the 0.5 s transition; not a barrier. Mouse click left document.activeElement on BODY.

@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en-US"><head>
+<meta charset="UTF-8">
+<title>ARIA Tooltip</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://code.jquery.com/jquery.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+<style>
+*:focus { outline: 3px solid #27B; }
+#mytooltip, #mytooltip2, #mytooltip3, #mytooltip4, #mytooltip5, #tooltip-html {visibility:hidden; position: relative; top:-.5em; border: 2px solid black; margin:1em; padding:.2em; outline-offset: 3px; max-width: 200px;}
+#tooltip-html {max-width: 400px;}
+</style>
+</head>
+
+<body>
+<p><a href="http://pauljadam.com/demos">&lt; Back to Demos</a> | <a href="http://pauljadam.com">Learn more at PaulJAdam.com &gt;</a></p>
+<h1>ARIA Tooltip</h1>
+<a href="http://w3c.github.io/aria-practices/#tooltip">http://w3c.github.io/aria-practices/#tooltip</a><br>
+<a href="http://w3c.github.io/aria/aria/aria.html#tooltip">http://w3c.github.io/aria/aria/aria.html#tooltip</a>
+<p>I followed the ARIA pattern in this demo, but then I added aria-expanded on the button to tell the user that something is expanding and collapsing, however, the ARIA pattern does not mention anything about using aria-expanded.
+</p><h2>Following ARIA pattern plus added aria-expanded</h2>
+<button id="mytooltipbutton" aria-label="Help?" aria-expanded="false" aria-describedby="mytooltip" onclick="if(document.getElementById('mytooltipbutton').getAttribute('aria-expanded')=='true'){document.getElementById('mytooltip').style.visibility = 'hidden'; document.getElementById('mytooltipbutton').setAttribute('aria-expanded', 'false');} else { document.getElementById('mytooltip').style.visibility = 'visible'; document.getElementById('mytooltipbutton').setAttribute('aria-expanded', 'true');};" onmouseover="document.getElementById('mytooltip').style.visibility = 'visible'; document.getElementById('mytooltipbutton').setAttribute('aria-expanded', 'true');" onmouseout="document.getElementById('mytooltip').style.visibility = 'hidden'; document.getElementById('mytooltipbutton').setAttribute('aria-expanded', 'false');" onfocus="document.getElementById('mytooltip').style.visibility = 'visible'; document.getElementById('mytooltipbutton').setAttribute('aria-expanded', 'true');" onblur="document.getElementById('mytooltip').style.visibility = 'hidden'; document.getElementById('mytooltipbutton').setAttribute('aria-expanded', 'false');" onkeydown="if(event.keyCode==27){document.getElementById('mytooltip').style.visibility = 'hidden'; document.getElementById('mytooltipbutton').setAttribute('aria-expanded', 'false');};">?</button>
+<div id="mytooltip" role="tooltip">This is the tooltip text content.</div>
+<h2>Following ARIA pattern except using aria-labelledby over -describedby plus added aria-expanded</h2>
+<button id="mytooltipbutton2" aria-label="Help?" aria-expanded="false" aria-labelledby="mytooltipbutton2 mytooltip2" onclick="if(document.getElementById('mytooltipbutton2').getAttribute('aria-expanded')=='true'){document.getElementById('mytooltip2').style.visibility = 'hidden'; document.getElementById('mytooltipbutton2').setAttribute('aria-expanded', 'false');} else { document.getElementById('mytooltip2').style.visibility = 'visible'; document.getElementById('mytooltipbutton2').setAttribute('aria-expanded', 'true');};" onmouseover="document.getElementById('mytooltip2').style.visibility = 'visible'; document.getElementById('mytooltipbutton2').setAttribute('aria-expanded', 'true');" onmouseout="document.getElementById('mytooltip2').style.visibility = 'hidden'; document.getElementById('mytooltipbutton2').setAttribute('aria-expanded', 'false');" onfocus="document.getElementById('mytooltip2').style.visibility = 'visible'; document.getElementById('mytooltipbutton2').setAttribute('aria-expanded', 'true');" onblur="document.getElementById('mytooltip2').style.visibility = 'hidden'; document.getElementById('mytooltipbutton2').setAttribute('aria-expanded', 'false');" onkeydown="if(event.keyCode==27){document.getElementById('mytooltip2').style.visibility = 'hidden'; document.getElementById('mytooltipbutton2').setAttribute('aria-expanded', 'false');};">?</button>
+<div id="mytooltip2" role="tooltip">This is the tooltip text content.</div>
+<h2>Tooltip with semantic HTML content</h2>
+<script src="https://fred-wang.github.io/mathml.css/mspace.js"></script>
+<button id="tooltip-button-html" aria-expanded="false">Math Help?</button>
+<div id="tooltip-html" role="tooltip" tabindex="0">
+  <h1>Main Tooltip Heading</h1>
+  <p>This is the tooltip HTML content.</p>
+  <p>This is a <a href="www.google.com">link to google</a>.</p>
+  <h2>This is some MathML</h2>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+<mrow>
+  <mi>x</mi>
+  <mo>=</mo>
+  <mfrac>
+    <mrow>
+      <mrow>
+        <mo>-</mo>
+        <mi>b</mi>
+      </mrow>
+      <mo>±</mo>
+      <msqrt>
+        <mrow>
+          <msup>
+            <mi>b</mi>
+            <mn>2</mn>
+          </msup>
+          <mo>-</mo>
+          <mrow>
+            <mn>4</mn>
+            <mo>⁢</mo>
+            <mi>a</mi>
+            <mo>⁢</mo>
+            <mi>c</mi>
+          </mrow>
+        </mrow>
+      </msqrt>
+    </mrow>
+    <mrow>
+      <mn>2</mn>
+      <mo>⁢</mo>
+      <mi>a</mi>
+    </mrow>
+  </mfrac>
+</mrow>
+</math>
+<h2>This is a data table</h2>
+<table>
+  <caption>Concerts</caption>
+  <thead><tr>
+    <th scope="col">Date</th>
+    <th scope="col">Event</th>
+    <th scope="col">Venue</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <th scope="row">12 Feb</th>
+    <td>Waltz with Strauss</td>
+    <td>Main Hall</td>
+  </tr>
+  <tr>
+    <th scope="row">24 Mar</th>
+    <td>The Obelisks</td>
+    <td>West Wing</td>
+  </tr>
+  <tr>
+    <th scope="row">14 Apr</th>
+    <td>The What</td>
+    <td>Main Hall</td>
+  </tr>
+</tbody></table>
+</div>
+<script>
+  let tooltipButtonHTML = document.getElementById('tooltip-button-html'),
+  tooltipHTML = document.getElementById('tooltip-html'),
+  tooltipHTMLlink = document.querySelector('#tooltip-html a');
+  var mouseOverTooltip = false,
+  mouseOverTooltipButton = false,
+  focusOnTooltip = false;
+  tooltipButtonHTML.addEventListener('click', function(element) {
+    clickTooltipHTML()
+  });
+  tooltipButtonHTML.addEventListener('mouseover', function(element) {
+    mouseOverTooltipButton = true;
+    showTooltipHTML()
+  });
+  tooltipButtonHTML.addEventListener('mouseout', function(element) {
+    mouseOverTooltipButton = false;
+    setTimeout(function(){ 
+      if (!mouseOverTooltip) {
+        hideTooltipHTML()
+      }
+    }, 100);
+  });
+  tooltipButtonHTML.addEventListener('focus', function(element) {
+    showTooltipHTML()
+  });
+  tooltipButtonHTML.addEventListener('blur', function(element) {
+    setTimeout(function(){ 
+      if (!focusOnTooltip) {
+        hideTooltipHTML()
+      }
+    }, 100);
+  });
+  tooltipButtonHTML.addEventListener('keyup', function(element) {
+    if(event.keyCode==27){hideTooltipHTML();};
+  });
+  tooltipHTML.addEventListener('keyup', function(element) {
+    if(event.keyCode==27){hideTooltipHTML();};
+  });
+  tooltipHTML.addEventListener('mouseenter', function(element) {
+    mouseOverTooltip = true;
+  });
+  tooltipHTML.addEventListener('mouseleave', function(element) {
+    mouseOverTooltip = false;
+    setTimeout(function(){ 
+      if (!mouseOverTooltipButton) {
+        hideTooltipHTML()
+      }
+    }, 100);
+  });
+  tooltipHTML.addEventListener('focus', function(element) {
+    focusOnTooltip = true;
+    showTooltipHTML()
+  });
+  tooltipHTMLlink.addEventListener('focus', function(element) {
+    focusOnTooltip = true;
+    showTooltipHTML()
+  });
+  tooltipHTMLlink.addEventListener('blur', function(element) {
+    focusOnTooltip = false;
+    hideTooltipHTML()
+  });
+  function clickTooltipHTML () {
+    if(tooltipButtonHTML.getAttribute('aria-expanded')=='true'){tooltipHTML.style.visibility = 'hidden'; tooltipButtonHTML.setAttribute('aria-expanded', 'false');} else { tooltipHTML.style.visibility = 'visible'; tooltipButtonHTML.setAttribute('aria-expanded', 'true');};
+  }
+  function showTooltipHTML () {
+    tooltipHTML.style.visibility = 'visible'; tooltipButtonHTML.setAttribute('aria-expanded', 'true');
+  }
+  function hideTooltipHTML () {
+    tooltipHTML.style.visibility = 'hidden'; tooltipButtonHTML.setAttribute('aria-expanded', 'false');
+  }
+</script>
+<h2>Tooltip as a link</h2>
+<a href="http://www.pauljadam.com" id="mytooltiplink" aria-expanded="false" aria-labelledby="mytooltiplink mytooltip3">PaulJAdam.com</a>
+<div id="mytooltip3" role="tooltip">Learn More about Accessibility</div>
+<script>
+  var my_tt_link = document.getElementById("mytooltiplink"),
+    my_tt = document.getElementById("mytooltip3");
+
+
+my_tt_link.addEventListener("mouseover", function(e) {
+    my_tt.style.visibility = "visible";
+    my_tt_link.setAttribute("aria-expanded", "true");
+});
+
+my_tt_link.addEventListener("mouseout", function(e) {
+    my_tt.style.visibility = "hidden";
+    my_tt_link.setAttribute("aria-expanded", "false");
+});
+
+my_tt_link.addEventListener("focus", function(e) {
+    my_tt.style.visibility = "visible";
+    my_tt_link.setAttribute("aria-expanded", "true");
+});
+
+my_tt_link.addEventListener("blur", function(e) {
+    my_tt.style.visibility = "hidden";
+    my_tt_link.setAttribute("aria-expanded", "false");
+});
+
+my_tt_link.addEventListener("keydown", function(e) {
+    if(e.keyCode==27) {
+        my_tt.style.visibility = hidden;
+        my_tt_link.setAttribute("aria-expanded", "false");
+    }
+});
+</script>
+
+
+<h2>SVG tooltip</h2>
+<svg width="50" height="50">
+    <rect role="img" aria-labelledby="tooltip" tabindex="0" width="50" height="50" style="fill: blue;" onmousemove="showTooltip(evt, 'This is the mouse hover tooltip.');" onmouseout="hideTooltip();" onfocus="showTooltipFocus(evt, 'This is the keyboard focus tooltip.');" onblur="hideTooltip();" onclick="showTooltip(evt, 'This is the mouse click tooltip.');"></rect>
+</svg>
+<svg width="50" height="50">
+    <a href="javascript:;" aria-labelledby="tooltip" onmousemove="showTooltip(evt, 'This is the mouse hover tooltip.');" onmouseout="hideTooltip();" onfocus="showTooltipFocus(evt, 'This is the keyboard focus tooltip.');" onblur="hideTooltip();" onclick="showTooltip(evt, 'This is the mouse click tooltip.');"><rect role="img" width="50" height="50" style="fill: blue;"></rect></a>
+</svg>
+<div id="tooltip" style="background-color:white; position: absolute; display: none;">This is the tooltip.</div>
+<script type="text/javascript">
+function showTooltip(evt, text) {
+  let tooltip = document.getElementById("tooltip");
+  tooltip.innerHTML = text;
+  tooltip.style.display = "block";
+  tooltip.style.position = 'absolute';
+  tooltip.style.left = evt.pageX + 10 + 'px';
+  tooltip.style.top = evt.pageY + 10 + 'px';
+}
+function showTooltipFocus(evt, text) {
+  let tooltip = document.getElementById("tooltip");
+  tooltip.innerHTML = text;
+  tooltip.style.display = "block";
+  tooltip.style.position = 'relative';
+  tooltip.style.right = '-55px';
+  tooltip.style.top = '-25px';
+}
+
+function hideTooltip() {
+  var tooltip = document.getElementById("tooltip");
+  tooltip.style.display = "none";
+}
+</script>
+<h2>Tooltip as a div tabindex=0 role=button</h2>
+<div tabindex="0" role="button" id="mytooltipdiv" aria-expanded="false" aria-labelledby="mytooltipdiv mytooltip4" onmouseover="document.getElementById('mytooltip4').style.visibility = 'visible'; document.getElementById('mytooltipdiv').setAttribute('aria-expanded', 'true');" onmouseout="document.getElementById('mytooltip4').style.visibility = 'hidden'; document.getElementById('mytooltipdiv').setAttribute('aria-expanded', 'false');" onfocus="document.getElementById('mytooltip4').style.visibility = 'visible'; document.getElementById('mytooltipdiv').setAttribute('aria-expanded', 'true');" onblur="document.getElementById('mytooltip4').style.visibility = 'hidden'; document.getElementById('mytooltiplink').setAttribute('aria-expanded', 'false');" onkeydown="if(event.keyCode==27){document.getElementById('mytooltip4').style.visibility = 'hidden'; document.getElementById('mytooltipdiv').setAttribute('aria-expanded', 'false');};">I am a div with button role.</div>
+<div id="mytooltip4" role="tooltip">The div has tabindex=0 to allow focus.</div>
+<h2>Tooltip as a link with no url prevent default</h2>
+<a href="javascript:;" id="mytooltiplinkprevent" aria-expanded="false" aria-labelledby="mytooltiplinkprevent mytooltip5" onmouseover="document.getElementById('mytooltip5').style.visibility = 'visible'; document.getElementById('mytooltiplinkprevent').setAttribute('aria-expanded', 'true');" onmouseout="document.getElementById('mytooltip5').style.visibility = 'hidden'; document.getElementById('mytooltiplinkprevent').setAttribute('aria-expanded', 'false');" onfocus="document.getElementById('mytooltip5').style.visibility = 'visible'; document.getElementById('mytooltiplinkprevent').setAttribute('aria-expanded', 'true');" onblur="document.getElementById('mytooltip5').style.visibility = 'hidden'; document.getElementById('mytooltiplinkprevent').setAttribute('aria-expanded', 'false');" onkeydown="if(event.keyCode==27){document.getElementById('mytooltip5').style.visibility = 'hidden'; document.getElementById('mytooltiplinkprevent').setAttribute('aria-expanded', 'false');};">I am a link with href=javascript:;</a>
+<div id="mytooltip5" role="tooltip">Using href=javascript:; stops the link from sending focus to the top of the browser when it's clicked.</div>
+<svg id="svg1" xmlns="http://www.w3.org/2000/svg" style="width: 3.5in; height: 1in">
+    <circle aria-label="red circle" id="circle1" r="30" cx="34" cy="34" onclick="circle1.style.fill='yellow';" onfocus="circle1.style.fill='green';" onblur="circle1.style.fill='red';" onkeydown="if(event.keyCode==32 || event.keyCode==13){event.preventDefault(); circle1.style.fill='blue';};" style="fill: red; stroke: blue; stroke-width: 2"></circle>
+    </svg>
+    
+
+</body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tool library docs (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<style>
+  header.site-header { display: flex; gap: 1rem; align-items: center; }
+  /* A trigger made of a div: declared with aria-haspopup / aria-expanded, no tabindex, no listener of its own (the
+     page listens on the document and opens it on pointerdown). Keyboard users never reach it. */
+  .trigger { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+  .trigger svg { width: 20px; height: 20px; }
+  #apps-menu { display: none; position: absolute; top: 3.2rem; left: 12rem; background: #fff; border: 1px solid #333; padding: .5rem; z-index: 5; }
+  #apps-menu.open { display: block; }
+  /* A cookie banner along the bottom: a modal dialog that keeps keyboard focus inside itself until a choice is made. */
+  #cookie { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 3px solid #333; padding: .8rem; z-index: 10; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Riverside Tool Library</span>
+  <div class="trigger" id="apps" aria-haspopup="menu" aria-expanded="false">
+    <svg viewBox="0 0 20 20" role="img" aria-labelledby="apps-t"><title id="apps-t">Library apps</title><rect x="2" y="2" width="6" height="6"/><rect x="12" y="2" width="6" height="6"/><rect x="2" y="12" width="6" height="6"/><rect x="12" y="12" width="6" height="6"/></svg>
+  </div>
+  <div id="apps-menu" role="menu"><span role="menuitem">Loan calendar</span><br><span role="menuitem">Repair café rota</span></div>
+  <button type="button" id="help">Help</button>
+</header>
+<main>
+  <h1>Borrowing tools</h1>
+  <p>Members borrow up to three tools at a time.</p>
+  <button type="button" id="rules">Show loan rules</button>
+  <p id="rules-text" hidden>Return tools clean within seven days</p>
+</main>
+<div id="cookie" role="dialog" aria-modal="true" aria-label="Cookie choices">
+  <p>This synthetic site sets no cookies.</p>
+  <button type="button" id="accept">Accept all</button>
+  <button type="button" id="decline">Decline all</button>
+</div>
+<script>
+  const menu = document.getElementById('apps-menu');
+  const apps = document.getElementById('apps');
+  document.addEventListener('pointerdown', (e) => {
+    if (apps.contains(e.target)) {
+      const open = !menu.classList.contains('open');
+      menu.classList.toggle('open', open);
+      apps.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+  });
+  document.getElementById('rules').addEventListener('click', () => { document.getElementById('rules-text').hidden = false; });
+  // The banner traps Tab inside itself while it is open.
+  const cookie = document.getElementById('cookie');
+  const inside = () => Array.from(cookie.querySelectorAll('button'));
+  document.addEventListener('keydown', (e) => {
+    if (!document.body.contains(cookie) || e.key !== 'Tab') return;
+    const b = inside(); const i = b.indexOf(document.activeElement);
+    e.preventDefault();
+    b[(i + (e.shiftKey ? b.length - 1 : 1) + (i < 0 ? 0 : 0)) % b.length].focus();
+  });
+  for (const b of inside()) b.addEventListener('click', () => cookie.remove());
+</script>
+</body>
+</html>

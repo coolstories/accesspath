@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>After-school program registration (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Riverbend Unified School District</span>
+  <nav aria-label="Main"><a href="#schools">Schools</a><a href="#calendar">Calendar</a><a href="#transportation">Transportation</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <h1>After-school program registration</h1>
+  <form id="asp" novalidate>
+    <div class="field"><label for="child">Child's name</label><input id="child" type="text" autocomplete="off"></div>
+    <div class="field"><span class="label" id="notes-label">Notes for staff</span>
+      
+      <div id="notes" class="input-like" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="notes-label" style="min-height:70px"></div>
+      <div class="hint">Allergies, pick-up instructions, or anything else staff should know.</div></div>
+    <div class="field"><label for="program">Program</label><select id="program"><option value="">Select</option><option>Robotics club</option><option>Art studio</option><option>Homework help</option></select></div>
+    <button type="submit">Register child</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const editor = document.getElementById('notes');
+  // Defect: the editor swallows Tab and Shift+Tab to insert indentation and offers no way out.
+  editor.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') { e.preventDefault(); document.execCommand('insertText', false, '    '); }
+  });
+  Bench.wire(document.getElementById('asp'), () => {
+    const f = { child: Bench.val('child'), notes: editor.innerText.trim(), program: Bench.val('program') };
+    if (!f.child || !f.program) return 'Please complete the required fields.';
+    return f;
+  }, 'Registration received');
+</script>
+</body>
+</html>

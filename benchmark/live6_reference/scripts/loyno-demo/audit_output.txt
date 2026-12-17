@@ -1,0 +1,127 @@
+browser 145.0.7632.6 viewport 1280x860, headless chromium
+
+=== TASK raffle-title-tooltip ===
+mouse: raffle link box after wheel [355, 436, 120, 20]
+mouse: hover state {'hovered': True, 'title': 'The Louisiana Lottery Homepage', 'topElementAtPointer': 'Enter the raffle'}
+mouse: DOM elements rendering the title text: 0 (tooltip, if any, is native browser UI)
+kbd: Tab presses to reach raffle link: 87 active: A "Enter the raffle" href=https://www.louisianalottery.com/
+kbd: focus state {'focused': True, 'focusVisible': True, 'hovered': False, 'title': 'The Louisiana Lottery Homepage', 'describedby': None}
+kbd: DOM elements rendering the title text: 0
+kbd: after Shift+F10/ContextMenu/Escape, active: A "Enter the raffle" href=https://www.louisianalottery.com/
+
+=== TASK open-utility-apply-menu ===
+mouse: menu before hover {'exists': True, 'shown': False, 'display': 'block', 'visibility': 'visible', 'opacity': '0', 'box': [326, 88, 309, 184]}
+mouse: hover toggle at [342, 21, 76, 48] -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [326, 90, 309, 184]}
+mouse: menu items ['Undergraduate', 'Graduate', 'Online Programs', 'Law', 'Professional and Continuing Studies']
+kbd: Tab x 4 active: A "Apply" href=https://admissions.loyno.edu/ -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [326, 90, 309, 184]}
+kbd: Tab -> active: A "Undergraduate" href=https://admissions.loyno.edu/apply/ menu True
+
+=== TASK open-utility-resources-menu ===
+mouse: menu before hover {'exists': True, 'shown': False, 'display': 'block', 'visibility': 'visible', 'opacity': '0', 'box': [912, 88, 192, 238]}
+mouse: hover toggle at [912, 0, 156, 90] -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [912, 90, 192, 238]}
+mouse: menu items ['Find Faculty/Staff', 'Find Students', 'Bulletin', 'HowlConnect', 'Bookstore']
+kbd: Tab x 13 active: A "RESOURCES" href= -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [912, 90, 192, 238]}
+kbd: Tab -> active: A "Find Faculty/Staff" href=https://www.loyno.edu/search/people menu True
+
+=== TASK open-utility-login-menu ===
+mouse: menu before hover {'exists': True, 'shown': False, 'display': 'block', 'visibility': 'visible', 'opacity': '0', 'box': [973, 88, 236, 286]}
+mouse: hover toggle at [1068, 0, 140, 90] -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [973, 90, 236, 286]}
+mouse: menu items ['Single Sign On', 'Gmail', 'Canvas', 'Employee Web Services', 'Zoom', 'LORA Self-Service']
+kbd: Tab x 19 active: A "LOG IN TO" href= -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [973, 90, 236, 286]}
+kbd: Tab -> active: A "Single Sign On" href=https://sso.loyno.edu/ menu True
+
+=== TASK close-utility-menu ===
+mouse: opened -> True
+mouse: moved pointer away (640,500) -> menu {'exists': True, 'shown': False, 'display': 'block', 'visibility': 'visible', 'opacity': '0', 'box': [973, 88, 236, 286]}
+kbd: Tab x 19 active: A "LOG IN TO" href= menu shown True
+kbd: Escape -> active: A "LOG IN TO" href= menu shown True
+kbd: Shift+Tab -> active: A "Bookstore" href=http://loyno.edu/bookstore menu {'exists': True, 'shown': False, 'display': 'block', 'visibility': 'visible', 'opacity': '0', 'box': [973, 88, 236, 286]}
+kbd: Tab back onto toggle then Tab x7 (past last item) -> active: A "Accessibility demo" href=/accessibility-demo menu shown False
+
+=== TASK open-main-resources-menu ===
+mouse: menu before hover {'exists': True, 'shown': False, 'display': 'none', 'visibility': 'visible', 'opacity': '1', 'box': [0, 0, 0, 0]}
+mouse: hover Resources at [211, 90, 106, 58] -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [70, 148, 1170, 292]}
+mouse: first-level items ['Online Support', 'Printing', 'Library Computer Software', 'Portable Equipment']
+kbd: Tab x 28 active: A "RESOURCES" href=/resources -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [70, 148, 1170, 292]}
+kbd: Tab -> active: A "Online Support" href=/resources/online-support inside this dropdown: True menu shown True
+
+=== TASK open-main-services-menu ===
+mouse: menu before hover {'exists': True, 'shown': False, 'display': 'none', 'visibility': 'visible', 'opacity': '1', 'box': [0, 0, 0, 0]}
+mouse: hover Services at [347, 90, 89, 58] -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [70, 148, 1170, 292]}
+mouse: first-level items ['Borrowing', 'Course Materials', 'Interlibrary Loan', 'Library Instruction']
+kbd: Tab x 35 active: A "SERVICES" href=/services -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [70, 148, 1170, 292]}
+kbd: Tab -> active: A "Borrowing" href=/services/borrowing-procedures-policies inside this dropdown: True menu shown True
+
+=== TASK open-main-people-places-menu ===
+mouse: menu before hover {'exists': True, 'shown': False, 'display': 'none', 'visibility': 'visible', 'opacity': '1', 'box': [0, 0, 0, 0]}
+mouse: hover People and Places at [466, 90, 171, 58] -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [70, 148, 1170, 350]}
+mouse: first-level items ['Faculty and Staff', 'Subject Librarians', 'Media Services', 'Special Collections & Archives', 'Library Maps', 'Centers & Partners', 'Rooms']
+kbd: Tab x 47 active: A "PEOPLE AND PLACES" href=/people-and-places -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [70, 148, 1170, 350]}
+kbd: Tab -> active: A "Faculty and Staff" href=/people-and-places/faculty-staff inside this dropdown: True menu shown True
+
+=== TASK open-main-about-menu ===
+mouse: menu before hover {'exists': True, 'shown': False, 'display': 'none', 'visibility': 'visible', 'opacity': '1', 'box': [0, 0, 0, 0]}
+mouse: hover About at [667, 90, 69, 58] -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [70, 148, 1170, 350]}
+mouse: first-level items ['Principal Library Policies', 'Giving to the Library', 'Help', 'Hours', 'Library History', 'Strategic Directions', 'Vision and Values']
+kbd: Tab x 67 active: A "ABOUT" href=/about -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [70, 148, 1170, 350]}
+kbd: Tab -> active: A "Principal Library Policies" href=/about/principal-library-policies inside this dropdown: True menu shown True
+
+=== TASK open-main-news-events-menu ===
+mouse: menu before hover {'exists': True, 'shown': False, 'display': 'none', 'visibility': 'visible', 'opacity': '1', 'box': [0, 0, 0, 0]}
+mouse: hover News & Events at [766, 90, 136, 58] -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [70, 148, 1170, 292]}
+mouse: first-level items ['News', 'Events', 'Leading Toward Justice']
+kbd: Tab x 75 active: A "NEWS & EVENTS" href=/news-events -> menu {'exists': True, 'shown': True, 'display': 'block', 'visibility': 'visible', 'opacity': '1', 'box': [70, 148, 1170, 292]}
+kbd: Tab -> active: A "News" href=/news-events/news inside this dropdown: True menu shown True
+
+=== TASK open-secondary-flyout ===
+mouse: hover main RESOURCES; flyout before {'exists': True, 'shown': False, 'display': 'none', 'visibility': 'visible', 'opacity': '1', 'box': [0, 0, 0, 0]}
+mouse: hover 'Online Support' at [55, 148, 404, 50] -> flyout {'exists': True, 'shown': True, 'display': 'flex', 'visibility': 'visible', 'opacity': '1', 'box': [456, 148, 386, 292]}
+mouse: flyout items ['Off-Campus Access', 'Online Student Support']
+mouse probe: hover People and Places > Special Collections > 'Collections' at [486, 170, 77, 14] hovered: True -> third-level menu {'exists': True, 'shown': False, 'display': 'none', 'visibility': 'visible', 'opacity': '1', 'box': [0, 0, 0, 0]}
+kbd: Tab x 29 active: A "Online Support" href=/resources/online-support -> flyout {'exists': True, 'shown': True, 'display': 'flex', 'visibility': 'visible', 'opacity': '1', 'box': [456, 148, 386, 292]}
+kbd: Tab -> active: A "Off-Campus Access" href=/resources/online-support/campus-access flyout shown True
+kbd probe: Tab x 27 to 'Collections'; third-level menu {'exists': True, 'shown': False, 'display': 'none', 'visibility': 'visible', 'opacity': '1', 'box': [0, 0, 0, 0]}
+kbd probe: next Tab -> A "About" href=/people-places/special-collections-archives/about
+
+=== TASK close-main-menu ===
+mouse: hover SERVICES -> shown True
+mouse: pointer moved to (1000,600) -> menu {'exists': True, 'shown': False, 'display': 'none', 'visibility': 'visible', 'opacity': '1', 'box': [0, 0, 0, 0]}
+kbd: Tab x 35 active: A "SERVICES" href=/services shown True
+kbd: Tab -> active: A "Borrowing" href=/services/borrowing-procedures-policies
+kbd: Escape -> active: A "Borrowing" href=/services/borrowing-procedures-policies menu shown True
+kbd: Shift+Tab x2 -> active: A "RESOURCES" href=/resources menu {'exists': True, 'shown': False, 'display': 'none', 'visibility': 'visible', 'opacity': '1', 'box': [0, 0, 0, 0]}
+
+=== TASK site-search ===
+mouse: clicked search input; active: INPUT#edit-keys "" href=
+mouse: submit button box [1135, 113, 12, 12]
+mouse: top-level navigation requests: ['https://library.loyno.edu/search/site?keys=books'] page url now chrome-error://chromewebdata/
+kbd: Tab x 80 active: INPUT#edit-keys "" href=
+kbd: Enter -> top-level navigation requests: ['https://library.loyno.edu/search/site?keys=books'] page url now chrome-error://chromewebdata/
+kbd alt: Tab -> active: BUTTON "SEARCH" href=
+kbd alt: Space on submit button -> navigation requests: ['https://library.loyno.edu/search/site?keys=books']
+safety (this task): ['ABORTED out-of-scope top-level navigation https://library.loyno.edu/search/site?keys=books', 'ABORTED out-of-scope top-level navigation https://library.loyno.edu/search/site?keys=books', 'ABORTED out-of-scope top-level navigation https://library.loyno.edu/search/site?keys=books']
+
+=== TASK open-library-chat ===
+chat variants (jid, display): [['loyola_monroe@chat.libraryh3lp.com', 'none'], ['ajcu-consortium@chat.libraryh3lp.com', 'block'], ['ajcu-chatstaff@chat.libraryh3lp.com', 'none'], [None, 'none']]
+mouse: visible chat button box [916.78125, 90, 209.9375, 45.375]
+mouse: popups opened: 1 ['chrome-error://chromewebdata/'] | top-level nav requests: ['https://library.loyno.edu/accessibility-demo', 'https://libraryh3lp.com/chat/ajcu-consortium@chat.libraryh3lp.com?skin=30100&profile=cs-loyolano&referer=https%3A%2F%2Fl']
+mouse: opener page url still https://library.loyno.edu/accessibility-demo
+kbd: Tab x 79 active: A "LIBRARY CHAT" href=#
+kbd: Enter -> popups opened: 1 ['chrome-error://chromewebdata/'] | top-level nav requests: ['https://library.loyno.edu/accessibility-demo', 'https://libraryh3lp.com/chat/ajcu-consortium@chat.libraryh3lp.com?skin=30100&profile=cs-loyolano&referer=https%3A%2F%2Fl']
+safety (this task, out-of-scope/ws): ['ABORTED out-of-scope top-level navigation https://libraryh3lp.com/chat/ajcu-consortium@chat.libraryh3lp.com?skin=30100&profile=cs-loyolano&referer=https%3A%2F%2Flibrary.loyno.edu%2Faccessibility-demo', 'ABORTED out-of-scope top-level navigation https://libraryh3lp.com/chat/ajcu-consortium@chat.libraryh3lp.com?skin=30100&profile=cs-loyolano&referer=https%3A%2F%2Flibrary.loyno.edu%2Faccessibility-demo']
+
+=== TASK back-to-top ===
+mouse: at load scrollY 0 button {'exists': True, 'shown': False, 'display': 'inline-block', 'visibility': 'visible', 'opacity': '1', 'box': [1244, 480, 36, 50]}
+mouse: after wheel scrollY 966 button {'exists': True, 'shown': True, 'display': 'inline-block', 'visibility': 'visible', 'opacity': '1', 'box': [1244, 480, 36, 50]}
+mouse: clicked Top -> scrollY 0 url https://library.loyno.edu/accessibility-demo#page-top
+kbd: Tab x 82 active: A "Back to Top" href=#page-top button {'exists': True, 'shown': False, 'display': 'inline-block', 'visibility': 'visible', 'opacity': '1', 'box': [1244, 480, 36, 50]}
+kbd: End -> scrollY 966 active: A "Back to Top" href=#page-top button {'exists': True, 'shown': True, 'display': 'inline-block', 'visibility': 'visible', 'opacity': '1', 'box': [1244, 480, 36, 50]}
+kbd: Enter -> scrollY 0 url https://library.loyno.edu/accessibility-demo#page-top active: BODY
+
+=== SAFETY LOG SUMMARY (whole run) ===
+aborted non-GET requests by (method, host): {"POST analytics.google.com": 57, "POST stats.g.doubleclick.net": 31, "POST www.google.com": 285, "POST ad.doubleclick.net": 31, "POST tr6.snapchat.com": 31, "POST t.clarity.ms": 8, "POST tr.snapchat.com": 40, "POST go.graduate.loyno.edu": 31, "POST k.clarity.ms": 12, "POST u.clarity.ms": 20, "POST n.clarity.ms": 4, "POST f.clarity.ms": 8, "POST e.clarity.ms": 8, "POST l.clarity.ms": 4, "POST a.clarity.ms": 8, "POST o.clarity.ms": 8, "POST r.clarity.ms": 12, "POST s.clarity.ms": 16, "POST p.clarity.ms": 8, "POST google.com": 2, "POST i.clarity.ms": 4, "POST j.clarity.ms": 4}
+   ABORTED out-of-scope top-level navigation https://library.loyno.edu/search/site?keys=books
+   ABORTED out-of-scope top-level navigation https://library.loyno.edu/search/site?keys=books
+   ABORTED out-of-scope top-level navigation https://library.loyno.edu/search/site?keys=books
+   ABORTED out-of-scope top-level navigation https://libraryh3lp.com/chat/ajcu-consortium@chat.libraryh3lp.com?skin=30100&profile=cs-loyolano&referer=https%3A%2F%2Flibrary.loyno.edu%2Faccessibility-demo
+   ABORTED out-of-scope top-level navigation https://libraryh3lp.com/chat/ajcu-consortium@chat.libraryh3lp.com?skin=30100&profile=cs-loyolano&referer=https%3A%2F%2Flibrary.loyno.edu%2Faccessibility-demo

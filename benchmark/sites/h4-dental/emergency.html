@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency appointment | Harbourview Family Dental</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#f3f7fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;color:#1f3b5a}
+.hv-top{background:#fff;border-bottom:3px solid #6aa7d8;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.hv-brand{font-family:Georgia,serif;font-size:21px;color:#1f3b5a;text-decoration:none;display:flex;align-items:center;gap:10px}
+.hv-top nav a{color:#1f3b5a;text-decoration:none;margin-left:20px;font-weight:600}
+.hv-top nav a.cta{background:#1f3b5a;color:#fff;padding:7px 14px;border-radius:18px}
+main{border-radius:16px;border:0;box-shadow:0 2px 14px rgba(31,59,90,.08)}
+.hv-foot{max-width:760px;margin:0 auto 30px;padding:14px 0;color:#4a5a6a;font-size:13px;border-top:1px solid #d5e1ec}
+.hv-foot a{color:#1f3b5a;font-weight:600}
+button,.btn{background:#2f6fa3;border-color:#2f6fa3;border-radius:6px}
+button.secondary{background:#fff;color:#2f6fa3}
+.section-links{list-style:none;padding:0}.section-links li{margin:10px 0;padding:10px 14px;background:#f3f7fb;border-radius:8px}
+.section-links a{color:#1f3b5a;font-weight:700}
+
+#chart{border:1px solid #c9d8e6;border-radius:10px;background:#fbfdff;cursor:pointer;display:block}
+</style>
+</head>
+<body>
+<header class="hv-top"><a class="hv-brand" href="/sites/h4-dental/home"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M5 2c3 0 5 2 8 2s5-2 8-2 4 3 4 7-2 6-3 10-2 7-4 7-2-6-5-6-3 6-5 6-3-3-4-7S1 13 1 9s1-7 4-7z" fill="#fff" stroke="#2f6fa3" stroke-width="2"/></svg>Harbourview Family Dental</a>
+<nav aria-label="Main"><a href="/sites/h4-dental/patients">Patients</a><a href="/sites/h4-dental/treatments">Treatments</a><a href="/sites/h4-dental/fees">Fees</a><a class="cta" href="/sites/h4-dental/book">Book online</a></nav></header>
+<main id="main">
+
+<h1>Toothache or dental emergency</h1>
+<p class="lede">We keep emergency slots free every weekday. Show us where it hurts and we will call you.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label">Which tooth hurts? Tap it on the chart (as if you are looking at your own mouth in a mirror).</span>
+    <canvas id="chart" width="600" height="220"></canvas>
+    <p id="tooth-out" aria-live="polite" class="hint">No tooth selected.</p></div>
+  <div class="field"><label for="em-pain">How bad is the pain?</label><select id="em-pain"><option value="">Choose</option><option>Mild</option><option>Moderate</option><option>Severe</option></select></div>
+  <fieldset><legend>Is there swelling?</legend><label><input type="radio" name="sw" value="Yes"> Yes</label> <label><input type="radio" name="sw" value="No"> No</label></fieldset>
+  <div class="field"><label for="em-name">Name</label><input id="em-name" type="text"></div>
+  <div class="field"><label for="em-phone">Phone</label><input id="em-phone" type="tel"></div>
+  <button type="submit">Send to the emergency team</button>
+  <p class="hint">Would rather talk to someone? <a href="/sites/h4-dental/callback">Request a call back</a>.</p>
+</form>
+</main>
+<footer class="hv-foot">Mon&ndash;Fri 8:00&ndash;18:00, Sat 9:00&ndash;13:00 &middot; <a href="/sites/h4-dental/callback">Request a call back</a> &middot; Harbourview Family Dental is fictional; this is a synthetic test site.</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const KIND = ['third molar', 'second molar', 'first molar', 'second premolar', 'first premolar', 'canine', 'lateral incisor', 'central incisor'];
+function toothName(n) {
+  if (n <= 8) return 'upper right ' + KIND[n - 1];
+  if (n <= 16) return 'upper left ' + KIND[16 - n];
+  if (n <= 24) return 'lower left ' + KIND[n - 17];
+  return 'lower right ' + KIND[32 - n];
+}
+const X0 = 12, W = 34, STEP = 36, ROWS = [[30, 60], [130, 60]];
+const teeth = [];
+for (let i = 0; i < 16; i++) teeth.push({ n: i + 1, x: X0 + i * STEP, y: ROWS[0][0] });
+for (let i = 0; i < 16; i++) teeth.push({ n: 32 - i, x: X0 + i * STEP, y: ROWS[1][0] });
+const cv = document.getElementById('chart'), cx = cv.getContext('2d');
+let tooth = null;
+function draw() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.font = '12px system-ui'; cx.textAlign = 'center';
+  cx.fillStyle = '#4a5a6a'; cx.fillText('UPPER', 300, 20); cx.fillText('LOWER', 300, 210);
+  cx.strokeStyle = '#c9d8e6'; cx.beginPath(); cx.moveTo(300, 26); cx.lineTo(300, 194); cx.stroke();
+  teeth.forEach((t) => {
+    cx.beginPath(); cx.roundRect(t.x, t.y, W, 60, 9);
+    cx.fillStyle = t.n === tooth ? '#2f6fa3' : '#ffffff'; cx.fill();
+    cx.strokeStyle = '#6aa7d8'; cx.lineWidth = 2; cx.stroke();
+    cx.fillStyle = t.n === tooth ? '#ffffff' : '#1f3b5a'; cx.fillText(String(t.n), t.x + W / 2, t.y + 35);
+  });
+}
+cv.addEventListener('pointerdown', (e) => {
+  const r = cv.getBoundingClientRect();
+  const x = (e.clientX - r.left) * cv.width / r.width, y = (e.clientY - r.top) * cv.height / r.height;
+  const t = teeth.find((t) => x >= t.x && x <= t.x + W && y >= t.y && y <= t.y + 60);
+  if (!t) return;
+  tooth = t.n; draw();
+  document.getElementById('tooth-out').textContent = 'Selected: tooth ' + t.n + ', ' + toothName(t.n) + '.';
+});
+draw();
+Bench.wire(document.getElementById('f'), () => {
+  const sw = document.querySelector('input[name=sw]:checked');
+  if (!tooth) return 'Please tap the tooth that hurts.';
+  if (!Bench.val('em-pain')) return 'Please tell us how bad the pain is.';
+  if (!sw) return 'Please tell us whether there is swelling.';
+  if (!Bench.val('em-name') || !Bench.val('em-phone')) return 'Please give your name and phone number.';
+  return { tooth: String(tooth), tooth_name: toothName(tooth), pain: Bench.val('em-pain'), swelling: sw.value, name: Bench.val('em-name'), phone: Bench.val('em-phone') };
+}, 'The emergency team has your details and will call you shortly.');
+
+</script>
+</body>
+</html>

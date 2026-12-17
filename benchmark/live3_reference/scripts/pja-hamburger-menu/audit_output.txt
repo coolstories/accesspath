@@ -1,0 +1,62 @@
+audit start 2026-12-11T07:27:02.517444Z  url=https://pauljadam.com/demos/hamburger-menu.html
+
+=== MOUSE task open-menu-and-choose-link ===
+  initial: {'navWidth': '0px', 'navVisibility': 'hidden', 'mainAriaHidden': None, 'openExpanded': 'false', 'openDisabled': False, 'url': 'https://pauljadam.com/demos/hamburger-menu.html'}
+  mouse.click(21,72) on #opennav
+  after click hamburger: {'navWidth': '250px', 'navVisibility': 'visible', 'mainAriaHidden': 'true', 'openExpanded': 'false', 'openDisabled': True, 'url': 'https://pauljadam.com/demos/hamburger-menu.html'}  active=button#closenav "Close Navigation Menu"
+  mouse.click(125,133) on #mySidenav a:has-text('Services')
+  after click Services: {'navWidth': '250px', 'navVisibility': 'visible', 'mainAriaHidden': 'true', 'openExpanded': 'false', 'openDisabled': True, 'url': 'https://pauljadam.com/demos/hamburger-menu.html#'}  clicks=['button#opennav "Navigation Menu" trusted=true detail=1', 'a "Services" trusted=true detail=1']
+
+=== MOUSE task close-menu ===
+  mouse.click(194,28) on #closenav
+  after click close (x): {'navWidth': '0px', 'navVisibility': 'hidden', 'mainAriaHidden': None, 'openExpanded': 'false', 'openDisabled': False, 'url': 'https://pauljadam.com/demos/hamburger-menu.html#'} active=button#opennav "Navigation Menu"
+
+=== KEYBOARD: full Tab cycle, menu closed, fresh load ===
+  start active: body "< Back to Demos | Learn more at PaulJAdam.com"
+  Tab  1 -> a "< Back to Demos"
+  Tab  2 -> a "Learn more at PaulJAdam.com >"
+  Tab  3 -> button#opennav "Navigation Menu"
+  Tab  4 -> a "How To Create a Side Navigation Menu"
+  Tab  5 -> body "< Back to Demos | Learn more at PaulJAdam.com"
+
+=== KEYBOARD task open-menu-and-choose-link (Enter) ===
+  Tab 1 -> a "< Back to Demos"
+  Tab 2 -> a "Learn more at PaulJAdam.com >"
+  Tab 3 -> button#opennav "Navigation Menu"
+  Enter on hamburger -> active=button#closenav "Close Navigation Menu" state={'navWidth': '250px', 'navVisibility': 'visible', 'mainAriaHidden': 'true', 'openExpanded': 'false', 'openDisabled': True, 'url': 'https://pauljadam.com/demos/hamburger-menu.html'}
+  full Tab cycle while menu open:
+  Tab  1 -> a "About"
+  Tab  2 -> a "Services"
+  Tab  3 -> a "Clients"
+  Tab  4 -> a "Contact"
+  Tab  5 -> body "× About Services Clients Contact < Back to De"
+  Escape test (menu open):
+  key Escape       -> body "× About Services Clients Contact < Back to De"
+  state after Escape: {'navWidth': '250px', 'navVisibility': 'visible', 'mainAriaHidden': 'true', 'openExpanded': 'false', 'openDisabled': True, 'url': 'https://pauljadam.com/demos/hamburger-menu.html'}
+
+  -- fresh: Tab x3, Enter, then Tab to Services, Enter --
+  key Tab          -> a "< Back to Demos"
+  key Tab          -> a "Learn more at PaulJAdam.com >"
+  key Tab          -> button#opennav "Navigation Menu"
+  Enter -> button#closenav "Close Navigation Menu"
+  key Tab          -> a "About"
+  key Tab          -> a "Services"
+  key Enter        -> a "Services"
+  state after Enter on Services: {'navWidth': '250px', 'navVisibility': 'visible', 'mainAriaHidden': 'true', 'openExpanded': 'false', 'openDisabled': True, 'url': 'https://pauljadam.com/demos/hamburger-menu.html#'} clicks=['button#opennav "Navigation Menu" trusted=true detail=0', 'a "Services" trusted=true detail=0']
+
+=== KEYBOARD task close-menu (continuing: Shift+Tab to close button, Enter) ===
+  Shift+Tab 1 -> a "About"
+  Shift+Tab 2 -> button#closenav "Close Navigation Menu"
+  Enter on close -> active=button#opennav "Navigation Menu" state={'navWidth': '0px', 'navVisibility': 'hidden', 'mainAriaHidden': None, 'openExpanded': 'false', 'openDisabled': False, 'url': 'https://pauljadam.com/demos/hamburger-menu.html#'}
+
+=== KEYBOARD: Space variant open/close ===
+  key Tab          -> a "< Back to Demos"
+  key Tab          -> a "Learn more at PaulJAdam.com >"
+  key Tab          -> button#opennav "Navigation Menu"
+  Space on hamburger -> active=button#closenav "Close Navigation Menu" state={'navWidth': '250px', 'navVisibility': 'visible', 'mainAriaHidden': 'true', 'openExpanded': 'false', 'openDisabled': True, 'url': 'https://pauljadam.com/demos/hamburger-menu.html'}
+  Space on close -> active=button#opennav "Navigation Menu" state={'navWidth': '0px', 'navVisibility': 'hidden', 'mainAriaHidden': None, 'openExpanded': 'false', 'openDisabled': False, 'url': 'https://pauljadam.com/demos/hamburger-menu.html'}
+  focus outline on hamburger: rgb(255, 69, 0) solid 3px
+
+SAFETY LOG (aborted requests/navigations):
+  (none)
+audit end 2026-12-11T07:27:14.979503Z

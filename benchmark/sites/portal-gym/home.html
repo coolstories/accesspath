@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northside Leisure Centre (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Northside Leisure Centre (fictional)</span>
+  <nav aria-label="Main"><a href="/sites/portal-gym/home">Home</a><a href="/sites/portal-gym/times">Opening times</a></nav>
+</header>
+<main>
+  <h1>Northside Leisure Centre</h1>
+  <section class="service"><h2>Classes</h2><p>Book a place in a fitness class.</p><p><a href="/sites/portal-gym/book">Book a class</a></p></section><section class="service"><h2>Classes at reception</h2><p>Reserve one of the daily classes with a simple form.</p><p><a href="/sites/portal-gym/book-desk">Reserve a daily class</a></p></section><section class="service"><h2>Lockers</h2><p>Rent a locker for a session.</p><p><a href="/sites/portal-gym/locker">Rent a locker</a></p></section><section class="service"><h2>Membership</h2><p>Apply for a membership.</p><p><a href="/sites/portal-gym/membership">Apply for membership</a></p></section><section class="service"><h2>Guests</h2><p>Bring a guest for a day.</p><p><a href="/sites/portal-gym/guest">Request a guest pass</a></p></section><section class="service"><h2>Sessions</h2><p>Put together your own workout.</p><p><a href="/sites/portal-gym/session">Build a session</a></p></section><section class="service"><h2>Trainer</h2><p>Plan a workout with a trainer.</p><p><a href="/sites/portal-gym/trainer">Plan with a trainer</a></p></section>
+  <div class="service" id="staff-card" style="cursor:pointer"><h2>Staff area</h2><p>Rotas and notices for staff.</p></div>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  document.getElementById('staff-card').addEventListener('pointerdown', () => { location.href = '/sites/portal-gym/staff'; });
+</script>
+</body>
+</html>

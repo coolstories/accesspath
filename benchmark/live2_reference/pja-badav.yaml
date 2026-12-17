@@ -1,0 +1,58 @@
+site: pja-badav
+audited_at: 2026-12-10T19:02:02Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900). Every context aborted POST/PUT/PATCH/DELETE and WebSocket
+  connections. After the initial load, every top-level navigation leaving /demos/badav was to be aborted and recorded
+  (none occurred). The page has no scripts: one native <video autoplay controls loop> (mp4 source loaded, 33 s) and a
+  link to goodav.html. Two browser set-ups were used: default headless Chromium, where autoplay is blocked and the
+  video loads paused, and Chromium with --autoplay-policy=no-user-gesture-required, where it autoplays as it would for
+  a visitor whose browser allows autoplay. Keyboard runs used only page.keyboard. document.activeElement reports VIDEO
+  for every stop inside the browser's native controls (user-agent shadow DOM), so those stops were identified from
+  screenshots of the focus ring (scripts/pja-badav/stop1.png..stop7.png) and from the effect of Enter at each stop in
+  a fresh session (map_stops.py). Mouse runs clicked the native control bar at measured positions
+  (video_controls.png: play/pause at (24,222), mute at (360,222) from the video's top-left). Media state was read from
+  the video element. Scripts and raw output: scripts/pja-badav/probe.py, probe2.py, map_stops.py, audit.py and their
+  *_output.txt.
+tasks:
+  - id: pause-play-video
+    task: Stop the autoplaying, looping video (pause it), and start it again (start it if the browser had blocked autoplay).
+    page: /demos/badav.html
+    controls: native <video autoplay controls loop> (browser-provided play/pause button; the video element itself)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Autoplay allowed: 3 s after load the video was playing (paused false, currentTime 2.9 s, unmuted, volume 1).
+      Mouse: clicking the play/pause button paused it (paused true at 3.3 s); clicking again resumed it (playing, 5.8 s
+      after 2.5 s); a third click paused it again.
+      Keyboard: Tab 1 focused the VIDEO element (playing). Space paused it, Space resumed it, Enter paused it again.
+      Alternatively Tab 2 (the native play/pause button, focus ring visible on it): Enter paused, Enter resumed,
+      Space paused. "k" did nothing.
+      Autoplay blocked (default headless): the video loaded paused at 0 s. Mouse click on play/pause started it
+      (1.1 s later playing), the next click paused it. Keyboard: Tab 1 to VIDEO and Space started it (currentTime 1.4 s
+      after 1.5 s), Space paused it, Enter started it again; Tab 2 + Enter likewise.
+      Keys: Tab, Space, Enter, k.
+    notes: >
+      Native controls take focus in Chromium: Tab stops are 1 the video, 2 play/pause, 3 volume slider, 4 mute,
+      5 fullscreen, 6 more-options menu, 7 timeline, then 8 the "Good Audio/Video Example" link. The video has
+      autoplay with sound and loop (no way to stop the sound before it starts, which is what the demo shows; WCAG
+      1.4.2 is met only through the native pause/mute controls), no captions track and no transcript or audio
+      description. Whether it autoplays depends on the browser's autoplay policy.
+  - id: mute-video
+    task: Turn off the video's sound (mute it).
+    page: /demos/badav.html
+    controls: native <video controls> mute/volume button and volume slider (browser-provided)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: in both set-ups, clicking the volume/mute button in the control bar set muted true (video kept playing
+      when autoplay was allowed); clicking it again set muted false.
+      Keyboard (autoplay allowed, fresh session): Tab 4 focused the native mute button (focus ring on the speaker
+      icon in stop4.png; activeElement still reports VIDEO), and Enter set muted true while the video kept playing.
+      Also: with focus on the VIDEO element (Tab 1), ArrowDown lowered volume 1 -> 0.95 -> 0.9 (0.05 per press), so
+      repeated ArrowDown also silences it; "m" did nothing. Keys: Tab, Enter, ArrowDown, m.
+    notes: >
+      Native controls provide the keyboard access; the page adds nothing. Stop 3 is the volume slider (Enter has no
+      effect there), stop 5 Enter entered fullscreen.

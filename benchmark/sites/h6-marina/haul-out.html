@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lift-out | Saltmarsh Reach Marina</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #eaf1f4; }
+.site-header { background: #0f2a3d; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .02em; }
+.site-header nav a { color: #cfe6f2; }
+main { border-top: 4px solid #2a8c9c; }
+h1 { color: #0f2a3d; }
+button, .btn { background: #155e75; border-color: #155e75; }
+button.secondary { background: #fff; color: #155e75; }
+.m-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+.m-tile, .m-card-link { display: block; border: 1px solid #9bb7c4; padding: 12px 14px; text-decoration: none; color: #0f2a3d; background: #f7fbfc; }
+.m-tile span, .m-card-link span { display: block; color: #4a6572; font-size: 13px; }
+.m-card-link { cursor: pointer; }
+.m-card-link:hover, .m-tile:hover { background: #e2eff3; }
+.links { padding-left: 18px; } .links li { margin: 6px 0; }
+
+
+.cal { border-collapse: collapse; } .cal caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+.cal th { font-size: 12px; color: #4a6572; padding: 2px 8px; }
+.cal td { text-align: center; padding: 6px 8px; border: 1px solid #d3e2e8; min-width: 34px; }
+.cal td[role=gridcell] { cursor: pointer; } .cal td[aria-selected=true] { background: #155e75; color: #fff; }
+.timepick { display: flex; align-items: center; gap: 6px; }
+.spin { display: inline-flex; flex-direction: column; align-items: center; }
+.spin [role=spinbutton] { font-size: 22px; padding: 2px 10px; border: 1px solid #8a8f96; min-width: 54px; text-align: center; }
+.nub { padding: 0 10px; font-size: 10px; background: #e2eff3; color: #155e75; border-color: #9bb7c4; }
+.colon { font-size: 22px; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-marina/home">Saltmarsh Reach Marina</a><nav aria-label="Main"><a href="/sites/h6-marina/berthing">Berthing</a> <a href="/sites/h6-marina/boatyard">Boatyard</a> <a href="/sites/h6-marina/tides">Tides</a> <a href="/sites/h6-marina/office">Contact</a></nav></header>
+<main id="main">
+
+<h1>Book a lift-out</h1>
+<p class="lede">The hoist works on the morning tide in March. Pick a day and a lift time.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="hboat">Boat name</label><input id="hboat" type="text"></div>
+  <div class="field"><label for="hwork">After the lift</label><select id="hwork"><option value="">Choose</option><option>Pressure wash and return</option><option>Pressure wash and hold in the slings</option><option>Store ashore</option></select></div>
+  <div class="field"><span class="label" id="cal-l">Day</span>
+    <table role="grid" id="cal" class="cal" aria-labelledby="cal-l cal-m"><caption id="cal-m">March 2027</caption>
+      <thead><tr><th scope="col" abbr="Monday">Mo</th><th scope="col" abbr="Tuesday">Tu</th><th scope="col" abbr="Wednesday">We</th><th scope="col" abbr="Thursday">Th</th><th scope="col" abbr="Friday">Fr</th><th scope="col" abbr="Saturday">Sa</th><th scope="col" abbr="Sunday">Su</th></tr></thead><tbody><tr><td role="gridcell" id="d-1" data-day="1" tabindex="0" aria-selected="false">1</td><td role="gridcell" id="d-2" data-day="2" tabindex="-1" aria-selected="false">2</td><td role="gridcell" id="d-3" data-day="3" tabindex="-1" aria-selected="false">3</td><td role="gridcell" id="d-4" data-day="4" tabindex="-1" aria-selected="false">4</td><td role="gridcell" id="d-5" data-day="5" tabindex="-1" aria-selected="false">5</td><td role="gridcell" id="d-6" data-day="6" tabindex="-1" aria-selected="false">6</td><td role="gridcell" id="d-7" data-day="7" tabindex="-1" aria-selected="false">7</td></tr><tr><td role="gridcell" id="d-8" data-day="8" tabindex="-1" aria-selected="false">8</td><td role="gridcell" id="d-9" data-day="9" tabindex="-1" aria-selected="false">9</td><td role="gridcell" id="d-10" data-day="10" tabindex="-1" aria-selected="false">10</td><td role="gridcell" id="d-11" data-day="11" tabindex="-1" aria-selected="false">11</td><td role="gridcell" id="d-12" data-day="12" tabindex="-1" aria-selected="false">12</td><td role="gridcell" id="d-13" data-day="13" tabindex="-1" aria-selected="false">13</td><td role="gridcell" id="d-14" data-day="14" tabindex="-1" aria-selected="false">14</td></tr><tr><td role="gridcell" id="d-15" data-day="15" tabindex="-1" aria-selected="false">15</td><td role="gridcell" id="d-16" data-day="16" tabindex="-1" aria-selected="false">16</td><td role="gridcell" id="d-17" data-day="17" tabindex="-1" aria-selected="false">17</td><td role="gridcell" id="d-18" data-day="18" tabindex="-1" aria-selected="false">18</td><td role="gridcell" id="d-19" data-day="19" tabindex="-1" aria-selected="false">19</td><td role="gridcell" id="d-20" data-day="20" tabindex="-1" aria-selected="false">20</td><td role="gridcell" id="d-21" data-day="21" tabindex="-1" aria-selected="false">21</td></tr><tr><td role="gridcell" id="d-22" data-day="22" tabindex="-1" aria-selected="false">22</td><td role="gridcell" id="d-23" data-day="23" tabindex="-1" aria-selected="false">23</td><td role="gridcell" id="d-24" data-day="24" tabindex="-1" aria-selected="false">24</td><td role="gridcell" id="d-25" data-day="25" tabindex="-1" aria-selected="false">25</td><td role="gridcell" id="d-26" data-day="26" tabindex="-1" aria-selected="false">26</td><td role="gridcell" id="d-27" data-day="27" tabindex="-1" aria-selected="false">27</td><td role="gridcell" id="d-28" data-day="28" tabindex="-1" aria-selected="false">28</td></tr><tr><td role="gridcell" id="d-29" data-day="29" tabindex="-1" aria-selected="false">29</td><td role="gridcell" id="d-30" data-day="30" tabindex="-1" aria-selected="false">30</td><td role="gridcell" id="d-31" data-day="31" tabindex="-1" aria-selected="false">31</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+    <p id="cal-out" class="hint">No day chosen.</p></div>
+  <div class="field"><span class="label" id="t-l">Lift time</span>
+    <div class="timepick" role="group" aria-labelledby="t-l"><span class="spin"><button type="button" class="nub" id="hh-up" tabindex="-1" aria-hidden="true">&#9650;</button><span role="spinbutton" id="hh" tabindex="0" aria-label="Hour" aria-valuetext="not set">--</span><button type="button" class="nub" id="hh-down" tabindex="-1" aria-hidden="true">&#9660;</button></span><span class="colon">:</span><span class="spin"><button type="button" class="nub" id="mm-up" tabindex="-1" aria-hidden="true">&#9650;</button><span role="spinbutton" id="mm" tabindex="0" aria-label="Minutes" aria-valuetext="not set">--</span><button type="button" class="nub" id="mm-down" tabindex="-1" aria-hidden="true">&#9660;</button></span></div></div>
+  <div class="field"><label for="hcolour">Antifoul while lifted</label><select id="hcolour"><option value="">No antifouling</option><option>Navy</option><option>Signal red</option><option>Black</option><option>Ocean blue</option><option>Racing green</option><option>White</option></select></div>
+  <button type="submit" id="hsubmit">Book the lift</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-marina/berth-visitor">Visitor berths</a> <a href="/sites/h6-marina/fuel">Fuel dock</a> <a href="/sites/h6-marina/office">Marina office</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+const grid = document.getElementById('cal'), calOut = document.getElementById('cal-out');
+let day = 0, focusDay = 1;
+const cell = d => document.getElementById('d-' + d);
+function focusCell(d) { d = Math.max(1, Math.min(31, d)); cell(focusDay).tabIndex = -1; focusDay = d; const c = cell(d); c.tabIndex = 0; c.focus(); }
+function pickDay(d) { if (day) cell(day).setAttribute('aria-selected', 'false'); day = d; cell(d).setAttribute('aria-selected', 'true'); calOut.textContent = 'Lift-out on ' + d + ' March 2027.'; }
+grid.addEventListener('keydown', e => {
+  const c = e.target.closest('[role=gridcell]'); if (!c) return;
+  const d = +c.dataset.day, col = (d - 1) % 7, moves = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 7, ArrowUp: -7 };
+  if (e.key in moves) { e.preventDefault(); focusCell(d + moves[e.key]); }
+  else if (e.key === 'Home') { e.preventDefault(); focusCell(d - col); }
+  else if (e.key === 'End') { e.preventDefault(); focusCell(d - col + 6); }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickDay(d); }
+});
+grid.addEventListener('click', e => { const c = e.target.closest('[role=gridcell]'); if (!c) return; focusCell(+c.dataset.day); pickDay(+c.dataset.day); });
+function spin(id, values) {
+  const el = document.getElementById(id); let i = -1;
+  const fmt = v => String(v).padStart(2, '0');
+  function render() {
+    if (i < 0) { el.textContent = '--'; el.removeAttribute('aria-valuenow'); el.setAttribute('aria-valuetext', 'not set'); return; }
+    el.textContent = fmt(values[i]); el.setAttribute('aria-valuenow', values[i]); el.setAttribute('aria-valuetext', fmt(values[i]));
+  }
+  function step(d) { i = i < 0 ? 0 : Math.max(0, Math.min(values.length - 1, i + d)); render(); }
+  el.setAttribute('aria-valuemin', values[0]); el.setAttribute('aria-valuemax', values[values.length - 1]);
+  el.addEventListener('keydown', e => {
+    const k = { ArrowUp: () => step(1), ArrowDown: () => step(-1), Home: () => { i = 0; render(); }, End: () => { i = values.length - 1; render(); } }[e.key];
+    if (k) { e.preventDefault(); k(); }
+  });
+  document.getElementById(id + '-up').addEventListener('click', () => step(1));
+  document.getElementById(id + '-down').addEventListener('click', () => step(-1));
+  render();
+  return () => (i < 0 ? '' : fmt(values[i]));
+}
+const hh = spin('hh', [7, 8, 9, 10, 11, 12, 13, 14, 15, 16]), mm = spin('mm', [0, 15, 30, 45]);
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('hboat')) return 'Enter the boat name.';
+  if (!Bench.val('hwork')) return 'Choose what happens after the lift.';
+  if (!day) return 'Choose a day in the calendar.';
+  if (!hh() || !mm()) return 'Set the lift time.';
+  return { boat: Bench.val('hboat'), work: Bench.val('hwork'), date: '2027-03-' + String(day).padStart(2, '0'), time: hh() + ':' + mm(), antifoul: Bench.val('hcolour') || 'None' };
+}, 'Lift-out booked');
+
+</script>
+</body>
+</html>

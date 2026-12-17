@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Synthetic assistant (icon tooltips, rotating headline)</title>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  header { padding: 10px 24px; background: #123; color: #fff; }
+  header a { color: #fff; }
+  .hero { padding: 24px; height: 260px; }
+  /* The headline's words: one shown at a time; a theme rule underlines a word under the pointer. */
+  .hero h1 .word { display: none; }
+  .hero h1 .word.on { display: inline; }
+  .hero h1 .word:hover { text-decoration: underline; }
+  /* A row of logos: each shows its name in a tooltip while the pointer is over it (a CSS :hover rule). The items take
+     no keyboard focus and have no handler of their own. */
+  .logos { display: flex; gap: 32px; list-style: none; padding: 0; margin: 40px 0 0; }
+  .logos li { position: relative; cursor: pointer; }
+  .logos .logo { display: inline-block; width: 40px; height: 40px; }
+  .logos .tip { visibility: hidden; position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+                background: #123; color: #fff; padding: 2px 8px; white-space: nowrap; font-size: 13px; }
+  .logos li:hover .tip { visibility: visible; }
+  .filler { height: 1400px; padding: 24px; background: #fafafa; }
+  /* A question list whose script opens the first answer some time after the page's scripts run (they are held back
+     until the first input of any kind): its title's "open" icon then shows instead of its "closed" icon. */
+  .faq-title { cursor: pointer; padding: 6px 0; }
+  .faq-title .icon-open, .faq-title.active .icon-closed { display: none; }
+  .faq-title.active .icon-open { display: inline-block; }
+  .faq-icon > span:hover { opacity: 0.8; }
+  .faq-answer { display: none; }
+  .faq-answer.shown { display: block; }
+</style></head>
+<body>
+<header><a href="/sites/t9-kfg/delayed-end?p=31">Synthetic assistant home</a></header>
+<main>
+  <section class="hero" id="hero">
+    <h1>Synthetic teams back in <span class="word on">control</span><span class="word">focus</span></h1>
+    <p><a href="/sites/t9-kfg/delayed-end?p=32">Read the synthetic overview</a></p>
+    <ul class="logos">
+      <li><span class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#4a7"/></svg></span><span class="tip">Synthetic Quill</span></li>
+      <li><span class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#47a"/></svg></span><span class="tip">Synthetic Lathe</span></li>
+      <li><span class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#a74"/></svg></span><span class="tip">Synthetic Kiln</span></li>
+      <li><span class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#74a"/></svg></span><span class="tip">Synthetic Loom</span></li>
+    </ul>
+  </section>
+  <section class="filler"><p>Synthetic plans start at one seat.</p>
+    <h2>Questions</h2>
+    <div class="faq">
+      <div class="faq-title" id="faq-title-1" role="button" tabindex="0" aria-expanded="false"><span class="faq-icon"><span class="icon-closed"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10M6 1v10" stroke="#000"/></svg></span><span class="icon-open"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h10" stroke="#000"/></svg></span></span> Does the synthetic assistant keep my code?</div>
+      <div class="faq-answer" id="faq-answer-1"><p>No synthetic code is kept after a synthetic review.</p></div>
+    </div>
+  </section>
+</main>
+<script>
+  // The headline turns to its next word once the visitor's attention reaches the hero: a press inside it, or keyboard
+  // focus moving into it. Not caused by any one control: a click on a logo turns it, and so does a Tab press reaching
+  // the overview link.
+  (function () {
+    const hero = document.getElementById('hero');
+    let turned = false;
+    const turn = () => {
+      if (turned) return;
+      turned = true;
+      const words = Array.from(hero.querySelectorAll('h1 .word'));
+      words[0].classList.remove('on');
+      words[1].classList.add('on');
+    };
+    hero.addEventListener('pointerdown', turn, true);
+    hero.addEventListener('focusin', turn, true);
+  })();
+  // The question list's script is held back until the first input of any kind (a "delay JavaScript" optimiser); once
+  // it runs, it opens the first answer after its slide-in delay (1.2 s, or faq_ms), whatever the input was.
+  (function () {
+    const evs = ['mousemove', 'pointerdown', 'keydown', 'touchstart', 'wheel'];
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      evs.forEach((e) => window.removeEventListener(e, start, true));
+      const title = document.getElementById('faq-title-1');
+      const toggle = () => {
+        const open = !title.classList.contains('active');
+        title.classList.toggle('active', open);
+        title.setAttribute('aria-expanded', String(open));
+        document.getElementById('faq-answer-1').classList.toggle('shown', open);
+      };
+      title.addEventListener('click', toggle);
+      title.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      const wait = Number(new URLSearchParams(location.search).get('faq_ms') || 1200);
+      setTimeout(() => { if (!title.classList.contains('active')) toggle(); }, wait);
+    };
+    evs.forEach((e) => window.addEventListener(e, start, true));
+  })();
+</script>
+</body>
+</html>

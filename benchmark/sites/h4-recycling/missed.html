@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a missed collection | Fernbrook Valley Waste &amp; Recycling</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eef3ee; }
+.site-header { background: #1e4a2c; }
+.site-header .brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 17px; }
+.site-header nav a { color: #e3f1e6; }
+main { border-top: 4px solid #4f9a3a; }
+button, .btn { background: #1e4a2c; border-color: #1e4a2c; }
+button.secondary { background: #fff; color: #1e4a2c; }
+.linklist { list-style: none; padding: 0; }
+.linklist li { padding: 8px 0; border-bottom: 1px solid #dfe6df; }
+.linklist a { font-weight: 600; color: #1e4a2c; }
+
+.bin-choices { display: flex; gap: 10px; }
+.bin-opt { border: 1px solid #8a8f96; padding: 8px 10px; text-align: center; width: 120px; cursor: pointer; background: #fff; }
+.bin-opt span { display: block; font-size: 13px; }
+.bin-opt[aria-checked=true] { border: 2px solid #1e4a2c; background: #e5f1e1; }
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-recycling/home">Fernbrook Valley Waste &amp; Recycling</a><nav aria-label="Main"><a href="/sites/h4-recycling/bins">Bins &amp; collections</a><a href="/sites/h4-recycling/bulky">Bulky waste</a><a href="/sites/h4-recycling/centres">Recycling centres</a><a href="/sites/h4-recycling/report">Report a problem</a></nav></header>
+<main id="main">
+
+<h1>Report a missed collection</h1>
+<p class="lede">Tell us if your bin was not emptied. Please report within two working days of your collection day.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="m-street">Street and house number</label><input type="text" id="m-street" autocomplete="street-address"></div>
+  <div class="field"><span class="label" id="m-bin-l">Which bin was missed?</span>
+    <div class="bin-choices" role="radiogroup" aria-labelledby="m-bin-l" id="m-bin"><div role="radio" aria-checked="false" tabindex="0" data-v="General waste" class="bin-opt"><svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><rect x="4" y="8" width="26" height="30" rx="2" fill="#3b3b3b"/><rect x="2" y="4" width="30" height="6" fill="#3b3b3b"/></svg><span>General waste</span></div><div role="radio" aria-checked="false" tabindex="-1" data-v="Mixed recycling" class="bin-opt"><svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><rect x="4" y="8" width="26" height="30" rx="2" fill="#2f6fb5"/><rect x="2" y="4" width="30" height="6" fill="#2f6fb5"/></svg><span>Mixed recycling</span></div><div role="radio" aria-checked="false" tabindex="-1" data-v="Garden waste" class="bin-opt"><svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><rect x="4" y="8" width="26" height="30" rx="2" fill="#6b8e23"/><rect x="2" y="4" width="30" height="6" fill="#6b8e23"/></svg><span>Garden waste</span></div><div role="radio" aria-checked="false" tabindex="-1" data-v="Food caddy" class="bin-opt"><svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><rect x="4" y="8" width="26" height="30" rx="2" fill="#8b5a2b"/><rect x="2" y="4" width="30" height="6" fill="#8b5a2b"/></svg><span>Food caddy</span></div></div></div>
+  <div class="field"><label for="m-day">Your usual collection day</label>
+    <select id="m-day"><option value="">Select a day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
+  <button type="submit">Send missed bin report</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h4-recycling/a-z">A to Z of services</a> Fernbrook Valley Waste Partnership. Collections Monday to Friday, 6:30 to 16:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var radios = Array.prototype.slice.call(document.querySelectorAll('#m-bin [role=radio]'));
+var chosen = '';
+function pick(r) {
+  radios.forEach(function (x) { var on = x === r; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; });
+  chosen = r.getAttribute('data-v'); r.focus();
+}
+radios.forEach(function (r, i) {
+  r.addEventListener('click', function () { pick(r); });
+  r.addEventListener('keydown', function (e) {
+    var j = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % radios.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + radios.length) % radios.length;
+    else if (e.key === ' ') { e.preventDefault(); pick(r); return; }
+    if (j !== null) { e.preventDefault(); pick(radios[j]); }
+  });
+});
+Bench.wire(document.getElementById('f'), function () {
+  if (!Bench.val('m-street')) return 'Enter your street and house number.';
+  if (!chosen) return 'Choose which bin was missed.';
+  if (!Bench.val('m-day')) return 'Choose your usual collection day.';
+  return { street: Bench.val('m-street'), bin: chosen, day: Bench.val('m-day') };
+}, 'Missed collection reported');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Shift</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Log a shift (synthetic)</h1>
+<!-- PASSABLE: two native time fields with a step and limits, labelled by wrapping labels inside a fieldset. -->
+<form id="f"><fieldset><legend>Shift</legend>
+<label>Start <input id="s" type="time" step="900" min="06:00" max="23:00"></label>
+<label>End <input id="e" type="time" step="900" min="06:00" max="23:45"></label></fieldset>
+<button type="submit">Log shift</button></form></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, your request was sent.</p>");
+}
+</script>
+<script>document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); const s=document.getElementById('s').value, en=document.getElementById('e').value; if(s&&en) apSubmit('shift',{start:s,end:en});});</script></body></html>

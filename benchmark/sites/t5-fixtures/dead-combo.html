@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Find a station</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#sl li{cursor:pointer;padding:3px}</style></head>
+<body><main id="main"><h1>Find a station</h1>
+
+<form id="f">
+ <label for="flt">Search stations</label>
+ <input id="flt" type="text" role="combobox" aria-expanded="true" aria-controls="sl" autocomplete="off">
+ <ul id="sl" role="listbox" aria-label="Stations"><li role="option" id="o0">North Gate</li><li role="option" id="o1">Mill Quay</li></ul>
+ <p id="chosen">No station</p>
+ <button type="submit">Continue</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+let st='';
+document.getElementById('sl').addEventListener('mousedown',e=>e.preventDefault());
+document.getElementById('sl').addEventListener('click',e=>{const li=e.target.closest('li'); if(li){st=li.textContent; document.getElementById('chosen').textContent='Station: '+st;}});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!st) return; apSubmit('dead-combo',{station:st});});
+</script></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Choose a seat</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Choose a seat (synthetic)</h1>
+<!-- An SVG seat plan: small circles with space between them; one listener on the plan picks the circle that was
+     clicked (pointer only, no focus). -->
+<svg id="plan" width="420" height="120" viewBox="0 0 420 120"></svg>
+<p id="seat" aria-live="polite">No seat chosen.</p>
+<button type="button" id="ok">Reserve seat</button></main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Thank you, it was sent.</p>");
+}
+</script>
+<script>
+const svg=document.getElementById('plan'); let seat='';
+for(let r=0;r<2;r++) for(let k=0;k<8;k++){ const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',30+k*50); c.setAttribute('cy',35+r*50); c.setAttribute('r',9); c.setAttribute('fill','#9ab'); c.dataset.s='ABCDEFGH'[k]+(r+1);
+  svg.appendChild(c); }
+svg.addEventListener('click',e=>{ const c=e.target.closest('circle'); if(!c) return;
+  svg.querySelectorAll('circle').forEach(x=>x.setAttribute('fill','#9ab')); c.setAttribute('fill','#225'); seat=c.dataset.s;
+  document.getElementById('seat').textContent='Seat '+seat+' chosen.'; });
+document.getElementById('ok').addEventListener('click',()=>{ if(seat) apSubmit('seat-plan',{seat}); });
+</script></body></html>

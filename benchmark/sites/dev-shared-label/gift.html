@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give a gift | Larchmere Reading Room (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+fieldset p.sub { margin: .8rem 0 .2rem; font-weight: 700; }
+.opt { display: block; margin: .25rem 0; }
+.fake-radio { display: inline-flex; align-items: center; gap: .4rem; margin: .25rem 1rem .25rem 0; cursor: pointer; }
+.fake-radio::before { content: ""; width: 1rem; height: 1rem; border: 2px solid #333; border-radius: 50%; }
+.fake-radio[aria-checked="true"]::before { background: radial-gradient(#333 45%, transparent 50%); }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand">Larchmere Reading Room</span></header>
+<main>
+<h1>Give a gift</h1>
+<p class="lede">Support the reading room's evening classes.</p>
+<form id="f" novalidate>
+<!-- One caption over TWO native radio groups with different names: a gift level and a payment method. -->
+<fieldset><legend>Gift Details</legend>
+<p class="sub">Gift level</p>
+<label class="opt"><input type="radio" name="level" value="Benefactor"> Benefactor: $5,000</label>
+<label class="opt"><input type="radio" name="level" value="Patron"> Patron: $2,500</label>
+<label class="opt"><input type="radio" name="level" value="Friend"> Friend: $500</label>
+<label class="opt"><input type="radio" name="level" value="Reader"> Reader: $100</label>
+<p class="sub">Payment method</p>
+<label class="opt"><input type="radio" name="method" value="Check"> Check</label>
+<label class="opt"><input type="radio" name="method" value="Bank transfer"> Bank transfer</label>
+<label class="opt"><input type="radio" name="method" value="Card"> Card</label>
+</fieldset>
+<!-- One caption over a native radio group and a click-only group (role=radio, no tabindex, no key handling). -->
+<fieldset><legend>Thank-you Gift</legend>
+<p class="sub">Note</p>
+<label class="opt"><input type="radio" name="note" value="Letter"> Letter</label>
+<label class="opt"><input type="radio" name="note" value="Email"> Email</label>
+<p class="sub">Keepsake</p>
+<div role="radiogroup" id="keepsake">
+<div class="fake-radio" role="radio" aria-checked="false" data-v="Mug">Mug</div>
+<div class="fake-radio" role="radio" aria-checked="false" data-v="Tote bag">Tote bag</div>
+</div>
+</fieldset>
+<div class="field"><label for="g-name">Name</label><input type="text" id="g-name"></div>
+<button type="submit">Give now</button>
+</form>
+</main>
+<footer class="site-footer"><span>Larchmere Reading Room (synthetic site; nothing is sent anywhere).</span></footer>
+<script>
+let keepsake = '';
+document.querySelectorAll('#keepsake [role=radio]').forEach((r) => {
+  r.addEventListener('click', () => {
+    document.querySelectorAll('#keepsake [role=radio]').forEach((o) => o.setAttribute('aria-checked', 'false'));
+    r.setAttribute('aria-checked', 'true');
+    keepsake = r.dataset.v;
+  });
+});
+const form = document.getElementById('f');
+Bench.wire(form, () => {
+  const level = form.querySelector('input[name=level]:checked');
+  const method = form.querySelector('input[name=method]:checked');
+  if (!level || !method) return 'Choose a gift level and a payment method.';
+  const note = form.querySelector('input[name=note]:checked');
+  return { level: level.value, method: method.value, note: note ? note.value : '', keepsake, name: Bench.val('g-name') };
+}, 'Thank you for your gift');
+</script>
+</body>
+</html>

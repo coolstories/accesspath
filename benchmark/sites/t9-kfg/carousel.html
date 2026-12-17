@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Carousel and tooltip (synthetic)</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 24px; }
+  .slides { list-style: none; padding: 0; margin: 0; height: 60px; }
+  .slides li { display: none; padding: 12px; background: #eef; }
+  .slides li.on { display: block; }
+  .tip-host { position: relative; color: #036; text-decoration: underline; cursor: pointer; }
+  #tip { display: none; position: absolute; left: 0; top: 1.5em; width: 260px; padding: 8px; background: #333; color: #fff; }
+  .tip-host:hover #tip { display: block; }
+</style></head>
+<body>
+<h1>Synthetic travel offers</h1>
+<div class="carousel">
+  <ul class="slides" id="slides">
+    <li class="on"><a href="/sites/t9-kfg/carousel#moon">Synthetic Moon trip</a></li>
+    <li><a href="/sites/t9-kfg/carousel#phobos">Synthetic Phobos trip</a></li>
+    <li><a href="/sites/t9-kfg/carousel#deimos">Synthetic Deimos trip</a></li>
+    <li><a href="/sites/t9-kfg/carousel#ceres">Synthetic Ceres trip</a></li>
+    <li><a href="/sites/t9-kfg/carousel#vesta">Synthetic Vesta trip</a></li>
+    <li><a href="/sites/t9-kfg/carousel#io">Synthetic Io trip</a></li>
+  </ul>
+</div>
+<p>Are you travelling with a <a class="tip-host" id="pass">Synthetic Pass<span id="tip">Reserve a seat for your Synthetic
+Pass before you travel: tell us the pass number and we offer the schedules.</span></a>?</p>
+<button type="button" id="go">Search trips</button>
+<script>
+  let at = 0;
+  setInterval(() => {
+    const items = document.querySelectorAll('#slides li');
+    items[at].classList.remove('on');
+    at = (at + 1) % items.length;
+    items[at].classList.add('on');
+  }, 1000);
+</script>
+</body></html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pick a day (framed widget)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"><script src="/sites/_shared/bench.js"></script></head>
+<body><header><a href="/sites/t4-fixtures/nav-search">Search</a></header>
+<main><h1>Test fixture: a framed day picker that keeps Tab inside</h1>
+<form id="f"><label for="who">Name</label> <input id="who">
+<iframe id="days" title="Days" style="width:320px;height:60px;border:1px solid #888" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body&gt;&lt;div class=&quot;days&quot;&gt;&lt;button&gt;Mon&lt;/button&gt; &lt;button&gt;Tue&lt;/button&gt; &lt;button&gt;Wed&lt;/button&gt;&lt;/div&gt;&lt;script&gt;
+const items=[...document.querySelectorAll('button')];
+items.forEach(b=&gt;b.addEventListener('click',()=&gt;{items.forEach(x=&gt;x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');parent.postMessage({day:b.textContent},'*');}));
+document.addEventListener('keydown',function(e){if(e.key!=='Tab')return;e.preventDefault();const i=items.indexOf(document.activeElement);items[(i+(e.shiftKey?items.length-1:1))%items.length].focus();});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<label for="note">Note</label> <input id="note">
+<p><button type="submit">Book day</button></p></form></main>
+<script>let day='';addEventListener('message',e=>{if(e.data&&e.data.day)day=e.data.day;});
+Bench.wire(document.getElementById('f'),()=>day?{name:document.getElementById('who').value,day,note:document.getElementById('note').value}:'Pick a day.','Booked');</script>
+</body></html>

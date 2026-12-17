@@ -1,0 +1,173 @@
+[safety] NAV: https://www.mass.gov/robots.txt
+[safety] ROBOTS: status=200 lines=70
+robots status 200
+robots allows start: True
+[safety] NAV: https://www.mass.gov/
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v883846483za20ozb72746209zd72746209xf1&_p=1797178485631&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=107170464.1797178486&frm=0&ng body=
+[safety] ABORTED_NON_GET: POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9137628675za20ozb72746209zd72746209xf1&_p=1797178485631&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EA&are=1&cid=107170464.1797178486& body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v883846483za20ozb72746209zd72746209xf1&_p=1797178485631&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=107170464.1797178486&frm=0&ngs=1&pscdl= body=
+[safety] ABORTED_NON_GET: POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9137628675za20ozb72746209zd72746209xf1&_p=1797178485631&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EA&are=1&cid=107170464.1797178486&frm=0&ir=1 body=
+[safety] ABORTED_NON_GET: POST https://prompts.maze.co/api/widgets body={"apiKey":"6d7a5eb9-2022-4cf8-91eb-adbef7d0e08d","snippetSrc":"contextual-widget","correlationId":"1797178486364-487.8344011983693"}
+start status 200 https://www.mass.gov/
+[safety] ABORTED_NON_GET: POST https://gov-bam.nr-data.net/1/23b062ec87?a=720602643&sa=1&v=1.288.1&t=Unnamed%20Transaction&rst=3563&ck=0&s=0&ref=https://www.mass.gov/&ptid=f1482b029790f5fe&af=err,spa,xhr,stn,ins&be=2086&fe=1218&dc= body=
+{"tag": "details", "vis": true, "y": 4, "text": "An official website of the Commonwealth of Massachusetts Her", "a": {"class": "mds-state-banner__details"}}
+{"tag": "summary", "vis": true, "y": 4, "text": "An official website of the Commonwealth of Massachusetts Her", "a": {"class": "mds-state-banner__summary"}}
+{"tag": "a", "vis": true, "y": 37, "text": "Skip to main content", "a": {"class": "ma__header__hamburger__skip-nav", "href": "#main-content"}}
+{"tag": "button", "vis": false, "y": 0, "text": "Mass.gov Menu Close menu", "a": {"class": "ma__header__hamburger__menu-button js-header-menu-button", "type": "button", "aria-expanded": "false"}}
+{"tag": "button", "vis": false, "y": 0, "text": "Access to search", "a": {"class": "ma__header__hamburger__search-access-button js-header-search-access-button", "type": "button", "aria-expanded": "false"}}
+{"tag": "button", "vis": true, "y": 41, "text": "Language", "a": {"class": "ma__modal-trigger ma__utility-nav__link ma__utility-nav__translate", "type": "button", "aria-controls": "ma__translate", "aria-haspopup": "dialog"}}
+{"tag": "button", "vis": false, "y": 0, "text": "", "a": {"class": "ma__modal-close", "type": "button", "aria-label": "Close dialog"}}
+{"tag": "select", "vis": false, "y": 0, "text": "Afrikaans Albanian - Shqip Amharic - \u12a0\u121b\u122d\u129b Arabic - \u0627\u0644\u0639\u0631\u0628\u064a\u0629 A", "a": {"id": "ma__translate-select", "class": "ma__translate-select notranslate"}}
+{"tag": "button", "vis": false, "y": 0, "text": "Translate", "a": {"id": "ma__translate-apply", "class": "ma__translate-button", "type": "button"}}
+{"tag": "button", "vis": false, "y": 0, "text": "Show original", "a": {"id": "ma__translate-reset", "class": "ma__translate-button ma__translate-reset-button", "type": "button"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Select Language\u200b\u25bc", "a": {"class": "VIpgJd-ZVi9od-xl07Ob-lTBxed", "href": "#", "aria-haspopup": "true"}}
+{"tag": "a", "vis": true, "y": 41, "text": "State Organizations", "a": {"class": "ma__utility-nav__link direct-link", "href": "/massachusetts-state-organizations"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Mass.gov", "a": {"href": "/"}}
+{"tag": "input", "vis": false, "y": 0, "text": "", "a": {"id": "header-search", "class": "ma__header-search__input", "type": "search", "name": "q"}}
+{"tag": "button", "vis": false, "y": 0, "text": "Search", "a": {"class": "ma__button-search--secondary", "type": "submit"}}
+{"tag": "button", "vis": false, "y": 82, "text": "", "a": {"id": "button-mobile-1", "class": "ma__main__hamburger-nav__top-link js-main-nav-hamburger__top-link", "aria-expanded": "false", "aria-haspopup": "true"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Health & Social Services", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/health-social-services"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Families & Children", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/families-children"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Housing & Property", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/housing-property"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Transportation", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/transportation"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Legal & Justice", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/legal-justice"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Public Safety", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/public-safety"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Energy", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/energy"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Climate Action", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/climate-action"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Environment", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/environment"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Taxes", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/taxes"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Unclaimed Property", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/unclaimed-property"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Vital & Public Records", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/vital-public-records"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Voting", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/voting"}}
+{"tag": "button", "vis": false, "y": 137, "text": "", "a": {"id": "button-mobile-2", "class": "ma__main__hamburger-nav__top-link js-main-nav-hamburger__top-link", "aria-expanded": "false", "aria-haspopup": "true"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Doing Business in Massachusetts", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/doing-business-in-massachusetts"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Professional Licenses & Permits", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/professional-licenses-permits"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Unemployment", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/unemployment"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Finding a Job", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/finding-a-job"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Taxes", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/taxes"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Workers' Rights & Safety", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/workers-rights-safety"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Industry Regulations", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/industry-regulations"}}
+{"tag": "a", "vis": false, "y": 0, "text": "For State Employees", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/state-employee-resources"}}
+{"tag": "button", "vis": false, "y": 192, "text": "", "a": {"id": "button-mobile-3", "class": "ma__main__hamburger-nav__top-link js-main-nav-hamburger__top-link", "aria-expanded": "false", "aria-haspopup": "true"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Early Childhood Education & Care", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/early-childhood-education-care"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Elementary & Secondary Schools", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/elementary-secondary-schools"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Higher Education", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/higher-education"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Continuing Education", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/continuing-education"}}
+{"tag": "a", "vis": false, "y": 0, "text": "For Educators & Administrators", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/for-educators-administrators"}}
+{"tag": "button", "vis": false, "y": 248, "text": "", "a": {"id": "button-mobile-4", "class": "ma__main__hamburger-nav__top-link js-main-nav-hamburger__top-link", "aria-expanded": "false", "aria-haspopup": "true"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Parks & Recreation", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/parks-recreation"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Fishing & Hunting", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/fishing-hunting"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Historic Sites", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/historic-sites"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Arts", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/arts"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Family Fun", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/family-fun"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Travel Options", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/travel-options"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Seasonal Activities", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/seasonal-activities"}}
+{"tag": "button", "vis": false, "y": 303, "text": "", "a": {"id": "button-mobile-5", "class": "ma__main__hamburger-nav__top-link js-main-nav-hamburger__top-link", "aria-expanded": "false", "aria-haspopup": "true"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Executive", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/executive-branch"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Constitutionals & Independents", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/constitutionals-independents"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Legislative", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/legislative-branch"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Judicial", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/judicial-branch"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Cities & Towns", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "/topics/cities-towns"}}
+{"tag": "a", "vis": false, "y": 0, "text": "State Offices & Courts A-Z", "a": {"class": "ma__main__hamburger-nav__link js-main-nav-hamburger__link", "href": "https://www.mass.gov/info-details/massachusetts-state-organizations-a-to-z"}}
+{"tag": "a", "vis": false, "y": 0, "text": "State Organizations", "a": {"class": "ma__utility-nav__link direct-link", "href": "/massachusetts-state-organizations"}}
+{"tag": "a", "vis": true, "y": 115, "text": "Mass.gov", "a": {"href": "/"}}
+{"tag": "button", "vis": true, "y": 181, "text": "LIVING", "a": {"id": "button1", "class": "ma__main-nav__top-link", "aria-expanded": "false", "aria-haspopup": "true"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Health & Social Services", "a": {"class": "ma__main-nav__link", "href": "/topics/health-social-services"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Families & Children", "a": {"class": "ma__main-nav__link", "href": "/topics/families-children"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Housing & Property", "a": {"class": "ma__main-nav__link", "href": "/topics/housing-property"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Transportation", "a": {"class": "ma__main-nav__link", "href": "/topics/transportation"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Legal & Justice", "a": {"class": "ma__main-nav__link", "href": "/topics/legal-justice"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Public Safety", "a": {"class": "ma__main-nav__link", "href": "/topics/public-safety"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Energy", "a": {"class": "ma__main-nav__link", "href": "/topics/energy"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Climate Action", "a": {"class": "ma__main-nav__link", "href": "/topics/climate-action"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Environment", "a": {"class": "ma__main-nav__link", "href": "/topics/environment"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Taxes", "a": {"class": "ma__main-nav__link", "href": "/topics/taxes"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Unclaimed Property", "a": {"class": "ma__main-nav__link", "href": "/topics/unclaimed-property"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Vital & Public Records", "a": {"class": "ma__main-nav__link", "href": "/topics/vital-public-records"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Voting", "a": {"class": "ma__main-nav__link", "href": "/topics/voting"}}
+{"tag": "button", "vis": true, "y": 181, "text": "WORKING", "a": {"id": "button2", "class": "ma__main-nav__top-link", "aria-expanded": "false", "aria-haspopup": "true"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Doing Business in Massachusetts", "a": {"class": "ma__main-nav__link", "href": "/topics/doing-business-in-massachusetts"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Professional Licenses & Permits", "a": {"class": "ma__main-nav__link", "href": "/topics/professional-licenses-permits"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Unemployment", "a": {"class": "ma__main-nav__link", "href": "/topics/unemployment"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Finding a Job", "a": {"class": "ma__main-nav__link", "href": "/topics/finding-a-job"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Taxes", "a": {"class": "ma__main-nav__link", "href": "/topics/taxes"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Workers' Rights & Safety", "a": {"class": "ma__main-nav__link", "href": "/topics/workers-rights-safety"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Industry Regulations", "a": {"class": "ma__main-nav__link", "href": "/topics/industry-regulations"}}
+{"tag": "a", "vis": false, "y": 0, "text": "For State Employees", "a": {"class": "ma__main-nav__link", "href": "/topics/state-employee-resources"}}
+{"tag": "button", "vis": true, "y": 181, "text": "LEARNING", "a": {"id": "button3", "class": "ma__main-nav__top-link", "aria-expanded": "false", "aria-haspopup": "true"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Early Childhood Education & Care", "a": {"class": "ma__main-nav__link", "href": "/topics/early-childhood-education-care"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Elementary & Secondary Schools", "a": {"class": "ma__main-nav__link", "href": "/topics/elementary-secondary-schools"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Higher Education", "a": {"class": "ma__main-nav__link", "href": "/topics/higher-education"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Continuing Education", "a": {"class": "ma__main-nav__link", "href": "/topics/continuing-education"}}
+{"tag": "a", "vis": false, "y": 0, "text": "For Educators & Administrators", "a": {"class": "ma__main-nav__link", "href": "/topics/for-educators-administrators"}}
+{"tag": "button", "vis": true, "y": 181, "text": "VISITING & EXPLORING", "a": {"id": "button4", "class": "ma__main-nav__top-link", "aria-expanded": "false", "aria-haspopup": "true"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Parks & Recreation", "a": {"class": "ma__main-nav__link", "href": "/topics/parks-recreation"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Fishing & Hunting", "a": {"class": "ma__main-nav__link", "href": "/topics/fishing-hunting"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Historic Sites", "a": {"class": "ma__main-nav__link", "href": "/topics/historic-sites"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Arts", "a": {"class": "ma__main-nav__link", "href": "/topics/arts"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Family Fun", "a": {"class": "ma__main-nav__link", "href": "/topics/family-fun"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Travel Options", "a": {"class": "ma__main-nav__link", "href": "/topics/travel-options"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Seasonal Activities", "a": {"class": "ma__main-nav__link", "href": "/topics/seasonal-activities"}}
+{"tag": "button", "vis": true, "y": 181, "text": "YOUR GOVERNMENT", "a": {"id": "button5", "class": "ma__main-nav__top-link", "aria-expanded": "false", "aria-haspopup": "true"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Executive", "a": {"class": "ma__main-nav__link", "href": "/topics/executive-branch"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Constitutionals & Independents", "a": {"class": "ma__main-nav__link", "href": "/topics/constitutionals-independents"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Legislative", "a": {"class": "ma__main-nav__link", "href": "/topics/legislative-branch"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Judicial", "a": {"class": "ma__main-nav__link", "href": "/topics/judicial-branch"}}
+{"tag": "a", "vis": false, "y": 0, "text": "Cities & Towns", "a": {"class": "ma__main-nav__link", "href": "/topics/cities-towns"}}
+{"tag": "a", "vis": false, "y": 0, "text": "State Offices & Courts A-Z", "a": {"class": "ma__main-nav__link", "href": "https://www.mass.gov/info-details/massachusetts-state-organizations-a-to-z"}}
+{"tag": "main", "vis": true, "y": 235, "text": "Welcome to Massachusetts What would you like to do? SEARCH P", "a": {"id": "main-content", "role": "main", "tabindex": "-1"}}
+{"tag": "input", "vis": true, "y": 468, "text": "", "a": {"id": "banner-search", "class": "ma__header-search__input", "type": "search", "aria-label": "search the site", "name": "q"}}
+{"tag": "button", "vis": true, "y": 468, "text": "SEARCH", "a": {"class": "ma__search-banner__button", "type": "submit"}}
+{"tag": "h2", "vis": true, "y": 648, "text": "POPULAR SEARCHES", "a": {"class": "ma__comp-heading ma__comp-heading--yellow ma__comp-heading--centered  ", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 705, "text": "Apply for unemployment benefits", "a": {"class": "js-clickable-link", "href": "/how-to/apply-for-unemployment-insurance-benefits"}}
+{"tag": "a", "vis": true, "y": 744, "text": "Renew your vehicle registration", "a": {"class": "js-clickable-link", "href": "/how-to/renew-your-vehicle-or-trailer-registration"}}
+{"tag": "a", "vis": true, "y": 783, "text": "Check your tax refund", "a": {"class": "js-clickable-link", "href": "/info-details/your-personal-income-tax-refund"}}
+{"tag": "a", "vis": true, "y": 705, "text": "Search court dockets, calendars, and cases", "a": {"class": "js-clickable-link", "href": "/search-court-dockets-calendars-and-case-information"}}
+{"tag": "a", "vis": true, "y": 744, "text": "Learn about family housing assistance", "a": {"class": "js-clickable-link", "href": "/how-to/apply-for-raft-emergency-help-for-housing-costs"}}
+{"tag": "a", "vis": true, "y": 783, "text": "Federal changes affecting MassHealth members", "a": {"class": "js-clickable-link", "href": "/federal-changes-affecting-masshealth-medicaid-members"}}
+{"tag": "h2", "vis": true, "y": 1126, "text": "Featured", "a": {"id": "featured", "class": "ma__comp-heading    ", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 1202, "text": "Office of Jury Commissioner", "a": {"class": "ma__callout-link  ", "href": "/orgs/office-of-jury-commissioner"}}
+{"tag": "a", "vis": true, "y": 1202, "text": "REAL ID", "a": {"class": "ma__callout-link  ", "href": "/real-id"}}
+{"tag": "a", "vis": true, "y": 1202, "text": "EZDriveMA", "a": {"class": "ma__callout-link  ", "href": "/ezdrivema"}}
+{"tag": "a", "vis": true, "y": 1297, "text": "MyMassGov", "a": {"class": "ma__callout-link  ", "href": "/welcome-to-mymassgov"}}
+{"tag": "a", "vis": true, "y": 1297, "text": "SNAP benefits (formerly food stamps)", "a": {"class": "ma__callout-link  ", "href": "/snap-benefits-formerly-food-stamps"}}
+{"tag": "a", "vis": true, "y": 1297, "text": "Child Support Services", "a": {"class": "ma__callout-link  ", "href": "/orgs/child-support-services-division"}}
+{"tag": "a", "vis": true, "y": 1420, "text": "Paid Family and Medical Leave", "a": {"class": "ma__callout-link  ", "href": "/info-details/paid-family-and-medical-leave-pfml-overview-and-benefits"}}
+{"tag": "a", "vis": true, "y": 1420, "text": "Virtual Gateway", "a": {"class": "ma__callout-link  ", "href": "https://virtualgateway.mass.gov/VGPortal5"}}
+{"tag": "a", "vis": true, "y": 1420, "text": "Governor Maura Healey and Lt. Governor Kim Driscoll", "a": {"class": "ma__callout-link  ", "href": "/orgs/governor-maura-healey-and-lt-governor-kim-driscoll"}}
+{"tag": "h2", "vis": true, "y": 1674, "text": "News & updates", "a": {"id": "news--updates", "class": "ma__comp-heading    ", "tabindex": "-1"}}
+{"tag": "a", "vis": true, "y": 1940, "text": "Home heating assistance", "a": {"href": "/how-to/apply-for-home-energy-assistance-heap"}}
+{"tag": "a", "vis": true, "y": 1940, "text": "Mass Health Connector", "a": {"href": "https://www.mahealthconnector.org/"}}
+{"tag": "a", "vis": true, "y": 1940, "text": "Fight the flu", "a": {"href": "/influenza"}}
+{"tag": "a", "vis": true, "y": 2102, "text": "Recent Press Releases", "a": {"class": "js-clickable-link", "href": "/press-releases/recent"}}
+{"tag": "a", "vis": true, "y": 2214, "text": "Follow Mass.gov on Facebook", "a": {"class": "ma__social-links__link js-social-share ma__social-links__link--c-primary--inverted", "href": "https://www.facebook.com/massgov"}}
+{"tag": "a", "vis": true, "y": 2214, "text": "Follow Mass.gov on X, formerly Twitter", "a": {"class": "ma__social-links__link js-social-share ma__social-links__link--c-primary--inverted", "href": "https://twitter.com/massgov"}}
+{"tag": "a", "vis": true, "y": 2214, "text": "Follow Mass.gov on LinkedIn", "a": {"class": "ma__social-links__link js-social-share ma__social-links__link--c-primary--inverted", "href": "https://www.linkedin.com/company/commonwealth-of-massachusetts"}}
+{"tag": "a", "vis": true, "y": 2214, "text": "Follow Mass.gov on Youtube", "a": {"class": "ma__social-links__link js-social-share ma__social-links__link--c-primary--inverted", "href": "https://www.youtube.com/user/massgov"}}
+{"tag": "a", "vis": true, "y": 2214, "text": "Follow Mass.gov on Instagram", "a": {"class": "ma__social-links__link js-social-share ma__social-links__link--c-primary--inverted", "href": "https://www.instagram.com/massgov/"}}
+{"tag": "a", "vis": true, "y": 2214, "text": "Follow Mass.gov on Threads", "a": {"class": "ma__social-links__link js-social-share ma__social-links__link--c-primary--inverted", "href": "https://www.threads.net/@massgov"}}
+{"tag": "a", "vis": true, "y": 2363, "text": "Mass.gov", "a": {"href": "/"}}
+{"tag": "a", "vis": true, "y": 2375, "text": "State Organizations", "a": {"class": "direct-link", "href": "/massachusetts-state-organizations"}}
+{"tag": "a", "vis": true, "y": 2450, "text": "Digital Accessibility Statement", "a": {"href": "/info-details/enterprise-digital-accessibility-statement"}}
+{"tag": "a", "vis": true, "y": 2450, "text": "Privacy Policy", "a": {"href": "/massgov-privacy-policy"}}
+{"tag": "a", "vis": true, "y": 2450, "text": "Site Policies", "a": {"href": "/massgov-site-policies"}}
+{"tag": "a", "vis": true, "y": 2450, "text": "Public Records Requests", "a": {"href": "/topics/public-records-requests"}}
+SCRIPTS [
+"https://www.googletagmanager.com/gtag/js?id=G-REDACTED&cx=c&gtm=4e6c91",
+"https://www.googletagmanager.com/gtag/js?id=G-REDACTED&cx=c&gtm=4e6c91",
+"https://www.google-analytics.com/analytics.js",
+"https://www.mass.gov/modules/custom/mayflower/js/modernizr.min.js?v=3.6.0&tprahz",
+"https://www.mass.gov/files/js/js_cOZtJCrTVew8wGhZLBTLqxJlJV3l6ZXAFW9fo4v-nmc.js?scope=header&delta=1&language=en&theme=mass_theme&include=eJxlkGFuwzAIhS-UxEeyiE0dNhsqIFXS0y-NNynt_oDeBw8QQAEolioz1CGDQ4UdNcy4wINEbSgipWJ0KKEc4VNP8AXbO2wD3RQaRkWj5zGMmHxoYBYhN-J4h4IWPsHEknGEnH9bK6rb5ZCTJmFH9nDmzVeoI8PjvWZoRsJRtADTE_wQV_vm0Vz02Blei_9g78iY6HS7Iob_KEJKovmcz3XvJkPQtIT-hTEZduwLNgz9t6P5XolLr6xOlXwPVzEt0vA8aIb0XVRWzpHaAX4AQU6l-g&tprahz",
+"https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit",
+"https://www.googletagmanager.com/gtm.js?id=GTM-REDACTED",
+"https://translate.googleapis.com/_/translate_http/_/js/k=translate_http.tr.en_US.PLwA2HjhA00.O/am=AgAAwA/d=1/ed=1/rs=AN8SPfpabF_bJxUg6UT5pLbvNetBgrBuiA/m=el_main",
+"https://snippet.maze.co/maze-universal-loader.js?apiKey=6d7a5eb9-2022-4cf8-91eb-adbef7d0e08d",
+"https://snippet.maze.co/static/712b2852fed6b13aaa459228dc5df300d12cc4a8/contextualScaffold.js",
+"https://www.mass.gov/files/js/js_-zE7dITKCxFufjNyUFYmzsHCBUWGbHUbzMqGMgknHVA.js?scope=footer&delta=0&language=en&theme=mass_theme&include=eJxlkGFuwzAIhS-UxEeyiE0dNhsqIFXS0y-NNynt_oDeBw8QQAEolioz1CGDQ4UdNcy4wINEbSgipWJ0KKEc4VNP8AXbO2wD3RQaRkWj5zGMmHxoYBYhN-J4h4IWPsHEknGEnH9bK6rb5ZCTJmFH9nDmzVeoI8PjvWZoRsJRtADTE_wQV_vm0Vz02Blei_9g78iY6HS7Iob_KEJKovmcz3XvJkPQtIT-hTEZduwLNgz9t6P5XolLr6xOlXwPVzEt0vA8aIb0XVRWzpHaAX4AQU6l-g&tprahz",
+"https://www.mass.gov/modules/contrib/google_tag/js/gtag.js?tprahz&tprahz",
+"https://www.mass.gov/files/js/js_-evBWCAkNUQDg3lmtz6-LpeaFyuCje6ZdM3E45O0LC0.js?scope=footer&delta=2&language=en&theme=mass_theme&include=eJxlkGFuwzAIhS-UxEeyiE0dNhsqIFXS0y-NNynt_oDeBw8QQAEolioz1CGDQ4UdNcy4wINEbSgipWJ0KKEc4VNP8AXbO2wD3RQaRkWj5zGMmHxoYBYhN-J4h4IWPsHEknGEnH9bK6rb5ZCTJmFH9nDmzVeoI8PjvWZoRsJRtADTE_wQV_vm0Vz02Blei_9g78iY6HS7Iob_KEJKovmcz3XvJkPQtIT-hTEZduwLNgz9t6P5XolLr6xOlXwPVzEt0vA8aIb0XVRWzpHaAX4AQU6l-g&tprahz",
+"https://www.mass.gov/modules/contrib/google_tag/js/gtm.js?tprahz&tprahz",
+"https://www.mass.gov/files/js/js_WOcGBZCMRktc36Dd3ZQGvumJKs4b-5R-N2DHcdCDlL8.js?scope=footer&delta=4&language=en&theme=mass_theme&include=eJxlkGFuwzAIhS-UxEeyiE0dNhsqIFXS0y-NNynt_oDeBw8QQAEolioz1CGDQ4UdNcy4wINEbSgipWJ0KKEc4VNP8AXbO2wD3RQaRkWj5zGMmHxoYBYhN-J4h4IWPsHEknGEnH9bK6rb5ZCTJmFH9nDmzVeoI8PjvWZoRsJRtADTE_wQV_vm0Vz02Blei_9g78iY6HS7Iob_KEJKovmcz3XvJkPQtIT-hTEZduwLNgz9t6P5XolLr6xOlXwPVzEt0vA8aIb0XVRWzpHaAX4AQU6l-g&tprahz",
+"https://siteimproveanalytics.com/js/siteanalyze_6340230.js"
+]
+EVENTS [('NAV', 'https://www.mass.gov/robots.txt'), ('ROBOTS', 'status=200 lines=70'), ('NAV', 'https://www.mass.gov/'), ('ABORTED_NON_GET', 'POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v883846483za20ozb72746209zd72746209xf1&_p=1797178485631&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=107170464.1797178486&frm=0&ng body='), ('ABORTED_NON_GET', 'POST https://www.google-analytics.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9137628675za20ozb72746209zd72746209xf1&_p=1797178485631&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EA&are=1&cid=107170464.1797178486& body='), ('ABORTED_NON_GET', 'POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v883846483za20ozb72746209zd72746209xf1&_p=1797178485631&gcd=13l3l3l3l1l1&npa=0&dma=0&are=1&cid=107170464.1797178486&frm=0&ngs=1&pscdl= body='), ('ABORTED_NON_GET', 'POST https://www.google.com/g/collect?v=2&tid=G-REDACTED&gtm=45je6c91v9137628675za20ozb72746209zd72746209xf1&_p=1797178485631&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EA&are=1&cid=107170464.1797178486&frm=0&ir=1 body='), ('ABORTED_NON_GET', 'POST https://prompts.maze.co/api/widgets body={"apiKey":"6d7a5eb9-2022-4cf8-91eb-adbef7d0e08d","snippetSrc":"contextual-widget","correlationId":"1797178486364-487.8344011983693"}'), ('ABORTED_NON_GET', 'POST https://gov-bam.nr-data.net/1/23b062ec87?a=720602643&sa=1&v=1.288.1&t=Unnamed%20Transaction&rst=3563&ck=0&s=0&ref=https://www.mass.gov/&ptid=f1482b029790f5fe&af=err,spa,xhr,stn,ins&be=2086&fe=1218&dc= body=')]

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy skating tickets | Frostgate Ice Rink</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: linear-gradient(#e8f3fb, #f7fbfe); }
+.fr-top { background: #0f3d63; color: #fff; padding: 12px 26px; }
+.fr-brand { color: #fff; font: 800 22px system-ui, sans-serif; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; }
+.fr-top nav { margin-top: 6px; }
+.fr-top nav a { color: #bfe3ff; margin-right: 16px; text-decoration: none; font-weight: 600; }
+.fr-top nav a:hover { color: #fff; }
+main { border: 1px solid #c4dbea; border-radius: 4px; max-width: 800px; }
+h1 { color: #0f3d63; }
+button, .btn { background: #1b78b8; border-color: #1b78b8; border-radius: 4px; }
+button.secondary { background: #fff; color: #0f3d63; border-color: #1b78b8; }
+.fr-foot { max-width: 800px; margin: 0 auto 30px; font-size: 13px; color: #4b6476; }
+.fr-foot a { color: #0f3d63; margin-right: 14px; cursor: pointer; text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header class="fr-top">
+  <a class="fr-brand" href="/sites/h6-icerink/home">Frostgate Ice Rink</a>
+  <nav aria-label="Site">
+    <a href="/sites/h6-icerink/skating">Skating</a>
+    <a href="/sites/h6-icerink/sessions">Session times</a>
+    <a href="/sites/h6-icerink/lessons">Lessons</a>
+    <a href="/sites/h6-icerink/hockey-hub">Hockey</a>
+    <a href="/sites/h6-icerink/party">Parties</a>
+    <a href="/sites/h6-icerink/season-pass">Memberships</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Buy skating tickets</h1>
+<form id="f" novalidate>
+  <div class="field"><label for="sp-session">Session</label><select id="sp-session"><option value="">Choose a session</option><option>Thursday 18:00 Family skate</option><option>Thursday 20:00 Disco on ice</option><option>Friday 19:30 Disco on ice</option><option>Saturday 10:00 Family skate</option><option>Saturday 14:00 General skate</option><option>Sunday 11:00 Family skate</option></select></div>
+  <div class="field"><span class="label">Tickets</span><frost-tickets id="sp-tix"></frost-tickets></div>
+  <div class="field"><label><input type="checkbox" id="sp-hire"> Add skate hire (&pound;3.50 a pair)</label></div>
+  <div class="field" id="sp-size-wrap" hidden><label for="sp-size">Skate size</label><select id="sp-size"><option value="">Choose a size</option><option>Child 10</option><option>Child 12</option><option>Adult 1</option><option>Adult 3</option><option>Adult 5</option><option>Adult 7</option><option>Adult 9</option><option>Adult 11</option><option>Adult 13</option></select></div>
+  <div class="field"><label for="sp-name">Name</label><input type="text" id="sp-name"></div>
+  <div class="field"><label for="sp-email">Email</label><input type="email" id="sp-email"></div>
+  <button type="submit">Buy tickets</button>
+</form>
+</main>
+<footer class="fr-foot">
+  <p><a id="cafe-link">Rinkside caf&eacute; menu</a> <a href="/sites/h6-icerink/skating">Skate hire</a> <a href="/sites/h6-icerink/home">Home</a></p>
+  <p>Frostgate Ice Rink is a fictional venue on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+document.getElementById('cafe-link').addEventListener('click', function () { location.href = '/sites/h6-icerink/cafe'; });
+
+customElements.define('frost-tickets', class extends HTMLElement {
+  constructor() {
+    super();
+    this.counts = {adult: 0, child: 0, family: 0};
+    var root = this.attachShadow({mode: 'open'});
+    var rows = [['adult', 'Adult', '8.50'], ['child', 'Child (under 16)', '6.00'], ['family', 'Family (2 adults, 2 children)', '26.00']];
+    root.innerHTML = '<style>.r{display:flex;align-items:center;gap:10px;margin:4px 0}.n{flex:0 0 220px}button{font:inherit;width:34px;height:34px;border:1px solid #1b78b8;background:#fff;color:#0f3d63;border-radius:50%;cursor:pointer}button:focus-visible{outline:3px solid #c4570c}output{min-width:24px;text-align:center;font-weight:700}</style>' +
+      rows.map(function (r) { return '<div class="r"><span class="n">' + r[1] + ' &pound;' + r[2] + '</span><button type="button" data-k="' + r[0] + '" data-d="-1" aria-label="Remove one ' + r[1].split(' (')[0].toLowerCase() + ' ticket">&minus;</button><output data-k="' + r[0] + '" aria-live="polite">0</output><button type="button" data-k="' + r[0] + '" data-d="1" aria-label="Add one ' + r[1].split(' (')[0].toLowerCase() + ' ticket">+</button></div>'; }).join('');
+    var self = this;
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var k = b.dataset.k; self.counts[k] = Math.max(0, Math.min(10, self.counts[k] + (+b.dataset.d)));
+      root.querySelector('output[data-k="' + k + '"]').textContent = self.counts[k];
+      self.dispatchEvent(new Event('change'));
+    });
+  }
+});
+document.getElementById('sp-hire').addEventListener('change', function (e) { document.getElementById('sp-size-wrap').hidden = !e.target.checked; });
+Bench.wire(document.getElementById('f'), function () {
+  var c = document.getElementById('sp-tix').counts, hire = document.getElementById('sp-hire').checked;
+  var f = {session: Bench.val('sp-session'), adult: String(c.adult), child: String(c.child), family: String(c.family), hire_size: hire ? Bench.val('sp-size') : '', name: Bench.val('sp-name'), email: Bench.val('sp-email')};
+  if (!f.session) return 'Choose a session.';
+  if (c.adult + c.child + c.family === 0) return 'Add at least one ticket.';
+  if (hire && !f.hire_size) return 'Choose a skate size.';
+  if (!f.name || !/.+@.+/.test(f.email)) return 'Please enter your name and email.';
+  return f;
+}, 'Your skating tickets are booked');
+</script>
+</body>
+</html>

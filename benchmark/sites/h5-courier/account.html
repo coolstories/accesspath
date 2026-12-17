@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My account | Parcelwing</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef2f7;font-family:"Segoe UI",system-ui,sans-serif}
+.site-header{background:#14213d;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:6px;color:#fca311;font-size:20px;letter-spacing:.5px}
+.site-header nav{display:flex;align-items:center;flex-wrap:wrap}
+.site-header nav a{color:#e6ecf5}
+main{max-width:880px;border-radius:10px;border:none;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+button,.btn{background:#fca311;border-color:#e08e00;color:#14213d;font-weight:600;border-radius:6px}
+button.secondary{background:#fff;color:#14213d;border-color:#14213d}
+:focus-visible{outline-color:#1f6feb}
+.biz-menu{position:relative;display:inline-block;margin-left:6px}
+.biz-trigger{color:#e6ecf5;cursor:default;padding:4px 0}
+.biz-panel{display:none;position:absolute;top:100%;left:0;background:#fff;padding:10px 14px;z-index:40;min-width:200px;box-shadow:0 4px 14px rgba(0,0,0,.2);border-radius:6px}
+.biz-menu:hover .biz-panel{display:block}
+.site-header nav .biz-panel a{color:#14213d;display:block;padding:4px 0}
+.site-footer a{color:#14213d}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hub a{display:block;padding:16px;border-radius:8px;background:#f6f8fb;border:1px solid #d5dce6;color:#14213d;text-decoration:none;font-weight:600}
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 18 L14 4 L28 2 L20 10 L26 11 L12 20 Z" fill="#fca311"/></svg>Parcelwing</span><nav aria-label="Main"><a href="/sites/h5-courier/home">Home</a><a href="/sites/h5-courier/send">Send a parcel</a><a href="/sites/h5-courier/track">Track</a><a href="/sites/h5-courier/collection">Book a collection</a><a href="/sites/h5-courier/dropoff">Drop-off points</a><a href="/sites/h5-courier/returns">Returns</a><a href="/sites/h5-courier/help">Help</a><a href="/sites/h5-courier/account" aria-current="page">My account</a><div class="biz-menu"><span class="biz-trigger">For business &#9662;</span><div class="biz-panel"><a href="/sites/h5-courier/business">Business accounts</a><a href="/sites/h5-courier/business#rates">Volume rates</a></div></div></nav></header>
+<main>
+<h1>My account</h1>
+<p class="lede">Signed in as a test customer.</p>
+<div class="hub">
+  <a href="/sites/h5-courier/my-parcels">Parcels on the way to me</a>
+  <a href="/sites/h5-courier/preferences">Delivery preferences</a>
+</div>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-courier/help">Help centre</a> <a href="/sites/h5-courier/track">Where is my parcel?</a> <a href="/sites/h5-courier/dropoff">Find a drop-off point</a></p><p>&copy; 2027 Parcelwing. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+
+</script>
+</body>
+</html>

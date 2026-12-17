@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How busy will it be? | Saltmarsh Point Aquarium</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eaf4f6; }
+.site-header { background: #0b4f6c; }
+.site-header .brand { color: #fff; text-decoration: none; }
+.site-header nav a { color: #d6f1f7; }
+main { border-color: #b9d9e0; border-radius: 6px; }
+button, .btn { background: #0b4f6c; border-color: #0b4f6c; border-radius: 18px; }
+.hero { background: linear-gradient(135deg, #0b4f6c, #1b8a9e); color: #fff; padding: 18px 20px; margin: -24px -28px 18px; border-radius: 6px 6px 0 0; }
+.hero p { margin: 4px 0 0; color: #e0f6fa; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border: 1px solid #b9d9e0; padding: 12px; border-radius: 6px; background: #f7fcfd; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px solid #e0eef1; }
+.links-list a { font-weight: 600; color: #0b4f6c; }
+.links-list p { margin: 2px 0 0; color: #4a5a60; font-size: 14px; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-aquarium/home">Saltmarsh Point Aquarium</a><nav aria-label="Main"><a href="/sites/h6-aquarium/visit">Visit</a><a href="/sites/h6-aquarium/experiences">Experiences</a><a href="/sites/h6-aquarium/support">Support us</a></nav></header>
+<main>
+
+<h1>How busy will it be?</h1><p class="lede">Our forecast uses advance bookings and school-group arrivals.</p>
+<form id="f" novalidate>
+<div class="field"><label for="cc-date">Day</label><select id="cc-date"><option value="">Choose a day</option><option>Friday 9 October</option><option>Saturday 10 October</option><option>Sunday 11 October</option><option>Monday 12 October</option><option>Tuesday 13 October</option></select></div>
+<fieldset><legend>Time of day</legend>
+<label><input type="radio" name="tod" value="Morning"> Morning (10:00&ndash;12:00)</label><br>
+<label><input type="radio" name="tod" value="Midday"> Midday (12:00&ndash;14:00)</label><br>
+<label><input type="radio" name="tod" value="Afternoon"> Afternoon (14:00&ndash;17:00)</label></fieldset>
+<button type="submit">Check crowd level</button>
+</form>
+<div id="cc-result" class="status" role="status" hidden></div>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-aquarium/tickets">Day tickets</a><a href="/sites/h6-aquarium/membership">Membership</a><span>Saltmarsh Point Aquarium is a registered charity (synthetic site).</span></footer>
+<script>
+
+const form = document.getElementById('f');
+const out = document.getElementById('cc-result');
+const LEVELS = ['Quiet', 'Moderate', 'Busy'];
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const day = Bench.val('cc-date');
+  const tod = form.querySelector('input[name=tod]:checked');
+  if (!day || !tod) { Bench.showError(form, 'Choose a day and a time of day.'); return; }
+  const di = document.getElementById('cc-date').selectedIndex;
+  const ti = ['Morning', 'Midday', 'Afternoon'].indexOf(tod.value);
+  const level = LEVELS[(di + ti * 2) % 3];
+  try { await Bench.submit({ day, time_of_day: tod.value, forecast: level }); }
+  catch (err) { Bench.showError(form, 'The forecast is unavailable. Please try again.'); return; }
+  out.innerHTML = '<h2></h2><p></p>';
+  out.querySelector('h2').textContent = level + ' on ' + day + ' (' + tod.value.toLowerCase() + ')';
+  out.querySelector('p').textContent = level === 'Busy' ? 'Arrive before 10:30 or after 15:00 for a calmer visit.' : 'A good time to visit.';
+  out.hidden = false;
+});
+
+</script>
+</body>
+</html>

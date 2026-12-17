@@ -1,0 +1,109 @@
+site: gutenberg
+audited_at: 2026-12-10T18:49:20Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900), start page https://www.gutenberg.org/, whole site in scope.
+  Every context aborted POST/PUT/PATCH/DELETE and WebSocket connections. After the initial load, top-level navigations
+  to another host were aborted and recorded (none occurred). Keyboard runs used only page.keyboard and read
+  document.activeElement after each key. Mouse runs used page.mouse.click/move on element centres, with the keyboard
+  only to type into a field the mouse had focused. Every run started at the home page in a fresh context. No cookie or
+  donation pop-up appeared; the header's PayPal "Donate" image button (a POST form to paypal.com) is in the Tab order
+  but was never activated. Searches are GET requests to /ebooks/search/. Scripts and logs are in scripts/gutenberg/
+  (audit.py, common.py, recon*.py, audit.log).
+tasks:
+  - id: search-book
+    task: Search for the book "Pride and Prejudice" from the home page and see the results.
+    page: /
+    controls: header quick-search form (GET /ebooks/search/) - text input name=query (aria-label "Search books", placeholder "Quick search"), submit button "Go!"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked the search box, typed "Pride and Prejudice", clicked "Go!": /ebooks/search/?query=Pride+and+Prejudice
+      with h1 "Books: Pride and Prejudice", "Displaying results 1-11", first result "Pride and Prejudice" (Jane Austen).
+      Keyboard: Tab 1 focused the logo link, Tab 2 the search box; typed "Pride and Prejudice" and pressed Enter: the same
+      results page (h1 "Books: Pride and Prejudice", "Displaying results 1-11"). Keys: Tab, typing, Enter.
+    notes: The home page has no skip link (Tab 1 is the logo link, which has no text name in the focus readout); results pages do have "Skip to main content".
+  - id: open-book-page
+    task: From the "Pride and Prejudice" search results, open the book's page (Pride and Prejudice by Jane Austen).
+    page: /ebooks/search/?query=Pride+and+Prejudice (reached by searching from /)
+    controls: result list li.booklink, each an <a class=link href=/ebooks/NNN> with title, author and download count
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: searched as in search-book, then clicked the first result "Pride and Prejudice / Jane Austen / 42248
+      downloads" at (256,440): /ebooks/1342, title "Pride and Prejudice by Jane Austen | Project Gutenberg", h1 "Pride
+      and Prejudice by Jane Austen".
+      Keyboard: Tab x2, typed the title, Enter (results page). Then 22 Tabs on the results page (skip link, logo, search,
+      Go!, PayPal, Donate, the About dropdown and its 7 links, 4 main links, the sort button "Popularity" and its 2
+      options) reached "Pride and Prejudice Jane Austen 42248 downloads"; Enter opened /ebooks/1342 (h1 "Pride and
+      Prejudice by Jane Austen"). Keys: Tab, typing, Enter.
+    notes: The About menu's 7 links are always in the Tab order (they appear as focus passes), adding Tabs on every page.
+  - id: results-next-page
+    task: Search for "Charles Dickens" and go to the next page of results.
+    page: /ebooks/search/?query=Charles+Dickens (reached by searching from /)
+    controls: "status line links above and below the results: <a title=\"Go to the next page of results.\" accesskey=\"+\">Next</a> (later pages add First / Previous)"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: searched "Charles Dickens" ("Displaying results 1-25 | Next", first "A Tale of Two Cities"), clicked "Next" at
+      (281,489): /ebooks/search/?query=Charles+Dickens&start_index=26 with "Displaying results 26-50 | First | Previous |
+      Next", first result "The Uncommercial Traveller".
+      Keyboard: Tab x2, typed "Charles Dickens", Enter. On the results page 24 Tabs (via the header, About links, sort
+      menu, "Authors" and "Subjects" links) reached "Next", and Enter opened start_index=26 ("Displaying results 26-50").
+      Keys: Tab, typing, Enter.
+    notes: Plain links; the Next link also has accesskey "+".
+  - id: sort-results
+    task: On the "Charles Dickens" results, change the sort order from Popularity to Title.
+    page: /ebooks/search/?query=Charles+Dickens (reached by searching from /)
+    controls: "sort dropdown: <button class=sort-dropdown-toggle aria-expanded=false> \"Popularity\" whose menu (links role=menuitem: Release Date, Title) is shown by CSS on :hover and :focus-within"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: searched "Charles Dickens", hovered the "Popularity" button (menu shown on hover), clicked it, clicked
+      "Title": /ebooks/search/?query=Charles+Dickens&sort_order=title, button now reads "Title", first results "abime
+      (French)" / "All the Year Round".
+      Keyboard: Tab x2, typed the query, Enter. 19 Tabs on the results page focused "Popularity" and the menu showed (focus
+      within). Enter and ArrowDown did nothing (focus stayed on the button, aria-expanded stayed false). 2 more Tabs went
+      Release Date -> Title, and Enter opened the sort_order=title page (button reads "Title"). Keys: Tab, Enter,
+      ArrowDown, typing.
+    notes: >
+      Works with Tab only. The button's aria-expanded stays "false" while the menu is shown, the button does nothing on
+      Enter/Space, and the role=menuitem links have no arrow-key support, so a screen-reader user is told a menu that is
+      open is collapsed. Not a block.
+  - id: about-menu
+    task: Open the "About" drop-down in the top navigation and follow its "Help Pages" link.
+    page: /
+    controls: "div.dropdown tabindex=0 containing <label for=about-toggle> \"About\" (toggles a display:none checkbox) and div.dropdown-content of links positioned off-screen (left:-9999px) until the checkbox is checked or focus is inside"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: hovering "About" did not open it (menu off screen, left=-9757). Clicking "About" at (295,90) checked the
+      hidden checkbox and brought the menu on screen; clicking "Help Pages" opened /help/ (title "Help | Project
+      Gutenberg", h1 "Help, How-To, Procedures, Guidance and Information").
+      Keyboard: Tab 6 focused the div.dropdown ("About"); the menu came on screen by :focus-visible. Enter did nothing,
+      Space scrolled the page (scrollY 860), ArrowDown did nothing; 5 more Tabs went through About Project Gutenberg,
+      Reading Options & Kindle, Contact Us, History & Philosophy to "Help Pages", and Enter opened /help/. Keys: Tab,
+      Enter, Space, ArrowDown.
+    notes: >
+      Passable by Tab, since the links show as they get focus. The focusable "About" is a generic div with no role, name
+      or expanded state (its accessible text is the whole menu); the real toggle (the checkbox) is display:none and not
+      keyboard reachable. Space on it scrolls the page.
+  - id: browse-top-100
+    task: Browse the most downloaded books list ("Frequently Downloaded" - Top 100).
+    page: /
+    controls: top navigation link "Frequently Downloaded" (href /browse/scores/top)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked "Frequently Downloaded" at (459,90): /browse/scores/top, h1 "Frequently Viewed or Downloaded", first
+      h2 "Top 100 EBooks yesterday", 100 list items starting "Pride and Prejudice by Jane Austen (7950)", "Frankenstein; or,
+      The modern Prometheus by Mary Wollstonecraft Shelley (5464)".
+      Keyboard: 14 Tabs (logo, search, Go!, PayPal, Donate, About and its 7 links, Donate) reached "Frequently
+      Downloaded"; Enter opened the same Top 100 page. Keys: Tab, Enter.
+    notes: Plain link; no problems.

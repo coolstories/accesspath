@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prescription pickup (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Harbor Health Network</span>
+  <nav aria-label="Main"><a href="#find-care">Find care</a><a href="#locations">Locations</a><a href="#billing">Billing</a><a href="#sign-in">Sign in</a></nav>
+</header>
+<main>
+  <h1>Schedule a prescription pickup</h1>
+  <form id="rx" novalidate>
+    <div class="field"><label for="rxname">Full name</label><input id="rxname" type="text" autocomplete="off"></div>
+    <div class="field"><span class="label" id="pt-label">Pickup time</span>
+      <div class="slots" role="group" aria-labelledby="pt-label"><button type="button" class="slot" aria-pressed="false">3:00 PM</button><button type="button" class="slot" aria-pressed="false">3:30 PM</button><button type="button" class="slot" aria-pressed="false">4:00 PM</button><button type="button" class="slot" aria-pressed="false">4:30 PM</button></div></div>
+    <button type="submit">Schedule pickup</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const slots = Array.from(document.querySelectorAll('.slot'));
+  slots.forEach((b) => b.addEventListener('click', () => {
+    slots.forEach((o) => { o.setAttribute('aria-pressed', 'false'); o.classList.remove('selected'); });
+    b.setAttribute('aria-pressed', 'true'); b.classList.add('selected');
+  }));
+  Bench.wire(document.getElementById('rx'), () => {
+    const chosen = slots.find((s) => s.getAttribute('aria-pressed') === 'true');
+    const f = { name: Bench.val('rxname'), time: chosen ? chosen.textContent.trim() : '' };
+    if (!f.name || !f.time) return 'Enter your name and choose a pickup time.';
+    return f;
+  }, 'Pickup scheduled');
+</script>
+</body>
+</html>

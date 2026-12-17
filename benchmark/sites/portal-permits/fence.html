@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fence permit · Brackenford Township · Permits Desk</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #eceee6; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #234d2c; }
+.site-header .brand { letter-spacing: .03em; }
+main { border-top: 5px solid #a67c00; }
+h1 { font-variant: small-caps; letter-spacing: .03em; }
+button, .btn { background: #234d2c; border-color: #234d2c; }
+.site-footer a { color: #234d2c; }
+.aside { margin-top: 18px; font-size: 14px; color: #4a4f47; }
+#lot { border: 1px solid #8a8f96; background: #fbfaf5; cursor: crosshair; display: block; }
+</style>
+</head>
+<body>
+<header class="site-header"><span class="brand">Brackenford Township · Permits Desk</span><nav><a href="/sites/portal-permits/home">Home</a></nav></header>
+<main>
+<h1>Fence permit application</h1>
+<p class="lede">Fences over four feet, and any fence on a corner lot, need a permit before construction.</p>
+<form id="fence-app" novalidate>
+  <div class="field"><label for="f-addr">Property address</label><input type="text" id="f-addr" autocomplete="street-address"></div>
+  <div class="field">
+    <span class="label" id="lot-label">Fence line</span>
+    <p class="hint">Click the edge of the lot where the fence will be built.</p>
+    <canvas id="lot" width="320" height="220" aria-labelledby="lot-label"></canvas>
+    <p id="side-out" class="hint" aria-live="polite">No edge marked yet.</p>
+  </div>
+  <div class="row">
+    <div class="field"><label for="f-height">Height</label>
+      <select id="f-height"><option value="">Choose&hellip;</option><option>4 feet</option><option>5 feet</option><option>6 feet</option></select></div>
+    <div class="field"><label for="f-material">Material</label>
+      <select id="f-material"><option value="">Choose&hellip;</option><option>Wood</option><option>Vinyl</option><option>Chain link</option><option>Wrought iron</option></select></div>
+  </div>
+  <button type="submit">File application</button>
+</form>
+<p class="aside">Prefer a question-by-question version? <a href="/sites/portal-permits/fence-form">Use the standard fence form</a>.</p>
+</main>
+<footer class="site-footer">Brackenford Township Building Department (fictional). <a href="/sites/portal-permits/home">Permits home</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const cv = document.getElementById('lot');
+  const ctx = cv.getContext('2d');
+  const L = { x0: 40, y0: 30, x1: 280, y1: 190 };
+  const NAMES = { N: 'North boundary', E: 'East boundary', S: 'South boundary', W: 'West boundary' };
+  let side = '';
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#f1eedf'; ctx.fillRect(L.x0, L.y0, L.x1 - L.x0, L.y1 - L.y0);
+    ctx.fillStyle = '#c8b98f'; ctx.fillRect(120, 78, 80, 62);
+    ctx.fillStyle = '#333'; ctx.font = '12px Georgia'; ctx.fillText('House', 143, 113);
+    ctx.fillText('Street', 142, 212); ctx.fillText('N', 156, 20);
+    for (const k of ['N', 'E', 'S', 'W']) {
+      ctx.beginPath();
+      ctx.lineWidth = k === side ? 7 : 2;
+      ctx.strokeStyle = k === side ? '#a67c00' : '#555';
+      if (k === 'N') { ctx.moveTo(L.x0, L.y0); ctx.lineTo(L.x1, L.y0); }
+      if (k === 'S') { ctx.moveTo(L.x0, L.y1); ctx.lineTo(L.x1, L.y1); }
+      if (k === 'W') { ctx.moveTo(L.x0, L.y0); ctx.lineTo(L.x0, L.y1); }
+      if (k === 'E') { ctx.moveTo(L.x1, L.y0); ctx.lineTo(L.x1, L.y1); }
+      ctx.stroke();
+    }
+  }
+  cv.addEventListener('click', (e) => {
+    const r = cv.getBoundingClientRect();
+    const x = (e.clientX - r.left) * cv.width / r.width;
+    const y = (e.clientY - r.top) * cv.height / r.height;
+    const d = { N: Math.abs(y - L.y0), S: Math.abs(y - L.y1), W: Math.abs(x - L.x0), E: Math.abs(x - L.x1) };
+    const best = Object.keys(d).sort((a, b) => d[a] - d[b])[0];
+    if (d[best] > 28) return;
+    side = best;
+    draw();
+    document.getElementById('side-out').textContent = 'Fence line: ' + NAMES[side];
+  });
+  draw();
+  Bench.wire(document.getElementById('fence-app'), () => {
+    if (!Bench.val('f-addr')) return 'Enter the property address.';
+    if (!side) return 'Mark the edge of the lot where the fence will go.';
+    if (!Bench.val('f-height') || !Bench.val('f-material')) return 'Choose a height and a material.';
+    return { address: Bench.val('f-addr'), side: NAMES[side], height: Bench.val('f-height'), material: Bench.val('f-material') };
+  }, 'Fence application filed');
+})();
+</script>
+</body>
+</html>

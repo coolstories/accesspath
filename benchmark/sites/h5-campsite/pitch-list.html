@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch list | Bracken Hollow Holiday Park</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #f5efe2; font-family: "Trebuchet MS", system-ui, sans-serif; }
+.c-top { background: #2f4a2a; padding: 10px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
+.c-brand { color: #fff; font-weight: 700; font-size: 19px; display: flex; gap: 8px; align-items: center; }
+.c-brand em { font-weight: 400; color: #d9a441; font-style: normal; }
+.c-top nav a { color: #f5efe2; text-decoration: none; margin-right: 6px; padding: 6px 10px; border-radius: 14px; }
+.c-top nav a:hover { background: #46663f; }
+main { border: 2px solid #d8ccb0; border-radius: 10px; }
+h1 { color: #2f4a2a; }
+main button { background: #c46d2b; border-color: #c46d2b; border-radius: 6px; }
+main button.secondary { background: #fff; color: #2f4a2a; border-color: #2f4a2a; }
+.c-foot { max-width: 760px; margin: 0 auto 30px; font-size: 13px; color: #5b5440; }
+.c-foot a, .c-flink { color: #2f4a2a; margin-right: 14px; text-decoration: underline; cursor: pointer; }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cards3 a { display: block; padding: 14px; border: 1px solid #c9bb98; border-radius: 8px; color: #2f4a2a; text-decoration: none; background: #fffaf0; }
+.cards3 a:hover { border-color: #2f4a2a; }
+
+.ptable { border-collapse: collapse; width: 100%; margin-bottom: 14px; }
+.ptable caption { text-align: left; font-weight: 700; margin-bottom: 4px; }
+.ptable th, .ptable td { border-bottom: 1px solid #ded3b8; padding: 5px 8px; text-align: left; }
+.spin { display: inline-flex; align-items: center; border: 1px solid #8a8f96; border-radius: 6px; }
+.spin button { background: #fff !important; color: #2f4a2a !important; border: none !important; padding: 6px 12px; }
+.spin [role=spinbutton] { min-width: 40px; text-align: center; font-weight: 700; padding: 6px 0; }
+
+</style>
+</head>
+<body>
+<header class="c-top">
+  <div class="c-brand"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M2 24 L17 3 L32 24 Z" fill="#d9a441"/><path d="M14 24 L17 15 L20 24 Z" fill="#2f4a2a"/></svg>Bracken Hollow <em>Holiday Park</em></div>
+  <nav aria-label="Primary"><a href="/sites/h5-campsite/home">Home</a><a href="/sites/h5-campsite/stay">Stay with us</a><a href="/sites/h5-campsite/availability">Check availability</a><a href="/sites/h5-campsite/activities">Activities</a><a href="/sites/h5-campsite/my-booking">My booking</a></nav>
+</header>
+<main id="main">
+<h1>All pitches</h1>
+<form id="f" novalidate>
+  <div class="row"><div class="field"><label for="larrive">Arriving</label><input type="date" id="larrive"></div>
+  <div class="field"><label for="lnights">Nights</label><select id="lnights"><option value="">Choose</option><option>1 night</option><option>2 nights</option><option>3 nights</option><option>4 nights</option><option>7 nights</option></select></div></div>
+  <table class="ptable"><caption>Choose a pitch</caption><thead><tr><th scope="col"><span class="sr-only">Select</span></th><th scope="col">Pitch</th><th scope="col">Type</th><th scope="col">Where</th><th scope="col">Status</th></tr></thead><tbody><tr><td><input type="radio" name="lpitch" id="lp-A1" value="A1"></td><td><label for="lp-A1">A1</label></td><td>Grass</td><td>Top meadow</td><td>Free</td></tr>
+<tr><td><input type="radio" name="lpitch" id="lp-A2" value="A2" disabled></td><td><label for="lp-A2">A2</label></td><td>Grass</td><td>Top meadow</td><td>Booked</td></tr>
+<tr><td><input type="radio" name="lpitch" id="lp-A3" value="A3"></td><td><label for="lp-A3">A3</label></td><td>Grass</td><td>Top meadow</td><td>Free</td></tr>
+<tr><td><input type="radio" name="lpitch" id="lp-A4" value="A4"></td><td><label for="lp-A4">A4</label></td><td>Grass, electric</td><td>Top meadow</td><td>Free</td></tr>
+<tr><td><input type="radio" name="lpitch" id="lp-B1" value="B1"></td><td><label for="lp-B1">B1</label></td><td>Hardstanding, electric</td><td>By the trees</td><td>Free</td></tr>
+<tr><td><input type="radio" name="lpitch" id="lp-B2" value="B2"></td><td><label for="lp-B2">B2</label></td><td>Hardstanding, electric</td><td>By the trees</td><td>Free</td></tr>
+<tr><td><input type="radio" name="lpitch" id="lp-B3" value="B3" disabled></td><td><label for="lp-B3">B3</label></td><td>Hardstanding, electric</td><td>By the trees</td><td>Booked</td></tr>
+<tr><td><input type="radio" name="lpitch" id="lp-B4" value="B4"></td><td><label for="lp-B4">B4</label></td><td>Hardstanding</td><td>By the trees</td><td>Free</td></tr>
+<tr><td><input type="radio" name="lpitch" id="lp-C1" value="C1"></td><td><label for="lp-C1">C1</label></td><td>Grass</td><td>Lakeside</td><td>Free</td></tr>
+<tr><td><input type="radio" name="lpitch" id="lp-C2" value="C2"></td><td><label for="lp-C2">C2</label></td><td>Grass, electric</td><td>Lakeside</td><td>Free</td></tr>
+<tr><td><input type="radio" name="lpitch" id="lp-C3" value="C3"></td><td><label for="lp-C3">C3</label></td><td>Grass</td><td>Lakeside</td><td>Free</td></tr></tbody></table>
+  <div class="field"><span class="label" id="lg-l">Guests</span>
+    <div class="spin"><button type="button" tabindex="-1" id="lg-dec" aria-label="Fewer guests">&#8722;</button><div role="spinbutton" tabindex="0" id="lguests" aria-labelledby="lg-l" aria-valuemin="1" aria-valuemax="6" aria-valuenow="2">2</div><button type="button" tabindex="-1" id="lg-inc" aria-label="More guests">+</button></div></div>
+  <div class="field"><label for="lname">Lead name</label><input type="text" id="lname"></div>
+  <div class="field"><label for="lemail">Email</label><input type="email" id="lemail"></div>
+  <button type="submit">Reserve pitch</button>
+</form>
+</main>
+<footer class="c-foot"><a href="/sites/h5-campsite/enquire">Make an enquiry</a><a href="/sites/h5-campsite/park-rules">Park rules</a><span class="c-flink" data-go="/sites/h5-campsite/dog-areas">Dog-friendly areas</span>
+<p>Bracken Hollow is a fictional holiday park on a synthetic test site.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+'use strict';
+
+document.querySelectorAll('.c-flink').forEach(function (s) { s.addEventListener('click', function () { location.href = s.dataset.go; }); });
+
+const sp = document.getElementById('lguests'); let g = 2;
+function setG(n) { g = Math.max(1, Math.min(6, n)); sp.setAttribute('aria-valuenow', String(g)); sp.textContent = String(g); }
+sp.addEventListener('keydown', function (e) {
+  const m = { ArrowUp: 1, ArrowDown: -1, PageUp: 2, PageDown: -2 };
+  if (e.key in m) { e.preventDefault(); setG(g + m[e.key]); } else if (e.key === 'Home') { e.preventDefault(); setG(1); } else if (e.key === 'End') { e.preventDefault(); setG(6); }
+});
+document.getElementById('lg-dec').addEventListener('click', function () { setG(g - 1); sp.focus(); });
+document.getElementById('lg-inc').addEventListener('click', function () { setG(g + 1); sp.focus(); });
+Bench.wire(document.getElementById('f'), function () {
+  const p = document.querySelector('input[name=lpitch]:checked');
+  if (!Bench.val('larrive') || !Bench.val('lnights')) return 'Choose your arrival date and nights.';
+  if (!p) return 'Choose a pitch.';
+  if (!Bench.val('lname') || !Bench.val('lemail')) return 'Please give a lead name and email.';
+  return { arrive: Bench.val('larrive'), nights: Bench.val('lnights'), pitch: p.value, guests: String(g), name: Bench.val('lname'), email: Bench.val('lemail') };
+}, 'Pitch reserved');
+})();
+</script>
+</body>
+</html>

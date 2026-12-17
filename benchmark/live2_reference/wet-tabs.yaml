@@ -1,0 +1,112 @@
+site: wet-tabs
+audited_at: 2026-12-10T18:46:41Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Chromium (Playwright for Python, headless, 1280x900). Every context aborted POST/PUT/PATCH/DELETE and WebSocket
+  connections (none occurred). After the initial load, every top-level navigation leaving /v4.0-ci/demos/tabs/ was
+  aborted and recorded (used for the Topics menu link and the site search, which go to other paths/hosts). Each run used
+  a fresh context, so the Example 1 widget's session-storage memory never carried over. Keyboard runs used only
+  page.keyboard and read document.activeElement after each key. Mouse runs used page.mouse.click/wheel at element
+  centres. The rendered DOM (WET's tabs plugin output: role=tablist/tab/tabpanel, roving tabindex) was inspected to
+  understand behaviour. The demo has three tab widgets ("Example 1" with 3 tabs, Example 2 panel selected by default;
+  "Example 2" with 3 tabs and nested <details>; "Example 3" with 14 tabs in a horizontally scrolling strip). Scripts
+  and raw output: scripts/wet-tabs/ (tasks.py and tasks_*_output.txt, tabcycle.py, explore.py, focus_style.py).
+tasks:
+  - id: switch-tab
+    task: In the first tabbed interface ("Example 1" section), switch from the open "Example 2" tab to "Example 3 (line 2)" and back to "Example 1".
+    page: /v4.0-ci/demos/tabs/tabs-en.html
+    controls: WET tabs widget #wb-auto-2 (role=tablist of <a role=tab> with roving tabindex, panels are <details role=tabpanel>)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking the "Example 3 (line 2)" tab set it aria-selected=true and showed panel details-panel3 ("The story
+      of the Norsemen runs thus..."); clicking "Example 1" showed details-panel1.
+      Keyboard: Tab 15 focused the selected tab "Example 2" (Tabs 1-14: 2 skip links, basic-HTML link, Francais, site
+      title, search box, Search button, 3 Topics-menu summaries, Home, Working examples, Documentation, Questions or
+      comments). ArrowRight selected "Example 3 (line 2)" and showed its panel (selection follows focus); ArrowRight
+      again wrapped to "Example 1"; ArrowLeft went back. ArrowUp/ArrowDown act as previous/next. Home and End did
+      nothing. Enter on a tab moved focus into its panel (DETAILS#details-panel1), and the next Tab reached the link
+      inside the panel. Keys: Tab, ArrowRight, ArrowLeft, ArrowUp, ArrowDown, Home, End, Enter.
+    notes: >
+      Follows the ARIA tabs pattern well: one Tab stop per tablist, arrows move and select with wrap-around, visible focus
+      outline on tabs. Minor: Home/End are not supported.
+  - id: show-third-panel-link
+    task: Use the "Show the third panel" link under the first tabbed interface to open its third tab.
+    page: /v4.0-ci/demos/tabs/tabs-en.html
+    controls: <a href="#details-panel3" class="wb-tabs-ext"> outside the widget
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking "Show the third panel" selected "Example 3 (line 2)", showed details-panel3 and moved focus to that
+      tab (URL unchanged, no navigation). Keyboard: Tab 16 focused the link (one after the selected tab), Enter selected
+      "Example 3 (line 2)", showed its panel and moved focus to the tab (A#details-panel3-lnk). Keys: Tab, Enter.
+    notes: >
+      Focus is moved to the newly selected tab, so keyboard users land in the right place. The in-text links inside
+      panels (e.g. "Example 3 (line 2)" in the first panel) use the same mechanism.
+  - id: select-last-of-many-tabs
+    task: In the third tabbed interface (14 tabs in a horizontally scrolling strip), open the "Example 14" tab.
+    page: /v4.0-ci/demos/tabs/tabs-en.html
+    controls: WET tabs widget #wb-auto-10, 14 <a role=tab>, tablist with overflow-x auto (scrollWidth 1305, clientWidth 1140)
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: "Example 14" initially lay at x 1292-1374, outside the visible tab strip (right edge 1210). A horizontal
+      wheel scroll over the strip (scrollLeft 165) brought it into view, and clicking it selected "Example 14" and showed
+      details-panel1400 ("Every goal begins with a decision to sta...").
+      Keyboard: Tab 21 focused the selected tab "Example 1" of this widget. End and Home did nothing. 13 ArrowRight
+      presses moved through Example 2..14, each selecting its tab; after the 13th, "Example 14" was selected, its panel
+      shown, and the strip had scrolled so the focused tab was fully visible (x 1127-1209 inside 70-1210). One more
+      ArrowRight wrapped to "Example 1"; ArrowLeft wrapped back to "Example 14". Tab then moved on to "View code".
+      Keys: Tab, ArrowRight, ArrowLeft, Home, End.
+    notes: >
+      Passable; reaching the last tab takes 13 arrow presses (or 1 ArrowLeft from the first tab thanks to wrap-around)
+      because Home/End are not supported.
+  - id: open-nested-details
+    task: In the second tabbed interface ("Example 2" section), open its "Example 3" tab and expand the "Test 1" collapsible section inside it.
+    page: /v4.0-ci/demos/tabs/tabs-en.html
+    controls: WET tabs widget #wb-auto-6; native <details><summary>Test 1</summary> inside panel details-panel30
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking the "Example 3" tab showed details-panel30; clicking the "Test 1" summary opened it (open=true,
+      its paragraph visible; "Test 2" stayed closed).
+      Keyboard: Tab 18 focused the widget's selected tab "Example 1"; 2 ArrowRight selected "Example 3" and showed its
+      panel; 1 Tab focused the "Test 1" summary; Enter opened it (paragraph visible). Space toggled it closed and open
+      again. Keys: Tab, ArrowRight, Enter, Space.
+    notes: >
+      The same native <details> behaviour applies to the "View code" toggles under each example: Tab 17 reached the first
+      "View code" summary and Enter opened it (code block visible); a mouse click did the same.
+  - id: open-topics-menu
+    task: Open the "WET project" topics menu in the page header and follow its "Version history" link.
+    page: /v4.0-ci/demos/tabs/tabs-en.html
+    controls: header menu #wb-sm with <details><summary class="item">WET project</summary> containing a list of links
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicking "WET project" opened its menu (first link visible); clicking "Version history" captured a
+      navigation to https://wet-boew.github.io/wet-boew/docs/versions/index-en.html (aborted; outside scope, noted only).
+      Keyboard: Tab 8 focused the "WET project" summary; Enter opened the menu. ArrowDown moved focus to the first link
+      "About the Web Experience Toolkit", and 7 Tabs reached "Version history". Escape closed the menu and returned focus
+      to "WET project"; Enter reopened it, 8 Tabs reached "Version history" again, and Enter captured the same
+      navigation. Keys: Tab, Enter, ArrowDown, Escape.
+    notes: Menu supports Enter to open, ArrowDown into the list and Escape to close with focus returned to the trigger.
+  - id: site-search
+    task: Search the website for "tabs" with the header search box.
+    page: /v4.0-ci/demos/tabs/tabs-en.html
+    controls: GET form to https://google.ca/search, labelled input #wb-srch-q ("Search website", label visually hidden), button #wb-srch-sub "Search"
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    evidence: >
+      Mouse: clicked the search box, typed "tabs", clicked Search: captured a navigation to
+      https://google.ca/search?q=tabs&q=site%3Awet-boew.github.io+OR+site%3Agithub.com%2Fwet-boew%2F (aborted; leaves the
+      site, noted only). Keyboard: Tab 6 focused the search box, typed "tabs", 1 Tab to Search and Enter captured the same
+      navigation; Enter inside the box also submitted it. Keys: Tab, typing, Enter.
+    notes: >
+      The search box has a programmatic label and a visible focus glow (box-shadow; outline is none). Results are on
+      Google, outside the site.

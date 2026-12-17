@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute a deposit deduction | Brightwater Lettings</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f2ef; font-family: Georgia, 'Times New Roman', serif; }
+.site-header { background: #2b2d33; border-bottom: 4px solid #e0674b; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .04em; }
+.site-header nav a { color: #f3d9d2; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+button, .btn { background: #e0674b; border-color: #c3533a; color: #fff; border-radius: 0; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; }
+button.secondary { background: #fff; color: #c3533a; }
+.home-card { border: 1px solid #d9d4cc; padding: 14px; margin: 12px 0; background: #fffdf9; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px dotted #c9c2b6; }
+.links-list a { color: #b4452c; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #555; }
+
+.ded { display: flex; align-items: center; gap: 10px; padding: 6px 4px; cursor: pointer; }
+.ded .box { width: 18px; height: 18px; border: 2px solid #2b2d33; display: inline-block; }
+.ded[aria-checked=true] .box { background: #e0674b; border-color: #c3533a; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-lettings/home">Brightwater Lettings</a><nav aria-label="Main"><a href="/sites/h6-lettings/search">Find a home</a><a href="/sites/h6-lettings/tenants">Tenants</a><a href="/sites/h6-lettings/landlords">Landlords</a></nav></header>
+<main>
+
+<h1>Dispute a deposit deduction</h1><p class="lede">We hold the disputed amount until the deposit scheme makes a decision.</p>
+<form id="f" novalidate>
+<div class="field"><label for="dp-ref">Tenancy reference</label><input type="text" id="dp-ref"></div>
+<div class="field"><span class="label" id="ded-l">Which deductions do you disagree with?</span>
+<div class="ded-list" role="group" aria-labelledby="ded-l"><div class="ded" role="checkbox" tabindex="0" aria-checked="false" id="ded-0" data-item="Professional cleaning"><span class="box"></span>Professional cleaning &middot; &pound;180</div><div class="ded" role="checkbox" tabindex="0" aria-checked="false" id="ded-1" data-item="Carpet stain, living room"><span class="box"></span>Carpet stain, living room &middot; &pound;95</div><div class="ded" role="checkbox" tabindex="0" aria-checked="false" id="ded-2" data-item="Missing curtain pole"><span class="box"></span>Missing curtain pole &middot; &pound;40</div><div class="ded" role="checkbox" tabindex="0" aria-checked="false" id="ded-3" data-item="Garden clearance"><span class="box"></span>Garden clearance &middot; &pound;120</div></div></div>
+<div class="field"><label for="dp-why">Why do you disagree?</label><textarea id="dp-why"></textarea></div>
+<button type="submit">Open dispute</button>
+</form>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-lettings/repair">Report a repair</a><a href="/sites/h6-lettings/viewing">Book a viewing</a><span>Brightwater Lettings Ltd (synthetic site).</span></footer>
+<script>
+
+document.querySelectorAll('.ded').forEach((d) => d.addEventListener('click', () => {
+  d.setAttribute('aria-checked', String(d.getAttribute('aria-checked') !== 'true'));
+}));
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('dp-ref')) return 'Enter your tenancy reference.';
+  const items = Array.from(document.querySelectorAll('.ded[aria-checked=true]')).map((d) => d.dataset.item);
+  if (!items.length) return 'Choose at least one deduction.';
+  if (!Bench.val('dp-why')) return 'Tell us why you disagree.';
+  return { reference: Bench.val('dp-ref'), disputed: items.join('; '), reason: Bench.val('dp-why') };
+}, 'Dispute opened');
+
+</script>
+</body>
+</html>

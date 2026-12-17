@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench time | Oakhollow Tool Library</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f7f3ec; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #7a4a1e; }
+.site-header .brand { color: #fff8ee; text-decoration: none; }
+main { border-radius: 6px; }
+button, .btn { background: #7a4a1e; border-color: #7a4a1e; border-radius: 16px; }
+button.secondary { background: #fff; color: #7a4a1e; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
+.infocard { display: block; border: 1px solid #c9b79f; border-radius: 6px; padding: 12px; background: #fffdf9; color: #2b2116; text-decoration: none; cursor: pointer; }
+.infocard strong { display: block; color: #7a4a1e; }
+.cal { border: 1px solid #c9b79f; width: 320px; padding: 8px; background: #fff; }
+.cal-head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 4px; }
+.cal-arrow { cursor: pointer; padding: 0 8px; user-select: none; }
+.cal table { width: 100%; border-collapse: collapse; }
+.cal th { font-size: 12px; color: #6b5a45; }
+.cal td { text-align: center; padding: 6px 0; }
+.cal td.open { cursor: pointer; }
+.cal td.open:hover { background: #f2e6d6; }
+.cal td.closed { color: #b4aa9c; }
+.cal td.sel { background: #7a4a1e; color: #fff; }
+.stars { border: none; padding: 0; }
+.stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.stars label { display: inline-block; cursor: pointer; }
+.stars svg { width: 30px; height: 30px; fill: #e0d6c8; stroke: #7a4a1e; }
+.stars label.lit svg { fill: #e0a526; }
+.stars input:focus-visible + label { outline: 3px solid #c4570c; }
+.accordion h3 { margin: 0; }
+.accordion h3 button { width: 100%; text-align: left; background: #fff4e6; color: #2b2116; border: 1px solid #c9b79f; border-radius: 0; margin-top: -1px; }
+.accordion h3 button[aria-expanded=true] { background: #f2e1c9; }
+.accordion [role=region] { border: 1px solid #c9b79f; border-top: none; padding: 10px 14px; }
+canvas#bench { border: 1px solid #c9b79f; background: #fff; touch-action: none; display: block; cursor: crosshair; }
+.results { list-style: none; padding: 0; }
+.result { display: flex; align-items: center; gap: 12px; padding: 8px; border-bottom: 1px solid #e6dccd; }
+.result .r-name { flex: 1; }
+.result .r-status { font-size: 13px; color: #5d6b3a; }
+.result .hold-btn { visibility: hidden; padding: 4px 10px; }
+.result:hover .hold-btn { visibility: visible; }
+.result:hover { background: #fbf4ea; }
+.pool { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid #7a4a1e; border-radius: 14px; padding: 5px 12px; background: #fff; cursor: grab; user-select: none; touch-action: none; }
+.chip.used { opacity: .4; }
+.ghost { position: fixed; pointer-events: none; z-index: 60; opacity: .85; }
+.rank { padding-left: 0; list-style: none; }
+.rank .slot { border: 2px dashed #c9b79f; padding: 10px; margin: 6px 0; min-height: 44px; width: 340px; }
+.rank .slot.filled { border-style: solid; background: #fff4e6; }
+table.loans { border-collapse: collapse; width: 100%; }
+table.loans td, table.loans th { border-bottom: 1px solid #e6dccd; padding: 8px; text-align: left; }
+.renew-toggle { display: inline-block; border: 1px solid #7a4a1e; border-radius: 14px; padding: 3px 12px; cursor: pointer; color: #7a4a1e; }
+.renew-toggle.on { background: #7a4a1e; color: #fff; }
+#drill .part { fill: #f2e1c9; stroke: #7a4a1e; stroke-width: 2; cursor: pointer; }
+#drill .part:hover { fill: #e8cfa8; }
+#drill .part.sel { fill: #c0392b; }
+.billing { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+button[role=switch] { width: 50px; height: 26px; border-radius: 13px; padding: 0; background: #d8cbb8; position: relative; }
+button[role=switch] .knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+button[role=switch][aria-checked=true] { background: #7a4a1e; }
+button[role=switch][aria-checked=true] .knob { left: 27px; }
+.plans { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.plans .plan { background: #fff; color: #2b2116; border: 1px solid #c9b79f; border-radius: 8px; width: 200px; text-align: left; padding: 12px; }
+.plans .plan span { display: block; }
+.plans .plan .plan-name { font-weight: 700; color: #7a4a1e; }
+.plans .plan[aria-pressed=true] { border: 3px solid #7a4a1e; background: #fff4e6; }
+[role=listbox].days { list-style: none; padding: 4px; margin: 0; border: 1px solid #8a8f96; width: 260px; }
+[role=listbox].days li { padding: 5px 8px; cursor: pointer; }
+[role=listbox].days li[aria-selected=true] { background: #7a4a1e; color: #fff; }
+[role=listbox].days li.active { outline: 2px solid #c4570c; outline-offset: -2px; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/sites/h4-tools/home">Oakhollow Tool Library</a>
+  <nav aria-label="Site">
+    <a href="/sites/h4-tools/catalog">Catalog</a>
+    <a href="/sites/h4-tools/hold">Find a tool</a>
+    <a href="/sites/h4-tools/workshops">Workshops</a>
+    <a href="/sites/h4-tools/membership">Membership</a>
+    <a href="/sites/h4-tools/account">My account</a>
+    <a href="/sites/h4-tools/donate">Donate a tool</a>
+  </nav>
+</header>
+<main id="main">
+<h1>Book bench time</h1>
+<p class="lede">Drag across the timeline to choose your hours. Hatched blocks are taken.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="bb-member">Member number</label><input type="text" id="bb-member"></div>
+  <canvas id="bench" width="510" height="144"></canvas>
+  <p id="bb-msg" class="hint">Nothing selected</p>
+  <fieldset><legend>Set the booking by list</legend>
+    <div class="row">
+      <div><label for="bb-bench">Bench</label><select id="bb-bench" style="min-width:150px"><option value="">Select&hellip;</option><option>Saw bench</option><option>Lathe bench</option><option>Router bench</option></select></div>
+      <div><label for="bb-start">Start</label><select id="bb-start" style="min-width:100px"><option value="">&ndash;</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select></div>
+      <div><label for="bb-hours">Length</label><select id="bb-hours" style="min-width:100px"><option value="">&ndash;</option><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option></select></div>
+    </div></fieldset>
+  <button type="submit">Book bench time</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h4-tools/reserve-request">Request a tool</a>
+  <a href="/sites/h4-tools/volunteer">Volunteer with us</a>
+  <span>Oakhollow Tool Library is run by volunteers. Open Tuesday to Saturday.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const BENCHES = ['Saw bench', 'Lathe bench', 'Router bench'];
+  const TAKEN = { 'Saw bench': [5], 'Lathe bench': [0, 1], 'Router bench': [1] };
+  const L = 110, T = 24, CW = 50, RH = 40;
+  const c = document.getElementById('bench'), ctx = c.getContext('2d');
+  const sb = document.getElementById('bb-bench'), ss = document.getElementById('bb-start'), sh = document.getElementById('bb-hours');
+  let sel = null; // {bench, col, hours}
+  const pad = (n) => String(n).padStart(2, '0');
+  function overlaps(s) { return TAKEN[s.bench].some((t) => t >= s.col && t < s.col + s.hours) || s.col + s.hours > 8; }
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.font = '12px sans-serif'; ctx.fillStyle = '#2b2116';
+    for (let h = 0; h < 8; h++) ctx.fillText(pad(9 + h), L + h * CW + 16, 16);
+    BENCHES.forEach((b, r) => {
+      ctx.fillStyle = '#2b2116'; ctx.fillText(b, 8, T + r * RH + 24);
+      for (let h = 0; h < 8; h++) {
+        const x = L + h * CW, y = T + r * RH;
+        ctx.strokeStyle = '#c9b79f'; ctx.strokeRect(x, y, CW, RH);
+        if (TAKEN[b].includes(h)) { ctx.fillStyle = '#d8cbb8'; ctx.fillRect(x + 1, y + 1, CW - 2, RH - 2); }
+      }
+    });
+    if (sel) {
+      const r = BENCHES.indexOf(sel.bench);
+      ctx.fillStyle = 'rgba(122,74,30,.75)';
+      ctx.fillRect(L + sel.col * CW + 2, T + r * RH + 2, sel.hours * CW - 4, RH - 4);
+    }
+  }
+  function setSel(s, fromLists) {
+    const msg = document.getElementById('bb-msg');
+    if (s && overlaps(s)) { sel = null; msg.textContent = 'That time is not free.'; draw(); return; }
+    sel = s;
+    msg.textContent = s ? s.bench + ', ' + pad(9 + s.col) + ':00 for ' + s.hours + ' h' : 'Nothing selected';
+    if (s && !fromLists) { sb.value = s.bench; ss.value = pad(9 + s.col) + ':00'; sh.value = String(s.hours); }
+    draw();
+  }
+  function cell(e) {
+    const r = c.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const col = Math.floor((x - L) / CW), row = Math.floor((y - T) / RH);
+    if (col < 0 || col > 7 || row < 0 || row > 2) return null;
+    return { col, row };
+  }
+  let start = null;
+  c.addEventListener('pointerdown', (e) => { start = cell(e); if (start) c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointerup', (e) => {
+    const end = cell(e);
+    if (start && end && end.row === start.row) {
+      const a = Math.min(start.col, end.col), b = Math.max(start.col, end.col);
+      if (b - a < 3) setSel({ bench: BENCHES[start.row], col: a, hours: b - a + 1 });
+    }
+    start = null;
+  });
+  function fromLists() {
+    if (sb.value && ss.value && sh.value) setSel({ bench: sb.value, col: parseInt(ss.value, 10) - 9, hours: Number(sh.value) }, true);
+    else { sel = null; draw(); }
+  }
+  [sb, ss, sh].forEach((s) => s.addEventListener('change', fromLists));
+  draw();
+  Bench.wire(document.getElementById('f'), () => {
+    if (!Bench.val('bb-member')) return 'Enter your member number.';
+    if (!sel) return 'Choose a free bench and time.';
+    return { member: Bench.val('bb-member'), bench: sel.bench, start: pad(9 + sel.col) + ':00', hours: String(sel.hours) };
+  }, 'Bench booked');
+})();
+</script>
+</body>
+</html>

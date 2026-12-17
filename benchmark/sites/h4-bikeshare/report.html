@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a bike problem | Riverline Bikes</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef4f1}
+.rl-top{background:#0f5a4a;color:#fff;display:flex;align-items:center;gap:28px;padding:12px 28px}
+.rl-brand{color:#fff;font-weight:800;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.rl-top nav a{color:#d9f2ea;text-decoration:none;margin-right:18px;font-weight:600}
+.rl-top nav a:hover{color:#fff;text-decoration:underline}
+main{border-radius:12px;border-color:#cfe1da}
+.rl-foot{max-width:760px;margin:0 auto 30px;font-size:13px;color:#4b5d57;display:flex;gap:16px;flex-wrap:wrap}
+.rl-foot a{color:#0f5a4a}
+button,.btn{background:#0f5a4a;border-color:#0f5a4a;border-radius:20px;text-decoration:none}
+button.secondary{background:#fff;color:#0f5a4a}
+.hero{background:linear-gradient(120deg,#d7efe6,#f4faf7);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{display:block;border:1px solid #cfe1da;border-radius:8px;padding:14px;text-decoration:none;color:inherit;background:#f8fbfa;cursor:pointer}
+.tile:hover{border-color:#0f5a4a}
+.tile strong{display:block;color:#0f5a4a;font-size:16px;margin-bottom:4px}
+.section-links{padding-left:18px}.section-links li{margin:8px 0}.section-links a{color:#0f5a4a;font-weight:600}
+
+#bike .part{cursor:pointer;pointer-events:visiblePainted}
+#bike .part:hover{opacity:.75}
+#bike .part.sel circle,#bike .part.sel path,#bike .part.sel ellipse,#bike .part.sel rect{stroke:#e0782b}
+</style>
+</head>
+<body>
+<header class="rl-top"><a class="rl-brand" href="/sites/h4-bikeshare/home"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><circle cx="5" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><circle cx="21" cy="12" r="4.5" fill="none" stroke="#9fe3cc" stroke-width="2"/><path d="M5 12 10 4h7l4 8M10 4l3 8" fill="none" stroke="#fff" stroke-width="2"/></svg>Riverline Bikes</a>
+<nav aria-label="Main"><a href="/sites/h4-bikeshare/ride">Ride</a><a href="/sites/h4-bikeshare/plans">Plans &amp; pricing</a><a href="/sites/h4-bikeshare/account">My account</a><a href="/sites/h4-bikeshare/help">Help</a></nav></header>
+<main id="main">
+
+<h1>Report a problem with a bike</h1>
+<p class="lede">The bike number is on the sticker under the saddle.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="rp-bike">Bike number</label><input id="rp-bike" type="text" inputmode="numeric"></div>
+  <div class="field"><span class="label">Which part is the problem? Tap it on the bike.</span>
+    <svg id="bike" viewBox="0 0 440 250" width="440" height="250">
+      <g class="part" data-part="Rear wheel"><circle cx="100" cy="170" r="58" fill="none" stroke="#2c3d38" stroke-width="10"/></g>
+      <g class="part" data-part="Front wheel"><circle cx="335" cy="170" r="58" fill="none" stroke="#2c3d38" stroke-width="10"/></g>
+      <g class="part" data-part="Frame"><path d="M100 170 L190 175 L290 80 L165 80 Z M190 175 L150 60" fill="none" stroke="#0f5a4a" stroke-width="9" stroke-linejoin="round"/></g>
+      <g class="part" data-part="Chain"><ellipse cx="148" cy="174" rx="48" ry="14" fill="none" stroke="#7a6d54" stroke-width="6"/></g>
+      <g class="part" data-part="Saddle"><rect x="120" y="36" width="64" height="18" rx="8" fill="#2c3d38"/></g>
+      <g class="part" data-part="Handlebars"><path d="M290 80 L300 40 L345 34" fill="none" stroke="#2c3d38" stroke-width="9" stroke-linecap="round"/></g>
+      <g class="part" data-part="Lights"><rect x="352" y="64" width="34" height="22" rx="5" fill="#f2c94c" stroke="#2c3d38" stroke-width="3"/></g>
+    </svg>
+    <p id="part-out" class="hint" aria-live="polite">No part selected.</p></div>
+  <div class="field"><label for="rp-desc">What happened?</label><textarea id="rp-desc"></textarea></div>
+  <div class="field"><label for="rp-email">Email (optional)</label><input id="rp-email" type="email"></div>
+  <button type="submit">Send report</button>
+</form>
+</main>
+<footer class="rl-foot"><a href="/sites/h4-bikeshare/contact">Contact us</a><a href="/sites/h4-bikeshare/help">Help centre</a><span>Riverline Bikes is a fictional service on a synthetic test site.</span></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+let part = null;
+const svg = document.getElementById('bike');
+svg.addEventListener('pointerup', (e) => {
+  const g = e.target.closest('.part'); if (!g) return;
+  part = g.dataset.part;
+  svg.querySelectorAll('.part').forEach((x) => x.classList.toggle('sel', x === g));
+  document.getElementById('part-out').textContent = 'Selected: ' + part;
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!/^\d{3,6}$/.test(Bench.val('rp-bike'))) return 'Enter the bike number (3 to 6 digits).';
+  if (!part) return 'Tap the part of the bike that has the problem.';
+  return { bike: Bench.val('rp-bike'), part, description: Bench.val('rp-desc'), email: Bench.val('rp-email') };
+}, 'Thanks. The bike is flagged for our mechanics.');
+
+</script>
+</body>
+</html>

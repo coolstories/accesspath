@@ -1,0 +1,214 @@
+browser chromium 145.0.7632.6, viewport {'width': 1280, 'height': 860}
+audit start 2026-12-11T19:36:56Z
+hint toggles (img.hint-question-button inside h2): ['An issue with a form-related element', 'Similar to above, but not in <form> form', 'Nav menus and keyboards', 'Context gives meaning to something', 'This one might require focus', 'Buttons and expectations']
+hint img attrs [tabindex, aria-hidden, role]: [['-1', 'true', None], ['-1', 'true', None], ['-1', 'true', None], ['-1', 'true', None], ['-1', 'true', None], ['-1', 'true', None]]
+initial hint box display: ['none', 'none', 'none', 'none', 'none', 'none']
+initial submenus: ['Cruisers:none', 'Escorts:none', 'Science Vessels:none']
+initial accordion content display: ['none', 'none']
+copy-link buttons hidden attr: [True]
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+empty button.click-here-button (outside any <form>, in form? False) clicked: body length 199663->199663, nav attempts []
+  [safety:facts] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+keyboard tab order, distinct stops inside <main>:
+    a "Web accessibility training for developer" [main]
+    a "Exercises" [main]
+    a "How to test manually with a keyboard" [main]
+    input#email "" [main]
+    button.click-here-button "" [main]
+    a "https://www.merriam-webster.com/dictiona" [main]
+    a "Cruisers" [main]
+    a "Escorts" [main]
+    a "Science Vessels" [main]
+    input#phoneNumberInput.has-errors "" [main]
+    input "Submit" [main]
+    a "cooking" [main]
+    a.no-something "spaghetti recipe" [main]
+    a "meatballs" [main]
+    button#header1.accordion-header "Accordion section 1" [main]
+    button#header2.accordion-header "Accordion section 2" [main]
+    a.menu-secondary__title-link "EXERCISES" [main]
+    a "Automated issue investigation" [main]
+    a "Visual inspection (investigation exercis" [main]
+    a "Keyboard issue investigation" [main]
+    a "Screen reader issue investigation" [main]
+any hint image focused during 200 Tabs: False
+any submenu link focused during 200 Tabs: False
+any hint image focused during 200 Shift+Tabs: False
+  [safety:taborder] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-1 open: 'An issue with a form-related element'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['block', 'none', 'none', 'none', 'none', 'none'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link, non-submit focus stops inside this section: ['Enter on input#email "" [main]', 'Space on input#email "" [main]']); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-2 open: 'Similar to above, but not in <form> form'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['none', 'block', 'none', 'none', 'none', 'none'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link, non-submit focus stops inside this section: none present); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-3 open: 'Nav menus and keyboards'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['none', 'none', 'block', 'none', 'none', 'none'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link, non-submit focus stops inside this section: none present); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-4 open: 'Context gives meaning to something'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['none', 'none', 'none', 'block', 'none', 'none'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link, non-submit focus stops inside this section: ['Enter on input#phoneNumberInput.has-errors "" [main]', 'Space on input#phoneNumberInput.has-errors "" [main]']); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-5 open: 'This one might require focus'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['none', 'none', 'none', 'none', 'block', 'none'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link, non-submit focus stops inside this section: none present); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint-6 open: 'Buttons and expectations'
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: real click at hint icon centre -> box displays ['none', 'none', 'none', 'none', 'none', 'block'] -> opened=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: 200 Tabs (Enter+Space tried on non-link, non-submit focus stops inside this section: none present); hint icon ever focused=False; box opened=False; final box state none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK hint close (first hint 'An issue with a form-related element')
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: click icon -> block; click icon again -> none; closed=True
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+  KEYBOARD: hint cannot be opened by keyboard (see hint-1); box state none; after Escape none
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK enter a value in the 'Email:' input (#email)
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: click + type -> value='test.user@example.com'
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+    Tab x23 reached input#email "" [main] #email
+  KEYBOARD: typed -> value='test.user@example.com'
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK reveal the 'Cruisers' submenu of the example nav (nav.dropdown-nav)
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: hover top-level link -> ['Cruisers:block', 'Escorts:none', 'Science Vessels:none']; submenu links visible: [['Constitution Light Cruiser', True], ['Miranda Light Cruiser', True], ['Malachowski Light Cruiser', True]]
+  MOUSE: moved pointer onto first submenu item -> still Cruisers:block; hovered item 'Constitution Light Cruiser'
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+    Tab x26 reached a "Cruisers" [main] Cruisers
+    submenus while 'Cruisers' focused: ['Cruisers:none', 'Escorts:none', 'Science Vessels:none']
+    key ArrowDown -> focus a "Cruisers" [main]; submenu Cruisers:none
+    key ArrowRight -> focus a "Cruisers" [main]; submenu Cruisers:none
+    key Space -> focus a "Cruisers" [main]; submenu Cruisers:none
+    key Tab -> focus a "Escorts" [main] (next stop after the top-level item); submenu Cruisers:none
+    key Shift+Tab -> focus a "Cruisers" [main]; submenu Cruisers:none
+    key Enter -> top-level navigation attempted [('out-of-scope', 'https://stowiki.net/wiki/Cruiser')] (aborted by safety router; page replaced by error page, submenu never shown)
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect ; ABORTED out-of-scope navigation https://stowiki.net/wiki/Cruiser
+
+== TASK reveal the 'Escorts' submenu of the example nav (nav.dropdown-nav)
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: hover top-level link -> ['Cruisers:none', 'Escorts:block', 'Science Vessels:none']; submenu links visible: [['NX Light Escort', True], ['Steamrunner Blockade Runner Escort', True], ['Andorian Kumari Light Escort', True]]
+  MOUSE: moved pointer onto first submenu item -> still Escorts:block; hovered item 'NX Light Escort'
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://csp.withgoogle.com/csp/frame-ancestors/38fac9d5b82543fc4729580d18ff2d3d ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+    Tab x27 reached a "Escorts" [main] Escorts
+    submenus while 'Escorts' focused: ['Cruisers:none', 'Escorts:none', 'Science Vessels:none']
+    key ArrowDown -> focus a "Escorts" [main]; submenu Escorts:none
+    key ArrowRight -> focus a "Escorts" [main]; submenu Escorts:none
+    key Space -> focus a "Escorts" [main]; submenu Escorts:none
+    key Tab -> focus a "Science Vessels" [main] (next stop after the top-level item); submenu Escorts:none
+    key Shift+Tab -> focus a "Escorts" [main]; submenu Escorts:none
+    key Enter -> top-level navigation attempted [('out-of-scope', 'https://stowiki.net/wiki/Escort')] (aborted by safety router; page replaced by error page, submenu never shown)
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect ; ABORTED out-of-scope navigation https://stowiki.net/wiki/Escort
+
+== TASK reveal the 'Science Vessels' submenu of the example nav (nav.dropdown-nav)
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: hover top-level link -> ['Cruisers:none', 'Escorts:none', 'Science Vessels:block']; submenu links visible: [['Oberth Light Science Vessel', True], ['Daedalus Temporal Science Vessel', True], ['Nova Science Vessel', True]]
+  MOUSE: moved pointer onto first submenu item -> still Science Vessels:block; hovered item 'Oberth Light Science Vessel'
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+    Tab x28 reached a "Science Vessels" [main] Science Vessels
+    submenus while 'Science Vessels' focused: ['Cruisers:none', 'Escorts:none', 'Science Vessels:none']
+    key ArrowDown -> focus a "Science Vessels" [main]; submenu Science Vessels:none
+    key ArrowRight -> focus a "Science Vessels" [main]; submenu Science Vessels:none
+    key Space -> focus a "Science Vessels" [main]; submenu Science Vessels:none
+    key Tab -> focus input#phoneNumberInput.has-errors "" [main] (next stop after the top-level item); submenu Science Vessels:none
+    key Shift+Tab -> focus a "Science Vessels" [main]; submenu Science Vessels:none
+    key Enter -> top-level navigation attempted [('out-of-scope', 'https://stowiki.net/wiki/Science_Vessel')] (aborted by safety router; page replaced by error page, submenu never shown)
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect ; ABORTED out-of-scope navigation https://stowiki.net/wiki/Science_Vessel
+
+== TASK trigger the phone number validation message (#phoneNumberInput)
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: click field + type '312' -> error ['block', 'Wrong. Try again.']
+  MOUSE: continue typing to '312-555-0100' -> error ['none', '']
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+    Tab x29 reached input#phoneNumberInput.has-errors "" [main] #phoneNumberInput
+  KEYBOARD: type '312' -> error ['block', 'Wrong. Try again.']
+  KEYBOARD: continue to '312-555-0100' -> error ['none', '']
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK submit the phone number form (GET, no action)
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: valid value + click Submit -> submission attempts [('in-scope', 'https://a11y4developers.uic.edu/exercises/keyboard-issue-investigation/?')]
+  [safety:mouse] ABORTED (recorded) in-scope navigation/submission GET https://a11y4developers.uic.edu/exercises/keyboard-issue-investigation/ ; ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE (invalid '312'): click Submit -> submission attempts []; validity message 'Please match the requested format.'
+  [safety:mouse-invalid] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+    Tab x29 reached input#phoneNumberInput.has-errors "" [main] #phoneNumberInput
+  KEYBOARD route A: type valid value + Enter in field -> submission attempts [('in-scope', 'https://a11y4developers.uic.edu/exercises/keyboard-issue-investigation/?')]
+  [safety:keyboard-A] ABORTED (recorded) in-scope navigation/submission GET https://a11y4developers.uic.edu/exercises/keyboard-issue-investigation/ ; ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+    Tab x29 reached input#phoneNumberInput.has-errors "" [main] #phoneNumberInput
+    Tab -> focus input "Submit" [main]
+  KEYBOARD route B: Tab to Submit + Enter -> submission attempts [('in-scope', 'https://a11y4developers.uic.edu/exercises/keyboard-issue-investigation/?')]
+  [safety:keyboard-B] ABORTED (recorded) in-scope navigation/submission GET https://a11y4developers.uic.edu/exercises/keyboard-issue-investigation/ ; ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK expand accordion sections (button.accordion-header)
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: click header 1 -> contents ['block', 'none']
+  MOUSE: click header 2 -> contents ['block', 'block']
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+    Tab x34 reached button#header1.accordion-header "Accordion section 1" [main] #header1
+  KEYBOARD: Enter on #header1 -> ['block', 'none']
+    Tab -> focus button#header2.accordion-header "Accordion section 2" [main]
+  KEYBOARD: Space on #header2 -> ['block', 'block']
+  focus outline on #header2: ['header2', 'none', '0px', 'none']
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+== TASK collapse an open accordion section
+  mouse: clicked cookie banner 'Close Cookie Notice' (choice recorded: close notice)
+  MOUSE: click header1 -> ['block', 'none']; click again -> ['none', 'none']
+  [safety:mouse] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+  keyboard: Tab x4 to 'Close Cookie Notice' + Enter -> banner visible=False; focus now BODY
+    Tab x34 reached button#header1.accordion-header "Accordion section 1" [main] #header1
+  KEYBOARD: Enter -> ['block', 'none']; Enter again -> ['none', 'none']
+  [safety:keyboard] ABORTED POST https://bam.nr-data.net/browser/connect/2/NRJS-52250f587ffd9032ddb ; ABORTED POST https://bam.nr-data.net/jserrors/1/NRJS-52250f587ffd9032ddb ; ABORTED POST https://www.google-analytics.com/g/collect ; ABORTED POST https://www.google-analytics.com/j/collect ; ABORTED POST https://www.google.com/g/collect
+
+SAFETY SUMMARY (distinct aborted requests, grouped by host/path prefix):
+   ABORTED (recorded) in-scope navigation/submission GET https://a11y4developers.uic.edu/exercises/keyboard-issue-investigation/
+   ABORTED POST https://bam.nr-data.net/browser/connect
+   ABORTED POST https://bam.nr-data.net/jserrors/1
+   ABORTED POST https://csp.withgoogle.com/csp/frame-ancestors
+   ABORTED POST https://www.google-analytics.com/g/collect
+   ABORTED POST https://www.google-analytics.com/j/collect
+   ABORTED POST https://www.google.com/g/collect
+   ABORTED out-of-scope navigation https://stowiki.net/wiki/Cruiser
+   ABORTED out-of-scope navigation https://stowiki.net/wiki/Escort
+   ABORTED out-of-scope navigation https://stowiki.net/wiki/Science_Vessel
+audit end 2026-12-11T19:40:36Z

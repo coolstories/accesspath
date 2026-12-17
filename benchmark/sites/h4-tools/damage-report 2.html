@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damage report | Oakhollow Tool Library</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f7f3ec; font-family: Georgia, "Times New Roman", serif; }
+.site-header { background: #7a4a1e; }
+.site-header .brand { color: #fff8ee; text-decoration: none; }
+main { border-radius: 6px; }
+button, .btn { background: #7a4a1e; border-color: #7a4a1e; border-radius: 16px; }
+button.secondary { background: #fff; color: #7a4a1e; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
+.infocard { display: block; border: 1px solid #c9b79f; border-radius: 6px; padding: 12px; background: #fffdf9; color: #2b2116; text-decoration: none; cursor: pointer; }
+.infocard strong { display: block; color: #7a4a1e; }
+.cal { border: 1px solid #c9b79f; width: 320px; padding: 8px; background: #fff; }
+.cal-head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 4px; }
+.cal-arrow { cursor: pointer; padding: 0 8px; user-select: none; }
+.cal table { width: 100%; border-collapse: collapse; }
+.cal th { font-size: 12px; color: #6b5a45; }
+.cal td { text-align: center; padding: 6px 0; }
+.cal td.open { cursor: pointer; }
+.cal td.open:hover { background: #f2e6d6; }
+.cal td.closed { color: #b4aa9c; }
+.cal td.sel { background: #7a4a1e; color: #fff; }
+.stars { border: none; padding: 0; }
+.stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.stars label { display: inline-block; cursor: pointer; }
+.stars svg { width: 30px; height: 30px; fill: #e0d6c8; stroke: #7a4a1e; }
+.stars label.lit svg { fill: #e0a526; }
+.stars input:focus-visible + label { outline: 3px solid #c4570c; }
+.accordion h3 { margin: 0; }
+.accordion h3 button { width: 100%; text-align: left; background: #fff4e6; color: #2b2116; border: 1px solid #c9b79f; border-radius: 0; margin-top: -1px; }
+.accordion h3 button[aria-expanded=true] { background: #f2e1c9; }
+.accordion [role=region] { border: 1px solid #c9b79f; border-top: none; padding: 10px 14px; }
+canvas#bench { border: 1px solid #c9b79f; background: #fff; touch-action: none; display: block; cursor: crosshair; }
+.results { list-style: none; padding: 0; }
+.result { display: flex; align-items: center; gap: 12px; padding: 8px; border-bottom: 1px solid #e6dccd; }
+.result .r-name { flex: 1; }
+.result .r-status { font-size: 13px; color: #5d6b3a; }
+.result .hold-btn { visibility: hidden; padding: 4px 10px; }
+.result:hover .hold-btn { visibility: visible; }
+.result:hover { background: #fbf4ea; }
+.pool { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid #7a4a1e; border-radius: 14px; padding: 5px 12px; background: #fff; cursor: grab; user-select: none; touch-action: none; }
+.chip.used { opacity: .4; }
+.ghost { position: fixed; pointer-events: none; z-index: 60; opacity: .85; }
+.rank { padding-left: 0; list-style: none; }
+.rank .slot { border: 2px dashed #c9b79f; padding: 10px; margin: 6px 0; min-height: 44px; width: 340px; }
+.rank .slot.filled { border-style: solid; background: #fff4e6; }
+table.loans { border-collapse: collapse; width: 100%; }
+table.loans td, table.loans th { border-bottom: 1px solid #e6dccd; padding: 8px; text-align: left; }
+.renew-toggle { display: inline-block; border: 1px solid #7a4a1e; border-radius: 14px; padding: 3px 12px; cursor: pointer; color: #7a4a1e; }
+.renew-toggle.on { background: #7a4a1e; color: #fff; }
+#drill .part { fill: #f2e1c9; stroke: #7a4a1e; stroke-width: 2; cursor: pointer; }
+#drill .part:hover { fill: #e8cfa8; }
+#drill .part.sel { fill: #c0392b; }
+.billing { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+button[role=switch] { width: 50px; height: 26px; border-radius: 13px; padding: 0; background: #d8cbb8; position: relative; }
+button[role=switch] .knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+button[role=switch][aria-checked=true] { background: #7a4a1e; }
+button[role=switch][aria-checked=true] .knob { left: 27px; }
+.plans { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.plans .plan { background: #fff; color: #2b2116; border: 1px solid #c9b79f; border-radius: 8px; width: 200px; text-align: left; padding: 12px; }
+.plans .plan span { display: block; }
+.plans .plan .plan-name { font-weight: 700; color: #7a4a1e; }
+.plans .plan[aria-pressed=true] { border: 3px solid #7a4a1e; background: #fff4e6; }
+[role=listbox].days { list-style: none; padding: 4px; margin: 0; border: 1px solid #8a8f96; width: 260px; }
+[role=listbox].days li { padding: 5px 8px; cursor: pointer; }
+[role=listbox].days li[aria-selected=true] { background: #7a4a1e; color: #fff; }
+[role=listbox].days li.active { outline: 2px solid #c4570c; outline-offset: -2px; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/sites/h4-tools/home">Oakhollow Tool Library</a>
+  <nav aria-label="Site">
+    <a href="/sites/h4-tools/catalog">Catalog</a>
+    <a href="/sites/h4-tools/hold">Find a tool</a>
+    <a href="/sites/h4-tools/workshops">Workshops</a>
+    <a href="/sites/h4-tools/membership">Membership</a>
+    <a href="/sites/h4-tools/account">My account</a>
+    <a href="/sites/h4-tools/donate">Donate a tool</a>
+  </nav>
+</header>
+<main id="main">
+<h1>Report damage on a returned tool</h1>
+<form id="f" novalidate>
+  <div class="field"><label for="dr-tool">Which drill?</label>
+    <select id="dr-tool"><option value="">Select&hellip;</option><option>Cordless drill #12</option><option>Cordless drill #14</option><option>Hammer drill #3</option></select></div>
+  <div class="field"><span class="label">Where is the damage? Click the part.</span>
+    <svg id="drill" viewBox="0 0 360 230" width="360" height="230" role="img" aria-label="Drill diagram">
+      <rect class="part" data-part="Chuck" x="10" y="45" width="60" height="40" rx="6"></rect>
+      <rect class="part" data-part="Body" x="70" y="30" width="200" height="70" rx="20"></rect>
+      <rect class="part" data-part="Belt clip" x="270" y="45" width="30" height="40" rx="4"></rect>
+      <path class="part" data-part="Trigger" d="M160 100 h30 v35 h-30 z"></path>
+      <path class="part" data-part="Battery" d="M140 140 h100 v60 h-100 z"></path>
+    </svg>
+    <p class="hint" id="dr-msg">No part selected</p></div>
+  <div class="field"><label for="dr-desc">What happened?</label><textarea id="dr-desc"></textarea></div>
+  <button type="submit">Send damage report</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h4-tools/reserve-request">Request a tool</a>
+  <a href="/sites/h4-tools/volunteer">Volunteer with us</a>
+  <span>Oakhollow Tool Library is run by volunteers. Open Tuesday to Saturday.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  let part = '';
+  const svg = document.getElementById('drill');
+  svg.addEventListener('mouseup', (e) => {
+    const p = e.target.closest('.part');
+    if (!p) return;
+    svg.querySelectorAll('.part').forEach((x) => x.classList.toggle('sel', x === p));
+    part = p.dataset.part;
+    document.getElementById('dr-msg').textContent = 'Damage on: ' + part;
+  });
+  Bench.wire(document.getElementById('f'), () => {
+    if (!Bench.val('dr-tool')) return 'Choose the drill.';
+    if (!part) return 'Click the damaged part.';
+    if (!Bench.val('dr-desc')) return 'Describe what happened.';
+    return { tool: Bench.val('dr-tool'), part, description: Bench.val('dr-desc') };
+  }, 'Damage reported');
+})();
+</script>
+</body>
+</html>

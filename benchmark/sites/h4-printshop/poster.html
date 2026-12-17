@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster printing | Inkwell Lane Print &amp; Copy</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f2f5; font-family: "Helvetica Neue", Arial, sans-serif; }
+.site-header { background: #232129; border-bottom: 4px solid #c2186b; }
+.site-header .brand { color: #fff; font-weight: 800; text-decoration: none; font-size: 18px; text-transform: uppercase; letter-spacing: 1px; }
+.site-header nav a { color: #f1d6e4; }
+main { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+button, .btn { background: #c2186b; border-color: #c2186b; border-radius: 0; text-transform: uppercase; letter-spacing: .5px; font-size: 13px; padding: 10px 18px; }
+button.secondary { background: #fff; color: #c2186b; }
+.cat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.cat a { display: block; border: 1px solid #ddd; padding: 16px; color: #232129; text-decoration: none; font-weight: 700; }
+.cat a span { display: block; font-weight: 400; color: #666; font-size: 13px; }
+#po-canvas { border: 1px solid #ddd; display: block; margin-bottom: 8px; cursor: default; }</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h4-printshop/home">Inkwell Lane Print &amp; Copy</a><nav aria-label="Main"><a href="/sites/h4-printshop/products">Products</a><a href="/sites/h4-printshop/reorder">Reorder</a><a href="/sites/h4-printshop/pickup">Collection times</a><a href="/sites/h4-printshop/proof">Approve a proof</a></nav></header>
+<main id="main">
+
+<h1>Poster printing</h1>
+<p class="lede">Printed on our wide-format press, ready the next working day.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label">Size</span>
+    <p class="hint">Drag the corner handle to resize the preview, or choose a size from the list.</p>
+    <canvas id="po-canvas" width="420" height="420"></canvas>
+    <div><label for="po-size">Poster size</label>
+    <select id="po-size"><option value="">Choose a size</option><option value="A3">A3 (297 by 420 mm)</option><option value="A2">A2 (420 by 594 mm)</option>
+      <option value="A1">A1 (594 by 841 mm)</option><option value="A0">A0 (841 by 1189 mm)</option></select></div></div>
+  <fieldset><legend>Paper</legend>
+    <label><input type="radio" name="po-paper" value="Satin"> Satin</label>
+    <label><input type="radio" name="po-paper" value="Matte"> Matte</label>
+    <label><input type="radio" name="po-paper" value="Heavy gloss"> Heavy gloss</label></fieldset>
+  <div class="field"><label for="po-copies">Copies</label><select id="po-copies"><option>1</option><option>2</option><option>5</option><option>10</option></select></div>
+  <button type="submit">Print my poster</button>
+</form>
+</main>
+<footer class="site-footer"><p>Inkwell Lane Print &amp; Copy, open Monday to Saturday 8:00 to 18:00. Same-day printing on orders before 11:00.</p></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+var W = { A3: 100, A2: 140, A1: 200, A0: 280 }, ORDER = ['A3', 'A2', 'A1', 'A0'];
+var cv = document.getElementById('po-canvas'), cx = cv.getContext('2d'), sel = document.getElementById('po-size');
+var preview = 'A3', dragging = false;
+function dims(k) { return [W[k], Math.round(W[k] * 1.414)]; }
+function draw() {
+  cx.clearRect(0, 0, 420, 420); cx.fillStyle = '#f7f7f9'; cx.fillRect(0, 0, 420, 420);
+  var d = dims(preview);
+  cx.fillStyle = sel.value ? '#fde7f1' : '#ffffff'; cx.strokeStyle = '#c2186b'; cx.lineWidth = 2;
+  cx.fillRect(10, 10, d[0], d[1]); cx.strokeRect(10, 10, d[0], d[1]);
+  cx.fillStyle = '#232129'; cx.font = '14px sans-serif'; cx.fillText(preview, 20, 32);
+  cx.fillStyle = '#c2186b'; cx.fillRect(10 + d[0] - 7, 10 + d[1] - 7, 14, 14);
+}
+function nearest(w) { var best = 'A3'; ORDER.forEach(function (k) { if (Math.abs(W[k] - w) < Math.abs(W[best] - w)) best = k; }); return best; }
+function pos(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+cv.addEventListener('mousedown', function (e) {
+  var p = pos(e), d = dims(preview);
+  if (Math.abs(p[0] - (10 + d[0])) <= 12 && Math.abs(p[1] - (10 + d[1])) <= 12) { dragging = true; e.preventDefault(); }
+});
+window.addEventListener('mousemove', function (e) { if (!dragging) return; preview = nearest(pos(e)[0] - 10); draw(); });
+window.addEventListener('mouseup', function () { if (!dragging) return; dragging = false; sel.value = preview; draw(); });
+sel.addEventListener('change', function () { if (sel.value) preview = sel.value; draw(); });
+draw();
+Bench.wire(document.getElementById('f'), function () {
+  var paper = document.querySelector('input[name=po-paper]:checked');
+  if (!sel.value) return 'Choose a poster size.';
+  if (!paper) return 'Choose a paper.';
+  return { size: sel.value, paper: paper.value, copies: Bench.val('po-copies') };
+}, 'Poster order placed');
+
+</script>
+</body>
+</html>

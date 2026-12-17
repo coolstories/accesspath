@@ -1,0 +1,247 @@
+site: bbc-co-uk
+audited_at: "2026-12-11T19:27:14Z"
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+method_notes: >
+  Playwright Chromium 145.0.7632.6 (headless), viewport 1280x860, locale en-GB, a new browser
+  context and page for every mouse run and every keyboard run, start URL https://www.bbc.co.uk/,
+  scope host www.bbc.co.uk with prefix "/". Safety routing (scripts/bbc-co-uk/safety_bbc.py) is set
+  on every context. It aborts and logs every POST/PUT/PATCH/DELETE, closes the page on any WebSocket
+  (none seen), and aborts and logs top-level navigations that leave scope.
+  GEO REDIRECT: the audit machine has a non-UK IP. GET https://www.bbc.co.uk/userinfo returns
+  {"X-Country":"us","X-Ip_is_uk_combined":"no"}, and the page's own "international-redirect" code then
+  sends the browser to https://www.bbc.com/, which is out of scope. The first recon run recorded that
+  navigation and aborted it, leaving a blank page. This is geography routing, not a bot challenge: no
+  challenge or refusal page was seen. The harness therefore aborts that single geo-lookup GET. The
+  page's own fallback (its state maps skipLocationCheck to userLocationData.error) then keeps the
+  www.bbc.co.uk homepage. No response was faked and no header or cookie was changed. The server
+  still renders the non-UK flavour of the page: most global-nav links point to www.bbc.com, the
+  "Search BBC" link points to https://www.bbc.com/search?d=HOMEPAGE_PS, and the schedules page title
+  says "BBC News North America". No cookie or consent banner appeared in any run, so no consent choice
+  was made. The footer button "Do not share or sell my info" is a privacy control and was not
+  treated as a task.
+  Aborted attempts: 2 top-level navigations to https://www.bbc.com/search?d=HOMEPAGE_PS (search
+  task, 1 mouse and 1 keyboard). There were also POST beacons from the embedded video player
+  (smp-toucan stats to r.bbci.co.uk, empty body) in each portrait-video run. The player and the modal
+  kept working without them.
+  Files read: the served homepage HTML (source/home_served.html), the rendered DOM
+  (source/home_rendered.html), and the BBC static bundles for global navigation, promo carousel,
+  portrait-video modal and experience, uas (watchlist) button and sign-in prompt (source/*.js, from
+  static.files.bbci.co.uk). The global-navigation bundle closes the drawer on Escape. The
+  portrait-video modal adds a document keydown listener that closes it on Escape.
+  Scripts: scripts/bbc-co-uk/audit.py, with raw output of the final run in audit_output.txt.
+  Keyboard runs use only page.keyboard.press (Tab, Shift+Tab, Enter, Space, Escape, ArrowDown).
+  page.evaluate is used only to read state; it reports document.activeElement, following shadow-root
+  activeElement into the video player.
+tasks:
+  - id: more-menu-open
+    task: Open the global navigation "More menu" (the ... button) to show the overflow section links.
+    page: /
+    controls: >
+      header nav[aria-label=BBC] a[role=button][href="#global-navigation-more-menu"][aria-controls=global-navigation-menu][aria-expanded=false][aria-haspopup=true]
+      with visually hidden text "More menu". A second identical control is hidden at 1280px. It opens the
+      drawer div#global-navigation-more-menu, which shows Culture, Future, Music, TV, Weather and Sounds.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click on the ... icon (1032,32). aria-expanded changes to true on both buttons, the drawer
+      grows from 0 to 64px high, and the visible links are Culture, Future, Music, TV, Weather and
+      Sounds. KEYBOARD: from a fresh page, 12 Tabs (BBC Homepage, Skip to content, Accessibility Help,
+      Sign in, Home, News, Sport, Earth, Reel, Worklife, Travel) reach A[role=button] "More menu". The
+      overflow links hidden in the main bar are not in the Tab order. Enter opens the drawer
+      (aria-expanded=true, same 6 links visible) and moves focus to the first drawer link "Culture".
+    judgement: ""
+    notes: >
+      Space on the focused More menu control does not open the drawer. It scrolls the page instead
+      (scrollY 0 to 820, focus stays on the button). The control is an <a role=button> that only
+      handles Enter. This is an ARIA button-pattern gap, but Enter works, so the task is not blocked.
+  - id: more-menu-follow-tv-link
+    task: From the opened More menu, follow the "TV" link to the TV schedules page.
+    page: /
+    controls: >
+      div#global-navigation-more-menu ul > li > a[href="https://www.bbc.co.uk/schedules/p00fzl9m"] "TV".
+      It is the only overflow link inside the prefix; the others go to www.bbc.com except Sounds.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: click More menu, then click "TV". The page loads https://www.bbc.co.uk/schedules/p00fzl9m,
+      title "BBC News North America - Schedules". KEYBOARD: Tab x12 to More menu, then Enter (focus
+      moves to Culture). Tab x3 goes Future, Music, TV. Enter on TV loads the same URL with the same
+      title. No safety aborts.
+    judgement: ""
+    notes: >
+      Focus moves into the drawer on open, so its links come right after the trigger in the Tab order.
+  - id: more-menu-close
+    task: Close the opened More menu drawer.
+    page: /
+    controls: >
+      div#global-navigation-more-menu button[type=button] containing visually hidden "Close menu"
+      (X icon). The trigger a[role=button] toggles the drawer. The global-navigation bundle also has an
+      Escape keydown handler.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Close menu button); Escape also works"
+    evidence: >
+      MOUSE: after opening, a click on the X "Close menu" sets aria-expanded=false and the drawer goes
+      back to 0px high with no visible links. KEYBOARD: Tab to More menu, Enter to open (focus on
+      Culture), Escape closes it (aria-expanded=false, drawer 0px) and returns focus to the More menu
+      button. Enter reopens it. Tab x6 (Culture, Future, Music, TV, Weather, Sounds) reaches
+      BUTTON "Close menu". Enter closes the drawer and focus returns to More menu.
+    judgement: ""
+    notes: ""
+  - id: site-search-open
+    task: Open the BBC site search from the header "Search BBC" control.
+    page: /
+    controls: >
+      div[role=search][aria-label="Search BBC"] > a[href="https://www.bbc.com/search?d=HOMEPAGE_PS"]
+      "Search BBC". It is a link to a separate search page, not an inline search field.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: a click on "Search BBC" starts a top-level navigation to
+      https://www.bbc.com/search?d=HOMEPAGE_PS. The safety router aborted it as out of scope, and the
+      page showed chrome-error. KEYBOARD: 13 Tabs reach A "Search BBC"; Enter starts the identical
+      navigation to https://www.bbc.com/search?d=HOMEPAGE_PS, aborted and logged the same way.
+    judgement: >
+      The observable outcome is taken as starting navigation to the search page. Mouse and keyboard
+      produced the identical request, so the keyboard result is passable. The search form and results
+      themselves are on www.bbc.com, outside the www.bbc.co.uk prefix, at least in the non-UK
+      rendering served to this auditor. Typing a query and submitting it was therefore not audited.
+    notes: >
+      A UK-rendered page may link to an in-scope www.bbc.co.uk/search. That could not be observed from
+      this IP without spoofing location.
+  - id: video-carousel-next
+    task: Advance "The video playlist" carousel with its Next control.
+    page: /
+    controls: >
+      button[type=button][data-testid=carousel-next-button][name=Next] with visually hidden label
+      "Next, 2 to 7 of 18" (chevron icon), in the "The video playlist" section (18 portrait-video
+      cards; 6 visible at 1280px).
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: a click on Next changes the label to "Next, 3 to 8 of 18" and Previous to "Previous, 1 to
+      6 of 18" (now enabled). The first card moves from x=16 to x=-174. KEYBOARD: 110 Tabs from page
+      load reach BUTTON carousel-next-button "Next, 2 to 7 of 18"; it comes before the cards in the
+      Tab order. Enter gives "Next, 3 to 8 of 18" with the first card at x=-174, and focus stays on
+      Next. Space then gives "Next, 4 to 9 of 18" with the first card at x=-364.
+    judgement: ""
+    notes: >
+      Off-screen cards (7 to 18) are not in the Tab order. Tabbing past the 6th visible card leaves the
+      carousel ("Most popular on BBC iPlayer"), and Tab does not scroll the carousel. Keyboard users
+      reach later clips with the Next button, or with the next-item control inside the video modal.
+  - id: video-carousel-previous
+    task: Move "The video playlist" carousel back with its Previous control.
+    page: /
+    controls: >
+      button[type=button][data-testid=carousel-previous-button][name=Previous]. It is disabled at the
+      start and enabled after Next; its label becomes "Previous, 1 to 6 of 18" and so on.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: after Next, a click on Previous gives back "Next, 2 to 7 of 18", Previous is disabled again,
+      and the first card is back at x=16. KEYBOARD: after Enter and Space on Next ("4 to 9"), Shift+Tab
+      focuses BUTTON carousel-previous-button "Previous, 2 to 7 of 18". Enter gives "Next, 3 to 8 of
+      18" with the first card at x=-174, and focus stays on Previous.
+    judgement: ""
+    notes: ""
+  - id: portrait-video-open
+    task: Open a clip from "The video playlist" in the portrait video modal.
+    page: /
+    controls: >
+      Card buttons (button, no type) inside the playlist list, each with visually hidden text such as
+      "The woman erasing 250 tattoos on her body. 00:01:32, play video". Activating one opens a modal:
+      #root gets the inert attribute, body overflow is hidden, and inside are
+      button[data-testid=close-modal] "Close Modal", an smp-toucan-player and the
+      previous/next item buttons.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: a click on the first card opens the modal. close-modal is visible, #root is inert, the
+      video plays, and focus is on "Close Modal". KEYBOARD: 111 Tabs reach the first card BUTTON
+      "1:32 The woman erasing 250 tattoos ... play video". Enter opens the modal with focus on Close
+      Modal. Space on the card in a separate fresh run also opens it. Tab inside the modal moves
+      through Play next item and then the player's shadow-DOM controls (Pause, Skip back 10 seconds,
+      Skip forward 10 seconds, playback speed, subtitles). Focus stays in the modal because the page
+      behind is inert.
+    judgement: ""
+    notes: >
+      Each run had player stats POST beacons to r.bbci.co.uk aborted. They did not affect the modal.
+  - id: portrait-video-next-clip
+    task: Inside the portrait video modal, move to the next clip.
+    page: /
+    controls: >
+      Modal button with accessible name "Play next item, item 2 of 18, Do you socialise with your
+      colleagues?, 00:01:03" (down chevron). There is also a "Play previous item" button, disabled on
+      item 1.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control"
+    evidence: >
+      MOUSE: a click on the down chevron moves to item 2. The next label becomes "Play next item, item
+      3 of 18, 'A laser in the wrong hands...'" and the previous label becomes "Play previous item,
+      item 1 of 18, The woman erasing...". KEYBOARD: with the modal open (focus on Close Modal), Tab
+      reaches "Play next item, item 2 of 18". Enter gives the same state change (next = item 3,
+      previous = item 1), and focus stays on the button.
+    judgement: ""
+    notes: >
+      ArrowDown inside the modal does nothing; there is no arrow-key shortcut. The buttons are the
+      keyboard route, as for the mouse.
+  - id: portrait-video-close
+    task: Close the portrait video modal.
+    page: /
+    controls: >
+      button[type=button][data-testid=close-modal] "Close Modal" (top-right X). The modal bundle also
+      has a document keydown listener for Escape.
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control (Enter on focused Close Modal); Escape also works"
+    evidence: >
+      MOUSE: a click on X closes the modal (close-modal gone, #root no longer inert), and focus returns
+      to a playlist card. KEYBOARD: in the run where the next clip was played, Escape closed the modal
+      and focus returned to a playlist card. In a separate fresh run: Tab x111, Space opens the modal
+      with focus on Close Modal, and Enter closes it. Focus returns to the first card
+      "1:32 The woman erasing...".
+    judgement: ""
+    notes: ""
+  - id: watchlist-signin-prompt
+    task: Activate an iPlayer "Watchlist" button, which shows a sign-in prompt when signed out, and dismiss the prompt.
+    page: /
+    controls: >
+      button[type=button][data-testid=uas-button][aria-expanded=false] "Watchlist" with visually hidden
+      text "Add Strike to your Watchlist in iPlayer" ("Most popular on BBC iPlayer" section). When signed
+      out it opens div[role=dialog][aria-modal=true][aria-labelledby=modal-heading] "One account
+      connects all of the BBC". The dialog has Sign in, Register, Continue with Google (links to
+      session.bbc.co.uk, not followed) and button[data-testid=dismiss] "Maybe later".
+    mouse: completed
+    keyboard: passable
+    blocked_at: ""
+    keyboard_route: "same control; dismiss via Maybe later button or Escape"
+    evidence: >
+      MOUSE: a click on Watchlist opens the dialog, with focus on "Sign in". A click on "Maybe later"
+      closes it, and focus returns to the Watchlist button. No request was sent and nothing was
+      aborted. KEYBOARD: 119 Tabs reach BUTTON uas-button "Watchlist Add Strike to your Watchlist in
+      iPlayer". Enter opens the dialog with focus on Sign in. Tab cycles inside the dialog: Register,
+      Continue with Google, Maybe later, then back to Sign in, so focus stays in the dialog. Enter on
+      "Maybe later" closes it and focus returns to Watchlist. In a separate fresh run Space opens the
+      dialog and Escape closes it, with focus back on Watchlist.
+    judgement: >
+      Signing in was not performed (no logins). The observable outcome is the sign-in prompt opening and
+      being dismissed.
+    notes: >
+      In the "Discover more to watch and listen to" section, the "+" Watchlist buttons use the same
+      uas-button component.

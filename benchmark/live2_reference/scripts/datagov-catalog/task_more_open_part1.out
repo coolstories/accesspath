@@ -1,0 +1,34 @@
+[more-mouse] before: {'distinctDatasetLinks': 20, 'lastRank': '#20'}
+[more-mouse] clicked Show more results at (121, 451) after: {'distinctDatasetLinks': 40, 'lastRank': '#40'} url https://catalog.data.gov/?q=&sort=relevance&results=40 navs []
+[more-mouse] blocked navs: []
+[more-keyboard] initial active: input#search-query "Search Data.gov..." before: {'distinctDatasetLinks': 20, 'lastRank': '#20'}
+[more-keyboard] Tab x112 -> button "Show more results"
+[more-keyboard] Enter -> active body "Skip to main content An official website of the United States governme" after: {'distinctDatasetLinks': 40, 'lastRank': '#40'} url https://catalog.data.gov/?q=&sort=relevance&results=40 navs []
+[more-keyboard] next 3 Tabs: ['button#filter-toggle-all "Expand all filters"', 'button "Geographic Area"', 'button "Keywords"']
+[more-keyboard] blocked navs: []
+Traceback (most recent call last):
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/benchmark/live2_reference/scripts/datagov-catalog/task_more_open.py", line 72, in <module>
+    fn(pw)
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/benchmark/live2_reference/scripts/datagov-catalog/task_more_open.py", line 45, in open_mouse
+    title = link.inner_text().strip()
+            ^^^^^^^^^^^^^^^^^
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/sync_api/_generated.py", line 17087, in inner_text
+    self._sync(self._impl_obj.inner_text(timeout=timeout))
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/_impl/_locator.py", line 476, in inner_text
+    return await self._frame.inner_text(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/_impl/_frame.py", line 712, in inner_text
+    return await self._channel.send(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nirvaangoel/Desktop/Hackathons/GenHacks/backend/.venv/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.inner_text: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("main h3 a[href^='/dataset/']").first
+

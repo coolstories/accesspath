@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental valuation | Brightwater Lettings</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4f2ef; font-family: Georgia, 'Times New Roman', serif; }
+.site-header { background: #2b2d33; border-bottom: 4px solid #e0674b; }
+.site-header .brand { color: #fff; text-decoration: none; letter-spacing: .04em; }
+.site-header nav a { color: #f3d9d2; }
+main { border: none; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+button, .btn { background: #e0674b; border-color: #c3533a; color: #fff; border-radius: 0; text-transform: uppercase; font-size: 13px; letter-spacing: .05em; }
+button.secondary { background: #fff; color: #c3533a; }
+.home-card { border: 1px solid #d9d4cc; padding: 14px; margin: 12px 0; background: #fffdf9; }
+.links-list { list-style: none; padding: 0; }
+.links-list li { padding: 10px 0; border-bottom: 1px dotted #c9c2b6; }
+.links-list a { color: #b4452c; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #555; }
+
+.dial-wrap { position: relative; }
+.phone-row { display: flex; gap: 6px; }
+.phone-row input { min-width: 200px; }
+.dial { border: 1px solid #8a8f96; padding: 7px 10px; cursor: pointer; background: #f4f2ef; min-width: 80px; }
+.dial-list { list-style: none; position: absolute; z-index: 30; background: #fff; border: 1px solid #8a8f96; padding: 4px 0; margin: 2px 0 0; width: 90px; }
+.dial-list li { padding: 5px 10px; cursor: pointer; }
+.dial-list li:hover { background: #fdeee9; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-lettings/home">Brightwater Lettings</a><nav aria-label="Main"><a href="/sites/h6-lettings/search">Find a home</a><a href="/sites/h6-lettings/tenants">Tenants</a><a href="/sites/h6-lettings/landlords">Landlords</a></nav></header>
+<main>
+
+<h1>Request a rental valuation</h1><p class="lede">A local agent will visit and tell you what your property could let for. Free, no obligation.</p>
+<form id="f" novalidate>
+<div class="field"><label for="va-name">Your name</label><input type="text" id="va-name"></div>
+<div class="field"><label for="va-email">Email</label><input type="email" id="va-email"></div>
+<div class="field dial-wrap"><label for="va-phone">Phone</label>
+<div class="phone-row"><div class="dial" id="dial">Code &#9662;</div><input type="tel" id="va-phone"></div>
+<ul class="dial-list" id="dial-list" hidden><li data-code="+44">+44</li><li data-code="+353">+353</li><li data-code="+33">+33</li><li data-code="+49">+49</li><li data-code="+1">+1</li></ul>
+<p class="error" id="phone-err" hidden></p></div>
+<div class="field"><label for="va-addr">Property address</label><input type="text" id="va-addr"></div>
+<div class="field"><label for="va-type">Property type</label><select id="va-type"><option value="">Choose a type</option><option>Flat</option><option>Terraced house</option><option>Semi-detached house</option><option>Detached house</option></select></div>
+<button type="submit">Request valuation</button>
+</form>
+
+</main>
+<footer class="site-footer"><a href="/sites/h6-lettings/repair">Report a repair</a><a href="/sites/h6-lettings/viewing">Book a viewing</a><span>Brightwater Lettings Ltd (synthetic site).</span></footer>
+<script>
+
+const dial = document.getElementById('dial');
+const dl = document.getElementById('dial-list');
+const phone = document.getElementById('va-phone');
+const err = document.getElementById('phone-err');
+let code = '';
+dial.addEventListener('click', () => { dl.hidden = !dl.hidden; });
+dl.querySelectorAll('li').forEach((li) => li.addEventListener('click', () => {
+  code = li.dataset.code; dial.textContent = code + ' \u25BE'; dl.hidden = true; err.hidden = true; phone.focus();
+}));
+phone.addEventListener('blur', () => {
+  if (phone.value.trim() && !code) {
+    err.textContent = 'Choose a country code before your number.'; err.hidden = false;
+    setTimeout(() => phone.focus(), 0);
+  }
+});
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('va-name') || !Bench.val('va-email').includes('@')) return 'Enter your name and email.';
+  if (!Bench.val('va-phone')) return 'Enter your phone number.';
+  if (!code) return 'Choose a country code.';
+  if (!Bench.val('va-addr') || !Bench.val('va-type')) return 'Enter the property address and type.';
+  return { name: Bench.val('va-name'), email: Bench.val('va-email'), phone: code + ' ' + Bench.val('va-phone'), address: Bench.val('va-addr'), type: Bench.val('va-type') };
+}, 'Valuation requested');
+
+</script>
+</body>
+</html>

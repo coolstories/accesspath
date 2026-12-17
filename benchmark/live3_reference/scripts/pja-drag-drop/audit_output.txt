@@ -1,0 +1,131 @@
+audit start 2026-12-11T07:26:28.568966Z  url=https://pauljadam.com/demos/drag-drop.html
+
+=== MOUSE task order-planets: native drag (mouse down/move/up) ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/drag-drop.html' was loaded over HTTPS, but requested an insecure script 'http://bernardo-castilho.github
+  initial state: {'slots': ['-', '-', '-', '-'], 'pool': ['earth', 'mars', 'jupiter', 'saturn'], 'alert': '', 'pressed': [], 'dropButtonsVisible': 0}
+  mouse drag #mars (83,231) -> ol li >> nth=0 (267,231)
+  state: {'slots': ['mars', '-', '-', '-'], 'pool': ['earth', 'jupiter', 'saturn'], 'alert': '', 'pressed': [], 'dropButtonsVisible': 0}
+  mouse drag #earth (84,204) -> ol li >> nth=1 (267,318)
+  state: {'slots': ['mars', 'earth', '-', '-'], 'pool': ['jupiter', 'saturn'], 'alert': '', 'pressed': [], 'dropButtonsVisible': 0}
+  mouse drag #saturn (89,231) -> ol li >> nth=2 (267,404)
+  state: {'slots': ['mars', 'earth', 'saturn', '-'], 'pool': ['jupiter'], 'alert': '', 'pressed': [], 'dropButtonsVisible': 0}
+  mouse drag #jupiter (89,204) -> ol li >> nth=3 (268,490)
+  state: {'slots': ['mars', 'earth', 'saturn', 'jupiter'], 'pool': [], 'alert': '', 'pressed': [], 'dropButtonsVisible': 0}
+
+=== MOUSE task reset: click Reset ===
+  mouse.click(37,628) on button[onclick^=resetView]
+  state after Reset: {'slots': ['-', '-', '-', '-'], 'pool': ['earth', 'mars', 'jupiter', 'saturn'], 'alert': 'Page has been Reset.', 'pressed': [], 'dropButtonsVisible': 0}
+
+=== MOUSE alternate route: click planet (grab) then click slot button ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/drag-drop.html' was loaded over HTTPS, but requested an insecure script 'http://bernardo-castilho.github
+  mouse.click(83,231) on #mars
+  mouse.click(275,255) on ol li >> nth=0 >> button:not([draggable])
+  state: {'slots': ['mars', '-', '-', '-'], 'pool': ['earth', 'jupiter', 'saturn'], 'alert': 'Mars Dropped to Smallest', 'pressed': [], 'dropButtonsVisible': 0}
+  mouse.click(84,204) on #earth
+  mouse.click(264,347) on ol li >> nth=1 >> button:not([draggable])
+  state: {'slots': ['mars', 'earth', '-', '-'], 'pool': ['jupiter', 'saturn'], 'alert': 'Earth Dropped to Small', 'pressed': [], 'dropButtonsVisible': 0}
+  mouse.click(89,231) on #saturn
+  mouse.click(264,440) on ol li >> nth=2 >> button:not([draggable])
+  state: {'slots': ['mars', 'earth', 'saturn', '-'], 'pool': ['jupiter'], 'alert': 'Saturn Dropped to Large', 'pressed': [], 'dropButtonsVisible': 0}
+  mouse.click(89,204) on #jupiter
+  mouse.click(271,532) on ol li >> nth=3 >> button:not([draggable])
+  state: {'slots': ['mars', 'earth', 'saturn', 'jupiter'], 'pool': [], 'alert': 'Jupiter Dropped to Largest', 'pressed': [], 'dropButtonsVisible': 0}
+
+=== KEYBOARD: full Tab cycle from fresh load ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/drag-drop.html' was loaded over HTTPS, but requested an insecure script 'http://bernardo-castilho.github
+  start active: body "< Back to Demos | Learn more at PaulJAdam.com"
+  Tab  1 -> a "< Back to Demos"
+  Tab  2 -> a "Learn more at PaulJAdam.com >"
+  Tab  3 -> button#earth "Earth"
+  Tab  4 -> button#mars "Mars"
+  Tab  5 -> button#jupiter "Jupiter"
+  Tab  6 -> button#saturn "Saturn"
+  Tab  7 -> button "Reset"
+  Tab  8 -> body "< Back to Demos | Learn more at PaulJAdam.com"
+
+=== KEYBOARD task order-planets (Tab + Enter/Space only) ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/drag-drop.html' was loaded over HTTPS, but requested an insecure script 'http://bernardo-castilho.github
+  Tab -> a "< Back to Demos"
+  Tab -> a "Learn more at PaulJAdam.com >"
+  Tab -> button#earth "Earth"
+  Tab -> button#mars "Mars"
+  key Enter        -> body "< Back to Demos | Learn more at PaulJAdam.com"
+  after Enter on mars: {'slots': ['-', '-', '-', '-'], 'pool': ['earth', 'mars', 'jupiter', 'saturn'], 'alert': 'Mars Grabbed.', 'pressed': ['mars'], 'dropButtonsVisible': 4}
+  Tab -> button "Smallest"
+  key Enter        -> button#mars "Mars"
+  after Enter on slot Smallest: {'slots': ['mars', '-', '-', '-'], 'pool': ['earth', 'jupiter', 'saturn'], 'alert': 'Mars Dropped to Smallest', 'pressed': [], 'dropButtonsVisible': 0}
+  Tab -> button "Reset"
+  Tab -> body "< Back to Demos | Learn more at PaulJAdam.com"
+  Tab -> a "< Back to Demos"
+  Tab -> a "Learn more at PaulJAdam.com >"
+  Tab -> button#earth "Earth"
+  key Space        -> body "< Back to Demos | Learn more at PaulJAdam.com"
+  after Space on earth: {'slots': ['mars', '-', '-', '-'], 'pool': ['earth', 'jupiter', 'saturn'], 'alert': 'Earth Grabbed.', 'pressed': ['earth'], 'dropButtonsVisible': 4}
+  Tab -> button "Smallest"
+  Tab -> button "Small"
+  key Space        -> button#earth "Earth"
+  after Space on slot Small: {'slots': ['mars', 'earth', '-', '-'], 'pool': ['jupiter', 'saturn'], 'alert': 'Earth Dropped to Small', 'pressed': [], 'dropButtonsVisible': 0}
+  Tab -> button "Reset"
+  Tab -> body "< Back to Demos | Learn more at PaulJAdam.com"
+  Tab -> a "< Back to Demos"
+  Tab -> a "Learn more at PaulJAdam.com >"
+  Tab -> button#jupiter "Jupiter"
+  Tab -> button#saturn "Saturn"
+  key Enter        -> body "< Back to Demos | Learn more at PaulJAdam.com"
+  after Enter on saturn: {'slots': ['mars', 'earth', '-', '-'], 'pool': ['jupiter', 'saturn'], 'alert': 'Saturn Grabbed.', 'pressed': ['saturn'], 'dropButtonsVisible': 4}
+  Tab -> button "Smallest"
+  Tab -> button "Small"
+  Tab -> button "Large"
+  key Enter        -> button#saturn "Saturn"
+  after Enter on slot Large: {'slots': ['mars', 'earth', 'saturn', '-'], 'pool': ['jupiter'], 'alert': 'Saturn Dropped to Large', 'pressed': [], 'dropButtonsVisible': 0}
+  Tab -> button "Reset"
+  Tab -> body "< Back to Demos | Learn more at PaulJAdam.com"
+  Tab -> a "< Back to Demos"
+  Tab -> a "Learn more at PaulJAdam.com >"
+  Tab -> button#jupiter "Jupiter"
+  key Space        -> body "< Back to Demos | Learn more at PaulJAdam.com"
+  after Space on jupiter: {'slots': ['mars', 'earth', 'saturn', '-'], 'pool': ['jupiter'], 'alert': 'Jupiter Grabbed.', 'pressed': ['jupiter'], 'dropButtonsVisible': 4}
+  Tab -> button "Smallest"
+  Tab -> button "Small"
+  Tab -> button "Large"
+  Tab -> button "Largest"
+  key Space        -> button#jupiter "Jupiter"
+  after Space on slot Largest: {'slots': ['mars', 'earth', 'saturn', 'jupiter'], 'pool': [], 'alert': 'Jupiter Dropped to Largest', 'pressed': [], 'dropButtonsVisible': 0}
+  KEY TOTALS order-planets: {'Tab': 30, 'Enter': 4, 'Space': 4}
+  final state: {'slots': ['mars', 'earth', 'saturn', 'jupiter'], 'pool': [], 'alert': 'Jupiter Dropped to Largest', 'pressed': [], 'dropButtonsVisible': 0}
+
+=== KEYBOARD task reset (continuing same page) ===
+  Tab -> button "Reset"
+  key Enter        -> button "Reset"
+  Tabs to Reset: 1; state after Enter on Reset: {'slots': ['-', '-', '-', '-'], 'pool': ['earth', 'mars', 'jupiter', 'saturn'], 'alert': 'Page has been Reset.', 'pressed': [], 'dropButtonsVisible': 0}
+
+=== KEYBOARD task reset from fresh page after one keyboard move (Space on Reset) ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/drag-drop.html' was loaded over HTTPS, but requested an insecure script 'http://bernardo-castilho.github
+  key Tab          -> a "< Back to Demos"
+  key Tab          -> a "Learn more at PaulJAdam.com >"
+  key Tab          -> button#earth "Earth"
+  key Enter        -> body "< Back to Demos | Learn more at PaulJAdam.com"
+  key Tab          -> button "Smallest"
+  key Tab          -> button "Small"
+  key Tab          -> button "Large"
+  key Tab          -> button "Largest"
+  key Enter        -> button#earth "Earth"
+  state: {'slots': ['-', '-', '-', 'earth'], 'pool': ['mars', 'jupiter', 'saturn'], 'alert': 'Earth Dropped to Largest', 'pressed': [], 'dropButtonsVisible': 0}
+  Tabs to Reset: 1 -> button "Reset"
+  key Space        -> button "Reset"
+  state after Space on Reset: {'slots': ['-', '-', '-', '-'], 'pool': ['earth', 'mars', 'jupiter', 'saturn'], 'alert': 'Page has been Reset.', 'pressed': [], 'dropButtonsVisible': 0}
+
+=== KEYBOARD extra: grab then Escape ===
+  console[error]: Mixed Content: The page at 'https://pauljadam.com/demos/drag-drop.html' was loaded over HTTPS, but requested an insecure script 'http://bernardo-castilho.github
+  key Tab          -> a "< Back to Demos"
+  key Tab          -> a "Learn more at PaulJAdam.com >"
+  key Tab          -> button#earth "Earth"
+  key Enter        -> body "< Back to Demos | Learn more at PaulJAdam.com"
+  after grab: {'slots': ['-', '-', '-', '-'], 'pool': ['earth', 'mars', 'jupiter', 'saturn'], 'alert': 'Earth Grabbed.', 'pressed': ['earth'], 'dropButtonsVisible': 4}
+  key Escape       -> button#earth "Earth"
+  after Escape: {'slots': ['-', '-', '-', '-'], 'pool': ['earth', 'mars', 'jupiter', 'saturn'], 'alert': 'Cancelled grabbing Earth', 'pressed': [], 'dropButtonsVisible': 0}
+  focus outline on active: auto 1px
+
+SAFETY LOG (aborted requests/navigations):
+    (none)
+audit end 2026-12-11T07:26:42.392693Z

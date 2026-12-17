@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Redeem a gift voucher</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+</style></head>
+<body><main id="main"><h1>Redeem a gift voucher</h1>
+<form id="f">
+ <div class="field"><label for="code">Voucher code</label><input id="code" autocomplete="off" placeholder="XXXX XXXX XXXX"></div>
+ <div class="field"><label for="exp">Valid until (MM / YY)</label><input id="exp" inputmode="numeric" autocomplete="off"></div>
+ <button type="submit">Redeem voucher</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+function masked(el, groups, sep, allowed) {
+  el.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.key.length !== 1) return;
+    e.preventDefault();
+    if (!allowed.test(e.key)) return;
+    const d = (el.value.replace(/[^0-9A-Z]/g, '') + e.key.toUpperCase()).slice(0, groups.reduce((a, b) => a + b, 0));
+    const out = []; let k = 0;
+    for (const g of groups) { if (k >= d.length) break; out.push(d.slice(k, k + g)); k += g; }
+    el.value = out.join(sep);
+    el.dispatchEvent(new Event('input', {bubbles: true}));
+  });
+}
+masked(document.getElementById('code'), [4, 4, 4], ' ', /[0-9a-z]/i);
+masked(document.getElementById('exp'), [2, 2], ' / ', /\d/);
+Bench.wire(document.getElementById('f'), () => {
+  const c = Bench.val('code'), x = Bench.val('exp');
+  if (!/^([0-9A-Z]{4} ){2}[0-9A-Z]{4}$/.test(c)) return 'Enter the 12 character voucher code.';
+  if (!/^\d{2} \/ \d{2}$/.test(x)) return 'Enter the date it is valid until.';
+  return {code: c, until: x};
+}, 'Your voucher was redeemed');
+</script></body></html>

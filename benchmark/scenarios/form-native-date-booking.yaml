@@ -1,0 +1,24 @@
+id: form-native-date-booking
+title: Facility tour booking with a native date field
+workflow: Scheduling
+objective: Book a 1:00 PM facility tour on November 12, 2026 for synthetic visitor Noor Aziz.
+variants:
+- accessible
+steps:
+- action: fill
+  target: Full name
+  value: Noor Aziz
+- action: set_date
+  target: Tour date
+  value: '2026-11-12'
+- action: select
+  target: Tour time
+  value: 1:00 PM
+- action: activate
+  target: Book tour
+completion:
+  server_state:
+    name: Noor Aziz
+    date: '2026-11-12'
+    time: 1:00 PM
+  text_present: Tour booked

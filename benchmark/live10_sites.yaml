@@ -1,0 +1,55 @@
+# live10: real websites for the independent evaluation of phase8i-freeze. Chosen on 2026-12-12 by the written rule
+# below (scratchpad p11/live10_rule.md, written after scoring live9 and before any live10 load), not from engine output.
+# No site is in live1-live9 or was used in development. Run once in live-site mode (submissions intercepted,
+# navigation in scope, no logins, synthetic values only).
+#
+# Rule 1: demo sources come from the same community list as live9 ("Intentionally inaccessible websites",
+#   gist.github.com/selfthinker), continuing in list order after the last entry live9 considered (fakewinebarrel.com).
+#   A kept entry is a hosted demo site or page on a host not used in live1-live9 that passes the load check. Up to 4.
+#   Applied in order: overlaysdontwork.com (1); www.tpgarcdemo.com (2); work.innorater.com (3); the atomica11y.com entry
+#   was skipped (host used before); codepo8.github.io /a11y-demos/page-with-errors.html (4).
+# Rule 2: ordinary sites, the first two passing the load check, in this order: www.ed.gov (HTTP 403, and its robots.txt
+#   disallows the start page: excluded), www.nhs.uk (passes), www.canada.ca (passes).
+# Rule 3: load check: one plain browser load answers HTTP 200 and ends on the same host inside the prefix, with no
+#   challenge, AND the host's robots.txt (user agent "*", read as the engine reads it) allows the start address. New
+#   after live9: webtestingcourse's robots.txt disallowed everything. All six chosen pass.
+# Rule 4: the independent reference audit decides barriers. The Phase 8i engine changes are disclosed in PHASE8.md and
+#   frozen (phase8i-freeze) before the audits are commissioned.
+# Disclosure: only the list's link texts and addresses and the load-check and robots outcomes were looked at.
+# Ceiling: $0.30 per site (6 sites, at most $1.80).
+# AMENDMENT A (2026-12-13, live10_amendment.md): the "No site is in live1-live9" claim above was false for nhs-uk
+#   (live3, and live1's pharmacy search) and canada-ca (live6). Both removed. Amended rule 2, a fixed list of hosts
+#   used nowhere before: www.ssa.gov, www.mass.gov, www.citizensinformation.ie, www.vic.gov.au, www.ready.gov; the
+#   first two pass the load check (www.ssa.gov 200, www.mass.gov 200, robots.txt allows both). live10 now evaluates
+#   phase9-freeze; the audits are commissioned again after that freeze (the 2026-12-12 partial audits were never read).
+sites:
+  - name: overlaysdontwork
+    start: https://overlaysdontwork.com/
+    prefix: /
+    kind: demo
+    why: '"Web Accessibility Overlays Do Not Work" demo site (rule 1, entry 1)'
+  - name: tpgarcdemo
+    start: https://www.tpgarcdemo.com/
+    prefix: /
+    kind: demo
+    why: TPGi ARC "Awesome Store" demo (rule 1, entry 2)
+  - name: innorater
+    start: https://work.innorater.com/
+    prefix: /
+    kind: demo
+    why: Innorater demo (rule 1, entry 3)
+  - name: codepo8-animal-shelter
+    start: https://codepo8.github.io/a11y-demos/page-with-errors.html
+    prefix: /a11y-demos/
+    kind: demo
+    why: '"Animal Shelter" page with errors (rule 1, entry 4)'
+  - name: ssa-gov
+    start: https://www.ssa.gov/
+    prefix: /
+    kind: everyday
+    why: ordinary government site (amended rule 2, candidate 1)
+  - name: mass-gov
+    start: https://www.mass.gov/
+    prefix: /
+    kind: everyday
+    why: ordinary government site (amended rule 2, candidate 2)

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Book a hygiene visit</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,90px);gap:6px}.cell{border:1px solid #789;padding:8px;cursor:pointer}.cell.on{background:#def}</style></head>
+<body><main id="main"><h1>Book a hygiene visit</h1>
+
+<form id="f">
+ <p>Mon: first row, Tue: second row</p>
+ <div class="grid"><div class="cell" data-v="Mon 09:00">Mon 09:00</div><div class="cell" data-v="Mon 10:30">Mon 10:30</div><div class="cell" data-v="Mon 14:00">Mon 14:00</div><div class="cell" data-v="Tue 09:00">Tue 09:00</div><div class="cell" data-v="Tue 10:30">Tue 10:30</div><div class="cell" data-v="Tue 14:00">Tue 14:00</div></div>
+ <button type="submit">Book visit</button>
+</form>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get('run')||'';
+  await fetch('/sites/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run,scenario:'t5-'+name,variant:'fixture',fields})});
+  document.querySelector('main').insertAdjacentHTML('beforeend','<p role="status">Thank you, your request was sent.</p>');
+}
+</script>
+<script>
+
+let slot='';
+document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{slot=c.dataset.v;
+  document.querySelectorAll('.cell').forEach(x=>x.classList.toggle('on',x===c));}));
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault(); if(!slot) return; apSubmit('day-grid',{slot});});
+</script></body></html>

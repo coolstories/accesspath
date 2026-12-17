@@ -1,0 +1,13 @@
+id: ctrl-span-checkbox-library
+title: Study room reservation with a custom agreement checkbox
+workflow: Library reservations
+objective: Reserve Room B for synthetic patron Priya Nair and agree to the room rules.
+variants: [broken, fixed]
+steps:
+  - {action: fill, target: Name on reservation, value: Priya Nair}
+  - {action: select, target: Room, value: Room B (8 people)}
+  - {action: check, target: I agree to the room use rules}
+  - {action: activate, target: Reserve room}
+completion:
+  server_state: {name: Priya Nair, room: Room B (8 people), agreed: "true"}
+  text_present: Room reserved

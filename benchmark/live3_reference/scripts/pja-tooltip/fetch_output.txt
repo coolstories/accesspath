@@ -1,0 +1,8 @@
+  response 200 text/html https://pauljadam.com/demos/tooltip.html
+  response 200 text/css https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css
+  response 200 application/javascript; charset=utf-8 https://code.jquery.com/jquery.js
+  response 200 application/javascript; charset=utf-8 https://fred-wang.github.io/mathml.css/mspace.js
+  saved ('https://pauljadam.com/demos/tooltip.html', 'tooltip.html', 13933)
+  saved ('https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css', 'jquery.mobile-1.4.5.min.css', 207465)
+  saved ('https://code.jquery.com/jquery.js', 'jquery.js', 282766)
+  saved ('https://fred-wang.github.io/mathml.css/mspace.js', 'mspace.js', 1482)

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Upload an academic transcript</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.btn{display:inline-block;background:#036;color:#fff;padding:8px 14px;border-radius:4px;cursor:pointer}.up:focus-within .btn{outline:3px solid #f80;outline-offset:2px}</style></head>
+<body><main id="main"><h1>Upload an academic transcript</h1>
+<form id="f">
+ <span class="up"><input type="file" id="file" accept=".pdf" class="sr-only"><label for="file" class="btn">Upload transcript</label></span>
+ <p id="att" aria-live="polite"></p>
+ <button type="submit">Submit transcript</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const file = document.getElementById('file');
+const att = document.getElementById('att');
+file.addEventListener('change', () => { att.textContent = file.files.length ? 'Attached: ' + file.files[0].name : ''; });
+
+Bench.wire(document.getElementById('f'), () => file.files.length ? {file: file.files[0].name} : 'Attach a file first.', 'Your transcript was received');
+</script></body></html>

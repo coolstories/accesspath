@@ -1,0 +1,14 @@
+   loaded: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/confirm-consent title='Are you aged 18 or over? - Calculate your body mass index (BMI) for adults - NHS'
+
+--- STEP 0: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/confirm-consent | Are you aged 18 or over? - Calculate your body mass index (BMI) for adults - NHS
+<button class="nhsuk-button nhsuk-tools-button" data-module="nhsuk-button" type="button" id="nhsuk-bmit_consent_submit" data-nhsuk-button-init="">Yes, I am 18 or over</button>
+H1: Are you aged 18 or over?
+click Yes, I am 18 or over
+
+--- STEP 1: https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults/confirm-consent | What is your height? - Calculate your body mass index (BMI) for adults - NHS
+
+H1: None
+
+
+=== SAFETY LOG (attempted and aborted) ===
+  (none)

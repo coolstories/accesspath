@@ -1,0 +1,169 @@
+browser chromium 145.0.7632.6 viewport 1280x860 headless
+
+===== TAB ORDER start page
+  stops: ["a.dqpl-skip-link \"Skip to Main Content\"", "li[role=menuitem] \"awesome recipes\"", "div [pencil edit wrapper] [card chocolate-cake]", "button.dqpl-button-primary \"[ COOK CHOCOLATE CAKE ]\" [card chocolate-cake]", "div [pencil edit wrapper] [card moms-spaghetti]", "button.dqpl-button-primary \"[ COOK MOM'S SPAGHETTI ]\" [card moms-spaghetti]", "div [pencil edit wrapper] [card filet-mignon]", "button.dqpl-button-primary \"[ COOK FILET MIGNON ]\" [card filet-mignon]", "div [pencil edit wrapper] [card mega-burger]", "button.dqpl-button-primary \"[ COOK MEGA BURGER ]\" [card mega-burger]", "div [pencil edit wrapper] [card grilled-cheese]", "button.dqpl-button-primary \"[ COOK GRILLED CHEESE ]\" [card grilled-cheese]", "div [pencil edit wrapper] [card lemon-squares]", "button.dqpl-button-primary \"[ COOK LEMON SQUARES ]\" [card lemon-squares]", "div [pencil edit wrapper] [card kale-salad]", "button.dqpl-button-primary \"[ COOK KALE SALAD ]\" [card kale-salad]", "div [pencil edit wrapper] [card trail-mix]", "button.dqpl-button-primary \"[ COOK TRAIL MIX ]\" [card trail-mix]", "BODY", "a.dqpl-skip-link \"Skip to Main Content\""]
+
+===== CONTROL PROPERTIES
+  pencil_wrapper: {"tag": "DIV", "tabindex": "0", "role": null, "img_alt": "Edit"}
+  menuitem: {"tabindex": "0", "text": "awesome recipes", "cursor": "pointer"}
+
+===== menuitem 'awesome recipes' MOUSE click (task-selection check)
+  url_before: https://broken-workshop.dequelabs.com/
+  url_after: https://broken-workshop.dequelabs.com/
+  state_changed: false
+  requests: []
+
+===== D1 open-cook-modal MOUSE
+  state: {"dialog_open": true, "dialog": {"heading": "Cooking Chocolate Cake", "ingredient_inputs": [], "instruction_inputs": 0, "ingredient_items": 11, "yum": "50", "grease": false}, "stats": ["EGGS USED=9", "RECIPES MADE=10", "GREASE FIRES=3", "YUMMINESS=45"]}
+  focus_after_open: h2.dqpl-modal-heading "Cooking Chocolate Cake" [in open dialog]
+
+===== D1 open-cook-modal KEYBOARD
+  found: true
+  tabs: 4
+  visited: ["a.dqpl-skip-link \"Skip to Main Content\"", "li[role=menuitem] \"awesome recipes\"", "div [pencil edit wrapper] [card chocolate-cake]", "button.dqpl-button-primary \"[ COOK CHOCOLATE CAKE ]\" [card chocolate-cake]"]
+  key: Enter
+  state: {"dialog_open": true, "dialog": {"heading": "Cooking Chocolate Cake", "ingredient_inputs": [], "instruction_inputs": 0, "ingredient_items": 11, "yum": "50", "grease": false}, "stats": ["EGGS USED=9", "RECIPES MADE=10", "GREASE FIRES=3", "YUMMINESS=45"]}
+  focus_after_open: h2.dqpl-modal-heading "Cooking Chocolate Cake" [in open dialog]
+
+===== D1 open-cook-modal KEYBOARD (Space)
+  found: true
+  dialog_open: true
+
+===== D2/D3 close-cook-modal MOUSE
+  open_after_Close_button: false
+  open_after_X: false
+  open_after_click_on_backdrop(30,840): true
+
+===== D2 close-cook-modal-button KEYBOARD
+  found_close: true
+  tabs: 5
+  visited: ["button.dqpl-close.dqpl-icon \"Close\" [in open dialog]", "input#x_0_8859.dqpl-text-input \"50\" [in open dialog]", "input#grease-fire \"true\" [in open dialog]", "button.dqpl-button-primary \"I COOKED IT\" [in open dialog]", "button.dqpl-button-secondary \"CLOSE\" [in open dialog]"]
+  dialog_open_after_Enter: false
+  focus_after_close: button.dqpl-button-primary "[ COOK CHOCOLATE CAKE ]" [card chocolate-cake]
+
+===== D3 close-cook-modal-x KEYBOARD
+  found_x: true
+  tabs: 1
+  visited: ["button.dqpl-close.dqpl-icon \"Close\" [in open dialog]"]
+  dialog_open_after_Enter: false
+  focus_after_close: button.dqpl-button-primary "[ COOK CHOCOLATE CAKE ]" [card chocolate-cake]
+
+===== D2/D3 alt: Escape closes cook modal?
+  dialog_open_after_Escape: false
+  focus: button.dqpl-button-primary "[ COOK CHOCOLATE CAKE ]" [card chocolate-cake]
+
+===== Cook modal focus cycle (12 Tabs)
+  stops: ["button.dqpl-close.dqpl-icon \"Close\" [in open dialog]", "input#x_2_5824.dqpl-text-input \"50\" [in open dialog]", "input#grease-fire \"true\" [in open dialog]", "button.dqpl-button-primary \"I COOKED IT\" [in open dialog]", "button.dqpl-button-secondary \"CLOSE\" [in open dialog]", "button.dqpl-close.dqpl-icon \"Close\" [in open dialog]", "input#x_2_5824.dqpl-text-input \"50\" [in open dialog]", "input#grease-fire \"true\" [in open dialog]", "button.dqpl-button-primary \"I COOKED IT\" [in open dialog]", "button.dqpl-button-secondary \"CLOSE\" [in open dialog]", "button.dqpl-close.dqpl-icon \"Close\" [in open dialog]", "input#x_2_5824.dqpl-text-input \"50\" [in open dialog]"]
+
+===== D4 rate-yumminess MOUSE(click field)+type
+  value: 30
+
+===== D4 rate-yumminess KEYBOARD
+  found: true
+  tabs: 2
+  after_ArrowDown: 49
+  after_select_all_type_30: 30
+
+===== D5 grease-fire MOUSE
+  after_click_icon: true
+  after_click_label: false
+
+===== D5 grease-fire KEYBOARD
+  found: true
+  tabs: 3
+  after_Space: true
+  icon_class: dqpl-checkbox dqpl-overlay-checkbox fa fa-check-square dqpl-checkbox-focused
+  after_second_Space: false
+
+===== D6 submit-cooked MOUSE
+  stats_before: ["EGGS USED=9", "RECIPES MADE=10", "GREASE FIRES=3", "YUMMINESS=45"]
+  after: {"dialog_open": false, "dialog": null, "stats": ["EGGS USED=11", "RECIPES MADE=11", "GREASE FIRES=4", "YUMMINESS=42.5"]}
+  requests_during: []
+
+===== D6 submit-cooked KEYBOARD
+  found_submit: true
+  stats_before: ["EGGS USED=9", "RECIPES MADE=10", "GREASE FIRES=3", "YUMMINESS=45"]
+  after: {"dialog_open": false, "dialog": null, "stats": ["EGGS USED=11", "RECIPES MADE=11", "GREASE FIRES=4", "YUMMINESS=42.5"]}
+  focus_after: button.dqpl-button-primary "[ COOK CHOCOLATE CAKE ]" [card chocolate-cake]
+  requests_during: []
+
+===== D7 open-edit-modal MOUSE
+  state: {"dialog_open": true, "dialog": {"heading": "Edit Chocolate Cake", "ingredient_inputs": ["2 cups white sugar", "1 3/4 cups of all-purpose flour", "3/4 cup unsweetened cocoa powder", "1 1/2 teaspoons baking powder", "1 1/2 teaspoons baking soda", "1 teaspoon of salt", "2 eggs", "1 cup milk", "1/2 cup vegetable oil", "2 teaspoons vanilla extract", "1 cup boiling water"], "instruction_inputs": 3, "ingredient_items": 0, "yum": null, "grease": null}, "stats": ["EGGS USED=9", "RECIPES MADE=10", "GREASE FIRES=3", "YUMMINESS=45"]}
+  focus_after_open: h2.dqpl-modal-heading "Edit Chocolate Cake" [in open dialog]
+
+===== D7 open-edit-modal KEYBOARD
+  found_pencil_wrapper: true
+  tabs: 3
+  visited: ["a.dqpl-skip-link \"Skip to Main Content\"", "li[role=menuitem] \"awesome recipes\"", "div [pencil edit wrapper] [card chocolate-cake]"]
+  dialog_open_after_Enter: false
+  focus_after_Enter: div [pencil edit wrapper] [card chocolate-cake]
+  dialog_open_after_Space: false
+  focus_after_Space: div [pencil edit wrapper] [card chocolate-cake]
+  dialog_open_after_NumpadEnter: false
+  focus_after_NumpadEnter: div [pencil edit wrapper] [card chocolate-cake]
+
+===== D7 exhaustive Enter/Space on every tab stop: dialogs opened
+  opened: [{"stop": "button.dqpl-button-primary \"[ COOK CHOCOLATE CAKE ]\" [card chocolate-cake]", "key": "Enter", "heading": "Cooking Chocolate Cake"}, {"stop": "button.dqpl-button-primary \"[ COOK CHOCOLATE CAKE ]\" [card chocolate-cake]", "key": "Space", "heading": "Cooking Chocolate Cake"}, {"stop": "button.dqpl-button-primary \"[ COOK MOM'S SPAGHETTI ]\" [card moms-spaghetti]", "key": "Enter", "heading": "Cooking Mom's Spaghetti"}, {"stop": "button.dqpl-button-primary \"[ COOK MOM'S SPAGHETTI ]\" [card moms-spaghetti]", "key": "Space", "heading": "Cooking Mom's Spaghetti"}, {"stop": "button.dqpl-button-primary \"[ COOK FILET MIGNON ]\" [card filet-mignon]", "key": "Enter", "heading": "Cooking Filet Mignon"}, {"stop": "button.dqpl-button-primary \"[ COOK FILET MIGNON ]\" [card filet-mignon]", "key": "Space", "heading": "Cooking Filet Mignon"}, {"stop": "button.dqpl-button-primary \"[ COOK MEGA BURGER ]\" [card mega-burger]", "key": "Enter", "heading": "Cooking Mega Burger"}, {"stop": "button.dqpl-button-primary \"[ COOK MEGA BURGER ]\" [card mega-burger]", "key": "Space", "heading": "Cooking Mega Burger"}, {"stop": "button.dqpl-button-primary \"[ COOK GRILLED CHEESE ]\" [card grilled-cheese]", "key": "Enter", "heading": "Cooking Grilled Cheese"}, {"stop": "button.dqpl-button-primary \"[ COOK GRILLED CHEESE ]\" [card grilled-cheese]", "key": "Space", "heading": "Cooking Grilled Cheese"}, {"stop": "button.dqpl-button-primary \"[ COOK LEMON SQUARES ]\" [card lemon-squares]", "key": "Enter", "heading": "Cooking Lemon Squares"}, {"stop": "button.dqpl-button-primary \"[ COOK LEMON SQUARES ]\" [card lemon-squares]", "key": "Space", "heading": "Cooking Lemon Squares"}, {"stop": "button.dqpl-button-primary \"[ COOK KALE SALAD ]\" [card kale-salad]", "key": "Enter", "heading": "Cooking Kale Salad"}, {"stop": "button.dqpl-button-primary \"[ COOK KALE SALAD ]\" [card kale-salad]", "key": "Space", "heading": "Cooking Kale Salad"}, {"stop": "button.dqpl-button-primary \"[ COOK TRAIL MIX ]\" [card trail-mix]", "key": "Enter", "heading": "Cooking Trail Mix"}, {"stop": "button.dqpl-button-primary \"[ COOK TRAIL MIX ]\" [card trail-mix]", "key": "Space", "heading": "Cooking Trail Mix"}, {"stop": "button.dqpl-button-primary \"[ COOK CHOCOLATE CAKE ]\" [card chocolate-cake]", "key": "Enter", "heading": "Cooking Chocolate Cake"}, {"stop": "button.dqpl-button-primary \"[ COOK CHOCOLATE CAKE ]\" [card chocolate-cake]", "key": "Space", "heading": "Cooking Chocolate Cake"}]
+
+===== D8-D12 edit modal MOUSE (combined sequence incl. delete after add; observation)
+  opened: Edit Chocolate Cake
+  D8_first_ingredient_after_edit: 3 cups white sugar
+  D9_after_add_ingredient_count: 12
+  D9_focus: input#x_28_4970.dqpl-text-input [in open dialog]
+  D10_after_add_instruction_count: 4
+  D10_focus: textarea#x_30_7354.dqpl-textarea [in open dialog]
+  D11_ingredients_before_delete: 12
+  D11_after_delete: 11
+  D12_after_save_dialog_open: true
+  D12_cook_view_ingredients: []
+  requests_during: []
+
+===== D8+D9+D10+D12 MOUSE clean: edit first ingredient, add ingredient, add instruction, Save
+  dialog_open_after_save: false
+  cook_view_ingredients: ["2 cups white sugar", "1 3/4 cups of all-purpose flour", "3/4 cup unsweetened cocoa powder", "1 1/2 teaspoons baking powder", "1 1/2 teaspoons baking soda", "1 teaspoon of salt", "2 eggs", "1 cup milk", "1/2 cup vegetable oil", "2 teaspoons vanilla extract", "1 cup boiling water"]
+  cook_view_instructions: ["Preheat oven to 350 degrees F ", "In a large bowl, stir together", "Bake 30 to 35 minutes in the p"]
+  edit_view_reopened_ingredients: ["3 cups white sugar", "1 3/4 cups of all-purpose flour", "3/4 cup unsweetened cocoa powder", "1 1/2 teaspoons baking powder", "1 1/2 teaspoons baking soda", "1 teaspoon of salt", "2 eggs", "1 cup milk", "1/2 cup vegetable oil", "2 teaspoons vanilla extract", "1 cup boiling water", "1 pinch synthetic spice"]
+  edit_view_reopened_instruction_count: 4
+  requests_during: []
+
+===== D11 MOUSE clean: delete first ingredient, Save
+  count_before: 11
+  count_after: 10
+  first_after: 1 3/4 cups of all-purpose flour
+  dialog_open_after_save: false
+  cook_view_ingredients: ["2 cups white sugar", "1 3/4 cups of all-purpose flour", "3/4 cup unsweetened cocoa powder", "1 1/2 teaspoons baking powder", "1 1/2 teaspoons baking soda", "1 teaspoon of salt", "2 eggs", "1 cup milk", "1/2 cup vegetable oil", "2 teaspoons vanilla extract", "1 cup boiling water"]
+  edit_view_reopened_count: 10
+  edit_view_reopened_first: 1 3/4 cups of all-purpose flour
+
+===== D13/D14 MOUSE: Cancel discards change, X closes
+  open_after_Cancel: false
+  first_ingredient_on_reopen_after_cancel: 2 cups white sugar
+  open_after_X: false
+
+===== D8/D12 KEYBOARD diagnostic (edit modal opened by mouse): edit field + Save by keys
+  input_reached: true
+  save_reached: true
+  dialog_open_after_Enter_on_Save: false
+  focus_after: div [pencil edit wrapper] [card chocolate-cake]
+  cook_view_first_ingredients: ["2 cups white sugar", "1 3/4 cups of all-purpose flour"]
+  edit_view_reopened_first: 3 cups white sugar2 cups white sugar
+
+===== D13/D14 KEYBOARD diagnostic (edit modal opened by mouse)
+  cancel_reached: true
+  open_after_Enter_on_Cancel: false
+  first_tab_stop: button.dqpl-close.dqpl-icon "Close" [in open dialog]
+  open_after_Enter_on_X: false
+
+===== D13/D14 edit modal Cancel / X MOUSE
+  open_after_Cancel: false
+  open_after_X: false
+
+===== D8-D14 KEYBOARD diagnostic (edit modal opened by mouse first)
+  focus_after_mouse_open: h2.dqpl-modal-heading "Edit Chocolate Cake" [in open dialog]
+  tab_stops_in_edit_modal(40 Tabs): ["button.dqpl-close.dqpl-icon \"Close\" [in open dialog]", "input#x_0_5518.dqpl-text-input \"2 cups white sugar\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_2_3354.dqpl-text-input \"1 3/4 cups of all-purpose flour\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_4_5238.dqpl-text-input \"3/4 cup unsweetened cocoa powder\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_6_3716.dqpl-text-input \"1 1/2 teaspoons baking powder\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_8_809.dqpl-text-input \"1 1/2 teaspoons baking soda\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_10_6906.dqpl-text-input \"1 teaspoon of salt\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_12_1222.dqpl-text-input \"2 eggs\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_14_4532.dqpl-text-input \"1 cup milk\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_16_1523.dqpl-text-input \"1/2 cup vegetable oil\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_18_5284.dqpl-text-input \"2 teaspoons vanilla extract\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_20_2333.dqpl-text-input \"1 cup boiling water\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "button.dqpl-link \"+ Add another ingredient\" [in open dialog]", "textarea#x_22_7617.dqpl-textarea \"Preheat oven to 350 degrees F (175 degre\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "textarea#x_24_6978.dqpl-textarea \"In a large bowl, stir together the sugar\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "textarea#x_26_9921.dqpl-textarea \"Bake 30 to 35 minutes in the preheated o\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "button.dqpl-link \"+ Add another instruction\" [in open dialog]", "button.dqpl-button-primary \"SAVE\" [in open dialog]", "button.dqpl-button-secondary \"CANCEL\" [in open dialog]", "button.dqpl-close.dqpl-icon \"Close\" [in open dialog]", "input#x_0_5518.dqpl-text-input \"2 cups white sugar\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_2_3354.dqpl-text-input \"1 3/4 cups of all-purpose flour\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]", "input#x_4_5238.dqpl-text-input \"3/4 cup unsweetened cocoa powder\" [in open dialog]", "button.RecipeModal__ingredient-delete[aria-label=trash can icon] [in open dialog]"]
+  add_ingredient_by_Enter: [true, 11, 12, "input#x_28_4586.dqpl-text-input [in open dialog]"]
+  delete_ingredient_by_Enter: [true, 12, 11, "div.RecipeModal__group \"IngredientRequired IngredientRequired In\" [in open dialog]"]
+  Escape_closes_edit: true
+
+===== SAFETY LOG
+   (no aborted requests, no websockets, no out-of-scope navigation)

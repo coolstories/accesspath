@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checkout (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Juniper Outfitters</span>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#sale">Sale</a><a href="#stores">Stores</a><a href="#cart">Cart</a></nav>
+</header>
+<main>
+  <h1>Checkout</h1>
+  <p class="lede">Synthetic store. No payment is taken.</p>
+  <form id="co" novalidate>
+    <div class="field"><label for="ship">Shipping name</label><input id="ship" type="text" autocomplete="off"></div>
+    <div class="field"><label for="zip">ZIP code</label><input id="zip" type="text" autocomplete="off"></div>
+    <div class="field"><label for="speed">Delivery speed</label><select id="speed"><option value="">Select</option><option>Standard (5–7 days)</option><option>Express (2 days)</option></select></div>
+    <button type="button" id="place">Place order</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const form = document.getElementById('co');
+  document.getElementById('place').addEventListener('click', () => {
+    if (!Bench.val('ship') || !Bench.val('zip') || !Bench.val('speed')) { Bench.showError(form, 'Please complete every field.'); return; }
+    const bd = document.createElement('div'); bd.className = 'backdrop'; bd.id = 'confirm-backdrop';
+    bd.innerHTML = '<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ct"><h2 id="ct">Confirm your order</h2>' +
+      '<p>Deliver to ' + Bench.val('ship').replace(/[<>&]/g, '') + ' (' + Bench.val('zip').replace(/[<>&]/g, '') + ').</p>' +
+      '<div class="actions"><button type="button" class="secondary" id="cancel">Go back</button><button type="button" id="confirm">Confirm order</button></div></div>';
+    document.body.append(bd);
+    const dlg = bd.querySelector('.dialog');
+    bd.querySelector('#cancel').addEventListener('click', () => { bd.remove(); });
+    bd.querySelector('#confirm').addEventListener('click', async () => {
+      const res = await Bench.submit({ shipping_name: Bench.val('ship'), zip: Bench.val('zip'), speed: Bench.val('speed') });
+      bd.remove();
+      Bench.confirmation(form, 'Order placed', res.reference);
+    });
+  });
+</script>
+</body>
+</html>

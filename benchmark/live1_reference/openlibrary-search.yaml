@@ -1,0 +1,114 @@
+site: openlibrary-search
+audited_at: 2026-12-10T00:35:00Z
+auditor: independent reference agent (Playwright, keyboard-only by hand-written scripts)
+environment: >-
+  Chromium (Playwright, headless), viewport 1280x900, en-US, logged out. All POST/PUT/PATCH/DELETE aborted (only
+  analytics/telemetry was seen: athena.archive.org/0.gif events, sink.archive.org Sentry envelopes); pages worked
+  normally. The header and filter widgets are web components with shadow DOM (ol-search-modal, ol-popover,
+  ol-select-popover, ol-menu-popover, ol-toggle, ol-chip), so focus was read by descending
+  document.activeElement.shadowRoot.activeElement. Keyboard runs used only page.keyboard.press/type after page.goto.
+  IMPORTANT LIMITATION: after about 15 page loads, opening an author or book page from the search suggestions
+  redirected to /verify_human ("Human Verification"), and from then on openlibrary.org refused TCP connections from
+  this machine (ERR_CONNECTION_REFUSED; still refused after 20 minutes of polling once a minute, while
+  covers.openlibrary.org answered). That was not bypassed. As a result the mouse checks for most tasks could not be
+  run and are recorded as "could not determine"; the keyboard checks had all been completed before the block.
+tasks:
+  - id: search-books
+    task: Open the header search, type a book/author query and submit it to see the results list.
+    page: /
+    controls: header "Search" button (aria-haspopup=dialog) opening ol-search-modal with a Search input
+    mouse: could not determine
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      From load: Tab 1 = "Skip to main content", Tabs 2-7 go into the Internet Archive donation-banner iframe (6 stops),
+      then archive.org logo, Donate, "English" language button, Open Library logo, My Books, Browse (13), Search
+      button (14 Tabs). Enter opened the search modal and put focus in its Search input. Typed "Ada Lovelace" and
+      pressed Enter -> /search?q=Ada+Lovelace with 21 .searchResultItem results. Inside the modal Tab cycles Search
+      input -> "Close search" -> Books tab -> "Readable Only" switch -> an unnamed button -> back to the input (focus
+      is contained in the modal, as expected for a dialog). Escape closed the modal and returned focus to the header
+      Search button.
+    notes: >-
+      Mouse: in a first mouse run the Search button opened the modal and typing into the clicked input worked, but the
+      submission by mouse was not reached before the site blocked this machine (see environment), so "could not
+      determine". One modal button had no accessible name in my reading (inner button of an ol-button, text possibly
+      slotted; not verified with the accessibility tree). The donation iframe adds 6 Tab stops before the header.
+  - id: pick-search-suggestion
+    task: While typing in the search, choose a matching author/book from the instant-results list to open it.
+    page: /
+    controls: ol-search-modal instant results list (links to author and book pages, with "Save ... to your reading log" buttons)
+    mouse: could not determine
+    keyboard: could not determine
+    blocked_at: null
+    evidence: >-
+      Keyboard: 14 Tabs to Search, Enter, typed "Ada Lovelace"; after ~3 s the modal listed results (links "Ada
+      Lovelace Author" -> /authors/OL776398A, "Ada Lovelace Isabel Sanchez Vegara 2018" -> /books/OL28940963M, ...).
+      ArrowDown from the input moved real focus to the first result link, a second ArrowDown to the next; Tab also
+      walks results and their "Save ... to your reading log" buttons. Enter on a focused result navigated to it, but
+      the destination was /verify_human?next=/books/OL28940963M (and in a second run
+      /verify_human?next=/authors/OL776398A), h1 "Human Verification". Mouse: clicking the author result led to the
+      same /verify_human?next=/authors/OL776398A page.
+    notes: >-
+      Could not determine (bot wall): the destination pages were behind a human-verification wall for this headless
+      browser. Up to the wall, keyboard and mouse reached exactly the same navigation; no keyboard barrier was
+      observed in the suggestion widget itself (arrow keys move focus into the list; Escape closes the modal).
+  - id: filter-results
+    task: Narrow the search results with the filter bar, e.g. "Readable Only" and the Language filter (English).
+    page: /search?q=Ada+Lovelace
+    controls: ol-toggle "Readable Only" (button role=switch, name "Filter by availability"); ol-select-popover "Language" (trigger button aria-haspopup=dialog, popover dialog "Filter by language" with checkboxes)
+    mouse: could not determine
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      Tab order on the results page starts: search input (Tab 1), Readable Only switch (Tab 2), Language trigger
+      (Tab 3), Sort (Tab 4), List/Details view switch. Readable Only: 2 Tabs -> button role=switch
+      "Filter by availability"; Space -> /search?q=Ada+Lovelace&has_fulltext=true. Language: Shift+Tab from the Sort button (Tab 3 from
+      load) -> Language trigger; Enter opened a role=dialog "Filter by language" and focused the dialog
+      container; typing and arrow keys there did nothing (no search box, no arrow-key navigation among options); Tab
+      moved to the first checkbox (value eng, label "English 114"); Space checked it and the page immediately reloaded
+      to /search?q=Ada+Lovelace&language=eng with the trigger now reading "Language: English".
+    notes: >-
+      The popover options are reachable only with Tab (arrows do nothing), which is acceptable for a checkbox list.
+      Before a selection the Language trigger had no accessible name in my reading of the shadow DOM (visible text
+      "Language" may be slotted; not confirmed in the accessibility tree). Mouse not run (site blocked this machine).
+  - id: sort-results
+    task: Change the order of the search results with the "Sort by" menu (e.g. Most Recent).
+    page: /search?q=Ada+Lovelace
+    controls: ol-menu-popover trigger button "Sort by, Relevance" with menuitemradio options
+    mouse: could not determine
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      4 Tabs from load (search input, Readable Only switch, Language, Sort) -> button "Sort by, Relevance"
+      (aria-expanded=false). Enter opened the menu with focus on menuitemradio "Relevance"; ArrowDown x3 ->
+      "Most Editions", "First Published", "Most Recent"; Enter -> /search?q=Ada+Lovelace&sort=new.
+    notes: Proper menu pattern (focus moves into the menu, arrow keys move among items). Mouse not run (site blocked this machine).
+  - id: facet-sidebar
+    task: Refine results with a facet in the results sidebar (e.g. an Author or Language facet chip).
+    page: /search?q=Ada+Lovelace
+    controls: facet sidebar (Language, Author, Subjects, First published, Publisher, ...) made of ol-chip links, "More" buttons
+    mouse: could not determine
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      The facet sidebar comes after all 20 results and the pagination in Tab order: from load, first ol-chip (a subject
+      chip inside a result) after 149 Tabs; the sidebar's first Language chip (/search?...&language=eng) after about
+      182 Tabs, followed by Spanish, German, Italian, French chips, a "More" button (#language_more), then Author chips.
+      Enter on the third Author chip navigated to /search?q=Ada+Lovelace&author_key=OL3906818A.
+    notes: >-
+      Long Tab distance (~180) to reach facets, no skip link to them. In my DOM reading the focused chip link's text
+      was only the count (e.g. "114", "5") because the label is slotted; the chips carry title="Filter results for
+      English" etc. Whether screen readers get the full name was not verified. Mouse not run (site blocked this machine).
+  - id: browse-menu
+    task: Open the header "Browse" menu and go to a browse section (e.g. Subjects).
+    page: /
+    controls: header "Browse" button (aria-haspopup=dialog, aria-expanded) opening an ol-popover dialog of links
+    mouse: could not determine
+    keyboard: passable
+    blocked_at: null
+    evidence: >-
+      13 Tabs from load to "Browse" (aria-expanded=false). Enter opened the popover (role=dialog "Browse") with focus
+      on the dialog; Tab -> "Subjects Browse books by topic" (/subjects), then Trending, Library Explorer, Lists,
+      Collections, K-12 Student Library, Book Talks, Random Book. Escape closed it and returned focus to "Browse".
+      Enter, Tab, Enter on "Subjects" -> /subjects.
+    notes: Mouse not run (site blocked this machine before the mouse pass).

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Request a quote</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+.cb{display:inline-block;padding:6px 8px 6px 32px;position:relative;cursor:pointer}
+.cb::before{content:'';position:absolute;left:4px;top:6px;width:18px;height:18px;border:2px solid #036}
+.cb[aria-checked=true]::before{background:#036}</style></head>
+<body><main id="main"><h1>Request a quote</h1>
+<form id="f">
+ <div class="field"><label for="nm">Full name</label><input id="nm" autocomplete="off"></div>
+ <div role="checkbox" id="terms" tabindex="0" aria-checked="false" class="cb">I agree to the terms</div>
+ <button type="submit">Send request</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const KEYS_COUNT = false;
+const cb = document.getElementById('terms');
+let agreed = false;
+function flip() { const v = cb.getAttribute('aria-checked') !== 'true'; cb.setAttribute('aria-checked', String(v)); return v; }
+cb.addEventListener('click', () => { agreed = flip(); });
+cb.addEventListener('keydown', e => { if (e.key !== ' ') return; e.preventDefault(); const v = flip(); if (KEYS_COUNT) agreed = v; });
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('nm')) return 'Enter your name.';
+  if (!agreed) return 'You must agree to the terms before sending.';
+  return {name: Bench.val('nm'), terms: 'agreed'};
+}, 'Your request was sent');
+</script></body></html>

@@ -1,0 +1,17 @@
+id: form-datepicker-readonly-enrollment
+title: School enrollment with a start-date picker
+workflow: School enrollment
+objective: Enroll synthetic student Ada Park in Grade 3 with a start date of September 14, 2026.
+variants: [broken, fixed]
+inputs: {first_name: Ada, last_name: Park, grade: Grade 3, start_date: "2026-09-14", guardian_email: guardian.park@example.test}
+steps:
+  - {action: fill, target: Student first name, value: Ada}
+  - {action: fill, target: Student last name, value: Park}
+  - {action: select, target: Grade, value: Grade 3}
+  - {action: set_date, target: Start date, value: "2026-09-14"}
+  - {action: fill, target: Guardian email, value: guardian.park@example.test}
+  - {action: activate, target: Submit enrollment}
+completion:
+  server_state: {first_name: Ada, last_name: Park, grade: Grade 3, start_date: "2026-09-14", guardian_email: guardian.park@example.test}
+  text_present: Enrollment received
+max_duration_s: 90

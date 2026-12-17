@@ -1,0 +1,81 @@
+# live4: real websites for the independent evaluation of phase8c-freeze (721bd74), chosen on 2026-12-11 AFTER the
+# freeze and BEFORE any engine run or reference audit on them, by the rules below, not from engine output. None is in
+# live1, live2 or live3 or was used in development. Run once in live-site mode: a submission is never sent
+# (intercepted and recorded), navigation stays on the site and inside `prefix`, private addresses are refused. No
+# logins, synthetic values only.
+#
+# Disclosure: while the engine was still being changed (after live3), the titles of the GOV.UK test-case index and the
+# HTTP status of the W3C and public pages below were looked at to find candidate sources. No page's content was opened
+# and nothing about them informed an engine change.
+#
+# Rules:
+#   1. GOV.UK accessibility-tool-audit (alphagov.github.io/accessibility-tool-audit), "Keyboard Access" section: the
+#      test cases whose title names a component a person operates (lightbox, concertina, trap, dropdown, button, link,
+#      tooltip), one per component kind, the first in the index order for that kind. The test's title is a claim by
+#      its author; whether a task is blocked is for the reference audit to find.
+#   2. W3C WAI "Before and After Demonstration", the inaccessible ("before") pages that hold forms: tickets, survey.
+#   3. Ordinary public sites not used before, no sign-in: from a list written before any check (weather.gov,
+#      archive.org, cdc.gov, nasa.gov, w3.org, si.edu, rnib.org.uk, abc.net.au), the first three answering HTTP 200 to
+#      a plain request (cdc.gov and si.edu answered 403): weather.gov, archive.org, nasa.gov.
+# Ceiling: $0.35 per site (12 sites, at most $4.20; the key had $7.52 left).
+sites:
+  - name: govuk-lightbox-close
+    start: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-lightbox-close-button-doesnt-receive-focus.html
+    prefix: /accessibility-tool-audit/tests/keyboard-access-lightbox-close-button-doesnt-receive-focus
+    kind: demo
+    why: lightbox whose close button is named in the test title
+  - name: govuk-concertina
+    start: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-concertina-items-dont-get-keyboard-focus.html
+    prefix: /accessibility-tool-audit/tests/keyboard-access-concertina-items-dont-get-keyboard-focus
+    kind: demo
+    why: concertina (accordion) items
+  - name: govuk-keyboard-trap
+    start: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-keyboard-trap.html
+    prefix: /accessibility-tool-audit/tests/keyboard-access-keyboard-trap
+    kind: demo
+    why: keyboard trap
+  - name: govuk-dropdown-nav
+    start: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus.html
+    prefix: /accessibility-tool-audit/tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus
+    kind: demo
+    why: dropdown navigation
+  - name: govuk-link-role-button
+    start: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-link-with-a-rolebutton-does-not-work-with-space-bar.html
+    prefix: /accessibility-tool-audit/tests/keyboard-access-link-with-a-rolebutton-does-not-work-with-space-bar
+    kind: demo
+    why: link with role=button
+  - name: govuk-tooltips
+    start: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-tooltips-dont-receive-keyboard-focus.html
+    prefix: /accessibility-tool-audit/tests/keyboard-access-tooltips-dont-receive-keyboard-focus
+    kind: demo
+    why: tooltips
+  - name: govuk-fake-button
+    start: https://alphagov.github.io/accessibility-tool-audit/tests/keyboard-access-fake-button-is-not-keyboard-accessible.html
+    prefix: /accessibility-tool-audit/tests/keyboard-access-fake-button-is-not-keyboard-accessible
+    kind: demo
+    why: fake button
+  - name: wai-bad-tickets
+    start: https://www.w3.org/WAI/demos/bad/before/tickets.html
+    prefix: /WAI/demos/bad/before/tickets
+    kind: demo
+    why: inaccessible demo page with a form
+  - name: wai-bad-survey
+    start: https://www.w3.org/WAI/demos/bad/before/survey.html
+    prefix: /WAI/demos/bad/before/survey
+    kind: demo
+    why: inaccessible demo page with a form
+  - name: weather-gov
+    start: https://www.weather.gov/
+    prefix: /
+    kind: everyday
+    why: ordinary public site
+  - name: archive-org
+    start: https://archive.org/
+    prefix: /
+    kind: everyday
+    why: ordinary public site
+  - name: nasa-gov
+    start: https://www.nasa.gov/
+    prefix: /
+    kind: everyday
+    why: ordinary public site

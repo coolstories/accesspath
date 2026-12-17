@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome | Wrenhollow Community Choir</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f6f1f8; }
+.site-header { background: #4a2559; }
+.site-header .brand { color: #fff; text-decoration: none; font-style: italic; }
+.site-header nav a { color: #ead7f2; }
+main { border-color: #dccbe4; }
+button, .btn { background: #6b3a80; border-color: #4a2559; border-radius: 4px; }
+.links-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.links-list li { border: 1px solid #dccbe4; padding: 10px 12px; background: #fcf9fd; }
+.links-list a { color: #4a2559; font-weight: 700; }
+.links-list p { margin: 2px 0 0; font-size: 14px; color: #5b4c61; }
+.about { position: relative; color: #ead7f2; margin-left: auto; cursor: default; }
+.about-panel { position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #b89cc5; padding: 6px 0; min-width: 180px; z-index: 40; }
+.about-panel a { display: block; padding: 6px 12px; color: #4a2559; }
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-choir/home">Wrenhollow Community Choir</a><nav aria-label="Main"><a href="/sites/h6-choir/concerts">Concerts</a><a href="/sites/h6-choir/sing">Sing with us</a><a href="/sites/h6-choir/members">Members</a><a href="/sites/h6-choir/support">Support</a></nav><div class="about" id="about"><span>About &#9662;</span><div class="about-panel" hidden><a href="/sites/h6-choir/history">Our history</a></div></div></header>
+<main>
+
+<h1>Sing with your neighbours</h1><p class="lede">Eighty voices, no auditions for the main choir, and tea at half-time.</p>
+<ul class="links-list">
+<li><a href="/sites/h6-choir/concerts">Concerts</a><p>Winter Lights is on Saturday 12 December.</p></li>
+<li><a href="/sites/h6-choir/sing">Sing with us</a><p>New singers welcome every September and January.</p></li>
+<li><a href="/sites/h6-choir/members">Members' area</a><p>Absences, robes, carpools and the music library.</p></li>
+<li><a href="/sites/h6-choir/support">Support the choir</a><p>Sponsor a song or add Gift Aid to your donations.</p></li>
+</ul>
+
+</main>
+<footer class="site-footer"><span>Wrenhollow Community Choir, rehearsing on Tuesdays (synthetic site).</span></footer>
+<script>
+
+const about = document.getElementById('about');
+const panel = about.querySelector('.about-panel');
+about.addEventListener('mouseenter', () => { panel.hidden = false; });
+about.addEventListener('mouseleave', () => { panel.hidden = true; });
+
+</script>
+</body>
+</html>

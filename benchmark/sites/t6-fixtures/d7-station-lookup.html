@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Plan a rail journey</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f80;outline-offset:2px}
+#lst [role=option]{padding:4px 8px;border:1px solid #ccd;cursor:pointer;width:16rem}</style></head>
+<body><main id="main"><h1>Plan a rail journey</h1>
+<form id="f">
+ <div class="field"><label for="from">From station</label>
+  <input id="from" role="combobox" aria-expanded="false" aria-controls="lst" aria-autocomplete="list" autocomplete="off"></div>
+ <div role="listbox" id="lst" aria-label="Stations" hidden></div>
+ <button type="submit">Find trains</button>
+</form>
+</main>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+'use strict';
+const STATIONS = ['Stanton Road', 'Arbour Hill', 'Wexley Junction'];
+const inp = document.getElementById('from'), lst = document.getElementById('lst');
+inp.addEventListener('input', () => {
+  const q = inp.value.trim().toLowerCase(); lst.innerHTML = '';
+  const hits = q.length >= 2 ? STATIONS.filter(s => s.toLowerCase().split(' ').some(w => w.startsWith(q))) : [];
+  for (const s of hits) {
+    const o = document.createElement('div'); o.setAttribute('role', 'option'); o.textContent = s;
+    o.addEventListener('click', () => { inp.value = s; lst.hidden = true; inp.setAttribute('aria-expanded', 'false'); });
+    lst.appendChild(o);
+  }
+  lst.hidden = !hits.length; inp.setAttribute('aria-expanded', String(!!hits.length));
+});
+Bench.wire(document.getElementById('f'), () => STATIONS.includes(inp.value) ? {from: inp.value} : 'Choose a station from the list.',
+  'Journey planned');
+</script></body></html>

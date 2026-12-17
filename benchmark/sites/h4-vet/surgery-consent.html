@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surgery consent | Fernbrook Animal Hospital</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3f6f1; }
+.site-header { background: #2d5a3d; }
+.site-header .brand { color: #fff; text-decoration: none; }
+.site-header nav { display: flex; align-items: center; gap: 4px; }
+.has-drop { position: relative; color: #e6f0e8; cursor: default; padding: 4px 6px; }
+.has-drop .drop { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #9bb3a2; min-width: 210px; z-index: 40; padding: 6px 0; }
+.has-drop:hover .drop { display: block; }
+.has-drop .drop a { display: block; color: #2d5a3d; padding: 6px 12px; margin: 0; }
+button, .btn { background: #2d5a3d; border-color: #2d5a3d; }
+button.secondary { color: #2d5a3d; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+.tiles a { display: block; border: 1px solid #b7c7bb; padding: 12px; color: #1d1f23; text-decoration: none; background: #fbfdfb; }
+.tiles a strong { display: block; color: #2d5a3d; }
+.vets { display: flex; gap: 10px; flex-wrap: wrap; }
+.vetcard { display: flex; gap: 8px; border: 1px solid #9bb3a2; padding: 10px; cursor: pointer; min-width: 200px; }
+.vetcard:has(input:checked) { border: 2px solid #2d5a3d; background: #eaf3ec; }
+.vc-body span { display: block; font-size: 13px; color: #4a4f57; }
+.slotrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.slotrow [role=radio] { border: 1px solid #6f8a77; padding: 6px 12px; border-radius: 14px; cursor: pointer; }
+.slotrow [role=radio][aria-checked=true] { background: #2d5a3d; color: #fff; }
+.pkgs { display: flex; gap: 10px; flex-wrap: wrap; }
+.pkg { border: 1px solid #9bb3a2; padding: 10px 12px; width: 210px; cursor: pointer; background: #fff; }
+.pkg h3 { margin: 0 0 4px; font-size: 15px; }
+.pkg p { margin: 2px 0; font-size: 13px; }
+.pkg.selected { border: 2px solid #2d5a3d; background: #eaf3ec; }
+.switches { list-style: none; padding: 0; margin: 0; }
+.switches li { display: flex; justify-content: space-between; align-items: center; max-width: 340px; padding: 6px 0; border-bottom: 1px solid #e1e7e2; }
+button[role=switch] { width: 46px; height: 24px; border-radius: 12px; padding: 0; background: #c8d0ca; border: 1px solid #6f8a77; position: relative; }
+button[role=switch] .knob { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .15s; }
+button[role=switch][aria-checked=true] { background: #2d5a3d; }
+button[role=switch][aria-checked=true] .knob { left: 24px; }
+.seg { display: flex; gap: 0; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seg label { border: 1px solid #2d5a3d; padding: 6px 14px; cursor: pointer; margin-right: -1px; }
+.seg input:checked + label { background: #2d5a3d; color: #fff; }
+.seg input:focus-visible + label { outline: 3px solid #c4570c; outline-offset: 2px; }
+.suggest { list-style: none; margin: 2px 0 0; padding: 4px 0; border: 1px solid #8a8f96; background: #fff; position: absolute; z-index: 30; min-width: 280px; }
+.suggest li { padding: 6px 10px; cursor: pointer; }
+.suggest li:hover { background: #eaf3ec; }
+.wl-track { position: relative; width: 360px; height: 30px; background: #e2e8e3; border-radius: 15px; cursor: pointer; touch-action: none; }
+.wl-fill { position: absolute; left: 0; top: 0; bottom: 0; background: #9bc4a6; border-radius: 15px; }
+.wl-thumb { position: absolute; top: 1px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: #2d5a3d; }
+.plan-wrap svg .run { fill: #fff; stroke: #2d5a3d; stroke-width: 2; cursor: pointer; }
+.plan-wrap svg .run.taken { fill: #d6d9d7; cursor: not-allowed; }
+.plan-wrap svg .run.sel { fill: #2d5a3d; }
+.plan-wrap svg text { font-size: 13px; pointer-events: none; }
+canvas.sig { border: 1px dashed #6f8a77; background: #fff; touch-action: none; cursor: crosshair; display: block; }
+#lot .bay rect { fill: #fff; stroke: #555; cursor: pointer; }
+#lot .bay.sel rect { fill: #2d5a3d; }
+#lot .bay.sel text { fill: #fff; }
+#lot text { font-size: 14px; pointer-events: none; }
+.seg-buttons button { background: #fff; color: #2d5a3d; margin-right: 4px; }
+.seg-buttons button[aria-pressed=true] { background: #2d5a3d; color: #fff; }
+[role=tablist] { display: flex; gap: 2px; border-bottom: 2px solid #2d5a3d; }
+[role=tab] { background: #e2e8e3; color: #2d5a3d; border-bottom: none; }
+[role=tab][aria-selected=true] { background: #2d5a3d; color: #fff; }
+[role=tabpanel] { border: 1px solid #b7c7bb; border-top: none; padding: 12px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/sites/h4-vet/home">Fernbrook Animal Hospital</a>
+  <nav aria-label="Main">
+    <a href="/sites/h4-vet/services">Services</a>
+    <a href="/sites/h4-vet/appointment">Book a visit</a>
+    <a href="/sites/h4-vet/refill">Pharmacy</a>
+    <a href="/sites/h4-vet/account">My pets</a>
+    <span class="has-drop"><span>Resources &#9662;</span>
+      <span class="drop">
+        <a href="/sites/h4-vet/insurance-guide">Pet insurance guide</a>
+        <a href="/sites/h4-vet/insurance-claims">Insurance claim forms</a>
+      </span>
+    </span>
+  </nav>
+</header>
+<main id="main">
+<h1>Surgery consent form</h1>
+<p class="lede">Procedure: <strong>Neuter (castration) for Biscuit, Tuesday 15 September</strong></p>
+<form id="f" novalidate>
+  <div class="field"><label for="sc-owner">Owner's full name</label><input type="text" id="sc-owner"></div>
+  <fieldset><legend>Estimate</legend>
+    <label><input type="radio" name="est" value="Accept estimate"> I accept the estimate of 310.00</label><br>
+    <label><input type="radio" name="est" value="Call me first"> Call me before any extra cost</label></fieldset>
+  <p><label><input type="checkbox" id="sc-fast"> Biscuit will have no food after 10 pm the night before</label></p>
+  <div class="field"><span class="label">Signature</span>
+    <canvas id="sig" class="sig" width="420" height="120"></canvas>
+    <p><button type="button" class="secondary" id="sig-clear">Clear signature</button></p></div>
+  <button type="submit">Sign and send consent</button>
+</form>
+</main>
+<footer class="site-footer">
+  <a href="/sites/h4-vet/appointment">Book a visit</a>
+  <a href="/sites/h4-vet/curbside-checkin">Curbside check-in</a>
+  <a href="/sites/h4-vet/new-client">Register as a new client</a>
+  <span>Fernbrook Animal Hospital, 14 Fernbrook Lane. Open Mon&ndash;Sat 8:00&ndash;19:00.</span>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const c = document.getElementById('sig');
+  const ctx = c.getContext('2d');
+  let pts = 0, down = false;
+  function pos(e) { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  c.addEventListener('pointerdown', (e) => { down = true; c.setPointerCapture(e.pointerId); const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); pts++; });
+  c.addEventListener('pointermove', (e) => { if (!down) return; const [x, y] = pos(e); ctx.lineTo(x, y); ctx.stroke(); pts++; });
+  c.addEventListener('pointerup', () => { down = false; });
+  document.getElementById('sig-clear').addEventListener('click', () => { ctx.clearRect(0, 0, c.width, c.height); pts = 0; });
+  Bench.wire(document.getElementById('f'), () => {
+    const est = (document.querySelector('input[name=est]:checked') || {}).value;
+    if (!Bench.val('sc-owner')) return "Enter the owner's name.";
+    if (!est) return 'Choose an estimate option.';
+    if (!document.getElementById('sc-fast').checked) return 'Confirm fasting.';
+    if (pts < 12) return 'Please sign in the box.';
+    return { owner: Bench.val('sc-owner'), estimate: est, fasting: 'yes', signed: 'yes' };
+  }, 'Consent received');
+})();
+</script>
+</body>
+</html>

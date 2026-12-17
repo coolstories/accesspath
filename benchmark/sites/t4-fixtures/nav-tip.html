@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Shop with tip</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.tip{position:relative;display:inline-block;width:22px;height:22px;border-radius:50%;background:#ddd;text-align:center;line-height:22px}.pop{position:absolute;left:0;top:100%;width:220px;background:#fff;border:1px solid #888;padding:6px}</style></head>
+<body><header><a href="/sites/t4-fixtures/nav-search">Search</a></header><main><h1>Test fixture: tip with a link</h1>
+<p>New here? <span class="tip" id="tip">i<span class="pop" hidden>Tours every Friday. <a href="/sites/t4-fixtures/nav-offers">Book a tour</a></span></span></p></main>
+<script>const t=document.getElementById('tip'),p=t.querySelector('.pop');t.addEventListener('mouseenter',()=>{p.hidden=false});t.addEventListener('mouseleave',()=>{p.hidden=true});</script>
+</body></html>

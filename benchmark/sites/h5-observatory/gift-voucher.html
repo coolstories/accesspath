@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift vouchers | Halden Ridge Observatory</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #e9e8f2; }
+.site-header.obs { background: #0b1026; }
+.obs .brand { display: flex; align-items: center; gap: 8px; }
+.obs nav a { color: #c9c6ef; }
+main { border: 0; border-top: 5px solid #6d4fc2; }
+h1 { color: #241a52; }
+button, .btn { background: #4b3a9b; border-color: #4b3a9b; border-radius: 0; letter-spacing: .02em; }
+button.secondary, .btn.secondary { background: #fff; color: #4b3a9b; }
+.link-list li { margin: 0 0 8px; }
+
+.vals { display: flex; gap: 10px; flex-wrap: wrap; }
+.vals label { display: block; } .vals input { position: absolute; opacity: 0; }
+.vals span { display: flex; flex-direction: column; border: 2px solid #c8c3e6; padding: 10px 14px; min-width: 150px; cursor: pointer; font-size: 20px; font-weight: 700; color: #241a52; }
+.vals small { font-size: 12px; font-weight: 400; color: #555b63; }
+.vals input:checked + span { border-color: #4b3a9b; background: #f1effa; }
+.vals input:focus-visible + span { outline: 3px solid #c4570c; outline-offset: 2px; }
+.menu [role=menuitemradio] { padding: 6px 12px; cursor: pointer; }
+.menu [role=menuitemradio]:focus, .menu [role=menuitemradio]:hover { background: #f1effa; outline: none; }
+.menu [role=menuitemradio][aria-checked=true]::before { content: '\2713 '; }
+
+</style>
+</head>
+<body>
+<header class="site-header obs">
+  <span class="brand"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#f5c84c"/><circle cx="15" cy="8" r="8" fill="#0b1026"/></svg> Halden Ridge Observatory</span>
+  <nav aria-label="Site">
+    <a href="/sites/h5-observatory/home">Home</a><a href="/sites/h5-observatory/shows">Planetarium</a><a href="/sites/h5-observatory/observing">Observing</a><a href="/sites/h5-observatory/events">Events</a><a href="/sites/h5-observatory/visit">Visit &amp; hire</a><a href="/sites/h5-observatory/schools">Schools</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Gift vouchers</h1>
+<p class="lede">Valid for two years on shows, telescope nights and workshops. Reserve now and pay when you collect or receive it.</p>
+<form id="f" novalidate>
+  <fieldset class="vals"><legend>Voucher value</legend>
+    <label><input type="radio" name="value" value="25"><span>$25<small>Two planetarium shows</small></span></label>
+    <label><input type="radio" name="value" value="50"><span>$50<small>A telescope night for four</small></span></label>
+    <label><input type="radio" name="value" value="100"><span>$100<small>The astrophotography workshop and more</small></span></label>
+  </fieldset>
+  <div class="field relative"><span class="label" id="dlv-l">Delivery</span>
+    <button type="button" id="delivery-btn" class="secondary" aria-haspopup="menu" aria-expanded="false" aria-controls="delivery-menu">Choose delivery &#9662;</button>
+    <ul id="delivery-menu" role="menu" aria-labelledby="dlv-l" class="menu" hidden>
+      <li role="menuitemradio" aria-checked="false" tabindex="-1" data-v="Email">Email it to the recipient</li>
+      <li role="menuitemradio" aria-checked="false" tabindex="-1" data-v="Print at home">Print at home</li>
+      <li role="menuitemradio" aria-checked="false" tabindex="-1" data-v="Posted card">Posted gift card (+$2)</li>
+    </ul></div>
+  <div class="field"><label for="vto">Recipient's name</label><input type="text" id="vto"></div>
+  <div class="field"><label for="vmsg">Message</label><textarea id="vmsg"></textarea></div>
+  <div class="field"><label for="vemail">Your email</label><input type="email" id="vemail"></div>
+  <button type="submit">Reserve voucher</button>
+</form>
+</main>
+<footer class="site-footer">
+  <p><a href="/sites/h5-observatory/sky-alerts">Sky alerts</a><a href="/sites/h5-observatory/gift-voucher">Gift vouchers</a></p>
+  <p>Halden Ridge Observatory &amp; Planetarium is fictional. Synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+const form = document.getElementById('f');
+const btn = document.getElementById('delivery-btn');
+const menu = document.getElementById('delivery-menu');
+const items = Array.from(menu.querySelectorAll('[role=menuitemradio]'));
+let delivery = '';
+function openMenu(last) {
+  menu.hidden = false; btn.setAttribute('aria-expanded', 'true');
+  const cur = items.findIndex((i) => i.getAttribute('aria-checked') === 'true');
+  items[last ? items.length - 1 : (cur >= 0 ? cur : 0)].focus();
+}
+function closeMenu(focusBtn) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (focusBtn) btn.focus(); }
+function choose(it) {
+  items.forEach((i) => i.setAttribute('aria-checked', String(i === it)));
+  delivery = it.dataset.v; btn.textContent = 'Delivery: ' + it.textContent + ' \u25BE';
+  closeMenu(true);
+}
+btn.addEventListener('click', () => (menu.hidden ? openMenu(false) : closeMenu(true)));
+btn.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(false); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); openMenu(true); }
+});
+items.forEach((it, i) => {
+  it.addEventListener('click', () => choose(it));
+  it.addEventListener('keydown', (e) => {
+    const map = { ArrowDown: (i + 1) % items.length, ArrowUp: (i - 1 + items.length) % items.length, Home: 0, End: items.length - 1 };
+    if (e.key in map) { e.preventDefault(); items[map[e.key]].focus(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(it); }
+    else if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); }
+    else if (e.key === 'Tab') { closeMenu(false); }
+  });
+});
+document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) closeMenu(false); });
+Bench.wire(form, () => {
+  const v = form.querySelector('input[name=value]:checked');
+  if (!v) return 'Choose a voucher value.';
+  if (!delivery) return 'Choose how the voucher is delivered.';
+  const to = Bench.val('vto'), email = Bench.val('vemail');
+  if (!to || !email.includes('@')) return "Enter the recipient's name and your email.";
+  return { value: Number(v.value), delivery, recipient: to, message: Bench.val('vmsg'), email };
+}, 'Voucher reserved');
+
+</script>
+</body>
+</html>

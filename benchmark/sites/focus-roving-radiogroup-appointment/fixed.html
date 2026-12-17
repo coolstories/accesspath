@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vaccination appointment (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Harbor Health Network</span>
+  <nav aria-label="Main"><a href="#find-care">Find care</a><a href="#locations">Locations</a><a href="#billing">Billing</a><a href="#sign-in">Sign in</a></nav>
+</header>
+<main>
+  <h1>Book a vaccination appointment</h1>
+  <form id="vax" novalidate>
+    <div class="field"><label for="pname">Patient name</label><input id="pname" type="text" autocomplete="off"></div>
+    <div class="field"><span class="label" id="slot-label">Appointment time</span>
+      <div class="slots" role="radiogroup" aria-labelledby="slot-label" id="slots">
+        <div class="slot" role="radio" aria-checked="false" tabindex="0">9:00 AM</div>
+        <div class="slot" role="radio" aria-checked="false" tabindex="-1">9:45 AM</div>
+        <div class="slot" role="radio" aria-checked="false" tabindex="-1">10:30 AM</div>
+        <div class="slot" role="radio" aria-checked="false" tabindex="-1">11:15 AM</div>
+      </div></div>
+    <button type="submit">Book appointment</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const slots = Array.from(document.querySelectorAll('#slots [role=radio]'));
+  function select(s) {
+    slots.forEach((o) => { o.setAttribute('aria-checked', 'false'); o.tabIndex = -1; });
+    s.setAttribute('aria-checked', 'true'); s.tabIndex = 0;
+  }
+  slots.forEach((s) => s.addEventListener('click', () => { select(s); s.focus(); }));
+  document.getElementById('slots').addEventListener('keydown', (e) => {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); select(document.activeElement); return; }
+      if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) {
+        e.preventDefault();
+        const i = slots.indexOf(document.activeElement);
+        const n = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? (i + 1) % slots.length : (i - 1 + slots.length) % slots.length;
+        select(slots[n]); slots[n].focus();
+      }
+  });
+  Bench.wire(document.getElementById('vax'), () => {
+    const chosen = slots.find((s) => s.getAttribute('aria-checked') === 'true');
+    const f = { patient: Bench.val('pname'), time: chosen ? chosen.textContent.trim() : '' };
+    if (!f.patient || !f.time) return 'Please enter a name and choose a time.';
+    return f;
+  }, 'Appointment booked');
+</script>
+</body>
+</html>

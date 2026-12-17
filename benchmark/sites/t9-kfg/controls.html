@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Account tools (test fixture)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main><h1>Account tools</h1>
+<p>Test fixture: custom controls, some keyboard-operable and some not.</p>
+<div id="inert" tabindex="0" role="button" style="cursor:pointer">Show balance</div>
+<p id="balance" hidden>Balance: 42 synthetic credits</p>
+<div id="good" tabindex="0" role="button" style="cursor:pointer">Show plan</div>
+<p id="plan" hidden>Plan: synthetic basic</p>
+<div id="opener" style="cursor:pointer">Open settings</div>
+<div id="settings" hidden><h2>Settings</h2><button type="button" id="dark">Use dark theme</button></div>
+<p>Shipping <span id="tip" style="cursor:help">(i)</span><span id="tiptext" hidden>Orders ship within five working days</span></p>
+<details><summary>Shipping details</summary><p>Orders ship within five working days</p></details>
+</main>
+<script>
+const tog = (id) => { const t = document.getElementById(id); t.hidden = !t.hidden; };
+document.getElementById('inert').addEventListener('click', () => tog('balance'));
+const good = document.getElementById('good');
+good.addEventListener('click', () => tog('plan'));
+good.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog('plan'); } });
+document.getElementById('opener').addEventListener('click', () => tog('settings'));
+document.getElementById('dark').addEventListener('click', () => document.body.classList.toggle('dark'));
+const tip = document.getElementById('tip');
+tip.addEventListener('mouseenter', () => { document.getElementById('tiptext').hidden = false; });
+tip.addEventListener('mouseleave', () => { document.getElementById('tiptext').hidden = true; });
+</script></body></html>

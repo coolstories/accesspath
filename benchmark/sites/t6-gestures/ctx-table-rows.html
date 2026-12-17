@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Saved addresses</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>.menu{position:absolute;background:#fff;border:1px solid #567;padding:4px;list-style:none;margin:0}.menu li{padding:4px 10px;cursor:pointer}
+.row{padding:6px;border-bottom:1px solid #ccc}</style></head>
+<body><main id="main"><h1>Saved addresses</h1>
+<table><thead><tr><th>Name</th><th>Postcode</th></tr></thead><tbody>
+ <tr class="row" data-a="Home"><td>Home</td><td>AB1 2CD</td></tr>
+ <tr class="row" data-a="Work"><td>Work</td><td>EF3 4GH</td></tr>
+</tbody></table>
+<ul id="menu" class="menu" hidden><li id="m-def">Make default</li><li id="m-rm">Remove</li></ul>
+</main>
+<script>
+async function apSubmit(name, fields){
+  const run=new URLSearchParams(location.search).get("run")||"";
+  await fetch("/sites/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({run,scenario:"t6-"+name,variant:"fixture",fields})});
+  document.querySelector("main").insertAdjacentHTML("beforeend","<p role=\"status\">Done: your request was sent.</p>");
+}
+</script>
+<script>
+let cur=null; const menu=document.getElementById('menu');
+document.querySelectorAll('tr.row').forEach(r=>r.addEventListener('contextmenu',e=>{e.preventDefault();cur=r.dataset.a;
+  menu.style.left=e.pageX+'px'; menu.style.top=e.pageY+'px'; menu.hidden=false;}));
+document.getElementById('m-def').addEventListener('click',()=>{menu.hidden=true; apSubmit('ctx-table-rows',{address:cur,action:'default'});});
+document.getElementById('m-rm').addEventListener('click',()=>{menu.hidden=true; apSubmit('ctx-table-rows',{address:cur,action:'remove'});});
+</script></body></html>

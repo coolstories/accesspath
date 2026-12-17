@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery preferences | Parcelwing</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef2f7;font-family:"Segoe UI",system-ui,sans-serif}
+.site-header{background:#14213d;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:6px;color:#fca311;font-size:20px;letter-spacing:.5px}
+.site-header nav{display:flex;align-items:center;flex-wrap:wrap}
+.site-header nav a{color:#e6ecf5}
+main{max-width:880px;border-radius:10px;border:none;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+button,.btn{background:#fca311;border-color:#e08e00;color:#14213d;font-weight:600;border-radius:6px}
+button.secondary{background:#fff;color:#14213d;border-color:#14213d}
+:focus-visible{outline-color:#1f6feb}
+.biz-menu{position:relative;display:inline-block;margin-left:6px}
+.biz-trigger{color:#e6ecf5;cursor:default;padding:4px 0}
+.biz-panel{display:none;position:absolute;top:100%;left:0;background:#fff;padding:10px 14px;z-index:40;min-width:200px;box-shadow:0 4px 14px rgba(0,0,0,.2);border-radius:6px}
+.biz-menu:hover .biz-panel{display:block}
+.site-header nav .biz-panel a{color:#14213d;display:block;padding:4px 0}
+.site-footer a{color:#14213d}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hub a{display:block;padding:16px;border-radius:8px;background:#f6f8fb;border:1px solid #d5dce6;color:#14213d;text-decoration:none;font-weight:600}
+
+
+.sw-row{display:flex;justify-content:space-between;align-items:center;max-width:420px;margin:8px 0}
+.sw{width:46px;height:24px;border-radius:12px;padding:0;background:#c5ccd6;border:1px solid #6b7280;position:relative}
+.sw span{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw[aria-checked=true]{background:#14213d}.sw[aria-checked=true] span{left:24px}
+.lb{list-style:none;margin:0;padding:4px;border:1px solid #8a93a3;max-width:300px;border-radius:6px}
+.lb li{padding:6px 10px;cursor:pointer;border-radius:4px}.lb li.active{outline:2px solid #1f6feb}.lb li[aria-selected=true]{background:#14213d;color:#fff}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 18 L14 4 L28 2 L20 10 L26 11 L12 20 Z" fill="#fca311"/></svg>Parcelwing</span><nav aria-label="Main"><a href="/sites/h5-courier/home">Home</a><a href="/sites/h5-courier/send">Send a parcel</a><a href="/sites/h5-courier/track">Track</a><a href="/sites/h5-courier/collection">Book a collection</a><a href="/sites/h5-courier/dropoff">Drop-off points</a><a href="/sites/h5-courier/returns">Returns</a><a href="/sites/h5-courier/help">Help</a><a href="/sites/h5-courier/account">My account</a><div class="biz-menu"><span class="biz-trigger">For business &#9662;</span><div class="biz-panel"><a href="/sites/h5-courier/business">Business accounts</a><a href="/sites/h5-courier/business#rates">Volume rates</a></div></div></nav></header>
+<main>
+<h1>Delivery preferences</h1>
+<p class="lede">These apply to every parcel we bring you.</p>
+<form id="f" novalidate>
+  <div class="sw-row"><span id="sms-l">Text me on the day of delivery</span><button type="button" role="switch" aria-checked="false" aria-labelledby="sms-l" id="sms" class="sw"><span></span></button></div>
+  <div class="sw-row"><span id="ph-l">Email me a photo when it is delivered</span><button type="button" role="switch" aria-checked="true" aria-labelledby="ph-l" id="photo" class="sw"><span></span></button></div>
+  <div class="field"><span class="label" id="sp-l">Safe place when you are out</span>
+    <ul role="listbox" id="safe" tabindex="0" aria-labelledby="sp-l" class="lb"><li role="option" id="sp-0" aria-selected="false">Front porch</li><li role="option" id="sp-1" aria-selected="false">Back door</li><li role="option" id="sp-2" aria-selected="false">Garage</li><li role="option" id="sp-3" aria-selected="false">Shed</li><li role="option" id="sp-4" aria-selected="false">With a neighbour</li></ul></div>
+  <button type="submit">Save my preferences</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-courier/help">Help centre</a> <a href="/sites/h5-courier/track">Where is my parcel?</a> <a href="/sites/h5-courier/dropoff">Find a drop-off point</a></p><p>&copy; 2027 Parcelwing. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  document.querySelectorAll('[role=switch]').forEach(function (s) { s.addEventListener('click', function () {
+    s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true')); }); });
+  const lb = document.getElementById('safe'), opts = Array.from(lb.querySelectorAll('[role=option]'));
+  let active = -1, selected = -1;
+  function paint() { opts.forEach(function (o, i) { o.classList.toggle('active', i === active); o.setAttribute('aria-selected', String(i === selected)); });
+    if (active >= 0) lb.setAttribute('aria-activedescendant', opts[active].id); }
+  function go(i) { active = Math.max(0, Math.min(opts.length - 1, i)); selected = active; paint(); }
+  lb.addEventListener('focus', function () { if (active < 0) { active = selected >= 0 ? selected : 0; paint(); } });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') go(active + 1);
+    else if (e.key === 'ArrowUp') go(active - 1);
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(opts.length - 1);
+    else if (e.key === ' ') go(active);
+    else if (e.key.length === 1 && /\w/.test(e.key)) {
+      const k = e.key.toLowerCase(); const n = opts.length;
+      for (let j = 1; j <= n; j++) { const i = (active + j) % n; if (opts[i].textContent.toLowerCase().startsWith(k)) { go(i); break; } }
+    } else return;
+    e.preventDefault();
+  });
+  opts.forEach(function (o, i) { o.addEventListener('click', function () { go(i); }); });
+  Bench.wire(document.getElementById('f'), function () {
+    if (selected < 0) return 'Choose a safe place.';
+    return { safe_place: opts[selected].textContent, sms: document.getElementById('sms').getAttribute('aria-checked'),
+             photo: document.getElementById('photo').getAttribute('aria-checked') };
+  }, 'Preferences saved');
+})();
+</script>
+</body>
+</html>

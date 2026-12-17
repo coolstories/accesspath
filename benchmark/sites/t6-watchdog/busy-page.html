@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Busy page</title><link rel="stylesheet" href="/sites/_shared/bench.css"></head>
+<body><main id="main"><h1>Report generator (synthetic)</h1>
+<!-- "Build report" starts a script that never yields: every later call into the page waits for ever. -->
+<label for="nm">Report name</label><input id="nm">
+<p><button type="button" id="go">Build report</button> <button type="button" id="send">Send</button></p></main>
+<script>
+document.getElementById('go').addEventListener('click', () => { setTimeout(() => { for (;;) {} }, 50); });
+</script></body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payroll report (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+<script src="/sites/_shared/widgets.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Corvid Payroll</span>
+  <nav aria-label="Main"><a href="#dashboard">Dashboard</a><a href="#timesheets">Timesheets</a><a href="#reports">Reports</a><a href="#help">Help</a></nav>
+</header>
+<main>
+  <h1>Generate a payroll report</h1>
+  <form id="rep" novalidate>
+    <div class="field"><label for="rname">Report name</label><input id="rname" type="text" autocomplete="off"></div>
+    <div class="field relative"><span class="label">Export format: <span id="fmt">PDF</span></span>
+      <button type="button" class="secondary" id="mbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">Export format</button>
+      <ul class="menu" role="menu" id="menu" aria-labelledby="mbtn" hidden>
+        <li role="menuitem" tabindex="-1">Export as PDF</li>
+        <li role="menuitem" tabindex="-1">Export as CSV</li>
+        <li role="menuitem" tabindex="-1">Export as spreadsheet</li>
+      </ul></div>
+    <button type="submit">Generate report</button>
+  </form>
+</main>
+<footer class="site-footer"><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility statement</a><a href="#help">Help</a></footer>
+<script>
+  const btn = document.getElementById('mbtn'), menu = document.getElementById('menu');
+  const items = Array.from(menu.querySelectorAll('[role=menuitem]'));
+  function open(i) { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); items[i].focus(); }
+  function close(focusBtn) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (focusBtn) btn.focus(); }
+  function pick(li) { document.getElementById('fmt').textContent = li.textContent.replace('Export as ', ''); close(true); }
+  btn.addEventListener('click', () => (menu.hidden ? open(0) : close(false)));
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); open(0); } else if (e.key === 'ArrowUp') { e.preventDefault(); open(items.length - 1); }
+  });
+  menu.addEventListener('keydown', (e) => {
+    const i = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(items[i]); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+    else if (e.key === 'Tab') { close(false); }
+  });
+  items.forEach((li) => li.addEventListener('click', () => pick(li)));
+  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(false); });
+  Bench.wire(document.getElementById('rep'), () => {
+    const f = { name: Bench.val('rname'), format: document.getElementById('fmt').textContent };
+    if (!f.name) return 'Enter a report name.';
+    return f;
+  }, 'Report generated');
+</script>
+</body>
+</html>

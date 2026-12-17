@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nails | Copper &amp; Fern</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+
+body { background: #faf5ef; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.site-header { background: #fff; color: #4a2a17; border-bottom: 3px solid #b4602f; }
+.site-header .brand { color: #8a4320; text-decoration: none; font-size: 20px; }
+.site-header nav a { color: #4a2a17; background: #f6e7da; padding: 5px 12px; border-radius: 14px; }
+main { border: 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(90, 50, 20, .08); }
+h1 { color: #6b3418; }
+button, .btn { background: #b4602f; border-color: #b4602f; border-radius: 22px; padding: 8px 20px; }
+button.secondary { background: #fff; color: #8a4320; }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.svc-grid a { display: block; padding: 14px; border-radius: 10px; background: #f6e7da; color: #4a2a17; text-decoration: none; }
+.svc-grid a span { display: block; font-size: 13px; color: #7b5a45; }
+.banner { margin-top: 18px; padding: 14px 16px; border-radius: 10px; background: #2f3b2a; color: #f1e9dc; cursor: pointer; }
+
+
+.designs { display: flex; gap: 8px; flex-wrap: wrap; }
+.design { background: #fff; color: #6b3418; border: 1px solid #c9a88f; }
+.design[aria-pressed=true] { background: #6b3418; color: #fff; }
+.nt-wrap { position: relative; display: inline-block; }
+.nt-field { border: 1px solid #8a8f96; padding: 7px 10px; min-width: 220px; background: #fff; border-radius: 6px; cursor: pointer; }
+.nt-pop { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #c9a88f; padding: 8px; gap: 6px; z-index: 30; border-radius: 8px; }
+.nt-wrap.open .nt-pop { display: flex; }
+.nslot { padding: 6px 10px; background: #f6e7da; color: #4a2a17; border-color: #c9a88f; }
+
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/sites/h6-salon/home">Copper &amp; Fern</a><nav aria-label="Main"><a href="/sites/h6-salon/book">Book</a> <a href="/sites/h6-salon/stylists">Our stylists</a> <a href="/sites/h6-salon/shop">Shop</a> <a href="/sites/h6-salon/my-bookings">My bookings</a></nav></header>
+<main id="main">
+
+<h1>Book a nail appointment</h1>
+<p class="lede">Our nail bar has one technician on Thursdays. Allow an hour, more for hand-painted art.</p>
+<form id="f" novalidate>
+  <div class="field"><label for="ntreat">Treatment</label><select id="ntreat"><option value="">Choose</option><option>Gel manicure</option><option>Builder gel overlay</option><option>Pedicure</option></select></div>
+  <div class="field"><span class="label" id="nd-l">Nail art</span><div class="designs" role="group" aria-labelledby="nd-l"><button type="button" class="design" aria-pressed="false" data-v="No art">No art</button><button type="button" class="design" aria-pressed="false" data-v="French tip">French tip</button><button type="button" class="design" aria-pressed="false" data-v="Chrome">Chrome</button><button type="button" class="design" aria-pressed="false" data-v="Hand-painted florals">Hand-painted florals</button></div></div>
+  <div class="field"><span class="label" id="nt-l">Time on Thursday 21 January</span>
+    <div class="nt-wrap" id="nt-wrap"><div class="nt-field" id="ntime" tabindex="0" aria-labelledby="nt-l">Pick a time</div>
+      <div class="nt-pop" id="nt-pop"><button type="button" class="nslot" id="ns-1000" data-t="10:00">10:00</button><button type="button" class="nslot" id="ns-1130" data-t="11:30">11:30</button><button type="button" class="nslot" id="ns-1300" data-t="13:00">13:00</button><button type="button" class="nslot" id="ns-1530" data-t="15:30">15:30</button><button type="button" class="nslot" id="ns-1700" data-t="17:00">17:00</button></div></div></div>
+  <div class="field"><label for="nname">Name</label><input id="nname" type="text"></div>
+  <button type="submit" id="nsubmit">Book nails</button>
+</form>
+</main>
+<footer class="site-footer"><a href="/sites/h6-salon/gift-voucher">Gift vouchers</a> <a href="/sites/h6-salon/loyalty">Fern Points</a> <a href="/sites/h6-salon/book">Book online</a> <span>All names on this site are fictional.</span></footer>
+<script>
+
+let time = '', design = '';
+const wrap = document.getElementById('nt-wrap');
+wrap.addEventListener('mouseenter', () => wrap.classList.add('open'));
+wrap.addEventListener('mouseleave', () => wrap.classList.remove('open'));
+document.getElementById('nt-pop').addEventListener('click', e => {
+  const b = e.target.closest('.nslot'); if (!b) return; time = b.dataset.t;
+  document.getElementById('ntime').textContent = time; wrap.classList.remove('open');
+});
+document.querySelectorAll('.design').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.design').forEach(x => x.setAttribute('aria-pressed', String(x === b))); design = b.dataset.v;
+}));
+Bench.wire(document.getElementById('f'), () => {
+  if (!Bench.val('ntreat')) return 'Choose a treatment.';
+  if (!design) return 'Choose a nail-art option.';
+  if (!time) return 'Pick a time.';
+  if (!Bench.val('nname')) return 'Enter your name.';
+  return { treatment: Bench.val('ntreat'), design, time, name: Bench.val('nname') };
+}, 'Nail appointment booked');
+
+</script>
+</body>
+</html>

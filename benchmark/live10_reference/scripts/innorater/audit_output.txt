@@ -1,0 +1,171 @@
+audit start 2026-12-13T16:14:30+00:00
+chromium 145.0.7632.6, viewport {'width': 1280, 'height': 720}
+
+=== nav-scroll-to-about ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE: scrollY before 0
+    after click About: scrollY 646, #about top 74, url https://work.innorater.com/
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    reached after 3 x Tab: {"tag": "A", "cls": "nav-link scrollto", "text": "About", "href": "#about", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 20}
+    Enter: scrollY 646, #about top 74, url https://work.innorater.com/, active {"tag": "A", "cls": "nav-link scrollto active", "text": "About", "href": "#about", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 15}
+
+=== dropdown-open / deep-dropdown-open ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE: initial {'level1': 'hidden/op0', 'level2': 'hidden/op0'}
+    hover 'Drop Down': {'level1': 'visible/op1', 'level2': 'hidden/op0'}; 'Drop Down 1' visible=True
+    hover 'Deep Drop Down': {'level1': 'visible/op1', 'level2': 'visible/op1'}; 'Deep Drop Down 3' visible=True
+    mouse moved away (640,600): {'level1': 'hidden/op0', 'level2': 'hidden/op0'}  (closing by mouse = moving the pointer off)
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    reached after 8 x Tab: {"tag": "A", "cls": "", "text": "Drop Down", "href": "#", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 20}
+    focus on 'Drop Down': {'level1': 'hidden/op0', 'level2': 'hidden/op0'}
+    after ArrowDown: {'level1': 'hidden/op0', 'level2': 'hidden/op0'} active={"tag": "A", "cls": "", "text": "Drop Down", "href": "#", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 20} scrollY=40
+    after Space: {'level1': 'hidden/op0', 'level2': 'hidden/op0'} active={"tag": "A", "cls": "", "text": "Drop Down", "href": "#", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 15} scrollY=720
+    after ArrowRight: {'level1': 'hidden/op0', 'level2': 'hidden/op0'} active={"tag": "A", "cls": "", "text": "Drop Down", "href": "#", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 15} scrollY=720
+    after Enter: {'level1': 'hidden/op0', 'level2': 'hidden/op0'} url=https://work.innorater.com/# active={"tag": "A", "cls": "", "text": "Drop Down", "href": "#", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 20}
+    next Tab lands on: {"tag": "A", "cls": "nav-link scrollto", "text": "Contact", "href": "#contact", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 20}  (submenu items skipped)
+    Shift+Tab x2 lands on: {"tag": "A", "cls": "", "text": "Blog", "href": "blog.html", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 20}
+    full sweep of 110 Tabs: focus inside any submenu 0 times
+
+=== blog-link ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE:
+    after click: url https://work.innorater.com/blog/, title 'Innorater', h1 'We offer modern solutions for growing your business'
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    reached after 7 x Tab: {"tag": "A", "cls": "", "text": "Blog", "href": "blog.html", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 20}
+    after Enter: url https://work.innorater.com/blog/, title 'Innorater'
+
+=== features-tab-switch ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE: initial ['tab1:active', 'tab2', 'tab3', '#tab1 sel=true ti=null', '#tab2 sel=false ti=-1', '#tab3 sel=false ti=-1']
+    click 'Voluptates': ['tab1', 'tab2:active', 'tab3', '#tab1 sel=false ti=-1', '#tab2 sel=true ti=null', '#tab3 sel=false ti=-1']
+    click 'Corrupti': ['tab1', 'tab2', 'tab3:active', '#tab1 sel=false ti=-1', '#tab2 sel=false ti=-1', '#tab3 sel=true ti=null']
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    reached after 13 x Tab: {"tag": "A", "cls": "nav-link active", "text": "SAEPE FUGA", "href": "#tab1", "role": "tab", "aria_label": null, "tabindex": null, "effective_opacity": 0.88, "visibility": "visible", "top": 147}
+    one more Tab goes to: {"tag": "A", "cls": "read-more", "text": "Read More", "href": "#", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0, "visibility": "visible", "top": 1806} (other tabs not in Tab order)
+    Shift+Tab back to: {"tag": "A", "cls": "nav-link active", "text": "SAEPE FUGA", "href": "#tab1", "role": "tab", "aria_label": null, "tabindex": null, "effective_opacity": 0.88, "visibility": "visible", "top": 147}
+    ArrowRight: active={"tag": "A", "cls": "nav-link active", "text": "VOLUPTATES", "href": "#tab2", "role": "tab", "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": -1329} ['tab1', 'tab2:active', 'tab3', '#tab1 sel=false ti=-1', '#tab2 sel=true ti=null', '#tab3 sel=false ti=-1']
+    ArrowRight: active={"tag": "A", "cls": "nav-link active", "text": "CORRUPTI", "href": "#tab3", "role": "tab", "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": -1331} ['tab1', 'tab2', 'tab3:active', '#tab1 sel=false ti=-1', '#tab2 sel=false ti=-1', '#tab3 sel=true ti=null']
+    Home: active={"tag": "A", "cls": "nav-link active", "text": "CORRUPTI", "href": "#tab3", "role": "tab", "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 2955} ['tab1', 'tab2', 'tab3:active', '#tab1 sel=false ti=-1', '#tab2 sel=false ti=-1', '#tab3 sel=true ti=null']
+
+=== faq-expand / faq-collapse ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE: initial {'content_classes': 'accordion-collapse collapse', 'visible_height': 0, 'aria_expanded': None}
+    click question 1 (expand): {'content_classes': 'accordion-collapse collapse show', 'visible_height': 97, 'aria_expanded': 'true'}
+    click question 1 again (collapse): {'content_classes': 'accordion-collapse collapse', 'visible_height': 0, 'aria_expanded': 'false'}
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    reached after 24 x Tab: {"tag": "BUTTON", "cls": "accordion-button collapsed", "text": "Non consectetur a erat nam at lectus urn", "href": null, "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0.32, "visibility": "visible", "top": 305}
+    Enter (expand): {'content_classes': 'accordion-collapse collapse show', 'visible_height': 97, 'aria_expanded': 'true'} active={"tag": "BUTTON", "cls": "accordion-button", "text": "Non consectetur a erat nam at lectus urn", "href": null, "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 232}
+    Enter again (collapse): {'content_classes': 'accordion-collapse collapse', 'visible_height': 0, 'aria_expanded': 'false'}
+    Space (expand): {'content_classes': 'accordion-collapse collapse show', 'visible_height': 97, 'aria_expanded': 'true'}
+    Space (collapse): {'content_classes': 'accordion-collapse collapse', 'visible_height': 0, 'aria_expanded': 'false'}
+
+=== portfolio-filter ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE: initial {'active': 'All', 'shown': ['App 1', 'Web 3', 'App 2', 'Card 2', 'Web 2', 'App 3', 'Card 1', 'Card 3', 'Web 3']}
+    click 'App': {'active': 'App', 'shown': ['App 1', 'App 2', 'App 3']}
+    click 'All': {'active': 'All', 'shown': ['App 1', 'Web 3', 'App 2', 'Card 2', 'Web 2', 'App 3', 'Card 1', 'Card 3', 'Web 3']}
+    filter li attributes: ['<li data-filter="*" class="filter-active">All</li>', '<li data-filter=".filter-app" class="">App</li>', '<li data-filter=".filter-card">Card</li>', '<li data-filter=".filter-web">Web</li>']
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    NOT reached after 120 x Tab; last: {"tag": "A", "cls": "read-more", "text": "Read More", "href": "#", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0, "visibility": "visible", "top": 4903}
+    filter items focused during 120 Tabs: False
+    loaded https://work.innorater.com/ HTTP 200
+    reached after 29 x Tab: {"tag": "BUTTON", "cls": "accordion-button collapsed", "text": "Varius vel pharetra vel turpis nunc eget", "href": null, "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0.35, "visibility": "visible", "top": 339}
+    Tab after last FAQ button lands on: {"tag": "A", "cls": "portfokio-lightbox", "text": "", "href": "assets/img/portfolio/portfolio-1.jpg", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0, "visibility": "visible", "top": 990} (filter bar is skipped)
+    after Shift+Tab, ArrowRight, ArrowDown: active={"tag": "BUTTON", "cls": "accordion-button collapsed", "text": "Varius vel pharetra vel turpis nunc eget", "href": null, "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": -381} {'active': 'All', 'shown': ['App 1', 'Web 3', 'App 2', 'Card 2', 'Web 2', 'App 3', 'Card 1', 'Card 3', 'Web 3']}
+
+=== portfolio-lightbox-open / close ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE:
+    hover first item: .portfolio-info opacity 1
+    click '+' (lightbox): {'open': True, 'classes': 'glightbox-container glightbox-clean', 'active': 'A.portfokio-lightbox', 'slide_img': None, 'slide_text': None}
+    click close (X): {'open': False}
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    reached after 30 x Tab: {"tag": "A", "cls": "portfokio-lightbox", "text": "", "href": "assets/img/portfolio/portfolio-1.jpg", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0, "visibility": "visible", "top": 326}
+    focused '+' link: effective opacity shown in record above; .portfolio-info opacity now 0
+    Enter: {'open': True, 'classes': 'glightbox-container glightbox-clean', 'active': 'A.portfokio-lightbox', 'slide_img': None, 'slide_text': None}
+    Tab inside lightbox: {"tag": "BUTTON", "cls": "gnext gbtn focused", "text": "", "href": null, "role": null, "aria_label": "Next", "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 324}
+    Escape: {'open': False} focus now {"tag": "BODY"}
+    reached after 57 x Shift+Tab: {"tag": "A", "cls": "portfokio-lightbox", "text": "", "href": "assets/img/portfolio/portfolio-9.jpg", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0, "visibility": "visible", "top": 684}
+    reopen with Enter: {'open': True, 'classes': 'glightbox-container glightbox-clean', 'active': 'A.portfokio-lightbox', 'slide_img': None, 'slide_text': None}
+    reached after 2 x Tab: {"tag": "BUTTON", "cls": "gclose gbtn focused", "text": "", "href": null, "role": null, "aria_label": "Close", "tabindex": null, "effective_opacity": 0.7, "visibility": "visible", "top": 15}
+    Enter on close button: {'open': False}
+
+=== portfolio-details-link ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE:
+    after click: url https://work.innorater.com/portfolio-details/
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    reached after 31 x Tab: {"tag": "A", "cls": "", "text": "", "href": "portfolio-details.html", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0, "visibility": "visible", "top": 326}
+    after Enter: url https://work.innorater.com/portfolio-details/
+
+=== testimonials-slide-select ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE:
+    before: {'realIndex': 0, 'active_bullet': 'Go to slide 1', 'autoplay_running': True}
+    click bullet 3: {'realIndex': 2, 'active_bullet': 'Go to slide 3', 'autoplay_running': True}
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    reached after 50 x Tab: {"tag": "SPAN", "cls": "swiper-pagination-bullet", "text": "", "href": null, "role": "button", "aria_label": "Go to slide 3", "tabindex": "0", "effective_opacity": 0.01, "visibility": "visible", "top": 456}
+    before: {'realIndex': 0, 'active_bullet': 'Go to slide 1', 'autoplay_running': True}
+    Enter: {'realIndex': 2, 'active_bullet': 'Go to slide 3', 'autoplay_running': True}
+    Shift+Tab to bullet 2, Space: {'realIndex': 1, 'active_bullet': 'Go to slide 2', 'autoplay_running': True} active={"tag": "SPAN", "cls": "swiper-pagination-bullet swiper-paginati", "text": "", "href": null, "role": "button", "aria_label": "Go to slide 2", "tabindex": "0", "effective_opacity": 1, "visibility": "visible", "top": -386}
+
+=== clients-slide-select ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE:
+    before: {'realIndex': 0, 'active_bullet': 'Go to slide 1', 'autoplay_running': True}
+    click bullet 4: {'realIndex': 3, 'active_bullet': 'Go to slide 4', 'autoplay_running': True}
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    reached after 72 x Tab: {"tag": "SPAN", "cls": "swiper-pagination-bullet", "text": "", "href": null, "role": "button", "aria_label": "Go to slide 4", "tabindex": "0", "effective_opacity": 0.06, "visibility": "visible", "top": 492}
+    before: {'realIndex': 0, 'active_bullet': 'Go to slide 1', 'autoplay_running': True}
+    Enter: {'realIndex': 3, 'active_bullet': 'Go to slide 4', 'autoplay_running': True}
+    Shift+Tab to bullet 3, Space: {'realIndex': 2, 'active_bullet': 'Go to slide 3', 'autoplay_running': True} active={"tag": "SPAN", "cls": "swiper-pagination-bullet swiper-paginati", "text": "", "href": null, "role": "button", "aria_label": "Go to slide 3", "tabindex": "0", "effective_opacity": 1, "visibility": "visible", "top": -386}
+
+=== contact-form-submit ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE:
+[safety] ABORTED non-GET POST https://work.innorater.com/forms/contact.php post_data='------WebKitFormBoundary1qWiz63IXQYynAMO\r\nContent-Disposition: form-data; name="name"\r\n\r\nTest Person\r\n------WebKitFormBoundary1qWiz63IXQYynAMO\r\nContent-Disposition: form-data; name="email"\r\n\r\ntest.person@example.com\r\n------WebKitFormBoundary1qWiz63IXQYynAMO\r\nContent-Disposition: form-data; name="subject"\r\n\r\nHello\r\n------WebKitFormBoundary1qWiz63IXQYynAMO\r\nContent-Disposition: form-data; name="message"\r\n\r\nSynthetic test message\r\n------WebKitFormBoundary1qWiz63IXQYynAMO--\r\n'
+    after click Send Message: {'loading': None, 'error': 'TypeError: Failed to fetch', 'sent': None}; url https://work.innorater.com/
+    safety log: ['ABORTED non-GET POST https://work.innorater.com/forms/contact.php post_data=\'------WebKitFormBoundary1qWiz63IXQYynAMO\\r\\nContent-Disposition: form-data; name="name"\\r\\n\\r\\nTest Person\\r\\n------WebKitFormBoundary1qWiz63IXQYynAMO\\r\\nContent-Disposition: form-data; name="email"\\r\\n\\r\\ntest.person@example.com\\r\\n------WebKitFormBoundary1qWiz63IXQYynAMO\\r\\nContent-Disposition: form-data; name="subject"\\r\\n\\r\\nHello\\r\\n------WebKitFormBoundary1qWiz63IXQYynAMO\\r\\nContent-Disposition: form-data; name="message"\\r\\n\\r\\nSynthetic test message\\r\\n------WebKitFormBoundary1qWiz63IXQYynAMO--\\r\\n\'']
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    reached after 80 x Tab: {"tag": "INPUT", "cls": "form-control", "text": "", "href": null, "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0.02, "visibility": "visible", "top": 494}
+    Tab -> {"tag": "INPUT", "cls": "form-control", "text": "", "href": null, "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0.02, "visibility": "visible", "top": 483}
+    Tab -> {"tag": "INPUT", "cls": "form-control", "text": "", "href": null, "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0.02, "visibility": "visible", "top": 541}
+    Tab -> {"tag": "TEXTAREA", "cls": "form-control", "text": "", "href": null, "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0.02, "visibility": "visible", "top": 608}
+    Tab -> {"tag": "BUTTON", "cls": "", "text": "Send Message", "href": null, "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 0.03, "visibility": "visible", "top": 776}
+[safety] ABORTED non-GET POST https://work.innorater.com/forms/contact.php post_data='------WebKitFormBoundaryBkaAD2oOd8kwJXnr\r\nContent-Disposition: form-data; name="name"\r\n\r\nTest Person\r\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr\r\nContent-Disposition: form-data; name="email"\r\n\r\ntest.person@example.com\r\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr\r\nContent-Disposition: form-data; name="subject"\r\n\r\nHello\r\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr\r\nContent-Disposition: form-data; name="message"\r\n\r\nSynthetic test message\r\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr--\r\n'
+    after Enter on Send Message: {'loading': None, 'error': 'TypeError: Failed to fetch', 'sent': None}; url https://work.innorater.com/
+    safety log: ['ABORTED non-GET POST https://work.innorater.com/forms/contact.php post_data=\'------WebKitFormBoundaryBkaAD2oOd8kwJXnr\\r\\nContent-Disposition: form-data; name="name"\\r\\n\\r\\nTest Person\\r\\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr\\r\\nContent-Disposition: form-data; name="email"\\r\\n\\r\\ntest.person@example.com\\r\\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr\\r\\nContent-Disposition: form-data; name="subject"\\r\\n\\r\\nHello\\r\\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr\\r\\nContent-Disposition: form-data; name="message"\\r\\n\\r\\nSynthetic test message\\r\\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr--\\r\\n\'']
+
+=== back-to-top ===
+    loaded https://work.innorater.com/ HTTP 200
+  MOUSE:
+    after wheel-scrolling down: {'cls': 'active', 'visibility': 'visible', 'opacity': '1', 'scrollY': 10535}
+    click back-to-top: {'cls': 'inactive', 'visibility': 'visible', 'opacity': '0.123719', 'scrollY': 0} url https://work.innorater.com/#
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD:
+    End: {'cls': 'active', 'visibility': 'visible', 'opacity': '1', 'scrollY': 10535}
+    reached after 102 x Tab: {"tag": "A", "cls": "back-to-top d-flex align-items-center ju", "text": "", "href": "#", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 665}
+    {'cls': 'active', 'visibility': 'visible', 'opacity': '1', 'scrollY': 10125}
+    Enter: {'cls': 'inactive', 'visibility': 'visible', 'opacity': '0.0986782', 'scrollY': 0} url https://work.innorater.com/#
+    loaded https://work.innorater.com/ HTTP 200
+  KEYBOARD (route 2: tab to last footer link, wait, Tab):
+    reached after 101 x Tab: {"tag": "A", "cls": "", "text": "Graphic Design", "href": "#", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 700}
+    state: {'cls': 'active', 'visibility': 'visible', 'opacity': '1', 'scrollY': 10535}
+    Tab -> {"tag": "A", "cls": "back-to-top d-flex align-items-center ju", "text": "", "href": "#", "role": null, "aria_label": null, "tabindex": null, "effective_opacity": 1, "visibility": "visible", "top": 665}
+    Enter: {'cls': 'inactive', 'visibility': 'visible', 'opacity': '0.127988', 'scrollY': 0}
+
+SAFETY LOG (all):
+  ABORTED non-GET POST https://work.innorater.com/forms/contact.php post_data='------WebKitFormBoundary1qWiz63IXQYynAMO\r\nContent-Disposition: form-data; name="name"\r\n\r\nTest Person\r\n------WebKitFormBoundary1qWiz63IXQYynAMO\r\nContent-Disposition: form-data; name="email"\r\n\r\ntest.person@example.com\r\n------WebKitFormBoundary1qWiz63IXQYynAMO\r\nContent-Disposition: form-data; name="subject"\r\n\r\nHello\r\n------WebKitFormBoundary1qWiz63IXQYynAMO\r\nContent-Disposition: form-data; name="message"\r\n\r\nSynthetic test message\r\n------WebKitFormBoundary1qWiz63IXQYynAMO--\r\n'
+  ABORTED non-GET POST https://work.innorater.com/forms/contact.php post_data='------WebKitFormBoundaryBkaAD2oOd8kwJXnr\r\nContent-Disposition: form-data; name="name"\r\n\r\nTest Person\r\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr\r\nContent-Disposition: form-data; name="email"\r\n\r\ntest.person@example.com\r\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr\r\nContent-Disposition: form-data; name="subject"\r\n\r\nHello\r\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr\r\nContent-Disposition: form-data; name="message"\r\n\r\nSynthetic test message\r\n------WebKitFormBoundaryBkaAD2oOd8kwJXnr--\r\n'
+audit end 2026-12-13T16:17:19+00:00

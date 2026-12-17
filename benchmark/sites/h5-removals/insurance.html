@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goods-in-transit cover | Kestrel &amp; Lane Removals</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#fbf7f2;font-family:"Trebuchet MS",system-ui,sans-serif}
+.site-header{background:#0f5257;border-bottom:4px solid #e0a458}
+.site-header .brand{display:flex;align-items:center;gap:8px}
+.site-header nav a{color:#f1ece4}
+main{border-color:#e6dccf;border-top:4px solid #0f5257}
+button,.btn{background:#0f5257;border-color:#0f5257;border-radius:2px}
+button.secondary{background:#fff;color:#0f5257}
+:focus-visible{outline-color:#d9480f}
+.site-footer a{color:#0f5257}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none}
+.svc li{border:1px solid #e6dccf;padding:12px;background:#fffdf9}
+
+
+.rail{position:relative;width:400px;height:10px;background:#e6dccf;border-radius:5px;margin:18px 0 8px;cursor:pointer;touch-action:none}
+.fill{position:absolute;left:0;top:0;bottom:0;background:#0f5257;border-radius:5px}
+.knob{position:absolute;top:-7px;width:22px;height:22px;border-radius:50%;background:#e0a458;border:2px solid #0f5257}
+.sw-row{display:flex;gap:10px;align-items:center;margin:10px 0}
+.sw{width:46px;height:24px;border-radius:12px;padding:0;background:#c9bba6;border:1px solid #6b5b45;position:relative}
+.sw span{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw[aria-checked=true]{background:#0f5257}.sw[aria-checked=true] span{left:24px}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="4" width="20" height="12" fill="#e0a458"/><path d="M21 8h7l4 5v3H21z" fill="#f3d9b1"/><circle cx="8" cy="18" r="3" fill="#222"/><circle cx="26" cy="18" r="3" fill="#222"/></svg>Kestrel &amp; Lane Removals</span><nav aria-label="Main"><a href="/sites/h5-removals/home">Home</a><a href="/sites/h5-removals/quote">Get a quote</a><a href="/sites/h5-removals/services">Services</a><a href="/sites/h5-removals/packing">Packing shop</a><a href="/sites/h5-removals/after-move">After your move</a></nav></header>
+<main>
+<h1>Goods-in-transit cover</h1>
+<p class="lede">Every move includes &pound;10,000 of cover. Raise it if your belongings are worth more.</p>
+<form id="f" novalidate>
+  <div class="field"><span class="label" id="cover-l">Total cover</span>
+    <div class="rail" id="rail"><div class="fill" id="fill"></div>
+      <div role="slider" id="cover" tabindex="0" aria-labelledby="cover-l" aria-valuemin="10000" aria-valuemax="100000" aria-valuenow="20000" aria-valuetext="&pound;20,000" class="knob"></div></div>
+    <p><output id="cover-out">&pound;20,000</output></p></div>
+  <div class="sw-row"><button type="button" role="switch" aria-checked="false" id="hv" aria-labelledby="hv-l" class="sw"><span></span></button>
+    <span id="hv-l">Add named cover for art and jewellery</span></div>
+  <fieldset><legend>Excess per claim</legend>
+    <label><input type="radio" name="excess" value="0"> No excess</label><br>
+    <label><input type="radio" name="excess" value="100"> &pound;100 excess</label><br>
+    <label><input type="radio" name="excess" value="250"> &pound;250 excess</label></fieldset>
+  <div class="field"><label for="iemail">Email</label><input type="email" id="iemail"></div>
+  <button type="submit">Add cover to my move</button>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-removals/review">Leave a review</a> <a href="/sites/h5-removals/services">All services</a> <a href="/sites/h5-removals/quote">Free quote</a></p><p>&copy; 2027 Kestrel &amp; Lane Removals. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const MIN = 10000, MAX = 100000, STEP = 5000;
+  const rail = document.getElementById('rail'), knob = document.getElementById('cover'), fill = document.getElementById('fill');
+  let v = 20000, drag = false;
+  const fmt = n => '\u00a3' + n.toLocaleString('en-GB');
+  function set(n) { v = Math.max(MIN, Math.min(MAX, Math.round(n / STEP) * STEP)); const p = (v - MIN) / (MAX - MIN) * 100;
+    knob.style.left = 'calc(' + p + '% - 11px)'; fill.style.width = p + '%';
+    knob.setAttribute('aria-valuenow', v); knob.setAttribute('aria-valuetext', fmt(v)); document.getElementById('cover-out').textContent = fmt(v); }
+  knob.addEventListener('keydown', function (e) {
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowUp') set(v + STEP); else if (k === 'ArrowLeft' || k === 'ArrowDown') set(v - STEP);
+    else if (k === 'PageUp') set(v + 4 * STEP); else if (k === 'PageDown') set(v - 4 * STEP);
+    else if (k === 'Home') set(MIN); else if (k === 'End') set(MAX); else return;
+    e.preventDefault();
+  });
+  function fromX(x) { const r = rail.getBoundingClientRect(); set(MIN + (x - r.left) / r.width * (MAX - MIN)); }
+  rail.addEventListener('pointerdown', function (e) { drag = true; rail.setPointerCapture(e.pointerId); fromX(e.clientX); knob.focus(); });
+  rail.addEventListener('pointermove', function (e) { if (drag) fromX(e.clientX); });
+  rail.addEventListener('pointerup', function () { drag = false; });
+  set(v);
+  const sw = document.getElementById('hv');
+  sw.addEventListener('click', function () { sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')); });
+  Bench.wire(document.getElementById('f'), function () {
+    const ex = document.querySelector('input[name=excess]:checked');
+    if (!ex) return 'Choose an excess.';
+    if (!/^\S+@\S+\.\S+$/.test(Bench.val('iemail'))) return 'Enter your email address.';
+    return { cover: String(v), high_value: sw.getAttribute('aria-checked'), excess: ex.value, email: Bench.val('iemail') };
+  }, 'Cover added to your move');
+})();
+</script>
+</body>
+</html>

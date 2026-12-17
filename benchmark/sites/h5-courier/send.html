@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a parcel | Parcelwing</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body{background:#eef2f7;font-family:"Segoe UI",system-ui,sans-serif}
+.site-header{background:#14213d;flex-wrap:wrap}
+.site-header .brand{display:flex;align-items:center;gap:6px;color:#fca311;font-size:20px;letter-spacing:.5px}
+.site-header nav{display:flex;align-items:center;flex-wrap:wrap}
+.site-header nav a{color:#e6ecf5}
+main{max-width:880px;border-radius:10px;border:none;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+button,.btn{background:#fca311;border-color:#e08e00;color:#14213d;font-weight:600;border-radius:6px}
+button.secondary{background:#fff;color:#14213d;border-color:#14213d}
+:focus-visible{outline-color:#1f6feb}
+.biz-menu{position:relative;display:inline-block;margin-left:6px}
+.biz-trigger{color:#e6ecf5;cursor:default;padding:4px 0}
+.biz-panel{display:none;position:absolute;top:100%;left:0;background:#fff;padding:10px 14px;z-index:40;min-width:200px;box-shadow:0 4px 14px rgba(0,0,0,.2);border-radius:6px}
+.biz-menu:hover .biz-panel{display:block}
+.site-header nav .biz-panel a{color:#14213d;display:block;padding:4px 0}
+.site-footer a{color:#14213d}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hub a{display:block;padding:16px;border-radius:8px;background:#f6f8fb;border:1px solid #d5dce6;color:#14213d;text-decoration:none;font-weight:600}
+
+
+.steps{display:flex;gap:18px;list-style:none;padding:0;color:#6b7280}.steps li[aria-current]{color:#14213d;font-weight:700;border-bottom:3px solid #fca311}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:none;padding:0}
+.pcard{border:2px solid #d5dce6;border-radius:8px;padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.pcard span{font-size:13px;color:#555}.pcard:has(input:checked){border-color:#fca311;background:#fff7e8}
+.pcard:has(input:focus-visible){outline:3px solid #1f6feb}
+.segs{display:inline-flex;margin-bottom:10px}.seg{background:#fff;color:#14213d;border:1px solid #14213d;border-radius:0;display:flex;flex-direction:column}
+.seg small{font-weight:400}.seg[aria-pressed=true]{background:#14213d;color:#fff}
+.summary dt{font-weight:700}.summary dd{margin:0 0 6px}
+</style>
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header"><span class="brand"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 18 L14 4 L28 2 L20 10 L26 11 L12 20 Z" fill="#fca311"/></svg>Parcelwing</span><nav aria-label="Main"><a href="/sites/h5-courier/home">Home</a><a href="/sites/h5-courier/send" aria-current="page">Send a parcel</a><a href="/sites/h5-courier/track">Track</a><a href="/sites/h5-courier/collection">Book a collection</a><a href="/sites/h5-courier/dropoff">Drop-off points</a><a href="/sites/h5-courier/returns">Returns</a><a href="/sites/h5-courier/help">Help</a><a href="/sites/h5-courier/account">My account</a><div class="biz-menu"><span class="biz-trigger">For business &#9662;</span><div class="biz-panel"><a href="/sites/h5-courier/business">Business accounts</a><a href="/sites/h5-courier/business#rates">Volume rates</a></div></div></nav></header>
+<main>
+<h1>Send a parcel</h1>
+<ol class="steps" id="steps"><li data-s="size">Size</li><li data-s="addresses">Addresses</li><li data-s="speed">Speed</li><li data-s="review">Review</li></ol>
+<form id="f" novalidate>
+  <section class="panel" data-step="size"><h2 tabindex="-1">How big is it?</h2>
+    <fieldset class="cards"><legend class="sr-only">Parcel size</legend><label class="pcard"><input type="radio" name="size" value="Small" class="sr-only"><svg width="40" height="32" aria-hidden="true"><rect x="12" y="14" width="16" height="14" fill="#fcd28a" stroke="#14213d"/></svg><b>Small</b><span>Up to 2 kg, fits a letterbox</span></label><label class="pcard"><input type="radio" name="size" value="Medium" class="sr-only"><svg width="40" height="32" aria-hidden="true"><rect x="9" y="11" width="22" height="19" fill="#fcd28a" stroke="#14213d"/></svg><b>Medium</b><span>Up to 10 kg, shoebox size</span></label><label class="pcard"><input type="radio" name="size" value="Large" class="sr-only"><svg width="40" height="32" aria-hidden="true"><rect x="6" y="8" width="28" height="24" fill="#fcd28a" stroke="#14213d"/></svg><b>Large</b><span>Up to 20 kg, a moving box</span></label><label class="pcard"><input type="radio" name="size" value="Extra large" class="sr-only"><svg width="40" height="32" aria-hidden="true"><rect x="3" y="5" width="34" height="29" fill="#fcd28a" stroke="#14213d"/></svg><b>Extra large</b><span>Up to 30 kg, call us first</span></label></fieldset>
+    <p class="error" role="alert" data-err="size"></p>
+    <button type="button" id="to-addresses" data-next="addresses">Continue</button></section>
+  <section class="panel" data-step="addresses" hidden><h2 tabindex="-1">Where is it going?</h2>
+    <div class="field"><label for="from-pc">Your postcode</label><input type="text" id="from-pc"></div>
+    <div class="field"><label for="to-name">Recipient's name</label><input type="text" id="to-name"></div>
+    <div class="field"><label for="to-pc">Recipient's postcode</label><input type="text" id="to-pc"></div>
+    <p class="error" role="alert" data-err="addresses"></p>
+    <button type="button" class="secondary back">Back</button> <button type="button" id="to-speed" data-next="speed">Continue</button></section>
+  <section class="panel" data-step="speed" hidden><h2 tabindex="-1">How fast?</h2>
+    <div role="group" aria-label="Delivery speed" class="segs"><button type="button" class="seg" aria-pressed="false" data-v="Standard">Standard<small>2 to 3 working days</small></button><button type="button" class="seg" aria-pressed="false" data-v="Next day">Next day<small>by 6pm tomorrow</small></button><button type="button" class="seg" aria-pressed="false" data-v="Before noon">Before noon<small>next working day</small></button></div>
+    <p class="error" role="alert" data-err="speed"></p>
+    <button type="button" class="secondary back">Back</button> <button type="button" id="to-review" data-next="review">Continue</button></section>
+  <section class="panel" data-step="review" hidden><h2 tabindex="-1">Check and book</h2>
+    <dl class="summary" id="summary"></dl>
+    <button type="button" class="secondary back">Back</button> <button type="submit" id="book">Book and print label</button></section>
+</form>
+</main>
+<footer class="site-footer"><p><a href="/sites/h5-courier/help">Help centre</a> <a href="/sites/h5-courier/track">Where is my parcel?</a> <a href="/sites/h5-courier/dropoff">Find a drop-off point</a></p><p>&copy; 2027 Parcelwing. A fictional organisation on a synthetic test site.</p></footer>
+<script>
+(function () {
+  const ORDER = ['size', 'addresses', 'speed', 'review'];
+  const form = document.getElementById('f');
+  let speed = '', first = true;
+  const size = () => { const r = form.querySelector('input[name=size]:checked'); return r ? r.value : ''; };
+  function valid(step) {
+    if (step === 'size') return size() ? '' : 'Choose a parcel size.';
+    if (step === 'addresses') {
+      if (!Bench.val('from-pc') || !Bench.val('to-name') || !Bench.val('to-pc')) return 'Fill in both postcodes and the recipient\'s name.';
+      return '';
+    }
+    if (step === 'speed') return speed ? '' : 'Choose a delivery speed.';
+    return '';
+  }
+  function current() { const s = location.hash.replace('#/', ''); return ORDER.includes(s) ? s : 'size'; }
+  function render() {
+    let s = current();
+    for (const p of ORDER) { if (p === s) break; if (valid(p)) { s = p; history.replaceState(null, '', '#/' + p); break; } }
+    form.querySelectorAll('.panel').forEach(function (p) { p.hidden = p.dataset.step !== s; });
+    document.querySelectorAll('#steps li').forEach(function (li) { if (li.dataset.s === s) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    if (s === 'review') {
+      document.getElementById('summary').innerHTML = '';
+      [['Size', size()], ['From', Bench.val('from-pc')], ['To', Bench.val('to-name') + ', ' + Bench.val('to-pc')], ['Speed', speed]].forEach(function (kv) {
+        const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = kv[0]; dd.textContent = kv[1];
+        document.getElementById('summary').append(dt, dd); });
+    }
+    if (!first) form.querySelector('.panel[data-step="' + s + '"] h2').focus();
+    first = false;
+  }
+  function advance(step) {
+    const err = valid(step), box = form.querySelector('[data-err="' + step + '"]');
+    if (err) { box.textContent = err; return; }
+    if (box) box.textContent = '';
+    location.hash = '#/' + ORDER[ORDER.indexOf(step) + 1];
+  }
+  form.querySelectorAll('[data-next]').forEach(function (b) { b.addEventListener('click', function () { advance(b.closest('.panel').dataset.step); }); });
+  form.querySelectorAll('.back').forEach(function (b) { b.addEventListener('click', function () { history.back(); }); });
+  form.querySelectorAll('.seg').forEach(function (b) { b.addEventListener('click', function () {
+    speed = b.dataset.v; form.querySelectorAll('.seg').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }); });
+  window.addEventListener('hashchange', render);
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const s = current();
+    if (s !== 'review') { advance(s); return; }
+    for (const p of ORDER) { if (valid(p)) { location.hash = '#/' + p; return; } }
+    try {
+      const res = await Bench.submit({ size: size(), speed: speed, from_postcode: Bench.val('from-pc'), to_name: Bench.val('to-name'), to_postcode: Bench.val('to-pc') });
+      Bench.confirmation(form, 'Your parcel is booked', res.reference);
+    } catch (err) { Bench.showError(form, 'Something went wrong. Please try again.'); }
+  });
+  if (!location.hash) history.replaceState(null, '', '#/size');
+  render();
+})();
+</script>
+</body>
+</html>

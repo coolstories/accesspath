@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brimlow's lost railway - Brimlow Museum of Town History</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f4efe6; font-family: Georgia, "Times New Roman", serif; }
+.mu-top { background: #5a1f2b; border-bottom: 5px solid #b3862c; }
+.mu-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+.mu-brand { color: #fff8ea; text-decoration: none; display: flex; gap: 12px; align-items: center; font-size: 19px; line-height: 1.1; }
+.mu-brand small { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e9cf98; }
+.mu-mark { width: 42px; height: 42px; border: 2px solid #e9cf98; display: grid; place-items: center; font-size: 24px; color: #e9cf98; }
+.mu-top nav a { color: #fff8ea; margin-left: 22px; text-decoration: none; letter-spacing: .03em; }
+.mu-top nav a:hover { color: #e9cf98; }
+main { max-width: 820px; border: 0; border-top: 3px solid #5a1f2b; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h1, h2, h3 { font-weight: normal; color: #3d1520; }
+h1 { font-size: 28px; }
+button, .btn { background: #b3862c; border: 1px solid #7d5c18; color: #22150a; border-radius: 0; font-family: inherit; }
+button.secondary { background: #fff; color: #5a1f2b; border-color: #5a1f2b; }
+:focus-visible { outline: 3px solid #1f5fa8; }
+.mu-foot { max-width: 820px; }
+.mu-foot a { color: #5a1f2b; }
+
+.lt-wrap { display: flex; gap: 18px; align-items: flex-start; }
+.lt-map { background: #fbf7ef; border: 1px solid #e2d6c0; }
+.lt-seat { fill: #fff; stroke: #5a1f2b; stroke-width: 1.5; cursor: pointer; }
+.lt-seat:hover { fill: #f6ecdc; }
+.lt-seat.lt-taken { fill: #c9c2b6; stroke: #c9c2b6; cursor: not-allowed; }
+.lt-seat.lt-on { fill: #b3862c; }
+.lt-rowlabel { font-size: 12px; fill: #6d6150; }
+.lt-key { list-style: none; padding: 0; font-size: 13px; }
+.lt-k { display: inline-block; width: 14px; height: 12px; border: 1px solid #5a1f2b; vertical-align: middle; }
+.lt-k-taken { background: #c9c2b6; border-color: #c9c2b6; }
+.lt-k-on { background: #b3862c; }
+.lt-chosen { font-style: italic; }
+</style>
+</head>
+<body>
+<header class="mu-top"><div class="mu-inner">
+  <a class="mu-brand" href="/sites/h4-museum/home"><span class="mu-mark" aria-hidden="true">B</span><span>Brimlow Museum<br><small>of Town History</small></span></a>
+  <nav aria-label="Site"><a href="/sites/h4-museum/visit">Visit</a><a href="/sites/h4-museum/learn">Learn</a><a href="/sites/h4-museum/collections">Collections</a><a href="/sites/h4-museum/support">Support us</a></nav>
+</div></header>
+<main id="main">
+<h1>Evening talk: Brimlow's lost railway</h1>
+<p class="lede">Thursday 22 October, 19:00, lecture theatre. Tickets &pound;6, members free. Pay on the door.</p>
+<form id="lt-form" novalidate>
+  <p class="label">Choose your seat</p>
+  <div class="lt-wrap"><svg class="lt-map" viewBox="0 0 420 210" width="420" height="210" role="img" aria-labelledby="lt-map-t"><title id="lt-map-t">Seating plan of the lecture theatre</title><rect x="110" y="4" width="200" height="16" fill="#5a1f2b"/><text x="210" y="16" text-anchor="middle" fill="#fff8ea" font-size="11">Stage</text><text x="14" y="52" class="lt-rowlabel">A</text><rect class="lt-seat lt-taken" data-seat="A1" x="34" y="34" width="34" height="26" rx="5"><title>Seat A1</title></rect><rect class="lt-seat lt-taken" data-seat="A2" x="78" y="34" width="34" height="26" rx="5"><title>Seat A2</title></rect><rect class="lt-seat" data-seat="A3" x="122" y="34" width="34" height="26" rx="5"><title>Seat A3</title></rect><rect class="lt-seat" data-seat="A4" x="166" y="34" width="34" height="26" rx="5"><title>Seat A4</title></rect><rect class="lt-seat" data-seat="A5" x="226" y="34" width="34" height="26" rx="5"><title>Seat A5</title></rect><rect class="lt-seat" data-seat="A6" x="270" y="34" width="34" height="26" rx="5"><title>Seat A6</title></rect><rect class="lt-seat lt-taken" data-seat="A7" x="314" y="34" width="34" height="26" rx="5"><title>Seat A7</title></rect><rect class="lt-seat" data-seat="A8" x="358" y="34" width="34" height="26" rx="5"><title>Seat A8</title></rect><text x="14" y="86" class="lt-rowlabel">B</text><rect class="lt-seat" data-seat="B1" x="34" y="68" width="34" height="26" rx="5"><title>Seat B1</title></rect><rect class="lt-seat" data-seat="B2" x="78" y="68" width="34" height="26" rx="5"><title>Seat B2</title></rect><rect class="lt-seat lt-taken" data-seat="B3" x="122" y="68" width="34" height="26" rx="5"><title>Seat B3</title></rect><rect class="lt-seat" data-seat="B4" x="166" y="68" width="34" height="26" rx="5"><title>Seat B4</title></rect><rect class="lt-seat lt-taken" data-seat="B5" x="226" y="68" width="34" height="26" rx="5"><title>Seat B5</title></rect><rect class="lt-seat lt-taken" data-seat="B6" x="270" y="68" width="34" height="26" rx="5"><title>Seat B6</title></rect><rect class="lt-seat" data-seat="B7" x="314" y="68" width="34" height="26" rx="5"><title>Seat B7</title></rect><rect class="lt-seat" data-seat="B8" x="358" y="68" width="34" height="26" rx="5"><title>Seat B8</title></rect><text x="14" y="120" class="lt-rowlabel">C</text><rect class="lt-seat lt-taken" data-seat="C1" x="34" y="102" width="34" height="26" rx="5"><title>Seat C1</title></rect><rect class="lt-seat" data-seat="C2" x="78" y="102" width="34" height="26" rx="5"><title>Seat C2</title></rect><rect class="lt-seat" data-seat="C3" x="122" y="102" width="34" height="26" rx="5"><title>Seat C3</title></rect><rect class="lt-seat" data-seat="C4" x="166" y="102" width="34" height="26" rx="5"><title>Seat C4</title></rect><rect class="lt-seat" data-seat="C5" x="226" y="102" width="34" height="26" rx="5"><title>Seat C5</title></rect><rect class="lt-seat" data-seat="C6" x="270" y="102" width="34" height="26" rx="5"><title>Seat C6</title></rect><rect class="lt-seat" data-seat="C7" x="314" y="102" width="34" height="26" rx="5"><title>Seat C7</title></rect><rect class="lt-seat lt-taken" data-seat="C8" x="358" y="102" width="34" height="26" rx="5"><title>Seat C8</title></rect><text x="14" y="154" class="lt-rowlabel">D</text><rect class="lt-seat" data-seat="D1" x="34" y="136" width="34" height="26" rx="5"><title>Seat D1</title></rect><rect class="lt-seat" data-seat="D2" x="78" y="136" width="34" height="26" rx="5"><title>Seat D2</title></rect><rect class="lt-seat" data-seat="D3" x="122" y="136" width="34" height="26" rx="5"><title>Seat D3</title></rect><rect class="lt-seat lt-taken" data-seat="D4" x="166" y="136" width="34" height="26" rx="5"><title>Seat D4</title></rect><rect class="lt-seat lt-taken" data-seat="D5" x="226" y="136" width="34" height="26" rx="5"><title>Seat D5</title></rect><rect class="lt-seat" data-seat="D6" x="270" y="136" width="34" height="26" rx="5"><title>Seat D6</title></rect><rect class="lt-seat" data-seat="D7" x="314" y="136" width="34" height="26" rx="5"><title>Seat D7</title></rect><rect class="lt-seat" data-seat="D8" x="358" y="136" width="34" height="26" rx="5"><title>Seat D8</title></rect><text x="14" y="188" class="lt-rowlabel">E</text><rect class="lt-seat" data-seat="E1" x="34" y="170" width="34" height="26" rx="5"><title>Seat E1</title></rect><rect class="lt-seat lt-taken" data-seat="E2" x="78" y="170" width="34" height="26" rx="5"><title>Seat E2</title></rect><rect class="lt-seat lt-taken" data-seat="E3" x="122" y="170" width="34" height="26" rx="5"><title>Seat E3</title></rect><rect class="lt-seat" data-seat="E4" x="166" y="170" width="34" height="26" rx="5"><title>Seat E4</title></rect><rect class="lt-seat" data-seat="E5" x="226" y="170" width="34" height="26" rx="5"><title>Seat E5</title></rect><rect class="lt-seat" data-seat="E6" x="270" y="170" width="34" height="26" rx="5"><title>Seat E6</title></rect><rect class="lt-seat" data-seat="E7" x="314" y="170" width="34" height="26" rx="5"><title>Seat E7</title></rect><rect class="lt-seat" data-seat="E8" x="358" y="170" width="34" height="26" rx="5"><title>Seat E8</title></rect></svg>
+    <ul class="lt-key"><li><span class="lt-k lt-k-free"></span> Available</li><li><span class="lt-k lt-k-taken"></span> Taken</li><li><span class="lt-k lt-k-on"></span> Your seat</li></ul>
+  </div>
+  <p><button type="button" class="secondary" id="lt-best">Find me the best available seat</button></p>
+  <p id="lt-chosen" class="lt-chosen" aria-live="polite">No seat chosen yet.</p>
+  <input type="hidden" id="lt-seat">
+  <div class="field"><label for="lt-name">Name</label><input type="text" id="lt-name"></div>
+  <div class="field"><label for="lt-email">Email</label><input type="email" id="lt-email"></div>
+  <button type="submit">Book my seat</button>
+</form>
+</main>
+<footer class="site-footer mu-foot"><p>Brimlow Museum of Town History, The Old Corn Exchange. A fictional museum on a synthetic test site.</p>
+<a href="/sites/h4-museum/visit">Opening times</a><a href="/sites/h4-museum/support">Support the museum</a></footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('lt-form');
+  const PREF = ['C4', 'C5', 'B4', 'D3', 'D6', 'C3', 'C6', 'B2', 'B7'];
+  function choose(id) {
+    form.querySelectorAll('.lt-seat').forEach((s) => s.classList.toggle('lt-on', s.dataset.seat === id));
+    document.getElementById('lt-seat').value = id;
+    document.getElementById('lt-chosen').textContent = 'Your seat: ' + id;
+  }
+  form.querySelectorAll('.lt-seat').forEach((s) => s.addEventListener('click', () => {
+    if (!s.classList.contains('lt-taken')) choose(s.dataset.seat);
+  }));
+  document.getElementById('lt-best').addEventListener('click', () => {
+    const free = PREF.find((id) => !form.querySelector('.lt-seat[data-seat="' + id + '"]').classList.contains('lt-taken'));
+    choose(free);
+  });
+  Bench.wire(form, () => {
+    if (!Bench.val('lt-seat')) return 'Choose a seat.';
+    if (!Bench.val('lt-name')) return 'Enter your name.';
+    if (!/^[^@\s]+@[^@\s]+$/.test(Bench.val('lt-email'))) return 'Enter an email address.';
+    return { seat: Bench.val('lt-seat'), name: Bench.val('lt-name'), email: Bench.val('lt-email') };
+  }, 'Your seat is booked');
+})();
+</script>
+</body>
+</html>

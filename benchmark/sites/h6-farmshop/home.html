@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Hollin Farm Shop</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<style>
+body { background: #f3eee2; font-family: "Trebuchet MS", system-ui, sans-serif; }
+.hf-top { background: #3d5a2a; padding: 0 26px; display: flex; align-items: stretch; gap: 26px; }
+.hf-brand { color: #fff8e6; font: 700 21px "Trebuchet MS", sans-serif; text-decoration: none; padding: 14px 0; }
+.hf-top nav { display: flex; gap: 2px; align-items: stretch; }
+.hf-top nav a { color: #f1ecd8; text-decoration: none; padding: 16px 12px; }
+.hf-top nav a:hover { background: #2f4720; }
+main { border: 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(60, 50, 20, .12); max-width: 800px; }
+h1 { color: #3d5a2a; font-size: 25px; }
+button, .btn { background: #b4572a; border-color: #b4572a; border-radius: 20px; }
+button.secondary { background: #fff; color: #7e3a1a; border-color: #b4572a; }
+.hf-foot { max-width: 800px; margin: 0 auto 30px; font-size: 13px; color: #6b6450; }
+.hf-foot a { color: #3d5a2a; margin-right: 14px; }
+.promo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.promo > * { background: #fbf7ec; border: 1px solid #d8cfb4; border-radius: 8px; padding: 12px; }
+
+</style>
+</head>
+<body>
+<header class="hf-top">
+  <a class="hf-brand" href="/sites/h6-farmshop/home">Hollin Farm Shop</a>
+  <nav aria-label="Shop">
+    <a href="/sites/h6-farmshop/shop">Click &amp; collect</a>
+    <a href="/sites/h6-farmshop/veg-box">Veg boxes</a>
+    <a href="/sites/h6-farmshop/deliveries">Deliveries</a>
+    <a href="/sites/h6-farmshop/christmas-hub">Christmas</a>
+    <a href="/sites/h6-farmshop/pick-your-own">Pick your own</a>
+    <a href="/sites/h6-farmshop/feedback">Reviews</a>
+  </nav>
+</header>
+<main id="main">
+
+<h1>Fresh from the field, ten minutes from your door</h1>
+<p class="lede">Our own vegetables, eggs and meat, plus bread and cheese from neighbouring farms.</p>
+<div class="promo">
+  <div><h2>Veg boxes</h2><p>Weekly or fortnightly, four sizes.</p><a href="/sites/h6-farmshop/veg-box">Start a box</a></div>
+  <div><h2>Delivery</h2><p>Six local areas, three days a week.</p><a href="/sites/h6-farmshop/delivery-check">Do we deliver to you?</a></div>
+  <div class="recipe-card" id="recipe-card" style="cursor:pointer"><h2>Seasonal recipes</h2><p>What to cook with this week's box.</p><span style="color:#3d5a2a;text-decoration:underline">See the recipes</span></div>
+</div>
+<p><a href="/sites/h6-farmshop/christmas-hub">Christmas orders are open</a></p>
+</main>
+<footer class="hf-foot">
+  <p>Open Tuesday to Sunday, 9 till 5. <a href="/sites/h6-farmshop/deliveries">Delivery information</a> <a href="/sites/h6-farmshop/home">Home</a></p>
+  <p>Hollin Farm Shop is a fictional business on a synthetic test site.</p>
+</footer>
+<script src="/sites/_shared/bench.js"></script>
+<script>
+
+
+document.getElementById('recipe-card').addEventListener('click', function () { location.href = '/sites/h6-farmshop/recipes'; });
+</script>
+</body>
+</html>

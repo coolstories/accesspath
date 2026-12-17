@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a campsite (synthetic test site)</title>
+<link rel="stylesheet" href="/sites/_shared/bench.css">
+<script src="/sites/_shared/bench.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <span class="brand">Meadowvale Parks & Recreation</span>
+  <nav aria-label="Main"><a href="/sites/portal-parks/home">Home</a><a href="/sites/portal-parks/facilities">Facilities</a></nav>
+</header>
+<main>
+  <h1>Book a campsite</h1>
+  <form id="cs" novalidate>
+    <div class="field"><label for="cname">Camper name</label><input id="cname" type="text" autocomplete="off"></div>
+    <p><strong>Choose a site on the map</strong></p>
+    <svg width="320" height="110" aria-label="Campground map" role="img" style="border:1px solid #888">
+      <circle class="site" data-site="Site 1" cx="40" cy="55" r="18" fill="#cde"/><text x="30" y="95" font-size="11">Site 1</text>
+      <circle class="site" data-site="Site 2" cx="110" cy="55" r="18" fill="#cde"/><text x="100" y="95" font-size="11">Site 2</text>
+      <circle class="site" data-site="Lakeside 7" cx="200" cy="55" r="18" fill="#cde"/><text x="180" y="95" font-size="11">Lakeside 7</text>
+      <circle class="site" data-site="Lakeside 8" cx="270" cy="55" r="18" fill="#cde"/><text x="250" y="95" font-size="11">Lakeside 8</text>
+    </svg>
+    <p class="small">Selected site: <span id="site-out">none</span></p>
+    <div class="field"><label for="cnights">Nights</label>
+      <select id="cnights"><option value="">Choose…</option><option>1</option><option>2</option><option>3</option></select></div>
+    <button type="submit">Book site</button>
+  </form>
+</main>
+<footer class="site-footer">This is a synthetic test site for accessibility research. No real services are offered.</footer>
+<script>
+  let site = '';
+  document.querySelectorAll('circle.site').forEach((c) => { c.style.cursor = 'pointer'; c.addEventListener('click', () => {
+    site = c.dataset.site;
+    document.querySelectorAll('circle.site').forEach((o) => o.setAttribute('fill', o === c ? '#7a9' : '#cde'));
+    document.getElementById('site-out').textContent = site;
+  }); });
+  Bench.wire(document.getElementById('cs'), () => {
+    const f = { camper: Bench.val('cname'), site, nights: Bench.val('cnights') };
+    if (!f.camper || !f.site || !f.nights) return 'Enter a name, pick a site and choose nights.';
+    return f;
+  }, 'Campsite booked');
+</script>
+</body>
+</html>
