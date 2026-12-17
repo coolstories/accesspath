@@ -233,6 +233,8 @@ class Recipe:
 
 
 _NATIVE_TAGS = {"a", "button", "input", "select", "textarea", "summary", "option"}  # as kfg.NATIVE_TAGS
+_CONTROL_ROLES = {"button", "link", "tab", "menuitem", "menuitemcheckbox", "menuitemradio", "option", "checkbox", "radio",
+                  "switch", "combobox", "slider", "treeitem", "gridcell"}
 
 
 def normalize_url(url: str) -> str:
@@ -400,6 +402,16 @@ AREA_SHARE_JS = wrap("""
   const w = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0));
   const h = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
   return (w * h) / Math.max(1, innerWidth * innerHeight);
+""")
+
+# How many visible controls an element holds (links, buttons, fields, focusable or control-role elements): a region of
+# the page, not a control, when it holds several.
+HELD_CONTROLS_JS = wrap("""
+  const el = __AP.byFp(arg); if (!el) return 0;
+  const sel = 'a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"]),[role=button],[role=link],[role=tab],[role=menuitem]';
+  let n = 0;
+  for (const x of el.querySelectorAll(sel)) { const r = x.getBoundingClientRect(); if (r.width > 0 && r.height > 0) n++; }
+  return n;
 """)
 
 # Whether a finite animation or transition is still running (an endless one, a spinner, never finishes and is ignored).
@@ -2288,6 +2300,12 @@ class Crawler:
                     await page.evaluate(LOOK_MARK)  # each element's look now, to tell later what the action changed
                 except Exception:
                     pass
+            held = 0
+            if how == "click" and (c.tag or "").lower() not in _NATIVE_TAGS:
+                try:
+                    held = int(await page.evaluate(HELD_CONTROLS_JS, c.fp) or 0)
+                except Exception:
+                    held = 0
             area_share = 0.0
             if how == "click" and recipe.steps and not (c.text or "").strip():
                 try:  # for a click that may only close what was opened: is it a backdrop (see below)
@@ -2481,6 +2499,15 @@ class Crawler:
             # On a page that changes by itself (Phase 9, a carousel), a changed text or structure count is not the
             # control's doing: words outside the changing region, a check box or a dialog are.
             plain = not (effect_checked or event or after.get("dialogs", 0) != before.get("dialogs", 0))
+            if plain and how == "click" and not effect_text and held >= 3 \
+                    and (c.role or "") not in _CONTROL_ROLES:
+                # Phase 10 (dev wmata.com: a click on the page's main region, which holds the page's links and buttons,
+                # was credited with hiding a header line): a region holding several controls is where a click lands,
+                # not a control. A click there that only takes something away or changes a look (the page scrolled,
+                # a popup closed on a click outside it) gives a keyboard user nothing to miss.
+                self._skip(state, c, f"a region holding {held} controls, whose click only took something away or changed "
+                                     "a look (a click outside, or the page scrolling): nothing of its own to test")
+                return None, None, []
             if plain and how == "hover" and before.get("text_hash") == after.get("text_hash"):
                 # Phase 9b (live10 tpgarcdemo: a gallery image that zooms under the pointer; dev ons-gov-uk: a menu link
                 # whose hover sets aria-expanded with no submenu to show): a hover that shows no words and no controls

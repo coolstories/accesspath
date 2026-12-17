@@ -4,6 +4,7 @@ import { LogBody, LogTabs, Workspace } from '../../components/audit/Workspace';
 import { GraphView } from '../../components/graph/GraphView';
 import { FindingsView } from '../../components/report/Findings';
 import { RepairsView, repairRows } from '../../components/report/Repairs';
+import { Story } from '../../components/report/Story';
 import { Impact, Summary, Workflows } from '../../components/report/Summary';
 import { useShell } from '../../components/shell/Shell';
 import { Empty, Tabs } from '../../components/ui';
@@ -13,9 +14,9 @@ import { clock, dateTime, host, usd } from '../../lib/format';
 import { navigate, type Route } from '../../lib/router';
 import { useAudit } from '../../lib/useAudit';
 
-export type AuditTab = 'live' | 'summary' | 'workflows' | 'graph' | 'findings' | 'repairs' | 'impact' | 'logs';
+export type AuditTab = 'live' | 'story' | 'summary' | 'workflows' | 'graph' | 'findings' | 'repairs' | 'impact' | 'logs';
 const LABEL: Record<AuditTab, string> = {
-  live: 'Live', summary: 'Summary', workflows: 'Workflows', graph: 'Graph', findings: 'Findings', repairs: 'Repairs', impact: 'Impact', logs: 'Logs',
+  live: 'Live', story: 'Story', summary: 'Summary', workflows: 'Workflows', graph: 'Graph', findings: 'Findings', repairs: 'Repairs', impact: 'Impact', logs: 'Logs',
 };
 
 const STATUS: Record<string, { label: string; cls: string }> = {
@@ -33,7 +34,7 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
   const { model: m, loading, error } = useAudit(id, { replaySpeed: speed });
   const running = isRunning(m);
   const requested = route.parts[2] as AuditTab | undefined;
-  const tab: AuditTab = requested && LABEL[requested] ? requested : running ? 'live' : 'summary';
+  const tab: AuditTab = requested && LABEL[requested] ? requested : running ? 'live' : 'story';
   const site = m.startUrl ? host(m.startUrl) : id;
   const counts = useMemo(() => auditCounts(m), [m.version]); // eslint-disable-line react-hooks/exhaustive-deps
   const findingsCount = counts.findings;
@@ -47,7 +48,7 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
     [site, tab, m.status, m.version > 0],
   );
 
-  const tabs = (['live', 'summary', ...(hasTasks ? ['workflows'] : []), 'graph', 'findings', 'repairs', 'impact', 'logs'] as AuditTab[]).map((t) => ({
+  const tabs = (['live', 'story', 'summary', ...(hasTasks ? ['workflows'] : []), 'graph', 'findings', 'repairs', 'impact', 'logs'] as AuditTab[]).map((t) => ({
     value: t,
     label: t === 'live' ? (running ? <><span className="dot pulse" style={{ color: 'var(--accent)' }} aria-hidden />Live</> : 'Investigation') : LABEL[t],
     count: t === 'findings' ? findingsCount : t === 'repairs' ? repairsN : undefined,
@@ -78,6 +79,7 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
         {loading && !m.record ? <div className="empty"><LoaderCircle size={22} className="spin" aria-hidden /><p>Loading the audit…</p></div> : (
           <>
             {tab === 'live' && <Workspace m={m} initialCenter={running && !speed ? 'live' : 'browsers'} />}
+            {tab === 'story' && <Story m={m} />}
             {tab === 'summary' && <Summary m={m} />}
             {tab === 'workflows' && <Workflows m={m} />}
             {tab === 'graph' && <GraphView model={m} focus={route.query.get('node')} />}
