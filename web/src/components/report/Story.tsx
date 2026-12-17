@@ -3,9 +3,10 @@
  * for each confirmed barrier what the mouse user did, where the keyboard user got stuck, how it was reproduced and
  * whether a fix was proven. Every sentence is built from what this audit recorded; nothing is invented.
  */
-import { CheckCircle2, CircleHelp, Compass, Keyboard, ListChecks, MousePointer2, RefreshCw, Wrench, XCircle } from 'lucide-react';
+import { CheckCircle2, Compass, Keyboard, ListChecks, MousePointer2, RefreshCw, Wrench, XCircle } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { frameUrl, shotUrl } from '../../lib/api';
+import { FSTATUS } from '../ui';
 import { type AuditModel, type FindingRec, type FrameRec, type RunRec, auditCounts, isRunning, keysForStep, parseFocusLabel } from '../../lib/audit';
 import { host, short } from '../../lib/format';
 import { consequence, ownLabel, quoteList, repairItems, reproSteps, revealedBy } from '../../lib/report';
@@ -74,7 +75,9 @@ function Step({ n, icon, title, children }: { n: number; icon: ReactNode; title:
 function verdictBadge(f: FindingRec) {
   if (f.status === 'confirmed') return <span className="badge danger"><XCircle size={13} aria-hidden />Barrier</span>;
   if (f.status === 'passed' || f.status === 'resolved') return <span className="badge success"><CheckCircle2 size={13} aria-hidden />Works by keyboard</span>;
-  return <span className="badge plain"><CircleHelp size={13} aria-hidden />Not settled</span>;
+  // Anything else: the same words the Findings, Workflows and Graph tabs use for it (Inconclusive, Agent failure, …).
+  const st = FSTATUS[f.status];
+  return <span className={`badge ${st.cls}`} title={st.help}>{st.icon}{st.label}</span>;
 }
 
 /** One agent's attempt at the task, one screenshot per step. */
