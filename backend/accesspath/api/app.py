@@ -162,6 +162,14 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
         from accesspath import cloud as cloud_guard
         from accesspath.cloudsync import CloudSync
 
+        import logging
+
+        lg = logging.getLogger("accesspath")
+        if not lg.handlers:  # the deployment's log shows storage activity and refusals (never secrets or page text)
+            h = logging.StreamHandler()
+            h.setFormatter(logging.Formatter("%(levelname)s:     %(message)s"))
+            lg.addHandler(h)
+            lg.setLevel(logging.INFO)
         sync = cloud_sync or CloudSync(settings.data_dir, storage_mb=settings.cloud_storage_mb)
         if not sync.restored:
             sync.restore()
@@ -362,6 +370,8 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
             store.create_run(report.run_id, kind="workflow", task=report.task.model_dump(), execution_mode="ai",
                              scenario_id=None, variant=None, parent_id=parent, extra=extra)
             store.update(report.run_id, **_report_fields(report), finished_at=time.time())
+            if sync is not None:
+                sync.request(parent)  # a task's result and screenshots are kept as soon as it ends
 
         async def runner() -> None:
             live_view.LIVE_HUB.set(live_view.open_hub(eid))  # its live view (idle until someone watches)

@@ -43,6 +43,8 @@ log = logging.getLogger("accesspath.cloudsync")
 
 DB_KEY = "db/accesspath.db.gz"
 DEBOUNCE_S = 15.0
+FILES_BUDGET_S = 60.0   # per sync cycle: files left over go in the next cycle, so a slow upload never holds up the database
+HTTP_TIMEOUT = httpx.Timeout(30.0, connect=10.0)
 RETRY_DELAYS = (1.0, 2.0, 4.0, 8.0)
 MANIFEST_KEY = "cloudsync:manifest"
 HARD_CAP_FACTOR = 1.15  # an audit already admitted may finish its uploads a little past the cap, never further
@@ -205,7 +207,7 @@ class CloudSync:
             pass
         self._task = None
         try:
-            await asyncio.wait_for(self.sync_now(), 20)
+            await asyncio.wait_for(self.sync_now(), 25)  # the database goes first
         except Exception:
             pass
 
@@ -238,36 +240,48 @@ class CloudSync:
                     self._wake.set()
 
     async def sync_now(self) -> dict[str, Any]:
+        """One cycle: the database snapshot first (the results themselves), then changed files within a time budget.
+        Whatever is left (or failed) is retried in the next cycle, which is scheduled here."""
         lock = self._lock or asyncio.Lock()
         async with lock:
             self._urgent = False
-            self._last_run = time.monotonic()
+            t0 = self._last_run = time.monotonic()
             pending, self._pending = set(self._pending), set()
             db_due, self._db_due = self._db_due, False
             result: dict[str, Any] = {"at": time.time(), "files": 0, "bytes": 0, "errors": 0}
-            async with httpx.AsyncClient(timeout=60.0, transport=self._atransport) as client:
-                for eid in sorted(pending):
-                    try:
-                        n, b = await self._sync_audit(client, eid)
-                        result["files"] += n
-                        result["bytes"] += b
-                    except Exception as exc:
-                        result["errors"] += 1
-                        self._pending.add(eid)  # retried next time
-                        log.warning("cloudsync: audit %s files not uploaded: %s", eid, str(exc)[:200])
+            async with httpx.AsyncClient(timeout=HTTP_TIMEOUT, transport=self._atransport) as client:
                 if db_due:
                     if not self.restored:
                         result["db"] = "blocked: the stored database has not been read yet"
                         self._db_due = True
                     else:
                         try:
-                            result["db"] = await self._upload_db(client)
+                            result["db"] = await asyncio.wait_for(self._upload_db(client), FILES_BUDGET_S)
                         except Exception as exc:
                             result["errors"] += 1
                             self._db_due = True
-                            result["db"] = f"failed: {str(exc)[:200]}"
-                            log.warning("cloudsync: database snapshot not uploaded: %s", str(exc)[:200])
+                            result["db"] = f"failed: {exc.__class__.__name__} {str(exc)[:200]}"
+                            log.warning("cloudsync: database snapshot not uploaded: %s", result["db"])
+                deadline = time.monotonic() + FILES_BUDGET_S
+                for eid in sorted(pending):
+                    try:
+                        n, b, done = await self._sync_audit(client, eid, deadline)
+                        result["files"] += n
+                        result["bytes"] += b
+                        if not done:
+                            self._pending.add(eid)
+                    except Exception as exc:
+                        result["errors"] += 1
+                        self._pending.add(eid)  # retried next time
+                        log.warning("cloudsync: audit %s files not uploaded: %s %s", eid, exc.__class__.__name__,
+                                    str(exc)[:200])
+            if result["files"]:
+                self._db_due = True  # the upload manifest changed: snapshot it again next cycle
+            result["seconds"] = round(time.monotonic() - t0, 1)
             self.last_sync = result
+            log.info("cloudsync: %s", json.dumps(result))
+            if (self._pending or self._db_due) and self._wake is not None:
+                self._wake.set()  # another (debounced) cycle
             return result
 
     async def _put(self, client: httpx.AsyncClient, key: str, body: bytes, content_type: str) -> None:
@@ -339,7 +353,7 @@ class CloudSync:
                 "error": self.restore_error or None, "stored_mb": round(self.stored_bytes() / 2**20, 1),
                 "cap_mb": round(self.cap_bytes / 2**20), "last_sync": self.last_sync or None}
 
-    async def _sync_audit(self, client: httpx.AsyncClient, eid: str) -> tuple[int, int]:
+    async def _sync_audit(self, client: httpx.AsyncClient, eid: str, deadline: float | None = None) -> tuple[int, int, bool]:
         dirs = [f"x-{eid}"] + (self.store.child_run_ids(eid) if self.store is not None else [])
         manifest = self._manifest()
         files = sent = 0
@@ -357,13 +371,16 @@ class CloudSync:
                     continue  # unchanged since its last upload
                 if self.stored_bytes() >= self.cap_bytes * HARD_CAP_FACTOR:
                     raise StorageUnavailable("storage cap reached: upload stopped")
+                left = (deadline - time.monotonic()) if deadline is not None else 300.0
+                if left <= 0:
+                    return files, sent, False
                 key, body, ctype = await asyncio.to_thread(_encode, p)
-                await self._put(client, key, body, ctype)
+                await asyncio.wait_for(self._put(client, key, body, ctype), max(5.0, left))
                 self._set_manifest_entry(rel, [st.st_size, st.st_mtime_ns, len(body)])
                 manifest[rel] = [st.st_size, st.st_mtime_ns, len(body)]
                 files += 1
                 sent += len(body)
-        return files, sent
+        return files, sent, True
 
     # ------------------------------------------------------------------ read-through
 
@@ -376,7 +393,7 @@ class CloudSync:
             return local
         key = rel + ".gz" if rel.endswith(".json") else rel
         try:
-            async with httpx.AsyncClient(timeout=30.0, transport=self._atransport) as client:
+            async with httpx.AsyncClient(timeout=HTTP_TIMEOUT, transport=self._atransport) as client:
                 r = await client.get(self._object_url(key), headers=self._headers())
         except httpx.HTTPError:
             return None

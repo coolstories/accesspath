@@ -414,3 +414,31 @@ async def test_robots_redirects_still_work_locally(tmp_path) -> None:
     finally:
         inner.shutdown()
         outer.shutdown()
+
+
+async def test_a_hanging_upload_never_holds_up_the_database_snapshot(tmp_path, monkeypatch) -> None:
+    from accesspath.storage import Store
+
+    monkeypatch.setattr(cloudsync, "FILES_BUDGET_S", 0.5)
+    fake = FakeStorage()
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "POST" and request.url.path.endswith(".jpg"):
+            await asyncio.sleep(30)  # a stalled connection
+        return fake(request)
+
+    t = httpx.MockTransport(handler)
+    s = CloudSync(tmp_path, url="https://fake.supabase.co", key="fake-test-key", bucket="test-bucket",
+                  transport=httpx.MockTransport(fake), async_transport=t)
+    assert s.restore()
+    s.store = Store(tmp_path / "accesspath.db")
+    s.store.create_exploration(EID, "https://example.org/", {})
+    shots = tmp_path / "artifacts" / f"x-{EID}"
+    shots.mkdir(parents=True)
+    (shots / "S0.jpg").write_bytes(b"\xff\xd8x")
+    s.request(EID, urgent=True)
+    t0 = time.monotonic()
+    r = await s.sync_now()
+    assert time.monotonic() - t0 < 10
+    assert r["db"].startswith("uploaded") and "db/accesspath.db.gz" in fake.objects
+    assert EID in s._pending  # the stalled file is retried in a later cycle

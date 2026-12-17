@@ -5,7 +5,13 @@
 FROM node:22-slim AS web
 WORKDIR /app/web
 COPY web/package.json web/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# The lock file was written on a Mac, so it names only the Mac builds of rollup's and esbuild's native parts
+# (npm/cli#4828): add the Linux builds of the exact same versions.
+RUN npm ci --no-audit --no-fund \
+ && ARCH=$(node -p "process.arch") \
+ && npm install --no-save --no-audit --no-fund \
+      "@rollup/rollup-linux-${ARCH}-gnu@$(node -p "require('rollup/package.json').version")" \
+      "@esbuild/linux-${ARCH}@$(node -p "require('esbuild/package.json').version")"
 COPY web/ ./
 RUN npm run build
 
