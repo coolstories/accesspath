@@ -143,7 +143,7 @@ LOGIN_PAGE = """<!DOCTYPE html>
 <style>
  body{{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f7f9;color:#1b1f24;margin:0;
    display:grid;min-height:100vh;place-items:center}}
- main{{background:#fff;border:1px solid #d6dae0;border-radius:12px;padding:32px;width:min(380px,90vw)}}
+ main{{background:#fff;border:1px solid #d6dae0;border-radius:12px;padding:32px;width:min(380px,90vw);box-sizing:border-box}}
  h1{{font-size:22px;margin:0 0 6px}} p{{margin:0 0 18px;color:#4a525c;line-height:1.45}}
  label{{display:block;font-weight:600;margin-bottom:6px}}
  input{{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #8a929c;border-radius:8px}}
