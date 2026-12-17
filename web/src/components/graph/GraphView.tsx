@@ -14,7 +14,11 @@ import { type GFilters, type GNode, type GView, type GraphOut, buildGraph, defau
 import { layout, type Positions } from '../../lib/layout';
 import { usePref } from '../../lib/prefs';
 import { navigate } from '../../lib/router';
-import { REACH, ReachBadge, Segmented, Shot, StatusBadge, Tooltip, FixBadge } from '../ui';
+import { FSTATUS, REACH, ReachBadge, Segmented, Shot, StatusBadge, Tooltip, FixBadge } from '../ui';
+
+/** A node's status in words. A task says its own result (Inconclusive, Passed, …), the same words as everywhere else. */
+const statusText = (d: { kind: string; reach: keyof typeof REACH; finding?: { status: keyof typeof FSTATUS } }) =>
+  d.kind === 'task' && d.finding ? FSTATUS[d.finding.status].label : REACH[d.reach].label;
 import { edgeTypes, markerFor, nodeTypes } from './nodes';
 
 const VIEWS: { value: GView; label: string; title: string }[] = [
@@ -271,7 +275,7 @@ function ariaFor(n: GNode): string {
   if (d.kind === 'more') return `Collapsed branch: ${d.label}. ${d.sub}.`;
   const what = d.kind === 'page' ? 'Page' : d.kind === 'view' ? 'In-page view' : d.kind === 'task' ? 'Task' : 'Control';
   const counts = d.kind === 'page' || d.kind === 'view' ? `. ${d.ok || 0} controls work by keyboard, ${d.barriers || 0} barriers` : '';
-  return `${what}: ${d.label}. ${REACH[d.reach].label}${counts}.`;
+  return `${what}: ${d.label}. ${statusText(d)}${counts}.`;
 }
 
 function NodeSearch({ m, onPick }: { m: AuditModel; onPick: (id: string) => void }) {
@@ -349,7 +353,7 @@ function Inspector({ m, n, onClose, onSelect, onToggle, expanded, showPath, setS
       </div>
       <div className="isec">
         <div className="row" style={{ flexWrap: 'wrap' }}>
-          <ReachBadge reach={d.reach} />
+          {d.kind === 'task' && d.finding ? <StatusBadge status={d.finding.status} /> : <ReachBadge reach={d.reach} />}
           {isState && <span className={`badge ${d.mouse ? 'plain' : 'warning'}`}>Mouse {d.mouse ? 'reaches it' : 'did not reach'}</span>}
           {isState && <span className={`badge ${d.keyboard ? 'success' : 'danger'}`}>Keyboard {d.keyboard ? 'reaches it' : 'cannot reach'}</span>}
         </div>
@@ -563,7 +567,7 @@ export function GraphTable({ m, g, selected, onSelect, onToggle, expanded }: {
                     </th>
                     <td className="faint">{parent ? short(nameOf(parent), 30) : 'Start'}</td>
                     <td className="muted">{d.sub}</td>
-                    <td>{d.kind === 'more' ? <span className="faint">—</span> : <span className={reachCls(d.reach)}>{d.kind === 'outcome' ? 'Unavailable' : REACH[d.reach].label}</span>}</td>
+                    <td>{d.kind === 'more' ? <span className="faint">—</span> : <span className={reachCls(d.reach)}>{d.kind === 'outcome' ? 'Unavailable' : statusText(d)}</span>}</td>
                     <td>
                       {d.canToggle && ((d.hidden || 0) > 0 || open) ? (
                         <button type="button" className="btn sm" aria-expanded={open} onClick={() => onToggle(n.id)}>
