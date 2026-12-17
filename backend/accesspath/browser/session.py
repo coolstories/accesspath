@@ -558,6 +558,85 @@ def remote_slots() -> asyncio.Semaphore:
     return sem
 
 
+@dataclass
+class _Leased:
+    """A remote browser session lent to one isolated context at a time (see RemotePool)."""
+    session: Any
+    browser: Any
+    started: float
+    last_used: float
+
+
+class RemotePool:
+    """Reuse remote browser sessions between isolated contexts (Notte's free plan limits session STARTS to 200 per
+    hour; an audit opens far more contexts than that allows when each gets its own session).
+
+    Each context still gets a brand-new browser context (its own cookies, storage, cache: the isolation a fresh local
+    context has) inside a session that is lent to one context at a time. A session is reused only while it is young
+    enough to outlive the next context (the free plan ends sessions at 15 minutes) and still connected; otherwise it is
+    stopped. Providers whose CDP endpoint cannot create contexts fall back to one session per context."""
+
+    MAX_AGE_S = 9 * 60.0     # not lent out once older: a context must finish before the 15-minute session limit
+    MAX_IDLE_S = 90.0        # an unused session is stopped (an open session is billed until its idle timeout)
+
+    def __init__(self) -> None:
+        self.idle: list[_Leased] = []
+        self.new_context_ok: bool | None = None  # learned from the first session
+        self.started = 0
+        self.reused = 0
+
+    def take(self) -> "_Leased | None":
+        now = time.monotonic()
+        while self.idle:
+            e = self.idle.pop()
+            if now - e.started < self.MAX_AGE_S and now - e.last_used < self.MAX_IDLE_S and e.browser.is_connected():
+                self.reused += 1
+                return e
+            asyncio.ensure_future(_stop_leased(e))
+        return None
+
+    def give_back(self, e: "_Leased", healthy: bool) -> None:
+        e.last_used = time.monotonic()
+        if healthy and self.new_context_ok and e.browser.is_connected() and e.last_used - e.started < self.MAX_AGE_S:
+            self.idle.append(e)
+        else:
+            asyncio.ensure_future(_stop_leased(e))
+
+    async def close_all(self) -> None:
+        idle, self.idle = self.idle, []
+        await asyncio.gather(*(_stop_leased(e) for e in idle), return_exceptions=True)
+
+
+async def _stop_leased(e: _Leased) -> None:
+    try:
+        await e.browser.close()  # disconnects the CDP client
+    except Exception:
+        pass
+    if e.session is not None:
+        try:
+            await e.session.stop()
+        except Exception:
+            pass
+
+
+_remote_pools: dict[int, RemotePool] = {}
+
+
+def remote_pool() -> RemotePool:
+    loop = asyncio.get_running_loop()
+    pool = _remote_pools.get(id(loop))
+    if pool is None:
+        pool = _remote_pools[id(loop)] = RemotePool()
+    return pool
+
+
+async def close_remote_sessions() -> None:
+    """Stop the pooled remote sessions of this event loop (at the end of an audit)."""
+    pool = _remote_pools.get(id(asyncio.get_running_loop()))
+    if pool is not None:
+        await pool.close_all()
+
+
 def current_provider() -> str:
     return (SCAN_PROVIDER.get() or get_settings().browser_provider or "local").strip().lower()
 
@@ -626,31 +705,63 @@ class BrowserManager:
         provider = current_provider()
         init_scripts = list(init_scripts or []) + list(SCAN_INIT_SCRIPTS.get())
         slot: asyncio.Semaphore | None = None
+        leased: _Leased | None = None
+        own_context = False  # a context created for this run inside a (possibly reused) remote session
         if provider != "local":
             from accesspath.browser.notte import open_remote
 
             slot = remote_slots()
             await slot.acquire()
-            try:
-                session, cdp_url = await open_remote(provider)
-            except Exception:
+            pool = remote_pool()
+            storage = SCAN_STORAGE_STATE.get()
+            context = None
+            for _attempt in range(3):  # a reused session may have died while idle: then a fresh one
+                leased = pool.take()
+                fresh = leased is None
+                if fresh:
+                    try:
+                        session, cdp_url = await open_remote(provider)
+                    except Exception:
+                        slot.release()
+                        raise
+                    try:
+                        if self._pw is None:
+                            self._pw = await async_playwright().start()
+                        rbrowser = await self._pw.chromium.connect_over_cdp(cdp_url)
+                    except Exception:
+                        if session is not None:
+                            await session.stop()
+                        slot.release()
+                        raise
+                    pool.started += 1
+                    now = time.monotonic()
+                    leased = _Leased(session, rbrowser, now, now)
+                if pool.new_context_ok is False:
+                    break
+                # A fresh context with the local options: its own cookies, storage and cache.
+                try:
+                    context = await leased.browser.new_context(
+                        viewport=VIEWPORT, locale="en-US", timezone_id="UTC", reduced_motion="reduce",
+                        service_workers="block", accept_downloads=False, java_script_enabled=True, bypass_csp=False,
+                        **({"storage_state": storage} if storage else {}))
+                    pool.new_context_ok = True
+                    own_context = True
+                    break
+                except Exception:
+                    if fresh:
+                        pool.new_context_ok = False  # a live new session cannot: the provider does not offer it
+                        break
+                    asyncio.ensure_future(_stop_leased(leased))  # a dead reused session: try again
+                    leased = None
+            if leased is None:
                 slot.release()
-                raise
-            try:
-                if self._pw is None:
-                    self._pw = await async_playwright().start()
-                rbrowser = await self._pw.chromium.connect_over_cdp(cdp_url)
-            except Exception:
-                if session is not None:
-                    await session.stop()
-                slot.release()
-                raise
-            remote = (session, rbrowser)
-            # A remote browser comes with one pre-made context (new_context is not offered over CDP by every provider):
-            # one remote browser per isolated run, closed with it.
-            context = rbrowser.contexts[0] if rbrowser.contexts else await rbrowser.new_context()
-            await context.clear_cookies()  # a clean visitor, as a fresh local context is
-            await context.clear_permissions()
+                raise RuntimeError("could not open a remote browser context")
+            remote = (leased.session, leased.browser)
+            if context is None:
+                # The provider cannot create contexts over CDP: use its pre-made context, and the session is not reused.
+                context = leased.browser.contexts[0] if leased.browser.contexts else await leased.browser.new_context()
+                await context.clear_cookies()  # a clean visitor, as a fresh local context is
+                await context.clear_permissions()
         else:
             browser = await (self.headed_browser() if SCAN_HEADED.get() else self.browser())
             storage = SCAN_STORAGE_STATE.get()
@@ -781,7 +892,7 @@ class BrowserManager:
             from accesspath.browser.notte import harden_page
 
             # Init scripts apply from the next navigation: a pre-existing blank page is fine (every run navigates).
-            page = context.pages[0] if context.pages else await context.new_page()
+            page = context.pages[0] if (context.pages and not own_context) else await context.new_page()
             await harden_page(remote[1], context, page)
         else:
             page = await context.new_page()
@@ -858,13 +969,10 @@ class BrowserManager:
                 await bounded(context.close(), 20)
             except Exception:
                 pass
-            if remote is not None:
-                try:
-                    await remote[1].close()  # disconnects the CDP client
-                except Exception:
-                    pass
-                if remote[0] is not None:
-                    await remote[0].stop()  # always: an open session is billed until its idle timeout
+            if leased is not None:
+                # Back to the pool for the next context (its own context is closed above), or stopped: a session that
+                # could not give this run its own context is never lent again.
+                remote_pool().give_back(leased, healthy=own_context)
             if slot is not None:
                 slot.release()
 

@@ -380,6 +380,9 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
                 await run()
             finally:
                 live_view.close_hub(eid)  # viewers get "end"; also when the audit is removed from the queue
+                from accesspath.browser.session import close_remote_sessions
+
+                await close_remote_sessions()  # reused remote browsers are billed until stopped
 
         async def run() -> None:
             from accesspath.browser.session import SCAN_PROVIDER
