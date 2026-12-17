@@ -109,8 +109,11 @@ async def run_agent(
         if emit is not None:
             await emit(kind, {"mode": mode.value, **data})
 
-    async with manager.isolated_context(allowed, task.allowed_path_prefix, init_scripts=init_scripts,
-                                        lane=f"task run: {'keyboard' if mode == AgentMode.KEYBOARD else 'mouse'} agent") as (context, page, log):
+    from accesspath import live as live_view
+
+    async with live_view.paired(run_id, manager.isolated_context(
+            allowed, task.allowed_path_prefix, init_scripts=init_scripts,
+            lane=f"task run: {'keyboard' if mode == AgentMode.KEYBOARD else 'mouse'} agent")) as (context, page, log):
         # Navigation with one bounded retry for transient server errors.
         nav_error = None
         resp = None

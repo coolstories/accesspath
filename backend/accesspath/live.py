@@ -22,6 +22,7 @@ query values in URLs are masked, page text (names) is capped and is only ever da
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import itertools
 import time
 import weakref
@@ -33,8 +34,12 @@ from urllib.parse import urlsplit
 from accesspath import profiling
 
 LIVE_HUB: ContextVar["LiveHub | None"] = ContextVar("accesspath_live_hub", default=None)
+# The test run a browser belongs to: a task run's mouse and keyboard browsers share it, so a viewer can watch the two
+# side by side (set by the orchestrator in each agent's task; unset elsewhere).
+LIVE_PAIR: ContextVar[str | None] = ContextVar("accesspath_live_pair", default=None)
 
 FPS = 6.0
+PAIR_FPS = 3.0  # each of two side-by-side screencasts (a small server sends both)
 MAX_WIDTH = 960
 MAX_HEIGHT = 960
 QUALITY = 50
@@ -162,7 +167,7 @@ class AckThrottle:
 
 
 class PageEntry:
-    __slots__ = ("id", "page", "context", "lane", "phase", "opened", "last_active", "pos", "closed", "hub",
+    __slots__ = ("id", "page", "context", "lane", "phase", "opened", "last_active", "pos", "closed", "hub", "pair",
                  "__weakref__")
 
     def __init__(self, pid: str, page: Any, context: Any, lane: str, phase: str, hub: "LiveHub | None" = None) -> None:
@@ -176,6 +181,7 @@ class PageEntry:
         self.last_active = 0.0
         self.pos: tuple[float, float] | None = None
         self.closed = False
+        self.pair = LIVE_PAIR.get()
 
     def url(self) -> str:
         try:
@@ -188,6 +194,7 @@ class Subscriber:
     def __init__(self) -> None:
         self.items: deque[dict[str, Any]] = deque(maxlen=EVENT_BUFFER)
         self.frame: dict[str, Any] | None = None
+        self.frame2: dict[str, Any] | None = None  # the companion browser's latest frame (the other agent of the run)
         self.pages_dirty = True
         self.dropped = 0
         self.wake = asyncio.Event()
@@ -310,6 +317,7 @@ class LiveHub:
         self.phase = ""
         self.pinned: str | None = None
         self.cast: Screencast | None = None
+        self.cast2: Screencast | None = None  # the other agent of the same task run, shown beside the first
         self.closed = False
         self._loop_task: asyncio.Task[Any] | None = None
         self._kick: asyncio.Event | None = None
@@ -348,6 +356,9 @@ class LiveHub:
         if self.cast is not None and self.cast.entry is e:
             cast, self.cast = self.cast, None
             asyncio.ensure_future(cast.stop())  # the context is closing anyway: never wait for it
+        if self.cast2 is not None and self.cast2.entry is e:
+            cast2, self.cast2 = self.cast2, None
+            asyncio.ensure_future(cast2.stop())
         if self.pinned == e.id:
             self.pinned = None
         if self._subs:
@@ -375,9 +386,10 @@ class LiveHub:
             task, self._loop_task = self._loop_task, None
             if task is not None and not task.done():
                 task.cancel()
-            cast, self.cast = self.cast, None
-            if cast is not None:
-                asyncio.ensure_future(cast.stop())
+            for cast in (self.cast, self.cast2):
+                if cast is not None:
+                    asyncio.ensure_future(cast.stop())
+            self.cast = self.cast2 = None
             self.pinned = None
 
     def pin(self, pid: str | None) -> bool:
@@ -398,9 +410,10 @@ class LiveHub:
     def pages_snapshot(self) -> dict[str, Any]:
         now = time.monotonic()
         cast = self.cast.entry.id if self.cast is not None else None
-        return {"phase": self.phase, "pinned": self.pinned, "cast": cast, "pages": [
+        cast2 = self.cast2.entry.id if self.cast2 is not None else None
+        return {"phase": self.phase, "pinned": self.pinned, "cast": cast, "cast2": cast2, "pages": [
             {"id": e.id, "lane": e.lane, "phase": e.phase, "url": e.url(),
-             "idle_s": round(now - e.last_active, 1) if e.last_active else None, "cast": e.id == cast}
+             "idle_s": round(now - e.last_active, 1) if e.last_active else None, "cast": e.id in (cast, cast2)}
             for e in self.pages.values()]}
 
     def drain(self, s: Subscriber) -> list[tuple[str, dict[str, Any]]]:
@@ -416,6 +429,9 @@ class LiveHub:
         if s.frame is not None:
             out.append(("frame", s.frame))
             s.frame = None
+        if s.frame2 is not None:
+            out.append(("frame", s.frame2))
+            s.frame2 = None
         return out
 
     # -- notes from the pipeline --
@@ -468,7 +484,7 @@ class LiveHub:
             d[3] = entry.id if entry is not None else d[3]
             return
         item: dict[str, Any] | None = None
-        cast = self.cast if self.cast is not None and entry is not None and self.cast.entry is entry else None
+        cast = next((c for c in (self.cast, self.cast2) if c is not None and entry is not None and c.entry is entry), None)
         if cat == profiling.KEYBOARD:
             i = 2 if cls_name in ("Page", "Frame") else 1
             if name in ("press", "down", "up"):
@@ -533,7 +549,7 @@ class LiveHub:
             item["error"] = clip(err.__class__.__name__, 40)
         if entry is not None and item["kind"] in ("key", "type", "pointer", "form", "nav"):
             entry.last_active = time.monotonic()
-            if self.cast is None or self.cast.entry is not entry:
+            if (self.cast is None or self.cast.entry is not entry) and (self.cast2 is None or self.cast2.entry is not entry):
                 kick = self._kick
                 if kick is not None:
                     kick.set()
@@ -562,8 +578,12 @@ class LiveHub:
         payload = {"page": entry.id, "lane": entry.lane, "url": entry.url(), "t": round(time.monotonic() - self.t0, 3),
                    "data": params.get("data") or "", "dw": meta.get("deviceWidth"), "dh": meta.get("deviceHeight"),
                    "top": meta.get("offsetTop", 0)}
+        second = self.cast2 is not None and self.cast2.entry is entry
         for s in self._subs:
-            s.frame = payload
+            if second:
+                s.frame2 = payload
+            else:
+                s.frame = payload
             s.wake.set()
 
     def _described(self, entry: PageEntry, what: str, of: int, val: dict[str, Any]) -> None:
@@ -606,10 +626,49 @@ class LiveHub:
             return cur
         return best
 
+    def _companion(self, primary: PageEntry | None) -> PageEntry | None:
+        """The other agent's browser of the same task run, if it is open (mouse beside keyboard)."""
+        if primary is None or not primary.pair:
+            return None
+        others = [e for e in self.pages.values() if not e.closed and e is not primary and e.pair == primary.pair]
+        return max(others, key=lambda e: e.opened) if others else None
+
+    async def _start_cast(self, target: PageEntry, fps: float) -> Screencast | None:
+        cast = Screencast(self, target, fps)
+        try:
+            await asyncio.wait_for(cast.start(self.new_session), 5.0)
+        except Exception:  # noqa: BLE001 - a page closing as it is picked
+            await cast.stop()
+            return None
+        if target.closed:
+            await cast.stop()
+            return None
+        return cast
+
+    async def _retarget_companion(self) -> None:
+        want = self._companion(self.cast.entry if self.cast is not None else None)
+        cur = self.cast2.entry if self.cast2 is not None else None
+        if want is cur:
+            return
+        old, self.cast2 = self.cast2, None
+        if old is not None:
+            await old.stop()
+        if want is not None and self._subs:
+            cast2 = await self._start_cast(want, PAIR_FPS)
+            if cast2 is not None:
+                if self.cast2 is None and not want.closed:
+                    self.cast2 = cast2
+                else:
+                    await cast2.stop()
+        self._changed()
+
     async def _retarget(self) -> None:
         target = self._choose()
+        if self.cast2 is not None and target is self.cast2.entry and self.cast is not None:
+            target = self.cast.entry  # its companion is already shown beside it: no swap
         cur = self.cast.entry if self.cast is not None else None
         if target is cur:
+            await self._retarget_companion()
             return
         now = time.monotonic()
         if cur is not None and not (self.pinned and target is not None and target.id == self.pinned) and \
@@ -632,6 +691,7 @@ class LiveHub:
                 self.cast = None
                 await cast.stop()
         self._changed()
+        await self._retarget_companion()
 
     async def _run(self) -> None:
         last_dom = time.monotonic()
@@ -713,6 +773,19 @@ def close_hub(key: str) -> None:
     hub = _hubs.pop(key, None)
     if hub is not None:
         hub.close()
+
+
+@contextlib.asynccontextmanager
+async def paired(key: str, cm: Any) -> Any:
+    """Enter `cm` (a browser context) with its page tagged as part of the test run `key`, so the live view can show the
+    run's two agents side by side. The tag applies only while `cm` registers its page."""
+    async with contextlib.AsyncExitStack() as stack:
+        tok = LIVE_PAIR.set(key)
+        try:
+            val = await stack.enter_async_context(cm)
+        finally:
+            LIVE_PAIR.reset(tok)
+        yield val
 
 
 def register(page: Any, context: Any, lane: str = "") -> PageEntry | None:

@@ -350,3 +350,50 @@ async def test_live_route_streams_a_running_audit_and_needs_the_token(bench_serv
         async with c.stream("GET", f"/api/explorations/{eid}/live") as s:
             assert "event: end" in (await s.aread()).decode()
         assert (await c.post(f"/api/explorations/{eid}/live/pin", json={"page": "p1"})).status_code == 409
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# a task run's two agents, side by side
+
+
+async def test_the_other_agent_of_the_same_run_is_shown_beside_the_first() -> None:
+    from accesspath import live
+
+    hub = live.LiveHub("pair-test")
+    sessions: list[FakeSession] = []
+
+    async def new_session(entry):
+        fs = FakeSession()
+        sessions.append(fs)
+        return fs
+
+    hub.new_session = new_session
+    tok = live.LIVE_PAIR.set("run-1")
+    try:
+        mouse = hub.register(FakePage(), object(), "task run: mouse agent")
+        kb = hub.register(FakePage(), object(), "task run: keyboard agent")
+    finally:
+        live.LIVE_PAIR.reset(tok)
+    other = hub.register(FakePage(), object(), "task run: mouse agent")  # another run: no pair
+    assert mouse.pair == kb.pair == "run-1" and other.pair is None
+    sub = hub.subscribe()
+    try:
+        hub.pin(kb.id)
+        await hub._retarget()
+        assert hub.cast is not None and hub.cast.entry is kb
+        assert hub.cast2 is not None and hub.cast2.entry is mouse  # its pair, not the unrelated mouse browser
+        snap = hub.pages_snapshot()
+        assert snap["cast"] == kb.id and snap["cast2"] == mouse.id
+        # Frames of each go to the viewer, labelled with their page.
+        hub._frame(kb, {"data": "AAAA", "metadata": {"deviceWidth": 1280, "deviceHeight": 800}})
+        hub._frame(mouse, {"data": "BBBB", "metadata": {"deviceWidth": 1280, "deviceHeight": 800}})
+        frames = [d for k, d in hub.drain(sub) if k == "frame"]
+        assert {f["page"] for f in frames} == {kb.id, mouse.id}
+        # The companion closes: its screencast stops; the first stays.
+        hub.unregister(mouse)
+        await asyncio.sleep(0)
+        assert hub.cast2 is None and hub.cast is not None
+    finally:
+        hub.unsubscribe(sub)
+        await asyncio.sleep(0)
+    assert hub.cast is None and hub.cast2 is None

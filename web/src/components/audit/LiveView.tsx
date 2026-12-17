@@ -1,7 +1,7 @@
 import { Bot, Keyboard, MousePointer2, Navigation, Pause, Play, Radio, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { announce } from '../../lib/announce';
-import { type LiveItem, type LiveState, isMoment, itemText, laneName, pathOf, pinPage, shortText, useLive } from '../../lib/live';
+import { type LiveFrame, type LiveItem, type LiveState, isMoment, itemText, laneName, pathOf, pinPage, shortText, useLive } from '../../lib/live';
 
 const pct = (v: number, of: number) => `${Math.max(0, Math.min(100, (v / of) * 100))}%`;
 
@@ -44,7 +44,7 @@ function LiveHead({ id, s, paused, setPaused }: { id: string; s: LiveState; paus
         <span className={`dot${s.status === 'live' && !paused ? ' pulse' : ''}`} aria-hidden />
         {paused ? 'Paused' : s.status === 'live' ? 'Live' : s.status === 'connecting' ? 'Connecting…' : s.status === 'ended' ? 'Finished' : s.status === 'error' ? 'Disconnected' : 'Off'}
       </span>
-      {f && <span className="live-where"><strong>{laneName(f.lane)}</strong><span className="faint ellipsis">{pathOf(f.url)}</span></span>}
+      {f && <span className="live-where"><strong>{s.cast2 && s.frame2 ? 'Mouse and keyboard, side by side' : laneName(f.lane)}</strong><span className="faint ellipsis">{pathOf(f.url)}</span></span>}
       <span className="grow" />
       <label className="live-pick">
         <span className="sr-only">Browser to show</span>
@@ -62,9 +62,9 @@ function LiveHead({ id, s, paused, setPaused }: { id: string; s: LiveState; paus
   );
 }
 
-function LiveScreen({ s, paused }: { s: LiveState; paused: boolean }) {
-  const f = s.frame;
-  const o = f ? s.overlay[f.page] || {} : {};
+/** One streamed browser: its screencast with the pointer and keyboard focus drawn over it. */
+function Stage({ s, f, label }: { s: LiveState; f: LiveFrame; label?: ReactNode }) {
+  const o = s.overlay[f.page] || {};
   // The click pulse: shown for a moment after each click (a still ring when motion is reduced, by the global rule).
   const [pulse, setPulse] = useState(0);
   useEffect(() => {
@@ -73,42 +73,75 @@ function LiveScreen({ s, paused }: { s: LiveState; paused: boolean }) {
     const t = window.setTimeout(() => setPulse(0), 700);
     return () => window.clearTimeout(t);
   }, [o.pointer?.click]);
-  // The caption: the latest thing done in the browser shown.
+  const alt = `Live view of the ${laneName(f.lane)} at ${pathOf(f.url)}.${o.focus ? ` Keyboard focus: ${o.focus.label}.` : ''}`;
+  return (
+    <figure className="live-cell">
+      {label && <figcaption className="live-cell-label">{label}</figcaption>}
+      <div className="live-stage">
+        <div className="live-frame" style={{ aspectRatio: `${f.dw} / ${f.dh}`, width: `min(100cqw, calc(100cqh * ${f.dw / f.dh}))` }}>
+          <img src={`data:image/jpeg;base64,${f.data}`} alt={alt} draggable={false} />
+          {o.under && o.under.box[2] * o.under.box[3] < 0.4 * f.dw * f.dh && <span className="live-under" aria-hidden style={{ left: pct(o.under.box[0], f.dw), top: pct(o.under.box[1], f.dh), width: pct(o.under.box[2], f.dw), height: pct(o.under.box[3], f.dh) }} />}
+          {o.focus && <span className="live-focus" aria-hidden style={{ left: pct(o.focus.box[0], f.dw), top: pct(o.focus.box[1], f.dh), width: pct(o.focus.box[2], f.dw), height: pct(o.focus.box[3], f.dh) }} />}
+          {o.pointer && (
+            <span className="live-cursor" aria-hidden style={{ left: pct(o.pointer.x, f.dw), top: pct(o.pointer.y, f.dh) }}>
+              {pulse > 0 && <span className="live-pulse" key={pulse} />}
+              <MousePointer2 size={22} />
+            </span>
+          )}
+        </div>
+      </div>
+      {label && <LastAction s={s} page={f.page} />}
+    </figure>
+  );
+}
+
+/** The latest thing done in one browser, as a line. */
+function LastAction({ s, page }: { s: LiveState; page: string }) {
   const last = useMemo(() => {
     for (let k = s.items.length - 1; k >= 0; k--) {
       const it = s.items[k];
-      if (f && it.page === f.page && isMoment(it)) return it;
+      if (it.page === page && isMoment(it)) return it;
     }
     return null;
-  }, [s.version]); // eslint-disable-line react-hooks/exhaustive-deps
-  const alt = f
-    ? `Live view of the ${laneName(f.lane)} at ${pathOf(f.url)}.${o.focus ? ` Keyboard focus: ${o.focus.label}.` : ''}`
-    : '';
+  }, [s.version, page]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <div className="live-caption" aria-hidden={!last}>
+      {last ? <><span className="ic">{icon(last)}</span><span className="ellipsis">{shortText(last)}</span></> : <span className="faint">Watching…</span>}
+    </div>
+  );
+}
+
+const isKb = (f: LiveFrame) => (f.lane || '').toLowerCase().includes('keyboard');
+
+function LiveScreen({ s, paused }: { s: LiveState; paused: boolean }) {
+  const f = s.frame;
+  const f2 = s.frame2 && s.cast2 && s.frame2.page === s.cast2 ? s.frame2 : null;
+  if (f && f2) {
+    // A task run: its mouse and keyboard browsers side by side, mouse first.
+    const [a, b] = isKb(f) && !isKb(f2) ? [f2, f] : [f, f2];
+    const tag = (x: LiveFrame) => isKb(x)
+      ? <><Keyboard size={15} aria-hidden />Keyboard only</>
+      : <><MousePointer2 size={15} aria-hidden />Mouse</>;
+    return (
+      <section className="live-screen" aria-label="Live browser views: the mouse and keyboard agents side by side">
+        <div className="live-pair">
+          <Stage s={s} f={a} label={tag(a)} />
+          <Stage s={s} f={b} label={tag(b)} />
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="live-screen" aria-label="Live browser view">
-      <div className="live-stage">
-        {f ? (
-          <div className="live-frame" style={{ aspectRatio: `${f.dw} / ${f.dh}`, width: `min(100cqw, calc(100cqh * ${f.dw / f.dh}))` }}>
-            <img src={`data:image/jpeg;base64,${f.data}`} alt={alt} draggable={false} />
-            {o.under && o.under.box[2] * o.under.box[3] < 0.4 * f.dw * f.dh && <span className="live-under" aria-hidden style={{ left: pct(o.under.box[0], f.dw), top: pct(o.under.box[1], f.dh), width: pct(o.under.box[2], f.dw), height: pct(o.under.box[3], f.dh) }} />}
-            {o.focus && <span className="live-focus" aria-hidden style={{ left: pct(o.focus.box[0], f.dw), top: pct(o.focus.box[1], f.dh), width: pct(o.focus.box[2], f.dw), height: pct(o.focus.box[3], f.dh) }} />}
-            {o.pointer && (
-              <span className="live-cursor" aria-hidden style={{ left: pct(o.pointer.x, f.dw), top: pct(o.pointer.y, f.dh) }}>
-                {pulse > 0 && <span className="live-pulse" key={pulse} />}
-                <MousePointer2 size={22} />
-              </span>
-            )}
-          </div>
-        ) : (
+      {f ? <Stage s={s} f={f} /> : (
+        <div className="live-stage">
           <div className="noshot">{paused ? 'Paused. The audit keeps running.'
             : s.status === 'ended' ? 'The audit has finished.'
             : s.status === 'live' ? (s.pages.length ? 'Waiting for the page to draw…' : 'Between steps: no browser open right now.')
             : s.status === 'error' ? 'Connection lost. It reconnects by itself.' : 'Connecting…'}</div>
-        )}
-      </div>
-      <div className="live-caption" aria-hidden={!last}>
-        {last ? <><span className="ic">{icon(last)}</span><span className="ellipsis">{shortText(last)}</span></> : <span className="faint">{f ? 'Watching…' : ''}</span>}
-      </div>
+        </div>
+      )}
+      {f && <LastAction s={s} page={f.page} />}
     </section>
   );
 }

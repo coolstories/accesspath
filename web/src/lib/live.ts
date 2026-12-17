@@ -70,7 +70,10 @@ export interface LiveState {
   pages: LivePage[];
   pinned: string | null;
   cast: string | null;
+  /** The other agent of the same task run, streamed beside the first (mouse and keyboard side by side). */
+  cast2: string | null;
   frame: LiveFrame | null;
+  frame2: LiveFrame | null;
   items: LiveItem[]; // oldest first, capped
   overlay: Record<string, Overlay>; // by page id
   dropped: number;
@@ -81,7 +84,7 @@ export const MAX_ITEMS = 400;
 const B64 = /^[A-Za-z0-9+/=]+$/;
 
 export function emptyLive(): LiveState {
-  return { status: 'off', phase: '', pages: [], pinned: null, cast: null, frame: null, items: [], overlay: {}, dropped: 0, version: 0 };
+  return { status: 'off', phase: '', pages: [], pinned: null, cast: null, cast2: null, frame: null, frame2: null, items: [], overlay: {}, dropped: 0, version: 0 };
 }
 
 const clipText = (s: unknown, n = 80) => {
@@ -208,6 +211,9 @@ export function applyLive(s: LiveState, kind: string, data: any): void {
     s.pages = Array.isArray(data?.pages) ? data.pages : s.pages;
     s.pinned = data?.pinned ?? null;
     s.cast = data?.cast ?? null;
+    s.cast2 = data?.cast2 ?? null;
+    if (!s.cast2) s.frame2 = null;
+    else if (s.frame2 && s.frame2.page !== s.cast2) s.frame2 = null;
     if (kind === 'hello') s.status = 'live';
     return;
   }
@@ -216,7 +222,10 @@ export function applyLive(s: LiveState, kind: string, data: any): void {
     return;
   }
   if (kind === 'frame') {
-    if (data && typeof data.data === 'string' && B64.test(data.data.slice(0, 200)) && data.dw > 0) s.frame = data as LiveFrame;
+    if (data && typeof data.data === 'string' && B64.test(data.data.slice(0, 200)) && data.dw > 0) {
+      if (s.cast2 && data.page === s.cast2) s.frame2 = data as LiveFrame;
+      else s.frame = data as LiveFrame;
+    }
     return;
   }
   if (kind !== 'events' || !Array.isArray(data?.items)) return;
@@ -246,7 +255,7 @@ export function applyLive(s: LiveState, kind: string, data: any): void {
       }
       continue;
     }
-    i.onScreen = !!i.page && (i.page === s.cast || i.page === s.frame?.page);
+    i.onScreen = !!i.page && (i.page === s.cast || i.page === s.cast2 || i.page === s.frame?.page);
     if (i.page) {
       const o = (s.overlay[i.page] ||= {});
       if (i.kind === 'pointer' && i.x != null && i.y != null) o.pointer = { x: i.x, y: i.y, click: i.action === 'click' || i.action === 'dblclick' ? i.seq : o.pointer?.click || 0, seq: i.seq };
