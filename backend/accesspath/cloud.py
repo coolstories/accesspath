@@ -90,11 +90,16 @@ def check_session(secret: str, token: str, codes: list[str], now: float | None =
     return any(hmac.compare_digest(str(data.get("c") or ""), code_id(c)) for c in codes)
 
 
+def _norm(code: str) -> bytes:
+    """Invite codes are shared by word of mouth: capitals and spaces do not matter ("Access Path 234!" = "accesspath234!")."""
+    return "".join((code or "").split()).casefold().encode()
+
+
 def code_matches(supplied: str, codes: list[str]) -> str | None:
-    supplied = (supplied or "").strip()
+    want = _norm(supplied)
     hit = None
     for c in codes:  # every code compared, constant time each
-        if hmac.compare_digest(supplied.encode(), c.encode()):
+        if want and hmac.compare_digest(want, _norm(c)):
             hit = c
     return hit
 

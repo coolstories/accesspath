@@ -96,6 +96,11 @@ def test_session_signature_expiry_and_revocation() -> None:
     assert not cloud.check_session("secret" * 6, p[:-2] + "AA." + s, [CODE])  # tampered
     assert cloud.code_matches(" " + CODE + " ", [CODE, "zzzzzzzzzz"]) == CODE
     assert cloud.code_matches("nope", [CODE]) is None
+    # A code shared aloud: capitals and spaces do not matter; anything else does.
+    for typed in ("Access Path 234!", "accesspath234!", "ACCESSPATH 234!", " AccessPath234! "):
+        assert cloud.code_matches(typed, ["AccessPath234!"]) == "AccessPath234!", typed
+    for typed in ("AccessPath234", "AccessPath 235!", "", "   "):
+        assert cloud.code_matches(typed, ["AccessPath234!"]) is None, typed
 
 
 @pytest.mark.parametrize("url", [
