@@ -796,8 +796,9 @@ class ExplorationPipeline:
 
     def test_workers(self) -> int:
         """Tasks tested at a time: the option's value; on live sites at most the per-host context limit. A remote
-        browser provider has REMOTE_SLOTS_N (4) sessions, taken one context at a time: with at most 3 workers, each
-        holding at most one half of a differential, one session is always left to finish a run (no deadlock)."""
+        browser provider has REMOTE_SLOTS_N (4) sessions, taken one context at a time. The host's slots (4) allow at
+        most two differentials at once, so while each holds one of its two sessions, two more are free: one of them
+        always finishes (no deadlock)."""
         from accesspath.browser.session import current_provider
 
         n = max(1, int(self.opt.test_parallel))
@@ -1566,8 +1567,9 @@ class ExplorationPipeline:
                     reh2.second_chance_after = first.record() if hasattr(first, "record") else first
                     firsts[i] = (wf, reh2)
 
-            for i in again:  # one at a time: each gets the whole remainder divided by those still waiting
-                await retry(i)
+            # Side by side, operator_parallel at a time, as the first attempts: each gets the remainder divided by those
+            # not yet started when it starts (share()). One at a time, they made the phase as long as all of them.
+            await asyncio.gather(*(retry(i) for i in again))
         own_routes = [0]
         for wf, reh in firsts:
             sketch = wf

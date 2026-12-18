@@ -1201,7 +1201,9 @@ const __AP = (() => {
 
   return { relocate, revealers, collapsed, formState, choiceHolders, deepActive, deepAll, deepQueryAll, byFp, parentOf, rectOf, frameDoc, describe, candidates, labelFor, signature, lookOf, lookMark, lookDiff, dialogs, popupOptions, state, hitTest,
     calendar, focusedDate, visibleText, visibleLines, canvasDigest, scrollHost, fp, isVisible, implicitRole, accName, textOf, isInteractive, openDialogs,
-    isTabbable, listenerTypes, pointerEvidence, pointerOnly, visualLabel, groupContext };
+    isTabbable, listenerTypes, pointerEvidence, pointerOnly, visualLabel, groupContext,
+    // Forget what a previous call cached (browser/evalcache.py keeps one library per document between calls).
+    _reset: () => { cssHoverCache = null; } };
 })();
 """
 
@@ -1246,7 +1248,11 @@ def wrap(body: str) -> str:
     return f"(arg) => {{ {LIB}\n {body} }}"
 
 
-FOCUSED = wrap("const a = __AP.deepActive(); return a ? __AP.describe(a) : null;")
+# Read once the page's zero-delay timers have run: a field that takes focus back on blur (setTimeout(() => f.focus(), 0))
+# has done so before a person's next key, and is seen to. (A hidden page throttles timers: read at once there.)
+FOCUSED = wrap("return new Promise((ok) => { const read = () => { const a = __AP.deepActive(); "
+               "ok(a ? __AP.describe(a) : null); }; "
+               "if (document.visibilityState === 'visible') setTimeout(read, 0); else read(); });")
 
 # The composite widget (ARIA tablist, radiogroup, menu, listbox, tree, grid, toolbar) that contains an element,
 # and whether keyboard focus is currently inside it.

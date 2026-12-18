@@ -29,7 +29,7 @@ import re
 import time
 from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass, field
-from typing import Any, AsyncIterator, Awaitable, Callable, Iterator
+from typing import Any, AsyncIterator, Awaitable, Callable, Iterable, Iterator
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from accesspath.deadline import Stalled, bounded
@@ -235,6 +235,42 @@ class Recipe:
 _NATIVE_TAGS = {"a", "button", "input", "select", "textarea", "summary", "option"}  # as kfg.NATIVE_TAGS
 _CONTROL_ROLES = {"button", "link", "tab", "menuitem", "menuitemcheckbox", "menuitemradio", "option", "checkbox", "radio",
                   "switch", "combobox", "slider", "treeitem", "gridcell"}
+
+
+# Language codes (ISO 639-1, and the 3-letter ones sites use in paths) for language_variant_of.
+_LANG_CODES = frozenset("""af am ar az be bg bn bs ca cs cy da de el en eo es et eu fa fi fil fr ga gl gu ha haw he hi hmn
+hr ht hu hy id ig is it ja jv ka kk km kn ko ku ky la lb lo lt lv mg mi mk ml mn mr ms mt my ne nl no ny pa pl ps pt ro ru
+rw sd si sk sl sm sn so sq sr st su sv sw ta te tg th tk tl tr tt ug uk ur uz vi xh yi yo yue zh zu""".split())
+LANGUAGE_VARIANTS = 1  # translated copies of one page crawled as states of their own (the rest: their links only)
+
+
+def _locale_segment(seg: str) -> bool:
+    """A path segment that names a locale: "es", "fr-ca", "pt-br", "zh-hans", "us-es", "en_US" (every part at most four
+    letters, one of them a language code). "bus", "map" or "faq" are not."""
+    parts = re.split(r"[-_]", seg.lower())
+    return 1 <= len(parts) <= 3 and all(p.isalpha() and len(p) <= 4 for p in parts) and any(p in _LANG_CODES for p in parts)
+
+
+def language_variant_of(url: str, known: Iterable[str]) -> str | None:
+    """The known page `url` is a translation of: the same address but for one locale segment of its path, added or
+    changed ("/ridertools/line/..." -> "/ridertools/us-es/line/...", "/en/help" -> "/fr/help"). None when there is
+    no such page. The query and fragment must match too."""
+    u = urlsplit(url)
+    segs = [x for x in u.path.split("/") if x]
+    for k in known:
+        v = urlsplit(k)
+        if (v.scheme, v.netloc.lower(), v.query) != (u.scheme, u.netloc.lower(), u.query) or k == url:
+            continue
+        ks = [x for x in v.path.split("/") if x]
+        if len(segs) == len(ks) + 1:
+            for i, seg in enumerate(segs):
+                if _locale_segment(seg) and segs[:i] + segs[i + 1:] == ks:
+                    return k
+        elif len(segs) == len(ks):
+            diff = [i for i, (a, b) in enumerate(zip(segs, ks)) if a != b]
+            if len(diff) == 1 and _locale_segment(segs[diff[0]]) and _locale_segment(ks[diff[0]]):
+                return k
+    return None
 
 
 def normalize_url(url: str) -> str:
@@ -596,6 +632,7 @@ class Crawler:
         self._t0 = time.monotonic()
         self._edge_n = 0
         self._radio_states = 0  # radio-revealed panel states recorded beyond max_states
+        self._variants: dict[str, int] = {}  # known page URL -> translated copies of it the crawl reached
         self._focus_reveals: set[str] = set()  # controls whose revealed content shows on keyboard focus alone
         # Phase 9: what each state shows (for goal reachability) and each control's class (kfg.classify).
         self.state_lines: dict[str, list[str]] = {}
@@ -2883,13 +2920,24 @@ class Crawler:
                 edge, new_recipe, new_fps = res
                 if edge.kind == "navigate":
                     tid = url_to_state.get(edge.target_url or "")
-                    if tid is None and state.depth + 1 <= self.limits.max_depth and len(self.graph.states) < self.limits.max_states:
+                    original = language_variant_of(edge.target_url or "", url_to_state) if tid is None else None
+                    if original is not None:
+                        self._variants[original] = self._variants.get(original, 0) + 1
+                    if original is not None and self._variants[original] > LANGUAGE_VARIANTS:
+                        # The same page in another language (a language menu's entries, wmata.com: thirteen): the link was
+                        # probed (pointer and keyboard, recorded on the edge); the copy is not crawled again.
+                        first = self.graph.state(url_to_state[original])
+                        edge.note = (edge.note + "; " if edge.note else "") + \
+                            f"the same page as '{first.title if first else original}' in another language (not explored again)"
+                        self._skip(state, c, "the same page in another language (its link was checked; the page was not "
+                                   "explored again)", label=edge.target_url)
+                    elif tid is None and state.depth + 1 <= self.limits.max_depth and len(self.graph.states) < self.limits.max_states:
                         node = await self._add_state(Recipe(url=edge.target_url or ""), state.depth + 1, state.id, None)
                         if node is not None:
                             url_to_state[node.url] = node.id
                             frontier.append(node)
                             tid = node.id
-                    if tid is None:
+                    if tid is None and (original is None or self._variants[original] <= LANGUAGE_VARIANTS):
                         self.graph.truncated = True
                         self._skip(state, c, "state budget or depth limit reached", label=edge.target_url)
                     edge.target = tid

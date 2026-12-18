@@ -19,7 +19,11 @@ from playwright.async_api import Browser, BrowserContext, Page, Playwright, asyn
 
 from accesspath import live as live_view
 from accesspath.browser.scripts import LISTENER_PROBE_JS
+from accesspath.browser import evalcache, pwfast
 from accesspath.config import get_settings
+
+evalcache.install()  # the observation library goes to each document once, not with every call
+pwfast.install()  # Playwright's per-call stack bookkeeping without reading source files
 
 VIEWPORT = {"width": 1280, "height": 860}
 
@@ -565,6 +569,18 @@ class _Leased:
     browser: Any
     started: float
     last_used: float
+    # Shared mode (a provider that cannot create contexts over CDP, such as Notte): every run uses the session's one
+    # pre-made context. The network guard, WebSocket guard and pop-up handler are installed on it once and pass each
+    # request to the run that holds the session now (none between runs: then everything is refused); each run gets
+    # its own new page with its own init scripts, and before a run the context is wiped (see _wipe_shared).
+    shared: bool = False
+    installed: bool = False
+    runs: int = 0
+    guard: Any = None
+    ws_guard: Any = None
+    on_page: Any = None
+    origins: set[str] = field(default_factory=set)  # every origin a run's requests went to: its storage is cleared
+    tops: set[str] = field(default_factory=set)  # the top-level sites it loaded (third-party storage is kept per site)
 
 
 class RemotePool:
@@ -574,7 +590,10 @@ class RemotePool:
     Each context still gets a brand-new browser context (its own cookies, storage, cache: the isolation a fresh local
     context has) inside a session that is lent to one context at a time. A session is reused only while it is young
     enough to outlive the next context (the free plan ends sessions at 15 minutes) and still connected; otherwise it is
-    stopped. Providers whose CDP endpoint cannot create contexts fall back to one session per context."""
+    stopped. Providers whose CDP endpoint cannot create contexts (Notte) share the session's pre-made context between
+    runs instead, wiped before each run (cookies, permissions, HTTP cache, the storage of every origin the last run
+    reached; a new page): a 30-minute wmata.com audit started ~185 sessions with one per run (2026-12-17), against
+    Notte's 200 starts an hour and 600 a day. A session whose wipe fails is stopped, never lent again."""
 
     MAX_AGE_S = 9 * 60.0     # not lent out once older: a context must finish before the 15-minute session limit
     MAX_IDLE_S = 90.0        # an unused session is stopped (an open session is billed until its idle timeout)
@@ -582,6 +601,8 @@ class RemotePool:
     def __init__(self) -> None:
         self.idle: list[_Leased] = []
         self.new_context_ok: bool | None = None  # learned from the first session
+        self.share_ok = True  # off after repeated wipe failures: then one session per run, as before
+        self.wipe_failures = 0
         self.started = 0
         self.reused = 0
 
@@ -597,7 +618,8 @@ class RemotePool:
 
     def give_back(self, e: "_Leased", healthy: bool) -> None:
         e.last_used = time.monotonic()
-        if healthy and self.new_context_ok and e.browser.is_connected() and e.last_used - e.started < self.MAX_AGE_S:
+        if healthy and (self.new_context_ok or (e.shared and self.share_ok)) and e.browser.is_connected() and \
+                e.last_used - e.started < self.MAX_AGE_S:
             self.idle.append(e)
         else:
             asyncio.ensure_future(_stop_leased(e))
@@ -605,6 +627,103 @@ class RemotePool:
     async def close_all(self) -> None:
         idle, self.idle = self.idle, []
         await asyncio.gather(*(_stop_leased(e) for e in idle), return_exceptions=True)
+
+
+async def _open_shared(e: _Leased, context: Any) -> tuple[Any, bool]:
+    """A run's page in a session's shared context, after wiping what earlier runs left: (page, reusable).
+
+    The wipe, through the new page's CDP session: every cookie, the HTTP cache, the storage of every origin earlier runs
+    reached (local storage, IndexedDB, Cache Storage, service workers...: per storage key, first-party and as a third
+    party under each site the runs loaded; Notte refuses the wider Storage.clearDataForOrigin), permissions; earlier
+    pages closed (session storage belongs to a page). A fresh local context starts with the same nothing. Raises when any of it fails (the caller then stops the
+    session and starts another). A session that cannot open a page beside its first one is used once, as before."""
+    from accesspath.deadline import bounded
+
+    try:
+        page = await context.new_page()
+    except Exception:
+        if e.runs or not context.pages:
+            raise
+        page = context.pages[0]  # the provider's own first page, for this run only
+        await context.clear_cookies()
+        await context.clear_permissions()
+        return page, False
+    try:
+        for old in list(context.pages):
+            if old is not page:
+                await bounded(old.close(), 10)
+        if e.runs:  # a fresh session has nothing of ours to wipe
+            cdp = await context.new_cdp_session(page)
+            try:
+                await cdp.send("Network.clearBrowserCookies")
+                await cdp.send("Network.clearBrowserCache")
+                await asyncio.gather(*(cdp.send("Storage.clearDataForStorageKey", {"storageKey": f"{o}/",
+                                                                                    "storageTypes": "all"})
+                                       for o in sorted(e.origins)))
+
+                async def third_party(key: str) -> None:
+                    try:
+                        await cdp.send("Storage.clearDataForStorageKey", {"storageKey": key, "storageTypes": "all"})
+                    except Exception as exc:
+                        # A browser without third-party storage partitioning has no such key (and cannot parse it).
+                        if "deserialize storage key" not in str(exc):
+                            raise
+
+                await asyncio.gather(*(third_party(f"{o}/^0{t}") for o in sorted(e.origins) for t in sorted(e.tops)))
+            finally:
+                try:
+                    await cdp.detach()
+                except Exception:
+                    pass
+        await context.clear_cookies()
+        await context.clear_permissions()
+        if [p for p in context.pages if p is not page]:
+            raise RuntimeError("an earlier page is still open")
+    except Exception:
+        if not e.runs:
+            return page, False  # a fresh session: used for this run only, as before
+        try:
+            await page.close()
+        except Exception:
+            pass
+        raise
+    e.origins.clear()
+    e.tops.clear()
+    e.shared = True
+    return page, True
+
+
+def _install_shared(e: _Leased, context: Any) -> list[Any]:
+    """The session-wide handlers of a shared context: each passes to the current run's (see _Leased)."""
+
+    async def route(r: Any) -> None:
+        guard = e.guard
+        if guard is None:  # no run holds the session
+            await r.abort("blockedbyclient")
+            return
+        parts = urlsplit(r.request.url)
+        if parts.scheme in ("http", "https") and parts.netloc:
+            e.origins.add(f"{parts.scheme}://{parts.netloc}".lower())
+            try:
+                if r.request.is_navigation_request() and r.request.frame.parent_frame is None:
+                    host = (parts.hostname or "").lower()
+                    e.tops.update({f"{parts.scheme}://{site_of(host)}", f"{parts.scheme}://{host}"})
+            except Exception:
+                pass
+        await guard(r)
+
+    def socket(ws: Any) -> None:
+        if e.ws_guard is not None:
+            e.ws_guard(ws)
+        elif e.guard is not None:
+            ws.connect_to_server()  # a run without a WebSocket guard (not a live site): as unrouted
+        # else: no run holds the session: never connected
+
+    def page(p: Any) -> None:
+        if e.on_page is not None:
+            e.on_page(p)
+
+    return [route, socket, page]
 
 
 async def _stop_leased(e: _Leased) -> None:
@@ -707,6 +826,8 @@ class BrowserManager:
         slot: asyncio.Semaphore | None = None
         leased: _Leased | None = None
         own_context = False  # a context created for this run inside a (possibly reused) remote session
+        shared_page: Any = None  # this run's page in a session's shared context (see _Leased)
+        reusable = False
         if provider != "local":
             from accesspath.browser.notte import open_remote
 
@@ -715,7 +836,8 @@ class BrowserManager:
             pool = remote_pool()
             storage = SCAN_STORAGE_STATE.get()
             context = None
-            for _attempt in range(3):  # a reused session may have died while idle: then a fresh one
+            # A reused session may have died while idle, or fail its wipe: then the next one, at last a fresh one.
+            for _attempt in range(3 + len(pool.idle)):
                 leased = pool.take()
                 fresh = leased is None
                 if fresh:
@@ -737,7 +859,22 @@ class BrowserManager:
                     now = time.monotonic()
                     leased = _Leased(session, rbrowser, now, now)
                 if pool.new_context_ok is False:
-                    break
+                    if fresh:
+                        break  # its shared context is opened below
+                    context = leased.browser.contexts[0] if leased.browser.contexts else None
+                    if context is not None:
+                        try:
+                            from accesspath.deadline import bounded
+
+                            shared_page, reusable = await bounded(_open_shared(leased, context), 30)
+                            break
+                        except Exception:
+                            pool.wipe_failures += 1
+                            if pool.wipe_failures >= 2:
+                                pool.share_ok = False
+                    asyncio.ensure_future(_stop_leased(leased))  # it could not be wiped: never lent again
+                    leased, context = None, None
+                    continue
                 # A fresh context with the local options: its own cookies, storage and cache.
                 try:
                     context = await leased.browser.new_context(
@@ -758,10 +895,17 @@ class BrowserManager:
                 raise RuntimeError("could not open a remote browser context")
             remote = (leased.session, leased.browser)
             if context is None:
-                # The provider cannot create contexts over CDP: use its pre-made context, and the session is not reused.
-                context = leased.browser.contexts[0] if leased.browser.contexts else await leased.browser.new_context()
-                await context.clear_cookies()  # a clean visitor, as a fresh local context is
-                await context.clear_permissions()
+                # The provider cannot create contexts over CDP: the session's pre-made context, shared by the runs that
+                # hold the session one after another, wiped before each (_open_shared).
+                try:
+                    from accesspath.deadline import bounded
+
+                    context = leased.browser.contexts[0] if leased.browser.contexts else await leased.browser.new_context()
+                    shared_page, reusable = await bounded(_open_shared(leased, context), 30)
+                except BaseException:
+                    await _stop_leased(leased)
+                    slot.release()
+                    raise
         else:
             browser = await (self.headed_browser() if SCAN_HEADED.get() else self.browser())
             storage = SCAN_STORAGE_STATE.get()
@@ -859,7 +1003,22 @@ class BrowserManager:
             await route.continue_()
 
         context_pages: list[Page] = []
-        await context.route("**/*", guard)
+        shared = shared_page is not None
+        if shared:
+            assert leased is not None
+            if not leased.installed:
+                route, ws_route, on_page = _install_shared(leased, context)
+                await context.route("**/*", route)
+                await context.route_web_socket(re.compile(".*"), ws_route)
+                context.on("page", on_page)
+                from accesspath.browser.notte import NO_SERVICE_WORKER_JS
+
+                await context.add_init_script(script=NO_SERVICE_WORKER_JS)
+                await context.add_init_script(script=LISTENER_PROBE_JS)
+                leased.installed = True
+            leased.guard = guard
+        else:
+            await context.route("**/*", guard)
         if live:
             # WebSockets connect (live content keeps working), but a message from the page carrying what the agent typed
             # is dropped (a chat widget or live form can never send it); to a private address they never connect.
@@ -880,21 +1039,33 @@ class BrowserManager:
 
                 ws.on_message(outgoing)
 
-            await context.route_web_socket(re.compile(".*"), socket)
-        if remote is not None:
-            from accesspath.browser.notte import NO_SERVICE_WORKER_JS
+            if shared:
+                leased.ws_guard = socket  # type: ignore[union-attr]
+            else:
+                await context.route_web_socket(re.compile(".*"), socket)
+        if shared:
+            # This run's own scripts on this run's own page: none of them stays for the next run.
+            page = shared_page
+            for script in init_scripts or []:
+                await page.add_init_script(script=script)
+            from accesspath.browser.notte import harden_page
 
-            await context.add_init_script(script=NO_SERVICE_WORKER_JS)
-        await context.add_init_script(script=LISTENER_PROBE_JS)
-        for script in init_scripts or []:
-            await context.add_init_script(script=script)
-        if remote is not None:
+            await harden_page(remote[1], context, page)  # type: ignore[index]
+        else:
+            if remote is not None:
+                from accesspath.browser.notte import NO_SERVICE_WORKER_JS
+
+                await context.add_init_script(script=NO_SERVICE_WORKER_JS)
+            await context.add_init_script(script=LISTENER_PROBE_JS)
+            for script in init_scripts or []:
+                await context.add_init_script(script=script)
+        if remote is not None and not shared:
             from accesspath.browser.notte import harden_page
 
             # Init scripts apply from the next navigation: a pre-existing blank page is fine (every run navigates).
             page = context.pages[0] if (context.pages and not own_context) else await context.new_page()
             await harden_page(remote[1], context, page)
-        else:
+        elif not shared:
             page = await context.new_page()
         context_pages.append(page)
 
@@ -912,7 +1083,10 @@ class BrowserManager:
                 log.blocked.append(f"popup:{p.url}"[:300])
                 await p.close()
 
-        context.on("page", lambda p: asyncio.ensure_future(close_popup(p)))
+        if shared:
+            leased.on_page = lambda p: asyncio.ensure_future(close_popup(p))  # type: ignore[union-attr]
+        else:
+            context.on("page", lambda p: asyncio.ensure_future(close_popup(p)))
         page.on("console", lambda m: log.console_errors.append(m.text[:300]) if m.type == "error" else None)
         page.on("pageerror", lambda e: log.page_errors.append(str(e)[:300]))
         def on_response(r: Any) -> None:
@@ -962,17 +1136,27 @@ class BrowserManager:
             yield context, page, log
         finally:
             live_view.unregister(live_entry)
-            try:
-                # Bounded: closing a context whose page is stuck must not hold the run (Phase 8 live2 hang).
-                from accesspath.deadline import bounded
+            from accesspath.deadline import bounded
 
-                await bounded(context.close(), 20)
-            except Exception:
-                pass
+            if shared:
+                # The shared context stays for the next run: this run's handlers are let go (nothing is let through
+                # until the next run sets its own) and its page is emptied; the next run wipes the rest.
+                leased.guard = leased.ws_guard = leased.on_page = None  # type: ignore[union-attr]
+                leased.runs += 1  # type: ignore[union-attr]
+                try:
+                    await bounded(page.goto("about:blank"), 10)
+                except Exception:
+                    reusable = False
+            else:
+                try:
+                    # Bounded: closing a context whose page is stuck must not hold the run (Phase 8 live2 hang).
+                    await bounded(context.close(), 20)
+                except Exception:
+                    pass
             if leased is not None:
-                # Back to the pool for the next context (its own context is closed above), or stopped: a session that
-                # could not give this run its own context is never lent again.
-                remote_pool().give_back(leased, healthy=own_context)
+                # Back to the pool for the next context (its own context is closed above, or the shared one is wiped
+                # by the next run), or stopped: a session that could not do either is never lent again.
+                remote_pool().give_back(leased, healthy=own_context or (shared and reusable))
             if slot is not None:
                 slot.release()
 

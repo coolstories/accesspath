@@ -35,7 +35,10 @@ SLOW_INTERVAL_S = 4.0  # after a host has rate-limited this run
 DEFAULT_PAUSE_S = 20.0
 MAX_PAUSE_S = 60.0
 THROTTLE_STATUSES = (429, 503)
-MAX_CONTEXTS_PER_HOST = 3
+# Four: two differentials (two contexts each) side by side. With three, a second differential always waited for the
+# first to end, so the tests ran one at a time (wmata.com 2026-12-17: 8 keyboard runs back to back, 380 s). Page loads
+# stay spaced as above, whatever the number of contexts.
+MAX_CONTEXTS_PER_HOST = 4
 
 
 class HostPacer:

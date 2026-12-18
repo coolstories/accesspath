@@ -233,7 +233,7 @@ async def test_verdicts_reasons_and_order_are_the_same_with_one_or_three_workers
     assert p3.kb_stopped_early >= 1 and p1.kb_started == 3
 
 
-async def test_live_sites_hold_at_most_three_contexts_per_host_local_sites_use_the_option() -> None:
+async def test_live_sites_hold_at_most_the_per_host_contexts_local_sites_use_the_option() -> None:
     plan = {f"t{i}": PLAN["a"] if i % 2 else PLAN["b"] for i in range(10)}
     old = get_settings()
     set_settings(Settings(live=True))
