@@ -247,7 +247,7 @@ class BaseAgent:
         )
 
     def observe_stop(self, d: ElementDescriptor | None) -> None:
-        if d is not None and not d.visible and d.fp not in self._seen_invisible:
+        if d is not None and not d.visible and not d.focus_shown_by and d.fp not in self._seen_invisible:
             self._seen_invisible.add(d.fp)
             self.focus_event("invisible_focus_stop", f"Focus moved to an element that is not visible: {d.short()}", d)
 

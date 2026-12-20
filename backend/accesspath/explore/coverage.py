@@ -28,6 +28,13 @@ STATUSES = ("confirmed_barrier", "accessible", "accessible_via_equivalent", "par
             "no_task", "unexplored", "inconclusive")
 
 
+
+def _task_key(name: Any) -> str:
+    """A task name compared without case, punctuation, quotes or articles ("Expand the 'What is X?' panel" =
+    "Expand What is X panel")."""
+    words = re.sub(r"[^\w\s]", " ", str(name or "").casefold()).split()
+    return " ".join(x for x in words if x not in ("the", "a", "an"))
+
 def workflow_status(r: dict[str, Any], variants: list[dict[str, Any]] | None = None) -> tuple[str, str, str]:
     """(status, confidence, reason) for one tested workflow; `variants` are its option/outcome variants."""
     verdict = r.get("verdict")
@@ -203,6 +210,7 @@ def assess(graph: dict[str, Any], results: list[dict[str, Any]], untested: list[
     from urllib.parse import urlsplit
 
     tested_on = {}
+    untested_seen: dict[tuple[str, str], dict[str, Any]] = {}
     for r, row in zip(results, wf):
         tested_on.setdefault(urlsplit(r["workflow"].get("start_url") or "").path.rstrip("/"), row)
     for u in untested or []:
@@ -226,9 +234,25 @@ def assess(graph: dict[str, Any], results: list[dict[str, Any]], untested: list[
                        "confidence": "medium", "reason": ("no task found: the AI operator examined the page's form and "
                                                           f"reported: {str(u.get('reason'))[8:200]}"), "variant_of": None})
             continue
+        # The same untested task proposed on several pages (a language switcher in every page's header) is one
+        # entry that names every page it was seen on, not one entry per page.
+        reason = str(u.get("reason") or "not tested")[:200]
+        key = (_task_key(w.get("name")), reason)
+        prev = untested_seen.get(key)
+        if prev is not None:
+            prev["states"].append(w.get("state"))
+            continue
         by_status["unexplored"] += 1
-        wf.append({"id": w.get("id"), "name": w.get("name"), "state": w.get("state"), "status": "unexplored",
-                   "confidence": "none", "reason": str(u.get("reason") or "not tested")[:200], "variant_of": None})
+        row = {"id": w.get("id"), "name": w.get("name"), "state": w.get("state"), "status": "unexplored",
+               "confidence": "none", "reason": reason, "variant_of": None, "states": [w.get("state")]}
+        untested_seen[key] = row
+        wf.append(row)
+
+    for row in untested_seen.values():
+        if len(row["states"]) > 1:
+            row["reason"] = f"{row['reason']}; the same task on {len(row['states'])} pages"
+        else:
+            del row["states"]
 
     # Variants (another value, another kind of option) that were planned but not tested are coverage gaps too.
     for o in outcome_variants or []:

@@ -234,6 +234,9 @@ class ElementDescriptor(BaseModel):
     disabled: bool = False
     editable: bool = False
     visible: bool = True
+    # Focused but not visible itself, with focus shown on a visible label (outline or shadow its peers lack): the text
+    # of that label. A hidden radio styled through its label is then not an invisible focus stop.
+    focus_shown_by: str | None = None
     in_viewport: bool = True
     tabindex: int | None = None
     interactive: bool = False

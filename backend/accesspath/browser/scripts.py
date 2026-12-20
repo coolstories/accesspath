@@ -198,6 +198,42 @@ const __AP = (() => {
     return true;
   }
 
+  // A visually hidden native control (a radio or checkbox styled through its <label>) whose focus is shown on a
+  // visible label: a sighted keyboard user sees where focus is, so the stop is not invisible. The label must show an
+  // outline or a box shadow that a peer label (another control of the same set, not focused) does not show, so a
+  // label that always has a border or outline does not count. Returns the label's text, or '' when none shows focus.
+  function focusShownBy(el) {
+    if (!el || el.nodeType !== 1 || isVisible(el)) return '';
+    const active = deepActive();
+    if (active !== el) return '';
+    const labelsOf = (c) => {
+      const out = [];
+      try { for (const l of (c.labels || [])) out.push(l); } catch (e) { /* not labelable */ }
+      const up = c.closest && c.closest('label');
+      if (up && !out.includes(up)) out.push(up);
+      for (const i of (c.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean)) {
+        const h = byIdNear(c, i); if (h && !out.includes(h)) out.push(h);
+      }
+      return out;
+    };
+    const look = (l) => { const s = getComputedStyle(l);
+      return { ring: (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 1) || (!!s.boxShadow && s.boxShadow !== 'none'),
+               sig: s.outlineStyle + ' ' + s.outlineWidth + ' ' + s.outlineColor + '|' + s.boxShadow }; };
+    let peers = [];
+    const type = (el.getAttribute('type') || '').toLowerCase();
+    const root = el.form || el.closest('fieldset, [role=radiogroup], [role=group]') || el.ownerDocument;
+    if (type === 'radio' && el.name) peers = [...root.querySelectorAll('input[type=radio]')].filter((o) => o !== el && o.name === el.name);
+    else peers = [...(el.closest('fieldset, [role=radiogroup], [role=group]') || el.parentElement || el.ownerDocument).querySelectorAll('input, [role=radio], [role=checkbox]')].filter((o) => o !== el);
+    const peerSigs = new Set();
+    for (const o of peers.slice(0, 20)) for (const l of labelsOf(o)) if (isVisible(l)) peerSigs.add(look(l).sig);
+    for (const l of labelsOf(el)) {
+      if (!isVisible(l)) continue;
+      const v = look(l);
+      if (v.ring && !peerSigs.has(v.sig)) return cut(textOf(l) || 'label', 80);
+    }
+    return '';
+  }
+
   function inViewport(el) {
     const r = rectOf(el);
     return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
@@ -707,6 +743,7 @@ const __AP = (() => {
       disabled: !!(el.disabled || el.getAttribute('aria-disabled') === 'true'),
       editable: !!editable && !el.readOnly,
       visible: isVisible(el),
+      focus_shown_by: focusShownBy(el) || null,
       in_viewport: inViewport(el),
       tabindex: tabAttr === null ? null : parseInt(tabAttr, 10),
       interactive: isInteractive(el),
