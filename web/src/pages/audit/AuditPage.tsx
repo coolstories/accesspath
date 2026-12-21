@@ -21,7 +21,7 @@ const LABEL: Record<AuditTab, string> = {
 
 const STATUS: Record<string, { label: string; cls: string }> = {
   queued: { label: 'Queued', cls: 'plain' }, running: { label: 'Running', cls: 'accent' }, finished: { label: 'Finished', cls: 'success' },
-  replaying: { label: 'Replaying', cls: 'warning' }, error: { label: 'Error', cls: 'danger' }, cancelled: { label: 'Stopped', cls: 'warning' }, stopping: { label: 'Stopping…', cls: 'warning' },
+  replaying: { label: 'Replaying', cls: 'warning' }, timelimit: { label: 'Time limit', cls: 'plain' }, error: { label: 'Error', cls: 'danger' }, cancelled: { label: 'Stopped', cls: 'warning' }, stopping: { label: 'Stopping…', cls: 'warning' },
 };
 
 export function StatusChip({ status }: { status: string }) {
@@ -109,7 +109,7 @@ function AuditHeader({ m, loading }: { m: AuditModel; loading: boolean }) {
   return (
     <header className="audit-head">
       <div className="site">
-        <h1>{m.startUrl ? host(m.startUrl) : 'Audit'} {!loading && <StatusChip status={m.recorded && running ? 'replaying' : m.status} />}</h1>
+        <h1>{m.startUrl ? host(m.startUrl) : 'Audit'} {!loading && <StatusChip status={m.recorded && running ? 'replaying' : m.status === 'cancelled' && m.error?.startsWith("Stopped at this server's time limit") ? 'timelimit' : m.status} />}</h1>
         <div className="url ellipsis" title={m.startUrl}>{m.startUrl}</div>
       </div>
       <div className="audit-stats" aria-label="Audit progress">

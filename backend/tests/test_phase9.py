@@ -308,3 +308,17 @@ def test_ids_that_start_with_a_digit_are_one_template() -> None:
     assert _fp_shape(one) == _fp_shape(ten)
     assert _fp_shape(one) != _fp_shape("#\\31 0 > div:nth-of-type(4) > span")
     assert _fp_shape("#search > button") == "#search > button"
+
+
+@pytest.mark.browser
+async def test_graph_verdicts_past_their_stop_time_start_no_check_and_confirm_nothing(bench_server, browser_manager) -> None:
+    # An audit with a time limit keeps time for its repairs: past `stop_by` no control is re-tested, and a control not
+    # judged has no verdict either way (inconclusive, never confirmed or cleared).
+    import time
+
+    c = _crawler("/sites/t9-kfg/many-links", max_states=8, max_depth=1, time_budget_s=150)
+    await c.run()
+    found = await kfg.graph_verdicts(c, stop_by=time.monotonic() - 1)
+    assert not [f for f in found if f["verdict"] == "barrier_confirmed"]
+    late = [f for f in found if "time limit" in (f.get("verdict_reason") or "")]
+    assert late and all(f["verdict"] == "inconclusive" for f in late)

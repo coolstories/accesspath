@@ -72,7 +72,7 @@ export function Overview() {
       <div className="split2" style={{ marginTop: 24 }}>
         <section className="panel" aria-labelledby="recent-h">
           <div className="panel-head"><h2 id="recent-h">Recent audits</h2><span className="grow" /><a className="btn ghost sm" href={href('/audits')}>All<ChevronRight size={13} aria-hidden /></a></div>
-          <AuditTable rows={(list || []).slice(0, 8)} compact loading={loading} />
+          <AuditTable rows={(list || []).filter(hasResults).slice(0, 8)} compact loading={loading} />
         </section>
         <section className="panel" aria-labelledby="open-h">
           <div className="panel-head"><h2 id="open-h">Unresolved barriers</h2><span className="faint" style={{ fontSize: 12 }}>no verified fix yet</span></div>
@@ -94,6 +94,10 @@ export function Overview() {
 }
 
 const ACTIVE = ['queued', 'running'];
+/** Stopped by the server's time limit per audit, with the results gathered until then kept. */
+const hitTimeLimit = (r: AuditRecord) => r.status === 'cancelled' && !!r.error?.startsWith("Stopped at this server's time limit");
+/** Audits with results to show: finished, or stopped by the time limit with their results kept, or still running. */
+const hasResults = (r: AuditRecord) => r.status === 'finished' || hitTimeLimit(r) || ACTIVE.includes(r.status);
 
 function StopCell({ r, onStopped }: { r: AuditRecord; onStopped: (id: string, status: string) => void }) {
   const [busy, setBusy] = useState(false);
@@ -142,7 +146,7 @@ export function AuditTable({ rows, compact, loading }: { rows: AuditRecord[]; co
                 {!compact && <td className="mono faint ellipsis" style={{ maxWidth: 300 }}>{r.start_url}</td>}
                 <td className="faint"><Tooltip text={dateTime(r.created_at * 1000)}><span>{ago(r.created_at * 1000)}</span></Tooltip></td>
                 <td className="faint">{depth ?? '—'}{r.provider === 'notte' ? ' · Notte' : ''}{s.states != null ? ` · ${s.states} pages` : ''}</td>
-                <td><StatusChip status={status} /></td>
+                <td><StatusChip status={status === 'cancelled' && hitTimeLimit(r) ? 'timelimit' : status} /></td>
                 <td className="num">{s.barriers_confirmed != null ? <span className={s.barriers_confirmed ? 'bad' : 'ok'}>{s.barriers_confirmed}</span> : <span className="faint">—</span>}</td>
                 {!compact && <td className="faint num">{s.duration_s != null ? duration(s.duration_s * 1000) : r.finished_at && r.status !== 'cancelled' ? duration((r.finished_at - r.created_at) * 1000) : '—'}</td>}
                 {anyActive && <td style={{ whiteSpace: 'nowrap' }}>{status === r.status && <StopCell r={r} onStopped={(id, st) => setLocal((x) => ({ ...x, [id]: st }))} />}</td>}
@@ -161,7 +165,7 @@ export function HistoryPage() {
   useShell([{ label: 'Audit history' }]);
   const [rows, setRows] = useState<AuditRecord[] | null>(null);
   const [q, setQ] = useState('');
-  const [status, setStatus] = useState('all');
+  const [status, setStatus] = useState('results');
   useEffect(() => {
     let alive = true;
     let t: number | undefined;
@@ -174,7 +178,10 @@ export function HistoryPage() {
     void load();
     return () => { alive = false; window.clearTimeout(t); };
   }, []);
-  const shown = (rows || []).filter((r) => (status === 'all' || r.status === status) && (!q || r.start_url.toLowerCase().includes(q.toLowerCase())));
+  const match = (r: AuditRecord) => status === 'all' || (status === 'results' ? hasResults(r)
+    : status === 'timelimit' ? hitTimeLimit(r) : status === 'cancelled' ? r.status === 'cancelled' && !hitTimeLimit(r) : r.status === status);
+  const shown = (rows || []).filter((r) => match(r) && (!q || r.start_url.toLowerCase().includes(q.toLowerCase())));
+  const hidden = status === 'results' ? (rows || []).filter((r) => !hasResults(r)).length : 0;
   return (
     <div className="page">
       <div className="page-head"><div><h1>Audit history</h1><p>{rows ? `${rows.length} audits on this computer` : 'Loading…'}</p></div><a className="btn primary" href={href('/new')}><Plus size={15} aria-hidden />New audit</a></div>
@@ -183,11 +190,12 @@ export function HistoryPage() {
           <div className="search"><Search size={14} aria-hidden /><input className="input" placeholder="Filter by address" aria-label="Filter audits by address" value={q} onChange={(e) => setQ(e.target.value)} /></div>
           <label className="row" style={{ gap: 6, fontSize: 12.5 }}><span className="muted">Status</span>
             <select className="select" value={status} onChange={(e) => setStatus(e.target.value)}>
-              <option value="all">All</option><option value="queued">Queued</option><option value="running">Running</option><option value="finished">Finished</option><option value="cancelled">Stopped</option><option value="error">Error</option>
+              <option value="results">With results</option><option value="all">All</option><option value="queued">Queued</option><option value="running">Running</option><option value="finished">Finished</option><option value="timelimit">Time limit</option><option value="cancelled">Stopped</option><option value="error">Error</option>
             </select>
           </label>
         </div>
         <AuditTable rows={shown} loading={rows === null} />
+        {hidden > 0 && <p className="faint" style={{ padding: '10px 16px', fontSize: 12.5, margin: 0 }}>{hidden} {hidden === 1 ? 'audit' : 'audits'} that stopped before producing results {hidden === 1 ? 'is' : 'are'} not shown. <button type="button" className="btn ghost sm" onClick={() => setStatus('all')}>Show all</button></p>}
       </div>
     </div>
   );

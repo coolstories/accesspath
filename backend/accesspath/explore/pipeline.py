@@ -202,6 +202,9 @@ def crawl_target_match(wf: Any, crawler: Any) -> str | None:
 ESCALATION_MIN_ALLOT_USD = CALL_HEADROOM_USD  # one stronger-model call's headroom: less pays for nothing
 
 
+# Time kept for repairs before an audit's time limit, per confirmed barrier (graph verdicts stop earlier).
+REPAIR_RESERVE_S = 240.0
+
 class EscalationTracker:
     """The audit's escalation budget and record: at most `max_count` escalations, together spending at most `cap_usd`
     (each escalation's own ledger is capped at its allotment: what is left divided over the escalations still allowed,
@@ -852,6 +855,15 @@ class ExplorationPipeline:
         with profiling.activity(activity):
             async with context_slots(wf.start_url, 1):  # one keyboard-only page at a time (its escalation follows it)
                 return await self._ai_keyboard(wf, report, cancel=cancel)
+
+    def _graph_stop_by(self, results: list[dict[str, Any]]) -> float | None:
+        """When graph verdicts stop starting new checks (time.monotonic()), so that an audit with a time limit
+        (`finish_by`) still repairs what it confirmed: REPAIR_RESERVE_S a confirmed task barrier (at least one, at
+        most four), before the limit. None: no limit, or no repairs."""
+        if self.opt.finish_by is None or not self.opt.repair:
+            return None
+        n = sum(1 for r in results if r.get("confirmed"))
+        return self.opt.finish_by - REPAIR_RESERVE_S * min(4, max(1, n))
 
     async def _repairs(self, todo: list[dict[str, Any]], results: list[dict[str, Any]],
                        by_id: dict[str, DiscoveredWorkflow]) -> None:
@@ -1769,7 +1781,8 @@ class ExplorationPipeline:
             await self._phase("graph verdicts")
             with profiling.activity("graph verdicts (kfg re-tests)"):
                 # Perf P4: the confirming repeats test_workers() at a time, verdicts as if in sequence.
-                verdicts = await kfg.graph_verdicts(self.crawler, parallel=self.test_workers())
+                verdicts = await kfg.graph_verdicts(self.crawler, parallel=self.test_workers(),
+                                                    stop_by=self._graph_stop_by(results))
             for r in verdicts:
                 results.append(r)
                 await self.emit("workflow_result", r)
@@ -1869,7 +1882,8 @@ class ExplorationPipeline:
         if not self.cancel.cancelled:
             await self._phase("graph verdicts")
             with profiling.activity("graph verdicts (kfg re-tests)"):
-                verdicts = await kfg.graph_verdicts(self.crawler, parallel=self.test_workers())
+                verdicts = await kfg.graph_verdicts(self.crawler, parallel=self.test_workers(),
+                                                    stop_by=self._graph_stop_by(results))
             for r in verdicts:
                 results.append(r)
                 await self.emit("workflow_result", r)

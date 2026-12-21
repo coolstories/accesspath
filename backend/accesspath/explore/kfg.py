@@ -898,7 +898,8 @@ def _confirmed(e: Any, dom: bool, inside: Any, evidence: dict[str, Any]) -> tupl
 
 
 async def graph_verdicts(crawler: Any, repeat: bool = True, deadline_s: float = 120.0,
-                         route_budget: int = 30, rep_budget_s: float = 420.0, parallel: int = 1) -> list[dict[str, Any]]:
+                         route_budget: int = 30, rep_budget_s: float = 420.0, parallel: int = 1,
+                         stop_by: float | None = None) -> list[dict[str, Any]]:
     """Verdicts from the keyboard flow graph alone (no AI): every pointer edge whose keyboard check and key repertoire
     failed and whose outcome no keyboard path reaches is probed again in fresh contexts. Confirmed when the pointer
     outcome repeats and the keyboard fails again. Edges inside states only the pointer opens are dependents of the edge
@@ -913,6 +914,7 @@ async def graph_verdicts(crawler: Any, repeat: bool = True, deadline_s: float = 
     depend on a repeat still running waits for it (goal_route is evaluated with and without those repeats' edges made
     keyboard-operable: when the two answers differ, it waits)."""
     import asyncio
+    import time
     from collections import deque
 
     from accesspath.browser.pacing import context_slots
@@ -1080,6 +1082,12 @@ async def graph_verdicts(crawler: Any, repeat: bool = True, deadline_s: float = 
             if native_route:
                 evidence["native"] = native_route
                 out.append(_record(e, st, "no_barrier", native_route, evidence))
+                continue
+            if stop_by is not None and time.monotonic() >= stop_by:
+                # `stop_by` (time.monotonic()): no new search or repeat starts after it, so the audit keeps time for
+                # its repairs; a control not judged by then has no verdict either way.
+                out.append(_record(e, st, "inconclusive", "not re-tested before the audit's time limit (time was kept "
+                                   "for repairing the barriers already confirmed)", evidence))
                 continue
             route = route_of(e)
             if route is _WAIT:
