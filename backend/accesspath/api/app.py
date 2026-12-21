@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import hmac
 import json
+import logging
 import os
 import re
 import secrets
@@ -131,6 +132,28 @@ class RunManager:
 def _report_fields(report: DifferentialReport) -> dict[str, Any]:
     status = "cancelled" if report.verdict == "cancelled" else "finished"
     return {"status": status, "verdict": report.verdict, "report_json": report.model_dump_json()}
+
+
+KEEP_AWAKE_S = 300
+
+
+async def _keep_awake() -> None:
+    """While an audit runs on a free Render instance, request this service's own public health URL every 5 minutes.
+    Render spins a free web service down after 15 minutes without inbound traffic, and running work does not count:
+    an audit nobody is watching was cut off mid-test (mars, 2026-12-21). Only the public /api/health URL Render sets in
+    RENDER_EXTERNAL_URL is requested (no credentials); elsewhere this does nothing."""
+    base = (os.environ.get("RENDER_EXTERNAL_URL") or "").rstrip("/")
+    if not base.startswith("https://"):
+        return
+    import httpx
+
+    async with httpx.AsyncClient(timeout=30) as client:
+        while True:
+            await asyncio.sleep(KEEP_AWAKE_S)
+            try:
+                await client.get(f"{base}/api/health")
+            except httpx.HTTPError as exc:
+                logging.getLogger("accesspath").warning("keep-awake request failed: %s", exc.__class__.__name__)
 
 
 def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync: Any = None) -> FastAPI:
@@ -433,6 +456,7 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
                         cancel.cancel()
 
                     watchdog = asyncio.create_task(_limit())
+                    awake = asyncio.create_task(_keep_awake())
                 try:
                     result = await pipeline.run()
                     status = "cancelled" if cancel.cancelled else "finished"
@@ -453,6 +477,7 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
                 finally:
                     if watchdog is not None:
                         watchdog.cancel()
+                        awake.cancel()
                     events.close()
                     # The audit's event log, kept for recorded playback (website text inside is data).
                     try:
