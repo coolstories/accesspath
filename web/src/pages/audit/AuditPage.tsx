@@ -1,4 +1,4 @@
-import { ChevronDown, Clock, Download, FileJson, FileSpreadsheet, History, LoaderCircle, Printer, RotateCcw, ShieldAlert, Square } from 'lucide-react';
+import { ChevronDown, Clock, Download, FileJson, FileSpreadsheet, History, LoaderCircle, Pause, Play, Printer, RotateCcw, ShieldAlert, Square } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LogBody, LogTabs, Workspace } from '../../components/audit/Workspace';
 import { GraphView } from '../../components/graph/GraphView';
@@ -12,7 +12,7 @@ import { api, exportUrl } from '../../lib/api';
 import { type AuditModel, COUNT_DEFS, auditCounts, isRunning, phaseLabel } from '../../lib/audit';
 import { clock, dateTime, host, usd } from '../../lib/format';
 import { navigate, type Route } from '../../lib/router';
-import { useAudit } from '../../lib/useAudit';
+import { type ReplayPlayer, useAudit } from '../../lib/useAudit';
 
 export type AuditTab = 'live' | 'story' | 'summary' | 'workflows' | 'graph' | 'findings' | 'repairs' | 'impact' | 'logs';
 const LABEL: Record<AuditTab, string> = {
@@ -21,7 +21,7 @@ const LABEL: Record<AuditTab, string> = {
 
 const STATUS: Record<string, { label: string; cls: string }> = {
   queued: { label: 'Queued', cls: 'plain' }, running: { label: 'Running', cls: 'accent' }, finished: { label: 'Finished', cls: 'success' },
-  error: { label: 'Error', cls: 'danger' }, cancelled: { label: 'Stopped', cls: 'warning' }, stopping: { label: 'Stopping…', cls: 'warning' },
+  replaying: { label: 'Replaying', cls: 'warning' }, error: { label: 'Error', cls: 'danger' }, cancelled: { label: 'Stopped', cls: 'warning' }, stopping: { label: 'Stopping…', cls: 'warning' },
 };
 
 export function StatusChip({ status }: { status: string }) {
@@ -31,7 +31,7 @@ export function StatusChip({ status }: { status: string }) {
 
 export function AuditPage({ id, route }: { id: string; route: Route }) {
   const speed = Number(route.query.get('replay')) || 0;
-  const { model: m, loading, error } = useAudit(id, { replaySpeed: speed });
+  const { model: m, loading, error, player } = useAudit(id, { replaySpeed: speed });
   const running = isRunning(m);
   const requested = route.parts[2] as AuditTab | undefined;
   const tab: AuditTab = requested && LABEL[requested] ? requested : running ? 'live' : 'story';
@@ -44,7 +44,7 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
 
   useShell(
     [{ label: 'Audits', to: '/audits' }, { label: site, to: `/audits/${id}` }, { label: LABEL[tab] }],
-    <AuditActions m={m} />,
+    <AuditActions m={m} replaying={speed > 0} />,
     [site, tab, m.status, m.version > 0],
   );
 
@@ -61,12 +61,7 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
   return (
     <div className="audit">
       <AuditHeader m={m} loading={loading} />
-      {speed > 0 && (
-        <div className="replay-banner" role="status">
-          <History size={14} aria-hidden />Recorded run from {m.createdAt ? dateTime(m.createdAt) : '…'}, replayed at {speed}× speed. This is a replay, not a live audit.
-          <span className="grow" /><a className="btn sm ghost" href={`#/audits/${id}/summary`}>Skip to the results</a>
-        </div>
-      )}
+      {speed > 0 && <ReplayBar m={m} player={player} />}
       {m.status === 'queued' && !speed && (
         <div className="queue-banner" role="status">
           <Clock size={14} aria-hidden />Waiting in line: one audit runs at a time on this computer, and this one starts by itself when the current audit finishes. Stop removes it from the line; nothing has run yet.
@@ -103,7 +98,7 @@ function AuditHeader({ m, loading }: { m: AuditModel; loading: boolean }) {
     const t = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(t);
   }, [running]);
-  const elapsed = m.createdAt ? (m.finishedAt || (running ? now : m.createdAt)) - m.createdAt : 0;
+  const elapsed = m.createdAt ? ((running && m.replayAt) || m.finishedAt || (running ? now : m.createdAt)) - m.createdAt : 0;
   const c = useMemo(() => auditCounts(m), [m.version]); // eslint-disable-line react-hooks/exhaustive-deps
   const D = COUNT_DEFS;
   const stat = (label: string, v: React.ReactNode, title?: string) => <div className="astat" title={title}><span className="v">{v}</span><span className="l">{label}</span></div>;
@@ -114,7 +109,7 @@ function AuditHeader({ m, loading }: { m: AuditModel; loading: boolean }) {
   return (
     <header className="audit-head">
       <div className="site">
-        <h1>{m.startUrl ? host(m.startUrl) : 'Audit'} {!loading && <StatusChip status={m.status} />}</h1>
+        <h1>{m.startUrl ? host(m.startUrl) : 'Audit'} {!loading && <StatusChip status={m.recorded && running ? 'replaying' : m.status} />}</h1>
         <div className="url ellipsis" title={m.startUrl}>{m.startUrl}</div>
       </div>
       <div className="audit-stats" aria-label="Audit progress">
@@ -132,7 +127,7 @@ function AuditHeader({ m, loading }: { m: AuditModel; loading: boolean }) {
   );
 }
 
-function AuditActions({ m }: { m: AuditModel }) {
+function AuditActions({ m, replaying }: { m: AuditModel; replaying: boolean }) {
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -145,6 +140,9 @@ function AuditActions({ m }: { m: AuditModel }) {
     return () => { window.removeEventListener('mousedown', on); window.removeEventListener('keydown', key); };
   }, [open]);
   if (!m.record) return null;
+  if (replaying) {
+    return <a className="btn sm" href={`#/audits/${m.id}/story`}><Square size={13} aria-hidden />Stop replay</a>;
+  }
   if (isRunning(m)) {
     return (
       <button type="button" className="btn sm danger" disabled={busy} onClick={async () => { setBusy(true); try { await api.cancel(m.id); } finally { setBusy(false); } }}>
@@ -154,6 +152,7 @@ function AuditActions({ m }: { m: AuditModel }) {
   }
   return (
     <>
+      <a className="btn sm primary" href={`#/audits/${m.id}/live?replay=8`} title="Play back everything this audit did, at a speed you choose"><Play size={13} aria-hidden />Play Live</a>
       <a className="btn sm ghost hide-sm" href={`#/new?url=${encodeURIComponent(m.startUrl)}&depth=${m.depth}`}><RotateCcw size={13} aria-hidden />Re-run</a>
       <div ref={ref} style={{ position: 'relative' }}>
         <button type="button" className="btn sm" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}><Download size={13} aria-hidden />Export<ChevronDown size={13} aria-hidden /></button>
@@ -196,6 +195,35 @@ function Logs({ m }: { m: AuditModel }) {
       <div className="toolbar"><LogTabs tab={tab} setTab={setTab} m={m} /><span className="grow" />
         <span className="faint" style={{ fontSize: 12 }}><History size={12} aria-hidden /> {m.recorded ? 'From the stored event log' : isRunning(m) ? 'Live' : 'This audit has no stored event log; model calls come from the result'}</span></div>
       <div className="drawer-body" style={{ flex: 1 }} tabIndex={0} role="region" aria-label="Log entries"><LogBody m={m} tab={tab} /></div>
+    </div>
+  );
+}
+
+const SPEEDS = [1, 2, 4, 8, 16, 32];
+
+/** Playback of a recorded audit: play or pause, speed, and a scrubber over the recording's own time. */
+function ReplayBar({ m, player }: { m: AuditModel; player: ReplayPlayer | null }) {
+  const total = player ? Math.max(1, player.end - player.start) : 1;
+  const pos = player ? Math.min(total, Math.max(0, (m.replayAt ?? player.start) - player.start)) : 0;
+  return (
+    <div className="replay-bar" role="region" aria-label="Replay controls">
+      <span className="replay-tag"><History size={13} aria-hidden />Replay</span>
+      <button type="button" className="btn sm icon" disabled={!player} aria-label={player?.playing ? 'Pause' : player?.done ? 'Play again' : 'Play'}
+        onClick={() => (player?.playing ? player.pause() : player?.play())}>
+        {player?.playing ? <Pause size={14} aria-hidden /> : player?.done ? <RotateCcw size={14} aria-hidden /> : <Play size={14} aria-hidden />}
+      </button>
+      <span className="mono replay-time">{clock(pos)} / {clock(total)}</span>
+      <input type="range" className="replay-scrub" min={0} max={1000} value={Math.round((pos / total) * 1000)} disabled={!player}
+        aria-label="Position in the recording" aria-valuetext={`${clock(pos)} of ${clock(total)}`}
+        onChange={(e) => player?.seek(Number(e.target.value) / 1000)} />
+      <div className="replay-speeds" role="group" aria-label="Playback speed">
+        {SPEEDS.map((v) => (
+          <button key={v} type="button" className={`btn sm ${player?.speed === v ? 'primary' : 'ghost'}`} aria-pressed={player?.speed === v}
+            disabled={!player} onClick={() => player?.setSpeed(v)}>{v}×</button>
+        ))}
+      </div>
+      <span className="replay-note hide-md" title="A recorded audit played back, not a live audit. Pauses longer than 1.5 seconds are shortened.">Recorded {m.createdAt ? dateTime(m.createdAt) : '…'} · not live · pauses shortened</span>
+      <a className="btn sm ghost" href={`#/audits/${m.id}/summary`}>Skip to the results</a>
     </div>
   );
 }

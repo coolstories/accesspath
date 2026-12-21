@@ -11,8 +11,27 @@ const KINDS = ['status', 'phase', 'crawl_state', 'crawl_edge', 'workflows', 'wor
  * The audit as one model: the stored record, plus every event (live over SSE while running; the stored log once
  * finished). Events are batched into one render per animation frame.
  */
-export function useAudit(id: string, opts: { replaySpeed?: number } = {}): { model: AuditModel; loading: boolean; error: string | null; refresh: () => void } {
+/** Controls of a recorded run played back: the stored events re-applied over time at a chosen speed. */
+export interface ReplayPlayer {
+  playing: boolean;
+  done: boolean;
+  speed: number;
+  /** Where the playback is, in the audit's own time (ms since epoch), and the recording's first and last moments. */
+  at: number;
+  start: number;
+  end: number;
+  play: () => void;
+  pause: () => void;
+  setSpeed: (s: number) => void;
+  /** Jump to a point of the recording, 0 (start) to 1 (end). */
+  seek: (fraction: number) => void;
+}
+
+export function useAudit(id: string, opts: { replaySpeed?: number } = {}): { model: AuditModel; loading: boolean; error: string | null; refresh: () => void; player: ReplayPlayer | null } {
   const speed = opts.replaySpeed || 0;
+  const replayMode = speed > 0;
+  const speedRef = useRef(speed || 1);
+  const playerRef = useRef<ReplayPlayer | null>(null);
   const ref = useRef<AuditModel>(emptyModel(id));
   const [version, setVersion] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -45,26 +64,72 @@ export function useAudit(id: string, opts: { replaySpeed?: number } = {}): { mod
         if (!alive) return;
         applyRecord(ref.current, rec);
         const live = rec.status === 'running' || rec.status === 'queued';
-        if (!live && speed > 0) {
-          // A recorded replay: the stored events, re-applied over time (gaps capped), then the stored result.
+        if (!live && replayMode) {
+          // A recorded run played back: the stored events re-applied over time (long gaps capped), then the stored
+          // result. Speed, pause and seeking act on the same log without reloading it.
           const log = await api.replay(id);
           if (!alive) return;
-          ref.current = emptyModel(id);
-          applyRecord(ref.current, { ...rec, status: 'running', phase: 'queued', result: null, finished_at: null, error: null });
-          ref.current.recorded = true;
+          speedRef.current = speed || 1;
+          const begin = () => {
+            const fresh = emptyModel(id);
+            applyRecord(fresh, { ...rec, status: 'running', phase: 'queued', result: null, finished_at: null, error: null });
+            fresh.recorded = true;
+            fresh.replayAt = log.length ? log[0].t * 1000 : fresh.createdAt;
+            return fresh;
+          };
+          ref.current = begin();
           setLoading(false);
-          bump();
           let i = 0;
+          let playing = true;
+          let done = false;
+          const startT = log.length ? log[0].t * 1000 : ref.current.createdAt;
+          const endT = log.length ? log[log.length - 1].t * 1000 : startT;
+          const finish = () => {
+            done = true; playing = false;
+            const keepAt = endT;
+            applyRecord(ref.current, rec);
+            ref.current.replayAt = keepAt;
+            sync();
+          };
+          const clear = () => { if (poll) { window.clearTimeout(poll); poll = undefined; } };
           const step = () => {
-            if (!alive) return;
-            if (i >= log.length) { applyRecord(ref.current, rec); bump(); return; }
+            if (!alive || !playing) return;
+            if (i >= log.length) { finish(); return; }
             const ev = log[i++];
             applyEvent(ref.current, ev);
+            ref.current.replayAt = ev.t * 1000;
             bump();
             const next = log[i];
-            const gap = next ? Math.min(1500, Math.max(0, ((next.t - ev.t) * 1000) / speed)) : 0;
+            const gap = next ? Math.min(1500, Math.max(0, ((next.t - ev.t) * 1000) / speedRef.current)) : 0;
             poll = window.setTimeout(step, gap) as unknown as number;
           };
+          const sync = () => {
+            playerRef.current = {
+              playing, done, speed: speedRef.current, at: ref.current.replayAt ?? startT, start: startT, end: endT,
+              play: () => {
+                if (playing) return;
+                if (done) { ref.current = begin(); i = 0; done = false; }
+                playing = true; sync(); step();
+              },
+              pause: () => { playing = false; clear(); sync(); },
+              setSpeed: (v: number) => { speedRef.current = v; sync(); if (playing) { clear(); step(); } },
+              seek: (f: number) => {
+                clear();
+                const target = startT + Math.max(0, Math.min(1, f)) * (endT - startT);
+                if (target < (ref.current.replayAt ?? startT) || done) { ref.current = begin(); i = 0; done = false; }
+                while (i < log.length && log[i].t * 1000 <= target) {
+                  applyEvent(ref.current, log[i]);
+                  ref.current.replayAt = log[i].t * 1000;
+                  i++;
+                }
+                if (i >= log.length) { finish(); return; }
+                sync();
+                if (playing) step();
+              },
+            };
+            bump();
+          };
+          sync();
           step();
           return;
         }
@@ -130,8 +195,8 @@ export function useAudit(id: string, opts: { replaySpeed?: number } = {}): { mod
       if (poll) { window.clearInterval(poll); window.clearTimeout(poll); }
       cancelAnimationFrame(raf);
     };
-  }, [id, nonce, speed]);
+  }, [id, nonce, replayMode]); // eslint-disable-line react-hooks/exhaustive-deps
 
   void version;
-  return { model: ref.current, loading, error, refresh: () => setNonce((n) => n + 1) };
+  return { model: ref.current, loading, error, refresh: () => setNonce((n) => n + 1), player: replayMode ? playerRef.current : null };
 }

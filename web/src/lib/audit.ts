@@ -197,6 +197,8 @@ export interface AuditModel {
   lastEdge: EdgeRec | null;
   activePage: string | null;
   recorded: boolean;
+  /** While a recorded run plays back: the moment of the recording shown (ms since epoch). */
+  replayAt?: number | null;
   version: number;
 }
 

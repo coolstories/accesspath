@@ -97,10 +97,10 @@ def test_session_signature_expiry_and_revocation() -> None:
     assert cloud.code_matches(" " + CODE + " ", [CODE, "zzzzzzzzzz"]) == CODE
     assert cloud.code_matches("nope", [CODE]) is None
     # A code shared aloud: capitals and spaces do not matter; anything else does.
-    for typed in ("Access Path 234!", "accesspath234!", "ACCESSPATH 234!", " AccessPath234! "):
-        assert cloud.code_matches(typed, ["AccessPath234!"]) == "AccessPath234!", typed
-    for typed in ("AccessPath234", "AccessPath 235!", "", "   "):
-        assert cloud.code_matches(typed, ["AccessPath234!"]) is None, typed
+    for typed in ("Trail Mix 4821!", "trailmix4821!", "TRAILMIX 4821!", " TrailMix4821! "):
+        assert cloud.code_matches(typed, ["TrailMix4821!"]) == "TrailMix4821!", typed
+    for typed in ("TrailMix4821", "Trail Mix 4822!", "", "   "):
+        assert cloud.code_matches(typed, ["TrailMix4821!"]) is None, typed
 
 
 @pytest.mark.parametrize("url", [
