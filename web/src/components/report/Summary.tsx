@@ -10,6 +10,7 @@ import { dateTime, duration, host, pct, short, usd } from '../../lib/format';
 import { repairItems } from '../../lib/report';
 import { navigate } from '../../lib/router';
 import { Empty, StatusBadge, Tooltip } from '../ui';
+import { AutomatedChecksCard } from './AutomatedChecks';
 
 const DEPTH_LABEL = { quick: 'Quick', standard: 'Standard', deep: 'Deep' } as const;
 
@@ -75,6 +76,8 @@ export function Summary({ m }: { m: AuditModel }) {
           {' '}The Findings tab counts {c.findings}: every result above except the {c.passed.total} passed ({c.results} results in all: {c.taskResults} task result{c.taskResults === 1 ? '' : 's'}, {c.controlResults} control{c.controlResults === 1 ? '' : 's'} re-checked).
         </p>
       </section>
+
+      <AutomatedChecksCard m={m} />
 
       <div className="split2" style={{ marginTop: 24 }}>
         <div className="col" style={{ gap: 24 }}>

@@ -219,9 +219,9 @@ export function Story({ m }: { m: AuditModel }) {
           ) : <p className="muted">{running ? 'Tasks appear here once they are chosen.' : 'This audit did not test tasks.'}</p>}
         </Step>
         <Step n={3} icon={barriers.length ? <XCircle size={18} aria-hidden /> : <CheckCircle2 size={18} aria-hidden />}
-          title={barriers.length ? `Found ${plural(barriers.length, 'barrier')} for keyboard and screen-reader users` : running ? 'Looking for barriers' : 'Found no confirmed barrier'}>
+          title={barriers.length ? `Found ${plural(barriers.length, 'barrier')} for keyboard users` : running ? 'Looking for barriers' : 'Found no confirmed barrier'}>
           {barriers.length ? barriers.map((f, i) => <BarrierStory key={f.id} m={m} f={f} i={i} />)
-            : <p>{running ? 'Confirmed barriers appear here as soon as they are reproduced.' : 'Every task and control it tested also worked with only the keyboard, or the result was not settled.'}</p>}
+            : <p>{running ? 'Confirmed barriers appear here as soon as they are reproduced.' : 'Every task and control it tested also worked with only the keyboard, or the result was not settled. That covers keyboard use of what was tested, not every accessibility requirement: see Automated checks for WCAG violations detected in the page code.'}</p>}
         </Step>
       </ol>
     </div>

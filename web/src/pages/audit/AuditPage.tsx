@@ -4,6 +4,7 @@ import { LogBody, LogTabs, Workspace } from '../../components/audit/Workspace';
 import { GraphView } from '../../components/graph/GraphView';
 import { FindingsView } from '../../components/report/Findings';
 import { RepairsView, repairRows } from '../../components/report/Repairs';
+import { AutomatedChecksView } from '../../components/report/AutomatedChecks';
 import { Story } from '../../components/report/Story';
 import { Impact, Summary, Workflows } from '../../components/report/Summary';
 import { useShell } from '../../components/shell/Shell';
@@ -14,9 +15,9 @@ import { clock, dateTime, host, usd } from '../../lib/format';
 import { navigate, type Route } from '../../lib/router';
 import { type ReplayPlayer, useAudit } from '../../lib/useAudit';
 
-export type AuditTab = 'live' | 'story' | 'summary' | 'workflows' | 'graph' | 'findings' | 'repairs' | 'impact' | 'logs';
+export type AuditTab = 'live' | 'story' | 'summary' | 'workflows' | 'graph' | 'findings' | 'repairs' | 'checks' | 'impact' | 'logs';
 const LABEL: Record<AuditTab, string> = {
-  live: 'Live', story: 'Story', summary: 'Summary', workflows: 'Workflows', graph: 'Graph', findings: 'Findings', repairs: 'Repairs', impact: 'Impact', logs: 'Logs',
+  live: 'Live', story: 'Story', summary: 'Summary', workflows: 'Workflows', graph: 'Graph', findings: 'Findings', repairs: 'Repairs', checks: 'Automated checks', impact: 'Impact', logs: 'Logs',
 };
 
 const STATUS: Record<string, { label: string; cls: string }> = {
@@ -48,7 +49,7 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
     [site, tab, m.status, m.version > 0],
   );
 
-  const tabs = (['live', 'story', 'summary', ...(hasTasks ? ['workflows'] : []), 'graph', 'findings', 'repairs', 'impact', 'logs'] as AuditTab[]).map((t) => ({
+  const tabs = (['live', 'story', 'summary', ...(hasTasks ? ['workflows'] : []), 'graph', 'findings', 'repairs', 'checks', 'impact', 'logs'] as AuditTab[]).map((t) => ({
     value: t,
     label: t === 'live' ? (running ? <><span className="dot pulse" style={{ color: 'var(--accent)' }} aria-hidden />Live</> : 'Investigation') : LABEL[t],
     count: t === 'findings' ? findingsCount : t === 'repairs' ? repairsN : undefined,
@@ -81,6 +82,7 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
             {tab === 'findings' && <FindingsView rows={m.findings.map((f) => ({ f, m }))} selectedId={route.query.get('f')}
               emptyText={running ? 'Findings appear as each check finishes.' : 'No control or task failed by keyboard.'} />}
             {tab === 'repairs' && <RepairsView rows={repairRows([m])} selectedId={route.query.get('r')} />}
+            {tab === 'checks' && <AutomatedChecksView m={m} />}
             {tab === 'impact' && <Impact m={m} />}
             {tab === 'logs' && <Logs m={m} />}
           </>

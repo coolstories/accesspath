@@ -845,6 +845,22 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
             raise HTTPException(404, "no recorded event log for this audit (audits before the log was kept)")
         return JSONResponse(json.loads(path.read_text()))
 
+    automated_cache: dict[str, dict[str, Any]] = {}
+
+    @app.get("/api/explorations/{eid}/automated-checks")
+    async def exploration_automated_checks(eid: str) -> dict[str, Any]:
+        """axe-core WCAG detections recorded during the audit's task runs, grouped by rule (read only; a finished
+        audit's answer is kept in memory)."""
+        from accesspath.scan.automated import summarize
+
+        exp = _get_exploration(eid)
+        if eid in automated_cache:
+            return automated_cache[eid]
+        out = await asyncio.to_thread(lambda: summarize(app.state.store.axe_states_of(eid)))
+        if exp.get("status") not in ("queued", "running"):
+            automated_cache[eid] = out
+        return out
+
     @app.get("/api/explorations/{eid}/export.json")
     async def exploration_export_json(eid: str) -> Any:
         exp = _get_exploration(eid)

@@ -82,6 +82,7 @@ export const api = {
   audits: (limit = 50) => request<AuditRecord[]>(`/api/explorations?limit=${limit}`),
   audit: (id: string) => request<AuditRecord>(`/api/explorations/${encodeURIComponent(id)}`),
   replay: (id: string) => request<RawEvent[]>(`/api/explorations/${encodeURIComponent(id)}/replay`),
+  automatedChecks: (id: string) => request<AutomatedChecks>(`/api/explorations/${encodeURIComponent(id)}/automated-checks`),
   start: (body: AuditRequest) =>
     request<{ exploration_id: string; start_url: string }>('/api/explorations', { method: 'POST', body: JSON.stringify(body) }),
   cancel: (id: string) => request<{ ok: boolean }>(`/api/explorations/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
@@ -108,3 +109,26 @@ export const frameUrl = (runId: string, file: string) => `/api/artifacts/${encod
 export const exportUrl = (auditId: string, fmt: 'json' | 'csv') => `/api/explorations/${encodeURIComponent(auditId)}/export.${fmt}`;
 export const regressionUrl = (auditId: string, file: string) =>
   `/api/explorations/${encodeURIComponent(auditId)}/regression-tests/${encodeURIComponent(file)}`;
+
+/** axe-core WCAG detections recorded during an audit's task runs (rule-based; not verified by the agents). */
+export interface AutomatedChecks {
+  available: boolean;
+  tool: string;
+  pages_checked: string[];
+  states_checked: number;
+  rule_count: number;
+  element_count: number;
+  best_practice_rules_omitted: string[];
+  rules: {
+    rule: string;
+    impact: string;
+    help: string;
+    help_url: string;
+    level: string;
+    criteria: { id: string; name: string; url: string }[];
+    fix: string;
+    element_count: number;
+    pages: string[];
+    elements: { selector: string; html: string; pages: string[] }[];
+  }[];
+}

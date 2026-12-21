@@ -296,7 +296,7 @@ function RunBrowsers({ m }: { m: AuditModel }) {
           <select className="select" style={{ height: 28, width: 'auto', maxWidth: 360, fontSize: 12.5 }} value={run?.runId || ''}
             onChange={(e) => { setRunId(e.target.value); setFollow(false); }}>
             {runs.map((r) => {
-              const n = m.findings.find((f) => f.id === r.workflowId)?.name || m.workflows.find((w) => w.id === r.workflowId)?.name || 'Unnamed task';
+              const n = taskName(m, r.workflowId);
               return <option key={r.runId} value={r.runId}>{short(n, 50)} · {attemptLabel(r.attempt)}</option>;
             })}
           </select>
@@ -466,7 +466,7 @@ export function Drawer({ m, open, setOpen }: { m: AuditModel; open: boolean; set
         </button>
         {open && <LogTabs tab={tab} setTab={setTab} m={m} />}
         <span className="grow" />
-        <span className="faint" style={{ fontSize: 12 }}>{m.events.length} events · {m.llmCalls.length} model calls · {m.errors.length} errors</span>
+        <span className="faint" style={{ fontSize: 12 }}>{m.events.length} events · {m.llmCalls.length} model calls · {m.errors.length} {m.errors.length === 1 ? 'error' : 'errors'}</span>
       </div>
       {open && <div className="drawer-body" tabIndex={0} role="region" aria-label="Inspector entries"><LogBody m={m} tab={tab} /></div>}
     </section>
@@ -524,4 +524,19 @@ export function LogBody({ m, tab }: { m: AuditModel; tab: string }) {
   }
   const raw = JSON.stringify(m.events.slice(-300), null, 1);
   return <div><div className="row" style={{ padding: '4px 8px' }}><span className="faint">Last {Math.min(300, m.events.length)} of {m.events.length} events (website text inside is data)</span><span className="grow" /><CopyButton text={raw} label="Copy JSON" /></div><pre>{raw}</pre></div>;
+}
+
+/** A run's task name: its own, or for a variant (another option `-alt`, another outcome `-ov`, a corrected plan `-rp`)
+ *  the name of the task it varies, marked as such. */
+function taskName(m: AuditModel, id: string): string {
+  const own = (x: string) => m.findings.find((f) => f.id === x)?.name || m.workflows.find((w) => w.id === x)?.name;
+  const exact = own(id);
+  if (exact) return exact;
+  let base = id;
+  while (/-(alt|ov|rp)$/.test(base)) {
+    base = base.replace(/-(alt|ov|rp)$/, '');
+    const n = own(base);
+    if (n) return `${n} (${/-ov(-|$)/.test(id.slice(base.length)) ? 'another outcome' : 'another option'})`;
+  }
+  return 'Task';
 }

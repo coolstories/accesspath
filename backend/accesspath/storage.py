@@ -184,6 +184,22 @@ class Store:
             c.execute("INSERT INTO kv (key, value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
                       (key, value))
 
+    def axe_states_of(self, parent_id: str) -> list[list[dict[str, Any]]]:
+        """The axe-core results the mouse agent recorded in each run of an exploration (report.standard.axe_states),
+        read without loading the rest of each report."""
+        with self._conn() as c:
+            rows = c.execute("SELECT json_extract(report_json, '$.standard.axe_states') FROM runs WHERE parent_id = ? "
+                             "AND report_json IS NOT NULL", (parent_id,)).fetchall()
+        out: list[list[dict[str, Any]]] = []
+        for (raw,) in rows:
+            try:
+                states = json.loads(raw) if raw else []
+            except (TypeError, ValueError):
+                continue
+            if isinstance(states, list):
+                out.append([x for x in states if isinstance(x, dict)])
+        return out
+
     def child_run_ids(self, parent_id: str) -> list[str]:
         with self._conn() as c:
             return [r[0] for r in c.execute("SELECT id FROM runs WHERE parent_id = ?", (parent_id,)).fetchall()]
