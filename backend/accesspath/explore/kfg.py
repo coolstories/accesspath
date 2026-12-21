@@ -735,9 +735,14 @@ def revealed_links(crawler: Any, e: Any) -> list[tuple[str, str]]:
 
 # --------------------------------------------------------------------------------------------- graph verdicts
 
+UNNAMED = {"div", "span", "generic", "control", "group", "section", "li", "img", "svg", "i"}
+
+
 def _name(e: Any, state: Any = None, root: Any = None) -> str:
     """Task names as earlier phases wrote them, so reports read the same."""
     label = (e.label or e.role or "control").strip()[:60]
+    if label.lower() in UNNAMED:
+        label = "unnamed control"  # a bare tag or role is not a name a person would use
     if state is not None and getattr(state, "reveal_fp", None) == e.control_fp:
         return f"Use '{label}' again to close it"
     if root is not None:

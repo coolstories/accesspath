@@ -1,6 +1,6 @@
 import {
   ArrowDown, ArrowUp, ChevronsUpDown, CircleCheck, ExternalLink, Keyboard, MousePointer2, OctagonX, RefreshCw, Route as RouteIcon,
-  Search, ShieldAlert, X,
+  Search, ShieldAlert, ShieldCheck, X,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { api, frameUrl, shotUrl } from '../../lib/api';
@@ -97,6 +97,11 @@ export function FindingsView({ rows, global, selectedId, emptyText }: { rows: Ro
         </div>
         <div style={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
           {rows.length === 0 ? <Empty icon={<ShieldAlert size={28} aria-hidden />} title="No findings">{emptyText || 'Nothing was found to report.'}</Empty>
+            : sorted.length === 0 && !q && sev === 'all' && statuses.length > 0 && statuses.every((x) => x === 'confirmed' || x === 'potential')
+              ? <Empty icon={<ShieldCheck size={28} aria-hidden />} title="No keyboard barriers found"
+                  actions={<button type="button" className="btn sm" onClick={() => setStatuses([])}>Show all {rows.length} results</button>}>
+                  Every task and control this audit settled also worked with only the keyboard. The other results are passes and checks that could not be settled.
+                </Empty>
             : sorted.length === 0 ? <Empty icon={<Search size={28} aria-hidden />} title="No findings match these filters" actions={<button type="button" className="btn sm" onClick={() => { setQ(''); setStatuses([]); setSev('all'); }}>Clear filters</button>}>{rows.length} findings are hidden by the filters.</Empty>
             : (
               <table className="t" aria-label="Findings">

@@ -537,7 +537,8 @@ async def discover_workflows(client: LLMClient, graph: AccessibilityGraph, snaps
             # Nothing proposed even after the re-ask: the page still has a form, so it still has a task. The operator
             # gets a generic intent (do what this page's form is for) and grounds it on the live page; a page with
             # fields is never left untested because the proposer returned nothing.
-            title = (state.headings[0] if state.headings else state.title or "this page").strip()[:80]
+            # Headings carry their level ("h2 Trip Planner"): the task name shows the words only.
+            title = re.sub(r"^h[1-6]?\s+", "", (state.headings[0] if state.headings else state.title or "this page").strip())[:80]
             items = [{"name": f"{GENERIC_INTENT}{title}"[:120],
                       "goal": (f"On the page '{title}', do what its main form is for: fill in what it asks, make each "
                                "required choice, and submit it until the page confirms.")}]

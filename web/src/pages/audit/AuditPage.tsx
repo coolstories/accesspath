@@ -120,7 +120,7 @@ function AuditHeader({ m, loading }: { m: AuditModel; loading: boolean }) {
       <div className="audit-stats" aria-label="Audit progress">
         {stat('Elapsed', m.createdAt ? clock(elapsed) : '—')}
         {stat(m.phase && running ? 'Step' : 'Depth', running ? <span style={{ fontSize: 13 }}>{phaseLabel(m.phase)}</span> : m.depth[0].toUpperCase() + m.depth.slice(1))}
-        {stat(D.pagesFound.label, `${c.pages} · ${c.views}`, `${c.pages} pages · ${c.views} views. ${D.pagesFound.def}`)}
+        {stat(c.views ? D.pagesFound.label : 'Pages found', c.views ? `${c.pages} · ${c.views}` : `${c.pages}`, `${c.pages} pages · ${c.views} views. ${D.pagesFound.def}`)}
         {stat(D.checkedByKeyboard.label, `${c.checkedByKeyboard} / ${c.controlsMapped}`,
           `${c.checkedByKeyboard} of ${c.controlsMapped} controls mapped. ${D.checkedByKeyboard.def} ${D.controlsMapped.def}`)}
         {m.depth !== 'quick' && stat(D.tasksTested.label, c.tasksIdentified != null ? `${c.tasksTested} / ${c.tasksIdentified}` : `${c.tasksTested}`,

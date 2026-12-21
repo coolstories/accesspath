@@ -388,7 +388,8 @@ class BaseAgent:
                 last = StepFailure("timeout", "run deadline exceeded before step completed")
                 break
             try:
-                target = await asyncio.wait_for(self.perform(step), timeout=min(self.ctx.step_timeout_s, remaining))
+                limit = min(self.ctx.step_timeout_s, remaining)
+                target = await asyncio.wait_for(self.perform(step), timeout=limit)
                 result.status = "ok"
                 result.target = target
                 last = None
@@ -425,7 +426,9 @@ class BaseAgent:
                         self.note(f"failure evidence not recorded: {err!r}"[:200])
                 await self.recover(step, exc)
             except asyncio.TimeoutError:
-                last = StepFailure("timeout", f"step exceeded {self.ctx.step_timeout_s:.0f}s")
+                last = StepFailure("timeout", f"step exceeded {self.ctx.step_timeout_s:.0f}s"
+                                   if limit >= self.ctx.step_timeout_s else
+                                   f"run deadline exceeded during the step (after {limit:.0f}s of it)")
                 break
             except (DeadlineExceeded,):
                 last = StepFailure("timeout", "run deadline exceeded")

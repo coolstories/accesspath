@@ -25,7 +25,7 @@ export const FSTATUS: Record<FindingStatus, { label: string; cls: string; icon: 
   potential: { label: 'Potential barrier', cls: 'warning', icon: <TriangleAlert size={14} aria-hidden />, help: 'Failed with the keyboard once but did not fail again when reproduced. Not counted as a barrier.' },
   inconclusive: { label: 'Inconclusive', cls: 'plain', icon: <CircleHelp size={14} aria-hidden />, help: 'The evidence was not enough to decide.' },
   dependent: { label: 'Not tested', cls: 'plain', icon: <CircleDashed size={14} aria-hidden />, help: 'Reachable only through another barrier, so the keyboard could not get here to test it.' },
-  agent_failure: { label: 'Agent failure', cls: 'plain', icon: <CircleDashed size={14} aria-hidden />, help: 'The test itself did not finish (timeout, cancelled, or no independent completion check).' },
+  agent_failure: { label: 'Test did not finish', cls: 'plain', icon: <CircleDashed size={14} aria-hidden />, help: 'The test itself did not finish (timeout, cancelled, or no independent completion check).' },
   site_error: { label: 'Website error', cls: 'warning', icon: <TriangleAlert size={14} aria-hidden />, help: 'The website failed for both agents.' },
   resolved: { label: 'Resolved', cls: 'success', icon: <CircleCheck size={14} aria-hidden />, help: 'A repair was verified on a copy of the source and the task then completed by keyboard.' },
   passed: { label: 'Passed', cls: 'success', icon: <CircleCheck size={14} aria-hidden />, help: 'Both agents completed the task, and the outcome was verified.' },

@@ -75,7 +75,7 @@ function Step({ n, icon, title, children }: { n: number; icon: ReactNode; title:
 function verdictBadge(f: FindingRec) {
   if (f.status === 'confirmed') return <span className="badge danger"><XCircle size={13} aria-hidden />Barrier</span>;
   if (f.status === 'passed' || f.status === 'resolved') return <span className="badge success"><CheckCircle2 size={13} aria-hidden />Works by keyboard</span>;
-  // Anything else: the same words the Findings, Workflows and Graph tabs use for it (Inconclusive, Agent failure, …).
+  // Anything else: the same words the Findings, Workflows and Graph tabs use for it (Inconclusive, Test did not finish, …).
   const st = FSTATUS[f.status];
   return <span className={`badge ${st.cls}`} title={st.help}>{st.icon}{st.label}</span>;
 }
@@ -212,7 +212,7 @@ export function Story({ m }: { m: AuditModel }) {
         <Step n={2} icon={<ListChecks size={18} aria-hidden />} title="Picked everyday tasks to try">
           {tasks.length ? (
             <>
-              <p>From what it saw, it chose {plural(tasks.length, 'task')} a visitor would do here, then tried each one twice: with a mouse and with only the keyboard.
+              <p>From what it saw, it chose {plural(c.tasksTested, 'task')} a visitor would do here{tasks.length > c.tasksTested ? `, plus ${plural(tasks.length - c.tasksTested, 'follow-up check')}` : ''}, then tried each one twice: with a mouse and with only the keyboard.
                 {' '}{plural(passed, 'task')} worked both ways{barriers.length ? `; ${plural(barriers.filter((b) => b.isTask).length, 'task')} did not work by keyboard` : ''}.</p>
               <ul className="story-tasks">{tasks.map((f) => <li key={f.id}><span>{f.name}</span>{verdictBadge(f)}</li>)}</ul>
             </>

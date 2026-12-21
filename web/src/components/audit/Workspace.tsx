@@ -221,12 +221,15 @@ function FramePanel({ title, icon, pf, result, tone, runId, rows }: {
   const [broken, setBroken] = useState<string | null>(null);
   const frame = pf.frame;
   const src = frame && runId ? frameUrl(runId, frame.file) : null;
-  const ok = !!src && broken !== src;
+  // A load the test browser stopped (a held form submission, a link off the site): the browser's own error page is
+  // what the screenshot shows, so say what happened instead.
+  const held = !!frame?.url?.startsWith('chrome-error://');
+  const ok = !!src && broken !== src && !held;
   const r = frame?.focusRect;
   return (
     <section className="bpanel" aria-label={`${title} browser`}>
       <div className="bpanel-head">{icon}{title}<span className="grow" />{frame && <span className={pf.exact ? 'faint' : 'warn'} style={{ fontWeight: 400, fontSize: 12 }}>step {(frame.step ?? 0) + 1}</span>}</div>
-      <div className="bpanel-url"><Globe size={12} aria-hidden /><span className="ellipsis" title={frame?.url ? undefined : 'No address: there is no screenshot for this step'}>{frame?.url || '—'}</span></div>
+      <div className="bpanel-url"><Globe size={12} aria-hidden /><span className="ellipsis" title={frame?.url ? undefined : 'No address: there is no screenshot for this step'}>{held ? 'Held by the test browser' : frame?.url || '—'}</span></div>
       <div className="bpanel-shot">
         {ok ? (
           <>
@@ -238,6 +241,9 @@ function FramePanel({ title, icon, pf, result, tone, runId, rows }: {
             )}
             {pf.note && <span className="shot-note" role="note">{pf.note}</span>}
           </>
+        ) : held ? (
+          <div className="noshot held"><ShieldCheck size={22} aria-hidden /><strong>Held, never sent</strong>
+            <span>The test browser stopped this request: form submissions and links off the site never reach the real site.</span></div>
         ) : <div className="noshot">{src ? 'The screenshot file could not be loaded' : pf.placeholder || 'No screenshot for this step'}</div>}
       </div>
       <div className="bpanel-foot">{rows}</div>

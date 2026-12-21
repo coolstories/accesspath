@@ -25,7 +25,7 @@ from accesspath.analysis.retest import _outcome
 from accesspath.browser.executor import ActionExecutor, ActionGateway, CancelToken, RunCancelled
 from accesspath.browser.observer import Observer
 from accesspath.browser.policy import KEYBOARD_ONLY_POLICY, STANDARD_POLICY
-from accesspath.browser.session import get_browser_manager, origin_of
+from accesspath.browser.session import current_provider, get_browser_manager, origin_of
 from accesspath.config import get_settings
 from accesspath.evaluator.instrument import Evaluator
 from accesspath.models import (
@@ -188,6 +188,17 @@ async def run_agent(
         observer.event_count = lambda: len(log.events)
         evaluator = Evaluator(page, context)
         policy = STANDARD_POLICY if mode == AgentMode.STANDARD else KEYBOARD_ONLY_POLICY
+        if current_provider() != "local":
+            # A remote browser: every key press and every read is a network round trip (live audits on Notte: 137 ms
+            # a Tab press and focus read, against 8 ms locally), so the limits set for a local browser cut the same
+            # work short (a Tab sweep of a 157-stop page). The run's limits are scaled by the measured round trip,
+            # and its clock starts once the remote page is loaded (not while it waited for a remote session).
+            scale, rtt_ms = await remote_time_scale(page)
+            trace.time_scale = scale
+            deadline = time.monotonic() + task.max_duration_s * scale
+            await _emit("note", {"text": f"remote browser: {rtt_ms:.0f} ms a round trip; time limits x{scale:.2f}"})
+        else:
+            scale = 1.0
 
         async def on_action(rec: Any) -> None:
             await _emit("action", {"seq": rec.seq, "t": rec.t, "action": rec.action, "focus": rec.focus_after, "focus_label": rec.focus_label,
@@ -281,6 +292,7 @@ async def run_agent(
             post_step=post_step,
             on_failure=on_failure,
             emit=_emit,
+            step_timeout_s=STEP_TIMEOUT_S * scale,
             extra=dict(agent_extra or {}),
         )
         agent: BaseAgent = StandardAgent(ctx) if mode == AgentMode.STANDARD else KeyboardAgent(ctx)
@@ -412,6 +424,25 @@ async def run_agent(
 
 
 RUN_GRACE_S = 90.0  # how long past its own deadline a run may stay busy before the watchdog stops it
+STEP_TIMEOUT_S = AgentContext.step_timeout_s  # one step's limit with a local browser
+# Remote time scale: 1 + round trip / REMOTE_RTT_REF_MS, at most REMOTE_SCALE_MAX. A key press with its focus read is
+# about three round trips; at the 30-45 ms measured from the cloud deployment to Notte this gives the cap.
+REMOTE_RTT_REF_MS = 20.0
+REMOTE_SCALE_MAX = 3.0
+
+
+async def remote_time_scale(page: Any) -> tuple[float, float]:
+    """(scale for the run's time limits, median round trip in ms) of a remote page: three trivial page calls."""
+    samples: list[float] = []
+    for _ in range(3):
+        t = time.monotonic()
+        try:
+            await bounded(page.evaluate("0"), 10.0)
+        except Exception:
+            return REMOTE_SCALE_MAX, 10000.0  # a page that does not answer a trivial call: the slowest case
+        samples.append((time.monotonic() - t) * 1000.0)
+    rtt = sorted(samples)[1]
+    return min(REMOTE_SCALE_MAX, 1.0 + rtt / REMOTE_RTT_REF_MS), rtt
 POST_RUN_READ_S = 20.0  # bound on each read of the page after the run (final controls, final text)
 
 

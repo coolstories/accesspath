@@ -264,6 +264,9 @@ button.list-item { border: 0; border-bottom: 1px solid var(--border); background
 .bpanel-shot .focusbox { position: absolute; border: 2px solid var(--accent); border-radius: 3px; box-shadow: 0 0 0 9999px rgba(24, 24, 27, 0.08); pointer-events: none; transition: all var(--t) var(--ease); }
 .bpanel-shot .focusbox.fail { border-color: var(--danger); }
 .bpanel-shot .noshot { margin: auto; color: var(--text-2); font-size: 12.5px; padding: 24px; text-align: center; }
+.bpanel-shot .noshot.held { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 280px; }
+.bpanel-shot .noshot.held svg { color: var(--success); }
+.bpanel-shot .noshot.held strong { color: var(--text); font-size: 13.5px; font-weight: 600; }
 .bpanel-shot .shot-note { position: absolute; left: 6px; right: 6px; bottom: 6px; padding: 4px 8px; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); color: var(--text-2); font-size: 11.5px; box-shadow: var(--shadow-pop); }
 .bpanel-foot { padding: 10px 12px; display: grid; gap: 6px; font-size: 12.5px; }
 .bpanel-foot .k { color: var(--text-2); width: 92px; flex: none; }

@@ -162,3 +162,51 @@ async def test_over_a_remote_context_the_submission_is_intercepted_and_never_rec
         assert tr.submissions[-1]["intercepted"] is True
         state = httpx.get(f"{get_settings().bench_origin}/sites/api/state/{run_id}-{mode.value}").json()
         assert state["submissions"] == []
+
+
+@pytest.mark.browser
+async def test_over_a_remote_context_the_run_limits_are_scaled_and_recorded(bench_server, remote_browser, monkeypatch) -> None:
+    from accesspath import orchestrator
+    from accesspath.browser.executor import CancelToken
+    from accesspath.models import AgentMode, CompletionCondition, TaskDefinition, TaskStep
+    from accesspath.orchestrator import new_run_id, run_agent
+
+    seen: list = []
+
+    async def fake_scale(page):
+        seen.append(page)
+        return 2.5, 40.0
+
+    monkeypatch.setattr(orchestrator, "remote_time_scale", fake_scale)
+    url = get_settings().bench_origin + "/sites/t6-shown/badge-preview"
+    task = TaskDefinition(id="remote-scale", title="t", objective="order a badge", start_url=url,
+                          steps=[TaskStep(action="fill", target="Name on badge", value="Sam Example"),
+                                 TaskStep(action="activate", target="Order badge")],
+                          allowed_path_prefix="/sites/", completion=CompletionCondition(submission=True), max_duration_s=60)
+    tr = await run_agent(task, AgentMode.KEYBOARD, run_id=new_run_id(), artifacts_dir=None, cancel=CancelToken(),
+                         screenshots="none", axe=False)
+    assert tr.status.value == "completed", tr.status_reason
+    assert seen and tr.time_scale == 2.5
+
+
+@pytest.mark.browser
+async def test_a_local_run_keeps_its_limits(bench_server, monkeypatch) -> None:
+    from accesspath import orchestrator
+    from accesspath.browser.executor import CancelToken
+    from accesspath.models import AgentMode, CompletionCondition, TaskDefinition, TaskStep
+    from accesspath.orchestrator import new_run_id, run_agent
+
+    async def never(page):
+        raise AssertionError("a local browser is not measured")
+
+    monkeypatch.setattr(orchestrator, "remote_time_scale", never)
+    assert orchestrator.current_provider() == "local"
+    url = get_settings().bench_origin + "/sites/t6-shown/badge-preview"
+    task = TaskDefinition(id="local-scale", title="t", objective="order a badge", start_url=url,
+                          steps=[TaskStep(action="fill", target="Name on badge", value="Sam Example"),
+                                 TaskStep(action="activate", target="Order badge")],
+                          allowed_path_prefix="/sites/", completion=CompletionCondition(submission=True), max_duration_s=60)
+    tr = await run_agent(task, AgentMode.KEYBOARD, run_id=new_run_id(), artifacts_dir=None, cancel=CancelToken(),
+                         screenshots="none", axe=False)
+    assert tr.status.value == "completed", tr.status_reason
+    assert tr.time_scale == 1.0

@@ -388,6 +388,8 @@ class RunTrace(BaseModel):
     final_controls: list[dict[str, Any]] = Field(default_factory=list)
     # A run with no completion condition (an outcome-learning run): the page's text lines before and after.
     observed: dict[str, Any] | None = None
+    # How much the run's time limits were scaled for a remote browser's round trips (1.0: a local browser).
+    time_scale: float = 1.0
 
     @property
     def key_presses(self) -> int:
