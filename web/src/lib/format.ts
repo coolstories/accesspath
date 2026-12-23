@@ -70,3 +70,12 @@ export function pageTitle(title: string, url: string): string {
   const p = pathOf(url);
   return p === '/' ? 'Home' : p;
 }
+
+/** Engine reasons in plain words where they use internal check names (the meaning is unchanged). */
+export function plainReason(s: string | null | undefined): string {
+  if (!s) return '';
+  return s
+    .replace(/ambiguous: all steps finished but Failed checks: submission/gi, 'unclear: every step ran, but the page showed no sign that the task was done')
+    .replace(/all steps finished but Failed checks: submission/gi, 'every step ran, but the page showed no sign that the task was done')
+    .replace(/Failed checks: submission/gi, 'the page showed no sign that the task was done');
+}

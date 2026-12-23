@@ -10,9 +10,10 @@ import { useShell } from '../components/shell/Shell';
 import { Empty, Segmented, Tooltip } from '../components/ui';
 import { api, frameUrl, type AuditRecord } from '../lib/api';
 import { isRunning, type AuditModel } from '../lib/audit';
-import { dateTime, duration, host, pct, usd } from '../lib/format';
+import { dateTime, duration, host, pct, plainReason, usd } from '../lib/format';
 import { useTheme } from '../lib/prefs';
 import { href, navigate, setQuery, type Route } from '../lib/router';
+import { hostWord, isCloud, useConfig } from '../lib/config';
 import { useAudit } from '../lib/useAudit';
 import { useModels } from '../lib/useModels';
 import { StatusChip } from './audit/AuditPage';
@@ -153,6 +154,7 @@ function FailureList({ rows, render }: { rows: any[]; render: (r: any) => ReactN
 
 export function BenchmarksPage() {
   useShell([{ label: 'Benchmarks' }]);
+  const cfg = useConfig();
   const [data, setData] = useState<{ available: boolean; blocks: any[]; missing: string[] } | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => { api.benchmarks().then(setData).catch((e) => setErr(e.message)); }, []);
@@ -168,7 +170,7 @@ export function BenchmarksPage() {
       <div className="page-head"><div><h1>Benchmarks</h1><p>Every number here is read from a stored report. Development data and first runs on unseen data are kept apart, and failures are shown.</p></div></div>
       {err && <div className="alert danger"><OctagonX size={16} aria-hidden />{err}</div>}
       {!data && !err && <div className="empty"><LoaderCircle size={22} className="spin" aria-hidden /></div>}
-      {data && !data.available && <Empty title="No benchmark reports on this computer">Run the benchmarks to create them.</Empty>}
+      {data && !data.available && <Empty title={`No benchmark reports on ${hostWord(cfg)}`}>{isCloud(cfg) ? 'The benchmark reports are kept with the source code, not on this public server.' : 'Run the benchmarks to create them.'}</Empty>}
       {data?.missing?.length ? <div className="alert warning" style={{ marginBottom: 8 }}><TriangleAlert size={16} aria-hidden />Not found: {data.missing.join(', ')}</div> : null}
 
       {sc && (
@@ -284,12 +286,11 @@ export function DemoPage({ route }: { route: Route }) {
 }
 
 function DemoStart() {
-  const [cfg, setCfg] = useState<Record<string, any> | null>(null);
+  const cfg = useConfig();
   const [past, setPast] = useState<AuditRecord[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => {
-    api.config().then(setCfg).catch(() => setCfg({}));
     api.audits(200).then((rows) => setPast(rows.filter((r) => r.start_url.includes('/sites/portal-') && r.status === 'finished'))).catch(() => undefined);
   }, []);
   const origin = cfg?.bench_origin;
@@ -301,6 +302,17 @@ function DemoStart() {
       navigate(`/demo?a=${r.exploration_id}`);
     } catch (e) { setErr((e as Error).message); setBusy(null); }
   };
+  if (isCloud(cfg)) {
+    return (
+      <div className="page" style={{ maxWidth: 980 }}>
+        <div className="page-head"><div><h1>Demo</h1></div></div>
+        <Empty icon={<Play size={28} aria-hidden />} title="The demo runs on a local install"
+          actions={<><a className="btn primary" href={href('/new')}>Audit a website</a><a className="btn" href={href('/audits')}>See past audits</a></>}>
+          The demo audits a synthetic clinic portal served by AccessPath itself, which this public server does not run. Audit a public website instead, or replay a past audit with Play Live.
+        </Empty>
+      </div>
+    );
+  }
   return (
     <div className="page" style={{ maxWidth: 980 }}>
       <div className="page-head"><div><h1>Demo</h1><p>A real audit of a synthetic clinic portal that runs on this computer. Its barriers were built in on purpose; no real site is visited.</p></div></div>
@@ -382,10 +394,10 @@ function DemoRun({ id, replay }: { id: string; replay: number }) {
 export function SettingsPage() {
   useShell([{ label: 'Settings' }]);
   const [theme, setTheme] = useTheme();
-  const [cfg, setCfg] = useState<Record<string, any> | null>(null);
+  const cfg = useConfig();
+  const cloud = isCloud(cfg);
   const [usage, setUsage] = useState<Record<string, any> | null>(null);
   useEffect(() => {
-    api.config().then(setCfg).catch(() => setCfg({}));
     api.usage().then(setUsage).catch(() => setUsage({}));
   }, []);
   const llm = cfg?.llm || {};
@@ -409,7 +421,7 @@ export function SettingsPage() {
       </section>
       <section className="form-section"><div className="about"><h2>Browsers</h2></div>
         <dl className="kv">
-          <dt><Monitor size={13} aria-hidden /> This computer</dt><dd>{yes(true, 'Available (default)', '')}</dd>
+          {!cloud && <><dt><Monitor size={13} aria-hidden /> This computer</dt><dd>{yes(true, 'Available (default)', '')}</dd></>}
           <dt><Cloud size={13} aria-hidden /> Notte cloud</dt><dd>{cfg ? yes(!!cfg.notte_configured, 'Configured', 'NOTTE_API_KEY not set') : '…'}</dd>
         </dl>
       </section>
@@ -426,9 +438,9 @@ export function SettingsPage() {
           <span><kbd>Tab</kbd></span><span>Move between graph nodes; <kbd>Enter</kbd> inspects one</span>
         </div>
       </section>
-      <section className="form-section"><div className="about"><h2>Lab</h2><p>The original research console.</p></div>
-        <a className="btn" href="/lab/">Open the lab</a>
-      </section>
+      {cfg && !cloud && <section className="form-section"><div className="about"><h2>Lab</h2><p>The original research console.</p></div>
+        <div><a className="btn" href="/lab/">Open the lab</a></div>
+      </section>}
     </div>
   );
 }
@@ -439,7 +451,10 @@ export function RunPage({ id }: { id: string }) {
   const [run, setRun] = useState<Record<string, any> | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [mode, setMode] = useState<'standard' | 'keyboard'>('keyboard');
-  useShell([{ label: 'Tasks' }, { label: run?.task?.title || id }], null, [run?.task?.title]);
+  const parent: string | null = run?.parent_id || null;
+  useShell(parent
+    ? [{ label: 'Audits', to: '/audits' }, { label: run?.task?.start_url ? host(run.task.start_url) : 'Audit', to: `/audits/${parent}/workflows` }, { label: run?.task?.title || id }]
+    : [{ label: 'Tasks' }, { label: run?.task?.title || id }], null, [run?.task?.title, parent]);
   useEffect(() => {
     let alive = true;
     let t: number | undefined;
@@ -451,7 +466,7 @@ export function RunPage({ id }: { id: string }) {
     load();
     return () => { alive = false; window.clearTimeout(t); };
   }, [id]);
-  if (err) return <div className="page"><Empty title="This task run could not be opened">{err}</Empty></div>;
+  if (err) return <div className="page"><Empty level={1} title="This task run could not be opened">{err}</Empty></div>;
   if (!run) return <div className="empty"><LoaderCircle size={22} className="spin" aria-hidden /></div>;
   const running = ['queued', 'running', 'planning'].includes(run.status);
   const rep = run.report || {};
@@ -475,13 +490,13 @@ export function RunPage({ id }: { id: string }) {
     <div className="page">
       <div className="page-head">
         <div><h1>{run.task?.title || 'Task'}</h1><p className="mono">{run.task?.start_url}</p></div>
-        <StatusChip status={running ? 'running' : runningStatus} />
+        {(running || !verdict) && <StatusChip status={running ? 'running' : runningStatus} />}
       </div>
       {running && <div className="alert info"><LoaderCircle size={16} className="spin" aria-hidden />Both agents are working on the task. This page updates by itself.</div>}
       {verdict && (
         <div className={`alert ${verdict === 'barrier_confirmed' ? 'danger' : verdict === 'no_barrier' ? '' : 'warning'}`}>
           {verdict === 'barrier_confirmed' ? <OctagonX size={16} aria-hidden /> : verdict === 'no_barrier' ? <CircleCheck size={16} aria-hidden className="ok" /> : <TriangleAlert size={16} aria-hidden />}
-          <span><b>{vText[verdict] || verdict}.</b> {rep.verdict_reason || run.verdict_reason}</span>
+          <span><b>{vText[verdict] || verdict}.</b> {plainReason(rep.verdict_reason || run.verdict_reason)}</span>
         </div>
       )}
       <div className="ba" style={{ marginTop: 16 }}>
@@ -492,7 +507,7 @@ export function RunPage({ id }: { id: string }) {
             <div key={k} className={`ba-card ${st ? st.tone : 'neutral'}`}>
               <div className="h row" style={{ gap: 6 }}>{k === 'standard' ? <MousePointer2 size={13} aria-hidden /> : <Keyboard size={13} aria-hidden />}{k === 'standard' ? 'Mouse agent' : 'Keyboard-only agent'}</div>
               <div className="v">{st ? st.t : running ? 'Working…' : 'No result'}</div>
-              {a.status_reason && <div className="d">{a.status_reason}</div>}
+              {a.status_reason && <div className="d">{plainReason(a.status_reason)}</div>}
             </div>
           );
         })}

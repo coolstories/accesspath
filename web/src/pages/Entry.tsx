@@ -6,10 +6,12 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { useShell } from '../components/shell/Shell';
 import { Empty, Metric, SeverityBadge, Tooltip } from '../components/ui';
 import { StatusChip } from './audit/AuditPage';
+import { repairRows } from '../components/report/Repairs';
 import { ApiError, api, type AuditRecord, type Depth, type RepoInfo } from '../lib/api';
 import { ago, dateTime, duration, host } from '../lib/format';
 import { href, navigate, type Route } from '../lib/router';
 import { useModels } from '../lib/useModels';
+import { hostWord, isCloud, useConfig } from '../lib/config';
 
 const DEPTH: Record<Depth, { label: string; icon: ReactNode; d: string; ai: boolean }> = {
   quick: { label: 'Quick', icon: <Zap size={16} aria-hidden />, ai: false,
@@ -29,9 +31,11 @@ export function Overview() {
   const finished = models.filter((m) => m.status === 'finished' || m.status === 'cancelled');
   const confirmed = finished.flatMap((m) => m.findings.filter((f) => f.status === 'confirmed').map((f) => ({ f, m })));
   const auditsWithBarriers = new Set(confirmed.map((x) => x.m.id)).size;
-  const fixes = finished.flatMap((m) => Object.values(m.fixes));
+  // The same repairs the Repairs page lists, so both pages give the same count.
+  const fixes = repairRows(finished).map(({ r, m }) => ({ m, findingId: r.findingId, verified: r.kind === 'browser_verified' || r.kind === 'source_verified' }));
+  const fixedIds = new Set(fixes.filter((x) => x.verified).map((x) => `${x.m.id}:${x.findingId}`));
   const tasks = finished.flatMap((m) => m.findings.filter((f) => f.isTask));
-  const unresolved = confirmed.filter(({ f, m }) => !(m.fixes[f.id]?.verified) && !f.repair?.verified)
+  const unresolved = confirmed.filter(({ f, m }) => !fixedIds.has(`${m.id}:${f.id}`) && !(m.fixes[f.id]?.verified) && !f.repair?.verified)
     .sort((a, b) => ({ critical: 0, serious: 1, moderate: 2 }[a.f.severity] - { critical: 0, serious: 1, moderate: 2 }[b.f.severity])).slice(0, 6);
   const start = (e: FormEvent) => { e.preventDefault(); navigate(`/new${url.trim() ? `?url=${encodeURIComponent(url.trim())}` : ''}`); };
 
@@ -64,7 +68,7 @@ export function Overview() {
 
       <div className="metrics" style={{ marginTop: 20 }}>
         <Metric label="Confirmed barriers" icon={<OctagonX size={13} aria-hidden className="bad" />} value={loading ? '—' : confirmed.length} sub={`in ${auditsWithBarriers} of ${finished.length} recent audits`} />
-        <Metric label="Fixes verified" icon={<ShieldCheck size={13} aria-hidden className="ok" />} value={loading ? '—' : <>{fixes.filter((x) => x.verified).length}<small>of {fixes.length}</small></>} sub="checked in the test browser" />
+        <Metric label="Fixes verified" icon={<ShieldCheck size={13} aria-hidden className="ok" />} value={loading ? '—' : <>{fixes.filter((x) => x.verified).length}<small>of {fixes.length}</small></>} sub={fixes.length ? 'repairs that passed the keyboard re-test' : 'no repairs written yet'} />
         <Metric label="Tasks tested" icon={<ListChecks size={13} aria-hidden />} value={loading ? '—' : tasks.length} sub={`${tasks.filter((t) => t.keyboardCompleted).length} completed by keyboard`} />
         <Metric label="Audits" icon={<Search size={13} aria-hidden />} value={list ? list.length : '—'} sub={list?.some((r) => r.status === 'running') ? `${list.filter((r) => r.status === 'running').length} running now` : 'none running'} />
       </div>
@@ -134,7 +138,7 @@ export function AuditTable({ rows, compact, loading }: { rows: AuditRecord[]; co
     <div style={{ overflow: 'auto' }}>
       <table className="t">
         <caption className="sr-only">Audits</caption>
-        <thead><tr><th scope="col">Site</th>{!compact && <th scope="col">Address</th>}<th scope="col">Started</th><th scope="col">Scope</th><th scope="col">Status</th><th scope="col">Barriers</th>{!compact && <th scope="col">Duration</th>}{anyActive && <th scope="col"><span className="sr-only">Actions</span></th>}</tr></thead>
+        <thead><tr><th scope="col">Site</th>{!compact && <th scope="col">Address</th>}<th scope="col">Started</th><th scope="col" className="hide-sm">Scope</th><th scope="col">Status</th><th scope="col">Barriers</th>{!compact && <th scope="col">Duration</th>}{anyActive && <th scope="col"><span className="sr-only">Actions</span></th>}</tr></thead>
         <tbody>
           {rows.map((r) => {
             const s = r.summary || {};
@@ -145,7 +149,7 @@ export function AuditTable({ rows, compact, loading }: { rows: AuditRecord[]; co
                 <td><a className="rowlink" href={href(`/audits/${r.id}`)} onClick={(e) => e.stopPropagation()}>{host(r.start_url)}</a></td>
                 {!compact && <td className="mono faint ellipsis" style={{ maxWidth: 300 }}>{r.start_url}</td>}
                 <td className="faint"><Tooltip text={dateTime(r.created_at * 1000)}><span>{ago(r.created_at * 1000)}</span></Tooltip></td>
-                <td className="faint">{depth ?? '—'}{r.provider === 'notte' ? ' · Notte' : ''}{s.states != null ? ` · ${s.states} pages` : ''}</td>
+                <td className="faint hide-sm">{depth ?? '—'}{r.provider === 'notte' ? ' · Notte' : ''}{s.states != null ? ` · ${s.states} pages` : ''}</td>
                 <td><StatusChip status={status === 'cancelled' && hitTimeLimit(r) ? 'timelimit' : status} /></td>
                 <td className="num">{s.barriers_confirmed != null ? <span className={s.barriers_confirmed ? 'bad' : 'ok'}>{s.barriers_confirmed}</span> : <span className="faint">—</span>}</td>
                 {!compact && <td className="faint num">{s.duration_s != null ? duration(s.duration_s * 1000) : r.finished_at && r.status !== 'cancelled' ? duration((r.finished_at - r.created_at) * 1000) : '—'}</td>}
@@ -166,6 +170,7 @@ export function HistoryPage() {
   const [rows, setRows] = useState<AuditRecord[] | null>(null);
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('results');
+  const cfg = useConfig();
   useEffect(() => {
     let alive = true;
     let t: number | undefined;
@@ -184,7 +189,7 @@ export function HistoryPage() {
   const hidden = status === 'results' ? (rows || []).filter((r) => !hasResults(r)).length : 0;
   return (
     <div className="page">
-      <div className="page-head"><div><h1>Audit history</h1><p>{rows ? `${rows.length} audits on this computer` : 'Loading…'}</p></div><a className="btn primary" href={href('/new')}><Plus size={15} aria-hidden />New audit</a></div>
+      <div className="page-head"><div><h1>Audit history</h1><p>{rows ? `${rows.length} audit${rows.length === 1 ? '' : 's'} on ${hostWord(cfg)}` : 'Loading…'}</p></div><a className="btn primary" href={href('/new')}><Plus size={15} aria-hidden />New audit</a></div>
       <div className="panel">
         <div className="toolbar" style={{ borderRadius: '8px 8px 0 0' }}>
           <div className="search"><Search size={14} aria-hidden /><input className="input" placeholder="Filter by address" aria-label="Filter audits by address" value={q} onChange={(e) => setQ(e.target.value)} /></div>
@@ -208,7 +213,8 @@ type Goal = 'explore' | 'task';
 
 export function NewAudit({ route }: { route: Route }) {
   useShell([{ label: 'New audit' }]);
-  const [cfg, setCfg] = useState<Record<string, any> | null>(null);
+  const cfg = useConfig();
+  const cloud = isCloud(cfg);
   const [source, setSource] = useState<Source>('url');
   const [url, setUrl] = useState(route.query.get('url') || '');
   const [goal, setGoal] = useState<Goal>('explore');
@@ -228,7 +234,12 @@ export function NewAudit({ route }: { route: Route }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { api.config().then(setCfg).catch(() => setCfg({})); }, []);
+  // The public deployment has no local browser, repositories, single-task runs or Deep depth (it runs as Standard).
+  useEffect(() => {
+    if (!cloud) return;
+    setProvider('notte'); setSource('url'); setGoal('explore');
+    if (depth === 'deep') setDepth('standard');
+  }, [cloud]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const needsUrl = source !== 'repo' || goal === 'task';
   const needsRepo = source !== 'url';
@@ -249,6 +260,9 @@ export function NewAudit({ route }: { route: Route }) {
   if (needsUrl && origin && !preAuthorized && !authorized) problems.push('Confirm that you may test this site.');
   if ((goal === 'task' || depth !== 'quick') && !aiReady) problems.push('This needs the AI, which is not configured on the server.');
   if (goal === 'task' && objective.trim().length < 8) problems.push('Describe the task in a sentence.');
+
+  const problemKey = problems.join('|');
+  useEffect(() => { setErr(null); }, [problemKey]); // a stale message goes once the form changes
 
   const loadGithub = async () => {
     setRepoBusy(true); setRepoErr(null);
@@ -285,17 +299,17 @@ export function NewAudit({ route }: { route: Route }) {
     <form className="page" style={{ maxWidth: 980 }} onSubmit={submit} noValidate>
       <div className="page-head"><div><h1>New audit</h1><p>Two browsers go through your site, one with a mouse and one with only the keyboard. Every difference is checked twice before it is reported.</p></div></div>
 
-      <Section title="What to test" about="A live website, your source code, or both. With source code, fixes point at the file and line.">
-        <ChoiceRow label="Input" value={source} onChange={(v) => setSource(v as Source)} options={[
+      <Section title="What to test" about={cloud ? 'A public website you own or may test.' : 'A live website, your source code, or both. With source code, fixes point at the file and line.'}>
+        {!cloud && <ChoiceRow label="Input" value={source} onChange={(v) => setSource(v as Source)} options={[
           { value: 'url', icon: <Globe size={16} />, t: 'Website', d: 'A URL you own or may test' },
           { value: 'repo', icon: <Code2 size={16} />, t: 'Repository', d: 'A static site from GitHub or a .zip' },
           { value: 'both', icon: <Layers size={16} />, t: 'Both', d: 'Test the URL, locate fixes in the code' },
-        ]} />
+        ]} />}
         {needsUrl && (
-          <div className="field" style={{ marginTop: 16 }}>
+          <div className="field" style={{ marginTop: cloud ? 0 : 16 }}>
             <label htmlFor="url">Website address</label>
             <input id="url" className="input" inputMode="url" autoComplete="url" placeholder="https://your-site.example" value={url} onChange={(e) => setUrl(e.target.value)} aria-describedby="url-hint" />
-            <span id="url-hint" className="hint">Only pages on <span className="mono">{origin || 'this origin'}</span> are visited. Forms that would buy, book, send or delete are never submitted.</span>
+            <span id="url-hint" className="hint">Only pages on {origin ? <span className="mono">{origin}</span> : 'the site you enter'} are visited. Forms that would buy, book, send or delete are never submitted.</span>
           </div>
         )}
         {needsRepo && (
@@ -335,7 +349,7 @@ export function NewAudit({ route }: { route: Route }) {
         )}
       </Section>
 
-      <Section title="Goal" about="Explore the whole site, or check one thing a person needs to do.">
+      {!cloud && <Section title="Goal" about="Explore the whole site, or check one thing a person needs to do.">
         <ChoiceRow label="Goal" value={goal} onChange={(v) => setGoal(v as Goal)} options={[
           { value: 'explore', icon: <Search size={16} />, t: 'Explore the whole site', d: 'Map every page and control and test what people come to do' },
           { value: 'task', icon: <ListChecks size={16} />, t: 'Test one task', d: 'Describe it; both agents attempt it and the results are compared', disabled: !aiReady, why: 'Needs the AI' },
@@ -347,12 +361,12 @@ export function NewAudit({ route }: { route: Route }) {
             <span className="hint">The AI plans the steps from the page. Nothing is submitted for real.</span>
           </div>
         )}
-      </Section>
+      </Section>}
 
       {goal === 'explore' && (
-        <Section title="Depth" about="How far the audit goes. Quick needs no AI unless a repository is given.">
-          <ChoiceRow label="Depth" value={depth} onChange={(v) => setDepth(v as Depth)} options={(Object.keys(DEPTH) as Depth[]).map((k) => ({
-            value: k, icon: DEPTH[k].icon, t: DEPTH[k].label, d: DEPTH[k].d, disabled: DEPTH[k].ai && !aiReady, why: 'Needs the AI (not configured)',
+        <Section title="Depth" about={cloud ? 'How far the audit goes. Quick needs no AI.' : 'How far the audit goes. Quick needs no AI unless a repository is given.'}>
+          <ChoiceRow label="Depth" value={depth} onChange={(v) => setDepth(v as Depth)} options={(Object.keys(DEPTH) as Depth[]).filter((k) => !(cloud && k === 'deep')).map((k) => ({
+            value: k, icon: DEPTH[k].icon, t: DEPTH[k].label, d: cloud ? DEPTH[k].d.replace(/ No AI, except to suggest edits to a repository’s files\./, ' No AI.') : DEPTH[k].d, disabled: DEPTH[k].ai && !aiReady, why: 'Needs the AI (not configured)',
           }))} />
         </Section>
       )}
@@ -371,7 +385,7 @@ export function NewAudit({ route }: { route: Route }) {
       {needsUrl && origin && (
         <Section title="Permission" about="AccessPath only visits sites you are allowed to test.">
           {preAuthorized ? (
-            <div className="alert"><ShieldCheck size={16} aria-hidden className="ok" /><span><span className="mono">{origin}</span> is already on this computer’s list of sites you may test.</span></div>
+            <div className="alert"><ShieldCheck size={16} aria-hidden className="ok" /><span><span className="mono">{origin}</span> is already on {hostWord(cfg)}’s list of sites you may test.</span></div>
           ) : (
             <label className="check">
               <input type="checkbox" checked={authorized} onChange={(e) => setAuthorized(e.target.checked)} />
@@ -397,10 +411,10 @@ export function NewAudit({ route }: { route: Route }) {
           </div>
           <div className="field" style={{ gridColumn: '1 / -1' }}>
             <span className="label">Browser</span>
-            <ChoiceRow label="Browser engine" value={provider} onChange={(v) => setProvider(v as 'local' | 'notte')} options={[
+            {cloud ? <p className="muted" style={{ fontSize: 13 }}><Cloud size={14} aria-hidden style={{ verticalAlign: -2, marginRight: 6 }} />Audits on this server run in Notte’s cloud browser.</p> : <ChoiceRow label="Browser engine" value={provider} onChange={(v) => setProvider(v as 'local' | 'notte')} options={[
               { value: 'local', icon: <Monitor size={16} />, t: 'This computer', d: 'Chromium runs locally. Required for local addresses and repositories.' },
               { value: 'notte', icon: <Cloud size={16} />, t: 'Notte cloud browser', d: 'Runs in Notte’s cloud. Public sites only.', disabled: !cfg?.notte_configured, why: 'NOTTE_API_KEY is not set' },
-            ]} />
+            ]} />}
           </div>
           <dl className="kv" style={{ gridColumn: '1 / -1', gridTemplateColumns: '140px 1fr', fontSize: 12.5 }}>
             <dt>AI model</dt><dd>{cfg?.llm?.model || (cfg ? 'Not configured' : '…')} <span className="faint">(set on the server)</span></dd>
@@ -413,7 +427,8 @@ export function NewAudit({ route }: { route: Route }) {
         <span className="muted grow" style={{ fontSize: 12.5 }}>
           {goal === 'task' ? 'One task, attempted by both agents.' : <>At most {effStates} pages and views{depth !== 'quick' ? ` · ${effWf} tasks` : ''} · {crawlMin || crawlDefault} min crawl{maxUsd ? ` · $${Number(maxUsd).toFixed(2)} AI` : depth === 'quick' ? (repo ? ' · AI only for source edits' : ' · no AI') : ''}</>}
         </span>
-        {err && <span className="bad row" role="alert" style={{ fontSize: 12.5, gap: 6 }}><CircleAlert size={14} aria-hidden />{err}</span>}
+        {err ? <span className="bad row" role="alert" style={{ fontSize: 12.5, gap: 6 }}><CircleAlert size={14} aria-hidden />{err}</span>
+          : problems.length > 0 && <span className="faint" style={{ fontSize: 12.5 }}>{problems[0]}</span>}
         <button type="submit" className="btn primary" disabled={busy} aria-disabled={problems.length > 0} title={problems[0]}>
           {busy ? <LoaderCircle size={15} className="spin" aria-hidden /> : <Play size={15} aria-hidden />}{busy ? 'Starting…' : goal === 'task' ? 'Test the task' : 'Start audit'}
         </button>
@@ -454,7 +469,7 @@ function ChoiceRow({ label, value, onChange, options }: {
           tabIndex={o.value === value ? 0 : -1} onClick={() => !o.disabled && onChange(o.value)} onKeyDown={(e) => onKey(e, i)}
           style={o.disabled ? { opacity: 0.55, cursor: 'not-allowed' } : undefined}>
           {o.icon}
-          <div><div className="t">{o.t}</div><div className="d">{o.disabled && o.why ? o.why : o.d}</div></div>
+          <div><div className="t">{o.t}</div><div className="d">{o.d}</div>{o.disabled && o.why && <div className="d warn" style={{ marginTop: 4 }}>{o.why}</div>}</div>
         </button>
       ))}
     </div>

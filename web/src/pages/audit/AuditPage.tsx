@@ -1,4 +1,4 @@
-import { ChevronDown, Clock, Download, FileJson, FileSpreadsheet, History, LoaderCircle, Pause, Play, Printer, RotateCcw, ShieldAlert, Square } from 'lucide-react';
+import { ChevronDown, CircleAlert, Clock, OctagonX, Download, FileJson, FileSpreadsheet, History, LoaderCircle, Pause, Play, Printer, RotateCcw, ShieldAlert, Square } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LogBody, LogTabs, Workspace } from '../../components/audit/Workspace';
 import { GraphView } from '../../components/graph/GraphView';
@@ -13,6 +13,7 @@ import { api, exportUrl } from '../../lib/api';
 import { type AuditModel, COUNT_DEFS, auditCounts, isRunning, phaseLabel } from '../../lib/audit';
 import { clock, dateTime, host, usd } from '../../lib/format';
 import { navigate, type Route } from '../../lib/router';
+import { hostWord, useConfig } from '../../lib/config';
 import { type ReplayPlayer, useAudit } from '../../lib/useAudit';
 
 export type AuditTab = 'live' | 'story' | 'summary' | 'workflows' | 'graph' | 'findings' | 'repairs' | 'checks' | 'impact' | 'logs';
@@ -31,8 +32,12 @@ export function StatusChip({ status }: { status: string }) {
 }
 
 export function AuditPage({ id, route }: { id: string; route: Route }) {
-  const speed = Number(route.query.get('replay')) || 0;
-  const { model: m, loading, error, player } = useAudit(id, { replaySpeed: speed });
+  const asked = Number(route.query.get('replay')) || 0;
+  const { model: m, loading, error, player } = useAudit(id, { replaySpeed: asked });
+  // Play Live on an audit with no stored event log: say so and show the audit as it is.
+  const noRecording = asked > 0 && !loading && !player;
+  const speed = noRecording ? 0 : asked;
+  const cfg = useConfig();
   const running = isRunning(m);
   const requested = route.parts[2] as AuditTab | undefined;
   const tab: AuditTab = requested && LABEL[requested] ? requested : running ? 'live' : 'story';
@@ -44,9 +49,9 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
   const hasTasks = m.depth !== 'quick' || m.findings.some((f) => f.isTask);
 
   useShell(
-    [{ label: 'Audits', to: '/audits' }, { label: site, to: `/audits/${id}` }, { label: LABEL[tab] }],
+    [{ label: 'Audits', to: '/audits' }, { label: site, to: `/audits/${id}` }, { label: tab === 'live' && !running ? 'Investigation' : LABEL[tab] }],
     <AuditActions m={m} replaying={speed > 0} />,
-    [site, tab, m.status, m.version > 0],
+    [site, tab, m.status, m.version > 0, m.recorded, speed],
   );
 
   const tabs = (['live', 'story', 'summary', ...(hasTasks ? ['workflows'] : []), 'graph', 'findings', 'repairs', 'checks', 'impact', 'logs'] as AuditTab[]).map((t) => ({
@@ -57,21 +62,29 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
   }));
 
   if (error && !m.record) {
-    return <div className="page"><Empty icon={<ShieldAlert size={28} aria-hidden />} title="This audit could not be opened" actions={<a className="btn" href="#/audits">All audits</a>}>{error}</Empty></div>;
+    return <div className="page"><Empty icon={<ShieldAlert size={28} aria-hidden />} level={1} title="This audit could not be opened" actions={<a className="btn" href="#/audits">All audits</a>}>{error}</Empty></div>;
   }
   return (
     <div className="audit">
       <AuditHeader m={m} loading={loading} />
       {speed > 0 && <ReplayBar m={m} player={player} />}
+      {noRecording && <div className="queue-banner" role="status"><History size={14} aria-hidden />This audit has no stored recording, so it cannot be played back. Its results are shown instead.</div>}
       {m.status === 'queued' && !speed && (
         <div className="queue-banner" role="status">
-          <Clock size={14} aria-hidden />Waiting in line: one audit runs at a time on this computer, and this one starts by itself when the current audit finishes. Stop removes it from the line; nothing has run yet.
+          <Clock size={14} aria-hidden />Waiting in line: one audit runs at a time on {hostWord(cfg)}, and this one starts by itself when the current audit finishes. Stop removes it from the line; nothing has run yet.
         </div>
       )}
       {running && <div className="progress indeterminate" role="progressbar" aria-label="Audit in progress" />}
+      {!running && !speed && m.record && (m.status === 'error' || m.status === 'cancelled') && (
+        <div className={`stop-banner ${m.status === 'error' ? 'danger' : 'warning'}`} role="status">
+          {m.status === 'error' ? <OctagonX size={14} aria-hidden /> : <CircleAlert size={14} aria-hidden />}
+          <span><b>{m.status === 'error' ? 'This audit stopped early.' : 'This audit was stopped before it finished.'}</b>{' '}
+            {m.error ? `${m.error.trim()}${/[.!?]$/.test(m.error.trim()) ? '' : '.'} ` : ''}{m.error && /\bkept\b/i.test(m.error) ? 'Anything not reached was not tested.' : 'Results gathered before then are shown; anything not reached was not tested.'}</span>
+        </div>
+      )}
       {m.handoff?.status === 'waiting' && <Handoff m={m} />}
       <Tabs idBase="audit" label="Audit sections" tabs={tabs} value={tab} onChange={(t) => navigate(`/audits/${id}/${t}${speed ? `?replay=${speed}` : ''}`)} />
-      <div id="audit-panel" role="tabpanel" aria-labelledby={`audit-tab-${tab}`} className={`tabpanel${['live', 'graph', 'findings', 'repairs', 'logs'].includes(tab) ? ' fill' : ''}`}>
+      <div id="audit-panel" role="tabpanel" tabIndex={0} aria-labelledby={`audit-tab-${tab}`} className={`tabpanel${['live', 'graph', 'findings', 'repairs', 'logs'].includes(tab) ? ' fill' : ''}`}>
         {loading && !m.record ? <div className="empty"><LoaderCircle size={22} className="spin" aria-hidden /><p>Loading the audit…</p></div> : (
           <>
             {tab === 'live' && <Workspace m={m} initialCenter={running && !speed ? 'live' : 'browsers'} />}
@@ -133,10 +146,13 @@ function AuditActions({ m, replaying }: { m: AuditModel; replaying: boolean }) {
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
+    // The menu takes focus on its first item (autoFocus does not fire reliably on links), and gives it back on Escape.
+    window.requestAnimationFrame(() => (ref.current?.querySelector('[role="menuitem"]') as HTMLElement | null)?.focus());
     const on = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); btnRef.current?.focus(); } };
     window.addEventListener('mousedown', on);
     window.addEventListener('keydown', key);
     return () => { window.removeEventListener('mousedown', on); window.removeEventListener('keydown', key); };
@@ -154,19 +170,23 @@ function AuditActions({ m, replaying }: { m: AuditModel; replaying: boolean }) {
   }
   return (
     <>
-      <a className="btn sm primary" href={`#/audits/${m.id}/live?replay=8`} title="Play back everything this audit did, at a speed you choose"><Play size={13} aria-hidden />Play Live</a>
+      {m.recorded && <a className="btn sm primary" href={`#/audits/${m.id}/live?replay=8`} title="Play back everything this audit did, at a speed you choose"><Play size={13} aria-hidden />Play Live</a>}
       <a className="btn sm ghost hide-sm" href={`#/new?url=${encodeURIComponent(m.startUrl)}&depth=${m.depth}`}><RotateCcw size={13} aria-hidden />Re-run</a>
       <div ref={ref} style={{ position: 'relative' }}>
-        <button type="button" className="btn sm" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}><Download size={13} aria-hidden />Export<ChevronDown size={13} aria-hidden /></button>
+        <button ref={btnRef} type="button" className="btn sm" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}><Download size={13} aria-hidden />Export<ChevronDown size={13} aria-hidden /></button>
         {open && (
-          <div role="menu" className="panel" style={{ position: 'absolute', right: 0, top: 34, zIndex: 40, width: 220, padding: 4, boxShadow: 'var(--shadow-pop)' }}
+          <div role="menu" aria-label="Export" className="panel" style={{ position: 'absolute', right: 0, top: 34, zIndex: 40, width: 220, padding: 4, boxShadow: 'var(--shadow-pop)' }}
+            onBlur={(e) => { if (!ref.current?.contains(e.relatedTarget as Node)) setOpen(false); }}
             onKeyDown={(e) => {
               const items = [...(e.currentTarget.querySelectorAll('[role="menuitem"]') as NodeListOf<HTMLElement>)];
               const i = items.indexOf(document.activeElement as HTMLElement);
               if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length]?.focus(); }
               if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length]?.focus(); }
+              if (e.key === 'Home') { e.preventDefault(); items[0]?.focus(); }
+              if (e.key === 'End') { e.preventDefault(); items[items.length - 1]?.focus(); }
+              if (e.key === 'Tab') setOpen(false);
             }}>
-            <a role="menuitem" className="btn ghost sm" style={{ width: '100%', justifyContent: 'flex-start' }} href={exportUrl(m.id, 'json')} download autoFocus><FileJson size={14} aria-hidden />Full record (JSON)</a>
+            <a role="menuitem" className="btn ghost sm" style={{ width: '100%', justifyContent: 'flex-start' }} href={exportUrl(m.id, 'json')} download><FileJson size={14} aria-hidden />Full record (JSON)</a>
             <a role="menuitem" className="btn ghost sm" style={{ width: '100%', justifyContent: 'flex-start' }} href={exportUrl(m.id, 'csv')} download><FileSpreadsheet size={14} aria-hidden />Findings (CSV)</a>
             <button role="menuitem" type="button" className="btn ghost sm" style={{ width: '100%', justifyContent: 'flex-start' }} onClick={() => { setOpen(false); navigate(`/audits/${m.id}/summary`); window.setTimeout(() => window.print(), 300); }}><Printer size={14} aria-hidden />Print / PDF</button>
           </div>

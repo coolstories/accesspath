@@ -447,3 +447,20 @@ async def test_a_hanging_upload_never_holds_up_the_database_snapshot(tmp_path, m
     assert time.monotonic() - t0 < 10
     assert r["db"].startswith("uploaded") and "db/accesspath.db.gz" in fake.objects
     assert EID in s._pending  # the stalled file is retried in a later cycle
+
+
+async def test_cloud_config_says_cloud_and_audits_always_use_notte(cloud_settings, monkeypatch) -> None:
+    """The public server has no local browser: the UI is told it is the cloud, and a request for the local engine
+    runs on Notte instead (here refused because no Notte key is set, which shows the engine was switched)."""
+    app = create_app(cloud_sync=_sync(cloud_settings.data_dir, FakeStorage()))
+    async with await _client(app) as c:
+        await _login(c)
+        assert (await c.get("/api/config")).json()["cloud"] is True
+
+        async def public(host):
+            return True
+
+        monkeypatch.setattr(cloud, "resolves_public", public)
+        monkeypatch.delenv("NOTTE_API_KEY", raising=False)
+        r = await c.post("/api/explorations", json={"start_url": "https://example.org/", "authorized": True, "provider": "local"})
+        assert r.status_code == 400 and "NOTTE_API_KEY" in r.json()["detail"]

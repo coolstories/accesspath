@@ -174,11 +174,12 @@ export function Segmented<T extends string>({ value, onChange, options, label, s
 
 // ---------------------------------------------------------------------------------------------- misc
 
-export function Empty({ icon, title, children, actions }: { icon?: ReactNode; title: string; children?: ReactNode; actions?: ReactNode }) {
+export function Empty({ icon, title, children, actions, level = 2 }: { icon?: ReactNode; title: string; children?: ReactNode; actions?: ReactNode; level?: 1 | 2 | 3 }) {
+  const H = `h${level}` as 'h1' | 'h2' | 'h3';
   return (
     <div className="empty">
       {icon}
-      <h3>{title}</h3>
+      <H className="empty-title">{title}</H>
       {children && <p>{children}</p>}
       {actions && <div className="actions">{actions}</div>}
     </div>

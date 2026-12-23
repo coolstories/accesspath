@@ -21,7 +21,7 @@ try {
 
 function NotFound() {
   useShell([{ label: 'Not found' }]);
-  return <div className="page"><Empty title="This page does not exist" actions={<a className="btn" href="#/">Overview</a>}>Check the address, or use ⌘K to find what you need.</Empty></div>;
+  return <div className="page"><Empty level={1} title="This page does not exist" actions={<a className="btn" href="#/">Overview</a>}>Check the address, or use ⌘K to find what you need.</Empty></div>;
 }
 
 function App() {

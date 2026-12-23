@@ -3,7 +3,7 @@
  * for each confirmed barrier what the mouse user did, where the keyboard user got stuck, how it was reproduced and
  * whether a fix was proven. Every sentence is built from what this audit recorded; nothing is invented.
  */
-import { CheckCircle2, Compass, Keyboard, ListChecks, MousePointer2, RefreshCw, Wrench, XCircle } from 'lucide-react';
+import { CheckCircle2, CircleDashed, Compass, Keyboard, ListChecks, MousePointer2, RefreshCw, Wrench, XCircle } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { frameUrl, shotUrl } from '../../lib/api';
 import { FSTATUS } from '../ui';
@@ -49,7 +49,7 @@ function StoryShot({ runId, frame, alt, fail }: { runId: string; frame: FrameRec
   const [dim, setDim] = useState<{ w: number; h: number } | null>(null);
   const [broken, setBroken] = useState(false);
   const r = frame.focusRect;
-  if (broken) return <div className="story-noshot">The screenshot could not be loaded</div>;
+  if (broken) return <div className="story-noshot">No screenshot was stored for this step</div>;
   return (
     <div className="story-shot">
       <img src={frameUrl(runId, frame.file)} alt={alt} loading="lazy" onError={() => setBroken(true)}
@@ -196,15 +196,17 @@ export function Story({ m }: { m: AuditModel }) {
   const passed = tasks.filter((f) => f.status === 'passed' || f.status === 'resolved').length;
   const shots = m.pages.filter((p) => p.shot).slice(0, 8);
   const running = isRunning(m);
+  const stopped = !running && (m.status === 'error' || m.status === 'cancelled');
+  const nothing = stopped && m.pages.length === 0 && tasks.length === 0 && c.checkedByKeyboard === 0;
   return (
     <div className="story">
       <p className="story-lead">What AccessPath did on <strong>{site}</strong>, step by step{running ? ', so far' : ''}. Everything here was measured in this audit.</p>
       <ol className="story-steps">
         <Step n={1} icon={<Compass size={18} aria-hidden />} title="Explored the site like a visitor">
-          <p>Starting from <span className="mono">{short(m.startUrl, 70)}</span>, it opened menus and followed links with a mouse and found {plural(m.pages.length, 'page or view', 'pages and views')}.
-            On each one it also tried the controls with only the keyboard: {plural(c.checkedByKeyboard, 'control')} checked.</p>
+          {nothing ? <p>Starting from <span className="mono">{short(m.startUrl, 70)}</span>, it stopped before it could open any page.</p> : <p>Starting from <span className="mono">{short(m.startUrl, 70)}</span>, it opened menus and followed links with a mouse and found {plural(m.pages.length, 'page or view', 'pages and views')}.
+            On each one it also tried the controls with only the keyboard: {plural(c.checkedByKeyboard, 'control')} checked.</p>}
           {shots.length > 0 && (
-            <ul className="story-strip" aria-label="Pages it found">
+            <ul className="story-strip" aria-label="Pages it found (scrolls sideways)" tabIndex={0}>
               {shots.map((p) => <li key={p.id}><img src={shotUrl(m.id, p.shot!)} alt="" loading="lazy" /><span>{short(p.label || p.title, 40)}</span></li>)}
             </ul>
           )}
@@ -218,10 +220,10 @@ export function Story({ m }: { m: AuditModel }) {
             </>
           ) : <p className="muted">{running ? 'Tasks appear here once they are chosen.' : 'This audit did not test tasks.'}</p>}
         </Step>
-        <Step n={3} icon={barriers.length ? <XCircle size={18} aria-hidden /> : <CheckCircle2 size={18} aria-hidden />}
-          title={barriers.length ? `Found ${plural(barriers.length, 'barrier')} for keyboard users` : running ? 'Looking for barriers' : 'Found no confirmed barrier'}>
+        <Step n={3} icon={barriers.length ? <XCircle size={18} aria-hidden /> : nothing ? <CircleDashed size={18} aria-hidden /> : <CheckCircle2 size={18} aria-hidden />}
+          title={barriers.length ? `Found ${plural(barriers.length, 'barrier')} for keyboard users` : running ? 'Looking for barriers' : nothing ? 'Nothing was tested' : 'Found no confirmed barrier'}>
           {barriers.length ? barriers.map((f, i) => <BarrierStory key={f.id} m={m} f={f} i={i} />)
-            : <p>{running ? 'Confirmed barriers appear here as soon as they are reproduced.' : 'Every task and control it tested also worked with only the keyboard, or the result was not settled. That covers keyboard use of what was tested, not every accessibility requirement: see Automated checks for WCAG violations detected in the page code.'}</p>}
+            : <p>{running ? 'Confirmed barriers appear here as soon as they are reproduced.' : nothing ? 'The audit stopped before it could test anything, so it says nothing about this site. Re-run it to get results.' : `${stopped ? 'The audit stopped early, so parts of the site were not tested. ' : ''}Every task and control it tested also worked with only the keyboard, or the result was not settled. That covers keyboard use of what was tested, not every accessibility requirement: see Automated checks for WCAG violations detected in the page code.`}</p>}
         </Step>
       </ol>
     </div>

@@ -1,10 +1,11 @@
 import { Download, FileCode2, Info, Keyboard, ShieldCheck, Wrench, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { regressionUrl, shotUrl } from '../../lib/api';
 import type { AuditModel } from '../../lib/audit';
 import { host, short } from '../../lib/format';
 import { type RepairItem, repairItems } from '../../lib/report';
 import { setQuery } from '../../lib/router';
+import { isCloud, useConfig } from '../../lib/config';
 import { CodeBlock, DiffView, Empty, FIXKIND, FixBadge, type FixKind, Shot } from '../ui';
 
 export interface RepairRow { r: RepairItem; m: AuditModel }
@@ -17,6 +18,7 @@ const ORDER: FixKind[] = ['source_verified', 'browser_verified', 'ai_suggestion'
 
 export function RepairsView({ rows, selectedId, global }: { rows: RepairRow[]; selectedId: string | null; global?: boolean }) {
   const [kind, setKind] = useState<FixKind | 'all'>('all');
+  const cloud = isCloud(useConfig());
   const counts = useMemo(() => {
     const c: Partial<Record<FixKind, number>> = {};
     for (const x of rows) c[x.r.kind] = (c[x.r.kind] || 0) + 1;
@@ -26,6 +28,18 @@ export function RepairsView({ rows, selectedId, global }: { rows: RepairRow[]; s
   const shown = rows.filter((x) => kind === 'all' || x.r.kind === kind).sort((a, b) => ORDER.indexOf(a.r.kind) - ORDER.indexOf(b.r.kind));
   const sel = rows.find((x) => keyOf(x) === selectedId) || null;
   const noRepo = rows.length > 0 && rows.every((x) => !x.m.repo);
+  // Escape closes the open repair and puts focus back on its row (as in Findings).
+  const close = () => {
+    const key = selectedId;
+    setQuery('r', null);
+    window.requestAnimationFrame(() => (document.querySelector(`a.rowlink[data-key="${CSS.escape(key || '')}"]`) as HTMLElement | null)?.focus());
+  };
+  useEffect(() => {
+    if (!selectedId) return;
+    const on = (e: KeyboardEvent) => { if (e.key === 'Escape' && !(e.target as HTMLElement)?.closest('[role="dialog"], [role="menu"]')) close(); };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [selectedId]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!rows.length) {
     return <Empty icon={<Wrench size={28} aria-hidden />} title="No repairs yet">Fixes are written for confirmed barriers. They appear here with their verification state.</Empty>;
   }
@@ -44,7 +58,7 @@ export function RepairsView({ rows, selectedId, global }: { rows: RepairRow[]; s
           {noRepo && (
             <div className="alert info" style={{ margin: 16 }}>
               <Info size={16} aria-hidden />
-              <span>AccessPath cannot change the live site. These are tested fix patterns, checked in the test browser; <a href="#/new">add a repository</a> to also get file-level edits.</span>
+              <span>AccessPath cannot change the live site. These are tested fix patterns, checked in the test browser{cloud ? '. A local install can also take the site’s repository and suggest file-level edits.' : <>; <a href="#/new">add a repository</a> to also get file-level edits.</>}</span>
             </div>
           )}
           <table className="t" aria-label="Repairs">
@@ -53,7 +67,7 @@ export function RepairsView({ rows, selectedId, global }: { rows: RepairRow[]; s
               {shown.map((x) => (
                 <tr key={keyOf(x)} className="clickable" aria-selected={selectedId === keyOf(x)} onClick={() => setQuery('r', keyOf(x))}>
                   <td className="two">
-                    <a className="rowlink" href="#" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setQuery('r', keyOf(x)); }}><span className="cell-title ellipsis" style={{ display: 'block' }}>{x.r.title}</span></a>
+                    <a className="rowlink" data-key={keyOf(x)} href="#" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setQuery('r', keyOf(x)); }}><span className="cell-title ellipsis" style={{ display: 'block' }}>{x.r.title}</span></a>
                     <div className="cell-sub ellipsis">For “{short(x.r.control, 40)}” · {short(x.r.why, 100)}</div>
                   </td>
                   <td className="ellipsis wide-only" style={{ maxWidth: 220 }}>“{short(x.r.control, 40)}”</td>
@@ -66,7 +80,7 @@ export function RepairsView({ rows, selectedId, global }: { rows: RepairRow[]; s
           </table>
         </div>
       </div>
-      {sel && <RepairDetail x={sel} onClose={() => setQuery('r', null)} />}
+      {sel && <RepairDetail x={sel} onClose={close} />}
     </div>
   );
 }
@@ -95,7 +109,7 @@ function RepairDetail({ x, onClose }: { x: RepairRow; onClose: () => void }) {
         <button type="button" className="btn ghost sm icon" onClick={onClose} aria-label="Close details"><X size={14} aria-hidden /></button>
       </div>
       <section className="sp-sec">
-        <p style={{ fontSize: 13 }}>{r.why}</p>
+        <p style={{ fontSize: 13 }}>{r.why ? r.why[0].toUpperCase() + r.why.slice(1) : ''}</p>
         <p className="faint" style={{ fontSize: 12, marginTop: 6 }}>{FIXKIND[r.kind].help}</p>
       </section>
       <section className="sp-sec">

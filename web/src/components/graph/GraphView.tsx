@@ -92,15 +92,19 @@ function GraphInner({ model: m, compact, initialView, focus }: { model: AuditMod
       if (!p) continue;
       x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x + n.w); y1 = Math.max(y1, p.y + n.h);
     }
-    const zoom = Math.min(box.width / ((x1 - x0) * 1.12), box.height / ((y1 - y0) * 1.12));
-    const READABLE = 0.62;
+    // Room left for the graph: the count bar sits at the top and the legend at the bottom of the canvas.
+    const TOP = 48; const BOTTOM = 56;
+    const room = Math.max(120, box.height - TOP - BOTTOM);
+    const zoom = Math.min(box.width / ((x1 - x0) * 1.12), room / ((y1 - y0) * 1.06));
+    // Node text is 11.5-13px: below this zoom it is too small to read, so the view starts at a readable size instead.
+    const READABLE = 0.8;
     if (zoom >= READABLE) {
       // From the laid-out positions, not React Flow's measurements (a node added this render is not measured yet).
       const z = Math.min(zoom, 1.1);
-      rf.setViewport({ x: (box.width - (x1 - x0) * z) / 2 - x0 * z, y: (box.height - (y1 - y0) * z) / 2 - y0 * z, zoom: z }, { duration: 240 });
+      rf.setViewport({ x: (box.width - (x1 - x0) * z) / 2 - x0 * z, y: TOP + (room - (y1 - y0) * z) / 2 - y0 * z, zoom: z }, { duration: 240 });
       return;
     }
-    const z = 0.8;
+    const z = 0.9;
     const anchor = fitAnchor.current ? g.nodes.find((n) => n.id === fitAnchor.current && pos[n.id]) : undefined;
     fitAnchor.current = null;
     if (anchor) {
@@ -113,7 +117,8 @@ function GraphInner({ model: m, compact, initialView, focus }: { model: AuditMod
     const sp = pos[start.id];
     // Start node centred horizontally, near the top (DOWN) or left (RIGHT).
     const vx = g.direction === 'DOWN' ? box.width / 2 - (sp.x + start.w / 2) * z : 48 - sp.x * z;
-    const vy = g.direction === 'DOWN' ? 56 - sp.y * z : box.height / 2 - (sp.y + start.h / 2) * z;
+    // RIGHT: start at the top of the graph (not centred on the start node), so the first branches are in view.
+    const vy = g.direction === 'DOWN' ? TOP + 8 - sp.y * z : TOP + 8 - y0 * z;
     rf.setViewport({ x: vx, y: vy, zoom: z }, { duration: 240 });
   }, [g, pos, rf]);
   useEffect(() => {
@@ -251,7 +256,7 @@ function GraphInner({ model: m, compact, initialView, focus }: { model: AuditMod
             </div>
             <div className="graph-status" role="status">
               {laying ? <><LoaderCircle size={13} className="spin" aria-hidden />Arranging</> : (
-                <><span className="num">{stateNodes.length}</span> pages and views · <span className="num ok">{counts.reachable}</span> reached by keyboard
+                <><span className="num">{stateNodes.length}</span> {stateNodes.length === 1 ? 'page or view' : 'pages and views'} · <span className="num ok">{counts.reachable}</span> reached by keyboard
                   {counts.notReachable > 0 && <> · <span className="num bad">{counts.notReachable}</span> mouse only</>}
                   {g.hiddenCount > 0 && <> · <span className="num">{g.hiddenCount}</span> collapsed</>}</>
               )}

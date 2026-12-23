@@ -67,8 +67,9 @@ export function useAudit(id: string, opts: { replaySpeed?: number } = {}): { mod
         if (!live && replayMode) {
           // A recorded run played back: the stored events re-applied over time (long gaps capped), then the stored
           // result. Speed, pause and seeking act on the same log without reloading it.
-          const log = await api.replay(id);
+          const log = await api.replay(id).catch(() => null); // null: no stored event log to play
           if (!alive) return;
+          if (log) {
           speedRef.current = speed || 1;
           const begin = () => {
             const fresh = emptyModel(id);
@@ -132,6 +133,7 @@ export function useAudit(id: string, opts: { replaySpeed?: number } = {}): { mod
           sync();
           step();
           return;
+          }
         }
         if (!live) {
           try {

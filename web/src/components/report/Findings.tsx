@@ -75,7 +75,7 @@ export function FindingsView({ rows, global, selectedId, emptyText }: { rows: Ro
     <div className={`split-detail${selected ? ' has-detail' : ''}`}>
       <div className="listside" style={{ display: 'flex', flexDirection: 'column' }}>
         <div className="toolbar" role="search">
-          <div className="search"><Search size={14} aria-hidden /><input id="findings-search" className="input" placeholder="Search findings  /" aria-label="Search findings" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+          <div className="search"><Search size={14} aria-hidden /><input id="findings-search" className="input" placeholder="Search findings (press /)" aria-label="Search findings" value={q} onChange={(e) => setQ(e.target.value)} /></div>
           <div className="chips-row" role="group" aria-label="Filter by status">
             {STATUS_CHIPS.filter((s) => statusCounts[s] || statuses.includes(s)).map((s) => (
               <button key={s} type="button" className="filter-chip" aria-pressed={statuses.includes(s)} onClick={() => toggleStatus(s)}>

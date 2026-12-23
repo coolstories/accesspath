@@ -244,7 +244,7 @@ function FramePanel({ title, icon, pf, result, tone, runId, rows }: {
         ) : held ? (
           <div className="noshot held"><ShieldCheck size={22} aria-hidden /><strong>Held, never sent</strong>
             <span>The test browser stopped this request: form submissions and links off the site never reach the real site.</span></div>
-        ) : <div className="noshot">{src ? 'The screenshot file could not be loaded' : pf.placeholder || 'No screenshot for this step'}</div>}
+        ) : <div className="noshot">{src ? 'No screenshot was stored for this step' : pf.placeholder || 'No screenshot for this step'}</div>}
       </div>
       <div className="bpanel-foot">{rows}</div>
       {result && <div className={`bpanel-result ${tone === 'good' ? 'ok' : tone === 'bad' ? 'bad' : ''}`}>{result}</div>}
@@ -354,7 +354,7 @@ function CrawlBrowsers({ m, pageId, onPage }: { m: AuditModel; pageId: string | 
     : running ? 'No control on this page has been tried yet' : 'No control on this page did anything when clicked or hovered';
   const noShot = !page ? (running ? 'Waiting for the first page to open' : 'No page was reached')
     : !page.shot ? 'This page was not captured: no screenshot was taken of it' : null;
-  const unloadable = 'The screenshot for this page could not be loaded';
+  const unloadable = 'No screenshot was stored for this page';
   const proven = !!edge && /\(not probed\)/.test(edge.note || '');
   const keys = !edge ? null : edge.keyboardOk == null ? null : proven ? 'None pressed: a link in the Tab order' : keysInNote(edge.note).join(', ') || null;
   const keysWhy = !edge ? noControl : edge.keyboardOk == null ? 'This control was not checked by keyboard'

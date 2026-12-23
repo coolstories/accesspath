@@ -3,7 +3,7 @@
  * Nothing here invents data: each field comes from the record's result or from an event the backend emitted.
  */
 import type { AuditRecord, RawEvent } from './api';
-import { pageTitle, pathOf, short } from './format';
+import { pageTitle, pathOf, plainReason, short } from './format';
 
 export type Reach = 'reachable' | 'barrier' | 'suspected' | 'unknown' | 'checking';
 
@@ -306,7 +306,7 @@ function addFinding(m: AuditModel, r: any): FindingRec | null {
   const sev = severityFor(r, isTask);
   const f: FindingRec = {
     id: r.workflow.id, name: r.workflow.name, title: humanTitle(r), state: r.workflow.state, status: findingStatus(r),
-    verdict: r.verdict, confirmed: !!r.confirmed, reason: r.verdict_reason || '', how: k.how, kind: k.kind, edgeId: k.edge,
+    verdict: r.verdict, confirmed: !!r.confirmed, reason: plainReason(r.verdict_reason), how: k.how, kind: k.kind, edgeId: k.edge,
     anchor: r.workflow.steps?.[0]?.anchor || '', severity: sev.severity, severityFrom: sev.from,
     wcag: Array.from(new Set<string>([...(r.findings || []).flatMap((x: any) => x.wcag || []), ...(isTask ? [] : WCAG_BY_HOW[k.how] || [])])),
     isTask, runId: r.run_id, goal: r.workflow.goal,

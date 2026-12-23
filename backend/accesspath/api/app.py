@@ -566,6 +566,8 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
             "bench_origin": settings.bench_origin,
             "llm": _llm_info(),
             "notte_configured": bool(os.environ.get("NOTTE_API_KEY")),
+            # The public deployment: no local browser, repositories, single-task runs, demo sites or lab (cloud.py).
+            "cloud": bool(settings.cloud),
         }
 
     def _llm_info() -> dict[str, Any]:
@@ -706,6 +708,8 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
                 if not req.authorized:
                     raise HTTPException(400, f"Confirm that you own {o} or are allowed to test it.")
                 settings.authorized_origins.append(o.rsplit(":", 1)[0] if o.endswith(":443") else o)
+        if settings.cloud:
+            req.provider = "notte"  # a cloud host has no local browser: its audits always run in Notte
         if req.provider == "notte":
             if not os.environ.get("NOTTE_API_KEY"):
                 raise HTTPException(400, "The Notte engine needs NOTTE_API_KEY in .env.")
