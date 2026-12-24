@@ -154,12 +154,51 @@ class AgentContext:
     on_failure: Callable[[StepFailure], Awaitable[None]] | None = None
     emit: EventHook | None = None
     step_timeout_s: float = 45.0
+    # Seconds a run may add to its step and run limits, in total, while a step is measurably progressing (the keyboard
+    # agent's Tab sweeps of a long page: each finished sweep asks for the time of two more). 0: fixed limits.
+    extend_budget_s: float = 0.0
     max_attempts: int = 2
     extra: dict[str, Any] = field(default_factory=dict)
 
 
 class BaseAgent:
     mode: AgentMode
+    _extend_to: float = 0.0  # monotonic time the current step asked to run until (progress-based)
+    _extended_s: float = 0.0  # seconds of the run's extend budget used
+
+    def request_time(self, seconds: float) -> None:
+        """The current step is making measurable progress and needs about `seconds` more: its limit (and the run's) may
+        be extended up to the run's extend budget. A step that asks for nothing keeps its fixed limit."""
+        self._extend_to = max(self._extend_to, time.monotonic() + max(0.0, seconds))
+
+    async def _perform_bounded(self, step: TaskStep, limit: float) -> Any:
+        """perform(step) within `limit` seconds, extended while the step asks for time (request_time) and the run's
+        extend budget lasts; asyncio.TimeoutError when it runs out, as asyncio.wait_for."""
+        task = asyncio.ensure_future(self.perform(step))
+        end = time.monotonic() + limit
+        self._extend_to = 0.0
+        try:
+            while True:
+                done, _ = await asyncio.wait({task}, timeout=max(0.0, end - time.monotonic()))
+                if done:
+                    return task.result()
+                room = self.ctx.extend_budget_s - self._extended_s
+                want = self._extend_to - end
+                if want > 0.5 and room > 0.5:
+                    add = min(want, room)
+                    self._extended_s += add
+                    end += add
+                    self.ctx.deadline += add
+                    self.note(f"step limit extended by {add:.0f}s: its Tab sweeps were still progressing")
+                    continue
+                raise asyncio.TimeoutError
+        finally:
+            if not task.done():
+                task.cancel()
+                try:
+                    await task
+                except BaseException:  # noqa: BLE001  (the cancelled step's own exit)
+                    pass
 
     def __init__(self, ctx: AgentContext) -> None:
         self.ctx = ctx
@@ -389,7 +428,7 @@ class BaseAgent:
                 break
             try:
                 limit = min(self.ctx.step_timeout_s, remaining)
-                target = await asyncio.wait_for(self.perform(step), timeout=limit)
+                target = await self._perform_bounded(step, limit)
                 result.status = "ok"
                 result.target = target
                 last = None

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Gazette - Local news, weather and sport</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Times New Roman",Times,serif;background:#fffdf8;color:#1a1a1a}
+.mast{text-align:center;padding:18px 0 6px;font-size:40px;font-weight:bold;letter-spacing:.02em}
+.sections{display:flex;justify-content:center;gap:28px;border-top:3px double #1a1a1a;border-bottom:1px solid #1a1a1a;padding:10px 0;font-family:Arial,sans-serif;font-size:14px;text-transform:uppercase}
+a{color:#1a1a1a;text-decoration:none;outline:none}
+.sections > a:focus{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;color:#b3001b}
+.tick{overflow:hidden;white-space:nowrap;background:#b3001b;color:#fff;font-family:Arial,sans-serif;font-size:13px;padding:6px 0}
+.tick span{display:inline-block;padding-left:100%;animation:roll 22s linear infinite}
+@keyframes roll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+article{max-width:700px;margin:24px auto;padding:0 20px}
+h1{font-size:34px;line-height:1.15;margin:0 0 10px}
+.by{font-family:Arial,sans-serif;font-size:13px;color:#555}
+.tools{display:flex;gap:10px;margin:14px 0}
+.tools button{width:36px;height:36px;border-radius:50%;border:1px solid #bbb;background:#fff;cursor:pointer;font-size:15px;outline:none}
+p{font-size:18px;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="mast">The Harbour Gazette</div>
+<nav class="sections" aria-label="Sections"><a href="/world">World</a><a href="/business">Business</a><span class="more"><a href="/sport">Sport</a></span></nav>
+<div class="tick" aria-hidden="true"><span>Ferry services resume after storm &middot; Council approves new harbour wall &middot; Fish market prices steady &middot; Lifeboat crew honoured at awards</span></div>
+<article>
+<h1>Harbour wall plan approved after two-year consultation</h1>
+<div class="by">By Imogen Teale &middot; 14 December</div>
+<div class="tools"><button type="button" aria-label="Share">&#8599;</button><button type="button" aria-label="Copy link">&#128279;</button></div>
+<p>Councillors last night voted to approve a &pound;12m flood defence scheme for the old harbour, ending a consultation that drew more than four thousand responses from residents and businesses.</p>
+</article>
+</body>
+</html>

@@ -1,0 +1,524 @@
+set: focusvis-dev
+scenarios:
+- id: nav-outline-removed
+  title: Header navigation with outline removed, search field styled
+  controls:
+  - selector: header nav a[href='#men']
+    name: Men
+    expected: missing
+  - selector: header nav a[href='#women']
+    name: Women
+    expected: missing
+  - selector: header nav a[href='#sale']
+    name: Sale
+    expected: missing
+  - selector: '#search'
+    name: Search
+    expected: visible
+- id: newsletter-transparent-outline
+  title: Article footer with transparent focus outline on buttons
+  controls:
+  - selector: .share a[href='#copy']
+    name: Copy link
+    expected: missing
+  - selector: .share a[href='#mail']
+    name: Email this story
+    expected: missing
+  - selector: '#email'
+    name: Get Fieldnote every Sunday
+    expected: visible
+  - selector: .btn-subscribe
+    name: Subscribe
+    expected: missing
+- id: pricing-focus-identical
+  title: Pricing table whose focus style repeats the resting style
+  controls:
+  - selector: '#plan-starter'
+    name: Choose Starter
+    expected: missing
+  - selector: '#plan-team'
+    name: Choose Team
+    expected: missing
+  - selector: '#plan-scale'
+    name: Choose Scale
+    expected: missing
+  - selector: .compare
+    name: Compare all features
+    expected: visible
+- id: product-cards-hover-only
+  title: Product card links styled on hover only
+  controls:
+  - selector: .card a[href='#kyusu']
+    name: Tokoname kyusu $64
+    expected: missing
+  - selector: .card a[href='#gaiwan']
+    name: Celadon gaiwan $38
+    expected: missing
+  - selector: .card a[href='#cups']
+    name: Ash-glaze cups, set of 4 $46
+    expected: missing
+  - selector: .all
+    name: View all teaware
+    expected: visible
+- id: editor-toolbar-spans
+  title: Editor toolbar made of span buttons without an indicator
+  controls:
+  - selector: .tool[aria-label='Bold']
+    name: Bold
+    expected: missing
+  - selector: .tool[aria-label='Italic']
+    name: Italic
+    expected: missing
+  - selector: .tool[aria-label='Insert link']
+    name: Insert link
+    expected: missing
+  - selector: .btn-primary
+    name: Publish
+    expected: visible
+- id: country-listbox-roving
+  title: Open country listbox with roving focus and no option indicator
+  controls:
+  - selector: '#country'
+    name: Country of residence Canada
+    expected: visible
+  - selector: '#opt-ca'
+    name: Canada
+    expected: missing
+  - selector: '#opt-cl'
+    name: Chile
+    expected: missing
+    reachable: false
+  - selector: '#opt-cn'
+    name: China
+    expected: missing
+    reachable: false
+  - selector: '#opt-co'
+    name: Colombia
+    expected: missing
+    reachable: false
+  - selector: .next
+    name: Continue
+    expected: visible
+- id: segmented-ripple-clipped
+  title: Segmented range control whose outline is clipped by ripple wrappers
+  controls:
+  - selector: '#r-day'
+    name: Day
+    expected: missing
+  - selector: '#r-week'
+    name: Week
+    expected: missing
+  - selector: '#r-month'
+    name: Month
+    expected: missing
+  - selector: .export
+    name: Export CSV
+    expected: visible
+- id: checkout-sticky-stepper
+  title: Checkout steps that scroll under a sticky header on focus
+  controls:
+  - selector: .site-head a[href='#help']
+    name: Need help?
+    expected: visible
+  - selector: '#email'
+    name: Email address
+    expected: obscured
+  - selector: '#phone'
+    name: Phone (for delivery updates)
+    expected: visible
+  - selector: '#fullname'
+    name: Full name
+    expected: obscured
+  - selector: '#street'
+    name: Street address
+    expected: visible
+  - selector: .pay
+    name: Continue to payment
+    expected: visible
+- id: article-cookie-banner
+  title: Article with floating buttons under a fixed cookie banner
+  controls:
+  - selector: .mast a[href='#energy']
+    name: Energy
+    expected: visible
+  - selector: article a[href='#report']
+    name: Read the full maintenance report
+    expected: visible
+  - selector: .to-top
+    name: Back to top
+    expected: visible
+    accept:
+    - insufficient
+  - selector: .fab
+    name: Chat with us
+    expected: obscured
+  - selector: .accept
+    name: Accept all
+    expected: visible
+  - selector: .manage
+    name: Manage preferences
+    expected: visible
+- id: docs-default-ring
+  title: Documentation page with no author focus CSS (browser default ring)
+  controls:
+  - selector: '#docsearch'
+    name: Search docs
+    expected: visible
+  - selector: aside a[href='#install']
+    name: Installation
+    expected: visible
+  - selector: aside a[href='#config']
+    name: Configuration
+    expected: visible
+  - selector: '#copy'
+    name: Copy command
+    expected: visible
+- id: signin-custom-outline
+  title: Sign-in form with a contrasting custom outline
+  controls:
+  - selector: '#user'
+    name: Customer ID
+    expected: visible
+  - selector: '#pass'
+    name: Password
+    expected: visible
+  - selector: a[href='#reset']
+    name: Forgot password?
+    expected: visible
+  - selector: .btn-primary
+    name: Sign in
+    expected: visible
+- id: settings-boxshadow-ring
+  title: Account settings with box-shadow focus rings
+  controls:
+  - selector: '#display'
+    name: Display name
+    expected: visible
+  - selector: '#tz'
+    name: Time zone
+    expected: visible
+  - selector: '#cancel'
+    name: Cancel
+    expected: visible
+  - selector: '#save'
+    name: Save changes
+    expected: visible
+- id: crm-sidebar-background
+  title: 'Dark CRM sidebar: links change background, collapse button does not'
+  controls:
+  - selector: .collapse
+    name: Collapse sidebar
+    expected: missing
+  - selector: .nav-link[href='#pipeline']
+    name: Pipeline
+    expected: visible
+  - selector: .nav-link[href='#contacts']
+    name: Contacts
+    expected: visible
+  - selector: .nav-link[href='#reports']
+    name: Reports
+    expected: visible
+- id: catalog-border-change
+  title: Library catalogue search with border-colour focus
+  controls:
+  - selector: '#q'
+    name: Search the catalogue
+    expected: visible
+  - selector: '#format'
+    name: Format
+    expected: visible
+  - selector: .go
+    name: Search
+    expected: visible
+- id: footer-underline-dotted
+  title: 'Dark footer: underline appears on links, thin dotted outline on icons'
+  controls:
+  - selector: .foot-link[href='#projects']
+    name: Projects
+    expected: visible
+  - selector: .foot-link[href='#journal']
+    name: Journal
+    expected: visible
+  - selector: .social a[href='#ig']
+    name: Instagram
+    expected: visible
+    accept:
+    - insufficient
+  - selector: .social a[href='#li']
+    name: LinkedIn
+    expected: visible
+    accept:
+    - insufficient
+- id: course-cards-focus-within
+  title: Course cards highlighted with :focus-within
+  controls:
+  - selector: .head a[href='#all']
+    name: Browse all 120 courses
+    expected: visible
+  - selector: .card a[href='#knots']
+    name: Knots for climbers
+    expected: visible
+  - selector: .card a[href='#maps']
+    name: Map and compass
+    expected: visible
+  - selector: .card a[href='#snow']
+    name: Avalanche awareness
+    expected: visible
+- id: calendar-focus-visible
+  title: Calendar toolbar using :focus-visible
+  controls:
+  - selector: '#today'
+    name: Today
+    expected: visible
+  - selector: '#prev'
+    name: Previous month
+    expected: visible
+  - selector: '#next'
+    name: Next month
+    expected: visible
+  - selector: '#new'
+    name: New event
+    expected: visible
+- id: notification-switches
+  title: Accessible role=switch toggles with a visible ring
+  controls:
+  - selector: '#sw-delays'
+    name: Sailing delays
+    expected: visible
+  - selector: '#sw-remind'
+    name: Booking reminders
+    expected: visible
+  - selector: '#sw-offers'
+    name: Offers and news
+    expected: visible
+  - selector: .save
+    name: Save preferences
+    expected: visible
+- id: ops-dark-ring
+  title: Dark incident dashboard with high-contrast amber ring
+  controls:
+  - selector: '#ack'
+    name: Acknowledge
+    expected: visible
+  - selector: '#page'
+    name: Page on-call
+    expected: visible
+  - selector: a[href='#inc-412']
+    name: INC-412 elevated 5xx on api-gateway
+    expected: visible
+  - selector: a[href='#inc-409']
+    name: INC-409 queue lag on billing-worker
+    expected: visible
+- id: delivery-radio-cards
+  title: Hidden native radios whose label card shows the ring
+  controls:
+  - selector: '#ship-standard'
+    name: Standard - 3 to 5 days, free
+    expected: visible
+  - selector: '#ship-express'
+    name: Express - next working day, $9
+    expected: visible
+    reachable: false
+  - selector: '#ship-sameday'
+    name: Same day - order by noon, $18
+    expected: visible
+    reachable: false
+  - selector: .next
+    name: Continue
+    expected: visible
+- id: promo-carousel-animated
+  title: Auto-scrolling promo carousel with pulsing badge near real indicators
+  controls:
+  - selector: .arrow.prev
+    name: Previous offer
+    expected: visible
+    accept:
+    - inconclusive
+  - selector: .arrow.next
+    name: Next offer
+    expected: visible
+    accept:
+    - inconclusive
+  - selector: .shop
+    name: Shop the sale
+    expected: visible
+  - selector: .pause
+    name: Pause animation
+    expected: visible
+- id: comment-caret-only
+  title: Comment form where only the text caret marks focus
+  controls:
+  - selector: '#name'
+    name: Display name
+    expected: missing
+    accept:
+    - visible
+    - inconclusive
+  - selector: '#body'
+    name: Comment
+    expected: missing
+    accept:
+    - visible
+    - inconclusive
+  - selector: .post
+    name: Post comment
+    expected: visible
+  - selector: a[href='#guidelines']
+    name: Community guidelines
+    expected: visible
+- id: faq-smooth-scroll
+  title: Long FAQ with smooth scrolling between controls
+  controls:
+  - selector: '#q1'
+    name: How long does installation take?
+    expected: visible
+  - selector: '#q2'
+    name: Do I need planning permission?
+    expected: visible
+  - selector: '#q3'
+    name: What happens on a cloudy day?
+    expected: visible
+  - selector: .contact
+    name: Contact our support team
+    expected: missing
+- id: status-page-ticking
+  title: Status page with a clock and counter updating every second
+  controls:
+  - selector: .sub
+    name: Subscribe to updates
+    expected: visible
+  - selector: .links a[href='#history']
+    name: Incident history
+    expected: missing
+  - selector: .links a[href='#rss']
+    name: RSS feed
+    expected: missing
+- id: podcast-shadow-player
+  title: Podcast player built as a shadow-DOM custom element
+  controls:
+  - selector: audio-deck >>> button[aria-label='Back 15 seconds']
+    name: Back 15 seconds
+    expected: visible
+  - selector: audio-deck >>> button[aria-label='Play']
+    name: Play
+    expected: visible
+  - selector: audio-deck >>> button[aria-label='Forward 30 seconds']
+    name: Forward 30 seconds
+    expected: visible
+  - selector: audio-deck >>> button.rate
+    name: Playback speed 1x
+    expected: missing
+  - selector: a.dl
+    name: Download episode (MP3, 48 MB)
+    expected: visible
+- id: event-ticket-iframe
+  title: Ticket picker in a same-origin iframe without indicators
+  controls:
+  - selector: '#tickets >>> .minus'
+    name: Fewer tickets
+    expected: missing
+  - selector: '#tickets >>> .plus'
+    name: More tickets
+    expected: missing
+  - selector: '#tickets >>> .promo'
+    name: Apply a promo code
+    expected: missing
+  - selector: '#tickets >>> .terms'
+    name: Ticket terms
+    expected: visible
+  - selector: .pay
+    name: Pay $64.00
+    expected: visible
+- id: orders-subtle-change
+  title: Order list with near-invisible row and filter focus changes
+  controls:
+  - selector: '#f-open'
+    name: Open
+    expected: insufficient
+  - selector: '#f-shipped'
+    name: Shipped
+    expected: insufficient
+  - selector: .new
+    name: New order
+    expected: visible
+  - selector: .row[href='#o-1042']
+    name: '#1042 Maple & Finch Ltd $1,280.00'
+    expected: insufficient
+  - selector: .row[href='#o-1041']
+    name: '#1041 Ostrander Bakery $342.50'
+    expected: insufficient
+- id: split-button-paired
+  title: Split button and stepper whose halves highlight together
+  controls:
+  - selector: '#save'
+    name: Save
+    expected: visible
+  - selector: '#save-menu'
+    name: More save options
+    expected: visible
+  - selector: '#less'
+    name: Fewer copies
+    expected: visible
+  - selector: '#more'
+    name: More copies
+    expected: visible
+- id: rental-search-transition
+  title: Search form where the focus ring fades in with a transition
+  controls:
+  - selector: '#where'
+    name: Pick-up location
+    expected: visible
+  - selector: '#when'
+    name: Pick-up date
+    expected: visible
+  - selector: '#find'
+    name: Find cars
+    expected: visible
+- id: invoice-lookalike-actions
+  title: 'Invoice toolbar: identical-looking buttons and links, half without indicator'
+  controls:
+  - selector: '#download'
+    name: Download PDF
+    expected: visible
+  - selector: '#send'
+    name: Send
+    expected: visible
+  - selector: '#duplicate'
+    name: Duplicate
+    expected: missing
+  - selector: '#void'
+    name: Void invoice
+    expected: missing
+- id: topbar-lookalike-links
+  title: Top bar where some items are real links and some are scripted spans
+  controls:
+  - selector: .nav-item[href='#product']
+    name: Product
+    expected: visible
+  - selector: .nav-item[href='#pricing']
+    name: Pricing
+    expected: visible
+  - selector: .nav-item[data-href='/docs']
+    name: Docs
+    expected: missing
+  - selector: .nav-item[data-href='/blog']
+    name: Blog
+    expected: missing
+  - selector: .signup
+    name: Sign up
+    expected: visible
+- id: music-dark-subtle
+  title: Dark music app with near-background focus outlines
+  controls:
+  - selector: .shuffle
+    name: Shuffle play
+    expected: insufficient
+  - selector: .follow
+    name: Follow
+    expected: visible
+  - selector: '#t1'
+    name: Harbour Lights - Mara Venn 3:41
+    expected: insufficient
+  - selector: '#t2'
+    name: Slow Tide - The Ondes 4:12
+    expected: insufficient

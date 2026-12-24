@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appearance settings - Quillnote</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#fff;color:#1e1b2e}
+.wrap{display:flex}
+.nav{width:200px;padding:28px 20px;background:#f7f6fb;min-height:560px;font-size:14px;color:#6b6780}
+.nav div{padding:8px 10px;border-radius:6px}
+.nav .on{background:#ebe8f7;color:#1e1b2e}
+main{padding:28px 40px;width:560px}
+h1{font-size:22px;margin:0 0 6px}
+.sub{color:#6b6780;font-size:14px;margin:0 0 24px}
+.lbl{font-size:13px;font-weight:600;margin-bottom:8px}
+ul{list-style:none;margin:0 0 28px;padding:4px;border:1px solid #e3e1ec;border-radius:8px;width:280px}
+li{padding:9px 12px;border-radius:6px;font-size:14px;cursor:default;outline:none;display:flex;justify-content:space-between}
+li[aria-selected="true"]{background:#efecfb;color:#4c3fb4}
+li[aria-selected="true"]::after{content:"\2713"}
+.acts{display:flex;align-items:center;gap:20px}
+.save{background:#4c3fb4;color:#fff;border:0;border-radius:6px;padding:9px 16px;font-size:14px;cursor:pointer}
+.save:focus{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #4c3fb4}
+.reset{font-size:14px;color:#6b6780}
+.reset:focus{outline:1px solid #f1f1f4;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="nav"><div>Account</div><div class="on">Appearance</div><div>Notifications</div><div>Shortcuts</div></div>
+<main>
+<h1>Appearance</h1>
+<p class="sub">Choose how Quillnote looks on this device.</p>
+<div class="lbl" id="tl">Theme</div>
+<ul role="listbox" aria-labelledby="tl" id="themes">
+<li role="option" tabindex="-1" aria-selected="false">Light</li>
+<li role="option" tabindex="-1" aria-selected="false">Dark</li>
+<li role="option" tabindex="0" aria-selected="true">System</li>
+<li role="option" tabindex="-1" aria-selected="false">Sepia</li>
+</ul>
+<div class="acts"><button class="save" type="button">Save changes</button><a class="reset" href="#defaults">Reset to defaults</a></div>
+</main>
+</div>
+<script>
+(function(){var lb=document.getElementById('themes');var opts=[].slice.call(lb.querySelectorAll('[role=option]'));
+lb.addEventListener('keydown',function(e){var i=opts.indexOf(document.activeElement);if(i<0)return;var n=i;
+if(e.key==='ArrowDown')n=Math.min(opts.length-1,i+1);else if(e.key==='ArrowUp')n=Math.max(0,i-1);else if(e.key===' '||e.key==='Enter'){opts.forEach(function(o){o.setAttribute('aria-selected',o===opts[i]?'true':'false');});e.preventDefault();return;}else return;
+e.preventDefault();opts[i].tabIndex=-1;opts[n].tabIndex=0;opts[n].focus();});})();
+</script>
+</body>
+</html>

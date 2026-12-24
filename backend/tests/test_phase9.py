@@ -322,3 +322,36 @@ async def test_graph_verdicts_past_their_stop_time_start_no_check_and_confirm_no
     assert not [f for f in found if f["verdict"] == "barrier_confirmed"]
     late = [f for f in found if "time limit" in (f.get("verdict_reason") or "")]
     assert late and all(f["verdict"] == "inconclusive" for f in late)
+
+
+@pytest.mark.browser
+async def test_a_repeat_that_returns_nothing_is_run_again_and_never_read_as_not_repeating(bench_server, browser_manager) -> None:
+    # A repeat whose probe fails says nothing about the page: it is run once more. One failure, then a real repeat:
+    # confirmed as before. Failing every time: inconclusive, said as such (not "did not repeat").
+    c = _crawler("/sites/t9-kfg/controls", max_states=8, max_depth=0, time_budget_s=150)
+    await c.run()
+    real = c._probe_once
+    calls = {"n": 0}
+
+    async def flaky(*a, **k):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise RuntimeError("page call failed")
+        return await real(*a, **k)
+
+    c._probe_once = flaky
+    found = await kfg.graph_verdicts(c)
+    assert _by_name(found, "Open settings")[0]["verdict"] == "barrier_confirmed"
+    assert calls["n"] >= 2
+
+    c2 = _crawler("/sites/t9-kfg/controls", max_states=8, max_depth=0, time_budget_s=150)
+    await c2.run()
+
+    async def broken(*a, **k):
+        raise RuntimeError("page call failed")
+
+    c2._probe_once = broken
+    found = await kfg.graph_verdicts(c2)
+    assert not [f for f in found if f["verdict"] == "barrier_confirmed"]
+    why = [f["verdict_reason"] for f in found if f["verdict"] == "inconclusive"]
+    assert why and all("did not repeat" not in w for w in why) and any("could not be completed (twice)" in w for w in why)

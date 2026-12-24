@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browse - Lumen TV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Helvetica,Arial,sans-serif;background:#0d0d0f;color:#e8e8e8}
+.hero{height:300px;background:linear-gradient(90deg,#0d0d0f 30%,rgba(13,13,15,.2)),linear-gradient(135deg,#3a1c71,#d76d77 60%,#ffaf7b);padding:50px 48px}
+h1{font-size:38px;margin:0 0 10px}
+.hero p{max-width:420px;color:#c8c8c8;line-height:1.5}
+.play{margin-top:10px;padding:12px 28px;font-size:16px;font-weight:bold;background:#f5f5f5;color:#0d0d0f;border:0;border-radius:4px;cursor:pointer;outline:none}
+.chips{display:flex;gap:12px;padding:24px 48px}
+.chip{display:inline-block;padding:8px 18px;border-radius:999px;background:#232327;color:#e8e8e8;border:1px solid #3a3a40;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.chip:focus{outline:none}
+button.chip:focus-visible{outline:2px solid #f5c518;outline-offset:2px}
+.row{display:flex;gap:12px;padding:0 48px}
+.row div{width:200px;height:112px;border-radius:6px;background:#26262b}
+</style>
+</head>
+<body>
+<section class="hero">
+<h1>The Long Tide</h1>
+<p>A marine biologist returns to the island she left twenty years ago. New episodes every Friday.</p>
+<button class="play" type="button">Play</button>
+</section>
+<div class="chips" aria-label="Genres">
+<button class="chip" type="button">Drama</button>
+<button class="chip" type="button">Comedy</button>
+<a class="chip" href="/genre/documentary">Documentary</a>
+<a class="chip" href="/genre/kids">Kids</a>
+</div>
+<div class="row" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+</body>
+</html>

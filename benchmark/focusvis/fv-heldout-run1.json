@@ -1,0 +1,1967 @@
+{
+ "set": "focusvis-heldout",
+ "when": "2026-12-24 18:34:25",
+ "scenarios": 32,
+ "score": {
+  "controls": 143,
+  "exact": 135,
+  "accepted_alternative": 0,
+  "inconclusive": 0,
+  "not_tested_or_not_reached": 5,
+  "missing_all": {
+   "tp": 49,
+   "fp": 0,
+   "fn": 4,
+   "tn": 90,
+   "precision": 1.0,
+   "recall": 0.9245283018867925,
+   "f1": 0.9607843137254902
+  },
+  "missing_confirmed": {
+   "tp": 39,
+   "fp": 0,
+   "fn": 14,
+   "tn": 90,
+   "precision": 1.0,
+   "recall": 0.7358490566037735,
+   "f1": 0.8478260869565216
+  },
+  "obscured": {
+   "tp": 12,
+   "fp": 1,
+   "fn": 0,
+   "tn": 130,
+   "precision": 0.9230769230769231,
+   "recall": 1.0,
+   "f1": 0.9600000000000001
+  },
+  "insufficient": {
+   "tp": 18,
+   "fp": 0,
+   "fn": 2,
+   "tn": 123,
+   "precision": 1.0,
+   "recall": 0.9,
+   "f1": 0.9473684210526316
+  },
+  "visible_as_pass": {
+   "tp": 56,
+   "fp": 2,
+   "fn": 2,
+   "tn": 83,
+   "precision": 0.9655172413793104,
+   "recall": 0.9655172413793104,
+   "f1": 0.9655172413793104
+  },
+  "confusion": {
+   "visible": {
+    "visible": 56,
+    "not_reached": 2
+   },
+   "missing": {
+    "missing": 49,
+    "not_reached": 3,
+    "visible": 1
+   },
+   "insufficient": {
+    "insufficient": 18,
+    "visible": 1,
+    "obscured": 1
+   },
+   "obscured": {
+    "obscured": 12
+   }
+  }
+ },
+ "rows": [
+  {
+   "scenario": "hv-01",
+   "selector": "a.size",
+   "name": "Size guide",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "the browser's own focus ring on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-01",
+   "selector": "#qty",
+   "name": "Quantity",
+   "expected": "missing",
+   "accept": [
+    "insufficient"
+   ],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-01",
+   "selector": "button.buy",
+   "name": "Add to cart",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-01",
+   "selector": "a.wish",
+   "name": "Add to wishlist",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-02",
+   "selector": ".crumbs a[href=\"/\"]",
+   "name": "Home",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-02",
+   "selector": ".crumbs a[href=\"/transport\"]",
+   "name": "Transport and streets",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": false,
+   "reason": "same component and styles as \u201cHome\u201d, which was measured",
+   "evidence": [
+    "same component"
+   ]
+  },
+  {
+   "scenario": "hv-02",
+   "selector": "a.start",
+   "name": "Start now",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-02",
+   "selector": "footer a",
+   "name": "Contact us",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-03",
+   "selector": ".side a[href=\"/overview\"]",
+   "name": "Overview",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-03",
+   "selector": ".side a[href=\"/funnels\"]",
+   "name": "Funnels",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": false,
+   "reason": "same component and styles as \u201cOverview\u201d, which was measured",
+   "evidence": [
+    "same component"
+   ]
+  },
+  {
+   "scenario": "hv-03",
+   "selector": ".side a[href=\"/billing\"]",
+   "name": "Billing",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": false,
+   "reason": "same component and styles as \u201cOverview\u201d, which was measured",
+   "evidence": [
+    "same component"
+   ]
+  },
+  {
+   "scenario": "hv-03",
+   "selector": "button.new",
+   "name": "New project",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "outline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-04",
+   "selector": "a[href=\"/world\"]",
+   "name": "World",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "underline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-04",
+   "selector": "a[href=\"/business\"]",
+   "name": "Business",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "underline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-04",
+   "selector": "a[href=\"/sport\"]",
+   "name": "Sport",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-04",
+   "selector": "button[aria-label=\"Share\"]",
+   "name": "Share",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-04",
+   "selector": "button[aria-label=\"Copy link\"]",
+   "name": "Copy link",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": false,
+   "reason": "same component and styles as \u201cShare\u201d, which was measured",
+   "evidence": [
+    "same component"
+   ]
+  },
+  {
+   "scenario": "hv-05",
+   "selector": "#cid",
+   "name": "Customer ID",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "border on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-05",
+   "selector": "#pw",
+   "name": "Password",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "border on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-05",
+   "selector": "#rem",
+   "name": "Remember my Customer ID",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "the browser's own focus ring on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-05",
+   "selector": "button.go",
+   "name": "Log in",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-05",
+   "selector": "a.forgot",
+   "name": "Forgot your password?",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-06",
+   "selector": "#from",
+   "name": "From",
+   "expected": "missing",
+   "accept": [
+    "insufficient"
+   ],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-06",
+   "selector": "#to",
+   "name": "To",
+   "expected": "missing",
+   "accept": [
+    "insufficient"
+   ],
+   "predicted": "missing",
+   "confirmed": false,
+   "reason": "same component and styles as \u201cFROM Lisbon (LIS) Porto (OPO) Faro (FAO)\u201d, which was measured",
+   "evidence": [
+    "same component"
+   ]
+  },
+  {
+   "scenario": "hv-06",
+   "selector": "#dep",
+   "name": "Departure",
+   "expected": "missing",
+   "accept": [
+    "insufficient"
+   ],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-06",
+   "selector": "button.go",
+   "name": "Search flights",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "a clearly contrasting change appears around the control when it has focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-07",
+   "selector": "#ap1",
+   "name": "Reschedule",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "border on ancestor 1 changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-07",
+   "selector": "#ap2",
+   "name": "Join details",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-07",
+   "selector": "a.msg",
+   "name": "Message your care team",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-07",
+   "selector": "button.labs",
+   "name": "View lab results",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "a clearly contrasting change appears around the control when it has focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-08",
+   "selector": "#ver",
+   "name": "Version",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "the browser's own focus ring on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-08",
+   "selector": "pre button",
+   "name": "Copy",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "the browser's own focus ring on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-08",
+   "selector": "a.next",
+   "name": "Next: Configure your workspace",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "the browser's own focus ring on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-09",
+   "selector": "button.play",
+   "name": "Play",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-09",
+   "selector": ".chips button:nth-of-type(1)",
+   "name": "Drama",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "outline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-09",
+   "selector": ".chips button:nth-of-type(2)",
+   "name": "Comedy",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "outline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-09",
+   "selector": "a[href=\"/genre/documentary\"]",
+   "name": "Documentary",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-09",
+   "selector": "a[href=\"/genre/kids\"]",
+   "name": "Kids",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": false,
+   "reason": "same component and styles as \u201cDocumentary\u201d, which was measured",
+   "evidence": [
+    "same component"
+   ]
+  },
+  {
+   "scenario": "hv-10",
+   "selector": ".t1 button",
+   "name": "Fruit & veg",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-10",
+   "selector": ".t2 button",
+   "name": "Bakery",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-10",
+   "selector": ".t3 button",
+   "name": "Dairy & eggs",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-10",
+   "selector": "a.all",
+   "name": "See all categories",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "the browser's own focus ring on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-11",
+   "selector": "#themes li[tabindex=\"0\"]",
+   "name": "System",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-11",
+   "selector": "button.save",
+   "name": "Save changes",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-11",
+   "selector": "a.reset",
+   "name": "Reset to defaults",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-12",
+   "selector": ".mast button",
+   "name": "Search",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "not_reached",
+   "confirmed": false,
+   "reason": "",
+   "evidence": null
+  },
+  {
+   "scenario": "hv-12",
+   "selector": ".mast a[href=\"/\"]",
+   "name": "Home",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "not_reached",
+   "confirmed": false,
+   "reason": "",
+   "evidence": null
+  },
+  {
+   "scenario": "hv-12",
+   "selector": "a.s1",
+   "name": "Storm warning extended for coastal districts",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (div.r1)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-12",
+   "selector": "a.s2",
+   "name": "Rail strike talks resume this morning",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (div.r1)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-12",
+   "selector": "a.s3",
+   "name": "Energy price cap to fall in April, regulator says",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "text colour on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-12",
+   "selector": "a.s4",
+   "name": "Libraries win reprieve in county budget",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-13",
+   "selector": "a[href=\"#r2042\"]",
+   "name": "Send reminder (INV-2042)",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "outline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-13",
+   "selector": "a[href=\"#r2044\"]",
+   "name": "Send reminder (INV-2044)",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-13",
+   "selector": "a[href=\"#r2047\"]",
+   "name": "Send reminder (INV-2047)",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (p)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-13",
+   "selector": "a[href=\"#r2048\"]",
+   "name": "Send reminder (INV-2048)",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (div.bulk)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-13",
+   "selector": "button.arch",
+   "name": "Archive paid",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-13",
+   "selector": "button.exp",
+   "name": "Export CSV",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-14",
+   "selector": "a.hc",
+   "name": "Help centre",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "background colour on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-14",
+   "selector": "a[href=\"/sales\"]",
+   "name": "Contact sales",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (div.log)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-14",
+   "selector": "a[href=\"/status\"]",
+   "name": "System status",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (div.log)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-14",
+   "selector": ".chat .hd button",
+   "name": "Minimise chat",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-14",
+   "selector": "#chatmsg",
+   "name": "Type your message",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "border on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-14",
+   "selector": "button.send",
+   "name": "Send",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-15",
+   "selector": "a.svc",
+   "name": "Services",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "background colour on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-15",
+   "selector": "a.sig",
+   "name": "Sign in",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-15",
+   "selector": ".crumbs a[href=\"/\"]",
+   "name": "Home",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (b)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-15",
+   "selector": ".crumbs a[href=\"/utilities\"]",
+   "name": "Water and utilities",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (b)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-15",
+   "selector": "a.opt",
+   "name": "View payment options",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-16",
+   "selector": "a[href=\"?sort=price\"]",
+   "name": "Price",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "outline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-16",
+   "selector": "a[href=\"?sort=newest\"]",
+   "name": "Newest",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (h2)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-16",
+   "selector": "a[href=\"?sort=size\"]",
+   "name": "Size",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (h2)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-16",
+   "selector": "#pets",
+   "name": "Pets allowed",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-16",
+   "selector": "#parking",
+   "name": "Off-street parking",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-16",
+   "selector": "button.apply",
+   "name": "Apply filters",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-17",
+   "selector": "#acct",
+   "name": "Showing",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "border on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-17",
+   "selector": "button.xfer",
+   "name": "Transfer money",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-17",
+   "selector": "a.stm",
+   "name": "Statements",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "background colour on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-18",
+   "selector": "a.all",
+   "name": "Read all 312 reviews",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-18",
+   "selector": "review-actions .help",
+   "name": "Helpful (24)",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "not_reached",
+   "confirmed": false,
+   "reason": "",
+   "evidence": null
+  },
+  {
+   "scenario": "hv-18",
+   "selector": "review-actions .flag",
+   "name": "Report",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "not_reached",
+   "confirmed": false,
+   "reason": "",
+   "evidence": null
+  },
+  {
+   "scenario": "hv-18",
+   "selector": "promo-card .claim",
+   "name": "Claim offer",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "not_reached",
+   "confirmed": false,
+   "reason": "",
+   "evidence": null
+  },
+  {
+   "scenario": "hv-19",
+   "selector": "a.back",
+   "name": "Back to basket",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-19",
+   "selector": "#card",
+   "name": "Card number",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "the browser's own focus ring on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-19",
+   "selector": "button.pay",
+   "name": "Pay \u00a324.98",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-19",
+   "selector": "a.help",
+   "name": "Problems paying?",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-20",
+   "selector": "#b-a",
+   "name": "Annual (save 20%)",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "the browser's own focus ring on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-20",
+   "selector": "#s-s",
+   "name": "Standard",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "the browser's own focus ring on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-20",
+   "selector": "#onb",
+   "name": "Add guided onboarding",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (label)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-20",
+   "selector": "button.next",
+   "name": "Continue to payment",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-21",
+   "selector": "#p1",
+   "name": "The Weekly Field",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-21",
+   "selector": "#p2",
+   "name": "New issue alerts",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": false,
+   "reason": "same component and styles as \u201cThe Weekly Field Our Sunday digest of the best essays.\u201d, which was measured",
+   "evidence": [
+    "same component"
+   ]
+  },
+  {
+   "scenario": "hv-21",
+   "selector": "#p3",
+   "name": "Events near you",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": false,
+   "reason": "same component and styles as \u201cThe Weekly Field Our Sunday digest of the best essays.\u201d, which was measured",
+   "evidence": [
+    "same component"
+   ]
+  },
+  {
+   "scenario": "hv-21",
+   "selector": "button.upd",
+   "name": "Update preferences",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "background colour on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-21",
+   "selector": "a.unsub",
+   "name": "Unsubscribe from all emails",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-22",
+   "selector": "a.seats",
+   "name": "Change seats",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "underline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-22",
+   "selector": "button.lug",
+   "name": "Add luggage",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "outline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-22",
+   "selector": "#cls",
+   "name": "Ticket type",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "border on ancestor 1 changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-23",
+   "selector": "button.free",
+   "name": "Start free",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "a clearly contrasting change appears around the control when it has focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-23",
+   "selector": "button.trial",
+   "name": "Start 14-day trial",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "a clearly contrasting change appears around the control when it has focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-23",
+   "selector": "button.ent",
+   "name": "Contact sales",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-23",
+   "selector": "a.cmp",
+   "name": "Compare all features",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "underline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-24",
+   "selector": "a.alerts",
+   "name": "Price alerts",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-24",
+   "selector": "#tf-d",
+   "name": "1D",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "outline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-24",
+   "selector": "button.buy",
+   "name": "Buy BTC",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-24",
+   "selector": "button.sell",
+   "name": "Sell BTC",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-25",
+   "selector": "#r1",
+   "name": "Reply (hollyb)",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-25",
+   "selector": "#r2",
+   "name": "Reply (ovenspring_tom)",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": false,
+   "reason": "same component and styles as \u201cReply\u201d, which was measured",
+   "evidence": [
+    "same component"
+   ]
+  },
+  {
+   "scenario": "hv-25",
+   "selector": "#cmt",
+   "name": "Add a comment",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "border on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-25",
+   "selector": "button.post-btn",
+   "name": "Post comment",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-26",
+   "selector": "#d",
+   "name": "Day",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-26",
+   "selector": "#m",
+   "name": "Month",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-26",
+   "selector": "#y",
+   "name": "Year",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-26",
+   "selector": "button.cont",
+   "name": "Continue",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-26",
+   "selector": "a.later",
+   "name": "Save and come back later",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-27",
+   "selector": "button.refill",
+   "name": "Request refill",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "outline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-27",
+   "selector": "a.pharm",
+   "name": "Pharmacy details",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "background colour on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-27",
+   "selector": "#rt",
+   "name": "Reminder time",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "the browser's own focus ring on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-28",
+   "selector": "button.check",
+   "name": "Check availability",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-28",
+   "selector": "a[href=\"/accessibility\"]",
+   "name": "Accessibility",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "outline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-28",
+   "selector": "a[href=\"/careers\"]",
+   "name": "Careers",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (p)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-28",
+   "selector": "a[href=\"/press\"]",
+   "name": "Press",
+   "expected": "obscured",
+   "accept": [],
+   "predicted": "obscured",
+   "confirmed": true,
+   "reason": "when it has focus the control is entirely covered by other content (p)",
+   "evidence": []
+  },
+  {
+   "scenario": "hv-28",
+   "selector": "button.ok",
+   "name": "Accept all",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-28",
+   "selector": "button.cfg",
+   "name": "Settings",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-29",
+   "selector": "#i1",
+   "name": "About the service fee",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-29",
+   "selector": "#i2",
+   "name": "About the bag fee",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": false,
+   "reason": "same component and styles as \u201cAbout the service fee\u201d, which was measured",
+   "evidence": [
+    "same component"
+   ]
+  },
+  {
+   "scenario": "hv-29",
+   "selector": "#code",
+   "name": "Promo code",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-29",
+   "selector": "button.apc",
+   "name": "Apply",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-29",
+   "selector": "#gift",
+   "name": "Add gift wrap",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-29",
+   "selector": "button.place",
+   "name": "Place order",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "outline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-30",
+   "selector": "a[href=\"/product\"]",
+   "name": "Product",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "underline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-30",
+   "selector": "a[href=\"/customers\"]",
+   "name": "Customers",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "underline on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-30",
+   "selector": "a[href=\"/docs\"]",
+   "name": "Docs",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-30",
+   "selector": "button.pr",
+   "name": "Pricing",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-30",
+   "selector": "a.login",
+   "name": "Log in",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-30",
+   "selector": "a.signup",
+   "name": "Sign up free",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-31",
+   "selector": "a.scenes",
+   "name": "Scenes",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "box shadow on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  },
+  {
+   "scenario": "hv-31",
+   "selector": "#dim",
+   "name": "Brightness",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-31",
+   "selector": "button.sw",
+   "name": "Floor lamp",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-31",
+   "selector": "button.dn",
+   "name": "Lower temperature",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-31",
+   "selector": "button.up",
+   "name": "Raise temperature",
+   "expected": "insufficient",
+   "accept": [],
+   "predicted": "insufficient",
+   "confirmed": true,
+   "reason": "something changes when the control has focus, but the change is faint or very small",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-32",
+   "selector": "#q",
+   "name": "Title, author or subject",
+   "expected": "missing",
+   "accept": [
+    "insufficient"
+   ],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-32",
+   "selector": "button.sb",
+   "name": "Search",
+   "expected": "missing",
+   "accept": [],
+   "predicted": "missing",
+   "confirmed": true,
+   "reason": "nothing on screen changes when the control receives keyboard focus",
+   "evidence": [
+    "pixels"
+   ]
+  },
+  {
+   "scenario": "hv-32",
+   "selector": "a.adv",
+   "name": "Advanced search",
+   "expected": "visible",
+   "accept": [],
+   "predicted": "visible",
+   "confirmed": false,
+   "reason": "the browser's own focus ring on self changes with focus",
+   "evidence": [
+    "style"
+   ]
+  }
+ ],
+ "unlabelled_engine_controls": [
+  {
+   "scenario": "hv-18",
+   "fp": "body > main > review-actions >>> @1",
+   "name": "Helpful (24)",
+   "predicted": "missing"
+  },
+  {
+   "scenario": "hv-18",
+   "fp": "body > main > review-actions >>> @2",
+   "name": "Report",
+   "predicted": "missing"
+  },
+  {
+   "scenario": "hv-18",
+   "fp": "body > main > promo-card >>> @1 > button",
+   "name": "Claim offer",
+   "predicted": "visible"
+  }
+ ],
+ "seconds": {
+  "hv-01": 5.18,
+  "hv-02": 4.49,
+  "hv-03": 4.43,
+  "hv-04": 4.61,
+  "hv-05": 4.65,
+  "hv-06": 4.68,
+  "hv-07": 4.63,
+  "hv-08": 1.46,
+  "hv-09": 4.53,
+  "hv-10": 4.72,
+  "hv-11": 4.55,
+  "hv-12": 13.58,
+  "hv-13": 4.57,
+  "hv-14": 4.7,
+  "hv-15": 4.57,
+  "hv-16": 4.65,
+  "hv-17": 1.46,
+  "hv-18": 2.7,
+  "hv-19": 4.65,
+  "hv-20": 3.34,
+  "hv-21": 4.57,
+  "hv-22": 1.45,
+  "hv-23": 2.76,
+  "hv-24": 6.18,
+  "hv-25": 4.53,
+  "hv-26": 4.57,
+  "hv-27": 1.46,
+  "hv-28": 4.71,
+  "hv-29": 4.69,
+  "hv-30": 4.65,
+  "hv-31": 4.75,
+  "hv-32": 4.74
+ },
+ "median_seconds": 4.61,
+ "errors": {}
+}

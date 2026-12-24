@@ -937,7 +937,7 @@ export function verdictLabel(v: string | null | undefined): string {
   return (v && VERDICT_LABEL[v]) || 'Inconclusive';
 }
 
-const ATTEMPT_LABEL: Record<string, string> = { initial: 'first run', repeat: 'reproduction', repair: 'with a repair', revised: 'corrected plan' };
+const ATTEMPT_LABEL: Record<string, string> = { initial: 'first run', repeat: 'reproduction', repair: 'with a repair', revised: 'corrected plan', retry: 'retry after a time-out' };
 
 /** Which kind of run this was, in plain words. */
 export function attemptLabel(a: string | null | undefined): string {

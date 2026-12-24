@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip summary - Wayfarer Rail</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:#eef4f8;color:#102a43}
+header{background:#102a43;color:#fff;padding:14px 32px;font-size:18px}
+main{margin:24px 32px;width:620px;background:#fff;border-radius:10px;padding:22px 26px}
+h1{font-size:20px;margin:0 0 6px}
+.leg{color:#486581;margin:0 0 18px}
+.line{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #e1e8ef}
+.seats{color:#0b69a3;text-decoration:none;outline:none}
+.seats:focus{text-decoration:underline;text-decoration-thickness:2px;color:#102a43}
+.lug{padding:7px 14px;background:#fff;color:#0b69a3;border:1px solid #0b69a3;border-radius:6px;cursor:pointer}
+.lug:focus{outline:none}
+.lug:focus-visible{outline:3px solid #102a43;outline-offset:2px}
+.sel{border:2px solid #bcccdc;border-radius:6px;padding:2px 4px}
+.sel:focus-within{border-color:#102a43;box-shadow:0 0 0 3px #9fd3f5}
+.sel select{border:0;background:transparent;font-size:14px;padding:5px;outline:none}
+</style>
+</head>
+<body>
+<header>Wayfarer Rail</header>
+<main>
+<h1>Edinburgh &rarr; York</h1>
+<p class="leg">Sat 10 Jan &middot; 08:30 &ndash; 11:02 &middot; Direct</p>
+<div class="line"><span>Coach C, seat 42 (window)</span><a class="seats" href="/seats">Change seats</a></div>
+<div class="line"><span>Luggage: 1 small bag</span><button class="lug" type="button">Add luggage</button></div>
+<div class="line"><span>Ticket type</span><span class="sel"><select id="cls" aria-label="Ticket type"><option>Standard</option><option>First</option></select></span></div>
+</main>
+</body>
+</html>

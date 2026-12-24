@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longwave - Episode 88: Lighthouse keepers</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:#f5f3ff;color:#1e1b4b}
+main{max-width:620px;margin:40px auto;padding:0 24px}
+h1{font-size:28px}
+.dl{font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#4338ca}
+</style>
+</head>
+<body>
+<main>
+  <h1>Episode 88: The last lighthouse keepers</h1>
+  <p>Three former keepers on fog signals, supply boats and the night the lamp failed.</p>
+  <audio-deck></audio-deck>
+  <p><a class="dl" href="#download">Download episode (MP3, 48 MB)</a></p>
+</main>
+
+<script>
+customElements.define('audio-deck',class extends HTMLElement{
+  connectedCallback(){
+    var r=this.attachShadow({mode:'open'});
+    r.innerHTML='<style>'+
+      ':host{display:block;background:#1e1b4b;border-radius:14px;padding:18px;margin:20px 0}'+
+      '.row{display:flex;gap:12px;align-items:center}'+
+      'button{border:0;background:#312e81;color:#e0e7ff;border-radius:50%;width:44px;height:44px;font-size:15px;cursor:pointer}'+
+      'button.main{width:56px;height:56px;background:#a5b4fc;color:#1e1b4b;font-size:20px}'+
+      'button:focus{outline:none}'+
+      'button.ctl:focus-visible{box-shadow:0 0 0 3px #1e1b4b,0 0 0 6px #fde047}'+
+      '.bar{flex:1;height:6px;background:#312e81;border-radius:3px}'+
+      '.bar i{display:block;width:30%;height:100%;background:#a5b4fc;border-radius:3px}'+
+      'button.rate{border-radius:6px;width:auto;padding:0 10px;height:30px;font-size:13px}'+
+      '</style><div class="row">'+
+      '<button class="ctl" aria-label="Back 15 seconds">-15</button>'+
+      '<button class="ctl main" aria-label="Play">&#9654;</button>'+
+      '<button class="ctl" aria-label="Forward 30 seconds">+30</button>'+
+      '<div class="bar"><i></i></div>'+
+      '<button class="rate" aria-label="Playback speed 1x">1x</button></div>';
+  }
+});
+</script>
+</body>
+</html>

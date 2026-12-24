@@ -27,6 +27,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return resp.json() as Promise<T>;
 }
 
+/** A person's check of one review item: kept next to the audit, never part of its results. */
+export interface PersonReview { verdict: 'passes' | 'fails' | 'skip' | null; note: string; label?: string; at?: number }
+
 export interface RepoInfo {
   id: string;
   name: string;
@@ -82,6 +85,9 @@ export const api = {
   audits: (limit = 50) => request<AuditRecord[]>(`/api/explorations?limit=${limit}`),
   audit: (id: string) => request<AuditRecord>(`/api/explorations/${encodeURIComponent(id)}`),
   replay: (id: string) => request<RawEvent[]>(`/api/explorations/${encodeURIComponent(id)}/replay`),
+  reviews: (id: string) => request<{ reviews: Record<string, PersonReview> }>(`/api/explorations/${encodeURIComponent(id)}/reviews`),
+  setReview: (id: string, item: string, body: { verdict: PersonReview['verdict']; note: string; label: string }) =>
+    request<{ ok: boolean; review: PersonReview | null }>(`/api/explorations/${encodeURIComponent(id)}/reviews/${encodeURIComponent(item)}`, { method: 'PUT', body: JSON.stringify(body) }),
   automatedChecks: (id: string) => request<AutomatedChecks>(`/api/explorations/${encodeURIComponent(id)}/automated-checks`),
   start: (body: AuditRequest) =>
     request<{ exploration_id: string; start_url: string }>('/api/explorations', { method: 'POST', body: JSON.stringify(body) }),

@@ -13,6 +13,7 @@ source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
     { name = "httpx" },
+    { name = "pillow" },
     { name = "playwright" },
     { name = "pydantic" },
     { name = "pyyaml" },
@@ -39,6 +40,7 @@ requires-dist = [
     { name = "anthropic", marker = "extra == 'anthropic'", specifier = ">=0.70" },
     { name = "fastapi", specifier = "==0.116.1" },
     { name = "httpx", specifier = ">=0.28.1" },
+    { name = "pillow", specifier = ">=11" },
     { name = "pillow", marker = "extra == 'cloud'", specifier = ">=11" },
     { name = "playwright", specifier = "==1.58.0" },
     { name = "pydantic", specifier = "==2.12.5" },

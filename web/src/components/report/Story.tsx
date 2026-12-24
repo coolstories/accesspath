@@ -74,7 +74,7 @@ function Step({ n, icon, title, children }: { n: number; icon: ReactNode; title:
 
 function verdictBadge(f: FindingRec) {
   if (f.status === 'confirmed') return <span className="badge danger"><XCircle size={13} aria-hidden />Barrier</span>;
-  if (f.status === 'passed' || f.status === 'resolved') return <span className="badge success"><CheckCircle2 size={13} aria-hidden />Works by keyboard</span>;
+  if (f.status === 'passed' || f.status === 'resolved') return <span className="badge success"><CheckCircle2 size={13} aria-hidden />{f.isTask ? 'Completed by keyboard' : 'Operated by keyboard'}</span>;
   // Anything else: the same words the Findings, Workflows and Graph tabs use for it (Inconclusive, Test did not finish, …).
   const st = FSTATUS[f.status];
   return <span className={`badge ${st.cls}`} title={st.help}>{st.icon}{st.label}</span>;

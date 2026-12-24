@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing - Stackyard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#fafafa;color:#111}
+h1{text-align:center;font-size:32px;margin:36px 0 26px}
+.plans{display:flex;gap:20px;justify-content:center}
+.plan{width:250px;background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:22px}
+.plan h2{margin:0 0 4px;font-size:18px}
+.plan .p{font-size:30px;margin:8px 0 16px}
+.cta{width:100%;padding:10px;border-radius:8px;font-size:15px;cursor:pointer}
+.free{background:#fff;color:#111;border:1px solid #111;outline:none;transition:box-shadow .3s ease}
+.free:focus-visible{box-shadow:0 0 0 3px #0057ff}
+.trial{background:#0057ff;color:#fff;border:0;outline:2px solid transparent;outline-offset:3px;transition:outline-color .3s ease}
+.trial:focus-visible{outline-color:#0057ff}
+.ent{background:#fafafa;color:#111;border:1px solid #e5e5e5;outline:none;transition:background-color .3s ease}
+.ent:focus{background:#f5f5f5}
+.cmp{display:block;text-align:center;margin:26px 0;color:#555;text-decoration:none;outline:none;transition:color .4s ease}
+.cmp:focus{color:#0057ff;text-decoration:underline}
+</style>
+</head>
+<body>
+<h1>Simple pricing for every team</h1>
+<div class="plans">
+<div class="plan"><h2>Hobby</h2><div class="p">$0</div><button class="cta free" type="button">Start free</button></div>
+<div class="plan"><h2>Team</h2><div class="p">$24<small>/user</small></div><button class="cta trial" type="button">Start 14-day trial</button></div>
+<div class="plan"><h2>Enterprise</h2><div class="p">Custom</div><button class="cta ent" type="button">Contact sales</button></div>
+</div>
+<a class="cmp" href="/pricing/compare">Compare all features</a>
+</body>
+</html>

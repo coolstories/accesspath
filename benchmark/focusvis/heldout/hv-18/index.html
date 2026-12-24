@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews - Kettle & Crumb Bakery</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Palatino Linotype",Palatino,serif;background:#fbf8f3;color:#3b2f25}
+header{padding:20px 40px;font-size:24px;color:#8c4a2f}
+main{padding:0 40px;max-width:760px}
+.all{color:#8c4a2f;outline:none}
+.all:focus{outline:1px solid #f3efe9;outline-offset:2px}
+blockquote{margin:16px 0 6px;padding:16px 18px;background:#fff;border-left:4px solid #e0c9a6;font-size:17px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>Kettle &amp; Crumb</header>
+<main>
+<h1>What our customers say</h1>
+<p><a class="all" href="/reviews/all">Read all 312 reviews</a></p>
+<blockquote>The cardamom buns are the best I've had outside Stockholm. Worth the queue on a Saturday. &mdash; Priya, Leith</blockquote>
+<review-actions></review-actions>
+<promo-card></promo-card>
+</main>
+<script>
+customElements.define('review-actions',class extends HTMLElement{constructor(){super();var r=this.attachShadow({mode:'open'});
+r.innerHTML='<style>:host{display:flex;gap:10px;font-family:Arial,sans-serif;margin-bottom:24px}button{font:inherit;font-size:13px;padding:5px 12px;border-radius:14px;border:1px solid #d9cbb8;background:#fff;color:#3b2f25;cursor:pointer;outline:none}</style><button class="help" type="button">Helpful (24)</button><button class="flag" type="button">Report</button>';}});
+customElements.define('promo-card',class extends HTMLElement{constructor(){super();var r=this.attachShadow({mode:'open'});
+r.innerHTML='<style>:host{display:block}.card{background:#8c4a2f;color:#fff;border-radius:10px;padding:20px 22px;font-family:Arial,sans-serif}.card p{margin:0 0 12px}button{font:inherit;font-weight:bold;padding:9px 16px;border:0;border-radius:6px;background:#fff;color:#8c4a2f;cursor:pointer}button:focus{outline:none}button:focus-visible{outline:3px solid #ffd99a;outline-offset:3px}</style><div class="card"><p>Free coffee with any loaf this week.</p><button class="claim" type="button">Claim offer</button></div>';}});
+</script>
+</body>
+</html>

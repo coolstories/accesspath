@@ -66,6 +66,15 @@ class PlanRequest(BaseModel):
     planner: Literal["deterministic", "ai"] = "deterministic"
 
 
+class ReviewRequest(BaseModel):
+    """A person's check of one review item (a faint focus indicator, an inconclusive result, a focus-order flag, a part
+    of keyboard access AccessPath does not test). It never changes the engine's results."""
+    model_config = ConfigDict(extra="forbid")
+    verdict: Literal["passes", "fails", "skip"] | None = None
+    note: str = Field(default="", max_length=1000)
+    label: str = Field(default="", max_length=300)
+
+
 class ExploreRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     start_url: str = Field(default="", max_length=2000)
@@ -471,8 +480,13 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
                                                  finished_at=time.time(), **({"error": _LIMIT_MSG} if limit_hit else {}))
                         await events.publish("status", {"status": "cancelled"})
                         return
-                    store.update_exploration(eid, status="error", error=f"{exc.__class__.__name__}: {str(exc)[:300]}",
-                                             result=partial, finished_at=time.time())
+                    import traceback as _tb
+                    logging.getLogger("accesspath").error("exploration %s failed", eid, exc_info=exc)
+                    frames = _tb.extract_tb(exc.__traceback__)
+                    where = next((f"{f.filename.rsplit('accesspath/', 1)[-1]}:{f.lineno}" for f in reversed(frames)
+                                  if "accesspath/" in f.filename), "")
+                    store.update_exploration(eid, status="error", error=f"{exc.__class__.__name__}: {str(exc)[:300]}"
+                                             + (f" (at {where})" if where else ""), result=partial, finished_at=time.time())
                     await events.publish("status", {"status": "error", "error": str(exc)[:300]})
                 finally:
                     if watchdog is not None:
@@ -865,10 +879,45 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
             automated_cache[eid] = out
         return out
 
+    _REVIEW_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9:_.-]{0,79}$")
+    _REVIEW_MAX = 500
+
+    def _reviews(eid: str) -> dict[str, Any]:
+        try:
+            raw = json.loads(app.state.store.kv_get(f"review:{eid}") or "{}")
+        except ValueError:
+            raw = {}
+        return raw if isinstance(raw, dict) else {}
+
+    @app.get("/api/explorations/{eid}/reviews")
+    async def exploration_reviews(eid: str) -> dict[str, Any]:
+        """A person's checks of the audit's review items (stored next to the audit; never part of its results)."""
+        _get_exploration(eid)
+        return {"reviews": _reviews(eid)}
+
+    @app.put("/api/explorations/{eid}/reviews/{item_id}")
+    async def exploration_review_set(eid: str, item_id: str, req: ReviewRequest) -> dict[str, Any]:
+        _get_exploration(eid)
+        if not _REVIEW_ID.match(item_id):
+            raise HTTPException(400, "invalid review item")
+        rv = _reviews(eid)
+        if req.verdict is None and not req.note.strip():
+            rv.pop(item_id, None)
+        else:
+            if item_id not in rv and len(rv) >= _REVIEW_MAX:
+                raise HTTPException(400, "too many review items")
+            rv[item_id] = {"verdict": req.verdict, "note": req.note.strip(), "label": req.label.strip(),
+                           "at": round(time.time(), 1)}
+        app.state.store.kv_set(f"review:{eid}", json.dumps(rv, separators=(",", ":")))
+        if sync is not None:
+            sync.request(eid)
+        return {"ok": True, "review": rv.get(item_id)}
+
     @app.get("/api/explorations/{eid}/export.json")
     async def exploration_export_json(eid: str) -> Any:
         exp = _get_exploration(eid)
-        return JSONResponse(exp, headers={"Content-Disposition": f'attachment; filename="accesspath-{eid}.json"'})
+        out = {**exp, "reviews": _reviews(eid)}  # a person's checks, kept apart from the engine's results
+        return JSONResponse(out, headers={"Content-Disposition": f'attachment; filename="accesspath-{eid}.json"'})
 
     @app.get("/api/explorations/{eid}/export.csv")
     async def exploration_export_csv(eid: str) -> Any:
@@ -892,6 +941,24 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
             w.writerow([wf.get("name"), "confirmed" if r.get("confirmed") else r.get("verdict"), r.get("verdict"),
                         st.get("title"), st.get("url"), (r.get("kfg") or {}).get("how") or "", r.get("verdict_reason"),
                         fx.get("title") or "", fx.get("verified") if fx else "", " ".join(wcag)])
+        # Visible-focus findings (result.focus), one row each; how = "focus visibility".
+        focus = res.get("focus") if isinstance(res.get("focus"), dict) else {}
+        for f in focus.get("findings") or []:
+            rep = f.get("repair") or {}
+            st = states.get(f.get("state") or "", {})
+            w.writerow([f.get("title"), f.get("status"), f.get("result"), st.get("title"), f.get("url") or st.get("url"),
+                        "focus visibility", f.get("reason"), rep.get("why") or rep.get("reason") or "",
+                        {"verified": True, "failed": False}.get(rep.get("status"), ""),
+                        " ".join(w_.get("sc", "") for w_ in f.get("wcag") or [])])
+        # Focus-order flags (review items, never failures); how = "focus order".
+        for f in (focus.get("order") or {}).get("flags") or []:
+            st = states.get(f.get("state") or "", {})
+            w.writerow([f"Focus order: Tab press {f.get('n')}", "review", f.get("kind"), st.get("title"),
+                        f.get("url") or st.get("url"), "focus order", f.get("text"), "", "", "2.4.3"])
+        # A person's checks (how = "person review"); they never change the rows above.
+        for item, r in sorted(_reviews(eid).items()):
+            w.writerow([r.get("label") or item, "reviewed by a person", r.get("verdict") or "", "", "", "person review",
+                        r.get("note") or "", "", "", ""])
         return PlainTextResponse(buf.getvalue(), media_type="text/csv",
                                  headers={"Content-Disposition": f'attachment; filename="accesspath-{eid}.csv"'})
 

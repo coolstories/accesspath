@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review your order - Brightcart</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Helvetica Neue",Arial,sans-serif;background:#f7f7f9;color:#1f2328}
+header{padding:14px 32px;background:#fff;border-bottom:1px solid #e6e6ea;font-weight:bold;color:#e11d48}
+main{margin:24px 32px;width:520px;background:#fff;border:1px solid #e6e6ea;border-radius:10px;padding:22px}
+h1{font-size:20px;margin:0 0 14px}
+.ln{display:flex;justify-content:space-between;padding:8px 0;font-size:15px}
+.i{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#e6e6ea;color:#555;font-size:11px;align-items:center;justify-content:center;margin-left:6px;cursor:help;outline:none}
+.cp{display:flex;gap:8px;margin:14px 0}
+.cp input{flex:1;padding:8px;border:1px solid #c9c9d1;border-radius:6px;font-size:14px;outline:none}
+.cp input:focus{border-color:#1f2328;box-shadow:0 0 0 1px #1f2328}
+.cp button{padding:8px 14px;border:1px solid #c9c9d1;background:#fff;border-radius:6px;font-size:14px}
+.cp button:focus{outline:none;cursor:pointer}
+.gw{display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0 16px}
+#gift:focus{outline:1px solid #ececec;outline-offset:2px}
+.place{width:100%;padding:13px;background:#e11d48;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;outline:none}
+.place:focus-visible{outline:3px solid #1f2328;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>Brightcart</header>
+<main>
+<h1>Review your order</h1>
+<div class="ln"><span>Items (3)</span><span>$84.97</span></div>
+<div class="ln"><span>Service fee<span class="i" role="button" tabindex="0" aria-label="About the service fee" id="i1">?</span></span><span>$2.50</span></div>
+<div class="ln"><span>Bag fee<span class="i" role="button" tabindex="0" aria-label="About the bag fee" id="i2">?</span></span><span>$0.10</span></div>
+<div class="cp"><input id="code" aria-label="Promo code" placeholder="Promo code"><button type="button" class="apc">Apply</button></div>
+<label class="gw"><input type="checkbox" id="gift"> Add gift wrap ($3.00)</label>
+<button class="place" type="button">Place order &middot; $87.57</button>
+</main>
+</body>
+</html>

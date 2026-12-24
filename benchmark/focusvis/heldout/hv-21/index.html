@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email preferences - Fieldnote</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Iowan Old Style",Georgia,serif;background:#fff;color:#222}
+main{max-width:520px;margin:48px 64px}
+h1{font-size:26px;font-weight:normal;margin:0 0 8px}
+.sub{color:#666;margin:0 0 26px}
+.pref{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid #eee;font-family:Arial,sans-serif;font-size:15px}
+.pref input{width:18px;height:18px;margin:2px 0 0;outline:none}
+.pref small{display:block;color:#777;font-size:13px;margin-top:3px}
+.upd{margin-top:22px;padding:10px 20px;font-size:15px;background:#fff;color:#222;border:2px solid #222;border-radius:2px;cursor:pointer;outline:none}
+.upd:focus{background:#222;color:#fff}
+.unsub{display:block;margin-top:18px;font-family:Arial,sans-serif;font-size:13px;color:#555;outline:none}
+.unsub:focus{outline:1px dotted #e3e3e3;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Email preferences</h1>
+<p class="sub">Choose which emails you get from Fieldnote.</p>
+<label class="pref"><input type="checkbox" id="p1" checked><span>The Weekly Field<small>Our Sunday digest of the best essays.</small></span></label>
+<label class="pref"><input type="checkbox" id="p2"><span>New issue alerts<small>A short note when a new issue goes live.</small></span></label>
+<label class="pref"><input type="checkbox" id="p3" checked><span>Events near you<small>Readings and talks, about twice a month.</small></span></label>
+<button class="upd" type="button">Update preferences</button>
+<a class="unsub" href="/unsubscribe">Unsubscribe from all emails</a>
+</main>
+</body>
+</html>

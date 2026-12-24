@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose your plan - Tidepool</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f5f7ff;color:#1e1b4b}
+main{max-width:640px;margin:36px 48px;background:#fff;border-radius:16px;padding:28px 32px;box-shadow:0 4px 18px rgba(67,56,202,.08)}
+h1{margin:0 0 20px;font-size:24px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:600;margin-bottom:10px;font-size:14px}
+.opts{display:flex;gap:10px}
+.offscreen{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.opts label{padding:9px 18px;border:2px solid #c7d2fe;border-radius:999px;font-size:14px;cursor:pointer}
+.opts input:checked + label{background:#4338ca;border-color:#4338ca;color:#fff}
+.bill input:focus-visible + label{box-shadow:0 0 0 3px #fff,0 0 0 6px #b45309}
+.extra label{font-size:14px;color:#505050;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.extra label::before{content:"";width:18px;height:18px;border-radius:4px;border:2px solid #c7d2fe}
+.extra input:checked + label::before{background:#4338ca;border-color:#4338ca}
+.extra input:focus + label{color:#4a4a4a}
+.next{margin-top:8px;padding:11px 22px;background:#1e1b4b;color:#fff;border:0;border-radius:10px;font-size:15px;cursor:pointer;outline:none}
+.next:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px #4338ca}
+</style>
+</head>
+<body>
+<main>
+<h1>Choose your plan</h1>
+<fieldset class="bill"><legend>Billing</legend><div class="opts">
+<input class="offscreen" type="radio" name="billing" id="b-m" value="monthly"><label for="b-m">Monthly</label>
+<input class="offscreen" type="radio" name="billing" id="b-a" value="annual" checked><label for="b-a">Annual (save 20%)</label>
+</div></fieldset>
+<fieldset class="sup"><legend>Support</legend><div class="opts">
+<input class="offscreen" type="radio" name="support" id="s-s" value="standard" checked><label for="s-s">Standard</label>
+<input class="offscreen" type="radio" name="support" id="s-p" value="priority"><label for="s-p">Priority</label>
+</div></fieldset>
+<div class="extra"><input class="offscreen" type="checkbox" id="onb"><label for="onb">Add guided onboarding (&dollar;49 one-off)</label></div>
+<button class="next" type="button">Continue to payment</button>
+</main>
+</body>
+</html>

@@ -245,7 +245,7 @@ function GraphInner({ model: m, compact, initialView, focus }: { model: AuditMod
               <Controls showInteractive={false} position="top-left" />
             </ReactFlow>
             <div className="graph-legend" aria-hidden>
-              <span><CircleCheck size={13} className="ok" />Works by keyboard</span>
+              <span><CircleCheck size={13} className="ok" />Reached by keyboard</span>
               <span><OctagonX size={13} className="bad" />Barrier</span>
               <span><TriangleAlert size={13} className="warn" />Failed once</span>
               <span><CircleDashed size={13} className="faint" />Not checked</span>

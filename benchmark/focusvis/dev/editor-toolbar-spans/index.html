@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drafty - New post</title>
+<style>
+body{margin:0;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;background:#fafafa;color:#1f2328}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 24px;background:#fff;border-bottom:1px solid #e4e4e7}
+.tool{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:6px;font-size:16px;color:#3f3f46;cursor:pointer;user-select:none;outline:none}
+.tool:hover{background:#f4f4f5}
+.sep{width:1px;height:22px;background:#e4e4e7;margin:0 6px}
+.btn-primary{margin-left:auto;background:#16a34a;color:#fff;border:0;border-radius:6px;padding:8px 18px;font-size:14px;font-weight:600}
+.btn-primary:focus{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #15803d}
+.doc{max-width:640px;margin:40px auto;font-size:17px;line-height:1.7}
+.doc h1{font-size:30px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="tool" role="button" tabindex="0" aria-label="Bold"><b>B</b></span>
+  <span class="tool" role="button" tabindex="0" aria-label="Italic"><i>I</i></span>
+  <span class="sep"></span>
+  <span class="tool" role="button" tabindex="0" aria-label="Insert link">&#128279;</span>
+  <button class="btn-primary">Publish</button>
+</div>
+<div class="doc"><h1>Untitled draft</h1><p>Start writing. Your draft saves automatically every few seconds.</p></div>
+
+</body>
+</html>

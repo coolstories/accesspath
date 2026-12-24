@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview - Relay Analytics</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,sans-serif;background:#12151c;color:#c9cfdb;display:flex;min-height:620px}
+.side{width:220px;background:#1b1f2a;padding:20px 0;flex:none}
+.brand{padding:0 22px 20px;color:#fff;font-weight:600}
+.side a{display:block;padding:10px 22px;color:#aab2c2;text-decoration:none;font-size:14px;outline:none}
+.side a:hover{background:#252a37;color:#fff}
+.main{flex:1;padding:22px 32px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+h1{font-size:20px;margin:0;color:#fff;font-weight:600}
+#clock{font-variant-numeric:tabular-nums;font-size:13px;color:#8a93a6;margin-right:16px}
+.new{background:#3b5bdb;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:13px;cursor:pointer}
+.new:focus{outline:none}
+.new:focus-visible{outline:2px solid #7aa2ff;outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#1b1f2a;border-radius:8px;padding:16px}
+.card b{display:block;font-size:24px;color:#fff;margin-top:6px}
+.chart{margin-top:16px;background:#1b1f2a;border-radius:8px;padding:16px;height:220px}
+</style>
+</head>
+<body>
+<nav class="side" aria-label="Primary">
+<div class="brand">Relay</div>
+<a href="/overview">Overview</a>
+<a href="/funnels">Funnels</a>
+<a href="/billing">Billing</a>
+</nav>
+<div class="main">
+<div class="bar"><h1>Overview</h1><div><span id="clock">--:--:--</span><button class="new" type="button">New project</button></div></div>
+<div class="cards">
+<div class="card">Active users<b>18,402</b></div>
+<div class="card">Sessions<b>61,977</b></div>
+<div class="card">Conversion<b>3.8%</b></div>
+</div>
+<div class="chart"><svg width="100%" height="180" viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#5c7cfa" stroke-width="2" points="0,150 60,130 120,138 180,96 240,104 300,70 360,84 420,52 480,60 540,34 600,40"/></svg></div>
+</div>
+<script>
+(function(){var el=document.getElementById('clock');function t(){var d=new Date();el.textContent=d.toTimeString().slice(0,8);}t();setInterval(t,1000);})();
+</script>
+</body>
+</html>

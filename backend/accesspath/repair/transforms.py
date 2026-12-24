@@ -103,6 +103,12 @@ CATALOG: dict[str, dict[str, Any]] = {
         "description": "A picture, canvas or map where a point is chosen by clicking (seat plan, tooth chart, floor plan, side of a shape): make it focusable with a visible keyboard cursor; arrow keys move the cursor over a grid of points (Shift+arrow moves a finer step), Enter/Space clicks at the cursor; the cursor position and the text the page shows after each move or click are exposed as aria-valuetext. selector = the picture/canvas.",
         "params": {"steps": "optional number of grid points per side (default 20)", "label": "optional accessible name if the picture has none"},
     },
+    "focus_indicator": {
+        "fixes": ["focus_not_visible", "focus_indicator_faint", "focus_obscured"],
+        "description": "Keyboard focus is not visible on the element: draw a contrasting outline on its :focus-visible state (mode ring: outside the box; inset: inside, when an ancestor clips the outside), or, when focus is hidden under a sticky header or footer (mode scroll_padding), keep the focused element clear of it with scroll padding. Only the :focus-visible look changes; nothing else about the element.",
+        "params": {"mode": "ring | inset | scroll_padding", "color": "#rrggbb", "width": "1-6 (px)", "offset": "-6..6 (px)",
+                   "top": "0-400 (px, scroll_padding)", "bottom": "0-400 (px, scroll_padding)"},
+    },
     "draw_on_activate": {
         "fixes": ["unreachable", "no_effect", "value_not_set"],
         "description": "A drawing surface (signature pad, scribble or tick area) that accepts only pointer strokes: make it a focusable button; Enter/Space replays a pointer stroke across it, as a person drawing a mark would. selector = the drawing surface.",
@@ -1062,6 +1068,32 @@ OVERLAY_JS = r"""
       });
     },
   };
+  // focus_indicator: one stylesheet rule per repaired element (marked with a data attribute), in the element's own root
+  // (document or shadow root). Values were validated as data in Python; they are checked again here.
+  T.focus_indicator = (el, p) => {
+    const mode = ['ring', 'inset', 'scroll_padding'].includes(p.mode) ? p.mode : 'ring';
+    if (mode === 'scroll_padding') {
+      const top = /^\d{1,3}$/.test(p.top || '') ? +p.top : 0, bottom = /^\d{1,3}$/.test(p.bottom || '') ? +p.bottom : 0;
+      const h = el.ownerDocument.documentElement;
+      if (top) h.style.setProperty('scroll-padding-top', top + 'px', 'important');
+      if (bottom) h.style.setProperty('scroll-padding-bottom', bottom + 'px', 'important');
+      return true;
+    }
+    const color = /^#[0-9a-fA-F]{6}$/.test(p.color || '') ? p.color : '#1a56db';
+    const width = /^[1-6]$/.test(p.width || '') ? +p.width : 3;
+    let offset = /^-?[0-6]$/.test(p.offset || '') ? +p.offset : 2;
+    if (mode === 'inset') offset = -Math.max(width, Math.abs(offset));
+    window.__apFocusFix = (window.__apFocusFix || 0) + 1;
+    const key = 'f' + window.__apFocusFix;
+    el.setAttribute('data-ap-focus-fix', key);
+    const root = el.getRootNode && el.getRootNode() !== el.ownerDocument ? el.getRootNode() : el.ownerDocument.head || el.ownerDocument.documentElement;
+    const st = el.ownerDocument.createElement('style');
+    st.textContent = '[data-ap-focus-fix="' + key + '"]:focus-visible{outline:' + width + 'px solid ' + color +
+      ' !important;outline-offset:' + offset + 'px !important}';
+    root.appendChild(st);
+    return true;
+  };
+
   function apply() {
     if (!inScope()) return;  // another page: left exactly as the site serves it
     installModality();
@@ -1100,11 +1132,21 @@ def validate_selector(sel: Any) -> str:
     return sel.strip()
 
 
+_FOCUS_PARAM = {"mode": re.compile(r"^(ring|inset|scroll_padding)$"), "color": re.compile(r"^#[0-9a-fA-F]{6}$"),
+                "width": re.compile(r"^[1-6]$"), "offset": re.compile(r"^-?[0-6]$"), "top": re.compile(r"^\d{1,3}$"),
+                "bottom": re.compile(r"^\d{1,3}$")}
+
+
 def validate_spec(spec: dict[str, Any]) -> dict[str, Any]:
     """Validate one model-proposed repair. Only catalog names and data parameters survive."""
     name = spec.get("transform")
     if name not in CATALOG:
         raise RepairSpecError(f"unknown transform {name!r}")
+    if name == "focus_indicator":
+        params_in = spec.get("params") if isinstance(spec.get("params"), dict) else {}
+        for k, v in params_in.items():
+            if k not in _FOCUS_PARAM or not _FOCUS_PARAM[k].match(str(v)):
+                raise RepairSpecError(f"focus_indicator parameter {k} is not valid")
     selector = validate_selector(spec.get("selector"))
     params_in = spec.get("params") if isinstance(spec.get("params"), dict) else {}
     params: dict[str, str] = {}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry - Notification preferences</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#fafaf9;color:#1c1917}
+.wrap{max-width:480px;margin:48px auto;background:#fff;border:1px solid #e7e5e4;border-radius:10px;padding:8px 24px 24px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #f5f5f4}
+.switch{width:44px;height:24px;border-radius:12px;border:0;background:#d6d3d1;position:relative;padding:0;cursor:pointer}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.switch[aria-checked=true]{background:#7c3aed}
+.switch[aria-checked=true]::after{left:23px}
+.switch:focus{outline:none}
+.switch:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #1c1917}
+.save{margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 style="font-size:20px">Notifications</h1>
+  <div class="row"><span id="l1">Sailing delays</span><button class="switch" role="switch" aria-checked="true" aria-labelledby="l1" id="sw-delays"></button></div>
+  <div class="row"><span id="l2">Booking reminders</span><button class="switch" role="switch" aria-checked="false" aria-labelledby="l2" id="sw-remind"></button></div>
+  <div class="row"><span id="l3">Offers and news</span><button class="switch" role="switch" aria-checked="false" aria-labelledby="l3" id="sw-offers"></button></div>
+  <button class="save">Save preferences</button>
+</div>
+
+<script>
+[].forEach.call(document.querySelectorAll('.switch'),function(s){
+  s.addEventListener('click',function(){s.setAttribute('aria-checked',s.getAttribute('aria-checked')==='true'?'false':'true');});
+});
+</script>
+</body>
+</html>

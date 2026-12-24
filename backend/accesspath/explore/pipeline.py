@@ -364,6 +364,7 @@ class ExploreOptions:
     # browser with the fix applied (scan/fixes.py).
     quick: bool = False
     fixes: bool = True
+    focus_visibility: bool = True  # explore/focus.py: is keyboard focus visible on every Tab stop the crawl reaches
     same_page_routes: bool = True  # Phase 6: a confirmed barrier is withdrawn if another task on the page reaches the same intent
     # Phase 6: a task the cheap operator model could not perform is attempted again by a stronger model, told what the
     # failed attempt did and asked for a different strategy ("" = off). Its spend counts towards the same ceiling.
@@ -974,6 +975,13 @@ class ExplorationPipeline:
                 report = await self._differential_slotted(revised, "revised", screenshots="steps")
                 attempts.append({"run_id": report.run_id, "kind": "revised", "verdict": report.verdict, "reason": report.verdict_reason})
                 final_wf = revised
+        if report.verdict == "timeout" and report.standard.status.value == "completed" and not self.cancel.cancelled:
+            # The mouse user finished and the keyboard agent ran out of time mid-step: no evidence either way. Run it
+            # once more (fresh contexts) instead of dropping the task; a barrier from the retry still needs the repeat
+            # and the AI keyboard user's check below, like any other.
+            retry = await self._differential_slotted(final_wf, "retry")
+            attempts.append({"run_id": retry.run_id, "kind": "retry", "verdict": retry.verdict, "reason": retry.verdict_reason})
+            report = retry
         confirmed = False
         repeat = None
         kb_ai: dict[str, Any] | None = None
@@ -1660,10 +1668,26 @@ class ExplorationPipeline:
         self.crawler.on_blocked = self.on_blocked
         if self.shots_dir is not None:
             self.crawler.shots_dir = self.shots_dir
+        if self.opt.focus_visibility:
+            from accesspath.explore.focus import FocusAudit
+
+            self.crawler.focus = FocusAudit()
         graph = await self.crawler.run()
         res["graph"] = graph.model_dump()
         if not graph.states:
             raise RuntimeError(graph.stats.get("error") or "nothing could be crawled")
+        if self.crawler.focus is not None and not self.cancel.cancelled:
+            # Visible focus: the records came with the crawl's Tab sweeps; the independent repeats run now.
+            await self._phase("focus")
+            from accesspath.explore.focus import finish as focus_finish
+
+            with profiling.activity("focus visibility (independent repeats)"):
+                try:
+                    res["focus"] = await focus_finish(self.crawler, self.crawler.focus)
+                except Exception as e:  # noqa: BLE001 - the focus check never fails the audit; it says it did not finish
+                    res["focus"] = {"version": 1, "error": f"the focus check did not finish ({type(e).__name__})",
+                                    "summary": None, "controls": [], "findings": []}
+            await self.emit("focus", {"summary": res["focus"].get("summary")})
         if self.opt.quick:
             return await self._run_quick(graph, t0)
         # 2. discover

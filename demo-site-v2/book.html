@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an appointment | Millbrook Family Practice</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="book">
+<div class="wrap">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cookie" role="region" aria-label="Cookie notice">This website uses only essential cookies. <a href="index.html#privacy">Privacy &amp; cookies</a> <button type="button" onclick="this.parentNode.hidden=true">OK</button></div>
+  <div class="topbar"><span>Demonstration website &middot; not a real practice &middot; nothing you enter is sent anywhere</span><span>Mon&ndash;Fri 8:00&ndash;18:30 &middot; Sat 9:00&ndash;12:30</span></div>
+  <div class="masthead">
+    <a class="name" href="index.html">Millbrook Family Practice<small>General practice &amp; nurse clinic &middot; 41 Station Road, Millbrook</small></a>
+    <div class="phone">Appointments &amp; enquiries<br><strong>(555) 014-2290</strong></div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About us</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#fees">Fees &amp; insurance</a></li>
+      <li><a href="book.html" aria-current="page">Book online</a></li>
+    </ul>
+  </nav>
+  <div class="crumbs"><a href="index.html">Home</a> &rsaquo; Book online</div>
+  <div class="cols">
+  <main id="main" tabindex="-1">
+    <h1>Book an appointment online</h1>
+    <p class="intro">Routine appointments can be booked up to 6 weeks ahead. You will see a summary before anything is booked. For urgent problems on the day, please phone after 8:00.</p>
+    <ol class="steps" hidden><li data-step="details"></li><li data-step="review"></li></ol>
+    <form id="booking-form" novalidate>
+      <div class="error-summary" id="error-summary" tabindex="-1" role="alert" hidden>
+        <h2>Please check the following</h2>
+        <ul id="error-list"></ul>
+      </div>
+      <fieldset>
+        <legend>1. Type of appointment</legend>
+        <div class="radios">
+          <div class="opt"><input type="radio" name="service" id="svc-gp15" value="gp15" checked><label for="svc-gp15"><span class="name">GP appointment</span> <span class="meta">(10 min)</span></label></div>
+          <div class="opt"><input type="radio" name="service" id="svc-gp30" value="gp30"><label for="svc-gp30"><span class="name">Double GP appointment</span> <span class="meta">(20 min)</span></label></div>
+          <div class="opt"><input type="radio" name="service" id="svc-check" value="check"><label for="svc-check"><span class="name">Nurse clinic: blood pressure, dressings, vaccinations</span> <span class="meta">(15 min)</span></label></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Clinician and date</legend>
+        <div class="row-2">
+          <div class="field">
+            <label for="clinician">Clinician</label>
+            <select class="input" id="clinician" name="clinician">
+              <option value="any">Any available clinician</option>
+              <option value="okafor">Dr A. Okafor</option>
+              <option value="lindqvist">Dr J. Lindqvist</option>
+              <option value="raman">P. Raman (Practice Nurse)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Date <span class="req">*</span></label>
+            <input class="input" type="date" id="date" name="date" aria-describedby="date-error" required>
+            <p class="error-text" id="date-error" hidden>Choose a date for your appointment.</p>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset aria-describedby="slot-hint slot-error">
+        <legend>3. Time</legend>
+        <p class="hint" id="slot-hint">Times shown crossed out are already taken.</p>
+        <div class="slots" id="slots">
+          <p class="slot-group-label">Morning</p>
+          <button type="button" class="slot" aria-pressed="false" data-time="9:00">9:00</button>
+          <button type="button" class="slot" aria-pressed="false" data-time="9:30">9:30</button>
+          <button type="button" class="slot" aria-pressed="false" data-time="10:00" disabled>10:00</button>
+          <button type="button" class="slot" aria-pressed="false" data-time="10:30">10:30</button>
+          <button type="button" class="slot" aria-pressed="false" data-time="11:00">11:00</button>
+          <button type="button" class="slot" aria-pressed="false" data-time="11:30">11:30</button>
+          <p class="slot-group-label">Afternoon</p>
+          <button type="button" class="slot" aria-pressed="false" data-time="14:00">14:00</button>
+          <button type="button" class="slot" aria-pressed="false" data-time="14:30">14:30</button>
+          <button type="button" class="slot" aria-pressed="false" data-time="15:00" disabled>15:00</button>
+          <button type="button" class="slot" aria-pressed="false" data-time="15:30">15:30</button>
+          <button type="button" class="slot" aria-pressed="false" data-time="16:00">16:00</button>
+          <button type="button" class="slot" aria-pressed="false" data-time="16:30">16:30</button>
+        </div>
+        <p class="error-text" id="slot-error" hidden>Choose a time slot.</p>
+      </fieldset>
+      <fieldset>
+        <legend>4. Your details</legend>
+        <div class="row-2">
+          <div class="field">
+            <label for="name">Full name <span class="req">*</span></label>
+            <input class="input" type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+            <p class="error-text" id="name-error" hidden>Enter your full name.</p>
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input class="input" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+            <p class="error-text" id="email-error" hidden>Enter a valid email address, like name@example.com.</p>
+          </div>
+        </div>
+      </fieldset>
+      <div class="form-actions">
+        <p>Step 1 of 2. Nothing is booked until you confirm.</p>
+        <button type="submit" class="btn btn-primary" id="continue">Continue</button>
+      </div>
+    </form>
+    <section id="review" aria-labelledby="review-title" hidden>
+      <h2 id="review-title" tabindex="-1">Check your appointment</h2>
+      <p>Please check these details. You can go back and change anything.</p>
+      <dl class="review-list" id="review-list"></dl>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="edit">Back to edit</button>
+        <button type="button" class="btn btn-primary" id="confirm">Confirm booking</button>
+      </div>
+    </section>
+  </main>
+  <aside>
+    <div class="box"><h2>Opening hours</h2><div><table>
+      <tr><td>Monday</td><td>8:00&ndash;18:30</td></tr><tr><td>Tuesday</td><td>8:00&ndash;18:30</td></tr><tr><td>Wednesday</td><td>8:00&ndash;13:00</td></tr>
+      <tr><td>Thursday</td><td>8:00&ndash;18:30</td></tr><tr><td>Friday</td><td>8:00&ndash;18:30</td></tr><tr><td>Saturday</td><td>9:00&ndash;12:30</td></tr><tr><td>Sunday</td><td>Closed</td></tr>
+    </table></div></div>
+    <div class="box"><h2>Find us</h2><div>41 Station Road, Millbrook<br>Parking at the rear; step-free entrance on Mill Lane.<div class="map">Map</div></div></div>
+    <div class="box"><h2>Insurance</h2><div>Please bring your insurance card to every visit. We accept most major plans; ask reception if you are unsure. <a href="index.html#fees">Fees for uninsured patients</a></div></div>
+    <div class="box"><h2>Cancellations</h2><div>Please give 24 hours' notice so the slot can go to someone else.</div></div>
+  </aside>
+  </div>
+  <footer>
+    <div class="links"><a href="index.html#about">About us</a><a href="index.html#fees">Fees &amp; insurance</a><a href="index.html#privacy">Privacy &amp; cookies</a><a href="index.html#access">Accessibility</a><a href="index.html#complaints">Comments &amp; complaints</a></div>
+    <p>Millbrook Family Practice &middot; 41 Station Road, Millbrook &middot; Tel. (555) 014-2290 &middot; Fax (555) 014-2291</p>
+    <p id="privacy">This is a controlled demonstration website built to test keyboard access. It is not a real practice. No data leaves your browser: booking details are kept only in this tab's session storage and are cleared when you close it.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

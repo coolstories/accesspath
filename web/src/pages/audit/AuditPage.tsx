@@ -5,6 +5,8 @@ import { GraphView } from '../../components/graph/GraphView';
 import { FindingsView } from '../../components/report/Findings';
 import { RepairsView, repairRows } from '../../components/report/Repairs';
 import { AutomatedChecksView } from '../../components/report/AutomatedChecks';
+import { FocusView, focusData } from '../../components/report/Focus';
+import { ReviewView, reviewItems } from '../../components/report/Review';
 import { Story } from '../../components/report/Story';
 import { Impact, Summary, Workflows } from '../../components/report/Summary';
 import { useShell } from '../../components/shell/Shell';
@@ -16,9 +18,9 @@ import { navigate, type Route } from '../../lib/router';
 import { hostWord, useConfig } from '../../lib/config';
 import { type ReplayPlayer, useAudit } from '../../lib/useAudit';
 
-export type AuditTab = 'live' | 'story' | 'summary' | 'workflows' | 'graph' | 'findings' | 'repairs' | 'checks' | 'impact' | 'logs';
+export type AuditTab = 'live' | 'story' | 'summary' | 'workflows' | 'graph' | 'findings' | 'repairs' | 'focus' | 'review' | 'checks' | 'impact' | 'logs';
 const LABEL: Record<AuditTab, string> = {
-  live: 'Live', story: 'Story', summary: 'Summary', workflows: 'Workflows', graph: 'Graph', findings: 'Findings', repairs: 'Repairs', checks: 'Automated checks', impact: 'Impact', logs: 'Logs',
+  live: 'Live', story: 'Story', summary: 'Summary', workflows: 'Workflows', graph: 'Graph', findings: 'Findings', repairs: 'Repairs', focus: 'Focus visibility', review: 'Review', checks: 'Automated checks', impact: 'Impact', logs: 'Logs',
 };
 
 const STATUS: Record<string, { label: string; cls: string }> = {
@@ -46,6 +48,7 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
   const findingsCount = counts.findings;
   const confirmed = counts.barriers.total;
   const repairsN = useMemo(() => repairRows([m]).length, [m.version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const reviewN = useMemo(() => reviewItems(m).length, [m.version]); // eslint-disable-line react-hooks/exhaustive-deps
   const hasTasks = m.depth !== 'quick' || m.findings.some((f) => f.isTask);
 
   useShell(
@@ -54,10 +57,10 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
     [site, tab, m.status, m.version > 0, m.recorded, speed],
   );
 
-  const tabs = (['live', 'story', 'summary', ...(hasTasks ? ['workflows'] : []), 'graph', 'findings', 'repairs', 'checks', 'impact', 'logs'] as AuditTab[]).map((t) => ({
+  const tabs = (['live', 'story', 'summary', ...(hasTasks ? ['workflows'] : []), 'graph', 'findings', 'repairs', 'focus', ...(running ? [] : ['review']), 'checks', 'impact', 'logs'] as AuditTab[]).map((t) => ({
     value: t,
     label: t === 'live' ? (running ? <><span className="dot pulse" style={{ color: 'var(--accent)' }} aria-hidden />Live</> : 'Investigation') : LABEL[t],
-    count: t === 'findings' ? findingsCount : t === 'repairs' ? repairsN : undefined,
+    count: t === 'findings' ? findingsCount : t === 'repairs' ? repairsN : t === 'review' ? reviewN : undefined,
     danger: t === 'findings' && confirmed > 0,
   }));
 
@@ -84,7 +87,7 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
       )}
       {m.handoff?.status === 'waiting' && <Handoff m={m} />}
       <Tabs idBase="audit" label="Audit sections" tabs={tabs} value={tab} onChange={(t) => navigate(`/audits/${id}/${t}${speed ? `?replay=${speed}` : ''}`)} />
-      <div id="audit-panel" role="tabpanel" tabIndex={0} aria-labelledby={`audit-tab-${tab}`} className={`tabpanel${['live', 'graph', 'findings', 'repairs', 'logs'].includes(tab) ? ' fill' : ''}`}>
+      <div id="audit-panel" role="tabpanel" tabIndex={0} aria-labelledby={`audit-tab-${tab}`} className={`tabpanel${['live', 'graph', 'findings', 'repairs', 'focus', 'logs'].includes(tab) ? ' fill' : ''}`}>
         {loading && !m.record ? <div className="empty"><LoaderCircle size={22} className="spin" aria-hidden /><p>Loading the audit…</p></div> : (
           <>
             {tab === 'live' && <Workspace m={m} initialCenter={running && !speed ? 'live' : 'browsers'} />}
@@ -95,6 +98,8 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
             {tab === 'findings' && <FindingsView rows={m.findings.map((f) => ({ f, m }))} selectedId={route.query.get('f')}
               emptyText={running ? 'Findings appear as each check finishes.' : 'No control or task failed by keyboard.'} />}
             {tab === 'repairs' && <RepairsView rows={repairRows([m])} selectedId={route.query.get('r')} />}
+            {tab === 'focus' && <FocusView m={m} selectedId={route.query.get('f')} view={route.query.get('view')} />}
+            {tab === 'review' && <ReviewView m={m} />}
             {tab === 'checks' && <AutomatedChecksView m={m} />}
             {tab === 'impact' && <Impact m={m} />}
             {tab === 'logs' && <Logs m={m} />}
@@ -136,6 +141,12 @@ function AuditHeader({ m, loading }: { m: AuditModel; loading: boolean }) {
         {m.depth !== 'quick' && stat(D.tasksTested.label, c.tasksIdentified != null ? `${c.tasksTested} / ${c.tasksIdentified}` : `${c.tasksTested}`,
           `${c.tasksTested}${c.tasksIdentified != null ? ` of ${c.tasksIdentified} tasks identified` : ' tasks'}${extraTasks ? `, plus ${extraTasks}` : ''}. ${D.tasksTested.def}`)}
         {stat(D.barriers.label, <span className={c.barriers.total ? 'bad' : ''}>{c.barriers.total}</span>, D.barriers.def)}
+        {(() => {
+          const fs = focusData(m)?.summary;
+          if (!fs) return stat('Focus visible', <span className="faint" style={{ fontSize: 13, fontWeight: 400 }}>Not tested</span>, 'This audit did not check whether keyboard focus is visible.');
+          return stat('Focus not visible', <span className={fs.confirmed_failures ? 'bad' : ''}>{fs.confirmed_failures}</span>,
+            `Controls with no visible focus indicator (or hidden by other content), confirmed by an independent repeat. ${fs.reached} controls reached by Tab; ${fs.counts.visible || 0} visible.`);
+        })()}
         {stat('AI spend', <>{usd(m.cost, 3)}{m.costLimit != null && <span className="faint" style={{ fontWeight: 400, fontSize: 12 }}> / {usd(m.costLimit, 2)}</span>}</>, `${m.llmCalls.length} model calls${m.model ? ` · ${m.model}` : ''}`)}
       </div>
     </header>

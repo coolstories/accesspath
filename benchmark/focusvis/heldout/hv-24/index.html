@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC/USD - Kestrel Exchange</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Roboto Mono",Menlo,Consolas,monospace;background:#0b0e11;color:#c7ccd6}
+.top{display:flex;align-items:center;gap:22px;padding:12px 24px;background:#161b22;border-bottom:1px solid #222a33}
+.top b{color:#fff}
+#px{font-size:20px;color:#2ebd85;min-width:120px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2ebd85;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+.alerts{margin-left:auto;color:#8b949e;font-size:13px;outline:none}
+.alerts:focus{outline:1px solid #1f2630;outline-offset:2px}
+.panel{display:flex;gap:20px;padding:20px 24px}
+.chart{flex:1;height:300px;background:#161b22;border-radius:6px;padding:12px}
+[role=tablist]{display:flex;gap:4px;margin-bottom:10px}
+[role=tab]{background:none;border:0;color:#8b949e;font:inherit;font-size:13px;padding:4px 10px;cursor:pointer;outline:none}
+[role=tab][aria-selected=true]{color:#e6e6e6;font-weight:bold}
+[role=tab]:focus-visible{outline:2px solid #f0b90b;outline-offset:1px}
+.order{width:260px;background:#161b22;border-radius:6px;padding:16px}
+.order button.side{width:100%;padding:11px;margin-bottom:10px;border:0;border-radius:4px;font:inherit;font-weight:bold;cursor:pointer;outline:none}
+.buy{background:#2ebd85;color:#0b0e11}
+.sell{background:#f6465d;color:#0b0e11}
+</style>
+</head>
+<body>
+<div class="top"><b>BTC/USD</b><span id="px">97,412.50</span><span class="dot" aria-hidden="true"></span><span>24h +1.84%</span><a class="alerts" href="/alerts">Price alerts</a></div>
+<div class="panel">
+<div class="chart">
+<div role="tablist" aria-label="Timeframe"><button role="tab" tabindex="-1" aria-selected="false">1H</button><button role="tab" tabindex="0" aria-selected="true" id="tf-d">1D</button><button role="tab" tabindex="-1" aria-selected="false">1W</button></div>
+<svg width="100%" height="240" viewBox="0 0 500 240" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#2ebd85" stroke-width="1.5" points="0,180 40,170 80,175 120,140 160,150 200,110 240,120 280,90 320,100 360,70 400,80 440,50 500,60"/></svg>
+</div>
+<div class="order"><button class="side buy" type="button">Buy BTC</button><button class="side sell" type="button">Sell BTC</button><div style="font-size:12px;color:#8b949e">Available: 1,204.00 USD</div></div>
+</div>
+<script>
+(function(){var el=document.getElementById('px');var b=97412.5,k=0;setInterval(function(){k++;var v=b+Math.sin(k/3)*42+((k*37)%11)-5;el.textContent=v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});},700);
+var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));tabs.forEach(function(t,i){t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n===null)return;n=(n+tabs.length)%tabs.length;tabs.forEach(function(x){x.tabIndex=-1;x.setAttribute('aria-selected','false');});tabs[n].tabIndex=0;tabs[n].setAttribute('aria-selected','true');tabs[n].focus();});});})();
+</script>
+</body>
+</html>

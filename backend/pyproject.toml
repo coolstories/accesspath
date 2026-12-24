@@ -12,6 +12,8 @@ dependencies = [
     "pyyaml>=6.0.2",
     "httpx>=0.28.1",
     "sse-starlette>=2.2.1",
+    # Focus-visibility evidence: cropped before/after screenshots are compared pixel by pixel.
+    "pillow>=11",
 ]
 
 [project.optional-dependencies]

@@ -617,6 +617,7 @@ class Crawler:
         # Called when the start page is refused (a bot check): async (url, reason) -> True once a person cleared it.
         self.on_blocked: Any = None
         self.shots_dir: Any = None  # Path: one JPEG per state (the product UI's previews), or None
+        self.focus: Any = None  # explore/focus.py FocusAudit: visible-focus records ride on each Tab sweep (None = off)
         self.graph = AccessibilityGraph(start_url=self.start_url, limits=vars(self.limits).copy())
         self.snapshots: dict[str, PageSnapshot] = {}
         self.recipes: dict[str, Recipe] = {}
@@ -794,7 +795,8 @@ class Crawler:
 
     @asynccontextmanager
     async def _open(self, recipe: Recipe, keyboard: bool,
-                    pointer_setup: bool = False) -> AsyncIterator[tuple[Any, ActionExecutor, bool]]:
+                    pointer_setup: bool = False, init_scripts: list[str] | None = None,
+                    ) -> AsyncIterator[tuple[Any, ActionExecutor, bool]]:
         """Fresh read-only context at `recipe`. Yields (page, executor, recipe_reproduced). With `pointer_setup` (a
         keyboard context for a state the keyboard cannot open) the steps are replayed with the pointer, then the
         executor is switched to the keyboard-only policy before anything is tested: the control is judged by the
@@ -808,7 +810,8 @@ class Crawler:
             t_open = _prof_now()  # profile only: a recipe opened again is a reload + replay to restore its state
             lane = "crawl: keyboard copy" if keyboard else "crawl: pointer setup, then keyboard" if pointer_setup \
                 else "crawl: pointer copy"
-            async with manager.isolated_context(self.allowed, self.prefix, read_only=True, lane=lane) as (_ctx, page, _log):
+            async with manager.isolated_context(self.allowed, self.prefix, read_only=True, lane=lane,
+                                                init_scripts=init_scripts) as (_ctx, page, _log):
                 mode = AgentMode.KEYBOARD if keyboard else AgentMode.STANDARD
                 trace = RunTrace(run_id="crawl", mode=mode, task_id="crawl", start_url=recipe.url)
                 async def focus_probe() -> tuple[str | None, str | None]:
@@ -887,6 +890,18 @@ class Crawler:
                 if t_open is not None:
                     _prof_visit("state restore (reload + replay)", _recipe_key(recipe), t_open)
                 yield page, ex, ok
+
+    @asynccontextmanager
+    async def open_for_focus(self, recipe: Recipe, init_scripts: list[str] | None = None,
+                             ) -> AsyncIterator[tuple[Any, ActionExecutor, bool]]:
+        """A fresh copy of a state opened exactly as the Tab sweep opens it (the recipe replayed with the pointer), with
+        a keyboard-only executor for the Tab presses: the independent repeat of a focus check (explore/focus.py), and
+        the same with a repair overlay (init_scripts) to verify a focus repair."""
+        async with self._open(recipe, keyboard=False, init_scripts=init_scripts) as (page, ex, ok):
+            trace = RunTrace(run_id="focus", mode=AgentMode.KEYBOARD, task_id="focus", start_url=recipe.url)
+            kb_ex = ActionExecutor(page, KEYBOARD_ONLY_POLICY, trace, cancel=self.cancel, on_input=ex._on_input,
+                                   focus_probe=ex._focus_probe)
+            yield page, kb_ex, ok
 
     async def _clear_interruptions(self, page: Any, ex: ActionExecutor, keyboard: bool) -> int:
         """Dismiss what stands between a person and the page (a consent modal, a promotion over the content), as a
@@ -1529,17 +1544,37 @@ class Crawler:
             return {}
 
     @_timed("crawl Tab sweep")
-    async def _sweep(self, page: Any, ex: ActionExecutor) -> tuple[list[str], str]:
+    async def _sweep(self, page: Any, ex: ActionExecutor, fs: Any = None) -> tuple[list[str], str]:
+        """Tab through the state. With `fs` (explore/focus.py FocusSweep) the read after each Tab also records whether
+        focus is visible on the control (same round trip); the stops and the outcome are the same either way."""
         stops: list[str] = []
         outcome = "limit"
         empty = 0
+        if fs is not None:
+            await fs.begin(page)
+        try:
+            return await self._sweep_loop(page, ex, fs, stops)
+        finally:
+            if fs is not None:
+                await fs.end(page)
+
+    async def _sweep_loop(self, page: Any, ex: ActionExecutor, fs: Any, stops: list[str]) -> tuple[list[str], str]:
+        outcome = "limit"
+        empty = same = 0
+        wrapped = False
         for _ in range(self.limits.tab_limit):
             try:
                 await ex.execute(PressKey(key="Tab"))
             except LoopDetected:
                 break
-            cur = await self._focus_fp(page)
+            cur = await fs.after_tab(page) if fs is not None else await self._focus_fp(page)
             if cur == "BODY":
+                if stops and not wrapped:
+                    # Past the last control. Focus navigation can start partway down the page (a page that loads
+                    # scrolled to a section): Tab once more wraps to the top, and the sweep goes on until it is back
+                    # at its first stop.
+                    wrapped = True
+                    continue
                 if stops:
                     outcome = "cycle"
                     break
@@ -1548,6 +1583,12 @@ class Crawler:
                     outcome = "none"
                     break
                 continue
+            if stops and cur == stops[-1] and same < 6:
+                # Still on the same control: Tab moves between the parts of one native control (the month, day and
+                # year of a date field) with focus on the field itself. Not a trap; the sweep goes on past it.
+                same += 1
+                continue
+            same = 0
             if stops and cur == stops[0]:
                 outcome = "cycle"
                 break
@@ -1884,7 +1925,8 @@ class Crawler:
             kb_trace = RunTrace(run_id="crawl", mode=AgentMode.KEYBOARD, task_id="crawl", start_url=recipe.url)
             kb_ex = ActionExecutor(page, KEYBOARD_ONLY_POLICY, kb_trace, cancel=self.cancel, on_input=_ex._on_input,
                                    focus_probe=_ex._focus_probe)
-            stops, outcome = await self._sweep(page, kb_ex) if ok else ([], "error")
+            fs = self.focus.sweep(sid, recipe.url) if (ok and self.focus is not None) else None
+            stops, outcome = await self._sweep(page, kb_ex, fs) if ok else ([], "error")
             self.stops[sid] = list(stops)  # Phase 9b: what Tab reaches in this state (verdicts on reveals)
             fps = [c.fp for c in snap.controls]
             try:

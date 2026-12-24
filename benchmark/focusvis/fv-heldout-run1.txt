@@ -1,0 +1,15 @@
+{"controls": 143, "exact": 135, "accepted_alternative": 0, "inconclusive": 0, "not_tested_or_not_reached": 5}
+missing_all {"tp": 49, "fp": 0, "fn": 4, "tn": 90, "precision": 1.0, "recall": 0.9245283018867925, "f1": 0.9607843137254902}
+missing_confirmed {"tp": 39, "fp": 0, "fn": 14, "tn": 90, "precision": 1.0, "recall": 0.7358490566037735, "f1": 0.8478260869565216}
+obscured {"tp": 12, "fp": 1, "fn": 0, "tn": 130, "precision": 0.9230769230769231, "recall": 1.0, "f1": 0.9600000000000001}
+insufficient {"tp": 18, "fp": 0, "fn": 2, "tn": 123, "precision": 1.0, "recall": 0.9, "f1": 0.9473684210526316}
+visible_as_pass {"tp": 56, "fp": 2, "fn": 2, "tn": 83, "precision": 0.9655172413793104, "recall": 0.9655172413793104, "f1": 0.9655172413793104}
+confusion (expected -> predicted): {"visible": {"visible": 56, "not_reached": 2}, "missing": {"missing": 49, "not_reached": 3, "visible": 1}, "insufficient": {"insufficient": 18, "visible": 1, "obscured": 1}, "obscured": {"obscured": 12}}
+  WRONG hv-05                        Remember my Customer ID        expected insufficient got visible      the browser's own focus ring on self changes with focus
+  WRONG hv-12                        Search                         expected missing      got not_reached  
+  WRONG hv-12                        Home                           expected visible      got not_reached  
+  WRONG hv-18                        Helpful (24)                   expected missing      got not_reached  
+  WRONG hv-18                        Report                         expected missing      got not_reached  
+  WRONG hv-18                        Claim offer                    expected visible      got not_reached  
+  WRONG hv-20                        Standard                       expected missing      got visible      the browser's own focus ring on self changes with focus
+  WRONG hv-20                        Add guided onboarding          expected insufficient got obscured     when it has focus the control is entirely covered by other content (label)

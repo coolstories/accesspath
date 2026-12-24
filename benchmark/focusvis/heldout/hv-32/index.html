@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue search - Wexcombe Public Library</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Baskerville,"Times New Roman",serif;background:#fffef9;color:#2c2416}
+main{max-width:620px;margin:70px 80px}
+h1{font-weight:normal;font-size:30px;margin:0 0 20px}
+form{display:flex;gap:10px}
+#q{flex:1;font:inherit;font-size:17px;padding:9px 12px;border:1px solid #8a7a5c;border-radius:0;background:#fff;outline:none}
+.sb{font:inherit;font-size:16px;padding:9px 18px;background:#2c2416;color:#fffef9;border:1px solid #2c2416;cursor:pointer;outline:none}
+.sb:hover{background:#4a3d26}
+.adv{display:inline-block;margin-top:16px;color:#2c2416;font-size:15px}
+p{color:#6b5e45;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Search the catalogue</h1>
+<form onsubmit="return false" role="search"><input id="q" aria-label="Title, author or subject" placeholder="Title, author or subject"><button class="sb" type="submit">Search</button></form>
+<a class="adv" href="/catalogue/advanced">Advanced search</a>
+<p>Branches open 9am&ndash;5pm, Monday to Saturday.</p>
+</main>
+</body>
+</html>

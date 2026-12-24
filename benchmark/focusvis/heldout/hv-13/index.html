@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices - Ledgerly</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"SF Pro Text",Helvetica,Arial,sans-serif;background:#f4f5f7;color:#172b4d}
+.top{padding:16px 28px;background:#fff;border-bottom:1px solid #dfe1e6;font-weight:600}
+.pane{margin:20px 28px;width:760px;background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(9,30,66,.2)}
+.pane h1{font-size:18px;margin:0;padding:14px 16px;border-bottom:1px solid #dfe1e6}
+.list{height:360px;overflow-y:auto;position:relative}
+.r{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #f0f1f3;font-size:14px;line-height:20px}
+.r span:first-child{width:120px;color:#5e6c84}
+.r .amt{width:120px;text-align:right}
+.r a{color:#0052cc;text-decoration:none;outline:none}
+.r a.rm:focus{outline:2px solid #0052cc;outline-offset:2px}
+.bulk{position:sticky;bottom:0;height:100px;background:#fff;border-top:1px solid #dfe1e6;box-shadow:0 -4px 8px rgba(9,30,66,.08);padding:14px 16px;font-size:14px}
+.bulk p{margin:0 0 12px;color:#5e6c84}
+.bulk button{padding:7px 14px;margin-right:8px;font-size:14px;border-radius:4px;border:1px solid #c1c7d0;background:#fff;color:#172b4d;cursor:pointer;outline:none}
+.bulk .arch:focus{box-shadow:0 0 0 2px #0052cc}
+</style>
+</head>
+<body>
+<div class="top">Ledgerly</div>
+<div class="pane">
+<h1>Invoices</h1>
+<div class="list">
+<div class="r"><span>INV-2041</span><span>Harlow Joinery</span><span class="amt">$3,120.00</span><span>Paid</span></div>
+<div class="r"><span>INV-2042</span><span>Mossgiel Farms</span><span class="amt">$880.00</span><a class="rm" href="#r2042">Send reminder</a></div>
+<div class="r"><span>INV-2043</span><span>Pellow &amp; Daughters</span><span class="amt">$12,400.00</span><span>Paid</span></div>
+<div class="r"><span>INV-2044</span><span>Northgate Dental</span><span class="amt">$1,045.50</span><a class="rx" href="#r2044">Send reminder</a></div>
+<div class="r"><span>INV-2045</span><span>Quarry Lane Caf&eacute;</span><span class="amt">$264.00</span><span>Paid</span></div>
+<div class="r"><span>INV-2046</span><span>Brightside Lettings</span><span class="amt">$5,900.00</span><span>Paid</span></div>
+<div class="r"><span>INV-2047</span><span>Tenby Print Works</span><span class="amt">$720.00</span><a class="rm" href="#r2047">Send reminder</a></div>
+<div class="r"><span>INV-2048</span><span>Calloway Vets</span><span class="amt">$1,980.00</span><a class="rm" href="#r2048">Send reminder</a></div>
+<div class="r"><span>INV-2049</span><span>Orme Architects</span><span class="amt">$9,300.00</span><span>Draft</span></div>
+<div class="r"><span>INV-2050</span><span>Wren Studio</span><span class="amt">$410.00</span><span>Draft</span></div>
+<div class="r"><span>INV-2051</span><span>Linton Garage</span><span class="amt">$1,150.00</span><span>Draft</span></div>
+<div class="r"><span>INV-2052</span><span>Fairhaven School</span><span class="amt">$2,600.00</span><span>Draft</span></div>
+<div class="bulk"><p>12 invoices &middot; $4,680.00 outstanding</p><button class="arch" type="button">Archive paid</button><button class="exp" type="button">Export CSV</button></div>
+</div>
+</div>
+</body>
+</html>

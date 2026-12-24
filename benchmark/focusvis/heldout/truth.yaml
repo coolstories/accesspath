@@ -1,0 +1,539 @@
+set: focusvis-heldout
+scenarios:
+- id: hv-01
+  title: Outdoor clothing product detail page (light, warm neutral)
+  controls:
+  - selector: a.size
+    name: Size guide
+    expected: visible
+  - selector: '#qty'
+    name: Quantity
+    expected: missing
+    accept:
+    - insufficient
+  - selector: button.buy
+    name: Add to cart
+    expected: visible
+  - selector: a.wish
+    name: Add to wishlist
+    expected: missing
+- id: hv-02
+  title: Local government service start page (light, high contrast)
+  controls:
+  - selector: .crumbs a[href="/"]
+    name: Home
+    expected: missing
+  - selector: .crumbs a[href="/transport"]
+    name: Transport and streets
+    expected: missing
+  - selector: a.start
+    name: Start now
+    expected: visible
+  - selector: footer a
+    name: Contact us
+    expected: insufficient
+- id: hv-03
+  title: SaaS analytics dashboard, dark theme with a live clock
+  controls:
+  - selector: .side a[href="/overview"]
+    name: Overview
+    expected: missing
+  - selector: .side a[href="/funnels"]
+    name: Funnels
+    expected: missing
+  - selector: .side a[href="/billing"]
+    name: Billing
+    expected: missing
+  - selector: button.new
+    name: New project
+    expected: visible
+- id: hv-04
+  title: Regional news homepage with a scrolling headline ticker
+  controls:
+  - selector: a[href="/world"]
+    name: World
+    expected: visible
+  - selector: a[href="/business"]
+    name: Business
+    expected: visible
+  - selector: a[href="/sport"]
+    name: Sport
+    expected: missing
+  - selector: button[aria-label="Share"]
+    name: Share
+    expected: missing
+  - selector: button[aria-label="Copy link"]
+    name: Copy link
+    expected: missing
+- id: hv-05
+  title: Online banking sign-in form (light, navy)
+  controls:
+  - selector: '#cid'
+    name: Customer ID
+    expected: visible
+  - selector: '#pw'
+    name: Password
+    expected: visible
+  - selector: '#rem'
+    name: Remember my Customer ID
+    expected: insufficient
+  - selector: button.go
+    name: Log in
+    expected: insufficient
+  - selector: a.forgot
+    name: Forgot your password?
+    expected: missing
+- id: hv-06
+  title: Airline flight search widget (bright, sunny palette)
+  controls:
+  - selector: '#from'
+    name: From
+    expected: missing
+    accept:
+    - insufficient
+  - selector: '#to'
+    name: To
+    expected: missing
+    accept:
+    - insufficient
+  - selector: '#dep'
+    name: Departure
+    expected: missing
+    accept:
+    - insufficient
+  - selector: button.go
+    name: Search flights
+    expected: visible
+- id: hv-07
+  title: Patient portal appointments list (soft teal)
+  controls:
+  - selector: '#ap1'
+    name: Reschedule
+    expected: visible
+  - selector: '#ap2'
+    name: Join details
+    expected: missing
+  - selector: a.msg
+    name: Message your care team
+    expected: missing
+  - selector: button.labs
+    name: View lab results
+    expected: visible
+- id: hv-08
+  title: Developer documentation page using browser default focus styles
+  controls:
+  - selector: '#ver'
+    name: Version
+    expected: visible
+  - selector: pre button
+    name: Copy
+    expected: visible
+  - selector: a.next
+    name: 'Next: Configure your workspace'
+    expected: visible
+- id: hv-09
+  title: Video streaming browse page, dark theme, genre chips
+  controls:
+  - selector: button.play
+    name: Play
+    expected: missing
+  - selector: .chips button:nth-of-type(1)
+    name: Drama
+    expected: visible
+  - selector: .chips button:nth-of-type(2)
+    name: Comedy
+    expected: visible
+  - selector: a[href="/genre/documentary"]
+    name: Documentary
+    expected: missing
+  - selector: a[href="/genre/kids"]
+    name: Kids
+    expected: missing
+- id: hv-10
+  title: Grocery e-commerce category tiles with rounded image cards
+  controls:
+  - selector: .t1 button
+    name: Fruit & veg
+    expected: missing
+  - selector: .t2 button
+    name: Bakery
+    expected: missing
+  - selector: .t3 button
+    name: Dairy & eggs
+    expected: missing
+  - selector: a.all
+    name: See all categories
+    expected: visible
+- id: hv-11
+  title: Note-taking app settings with a roving-tabindex theme listbox
+  controls:
+  - selector: '#themes li[tabindex="0"]'
+    name: System
+    expected: missing
+  - selector: button.save
+    name: Save changes
+    expected: visible
+  - selector: a.reset
+    name: Reset to defaults
+    expected: insufficient
+- id: hv-12
+  title: News site with a sticky masthead; page opens at the Latest section
+  controls:
+  - selector: .mast button
+    name: Search
+    expected: missing
+  - selector: .mast a[href="/"]
+    name: Home
+    expected: visible
+  - selector: a.s1
+    name: Storm warning extended for coastal districts
+    expected: obscured
+  - selector: a.s2
+    name: Rail strike talks resume this morning
+    expected: obscured
+  - selector: a.s3
+    name: Energy price cap to fall in April, regulator says
+    expected: visible
+  - selector: a.s4
+    name: Libraries win reprieve in county budget
+    expected: insufficient
+- id: hv-13
+  title: Accounting app invoice list in a scroll pane with a sticky totals bar
+  controls:
+  - selector: a[href="#r2042"]
+    name: Send reminder (INV-2042)
+    expected: visible
+  - selector: a[href="#r2044"]
+    name: Send reminder (INV-2044)
+    expected: missing
+  - selector: a[href="#r2047"]
+    name: Send reminder (INV-2047)
+    expected: obscured
+  - selector: a[href="#r2048"]
+    name: Send reminder (INV-2048)
+    expected: obscured
+  - selector: button.arch
+    name: Archive paid
+    expected: visible
+  - selector: button.exp
+    name: Export CSV
+    expected: missing
+- id: hv-14
+  title: Parcel courier support page with an open chat panel over the sidebar
+  controls:
+  - selector: a.hc
+    name: Help centre
+    expected: visible
+  - selector: a[href="/sales"]
+    name: Contact sales
+    expected: obscured
+  - selector: a[href="/status"]
+    name: System status
+    expected: obscured
+  - selector: .chat .hd button
+    name: Minimise chat
+    expected: insufficient
+  - selector: '#chatmsg'
+    name: Type your message
+    expected: visible
+  - selector: button.send
+    name: Send
+    expected: missing
+- id: hv-15
+  title: County government payment page with a fixed header and alert strip
+  controls:
+  - selector: a.svc
+    name: Services
+    expected: visible
+  - selector: a.sig
+    name: Sign in
+    expected: missing
+  - selector: .crumbs a[href="/"]
+    name: Home
+    expected: obscured
+  - selector: .crumbs a[href="/utilities"]
+    name: Water and utilities
+    expected: obscured
+  - selector: a.opt
+    name: View payment options
+    expected: insufficient
+- id: hv-16
+  title: Property search results with an open filters dropdown
+  controls:
+  - selector: a[href="?sort=price"]
+    name: Price
+    expected: visible
+  - selector: a[href="?sort=newest"]
+    name: Newest
+    expected: obscured
+  - selector: a[href="?sort=size"]
+    name: Size
+    expected: obscured
+  - selector: '#pets'
+    name: Pets allowed
+    expected: missing
+  - selector: '#parking'
+    name: Off-street parking
+    expected: insufficient
+  - selector: button.apply
+    name: Apply filters
+    expected: visible
+- id: hv-17
+  title: Retail banking account overview, dark theme
+  controls:
+  - selector: '#acct'
+    name: Showing
+    expected: visible
+  - selector: button.xfer
+    name: Transfer money
+    expected: visible
+  - selector: a.stm
+    name: Statements
+    expected: visible
+- id: hv-18
+  title: Bakery reviews page built from web components (shadow DOM)
+  controls:
+  - selector: a.all
+    name: Read all 312 reviews
+    expected: insufficient
+  - selector: review-actions .help
+    name: Helpful (24)
+    expected: missing
+  - selector: review-actions .flag
+    name: Report
+    expected: missing
+  - selector: promo-card .claim
+    name: Claim offer
+    expected: visible
+- id: hv-19
+  title: Bookshop checkout with an embedded same-origin payment frame
+  controls:
+  - selector: a.back
+    name: Back to basket
+    expected: missing
+  - selector: '#card'
+    name: Card number
+    expected: visible
+    frame: iframe[title="Secure payment"]
+  - selector: button.pay
+    name: Pay £24.98
+    expected: missing
+    frame: iframe[title="Secure payment"]
+  - selector: a.help
+    name: Problems paying?
+    expected: insufficient
+- id: hv-20
+  title: Subscription plan picker with custom radio pills
+  controls:
+  - selector: '#b-a'
+    name: Annual (save 20%)
+    expected: visible
+  - selector: '#s-s'
+    name: Standard
+    expected: missing
+  - selector: '#onb'
+    name: Add guided onboarding
+    expected: insufficient
+  - selector: button.next
+    name: Continue to payment
+    expected: visible
+- id: hv-21
+  title: Newsletter email preference centre (sparse, light)
+  controls:
+  - selector: '#p1'
+    name: The Weekly Field
+    expected: missing
+  - selector: '#p2'
+    name: New issue alerts
+    expected: missing
+  - selector: '#p3'
+    name: Events near you
+    expected: missing
+  - selector: button.upd
+    name: Update preferences
+    expected: visible
+  - selector: a.unsub
+    name: Unsubscribe from all emails
+    expected: insufficient
+- id: hv-22
+  title: Rail booking trip summary (light, clean)
+  controls:
+  - selector: a.seats
+    name: Change seats
+    expected: visible
+  - selector: button.lug
+    name: Add luggage
+    expected: visible
+  - selector: '#cls'
+    name: Ticket type
+    expected: visible
+- id: hv-23
+  title: Developer tooling pricing table with animated focus transitions
+  controls:
+  - selector: button.free
+    name: Start free
+    expected: visible
+  - selector: button.trial
+    name: Start 14-day trial
+    expected: visible
+  - selector: button.ent
+    name: Contact sales
+    expected: insufficient
+  - selector: a.cmp
+    name: Compare all features
+    expected: visible
+- id: hv-24
+  title: Crypto trading panel, dark theme, live-updating price and pulsing status dot
+  controls:
+  - selector: a.alerts
+    name: Price alerts
+    expected: insufficient
+  - selector: '#tf-d'
+    name: 1D
+    expected: visible
+  - selector: button.buy
+    name: Buy BTC
+    expected: missing
+  - selector: button.sell
+    name: Sell BTC
+    expected: missing
+- id: hv-25
+  title: Hobby forum thread with replies and a comment box
+  controls:
+  - selector: '#r1'
+    name: Reply (hollyb)
+    expected: missing
+  - selector: '#r2'
+    name: Reply (ovenspring_tom)
+    expected: missing
+  - selector: '#cmt'
+    name: Add a comment
+    expected: visible
+  - selector: button.post-btn
+    name: Post comment
+    expected: insufficient
+- id: hv-26
+  title: Government tax form date question (light, plain)
+  controls:
+  - selector: '#d'
+    name: Day
+    expected: visible
+  - selector: '#m'
+    name: Month
+    expected: visible
+  - selector: '#y'
+    name: Year
+    expected: visible
+  - selector: button.cont
+    name: Continue
+    expected: insufficient
+  - selector: a.later
+    name: Save and come back later
+    expected: missing
+- id: hv-27
+  title: Health portal medications list, dark theme
+  controls:
+  - selector: button.refill
+    name: Request refill
+    expected: visible
+  - selector: a.pharm
+    name: Pharmacy details
+    expected: visible
+  - selector: '#rt'
+    name: Reminder time
+    expected: visible
+- id: hv-28
+  title: Boutique hotel landing page, dark, consent card over the footer
+  controls:
+  - selector: button.check
+    name: Check availability
+    expected: missing
+  - selector: a[href="/accessibility"]
+    name: Accessibility
+    expected: visible
+  - selector: a[href="/careers"]
+    name: Careers
+    expected: obscured
+  - selector: a[href="/press"]
+    name: Press
+    expected: obscured
+  - selector: button.ok
+    name: Accept all
+    expected: visible
+  - selector: button.cfg
+    name: Settings
+    expected: missing
+- id: hv-29
+  title: E-commerce checkout order review with fee info icons
+  controls:
+  - selector: '#i1'
+    name: About the service fee
+    expected: missing
+  - selector: '#i2'
+    name: About the bag fee
+    expected: missing
+  - selector: '#code'
+    name: Promo code
+    expected: visible
+  - selector: button.apc
+    name: Apply
+    expected: missing
+  - selector: '#gift'
+    name: Add gift wrap
+    expected: insufficient
+  - selector: button.place
+    name: Place order
+    expected: visible
+- id: hv-30
+  title: SaaS marketing site top navigation (light, airy)
+  controls:
+  - selector: a[href="/product"]
+    name: Product
+    expected: visible
+  - selector: a[href="/customers"]
+    name: Customers
+    expected: visible
+  - selector: a[href="/docs"]
+    name: Docs
+    expected: missing
+  - selector: button.pr
+    name: Pricing
+    expected: missing
+  - selector: a.login
+    name: Log in
+    expected: insufficient
+  - selector: a.signup
+    name: Sign up free
+    expected: visible
+- id: hv-31
+  title: Smart home control panel, dark theme, slider and switches
+  controls:
+  - selector: a.scenes
+    name: Scenes
+    expected: visible
+  - selector: '#dim'
+    name: Brightness
+    expected: missing
+  - selector: button.sw
+    name: Floor lamp
+    expected: missing
+  - selector: button.dn
+    name: Lower temperature
+    expected: insufficient
+  - selector: button.up
+    name: Raise temperature
+    expected: insufficient
+- id: hv-32
+  title: Sparse public library catalogue search
+  controls:
+  - selector: '#q'
+    name: Title, author or subject
+    expected: missing
+    accept:
+    - insufficient
+  - selector: button.sb
+    name: Search
+    expected: missing
+  - selector: a.adv
+    name: Advanced search
+    expected: visible

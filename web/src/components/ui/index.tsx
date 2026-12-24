@@ -13,7 +13,7 @@ export const ICON = 16;
 // ---------------------------------------------------------------------------------------------- status language
 
 export const REACH: Record<Reach, { label: string; cls: string; icon: ReactElement }> = {
-  reachable: { label: 'Works by keyboard', cls: 'success', icon: <CircleCheck size={ICON} aria-hidden /> },
+  reachable: { label: 'Reached by keyboard', cls: 'success', icon: <CircleCheck size={ICON} aria-hidden /> },
   barrier: { label: 'Barrier', cls: 'danger', icon: <OctagonX size={ICON} aria-hidden /> },
   suspected: { label: 'Failed once', cls: 'warning', icon: <TriangleAlert size={ICON} aria-hidden /> },
   unknown: { label: 'Not checked', cls: 'plain', icon: <CircleDashed size={ICON} aria-hidden /> },

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glide Rentals - Find a car</title>
+<style>
+body{margin:0;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;background:#f0f9ff;color:#0c4a6e}
+.card{max-width:640px;margin:48px auto;background:#fff;border-radius:12px;padding:24px;display:flex;gap:12px;align-items:flex-end}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+input{padding:10px;border:1px solid #bae6fd;border-radius:8px;font-size:15px;width:180px}
+input,button{outline:3px solid transparent;outline-offset:2px;transition:outline-color .3s ease,box-shadow .4s ease}
+input:focus{outline-color:#0369a1;box-shadow:0 0 0 1px #0369a1 inset}
+button{background:#0369a1;color:#fff;border:0;border-radius:8px;padding:11px 20px;font-size:15px}
+button:focus{outline-color:#0c4a6e}
+</style>
+</head>
+<body>
+<div class="card">
+  <div><label for="where">Pick-up location</label><input id="where" placeholder="City or airport"></div>
+  <div><label for="when">Pick-up date</label><input id="when" placeholder="DD/MM/YYYY"></div>
+  <button id="find">Find cars</button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking confirmed — Harbor Clinic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="confirm">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="demo-banner" role="note"><strong>Controlled demonstration website</strong> &mdash; built to show how AccessPath finds and repairs keyboard barriers. Not a real clinic; nothing you enter is sent anywhere.</div>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>Harbor Clinic</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#team">Our clinicians</a></li>
+          <li><a href="index.html#visit">Visit us</a></li>
+          <li><a href="book.html">Book online</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <div id="confirmed" hidden>
+        <div class="confirm-hero">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h1>Your appointment is booked</h1>
+          <p>Your booking reference is</p>
+          <p class="ref" id="ref"></p>
+          <p id="confirm-email"></p>
+        </div>
+        <ol class="steps steps-center" aria-label="Booking progress">
+          <li class="is-done"><span class="num">1</span>Your appointment</li>
+          <li class="is-done"><span class="num">2</span>Review</li>
+          <li class="is-current"><span class="num">3</span>Confirmed</li>
+        </ol>
+        <section class="panel confirm-panel" aria-labelledby="summary-title">
+          <h2 id="summary-title">Appointment details</h2>
+          <dl class="review-list" id="confirm-list"></dl>
+          <h3>What happens next</h3>
+          <ul class="next-steps">
+            <li>We will send a reminder the day before your visit.</li>
+            <li>Bring a photo ID and any medication you take.</li>
+            <li>Quote your reference if you need to change the booking.</li>
+          </ul>
+        </section>
+        <div class="center-actions">
+          <a class="btn btn-secondary" href="index.html">Back to home</a>
+        </div>
+      </div>
+      <div id="empty" class="confirm-hero" hidden>
+        <h1>No booking found</h1>
+        <p>We could not find a booking in this browser tab.</p>
+        <div class="center-actions"><a class="btn btn-accent" href="book.html">Book an appointment</a></div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <h2>Harbor Clinic</h2>
+          <p>Family medicine, check-ups and specialist referrals on the waterfront.</p>
+          <p>12 Quay Street, Bayside<br>Tel. 555-0142</p>
+        </div>
+        <div>
+          <h2>Patients</h2>
+          <ul>
+            <li><a href="book.html">Book an appointment</a></li>
+            <li><a href="index.html#services">Services and fees</a></li>
+            <li><a href="index.html#visit">Opening hours</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>About</h2>
+          <ul>
+            <li><a href="index.html#team">Our clinicians</a></li>
+            <li><a href="index.html#visit">Getting here</a></li>
+            <li><a href="index.html#privacy">Privacy notice</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine" id="privacy">This is a controlled demonstration website, not a real clinic. No data leaves your browser: booking details are kept only in this tab's session storage and are cleared when you close it.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

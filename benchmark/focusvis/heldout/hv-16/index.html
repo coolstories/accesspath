@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homes to rent in Kirkby Vale - Homestead Rentals</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Avenir Next",Avenir,Helvetica,sans-serif;background:#f9f7f4;color:#2d2a26}
+header{padding:16px 36px;background:#fff;border-bottom:1px solid #ebe6df;font-weight:600;color:#7c3aed}
+h1{font-size:22px;margin:22px 36px 14px}
+.results{position:relative;width:900px;margin:0 36px}
+.sort{display:flex;height:32px;align-items:center;font-size:14px}
+.sort span{width:80px;color:#6b645c}
+.sort a{display:inline-block;width:90px;text-align:center;line-height:32px;color:#2d2a26;text-decoration:none;outline:none}
+.sort a:focus{outline:2px solid #7c3aed;outline-offset:2px}
+.filters{position:absolute;left:125px;top:-20px;width:300px;height:260px;z-index:5;background:#fff;border:1px solid #e2dcd3;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:18px}
+.filters h2{font-size:15px;margin:0 0 12px}
+.filters label{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px}
+#pets{outline:none}
+#parking:focus{outline:1px solid #f2f2f2;outline-offset:1px}
+.apply{margin-top:12px;padding:8px 16px;background:#7c3aed;color:#fff;border:0;border-radius:6px;cursor:pointer;outline:none}
+.apply:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #7c3aed}
+.list{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.list div{height:180px;border-radius:8px;background:#ece6dd}
+</style>
+</head>
+<body>
+<header>Homestead Rentals</header>
+<h1>214 homes to rent in Kirkby Vale</h1>
+<div class="results">
+<div class="sort"><span>Sort by</span><a href="?sort=price">Price</a><a href="?sort=newest">Newest</a><a href="?sort=size">Size</a></div>
+<div class="filters" role="group" aria-label="Filters">
+<h2>Filters</h2>
+<label><input type="checkbox" id="pets"> Pets allowed</label>
+<label><input type="checkbox" id="parking"> Off-street parking</label>
+<button class="apply" type="button">Apply filters</button>
+</div>
+<div class="list" aria-hidden="true"><div></div><div></div><div></div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit - Account settings</title>
+<style>
+body{margin:0;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;background:#fff;color:#0f172a}
+.wrap{max-width:520px;margin:40px auto;padding:0 24px}
+h1{font-size:24px}
+.row{margin:18px 0}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff}
+input:focus,select:focus,button:focus{outline:none;box-shadow:0 0 0 3px #2563eb}
+button{padding:10px 18px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;font-size:14px;margin-right:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Account settings</h1>
+  <div class="row"><label for="display">Display name</label><input id="display"></div>
+  <div class="row"><label for="tz">Time zone</label><select id="tz"><option>UTC-08:00 Pacific</option><option>UTC+00:00 London</option><option>UTC+01:00 Berlin</option></select></div>
+  <div class="row"><button id="cancel">Cancel</button><button id="save">Save changes</button></div>
+</div>
+
+</body>
+</html>

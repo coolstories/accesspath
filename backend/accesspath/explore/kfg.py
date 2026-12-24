@@ -940,6 +940,19 @@ async def graph_verdicts(crawler: Any, repeat: bool = True, deadline_s: float = 
     async def run_repeat(e: Any, st: Any, c: Any, after: list[asyncio.Future[Any]]) -> tuple[Any, dict[str, Any]]:
         if after:
             await asyncio.wait(after)  # the template's / element's earlier repeats first, in order
+        again, loc = await repeat_once(e, st, c)
+        if again is None and not getattr(getattr(crawler, "cancel", None), "cancelled", False) \
+                and (stop_by is None or time.monotonic() < stop_by):
+            # The repeat returned nothing (its probe stalled or failed, or no slot): that says nothing about the page.
+            # It is run once more; only an outcome that then differs counts as "did not repeat".
+            again, loc2 = await repeat_once(e, st, c)
+            loc2["skips"] = loc["skips"] + loc2["skips"]
+            loc2["dom"] = loc["dom"] | loc2["dom"]
+            loc = loc2
+            loc["retried"] = True
+        return again, loc
+
+    async def repeat_once(e: Any, st: Any, c: Any) -> tuple[Any, dict[str, Any]]:
         loc: dict[str, Any] = {"skips": [], "dom": set()}
         again = None
         try:
@@ -996,7 +1009,10 @@ async def graph_verdicts(crawler: Any, repeat: bool = True, deadline_s: float = 
             clicked |= loc["dom"]
         verdict, reason = _confirmed(e, dom, inside, evidence)
         in_place = {"reveal", "effect"}
-        if again is None or (again.kind != e.kind and not {again.kind, e.kind} <= in_place):
+        if again is None:
+            verdict, reason = "inconclusive", ("the repeat in a fresh context could not be completed (" +
+                                               ("twice" if loc.get("retried") else "once") + "): no second observation")
+        elif again.kind != e.kind and not {again.kind, e.kind} <= in_place:
             # (Phase 9b, live10 innorater filters: an animated filter read once as showing items, once as hiding
             # them; both are the page changing in place.)
             verdict, reason = "inconclusive", "the pointer outcome did not repeat in a fresh context"

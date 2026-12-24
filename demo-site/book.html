@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an appointment — Harbor Clinic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="book">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="demo-banner" role="note"><strong>Controlled demonstration website</strong> &mdash; built to show how AccessPath finds and repairs keyboard barriers. Not a real clinic; nothing you enter is sent anywhere.</div>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>Harbor Clinic</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#team">Our clinicians</a></li>
+          <li><a href="index.html#visit">Visit us</a></li>
+          <li><a href="book.html" aria-current="page">Book online</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <div class="page-head">
+        <h1>Book an appointment</h1>
+        <p>Choose a service, clinician and time. You can review everything before you confirm.</p>
+      </div>
+      <ol class="steps" aria-label="Booking progress">
+        <li class="is-current" data-step="details"><span class="num">1</span>Your appointment</li>
+        <li data-step="review"><span class="num">2</span>Review</li>
+        <li><span class="num">3</span>Confirmed</li>
+      </ol>
+      <div class="booking-layout">
+        <div>
+          <form class="panel" id="booking-form" novalidate>
+            <div class="error-summary" id="error-summary" tabindex="-1" role="alert" hidden>
+              <h2>Please check the following</h2>
+              <ul id="error-list"></ul>
+            </div>
+
+            <fieldset>
+              <legend>1. Choose a service</legend>
+              <div class="service-options">
+              <div class="service-option">
+                <input type="radio" name="service" id="svc-gp15" value="gp15" checked>
+                <label for="svc-gp15"><span class="name">General consultation</span><span class="meta">15 min &middot; GP</span></label>
+              </div>
+              <div class="service-option">
+                <input type="radio" name="service" id="svc-gp30" value="gp30">
+                <label for="svc-gp30"><span class="name">Long consultation</span><span class="meta">30 min &middot; GP</span></label>
+              </div>
+              <div class="service-option">
+                <input type="radio" name="service" id="svc-check" value="check">
+                <label for="svc-check"><span class="name">Health check</span><span class="meta">30 min &middot; Nurse</span></label>
+              </div>
+              <div class="service-option">
+                <input type="radio" name="service" id="svc-physio" value="physio">
+                <label for="svc-physio"><span class="name">Physiotherapy assessment</span><span class="meta">45 min &middot; Physio</span></label>
+              </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. Choose a clinician and date</legend>
+              <div class="row-2">
+                <div class="field">
+                  <label for="clinician">Clinician</label>
+                  <select class="input" id="clinician" name="clinician">
+                    <option value="any">First available</option>
+                    <option value="okafor">Dr Amara Okafor (GP)</option>
+                    <option value="lindqvist">Dr James Lindqvist (GP)</option>
+                    <option value="raman">Priya Raman (Nurse)</option>
+                    <option value="mendes">Lucas Mendes (Physiotherapist)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="date">Date <span class="req">(required)</span></label>
+                  <input class="input" type="date" id="date" name="date" aria-describedby="date-error" required>
+                  <p class="error-text" id="date-error" hidden>Choose a date for your appointment.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset aria-describedby="slot-hint slot-error">
+              <legend>3. Choose a time</legend>
+              <p class="hint" id="slot-hint">Crossed-out times are already booked.</p>
+              <div class="slots" id="slots">
+                <p class="slot-group-label">Morning</p>
+                <button type="button" class="slot" aria-pressed="false" data-time="9:00">9:00</button>
+                <button type="button" class="slot" aria-pressed="false" data-time="9:30">9:30</button>
+                <button type="button" class="slot" aria-pressed="false" data-time="10:00" disabled>10:00</button>
+                <button type="button" class="slot" aria-pressed="false" data-time="10:30">10:30</button>
+                <button type="button" class="slot" aria-pressed="false" data-time="11:00">11:00</button>
+                <button type="button" class="slot" aria-pressed="false" data-time="11:30">11:30</button>
+                <p class="slot-group-label">Afternoon</p>
+                <button type="button" class="slot" aria-pressed="false" data-time="14:00">14:00</button>
+                <button type="button" class="slot" aria-pressed="false" data-time="14:30">14:30</button>
+                <button type="button" class="slot" aria-pressed="false" data-time="15:00" disabled>15:00</button>
+                <button type="button" class="slot" aria-pressed="false" data-time="15:30">15:30</button>
+                <button type="button" class="slot" aria-pressed="false" data-time="16:00">16:00</button>
+                <button type="button" class="slot" aria-pressed="false" data-time="16:30">16:30</button>
+              </div>
+              <p class="error-text" id="slot-error" hidden>Choose a time slot.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>4. Your details</legend>
+              <div class="row-2">
+                <div class="field">
+                  <label for="name">Full name <span class="req">(required)</span></label>
+                  <input class="input" type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error" required>
+                  <p class="error-text" id="name-error" hidden>Enter your full name.</p>
+                </div>
+                <div class="field">
+                  <label for="email">Email <span class="req">(required)</span></label>
+                  <input class="input" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+                  <p class="error-text" id="email-error" hidden>Enter a valid email address, like name@example.com.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <p>Step 1 of 2 &middot; Nothing is booked yet.</p>
+              <button type="submit" class="btn btn-primary" id="continue">Continue</button>
+            </div>
+          </form>
+
+          <section class="panel" id="review" aria-labelledby="review-title" hidden>
+            <h2 id="review-title" tabindex="-1">Review your appointment</h2>
+            <p>Please check these details. You can go back and change anything.</p>
+            <dl class="review-list" id="review-list"></dl>
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="edit">Back to edit</button>
+              <button type="button" class="btn btn-primary" id="confirm">Confirm booking</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="panel aside" aria-labelledby="before-title">
+          <h2 id="before-title">Before you book</h2>
+          <ul>
+            <li>Arrive five minutes early for your first visit.</li>
+            <li>Cancel up to 24 hours ahead at no charge.</li>
+            <li>For emergencies, call 911 instead.</li>
+          </ul>
+          <h2 class="aside-sub">Need help?</h2>
+          <p class="contact">Call reception on 555-0142, Monday to Saturday.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="cols">
+        <div>
+          <h2>Harbor Clinic</h2>
+          <p>Family medicine, check-ups and specialist referrals on the waterfront.</p>
+          <p>12 Quay Street, Bayside<br>Tel. 555-0142</p>
+        </div>
+        <div>
+          <h2>Patients</h2>
+          <ul>
+            <li><a href="book.html">Book an appointment</a></li>
+            <li><a href="index.html#services">Services and fees</a></li>
+            <li><a href="index.html#visit">Opening hours</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>About</h2>
+          <ul>
+            <li><a href="index.html#team">Our clinicians</a></li>
+            <li><a href="index.html#visit">Getting here</a></li>
+            <li><a href="index.html#privacy">Privacy notice</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine" id="privacy">This is a controlled demonstration website, not a real clinic. No data leaves your browser: booking details are kept only in this tab's session storage and are cleared when you close it.</p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

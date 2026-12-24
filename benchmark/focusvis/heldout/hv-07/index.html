@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My appointments - Brightwater Health</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Helvetica,sans-serif;background:#f0f7f6;color:#18353a}
+header{background:#fff;border-bottom:1px solid #d5e7e4;padding:16px 36px;font-size:18px;color:#0f766e;font-weight:bold}
+main{padding:24px 36px;max-width:760px}
+h1{font-size:24px;margin:0 0 16px}
+.appt,.visit{background:#fff;border:1px solid #d5e7e4;border-radius:10px;padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.appt:focus-within{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.4)}
+.who b{display:block;font-size:16px}
+.who span{font-size:13px;color:#4d6b6f}
+.appt button,.visit button{padding:8px 14px;border-radius:6px;border:1px solid #0f766e;background:#fff;color:#0f766e;font-size:14px;cursor:pointer;outline:none}
+.links{display:flex;gap:24px;align-items:center;margin-top:20px}
+.msg{color:#0f766e;text-decoration:none;font-size:15px;outline:none}
+.msg:hover{text-decoration:underline}
+.labs{padding:10px 16px;background:#0f766e;color:#fff;border:0;border-radius:6px;font-size:14px;cursor:pointer;outline:none;transition:box-shadow .25s ease}
+.labs:focus-visible{box-shadow:0 0 0 3px #f0f7f6,0 0 0 6px #0f766e}
+</style>
+</head>
+<body>
+<header>Brightwater Health</header>
+<main>
+<h1>Upcoming appointments</h1>
+<div class="appt"><div class="who"><b>Dr. Amara Okafor &middot; General practice</b><span>Tue 6 Jan, 9:40 am &middot; Riverside Clinic</span></div><button type="button" id="ap1">Reschedule</button></div>
+<div class="visit"><div class="who"><b>Dr. Henrik Lindqvist &middot; Physiotherapy</b><span>Fri 9 Jan, 2:15 pm &middot; Video call</span></div><button type="button" id="ap2">Join details</button></div>
+<div class="links"><a class="msg" href="/messages">Message your care team</a><button class="labs" type="button">View lab results</button></div>
+</main>
+</body>
+</html>

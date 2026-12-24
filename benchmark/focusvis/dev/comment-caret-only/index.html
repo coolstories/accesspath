@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threadline - Discussion</title>
+<style>
+body{margin:0;font-family:"Helvetica Neue",Arial,sans-serif;background:#f9fafb;color:#111}
+.box{max-width:600px;margin:40px auto;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:24px}
+h2{margin-top:0;font-size:18px}
+label{display:block;font-size:13px;color:#4b5563;margin:12px 0 4px}
+#name,#body{width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:6px;padding:10px;font:inherit;font-size:15px}
+#body{height:110px;resize:vertical}
+#name:focus,#body:focus{outline:none}
+.actions{margin-top:14px;display:flex;gap:14px;align-items:center}
+.post{background:#111;color:#fff;border:0;border-radius:6px;padding:9px 16px}
+.post:focus{outline:2px solid #2563eb;outline-offset:2px}
+.actions a{color:#4b5563;font-size:14px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Join the discussion</h2>
+  <label for="name">Display name</label><input id="name" type="text" placeholder="e.g. river_otter">
+  <label for="body">Comment</label><textarea id="body" placeholder="Be kind. Stay on topic."></textarea>
+  <div class="actions"><button class="post">Post comment</button><a href="#guidelines">Community guidelines</a></div>
+</div>
+
+</body>
+</html>

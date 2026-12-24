@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence - Calendar</title>
+<style>
+body{margin:0;font-family:"SF Pro Text","Segoe UI",sans-serif;background:#fff;color:#161616}
+.toolbar{display:flex;gap:8px;align-items:center;padding:16px 28px;border-bottom:1px solid #e0e0e0}
+.toolbar h1{font-size:18px;margin:0 16px}
+.tb{border:1px solid #c6c6c6;background:#fff;border-radius:4px;padding:7px 12px;font-size:14px}
+.tb:focus{outline:none}
+.tb:focus-visible{outline:2px solid #0f62fe;outline-offset:2px}
+.new{margin-left:auto;background:#0f62fe;color:#fff;border-color:#0f62fe}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#e0e0e0;margin:20px 28px}
+.grid div{background:#fff;height:70px;font-size:12px;padding:4px}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="tb" id="today">Today</button>
+  <button class="tb" id="prev" aria-label="Previous month">&#8249;</button>
+  <button class="tb" id="next" aria-label="Next month">&#8250;</button>
+  <h1>March 2027</h1>
+  <button class="tb new" id="new">New event</button>
+</div>
+<div class="grid"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div></div>
+
+</body>
+</html>

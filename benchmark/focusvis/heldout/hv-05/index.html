@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | Calder Federal Credit Union</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#eef2f7;color:#1c2b3a}
+.top{background:#0b3d91;color:#fff;padding:16px 36px;font-size:18px}
+.box{width:380px;margin:40px 0 0 80px;background:#fff;border-radius:6px;padding:28px 30px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+h1{font-size:20px;margin:0 0 20px}
+label.f{display:block;font-size:13px;margin:0 0 6px}
+.in{display:block;width:100%;padding:9px 10px;font-size:15px;border:2px solid #c5ccd6;border-radius:4px;margin-bottom:16px;outline:none;background:#fff}
+#cid:focus,#pw:focus{border-color:#0b3d91;box-shadow:0 0 0 3px rgba(11,61,145,.25)}
+.chk{position:relative;margin:4px 0 20px;font-size:13px}
+.chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chk label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.chk label::before{content:"";width:16px;height:16px;border:2px solid #c9d1db;border-radius:3px;background:#fff}
+.chk input:checked + label::before{background:#0b3d91;border-color:#0b3d91}
+.chk input:focus + label::before{border-color:#c1c9d4}
+.go{width:100%;padding:11px;font-size:15px;color:#fff;background:#0b3d91;border:0;border-radius:4px;cursor:pointer;outline:none}
+.go:focus{background:#0c3f95}
+.forgot{display:inline-block;margin-top:14px;font-size:13px;color:#0b3d91;outline:none}
+</style>
+</head>
+<body>
+<div class="top">Calder Federal Credit Union</div>
+<form class="box" action="#" onsubmit="return false">
+<h1>Sign in to online banking</h1>
+<label class="f" for="cid">Customer ID</label><input class="in" id="cid" name="cid" autocomplete="username">
+<label class="f" for="pw">Password</label><input class="in" id="pw" name="pw" type="password" autocomplete="current-password">
+<div class="chk"><input type="checkbox" id="rem"><label for="rem">Remember my Customer ID</label></div>
+<button class="go" type="submit">Log in</button>
+<a class="forgot" href="/reset">Forgot your password?</a>
+</form>
+</body>
+</html>

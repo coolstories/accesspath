@@ -91,6 +91,17 @@ class KeyboardAgent(BaseAgent):
     async def sweep(
         self, target: str, direction: str, best_visible: float, group_ok: bool, accept: Any = None
     ) -> tuple[SweepRecord, ElementDescriptor | None]:
+        t0 = time.monotonic()
+        rec, found = await self._sweep(target, direction, best_visible, group_ok, accept)
+        if found is None and rec.presses:
+            # A finished sweep that did not find the target: the step goes on to its next sweeps (backward, after
+            # Escape), each about as long on this page. It asks for their time instead of being cut off mid-proof.
+            self.request_time(2.0 * (time.monotonic() - t0) + 5.0)
+        return rec, found
+
+    async def _sweep(
+        self, target: str, direction: str, best_visible: float, group_ok: bool, accept: Any = None
+    ) -> tuple[SweepRecord, ElementDescriptor | None]:
         key = "Tab" if direction == "forward" else "Shift+Tab"
         rec = SweepRecord(direction=direction, outcome="limit")
         start = await self.obs.focused()

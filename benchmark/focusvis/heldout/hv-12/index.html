@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latest news - Meridian Daily</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;font-family:Georgia,serif;background:#fff;color:#1a1a1a}
+.mast{position:sticky;top:0;z-index:20;height:112px;background:#14213d;color:#fff}
+.mast .r1{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-size:26px}
+.mast .r2{height:48px;display:flex;align-items:center;gap:22px;padding:0 32px;background:#0f1a31;font-family:Arial,sans-serif;font-size:13px}
+.mast a{color:#fff;text-decoration:none;outline:none}
+.mast a:focus{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.mast button{background:none;border:1px solid #6b7aa1;color:#fff;border-radius:4px;padding:6px 12px;font-size:13px;cursor:pointer;outline:none}
+.intro{height:640px;padding:30px 32px;background:#f3f1ec}
+.intro h1{font-size:36px;margin:0 0 12px;max-width:700px}
+#latest{padding:0 32px}
+.live{list-style:none;margin:0;padding:0}
+.live li{height:40px;padding:10px 0;line-height:20px;font-family:Arial,sans-serif;font-size:15px}
+.live a{color:#1a1a1a;text-decoration:none;outline:none}
+.live a:focus{outline:2px solid #e63946;outline-offset:2px}
+h2{margin:40px 0 12px;font-size:22px}
+.more a{display:block;margin:0 0 16px;font-size:18px;color:#1a1a1a;text-decoration:none;outline:none}
+.more a.s3:focus{text-decoration:underline;color:#e63946}
+.more a.s4:focus{color:#222}
+.fill{height:1400px}
+</style>
+</head>
+<body>
+<header class="mast">
+<div class="r1"><span>Meridian Daily</span><button type="button">Search</button></div>
+<div class="r2"><a href="/">Home</a><span>UK</span><span>World</span><span>Climate</span><span>Opinion</span></div>
+</header>
+<section class="intro"><h1>Winter storms: what the next 48 hours look like</h1><p>Forecasters say gusts of up to 80mph are possible along western coasts.</p></section>
+<section id="latest">
+<ul class="live">
+<li><a class="s1" href="/live/storm-warning">Storm warning extended for coastal districts</a></li>
+<li><a class="s2" href="/live/rail-talks">Rail strike talks resume this morning</a></li>
+</ul>
+<h2>More stories</h2>
+<div class="more">
+<a class="s3" href="/news/energy-cap">Energy price cap to fall in April, regulator says</a>
+<a class="s4" href="/news/library-funding">Libraries win reprieve in county budget</a>
+</div>
+<div class="fill"></div>
+</section>
+<script>
+history.scrollRestoration='manual';
+window.addEventListener('load',function(){document.getElementById('latest').scrollIntoView();});
+</script>
+</body>
+</html>

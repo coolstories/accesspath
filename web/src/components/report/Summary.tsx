@@ -1,3 +1,4 @@
+import { KeyboardDimensions } from './Dimensions';
 import {
   CircleCheck, CircleDashed, CircleHelp, Clock, Info, Keyboard, MousePointer2, OctagonX, Route as RouteIcon, ShieldCheck, TriangleAlert, Wrench,
 } from 'lucide-react';
@@ -55,6 +56,12 @@ export function Summary({ m }: { m: AuditModel }) {
       <Panel title="What this means for keyboard users" sub="Practical consequences, measured in this audit">
         <Consequences m={m} />
       </Panel>
+
+      <div style={{ marginTop: 24 }}>
+        <Panel title="Keyboard access, part by part" sub="Each dimension with its own result and denominator">
+          <KeyboardDimensions m={m} />
+        </Panel>
+      </div>
 
       <section aria-labelledby="sum-results" style={{ marginTop: 24 }}>
         <h2 id="sum-results" className="sr-only">Results</h2>

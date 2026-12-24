@@ -19,7 +19,8 @@ export interface RepairItem {
   file?: string;
   note?: string;
   shots?: { before?: string | null; after?: string | null };
-  source: 'pattern' | 'ai-source' | 'deep-repair' | 'deep-source';
+  shotCaptions?: { before: string; after: string };
+  source: 'pattern' | 'ai-source' | 'deep-repair' | 'deep-source' | 'focus';
   verification: { label: string; before: string; after: string; tone?: 'good' | 'bad' | null }[];
   regression?: { filename: string; code: string } | null;
 }
@@ -101,6 +102,27 @@ export function repairItems(m: AuditModel): RepairItem[] {
         ],
       });
     }
+  }
+  // Focus-visibility repairs (result.focus): a catalog CSS rule tested in the isolated test browser only.
+  const focus = m.record?.result?.focus;
+  for (const f of (focus && Array.isArray(focus.findings) ? focus.findings : []) as any[]) {
+    const rep = f.repair;
+    if (!rep || (rep.status !== 'verified' && rep.status !== 'failed')) continue;
+    const ok = rep.status === 'verified';
+    const checks: { check: string; ok: boolean; detail?: string }[] = rep.checks || [];
+    out.push({
+      id: `focus:${f.id}`, findingId: f.id, kind: ok ? 'browser_verified' : 'failed',
+      title: `Visible focus indicator for “${short(f.element?.name || f.element?.tag || 'control', 40)}”`,
+      why: rep.why || '', control: f.element?.name || f.element?.tag || '', pageLabel: pageLabel(f.state),
+      lang: 'css', before: rep.code?.before, after: rep.code?.after, note: rep.note, source: 'focus',
+      shots: { before: rep.shots?.focused || null, after: rep.shots?.repaired_focused || null },
+      shotCaptions: { before: 'With keyboard focus, as the site is now', after: 'With keyboard focus, repair applied in the test browser' },
+      verification: [
+        { label: 'Visible focus indicator', before: 'None (confirmed twice)', after: ok ? 'Visible (measured twice)' : 'Not verified', tone: ok ? 'good' : 'bad' },
+        ...checks.map((c) => ({ label: c.check, before: '—', after: c.ok ? 'Passed' : 'Failed', tone: (c.ok ? 'good' : 'bad') as 'good' | 'bad' })),
+        { label: 'Your website', before: '—', after: 'Not changed' },
+      ],
+    });
   }
   return out;
 }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Bank - Sign in</title>
+<style>
+body{margin:0;font-family:"Segoe UI",Tahoma,sans-serif;background:#f4f1fb;color:#221b33}
+.card{width:360px;margin:64px auto;background:#fff;padding:32px;border-radius:12px;box-shadow:0 6px 24px rgba(60,30,120,.08)}
+h1{font-size:22px;margin:0 0 20px}
+label{display:block;font-size:14px;margin:14px 0 6px}
+input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #b9b0cc;border-radius:6px;font-size:15px}
+a{color:#5b21b6;font-size:14px;display:inline-block;margin-top:14px}
+.btn-primary{width:100%;margin-top:22px;padding:11px;background:#5b21b6;color:#fff;border:0;border-radius:6px;font-size:15px}
+input:focus,a:focus,.btn-primary:focus{outline:3px solid #7c3aed;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Sign in to online banking</h1>
+  <form onsubmit="return false">
+    <label for="user">Customer ID</label><input id="user" autocomplete="username">
+    <label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password">
+    <a href="#reset">Forgot password?</a>
+    <button class="btn-primary">Sign in</button>
+  </form>
+</div>
+
+</body>
+</html>

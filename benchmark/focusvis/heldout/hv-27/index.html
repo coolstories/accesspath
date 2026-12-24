@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medications - Pinecrest Health</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,sans-serif;background:#111827;color:#e5e7eb}
+header{padding:16px 32px;border-bottom:1px solid #1f2937;color:#a7f3d0;font-weight:600}
+main{padding:24px 32px;max-width:720px}
+.med{background:#1f2937;border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.med b{display:block;font-size:17px;color:#fff}
+.med span{font-size:13px;color:#9ca3af}
+.acts{display:flex;gap:18px;align-items:center;margin-top:14px}
+.refill{background:#34d399;color:#062b1f;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+.refill:focus{outline:none}
+.refill:focus-visible{outline:2px solid #8ab4f8;outline-offset:3px}
+.pharm{color:#93c5fd;padding:4px 6px;border-radius:4px;outline:none}
+.pharm:focus{background:#93c5fd;color:#111827;text-decoration:none}
+.rem{font-size:14px;color:#d1d5db}
+.rem select{margin-left:8px;background:#111827;color:#e5e7eb;border:1px solid #374151;border-radius:6px;padding:6px 8px}
+</style>
+</head>
+<body>
+<header>Pinecrest Health</header>
+<main>
+<h1>Your medications</h1>
+<div class="med"><b>Lisinopril 10 mg</b><span>One tablet daily &middot; 9 tablets left</span>
+<div class="acts"><button class="refill" type="button">Request refill</button><a class="pharm" href="/pharmacy">Pharmacy details</a></div></div>
+<div class="med"><label class="rem">Reminder time<select id="rt"><option>8:00 am</option><option>12:00 pm</option><option>9:00 pm</option></select></label></div>
+</main>
+</body>
+</html>

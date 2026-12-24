@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment booked | Millbrook Family Practice</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="confirm">
+<div class="wrap">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cookie" role="region" aria-label="Cookie notice">This website uses only essential cookies. <a href="index.html#privacy">Privacy &amp; cookies</a> <button type="button" onclick="this.parentNode.hidden=true">OK</button></div>
+  <div class="topbar"><span>Demonstration website &middot; not a real practice &middot; nothing you enter is sent anywhere</span><span>Mon&ndash;Fri 8:00&ndash;18:30 &middot; Sat 9:00&ndash;12:30</span></div>
+  <div class="masthead">
+    <a class="name" href="index.html">Millbrook Family Practice<small>General practice &amp; nurse clinic &middot; 41 Station Road, Millbrook</small></a>
+    <div class="phone">Appointments &amp; enquiries<br><strong>(555) 014-2290</strong></div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About us</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#fees">Fees &amp; insurance</a></li>
+      <li><a href="book.html">Book online</a></li>
+    </ul>
+  </nav>
+  <div class="cols">
+  <main id="main" tabindex="-1">
+    <div id="confirmed" hidden>
+      <h1>Your appointment is booked</h1>
+      <p>Reference: <strong id="ref"></strong></p>
+      <p id="confirm-email"></p>
+      <dl class="review-list" id="confirm-list"></dl>
+      <p><a href="index.html">Back to home</a></p>
+    </div>
+    <div id="empty" hidden><h1>No booking found</h1><p><a href="book.html">Book an appointment</a></p></div>
+  </main>
+  </div>
+  <footer>
+    <div class="links"><a href="index.html#about">About us</a><a href="index.html#fees">Fees &amp; insurance</a><a href="index.html#privacy">Privacy &amp; cookies</a><a href="index.html#access">Accessibility</a><a href="index.html#complaints">Comments &amp; complaints</a></div>
+    <p>Millbrook Family Practice &middot; 41 Station Road, Millbrook &middot; Tel. (555) 014-2290 &middot; Fax (555) 014-2291</p>
+    <p id="privacy">This is a controlled demonstration website built to test keyboard access. It is not a real practice. No data leaves your browser: booking details are kept only in this tab's session storage and are cleared when you close it.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

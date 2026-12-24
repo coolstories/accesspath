@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay - System status</title>
+<style>
+body{margin:0;font-family:"IBM Plex Sans","Segoe UI",sans-serif;background:#fff;color:#0f172a}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;border-bottom:1px solid #e2e8f0}
+.clock{font-family:Menlo,monospace;font-size:14px;color:#475569}
+.ok{margin:28px 40px;padding:18px;border-radius:8px;background:#dcfce7;color:#14532d;font-weight:600}
+.uptime{margin:0 40px;font-size:14px;color:#475569}
+.links{margin:24px 40px;display:flex;gap:20px;align-items:center}
+.sub{background:#0f172a;color:#fff;border:0;border-radius:6px;padding:9px 16px;font-size:14px}
+.sub:focus{outline:3px solid #22c55e;outline-offset:2px}
+.links a{color:#0f172a;font-size:14px}
+.links a:focus{outline:none}
+</style>
+</head>
+<body>
+<div class="top"><b>Relay status</b><span class="clock" id="clock">--:--:--</span></div>
+<div class="ok">All systems operational</div>
+<p class="uptime">Requests served in the last minute: <span id="count">48210</span></p>
+<div class="links"><button class="sub">Subscribe to updates</button><a href="#history">Incident history</a><a href="#rss">RSS feed</a></div>
+
+<script>
+var n=48210;
+function tick(){var d=new Date();document.getElementById('clock').textContent=d.toTimeString().slice(0,8);n+=Math.floor(Math.random()*90)+10;document.getElementById('count').textContent=n;}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

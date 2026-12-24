@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinecone Public Library - Catalogue</title>
+<style>
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#fbfaf7;color:#1e293b}
+.band{background:#fff;padding:36px 40px;border-bottom:1px solid #e2e8f0}
+h1{font-size:22px;margin:0 0 16px}
+.bar{display:flex;gap:10px}
+#q,#format{border:2px solid #cbd5e1;border-radius:4px;padding:9px 10px;font-size:14px;background:#fff}
+#q{width:340px}
+#q:focus,#format:focus{outline:none;border-color:#1d4ed8}
+.go{border:2px solid #1d4ed8;background:#1d4ed8;color:#fff;border-radius:4px;padding:9px 18px;font-size:14px}
+.go:focus{outline:none;border-color:#f59e0b}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Search the catalogue</h1>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Title, author or subject" aria-label="Search the catalogue">
+    <select id="format" aria-label="Format"><option>All formats</option><option>Books</option><option>Audiobooks</option><option>DVDs</option></select>
+    <button class="go">Search</button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -120,8 +120,8 @@ function RepairDetail({ x, onClose }: { x: RepairRow; onClose: () => void }) {
         </div>
         {(r.shots?.before || r.shots?.after) && (
           <div className="evidence" style={{ marginTop: 10 }}>
-            <figure className="evi" style={{ margin: 0 }}><div className="eh">Before</div><Shot src={r.shots?.before ? shotUrl(m.id, r.shots.before) : null} alt="Before: the control outlined" fallback={<div className="muted" style={{ padding: 16, fontSize: 12 }}>No screenshot</div>} /><figcaption className="et">The control, outlined</figcaption></figure>
-            <figure className="evi" style={{ margin: 0 }}><div className="eh">After</div><Shot src={r.shots?.after ? shotUrl(m.id, r.shots.after) : null} alt="After: keyboard focus on the fixed control" fallback={<div className="muted" style={{ padding: 16, fontSize: 12 }}>No screenshot</div>} /><figcaption className="et">Keyboard focus, fix applied</figcaption></figure>
+            <figure className="evi" style={{ margin: 0 }}><div className="eh">Before</div><Shot src={r.shots?.before ? shotUrl(m.id, r.shots.before) : null} alt={r.shotCaptions ? `Before: ${r.shotCaptions.before}` : 'Before: the control outlined'} fallback={<div className="muted" style={{ padding: 16, fontSize: 12 }}>No screenshot</div>} /><figcaption className="et">{r.shotCaptions?.before || 'The control, outlined'}</figcaption></figure>
+            <figure className="evi" style={{ margin: 0 }}><div className="eh">After</div><Shot src={r.shots?.after ? shotUrl(m.id, r.shots.after) : null} alt={r.shotCaptions ? `After: ${r.shotCaptions.after}` : 'After: keyboard focus on the fixed control'} fallback={<div className="muted" style={{ padding: 16, fontSize: 12 }}>No screenshot</div>} /><figcaption className="et">{r.shotCaptions?.after || 'Keyboard focus, fix applied'}</figcaption></figure>
           </div>
         )}
       </section>

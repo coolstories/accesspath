@@ -293,6 +293,7 @@ async def run_agent(
             on_failure=on_failure,
             emit=_emit,
             step_timeout_s=STEP_TIMEOUT_S * scale,
+            extend_budget_s=(KB_EXTEND_BUDGET_S * scale) if mode == AgentMode.KEYBOARD else 0.0,
             extra=dict(agent_extra or {}),
         )
         agent: BaseAgent = StandardAgent(ctx) if mode == AgentMode.STANDARD else KeyboardAgent(ctx)
@@ -310,7 +311,7 @@ async def run_agent(
         # Watchdog: the agents check the deadline between steps, but a page call that never returns (a script that
         # never settles, a busy page) would hold the run, and the whole exploration, forever. The run is stopped a
         # grace period after its own deadline and recorded as timed out (inconclusive, never a barrier).
-        limit = max(30.0, deadline - time.monotonic()) + RUN_GRACE_S
+        limit = max(30.0, deadline - time.monotonic()) + RUN_GRACE_S + ctx.extend_budget_s
         try:
             await bounded(_body(), limit)
         except RunCancelled:
@@ -424,6 +425,10 @@ async def run_agent(
 
 
 RUN_GRACE_S = 90.0  # how long past its own deadline a run may stay busy before the watchdog stops it
+# Seconds a keyboard run may add to its limits while its Tab sweeps are still progressing (a 150-stop page needs about
+# five sweeps to show a control is unreachable both ways and after Escape; a fixed step limit cut that proof short and the
+# result was dropped as a timeout). The watchdog's limit grows by the same budget.
+KB_EXTEND_BUDGET_S = 150.0
 STEP_TIMEOUT_S = AgentContext.step_timeout_s  # one step's limit with a local browser
 # Remote time scale: 1 + round trip / REMOTE_RTT_REF_MS, at most REMOTE_SCALE_MAX. A key press with its focus read is
 # about three round trips; at the 30-45 ms measured from the cloud deployment to Notte this gives the cap.

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quillstack</title>
+<style>
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#0f172a;color:#e2e8f0}
+.topbar{display:flex;align-items:center;gap:6px;padding:14px 32px;background:#020617}
+.topbar b{margin-right:24px;font-size:18px}
+.nav-item{color:#cbd5e1;text-decoration:none;padding:6px 10px;font-size:14px;cursor:pointer;outline:none}
+.topbar a:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+.signup{margin-left:auto;background:#38bdf8;color:#020617;border:0;border-radius:6px;padding:8px 14px;font-weight:600}
+.signup:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hero{padding:72px 32px;font-size:34px;max-width:640px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <b>Quillstack</b>
+  <a class="nav-item" href="#product">Product</a>
+  <a class="nav-item" href="#pricing">Pricing</a>
+  <span class="nav-item" role="link" tabindex="0" data-href="/docs">Docs</span>
+  <span class="nav-item" role="link" tabindex="0" data-href="/blog">Blog</span>
+  <button class="signup">Sign up</button>
+</div>
+<div class="hero">Write the docs once. Publish them everywhere.</div>
+
+<script>
+[].forEach.call(document.querySelectorAll('span.nav-item'),function(s){
+  s.addEventListener('keydown',function(e){if(e.key==='Enter')location.hash=s.dataset.href;});
+  s.addEventListener('click',function(){location.hash=s.dataset.href;});
+});
+</script>
+</body>
+</html>
