@@ -1,5 +1,6 @@
-"""Public cloud deployment (ACCESSPATH_CLOUD=1): invite-only access, limits, the public-URL policy, results kept in
-object storage across restarts (an in-memory stand-in for Supabase Storage), and PNG compaction."""
+"""Public cloud deployment (ACCESSPATH_CLOUD=1): open visitor sessions and the owner code, limits, the public-URL
+policy, results kept in object storage across restarts (an in-memory stand-in for Supabase Storage), and PNG
+compaction. The per-person limits and the next-day queue are in test_cloud_limits.py."""
 
 from __future__ import annotations
 
@@ -19,7 +20,7 @@ from accesspath.api.app import create_app
 from accesspath.cloudsync import CloudSync, png_compact
 from accesspath.config import Settings, get_settings, set_settings
 
-CODE = "invite-code-123456"
+CODE = "owner-code-123456"
 EID = "20261216-120000-abcdef"
 RUN = "20261216-120001-fedcba"
 
@@ -66,7 +67,7 @@ def _sync(tmp, fake: FakeStorage) -> CloudSync:
 @pytest.fixture
 def cloud_settings(tmp_path):
     old = get_settings()
-    s = Settings(cloud=True, invite_codes=[CODE], session_secret="x" * 40, data_dir=tmp_path / "data",
+    s = Settings(cloud=True, owner_codes=[CODE], session_secret="x" * 40, data_dir=tmp_path / "data",
                  boot_origin="https://boot.example", llm_provider="none")
     set_settings(s)
     yield s
@@ -79,28 +80,53 @@ async def _client(app):
 
 
 async def _login(c) -> None:
-    r = await c.post("/auth/login", content=f"code={CODE}", headers={"content-type": "application/x-www-form-urlencoded"})
-    assert r.status_code == 303 and r.headers["location"] == "/"
+    """Open access: any first request hands the browser a visitor session (no code)."""
+    r = await c.get("/api/cloud/status")
+    assert r.status_code == 200 and c.cookies.get(cloud.SESSION_COOKIE)
 
 
 # ---------------------------------------------------------------------- sessions and routes (no app)
 
 
 def test_session_signature_expiry_and_revocation() -> None:
-    tok = cloud.make_session("secret" * 6, CODE, days=1)
-    assert cloud.check_session("secret" * 6, tok, [CODE])
-    assert not cloud.check_session("other" * 6, tok, [CODE])            # wrong key
-    assert not cloud.check_session("secret" * 6, tok, ["another-code-1"])  # its code was removed: revoked
-    assert not cloud.check_session("secret" * 6, tok, [CODE], now=time.time() + 2 * 86400)  # expired
+    vid = cloud.new_visitor_id()
+    tok = cloud.make_session("secret" * 6, vid, days=1)
+    assert cloud.read_session("secret" * 6, tok, [CODE]) == {"vid": vid, "owner": False, "owner_code": ""}
+    assert cloud.read_session("other" * 6, tok, [CODE]) is None            # wrong key
+    assert cloud.read_session("secret" * 6, tok, [CODE], now=time.time() + 2 * 86400) is None  # expired
     p, s = tok.split(".")
-    assert not cloud.check_session("secret" * 6, p[:-2] + "AA." + s, [CODE])  # tampered
+    assert cloud.read_session("secret" * 6, p[:-2] + "AA." + s, [CODE]) is None  # tampered
+    own = cloud.make_session("secret" * 6, vid, days=1, owner_code=CODE)
+    assert cloud.read_session("secret" * 6, own, [CODE])["owner"] is True
+    gone = cloud.read_session("secret" * 6, own, ["another-code-1"])     # its code was removed: no longer the owner
+    assert gone is not None and gone["vid"] == vid and gone["owner"] is False
+    # An old invite-session cookie (no visitor id) is not a session: the visitor gets a new one.
+    old = cloud._sign("secret" * 6, {"c": cloud.code_id(CODE), "exp": int(time.time()) + 3600})
+    assert cloud.read_session("secret" * 6, old, [CODE]) is None
+    assert cloud.ip_hash("secret" * 6, "203.0.113.7") == cloud.ip_hash("secret" * 6, "203.0.113.7")
+    assert "203.0.113.7" not in cloud.ip_hash("secret" * 6, "203.0.113.7")
+    assert cloud.ip_hash("secret" * 6, "203.0.113.7") != cloud.ip_hash("other" * 6, "203.0.113.7")
     assert cloud.code_matches(" " + CODE + " ", [CODE, "zzzzzzzzzz"]) == CODE
     assert cloud.code_matches("nope", [CODE]) is None
-    # A code shared aloud: capitals and spaces do not matter; anything else does.
+    # A code typed from a note: capitals and spaces do not matter; anything else does.
     for typed in ("Trail Mix 4821!", "trailmix4821!", "TRAILMIX 4821!", " TrailMix4821! "):
         assert cloud.code_matches(typed, ["TrailMix4821!"]) == "TrailMix4821!", typed
     for typed in ("TrailMix4821", "Trail Mix 4822!", "", "   "):
         assert cloud.code_matches(typed, ["TrailMix4821!"]) is None, typed
+
+
+def test_owner_codes_come_only_from_their_own_setting(monkeypatch) -> None:
+    monkeypatch.setenv("ACCESSPATH_INVITE_CODES", "tester-code-1234")
+    monkeypatch.setenv("ACCESSPATH_OWNER_CODES", "short, The Owner Code 99 ")
+    s = Settings()
+    assert s.owner_codes == ["The Owner Code 99"]  # under 8 characters is ignored; invite codes are not owner codes
+    assert not hasattr(s, "invite_codes")
+    monkeypatch.delenv("ACCESSPATH_OWNER_CODES")
+    for k in ("ACCESSPATH_CLOUD_DAILY_USD", "ACCESSPATH_CLOUD_DAILY_AUDITS", "ACCESSPATH_CLOUD_PERSON_DAILY_USD"):
+        monkeypatch.delenv(k, raising=False)
+    d = Settings()
+    assert d.owner_codes == [] and d.cloud_daily_usd == 25.0 and d.cloud_daily_audits == 60
+    assert d.cloud_person_daily_usd == 10.0 and d.cloud_audit_usd == 0.5
 
 
 @pytest.mark.parametrize("url", [
@@ -142,39 +168,73 @@ def test_denied_routes() -> None:
 # ---------------------------------------------------------------------- the app in cloud mode
 
 
-async def test_everything_needs_an_invite_except_health(cloud_settings) -> None:
+async def test_open_access_needs_no_code(cloud_settings) -> None:
     app = create_app(cloud_sync=_sync(cloud_settings.data_dir, FakeStorage()))
     async with await _client(app) as c:
-        r = await c.get("/")
-        assert r.status_code == 303 and r.headers["location"] == "/login"
-        assert (await c.get("/api/explorations")).status_code == 401
-        assert (await c.get("/api/config")).status_code == 401
+        # No code, no sign-in: the first request works and hands out a signed visitor session.
+        r = await c.get("/api/explorations")
+        assert r.status_code == 200 and r.json() == []
+        set_cookie = r.headers.get("set-cookie", "")
+        assert set_cookie.startswith(cloud.SESSION_COOKIE + "=")
+        low = set_cookie.lower()
+        assert "httponly" in low and "secure" in low and "samesite=lax" in low
+        vid = cloud.read_session(cloud_settings.session_secret, c.cookies.get(cloud.SESSION_COOKIE), [CODE])["vid"]
+        assert (await c.get("/api/config")).json()["cloud"] is True
+        assert "set-cookie" not in (await c.get("/api/config")).headers  # the session is kept, not replaced
+        # The same visitor on later requests (the cookie is the visitor id).
+        st = (await c.get("/api/cloud/status")).json()
+        assert st["you"]["owner"] is False and st["you"]["limit_usd"] == 10.0 and st["everyone"]["limit_usd"] == 25.0
+        assert cloud.read_session(cloud_settings.session_secret, c.cookies.get(cloud.SESSION_COOKIE), [CODE])["vid"] == vid
+        # Old sign-in links open the app.
+        lg = await c.get("/login")
+        assert lg.status_code == 303 and lg.headers["location"] == "/"
         h = await c.get("/api/health")
         assert h.status_code == 200 and h.json()["ok"] and h.headers["access-control-allow-origin"] == "https://boot.example"
-        assert "accesspath_token" not in h.headers.get("set-cookie", "")
-        page = await c.get("/login")
-        assert page.status_code == 200 and 'for="code"' in page.text and "accesspath_token" not in page.headers.get("set-cookie", "")
-        # Benchmark labels and the lab stay closed even after signing in.
-        await _login(c)
-        assert (await c.get("/api/explorations")).status_code == 200
+        # The benchmark labels and the lab stay closed.
         assert (await c.get("/api/benchmark/ground-truth")).status_code == 404
         assert (await c.get("/lab")).status_code == 404
         assert (await c.post("/api/runs", json={"scenario_id": "x"})).status_code == 404
-        out = await c.post("/auth/logout")
-        assert out.status_code == 303
-        c.cookies.clear()
-        assert (await c.get("/api/explorations")).status_code == 401
+    async with await _client(app) as c2:  # a health check alone gets no cookie (the boot page polls it)
+        h = await c2.get("/api/health")
+        assert "set-cookie" not in h.headers
+        # A forged session is replaced by a new visitor session, not trusted.
+        c2.cookies.set(cloud.SESSION_COOKIE, "eyJ2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYSIsIm8iOiIiLCJleHAiOjk5OTk5OTk5OTl9.bad")
+        r = await c2.get("/api/explorations")
+        assert r.status_code == 200 and r.headers.get("set-cookie", "").startswith(cloud.SESSION_COOKIE + "=")
 
 
-async def test_wrong_codes_are_rate_limited(cloud_settings) -> None:
+async def test_owner_code_marks_the_session_and_wrong_codes_are_rate_limited(cloud_settings) -> None:
     app = create_app(cloud_sync=_sync(cloud_settings.data_dir, FakeStorage()))
     form = {"content-type": "application/x-www-form-urlencoded"}
     async with await _client(app) as c:
+        await _login(c)
+        vid = cloud.read_session(cloud_settings.session_secret, c.cookies.get(cloud.SESSION_COOKIE), [CODE])["vid"]
+        page = await c.get("/owner")
+        assert page.status_code == 200 and 'for="code"' in page.text and 'action="/auth/owner"' in page.text
+        r = await c.post("/auth/owner", content="code=owner+code+123456", headers=form)
+        assert r.status_code == 401  # "owner code 123456" is not "owner-code-123456"
+        r = await c.post("/auth/owner", content=f"code={CODE.upper()}", headers=form)  # capitals do not matter
+        assert r.status_code == 303 and r.headers["location"] == "/"
+        sess = cloud.read_session(cloud_settings.session_secret, c.cookies.get(cloud.SESSION_COOKIE), [CODE])
+        assert sess["owner"] is True and sess["vid"] == vid  # the same visitor, now the owner
+        st = (await c.get("/api/cloud/status")).json()
+        assert st["you"] == {"owner": True}
+        assert "signed in as the owner" in (await c.get("/owner")).text
+        out = await c.post("/auth/logout")
+        assert out.status_code == 303
+        assert (await c.get("/api/cloud/status")).json()["you"]["owner"] is False
+    async with await _client(app) as c:
         for _ in range(5):
-            r = await c.post("/auth/login", content="code=wrong-guess", headers=form)
+            r = await c.post("/auth/owner", content="code=wrong-guess", headers=form)
             assert r.status_code == 401 and 'role="alert"' in r.text
-        r = await c.post("/auth/login", content=f"code={CODE}", headers=form)
+        r = await c.post("/auth/owner", content=f"code={CODE}", headers=form)
         assert r.status_code == 429  # even the right code waits out the window
+        assert (await c.get("/api/cloud/status")).json()["you"]["owner"] is False
+    # Invite codes are not owner codes, and with no owner code set nothing is accepted.
+    cloud_settings.owner_codes = []
+    async with await _client(app) as c:
+        r = await c.post("/auth/owner", content="code=invite-code-123456", headers={**form, "x-forwarded-for": "198.51.100.9"})
+        assert r.status_code == 401
 
 
 async def test_audit_admission_refuses_internal_urls_and_enforces_daily_limits(cloud_settings, monkeypatch) -> None:
@@ -189,18 +249,31 @@ async def test_audit_admission_refuses_internal_urls_and_enforces_daily_limits(c
             return True
 
         monkeypatch.setattr(cloud, "resolves_public", public)
+        monkeypatch.setattr("accesspath.api.app.resolve_is_safe", public)
+        monkeypatch.setenv("NOTTE_API_KEY", "test-not-a-key")
+
+        class _Ledger:
+            spent_usd = 0.0
+
+        class _Client:
+            ledger = _Ledger()
+
+        monkeypatch.setattr("accesspath.llm.client.make_client", lambda **k: _Client())
+        app.state.start_exploration = lambda *a, **k: None
         day = time.strftime("%Y-%m-%d", time.gmtime())
         store = app.state.store
         for i in range(cloud_settings.cloud_daily_audits):
             store.record_usage(f"20261216-0000{i:02d}-aaaaaa", day, 0.01)
+        # Over today's audit count: kept for the next day, not refused.
         r = await c.post("/api/explorations", json={"start_url": "https://example.org/", "authorized": True})
-        assert r.status_code == 429 and "audits" in r.json()["detail"]
+        assert r.status_code == 201 and r.json()["status"] == "scheduled" and r.json()["reason"] == "everyone"
 
         # The money cap: what was spent today plus the cap of every admitted audit stays under the daily cap.
         cloud_settings.cloud_daily_audits = 1000
         store.record_usage("20261216-999999-bbbbbb", day, cloud_settings.cloud_daily_usd - 0.1)
         r = await c.post("/api/explorations", json={"start_url": "https://example.org/", "authorized": True})
-        assert r.status_code == 429 and "budget" in r.json()["detail"]
+        assert r.status_code == 201 and r.json()["status"] == "scheduled"
+        assert store.active_explorations() == 0  # nothing started
 
 
 async def test_results_survive_a_restart_with_an_empty_disk(cloud_settings, tmp_path) -> None:

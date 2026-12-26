@@ -12,6 +12,7 @@ import { ago, dateTime, duration, host } from '../lib/format';
 import { href, navigate, type Route } from '../lib/router';
 import { useModels } from '../lib/useModels';
 import { hostWord, isCloud, useConfig } from '../lib/config';
+import { limitMessages, refreshLimits, startsText, useCloudLimits } from '../lib/limits';
 
 const DEPTH: Record<Depth, { label: string; icon: ReactNode; d: string; ai: boolean }> = {
   quick: { label: 'Quick', icon: <Zap size={16} aria-hidden />, ai: false,
@@ -98,16 +99,20 @@ export function Overview() {
 }
 
 const ACTIVE = ['queued', 'running'];
+/** Over the day's budget on the public server: kept, and started after the next 00:00 UTC. */
+const WAITING = 'scheduled';
 /** Stopped by the server's time limit per audit, with the results gathered until then kept. */
 const hitTimeLimit = (r: AuditRecord) => r.status === 'cancelled' && !!r.error?.startsWith("Stopped at this server's time limit");
-/** Audits with results to show: finished, or stopped by the time limit with their results kept, or still running. */
-const hasResults = (r: AuditRecord) => r.status === 'finished' || hitTimeLimit(r) || ACTIVE.includes(r.status);
+/** Audits to list by default: finished, stopped by the time limit with their results kept, running, or waiting. */
+const hasResults = (r: AuditRecord) => r.status === 'finished' || hitTimeLimit(r) || ACTIVE.includes(r.status) || r.status === WAITING;
+/** Stop or Remove is offered only to whoever may use it (on the public server: who asked for it, or the owner). */
+const stoppable = (r: AuditRecord) => (ACTIVE.includes(r.status) || r.status === WAITING) && r.can_cancel !== false;
 
 function StopCell({ r, onStopped }: { r: AuditRecord; onStopped: (id: string, status: string) => void }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  if (!ACTIVE.includes(r.status)) return null;
-  const queued = r.status === 'queued';
+  if (!stoppable(r)) return null;
+  const queued = r.status === 'queued' || r.status === WAITING;
   return (
     <>
       <button type="button" className="btn sm ghost danger" disabled={busy}
@@ -115,7 +120,7 @@ function StopCell({ r, onStopped }: { r: AuditRecord; onStopped: (id: string, st
         onClick={async (e) => {
           e.stopPropagation();
           setBusy(true); setErr(null);
-          try { await api.cancel(r.id); onStopped(r.id, queued ? 'cancelled' : 'stopping'); }
+          try { await api.cancel(r.id); onStopped(r.id, queued ? 'cancelled' : 'stopping'); void refreshLimits(); }
           catch (x: any) { setErr(String(x?.message || x)); }
           finally { setBusy(false); }
         }}>
@@ -133,7 +138,7 @@ export function AuditTable({ rows, compact, loading }: { rows: AuditRecord[]; co
   const [local, setLocal] = useState<Record<string, string>>({});
   if (loading && !rows.length) return <p className="muted" style={{ padding: 16 }}>Loading…</p>;
   if (!rows.length) return <p className="muted" style={{ padding: 16 }}>No audits match.</p>;
-  const anyActive = rows.some((r) => ACTIVE.includes(r.status));
+  const anyActive = rows.some(stoppable);
   return (
     <div style={{ overflow: 'auto' }}>
       <table className="t">
@@ -150,7 +155,8 @@ export function AuditTable({ rows, compact, loading }: { rows: AuditRecord[]; co
                 {!compact && <td className="mono faint ellipsis" style={{ maxWidth: 300 }}>{r.start_url}</td>}
                 <td className="faint"><Tooltip text={dateTime(r.created_at * 1000)}><span>{ago(r.created_at * 1000)}</span></Tooltip></td>
                 <td className="faint hide-sm">{depth ?? '—'}{r.provider === 'notte' ? ' · Notte' : ''}{s.states != null ? ` · ${s.states} pages` : ''}</td>
-                <td><StatusChip status={status === 'cancelled' && hitTimeLimit(r) ? 'timelimit' : status} /></td>
+                <td><StatusChip status={status === 'cancelled' && hitTimeLimit(r) ? 'timelimit' : status} />
+                  {status === WAITING && <div className="faint" style={{ fontSize: 12, marginTop: 4, maxWidth: 260 }}>{startsText(r.run_after)}</div>}</td>
                 <td className="num">{s.barriers_confirmed != null ? <span className={s.barriers_confirmed ? 'bad' : 'ok'}>{s.barriers_confirmed}</span> : <span className="faint">—</span>}</td>
                 {!compact && <td className="faint num">{s.duration_s != null ? duration(s.duration_s * 1000) : r.finished_at && r.status !== 'cancelled' ? duration((r.finished_at - r.created_at) * 1000) : '—'}</td>}
                 {anyActive && <td style={{ whiteSpace: 'nowrap' }}>{status === r.status && <StopCell r={r} onStopped={(id, st) => setLocal((x) => ({ ...x, [id]: st }))} />}</td>}
@@ -195,7 +201,7 @@ export function HistoryPage() {
           <div className="search"><Search size={14} aria-hidden /><input className="input" placeholder="Filter by address" aria-label="Filter audits by address" value={q} onChange={(e) => setQ(e.target.value)} /></div>
           <label className="row" style={{ gap: 6, fontSize: 12.5 }}><span className="muted">Status</span>
             <select className="select" value={status} onChange={(e) => setStatus(e.target.value)}>
-              <option value="results">With results</option><option value="all">All</option><option value="queued">Queued</option><option value="running">Running</option><option value="finished">Finished</option><option value="timelimit">Time limit</option><option value="cancelled">Stopped</option><option value="error">Error</option>
+              <option value="results">With results</option><option value="all">All</option><option value="scheduled">Waiting for reset</option><option value="queued">Queued</option><option value="running">Running</option><option value="finished">Finished</option><option value="timelimit">Time limit</option><option value="cancelled">Stopped</option><option value="error">Error</option>
             </select>
           </label>
         </div>
@@ -215,6 +221,8 @@ export function NewAudit({ route }: { route: Route }) {
   useShell([{ label: 'New audit' }]);
   const cfg = useConfig();
   const cloud = isCloud(cfg);
+  const limits = useCloudLimits(cloud);
+  const overToday = limitMessages(limits).length > 0;
   const [source, setSource] = useState<Source>('url');
   const [url, setUrl] = useState(route.query.get('url') || '');
   const [goal, setGoal] = useState<Goal>('explore');
@@ -288,7 +296,9 @@ export function NewAudit({ route }: { route: Route }) {
         repo_id: repo?.id ?? null, authorized: authorized || preAuthorized, max_states: maxStates, max_workflows: maxWf,
         max_usd: maxUsd ? Number(maxUsd) : null, crawl_time_s: crawlMin ? Number(crawlMin) * 60 : null,
       });
-      navigate(`/audits/${r.exploration_id}/live`);
+      void refreshLimits();
+      // Over today's budget on the public server: saved, and started after 00:00 UTC (its page says when).
+      navigate(r.status === 'scheduled' ? `/audits/${r.exploration_id}` : `/audits/${r.exploration_id}/live`);
     } catch (e2) {
       setErr(e2 instanceof ApiError ? e2.message : String((e2 as Error).message || e2));
       setBusy(false);
@@ -427,10 +437,11 @@ export function NewAudit({ route }: { route: Route }) {
         <span className="muted grow" style={{ fontSize: 12.5 }}>
           {goal === 'task' ? 'One task, attempted by both agents.' : <>At most {effStates} pages and views{depth !== 'quick' ? ` · ${effWf} tasks` : ''} · {crawlMin || crawlDefault} min crawl{maxUsd ? ` · $${Number(maxUsd).toFixed(2)} AI` : depth === 'quick' ? (repo ? ' · AI only for source edits' : ' · no AI') : ''}</>}
         </span>
+        {overToday && !err && <span className="warn" style={{ fontSize: 12.5 }}>Today’s limit is reached: this audit is saved and starts after 00:00 UTC, as soon as the server is awake.</span>}
         {err ? <span className="bad row" role="alert" style={{ fontSize: 12.5, gap: 6 }}><CircleAlert size={14} aria-hidden />{err}</span>
           : problems.length > 0 && <span className="faint" style={{ fontSize: 12.5 }}>{problems[0]}</span>}
         <button type="submit" className="btn primary" disabled={busy} aria-disabled={problems.length > 0} title={problems[0]}>
-          {busy ? <LoaderCircle size={15} className="spin" aria-hidden /> : <Play size={15} aria-hidden />}{busy ? 'Starting…' : goal === 'task' ? 'Test the task' : 'Start audit'}
+          {busy ? <LoaderCircle size={15} className="spin" aria-hidden /> : <Play size={15} aria-hidden />}{busy ? 'Starting…' : goal === 'task' ? 'Test the task' : overToday ? 'Save for after 00:00 UTC' : 'Start audit'}
         </button>
       </div>
     </form>

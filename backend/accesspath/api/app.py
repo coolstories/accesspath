@@ -165,7 +165,13 @@ async def _keep_awake() -> None:
                 logging.getLogger("accesspath").warning("keep-awake request failed: %s", exc.__class__.__name__)
 
 
-def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync: Any = None) -> FastAPI:
+SCHEDULER_S = 60.0
+
+
+def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync: Any = None,
+               clock: Any = None) -> FastAPI:
+    """`clock` (seconds since the epoch, default time.time) dates the cloud deployment's daily limits and its queue of
+    audits waiting for the next day; tests pass their own."""
     settings = get_settings()
 
     @asynccontextmanager
@@ -177,9 +183,12 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
             server = BenchServer(settings.bench_host, settings.bench_port).start()
         if sync is not None:
             sync.start()
+        scheduler = asyncio.create_task(_scheduler_loop()) if settings.cloud else None
         try:
             yield
         finally:
+            if scheduler is not None:
+                scheduler.cancel()
             if sync is not None:
                 await sync.stop()
             await get_browser_manager().close()
@@ -187,6 +196,7 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
                 server.stop()
 
     app = FastAPI(title="AccessPath", version=__version__, lifespan=lifespan)
+    app.state.clock = clock or time.time
     sync = None
     if settings.cloud:
         # Public deployment: the free host's disk starts empty, so the stored results are read back before the
@@ -234,11 +244,18 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
 
         login_limiter = cloud_guard.LoginLimiter()
 
-    def _session_ok(request: Request) -> bool:
+    def _visitor(request: Request) -> dict[str, Any]:
+        """The cloud visitor this request comes from (set by the middleware): {"vid", "owner", "iph"}."""
+        return getattr(request.state, "visitor", None) or {"vid": "", "owner": False, "iph": ""}
+
+    def _session_cookie(resp: Any, vid: str, owner_code: str | None = None) -> None:
         from accesspath import cloud as cloud_guard
 
-        return cloud_guard.check_session(settings.session_secret, request.cookies.get(cloud_guard.SESSION_COOKIE) or "",
-                                         settings.invite_codes)
+        # Lax, not Strict: the start-up page on another onrender.com site opens the app with a cross-site navigation,
+        # which must carry the cookie (Strict would hand that visit a new visitor id). Cross-site POSTs never carry it.
+        resp.set_cookie(cloud_guard.SESSION_COOKIE,
+                        cloud_guard.make_session(settings.session_secret, vid, settings.session_days, owner_code),
+                        max_age=int(settings.session_days * 86400), httponly=True, secure=True, samesite="lax", path="/")
 
     def _boot_cors(resp: Any) -> Any:
         # The boot page (another origin) polls /api/health while the server wakes. The answer holds nothing private,
@@ -257,18 +274,25 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
             return JSONResponse({"detail": "unknown host"}, status_code=421)
         path = request.url.path
         if settings.cloud:
-            from fastapi.responses import RedirectResponse
-
             from accesspath import cloud as cloud_guard
 
             if cloud_guard.route_denied(request.method, path):
                 return JSONResponse({"detail": "not available on this server"}, status_code=404)
-            if path not in {"/login", "/auth/login", "/api/health", "/favicon.ico", "/favicon.svg",
-                            "/apple-touch-icon.png"} and not _session_ok(request):
-                if path.startswith("/api/"):
-                    return JSONResponse({"detail": "sign in with your invite code"}, status_code=401)
-                return RedirectResponse("/login", status_code=303)
+            # Open access: every visitor has a signed session naming a random visitor id (a new one is handed out
+            # here when the cookie is missing, expired or forged). With a keyed hash of the client address it is the
+            # "person" the daily limits count (cloud.py); the address itself is never stored.
+            sess = cloud_guard.read_session(settings.session_secret,
+                                            request.cookies.get(cloud_guard.SESSION_COOKIE) or "", settings.owner_codes)
+            fresh = sess is None
+            if sess is None:
+                sess = {"vid": cloud_guard.new_visitor_id(), "owner": False, "owner_code": ""}
+            who = cloud_guard.client_address(request.headers, request.client.host if request.client else None)
+            request.state.visitor = {"vid": sess["vid"], "owner": sess["owner"],
+                                     "iph": cloud_guard.ip_hash(settings.session_secret, who)}
             resp = await call_next(request)
+            if fresh and path != "/api/health" and not any(
+                    c.startswith(cloud_guard.SESSION_COOKIE + "=") for c in resp.headers.getlist("set-cookie")):
+                _session_cookie(resp, sess["vid"])
             # A public page: no framing by other sites, no MIME sniffing, no referrer leaking audit ids.
             resp.headers.setdefault("X-Frame-Options", "DENY")
             resp.headers.setdefault("X-Content-Type-Options", "nosniff")
@@ -504,6 +528,8 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
 
         explore_tasks[eid] = asyncio.create_task(runner())
 
+    app.state.start_exploration = _start_exploration  # tests put a stand-in runner here
+
     # ------------------------------------------------------------------ routes
 
     @app.get("/api/health")
@@ -514,55 +540,158 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
         body = {"ok": True, "version": __version__, "storage": bool(sync and sync.restored)}
         return _boot_cors(JSONResponse(body, headers={"Cache-Control": "no-store"}))
 
+    # ------------------------------------------------------------------ cloud: daily limits and the next-day queue
+
+    def _now() -> float:
+        return float(app.state.clock())
+
+    def _day(t: float | None = None) -> str:
+        return time.strftime("%Y-%m-%d", time.gmtime(_now() if t is None else t))
+
+    def _next_midnight(t: float | None = None) -> float:
+        return (int(_now() if t is None else t) // 86400 + 1) * 86400.0  # Unix time: days are 86400 s, UTC
+
+    def _hit_keys(day: str, vid: str, iph: str) -> tuple[str, str]:
+        return f"caphit:person:{day}:v:{vid}", f"caphit:person:{day}:i:{iph}"
+
+    def _hit_at(*keys: str) -> float | None:
+        vals = []
+        for k in keys:
+            try:
+                vals.append(float(app.state.store.kv_get(k) or ""))
+            except ValueError:
+                pass
+        return min(vals) if vals else None
+
+    def _budget(vid: str, iph: str, owner: bool, t: float | None = None) -> dict[str, Any]:
+        """Today's (UTC) spend plus what running audits may still spend, for this person and for everyone but the
+        owner. A person's figure is the larger of what their visitor id and their network have used: clearing cookies
+        on the same network does not reset it, and two visitors on one network are not added together."""
+        t = _now() if t is None else t
+        store = app.state.store
+        day = _day(t)
+        per = settings.cloud_audit_usd
+        active = store.active_audits()
+
+        def held(rows: list[dict[str, Any]]) -> float:  # an admitted audit may spend its whole cap
+            return sum(max(0.0, per - float(r["llm_usd"] or 0)) for r in rows)
+
+        used = store.usage_on(day)
+        g_total = used["llm_usd"] + held([r for r in active if not r["owner"]])
+        spend = store.person_spend(day, vid, iph)
+        mine = [r for r in active if not r["owner"]]
+        by_vid = spend["vid"] + held([r for r in mine if r["vid"] == vid])
+        by_iph = spend["iph"] + held([r for r in mine if r["iph"] == iph])
+        counts = store.person_counts(vid, iph, t - 3600)
+        eps = 1e-9
+        person_ok = owner or max(by_vid, by_iph) + per <= settings.cloud_person_daily_usd + eps
+        global_ok = owner or (g_total + per <= settings.cloud_daily_usd + eps
+                              and used["audits"] < settings.cloud_daily_audits)
+        return {"day": day, "owner": owner, "person_used": max(spend["vid"], spend["iph"]),
+                "person_total": max(by_vid, by_iph), "person_ok": person_ok,
+                "global_used": used["llm_usd"], "global_total": g_total, "global_audits": used["audits"],
+                "global_ok": global_ok,
+                "scheduled": max(counts["vid"]["scheduled"], counts["iph"]["scheduled"]),
+                "recent": max(counts["vid"]["recent"], counts["iph"]["recent"])}
+
+    def _note_hits(vid: str, iph: str, b: dict[str, Any], t: float | None = None) -> None:
+        """The first moment today a person (and everyone together) could not start another audit: their spend plus
+        what their admitted audits may still spend left less than one audit's cap. Kept in kv, so it survives restarts
+        with the database snapshot."""
+        if b["owner"]:
+            return
+        t = _now() if t is None else t
+        store = app.state.store
+        stamp = f"{t:.3f}"
+        if not b["person_ok"]:
+            for k in _hit_keys(b["day"], vid, iph):
+                if store.kv_get(k) is None:
+                    store.kv_set(k, stamp)
+        if not b["global_ok"] and store.kv_get(f"caphit:global:{b['day']}") is None:
+            store.kv_set(f"caphit:global:{b['day']}", stamp)
+
+    def _limits_view(vis: dict[str, Any]) -> dict[str, Any]:
+        t = _now()
+        b = _budget(vis["vid"], vis["iph"], vis["owner"], t)
+        _note_hits(vis["vid"], vis["iph"], b, t)
+        you: dict[str, Any] = {"owner": vis["owner"]}
+        if not vis["owner"]:
+            you.update({"used_usd": round(b["person_used"], 4), "reserved_usd": round(b["person_total"], 4),
+                        "limit_usd": settings.cloud_person_daily_usd, "can_start": b["person_ok"],
+                        "hit_at": None if b["person_ok"] else _hit_at(*_hit_keys(b["day"], vis["vid"], vis["iph"])),
+                        "scheduled": b["scheduled"], "scheduled_limit": settings.cloud_person_queued,
+                        "recent": b["recent"], "hourly_limit": settings.cloud_person_hourly_audits})
+        return {"now": t, "day": b["day"], "reset_at": _next_midnight(t), "you": you,
+                "everyone": {"used_usd": round(b["global_used"], 4), "reserved_usd": round(b["global_total"], 4),
+                             "limit_usd": settings.cloud_daily_usd, "audits": b["global_audits"],
+                             "audit_limit": settings.cloud_daily_audits,
+                             "can_start": vis["owner"] or b["global_ok"],
+                             "hit_at": None if b["global_ok"] else _hit_at(f"caphit:global:{b['day']}")}}
+
+    def _person_fields(rows: list[dict[str, Any]], vis: dict[str, Any]) -> list[dict[str, Any]]:
+        """Audits are listed for everyone (as before); each says whether it is this visitor's, whether they may
+        cancel it and, while it waits for the next day's budget, when it may start. Never who asked for it."""
+        people = app.state.store.people_of([r["id"] for r in rows])
+        for r in rows:
+            p = people.get(r["id"])
+            r["mine"] = bool(p and p["vid"] == vis["vid"])
+            r["can_cancel"] = p is None or r["mine"] or bool(vis["owner"])
+            if r.get("status") == "scheduled":
+                r["run_after"] = p["run_after"] if p else None
+        return rows
+
     if settings.cloud:
         from fastapi.responses import HTMLResponse, RedirectResponse
 
         from accesspath import cloud as cloud_guard
 
         @app.get("/login", include_in_schema=False)
-        async def login_form(request: Request) -> Any:
-            if _session_ok(request):
-                return RedirectResponse("/", status_code=303)
-            return HTMLResponse(cloud_guard.login_page(), headers={"Cache-Control": "no-store"})
+        async def login_form() -> Any:
+            return RedirectResponse("/", status_code=303)  # open access: old sign-in links open the app
 
-        @app.post("/auth/login", include_in_schema=False)
-        async def login(request: Request) -> Any:
+        @app.get("/owner", include_in_schema=False)
+        async def owner_form(request: Request) -> Any:
+            return HTMLResponse(cloud_guard.owner_page(signed_in=_visitor(request)["owner"]),
+                                headers={"Cache-Control": "no-store"})
+
+        @app.post("/auth/owner", include_in_schema=False)
+        async def owner_login(request: Request) -> Any:
             from urllib.parse import parse_qs
 
             assert login_limiter is not None
             who = cloud_guard.client_address(request.headers, request.client.host if request.client else None)
             if login_limiter.blocked(who):
-                return HTMLResponse(cloud_guard.login_page("Too many attempts. Wait 10 minutes and try again."),
+                return HTMLResponse(cloud_guard.owner_page("Too many attempts. Wait 10 minutes and try again."),
                                     status_code=429)
             raw = (await request.body())[:2000].decode("utf-8", "replace")
             supplied = (parse_qs(raw).get("code") or [""])[0]
-            code = cloud_guard.code_matches(supplied, settings.invite_codes)
+            code = cloud_guard.code_matches(supplied, settings.owner_codes)
             if code is None:
                 login_limiter.fail(who)
-                return HTMLResponse(cloud_guard.login_page("That invite code is not valid."), status_code=401)
+                return HTMLResponse(cloud_guard.owner_page("That owner code is not valid."), status_code=401)
             login_limiter.clear(who)
             resp = RedirectResponse("/", status_code=303)
-            resp.set_cookie(cloud_guard.SESSION_COOKIE,
-                            cloud_guard.make_session(settings.session_secret, code, settings.session_days),
-                            max_age=int(settings.session_days * 86400), httponly=True, secure=True, samesite="strict",
-                            path="/")
+            _session_cookie(resp, _visitor(request)["vid"], code)  # the same visitor, now the owner
             return resp
 
         @app.post("/auth/logout", include_in_schema=False)
-        async def logout() -> Any:
-            resp = RedirectResponse("/login", status_code=303)
-            resp.delete_cookie(cloud_guard.SESSION_COOKIE, path="/")
-            resp.delete_cookie(TOKEN_COOKIE, path="/")
+        async def logout(request: Request) -> Any:
+            resp = RedirectResponse("/", status_code=303)
+            _session_cookie(resp, _visitor(request)["vid"])  # the owner's exemption ends; the visitor stays
             return resp
 
         @app.get("/api/cloud/status")
-        async def cloud_status() -> dict[str, Any]:
-            day = time.strftime("%Y-%m-%d", time.gmtime())
+        async def cloud_status(request: Request) -> dict[str, Any]:
+            day = _day()
             used = app.state.store.usage_on(day)
             return {"storage": sync.status() if sync else None,
                     "limits": {"audit_usd": settings.cloud_audit_usd, "daily_usd": settings.cloud_daily_usd,
-                               "daily_audits": settings.cloud_daily_audits, "audit_minutes": settings.cloud_audit_minutes},
-                    "today": {"day": day, **used}}
+                               "daily_audits": settings.cloud_daily_audits, "audit_minutes": settings.cloud_audit_minutes,
+                               "person_daily_usd": settings.cloud_person_daily_usd,
+                               "person_queued": settings.cloud_person_queued,
+                               "person_hourly_audits": settings.cloud_person_hourly_audits},
+                    "today": {"day": day, **used},
+                    **_limits_view(_visitor(request))}
 
     @app.get("/api/config")
     async def config() -> dict[str, Any]:
@@ -644,15 +773,19 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
             raise HTTPException(409, "no hand-off is waiting for this scan")
         return {"ok": True}
 
-    async def _cloud_admit(req: ExploreRequest) -> ExploreRequest:
-        """The public server's limits, applied before anything starts (HTTP 4xx with the reason otherwise)."""
-        from accesspath import cloud as cloud_guard
-
+    def _cloud_ready() -> None:
         if sync is None or not sync.restored:
             raise HTTPException(503, "Stored results are not reachable right now, so new audits are paused. "
                                      "Try again in a minute.")
         if sync.over_quota():
             raise HTTPException(507, "This server's storage for audit results is full. No new audits can be stored.")
+
+    async def _cloud_admit(req: ExploreRequest, vis: dict[str, Any]) -> ExploreRequest:
+        """The public server's checks, applied before anything starts (HTTP 4xx with the reason otherwise). The daily
+        budgets are checked later (_cloud_decide): a request over them waits for the next day instead."""
+        from accesspath import cloud as cloud_guard
+
+        _cloud_ready()
         if req.repo_id:
             raise HTTPException(400, "Repositories cannot be scanned on this server.")
         url = req.start_url.strip()
@@ -661,32 +794,44 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
         why = await cloud_guard.check_public_url(url, own_hosts)
         if why:
             raise HTTPException(400, why)
-        if app.state.store.active_explorations() >= 2:
-            raise HTTPException(429, "An audit is running and another is waiting. Try again when one finishes.")
-        day = time.strftime("%Y-%m-%d", time.gmtime())
-        used = app.state.store.usage_on(day)
-        if used["audits"] >= settings.cloud_daily_audits:
-            raise HTTPException(429, f"Today's limit of {settings.cloud_daily_audits} audits is reached (resets at "
-                                     "midnight UTC).")
+        if not vis["owner"]:
+            b = _budget(vis["vid"], vis["iph"], False)
+            if b["recent"] >= settings.cloud_person_hourly_audits:
+                raise HTTPException(429, f"You have asked for {settings.cloud_person_hourly_audits} audits in the last "
+                                         "hour, the most this server allows per person. Try again later.")
         per_audit = min(req.max_usd if req.max_usd is not None else settings.cloud_audit_usd, settings.cloud_audit_usd)
-        # Every admitted audit may spend its whole cap: the day's total can never pass the daily cap.
-        reserved = used["llm_usd"] + per_audit * (app.state.store.active_explorations() + 1)
-        if reserved > settings.cloud_daily_usd + 1e-9:
-            raise HTTPException(429, f"Today's AI budget (${settings.cloud_daily_usd:.2f}) is used up (resets at "
-                                     "midnight UTC).")
         depth = "standard" if req.depth == "deep" or (req.depth is None and req.mode == "deep") else req.depth
         return req.model_copy(update={"start_url": url, "provider": "notte", "repo_id": None, "max_usd": per_audit,
                                       "depth": depth, "mode": "quick" if depth == "quick" else "deep"})
 
+    def _cloud_decide(vis: dict[str, Any]) -> dict[str, Any] | None:
+        """None: start now. Otherwise why it waits for the next UTC day ({"reason": "person" | "everyone"}). Called with
+        no await between it and recording the audit, so two requests cannot both take the last of a budget. Every
+        admitted audit may spend its whole cap: neither daily total can pass its limit, and a running audit is never
+        cut off by a daily limit."""
+        if vis["owner"]:
+            return None  # the owner is exempt from the daily limits (not from the per-audit limit)
+        t = _now()
+        b = _budget(vis["vid"], vis["iph"], False, t)
+        if b["person_ok"] and b["global_ok"]:
+            return None
+        _note_hits(vis["vid"], vis["iph"], b, t)
+        if b["scheduled"] >= settings.cloud_person_queued:
+            raise HTTPException(429, f"You already have {settings.cloud_person_queued} audits waiting for the next "
+                                     "day's budget, the most this server allows per person. Cancel one, or wait until "
+                                     "they start after 00:00 UTC.")
+        return {"reason": "person" if not b["person_ok"] else "everyone", "run_after": _next_midnight(t)}
+
     @app.post("/api/explorations", status_code=201)
-    async def create_exploration(req: ExploreRequest) -> dict[str, Any]:
+    async def create_exploration(req: ExploreRequest, request: Request) -> dict[str, Any]:
         from accesspath.browser.session import authorized_origins
         from accesspath.llm.base import LLMError
         from accesspath.llm.client import make_client
         from accesspath.scan.repo import RepoError, load, serve
 
+        vis = _visitor(request)
         if settings.cloud:
-            req = await _cloud_admit(req)
+            req = await _cloud_admit(req, vis)
         repo = None
         if req.repo_id:
             try:
@@ -738,29 +883,134 @@ def create_app(start_bench: bool = False, store: Store | None = None, cloud_sync
             client = make_client(max_usd=req.max_usd if req.max_usd is not None else settings.default_exploration_usd)
         except LLMError as exc:
             raise HTTPException(400, str(exc)) from exc
-        eid = new_run_id()
-        app.state.store.create_exploration(eid, start_url, {**req.model_dump(), "start_url": start_url,
-                                                            "repo": repo.public() if repo else None})
+        options = {**req.model_dump(), "start_url": start_url, "repo": repo.public() if repo else None}
+        store = app.state.store
         if settings.cloud:
-            app.state.store.record_usage(eid, time.strftime("%Y-%m-%d", time.gmtime()), 0.0)
+            wait = _cloud_decide(vis)
+            if wait is not None:
+                # Over today's budget: kept, and started by the scheduler after the next UTC midnight (it lives in
+                # the database, so it survives restarts with the snapshot).
+                eid = new_run_id()
+                store.create_exploration(eid, start_url, options, status="scheduled")
+                store.set_person(eid, vis["vid"], vis["iph"], False, run_after=wait["run_after"], created_at=_now())
+                if sync is not None:
+                    sync.request(eid, urgent=True)
+                return {"exploration_id": eid, "start_url": start_url, "status": "scheduled", **wait}
+            if store.active_explorations() >= 2:
+                raise HTTPException(429, "An audit is running and another is waiting. Try again when one finishes.")
+        eid = new_run_id()
+        store.create_exploration(eid, start_url, options)
+        if settings.cloud:
+            store.set_person(eid, vis["vid"], vis["iph"], vis["owner"], created_at=_now())
+            store.record_usage(eid, _day(), 0.0, vis["vid"], vis["iph"], vis["owner"])
+            _note_hits(vis["vid"], vis["iph"], _budget(vis["vid"], vis["iph"], vis["owner"]))
             if sync is not None:
                 sync.request(eid)
-        _start_exploration(eid, req, client, start_url, repo)
-        return {"exploration_id": eid, "start_url": start_url}
+        app.state.start_exploration(eid, req, client, start_url, repo)
+        return {"exploration_id": eid, "start_url": start_url, "status": "queued"}
+
+    async def _scheduler_tick() -> list[str]:
+        """Start the audits that waited for a new day's budget, oldest first, once their time has come and the budgets
+        and the one-running-plus-one-waiting rule allow. One that still does not fit waits for the next midnight.
+        Returns the ids started."""
+        from accesspath import cloud as cloud_guard
+        from accesspath.browser.session import authorized_origins
+        from accesspath.llm.base import LLMError
+        from accesspath.llm.client import make_client
+
+        if not settings.cloud or sync is None or not sync.restored or sync.over_quota():
+            return []
+        store = app.state.store
+        started: list[str] = []
+        for row in store.scheduled_due(_now()):
+            if store.active_explorations() >= 2:
+                break
+            eid, url = row["eid"], row["start_url"]
+            opts = {k: v for k, v in row["options"].items() if k in ExploreRequest.model_fields}
+            error: str | None = None
+            try:
+                req = ExploreRequest(**{**opts, "start_url": url})
+                o = origin_of(url)
+            except (ValueError, UnsafeURL) as exc:  # a stored request that no longer validates
+                error = f"{exc.__class__.__name__}: {str(exc)[:200]}"
+            if error is None:
+                error = await cloud_guard.check_public_url(url, own_hosts)  # the public-URL policy, again
+            if error is None:
+                if o not in authorized_origins():  # the person confirmed it when they asked (req.authorized)
+                    settings.authorized_origins.append(o.rsplit(":", 1)[0] if o.endswith(":443") else o)
+                try:
+                    await _check_url(url)
+                    client = make_client(max_usd=req.max_usd if req.max_usd is not None else settings.cloud_audit_usd)
+                except HTTPException as exc:
+                    error = str(exc.detail)
+                except LLMError as exc:
+                    error = str(exc)
+            if error is not None:
+                store.update_exploration(eid, status="error", phase="done", finished_at=_now(),
+                                         error=f"Could not start after the daily reset: {error}")
+                if sync is not None:
+                    sync.request(eid)
+                continue
+            # No await from here to the start: the budget check and the reservation happen together.
+            vid, iph, t = row["vid"] or "", row["iph"] or "", _now()
+            b = _budget(vid, iph, bool(row["owner"]), t)
+            if not (b["person_ok"] and b["global_ok"]):
+                _note_hits(vid, iph, b, t)
+                store.set_run_after(eid, _next_midnight(t))
+                if sync is not None:
+                    sync.request(eid)
+                continue
+            if store.get_exploration(eid)["status"] != "scheduled":  # cancelled while its address was checked
+                continue
+            store.update_exploration(eid, status="queued", phase="queued")
+            store.record_usage(eid, _day(t), 0.0, vid, iph, bool(row["owner"]))
+            _note_hits(vid, iph, _budget(vid, iph, bool(row["owner"]), t), t)
+            if sync is not None:
+                sync.request(eid, urgent=True)
+            app.state.start_exploration(eid, req, client, url, None)
+            started.append(eid)
+        return started
+
+    async def _scheduler_loop() -> None:
+        await asyncio.sleep(5)  # soon after a wake-up: audits whose day has come start without waiting a minute
+        while True:
+            try:
+                started = await _scheduler_tick()
+                if started:
+                    logging.getLogger("accesspath").info("started %d audit(s) that waited for the daily reset",
+                                                         len(started))
+            except Exception as exc:  # never stop the loop
+                logging.getLogger("accesspath").error("scheduler: %s", exc.__class__.__name__, exc_info=exc)
+            await asyncio.sleep(SCHEDULER_S)
+
+    app.state.scheduler_tick = _scheduler_tick
 
     @app.get("/api/explorations")
-    async def list_explorations(limit: int = 50) -> list[dict[str, Any]]:
-        return app.state.store.list_explorations(min(max(limit, 1), 200))
+    async def list_explorations(request: Request, limit: int = 50) -> list[dict[str, Any]]:
+        rows = app.state.store.list_explorations(min(max(limit, 1), 200))
+        return _person_fields(rows, _visitor(request)) if settings.cloud else rows
 
     @app.get("/api/explorations/{eid}")
-    async def get_exploration(eid: str) -> dict[str, Any]:
+    async def get_exploration(eid: str, request: Request) -> dict[str, Any]:
         exp = _get_exploration(eid)
         exp["runs"] = app.state.store.list(500, parent_id=eid)
-        return exp
+        return _person_fields([exp], _visitor(request))[0] if settings.cloud else exp
 
     @app.post("/api/explorations/{eid}/cancel")
-    async def cancel_exploration(eid: str) -> dict[str, Any]:
+    async def cancel_exploration(eid: str, request: Request) -> dict[str, Any]:
         exp = _get_exploration(eid)
+        if settings.cloud:
+            # Everyone sees every audit (as before), but only the visitor who asked for one (or the owner) may stop
+            # it or take it out of the queue. Audits from before visitors were kept stay open to anyone.
+            vis = _visitor(request)
+            person = app.state.store.get_person(eid)
+            if person is not None and not vis["owner"] and person["vid"] != vis["vid"]:
+                raise HTTPException(403, "Only the person who started this audit can stop it.")
+            if exp["status"] == "scheduled":
+                app.state.store.update_exploration(eid, status="cancelled", phase="done", finished_at=time.time())
+                if sync is not None:
+                    sync.request(eid)
+                return {"ok": True}
         token = explore_cancels.get(eid)
         if token is None or exp["status"] not in {"queued", "running"}:
             raise HTTPException(409, "exploration is not active")

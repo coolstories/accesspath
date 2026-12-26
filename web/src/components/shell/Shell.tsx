@@ -7,10 +7,11 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { api, type AuditRecord } from '../../lib/api';
 import { ago, host } from '../../lib/format';
 
-const STATUS_WORD: Record<string, string> = { queued: 'Queued', running: 'Running', finished: 'Finished', error: 'Error', cancelled: 'Stopped' };
+const STATUS_WORD: Record<string, string> = { scheduled: 'Waiting for reset', queued: 'Queued', running: 'Running', finished: 'Finished', error: 'Error', cancelled: 'Stopped' };
 import { usePref, useTheme } from '../../lib/prefs';
 import { href, navigate } from '../../lib/router';
 import { isCloud, useConfig } from '../../lib/config';
+import { limitMessages, usageText, useCloudLimits } from '../../lib/limits';
 
 export function Mark({ size = 22 }: { size?: number }) {
   // Three states and two routes: one reached, one blocked.
@@ -59,6 +60,7 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
   const [palette, setPalette] = useState(false);
   const [theme, setTheme] = useTheme();
   const cloud = isCloud(useConfig());
+  const limits = useCloudLimits(cloud);
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -122,12 +124,18 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
               </ol>
             </nav>
             <div className="actions">
+              {limits && (limits.you.owner
+                ? <a className="faint" style={{ fontSize: 12.5, whiteSpace: 'nowrap' }} href="/owner">{usageText(limits)}</a>
+                : <span className="faint" style={{ fontSize: 12.5, whiteSpace: 'nowrap' }} title="Your AI spend on this server today (UTC day). It resets at 00:00 UTC.">{usageText(limits)}</span>)}
               {state.actions}
               <button type="button" className="btn ghost sm" onClick={() => setPalette(true)} aria-label="Open command menu" aria-keyshortcuts="Meta+K Control+K">
                 <Search size={14} aria-hidden /><span className="hide-sm">Search</span><kbd>⌘K</kbd>
               </button>
             </div>
           </header>
+          {limitMessages(limits).map((b) => (
+            <div key={b.kind} className="limit-banner" role="status" data-limit={b.kind}>{b.text}</div>
+          ))}
           <main id="main" ref={mainRef} className="content" tabIndex={-1}>{children}</main>
         </div>
       </div>

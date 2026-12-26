@@ -16,6 +16,7 @@ import { type AuditModel, COUNT_DEFS, auditCounts, isRunning, phaseLabel } from 
 import { clock, dateTime, host, usd } from '../../lib/format';
 import { navigate, type Route } from '../../lib/router';
 import { hostWord, useConfig } from '../../lib/config';
+import { refreshLimits, startsText } from '../../lib/limits';
 import { type ReplayPlayer, useAudit } from '../../lib/useAudit';
 
 export type AuditTab = 'live' | 'story' | 'summary' | 'workflows' | 'graph' | 'findings' | 'repairs' | 'focus' | 'review' | 'checks' | 'impact' | 'logs';
@@ -24,7 +25,7 @@ const LABEL: Record<AuditTab, string> = {
 };
 
 const STATUS: Record<string, { label: string; cls: string }> = {
-  queued: { label: 'Queued', cls: 'plain' }, running: { label: 'Running', cls: 'accent' }, finished: { label: 'Finished', cls: 'success' },
+  scheduled: { label: 'Waiting for reset', cls: 'plain' }, queued: { label: 'Queued', cls: 'plain' }, running: { label: 'Running', cls: 'accent' }, finished: { label: 'Finished', cls: 'success' },
   replaying: { label: 'Replaying', cls: 'warning' }, timelimit: { label: 'Time limit', cls: 'plain' }, error: { label: 'Error', cls: 'danger' }, cancelled: { label: 'Stopped', cls: 'warning' }, stopping: { label: 'Stopping…', cls: 'warning' },
 };
 
@@ -75,6 +76,11 @@ export function AuditPage({ id, route }: { id: string; route: Route }) {
       {m.status === 'queued' && !speed && (
         <div className="queue-banner" role="status">
           <Clock size={14} aria-hidden />Waiting in line: one audit runs at a time on {hostWord(cfg)}, and this one starts by itself when the current audit finishes. Stop removes it from the line; nothing has run yet.
+        </div>
+      )}
+      {m.status === 'scheduled' && !speed && (
+        <div className="queue-banner" role="status">
+          <Clock size={14} aria-hidden /><span><b>Saved for after the daily reset.</b> {startsText(m.record?.run_after)} Today’s AI budget on this server is used up, so nothing has run yet.{m.record?.can_cancel !== false ? ' Remove takes it out of the queue.' : ''}</span>
         </div>
       )}
       {running && <div className="progress indeterminate" role="progressbar" aria-label="Audit in progress" />}
@@ -172,7 +178,16 @@ function AuditActions({ m, replaying }: { m: AuditModel; replaying: boolean }) {
   if (replaying) {
     return <a className="btn sm" href={`#/audits/${m.id}/story`}><Square size={13} aria-hidden />Stop replay</a>;
   }
+  if (m.status === 'scheduled') {
+    if (m.record.can_cancel === false) return null;
+    return (
+      <button type="button" className="btn sm danger" disabled={busy} onClick={async () => { setBusy(true); try { await api.cancel(m.id); void refreshLimits(); window.location.reload(); } finally { setBusy(false); } }}>
+        <Square size={13} aria-hidden />{busy ? 'Removing…' : 'Remove from queue'}
+      </button>
+    );
+  }
   if (isRunning(m)) {
+    if (m.record.can_cancel === false) return null;
     return (
       <button type="button" className="btn sm danger" disabled={busy} onClick={async () => { setBusy(true); try { await api.cancel(m.id); } finally { setBusy(false); } }}>
         <Square size={13} aria-hidden />{busy ? 'Stopping…' : m.status === 'queued' ? 'Remove from queue' : 'Stop'}

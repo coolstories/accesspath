@@ -1,9 +1,12 @@
-"""Cloud deployment guards (ACCESSPATH_CLOUD=1): invite-only sessions, the public-URL policy and the routes a public
-server does not offer. Nothing here runs when the setting is off.
+"""Cloud deployment guards (ACCESSPATH_CLOUD=1): open visitor sessions, the owner's exemption, the public-URL policy
+and the routes a public server does not offer. Nothing here runs when the setting is off.
 
-* Invite codes come from ACCESSPATH_INVITE_CODES (server environment only). A correct code gives a signed, expiring
-  session cookie (HttpOnly, Secure, SameSite=Strict); the API token cookie the app uses is then handed out only to
-  that session. Failed attempts are rate-limited per client address.
+* Anyone may use the site. Every visitor gets a signed, expiring session cookie (HttpOnly, Secure, SameSite=Lax) that
+  names a random visitor id; the API token cookie the app uses is handed to that session. Daily spending limits are
+  kept per person: the visitor id together with a keyed hash of the client address (raw addresses are never stored).
+* Owner codes come from ACCESSPATH_OWNER_CODES (server environment only). A correct code at /owner marks the session
+  as the owner's: exempt from the per-person and global daily limits (not from the per-audit limit). Failed attempts
+  are rate-limited per client address. Removing a code from the list ends the exemption of every session it gave.
 * A start URL must be public: http(s) on the default ports, a host name (not an IP literal) that resolves only to
   global addresses. The "I am allowed to test it" confirmation cannot widen this.
 """
@@ -17,6 +20,7 @@ import hmac
 import html
 import ipaddress
 import json
+import logging
 import re
 import secrets
 import socket
@@ -62,36 +66,57 @@ def _unb64(s: str) -> bytes:
 
 
 def code_id(code: str) -> str:
-    """A short, non-reversible id of an invite code (so a session names which invite it came from without holding it)."""
-    return hashlib.sha256(code.encode()).hexdigest()[:12]
+    """A short, non-reversible id of an owner code (a session names which code it came from without holding it)."""
+    return hashlib.sha256(_norm(code)).hexdigest()[:12]
 
 
-def make_session(secret: str, code: str, days: float, now: float | None = None) -> str:
-    payload = _b64(json.dumps({"c": code_id(code), "exp": int((now or time.time()) + days * 86400)},
-                              separators=(",", ":")).encode())
+def new_visitor_id() -> str:
+    return secrets.token_urlsafe(16)
+
+
+def _sign(secret: str, data: dict[str, Any]) -> str:
+    payload = _b64(json.dumps(data, separators=(",", ":")).encode())
     sig = _b64(hmac.new(secret.encode(), payload.encode(), hashlib.sha256).digest())
     return f"{payload}.{sig}"
 
 
-def check_session(secret: str, token: str, codes: list[str], now: float | None = None) -> bool:
-    """Valid signature, not expired, and its invite code is still listed (removing a code revokes its sessions)."""
+def make_session(secret: str, visitor: str, days: float, owner_code: str | None = None,
+                 now: float | None = None) -> str:
+    """A visitor session: {"v": visitor id, "o": the owner code's id or "", "exp"}, HMAC-signed with the secret."""
+    return _sign(secret, {"v": visitor, "o": code_id(owner_code) if owner_code else "",
+                          "exp": int((now or time.time()) + days * 86400)})
+
+
+def read_session(secret: str, token: str, owner_codes: list[str], now: float | None = None) -> dict[str, Any] | None:
+    """{"vid", "owner"} for a valid, unexpired session (None otherwise). The owner flag holds only while its code is
+    still listed: removing a code from ACCESSPATH_OWNER_CODES ends the exemption it gave (the visitor id stays)."""
     if not secret or not token or token.count(".") != 1:
-        return False
+        return None
     payload, sig = token.split(".")
     want = _b64(hmac.new(secret.encode(), payload.encode(), hashlib.sha256).digest())
     if not hmac.compare_digest(sig, want):
-        return False
+        return None
     try:
         data = json.loads(_unb64(payload))
     except (ValueError, TypeError):
-        return False
+        return None
     if not isinstance(data, dict) or float(data.get("exp") or 0) < (now or time.time()):
-        return False
-    return any(hmac.compare_digest(str(data.get("c") or ""), code_id(c)) for c in codes)
+        return None
+    vid = data.get("v")
+    if not isinstance(vid, str) or not re.fullmatch(r"[A-Za-z0-9_-]{16,64}", vid):
+        return None  # also an old invite-session cookie ({"c": ...}): a new visitor session replaces it
+    oc = str(data.get("o") or "")
+    owner = bool(oc) and any(hmac.compare_digest(oc, code_id(c)) for c in owner_codes)
+    return {"vid": vid, "owner": owner, "owner_code": oc if owner else ""}
+
+
+def ip_hash(secret: str, address: str) -> str:
+    """A keyed, non-reversible id of a client address: the person's network for daily limits (never the address)."""
+    return hmac.new(secret.encode(), b"ip:" + (address or "unknown").encode(), hashlib.sha256).hexdigest()[:32]
 
 
 def _norm(code: str) -> bytes:
-    """Invite codes are shared by word of mouth: capitals and spaces do not matter ("Access Path 234!" = "accesspath234!")."""
+    """Codes may be typed from a note: capitals and spaces do not matter ("Access Path 234!" = "accesspath234!")."""
     return "".join((code or "").split()).casefold().encode()
 
 
@@ -125,20 +150,46 @@ class LoginLimiter:
         self._fails.pop(who, None)
 
 
+_warned_no_edge_ip = False
+
+
+def _as_ip(value: Any) -> str | None:
+    """The value as a normalised IP address, or None when it is not one (garbage, a list, a port suffix)."""
+    raw = str(value or "").strip()
+    if not raw or len(raw) > 64:
+        return None
+    try:
+        return str(ipaddress.ip_address(raw.strip("[]")))
+    except ValueError:
+        return None
+
+
 def client_address(headers: Any, peer: str | None) -> str:
-    # Behind Render's proxy the peer is the proxy. The visitor's address comes from the edge's header, else the first
-    # X-Forwarded-For entry. A spoofed header only lets someone choose their own bucket: the codes themselves are long
-    # random strings (brute force is not the threat this limits), and nobody can lock a real visitor out.
-    for h in ("cf-connecting-ip", "true-client-ip"):
-        if headers.get(h):
-            return str(headers.get(h)).strip()[:64]
-    first = (headers.get("x-forwarded-for") or "").split(",")[0].strip()
-    return first[:64] or peer or "unknown"
+    """The visitor's address, used for the per-person daily limits and the /owner rate limit.
+
+    Render sits behind Cloudflare, which sets True-Client-IP and CF-Connecting-IP at its edge and overwrites any value
+    a client sends. Render's own proxy only appends to X-Forwarded-For, so that header's first entry is whatever the
+    client wrote: it is used only when neither Cloudflare header is present (with a one-time warning), and the socket
+    peer after that. A value that is not an IP address is skipped."""
+    global _warned_no_edge_ip
+    for h in ("true-client-ip", "cf-connecting-ip"):
+        ip = _as_ip(headers.get(h))
+        if ip:
+            return ip
+    first = _as_ip((headers.get("x-forwarded-for") or "").split(",")[0])
+    if first:
+        if not _warned_no_edge_ip:
+            _warned_no_edge_ip = True
+            logging.getLogger("accesspath").warning(
+                "client address: no valid True-Client-IP or CF-Connecting-IP header; falling back to the first "
+                "X-Forwarded-For entry, which a client can set (per-person limits can then be evaded)")
+        return first
+    return _as_ip(peer) or (str(peer)[:64] if peer else "unknown")
 
 
-LOGIN_PAGE = """<!DOCTYPE html>
+OWNER_PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AccessPath: sign in</title>
+<title>AccessPath: owner</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <style>
  body{{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f7f9;color:#1b1f24;margin:0;
@@ -149,24 +200,36 @@ LOGIN_PAGE = """<!DOCTYPE html>
  input{{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #8a929c;border-radius:8px}}
  button{{margin-top:14px;width:100%;font:inherit;font-weight:600;padding:10px;border:0;border-radius:8px;
    background:#1f5fd6;color:#fff;cursor:pointer}}
- input:focus-visible,button:focus-visible{{outline:3px solid #f5a623;outline-offset:2px}}
- .err{{color:#b3261e;font-weight:600}}
+ button.plain{{background:#fff;color:#1f5fd6;border:1px solid #1f5fd6}}
+ input:focus-visible,button:focus-visible,a:focus-visible{{outline:3px solid #f5a623;outline-offset:2px}}
+ a{{color:#1f5fd6}}
+ .err{{color:#b3261e;font-weight:600}} .ok{{color:#1e6b34;font-weight:600}}
 </style></head>
 <body><main>
-<h1>AccessPath</h1>
-<p>This demo is invite-only. Enter the invite code you were given.</p>
-{error}
-<form method="post" action="/auth/login">
-<label for="code">Invite code</label>
-<input id="code" name="code" type="password" autocomplete="off" required autofocus {invalid}>
-<button type="submit">Sign in</button>
-</form>
+<h1>AccessPath owner</h1>
+{body}
+<p style="margin:18px 0 0"><a href="/">Back to AccessPath</a></p>
 </main></body></html>"""
 
+_OWNER_FORM = """<p>Anyone can use AccessPath without a code. The owner's code lifts the daily limits for this browser.</p>
+{error}
+<form method="post" action="/auth/owner">
+<label for="code">Owner code</label>
+<input id="code" name="code" type="password" autocomplete="off" required autofocus {invalid}>
+<button type="submit">Continue as owner</button>
+</form>"""
 
-def login_page(error: str = "") -> str:
+_OWNER_ON = """<p class="ok" role="status">This browser is signed in as the owner: no daily limits apply (each audit
+still has its own limit).</p>
+<form method="post" action="/auth/logout"><button type="submit" class="plain">Stop being the owner here</button></form>"""
+
+
+def owner_page(error: str = "", signed_in: bool = False) -> str:
+    if signed_in:
+        return OWNER_PAGE.format(body=_OWNER_ON)
     err = f'<p class="err" id="err" role="alert">{html.escape(error)}</p>' if error else ""
-    return LOGIN_PAGE.format(error=err, invalid='aria-invalid="true" aria-describedby="err"' if error else "")
+    form = _OWNER_FORM.format(error=err, invalid='aria-invalid="true" aria-describedby="err"' if error else "")
+    return OWNER_PAGE.format(body=form)
 
 
 def new_secret() -> str:
@@ -233,5 +296,6 @@ async def check_public_url(url: str, own_hosts: set[str] | None = None) -> str |
     return None
 
 
-__all__ = ["route_denied", "make_session", "check_session", "code_matches", "LoginLimiter", "login_page",
+__all__ = ["route_denied", "make_session", "read_session", "code_matches", "LoginLimiter", "owner_page", "ip_hash",
+           "new_visitor_id",
            "url_refusal", "check_public_url", "resolves_public", "SESSION_COOKIE", "client_address", "new_secret"]

@@ -40,13 +40,27 @@ CREATE TABLE IF NOT EXISTS explorations (
     finished_at REAL
 );
 -- Cloud deployment: what each audit spent, by UTC day (daily limits survive restarts with the database snapshot),
--- and small key/value state (the artifact upload manifest).
+-- and small key/value state (the artifact upload manifest, the moments daily limits were reached). The person columns
+-- (vid: visitor id; iph: keyed hash of the client address, never the address; owner: 1 for the owner's audits) are
+-- added by _migrate; rows from before them count only toward the global total.
 CREATE TABLE IF NOT EXISTS usage (
     eid TEXT PRIMARY KEY,
     day TEXT NOT NULL,
     llm_usd REAL NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS usage_day ON usage(day);
+-- Cloud deployment: who asked for each audit (for per-person limits and who may cancel it) and, for an audit waiting
+-- for the next day's budget (explorations.status = 'scheduled'), when it may start.
+CREATE TABLE IF NOT EXISTS audit_person (
+    eid TEXT PRIMARY KEY,
+    vid TEXT,
+    iph TEXT,
+    owner INTEGER NOT NULL DEFAULT 0,
+    created_at REAL NOT NULL,
+    run_after REAL
+);
+CREATE INDEX IF NOT EXISTS audit_person_vid ON audit_person(vid);
+CREATE INDEX IF NOT EXISTS audit_person_iph ON audit_person(iph);
 CREATE TABLE IF NOT EXISTS kv (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
@@ -60,6 +74,17 @@ class Store:
         path.parent.mkdir(parents=True, exist_ok=True)
         with self._conn() as c:
             c.executescript(SCHEMA)
+            self._migrate(c)
+
+    @staticmethod
+    def _migrate(c: sqlite3.Connection) -> None:
+        """Columns added after a database may already exist (a restored snapshot): added once, checked first."""
+        have = {r[1] for r in c.execute("PRAGMA table_info(usage)").fetchall()}
+        for col, decl in (("vid", "TEXT"), ("iph", "TEXT"), ("owner", "INTEGER NOT NULL DEFAULT 0")):
+            if col not in have:
+                c.execute(f"ALTER TABLE usage ADD COLUMN {col} {decl}")
+        c.execute("CREATE INDEX IF NOT EXISTS usage_day_vid ON usage(day, vid)")
+        c.execute("CREATE INDEX IF NOT EXISTS usage_day_iph ON usage(day, iph)")
 
     @contextmanager
     def _conn(self) -> Iterator[sqlite3.Connection]:
@@ -122,10 +147,10 @@ class Store:
 
     # ------------------------------------------------------------------ explorations
 
-    def create_exploration(self, eid: str, start_url: str, options: dict[str, Any]) -> None:
+    def create_exploration(self, eid: str, start_url: str, options: dict[str, Any], status: str = "queued") -> None:
         with self._conn() as c:
             c.execute("INSERT INTO explorations (id, start_url, status, phase, options_json, created_at) VALUES (?,?,?,?,?,?)",
-                      (eid, start_url, "queued", "queued", json.dumps(options), time.time()))
+                      (eid, start_url, status, status, json.dumps(options), time.time()))
 
     def update_exploration(self, eid: str, **fields: Any) -> None:
         if "result" in fields:
@@ -148,16 +173,91 @@ class Store:
 
     # ------------------------------------------------------------------ cloud: usage, state, restarts
 
-    def record_usage(self, eid: str, day: str, llm_usd: float) -> None:
+    def record_usage(self, eid: str, day: str, llm_usd: float, vid: str | None = None, iph: str | None = None,
+                     owner: bool = False) -> None:
+        """An audit's spend so far (only ever raised). Its person is set when the row is first written."""
         with self._conn() as c:
-            c.execute("INSERT INTO usage (eid, day, llm_usd) VALUES (?,?,?) ON CONFLICT(eid) DO UPDATE SET"
-                      " llm_usd = MAX(llm_usd, excluded.llm_usd)", (eid, day, float(llm_usd)))
+            c.execute("INSERT INTO usage (eid, day, llm_usd, vid, iph, owner) VALUES (?,?,?,?,?,?) ON CONFLICT(eid) DO"
+                      " UPDATE SET llm_usd = MAX(llm_usd, excluded.llm_usd)",
+                      (eid, day, float(llm_usd), vid, iph, 1 if owner else 0))
 
     def usage_on(self, day: str) -> dict[str, Any]:
+        """Audits and AI spend on a UTC day, everyone but the owner (the global limits)."""
         with self._conn() as c:
-            row = c.execute("SELECT COUNT(*) AS audits, COALESCE(SUM(llm_usd), 0) AS llm_usd FROM usage WHERE day = ?",
-                            (day,)).fetchone()
+            row = c.execute("SELECT COUNT(*) AS audits, COALESCE(SUM(llm_usd), 0) AS llm_usd FROM usage WHERE day = ?"
+                            " AND owner = 0", (day,)).fetchone()
         return {"audits": int(row["audits"]), "llm_usd": float(row["llm_usd"])}
+
+    def person_spend(self, day: str, vid: str, iph: str) -> dict[str, float]:
+        """AI spend on a UTC day recorded under this visitor id, and under this network (owner audits excluded)."""
+        with self._conn() as c:
+            a = c.execute("SELECT COALESCE(SUM(llm_usd), 0) FROM usage WHERE day = ? AND owner = 0 AND vid = ?",
+                          (day, vid)).fetchone()[0]
+            b = c.execute("SELECT COALESCE(SUM(llm_usd), 0) FROM usage WHERE day = ? AND owner = 0 AND iph = ?",
+                          (day, iph)).fetchone()[0]
+        return {"vid": float(a), "iph": float(b)}
+
+    # ------------------------------------------------------------------ cloud: who asked for each audit
+
+    def set_person(self, eid: str, vid: str, iph: str, owner: bool, run_after: float | None = None,
+                   created_at: float | None = None) -> None:
+        with self._conn() as c:
+            c.execute("INSERT INTO audit_person (eid, vid, iph, owner, created_at, run_after) VALUES (?,?,?,?,?,?)"
+                      " ON CONFLICT(eid) DO UPDATE SET run_after = excluded.run_after",
+                      (eid, vid, iph, 1 if owner else 0, created_at if created_at is not None else time.time(),
+                       run_after))
+
+    def get_person(self, eid: str) -> dict[str, Any] | None:
+        with self._conn() as c:
+            row = c.execute("SELECT * FROM audit_person WHERE eid = ?", (eid,)).fetchone()
+        return dict(row) if row else None
+
+    def people_of(self, eids: list[str]) -> dict[str, dict[str, Any]]:
+        if not eids:
+            return {}
+        with self._conn() as c:
+            rows = c.execute(f"SELECT * FROM audit_person WHERE eid IN ({','.join('?' * len(eids))})", eids).fetchall()
+        return {r["eid"]: dict(r) for r in rows}
+
+    def set_run_after(self, eid: str, run_after: float | None) -> None:
+        with self._conn() as c:
+            c.execute("UPDATE audit_person SET run_after = ? WHERE eid = ?", (run_after, eid))
+
+    def person_counts(self, vid: str, iph: str, since: float) -> dict[str, dict[str, int]]:
+        """For one visitor id and one network: audits queued or running now, waiting for a later day, and asked for
+        since `since` (owner audits excluded). A person's count is the larger of the two."""
+        out: dict[str, dict[str, int]] = {}
+        with self._conn() as c:
+            for key, col, val in (("vid", "p.vid", vid), ("iph", "p.iph", iph)):
+                row = c.execute(
+                    "SELECT SUM(e.status IN ('queued','running')), SUM(e.status = 'scheduled'), SUM(p.created_at >= ?)"
+                    f" FROM audit_person p JOIN explorations e ON e.id = p.eid WHERE p.owner = 0 AND {col} = ?",
+                    (since, val)).fetchone()
+                out[key] = {"active": int(row[0] or 0), "scheduled": int(row[1] or 0), "recent": int(row[2] or 0)}
+        return out
+
+    def active_audits(self) -> list[dict[str, Any]]:
+        """Audits queued or running now, with their person (None for audits from before persons were kept) and what
+        each has spent so far: what they may still spend is reserved in the daily budgets."""
+        with self._conn() as c:
+            rows = c.execute("SELECT e.id AS eid, p.vid, p.iph, COALESCE(p.owner, u.owner, 0) AS owner,"
+                             " COALESCE(u.llm_usd, 0) AS llm_usd FROM explorations e"
+                             " LEFT JOIN audit_person p ON p.eid = e.id LEFT JOIN usage u ON u.eid = e.id"
+                             " WHERE e.status IN ('queued','running')").fetchall()
+        return [dict(r) for r in rows]
+
+    def scheduled_due(self, now: float) -> list[dict[str, Any]]:
+        """Audits waiting for a later day's budget whose start time has come, oldest first."""
+        with self._conn() as c:
+            rows = c.execute("SELECT e.id AS eid, e.start_url, e.options_json, p.vid, p.iph, p.owner, p.run_after FROM"
+                             " explorations e JOIN audit_person p ON p.eid = e.id WHERE e.status = 'scheduled' AND"
+                             " COALESCE(p.run_after, 0) <= ? ORDER BY e.created_at ASC", (now,)).fetchall()
+        out = []
+        for r in rows:
+            d = dict(r)
+            d["options"] = json.loads(d.pop("options_json") or "{}")
+            out.append(d)
+        return out
 
     def active_explorations(self) -> int:
         with self._conn() as c:

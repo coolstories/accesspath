@@ -120,16 +120,26 @@ class Settings:
         default_factory=lambda: _env_float("ACCESSPATH_DEFAULT_EXPLORATION_USD") or 0.25)
     # Local API authentication (a random token stored in the data dir). Disable only for isolated test runs.
     api_auth: bool = field(default_factory=lambda: _env_bool("ACCESSPATH_API_AUTH", True))
-    # Public cloud deployment (Render free, deploy/README): invite-only access, hard usage limits, Notte browsers only,
-    # public start URLs only, results kept in a private Supabase Storage bucket (cloudsync.py). Off: the local app as is.
+    # Public cloud deployment (Render free, deploy/README): open access with per-person and global daily limits, Notte
+    # browsers only, public start URLs only, results kept in a private Supabase Storage bucket (cloudsync.py). Off: the
+    # local app as is.
     cloud: bool = field(default_factory=_cloud)
-    invite_codes: list[str] = field(default_factory=lambda: [c for c in _env_list("ACCESSPATH_INVITE_CODES") if len(c) >= 8])
+    # Owner codes (server environment only): a session that entered one is exempt from the daily limits (cloud.py).
+    # Invite codes (ACCESSPATH_INVITE_CODES) are no longer read: they were handed to testers.
+    owner_codes: list[str] = field(default_factory=lambda: [c for c in _env_list("ACCESSPATH_OWNER_CODES")
+                                                            if len("".join(c.split())) >= 8])
     session_secret: str = field(default_factory=lambda: os.environ.get("ACCESSPATH_SESSION_SECRET", ""))
     session_days: float = field(default_factory=lambda: _env_float("ACCESSPATH_SESSION_DAYS") or 7.0)
     boot_origin: str = field(default_factory=lambda: os.environ.get("ACCESSPATH_BOOT_ORIGIN", "").strip().rstrip("/"))
     cloud_audit_usd: float = field(default_factory=lambda: _env_float("ACCESSPATH_CLOUD_AUDIT_USD") or 0.50)
-    cloud_daily_usd: float = field(default_factory=lambda: _env_float("ACCESSPATH_CLOUD_DAILY_USD") or 5.00)
-    cloud_daily_audits: int = field(default_factory=lambda: int(_env_float("ACCESSPATH_CLOUD_DAILY_AUDITS") or 20))
+    # Shared by everyone but the owner, per UTC day.
+    cloud_daily_usd: float = field(default_factory=lambda: _env_float("ACCESSPATH_CLOUD_DAILY_USD") or 25.00)
+    cloud_daily_audits: int = field(default_factory=lambda: int(_env_float("ACCESSPATH_CLOUD_DAILY_AUDITS") or 60))
+    # Per person (visitor cookie and network, cloud.py) per UTC day; audits over it wait for the next day.
+    cloud_person_daily_usd: float = field(default_factory=lambda: _env_float("ACCESSPATH_CLOUD_PERSON_DAILY_USD") or 10.00)
+    cloud_person_queued: int = field(default_factory=lambda: int(_env_float("ACCESSPATH_CLOUD_PERSON_QUEUED") or 5))
+    cloud_person_hourly_audits: int = field(
+        default_factory=lambda: int(_env_float("ACCESSPATH_CLOUD_PERSON_HOURLY_AUDITS") or 10))
     cloud_audit_minutes: float = field(default_factory=lambda: _env_float("ACCESSPATH_CLOUD_AUDIT_MINUTES") or 20.0)
     cloud_storage_mb: float = field(default_factory=lambda: _env_float("ACCESSPATH_CLOUD_STORAGE_MB") or 800.0)
 

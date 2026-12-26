@@ -59,7 +59,8 @@ export interface AuditRequest {
 export interface AuditRecord {
   id: string;
   start_url: string;
-  status: 'queued' | 'running' | 'finished' | 'error' | 'cancelled' | string;
+  /** scheduled: over today's budget on the public server, kept and started after the next 00:00 UTC (run_after). */
+  status: 'scheduled' | 'queued' | 'running' | 'finished' | 'error' | 'cancelled' | string;
   phase: string | null;
   error: string | null;
   created_at: number;
@@ -70,6 +71,10 @@ export interface AuditRecord {
   result?: Record<string, any> | null;
   summary?: Record<string, any> | null;
   runs?: any[];
+  // The public server: whether this visitor asked for it, may cancel it, and when a scheduled one may start.
+  mine?: boolean;
+  can_cancel?: boolean;
+  run_after?: number | null;
 }
 
 export interface RawEvent {
@@ -90,7 +95,8 @@ export const api = {
     request<{ ok: boolean; review: PersonReview | null }>(`/api/explorations/${encodeURIComponent(id)}/reviews/${encodeURIComponent(item)}`, { method: 'PUT', body: JSON.stringify(body) }),
   automatedChecks: (id: string) => request<AutomatedChecks>(`/api/explorations/${encodeURIComponent(id)}/automated-checks`),
   start: (body: AuditRequest) =>
-    request<{ exploration_id: string; start_url: string }>('/api/explorations', { method: 'POST', body: JSON.stringify(body) }),
+    request<{ exploration_id: string; start_url: string; status?: string; run_after?: number; reason?: 'person' | 'everyone' }>('/api/explorations', { method: 'POST', body: JSON.stringify(body) }),
+  cloudStatus: () => request<import('./limits').CloudLimits>('/api/cloud/status'),
   cancel: (id: string) => request<{ ok: boolean }>(`/api/explorations/${encodeURIComponent(id)}/cancel`, { method: 'POST' }),
   handoffDone: (id: string) => request<{ ok: boolean }>(`/api/explorations/${encodeURIComponent(id)}/handoff/done`, { method: 'POST' }),
   github: (url: string) => request<RepoInfo>('/api/repos/github', { method: 'POST', body: JSON.stringify({ url }) }),

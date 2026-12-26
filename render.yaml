@@ -12,7 +12,7 @@ services:
     healthCheckPath: /api/health
     autoDeployTrigger: commit
     envVars:
-      - key: ACCESSPATH_INVITE_CODES          # comma-separated, each at least 8 characters
+      - key: ACCESSPATH_OWNER_CODES           # the owner's code(s) for /owner: comma-separated, each at least 8 characters
         sync: false
       - key: OPENROUTER_API_KEY
         sync: false
@@ -24,7 +24,7 @@ services:
         sync: false
       - key: SUPABASE_BUCKET
         value: accesspath
-      - key: ACCESSPATH_SESSION_SECRET         # signs sign-in cookies; generated once by Render
+      - key: ACCESSPATH_SESSION_SECRET         # signs visitor cookies and keys the network hash; generated once by Render
         generateValue: true
       - key: ACCESSPATH_LLM_MODEL
         value: deepseek/deepseek-v4.1-flash-1017
@@ -32,10 +32,16 @@ services:
         value: ""
       - key: ACCESSPATH_CLOUD_AUDIT_USD
         value: "0.50"
-      - key: ACCESSPATH_CLOUD_DAILY_USD
-        value: "5.00"
+      - key: ACCESSPATH_CLOUD_DAILY_USD         # shared by every visitor but the owner, per UTC day
+        value: "25.00"
       - key: ACCESSPATH_CLOUD_DAILY_AUDITS
-        value: "20"
+        value: "60"
+      - key: ACCESSPATH_CLOUD_PERSON_DAILY_USD  # per person (visitor cookie and network), per UTC day
+        value: "10.00"
+      - key: ACCESSPATH_CLOUD_PERSON_QUEUED     # audits one person may have waiting for the next day
+        value: "5"
+      - key: ACCESSPATH_CLOUD_PERSON_HOURLY_AUDITS
+        value: "10"
       - key: ACCESSPATH_CLOUD_AUDIT_MINUTES
         value: "20"
       - key: ACCESSPATH_CLOUD_STORAGE_MB
